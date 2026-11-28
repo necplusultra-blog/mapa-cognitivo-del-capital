@@ -45,6 +45,27 @@ Only the depreciation/GDP ratio of China and India changes; the other countries 
 
 </div>
 
+<div id="amp-bloque" hidden markdown="1">
+
+### And with more countries? Extended panel with the economies of the OECD TiM database
+
+The 42 countries of the central measurement are those of WIOD, which account for most of world production but leave out much of the global South. The OECD TiM database makes it possible to measure, with the same criterion by industry, a further {{amp-n}} economies, among them Pakistan, Bangladesh, the Philippines, Egypt, Vietnam, Morocco, Thailand, Malaysia, Argentina, South Africa and Colombia. With them ({{amp-total}} economies in all), in {{.amp-fin}} there are {{amp-obr}} million more productive wage earners and the gross mass of surplus labour reaches {{amp-masa}} billion hours ({{amp-dif}} relative to the central estimate). The shape of the series does not change: the gross mass grows by {{amp-b}} between 2000 and {{.amp-fin}} (central: {{amp-b0}}); the net mass grows by {{amp-n18}} between 2000 and 2018 (central: {{amp-n18c}}) and by {{amp-nf}} since 2018 (central: {{amp-nfc}}). The extended panel is published separately from the central estimate because the rate of surplus value of these economies is not anchored in a WIOD level and depends on imputing the income of the self-employed.
+{: .llano }
+
+[[leyenda l-amp]]
+[[grafico c-amp corto]]
+
+Sources: OECD, TiM 2025 (persons employed, compensation of employees and value added by industry, 2000–2022); ILO (ILOSTAT): employees and persons employed by section, weekly hours, labour share and modelled employees; Penn World Table 11.0: depreciation. For the 42 countries of the central estimate, the sources of the previous chart. Own calculation.
+{: .fuente }
+
+[[tabla t-amp: Economy | Productive wage earners (millions) | e | Net e | Surplus labour (billion h) | Source of the wage earners]]
+
+:::como How is the extended panel calculated?
+For each TiM economy not in WIOD, each year and each ISIC rev. 4 section: the share of employees s<sub>j</sub> comes from the ILO labour force surveys (a single source per country, interpolated between years); without data by section, the ILO's modelled total share. Persons employed by section are those of TiM or, where TiM lacks them, the ILO's structure by section times modelled total employment. The income of non-employees is imputed with the average wage of the employees of their section, cp<sub>j</sub> = compensation<sub>j</sub> × (1 − s<sub>j</sub>) / s<sub>j</sub>, capped at the section's value added (in Vietnam, whose compensation in TiM already includes that income, it is separated with s<sub>j</sub>). With the same criterion by industry as the central estimate: v = Σ<sub>productive</sub> compensation; pv = Σ<sub>market</sub> value added − cp − v; N = Σ<sub>productive</sub> persons employed × s<sub>j</sub>; H = N × ILO weekly hours per person employed × 52. Education and health by their capitalist part, block B with the median of the WIOD countries, depreciation from the PWT. Economies enter if they have at least 15 valid TiM years between 2000 and 2022 (Saudi Arabia and Hong Kong are left out); years with e out of range are interpolated within each country, so that the sum does not jump. After 2022, extension as in the central estimate (ILO labour share, modelled employees and hours). Main limitation: where self-employment is massive and low-income, imputing the average wage of employees overstates that income and understates e, as in India. Results: `mundo_horas_ampliado.csv`, `mundo_horas_paises_ampliado.csv`.
+:::
+
+</div>
+
 ### World rate of surplus value in hours: surplus labour / necessary labour
 
 How many hours a productive wage earner in the world works for capital for each hour worked to replace his or her wage. It is almost the same at the beginning and at the end of the period (it rises until 2007 and falls until 2012): on average, world capital has not raised the degree of exploitation in this century. The mass grows because there are more wage earners, not because each one works more for capital. The net version falls, because each hour of labour sets in motion more fixed capital that has to be replaced.
@@ -81,7 +102,7 @@ Sources: WIOD, Socio-Economic Accounts 2016 and national input–output tables (
 The countries where most surplus labour is produced. China and India together account for almost two thirds of the total.
 {: .llano }
 
-[[tabla t-hm: Country | Productive wage earners (millions) | Gross e | Net e | Gross surplus labour (billion hours) | % of total | Source of e]]
+[[tabla t-hm: Country | Productive wage earners (millions) | Gross e | Net e | Gross surplus labour (billion hours) | % of total | Source of the wage earners]]
 
 ### How much each assumption weighs (central estimate, with China)
 

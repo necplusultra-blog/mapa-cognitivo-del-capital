@@ -169,6 +169,48 @@ def calcular(dir_datos, dir_out):
         if not X.empty: P = pd.concat([P, X], ignore_index=True)
     except Exception as e:  # noqa: BLE001
         print('Extensión OIT omitida:', repr(e))
+    # Panel ampliado (F3e): las economías de TiM que no están en WIOD se miden aparte y se publican como variante,
+    # sin entrar en la estimación central (decisión pendiente del autor).
+    X_amp, diag_amp = pd.DataFrame(), pd.DataFrame()
+    try:
+        from sismografo import paises_ampliados
+        X_amp, diag_amp = paises_ampliados.calcular(dir_datos)
+    except Exception as e:  # noqa: BLE001
+        print('Panel ampliado omitido:', repr(e))
+    P0 = P.copy()
+    P, G = _cerrar(P, dir_datos, dir_out)
+    P.to_csv(os.path.join(dir_out, 'mundo_horas_paises.csv'), index=False)
+    diag.to_csv(os.path.join(dir_out, 'mundo_horas_ocde_diagnostico.csv'), index=False)
+    pd.DataFrame(excluidos).to_csv(os.path.join(dir_out, 'mundo_horas_excluidos.csv'), index=False)
+    A = agregar(P)
+    A.to_csv(os.path.join(dir_out, 'mundo_horas.csv'), index=False)
+    S = sensibilidad(P, pd.DataFrame(sens_base), share_ees, piv)
+    A_amp, P_amp = pd.DataFrame(), pd.DataFrame()
+    if not X_amp.empty:
+        try:
+            Pa, _ = _cerrar(pd.concat([P0, X_amp], ignore_index=True), dir_datos, None)
+            A_amp = agregar(Pa)
+            A_amp.to_csv(os.path.join(dir_out, 'mundo_horas_ampliado.csv'), index=False)
+            P_amp = Pa[Pa.pais.isin(X_amp.pais.unique())]
+            P_amp.to_csv(os.path.join(dir_out, 'mundo_horas_paises_ampliado.csv'), index=False)
+            diag_amp.to_csv(os.path.join(dir_out, 'mundo_horas_ampliado_diagnostico.csv'), index=False)
+            c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
+            ca = A_amp[(A_amp.variante == CENTRAL) & (A_amp.china == 'con China')].set_index('anio')
+            y = int(c.index.max()); n = int(X_amp.pais.nunique())
+            S = pd.concat([S, pd.DataFrame([dict(anio=y, caso=f'Panel ampliado: {n} economías más (OCDE TiM)',
+                                                 plustrabajo_mmh=float(ca.plustrabajo_mmh[y]), obreros_mill=float(ca.obreros_mill[y]),
+                                                 diferencia_pct=float((ca.plustrabajo_mmh[y] / c.plustrabajo_mmh[y] - 1) * 100),
+                                                 nota=f'masa neta 2018–{y}: {(ca.plustrabajo_neto_mmh[y] / ca.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} % '
+                                                      f'(central: {(c.plustrabajo_neto_mmh[y] / c.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} %)')])],
+                          ignore_index=True)
+        except Exception as e:  # noqa: BLE001
+            print('Agregado del panel ampliado omitido:', repr(e))
+    S.to_csv(os.path.join(dir_out, 'mundo_horas_sensibilidad.csv'), index=False)
+    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp)
+
+
+def _cerrar(P, dir_datos, dir_out):
+    """Pasos comunes a la central y al panel ampliado: parte pública de educación y salud, bloque B y plustrabajo."""
     G = pd.DataFrame()
     try:
         from sismografo import publico
@@ -177,7 +219,7 @@ def calcular(dir_datos, dir_out):
         u = G.pais == 'USA'
         G.loc[u, 'g'] = G.loc[u, 'g'] + (1 - G.loc[u, 'g']) * 0.46; G.loc[u, 'fuente_g'] += ' + sin fines de lucro (BLS)'
         P = pd.concat([P, publico.variante_privada(P, G, CENTRAL, VARIANTES[0][0], VARIANTES[1][0])], ignore_index=True)
-        G.to_csv(os.path.join(dir_out, 'mundo_horas_parte_publica.csv'), index=False)
+        if dir_out: G.to_csv(os.path.join(dir_out, 'mundo_horas_parte_publica.csv'), index=False)
     except Exception as e:  # noqa: BLE001
         print('Variante con educación y salud públicas fuera omitida:', repr(e))
     try:
@@ -189,14 +231,7 @@ def calcular(dir_datos, dir_out):
     P['plustrabajo_neto_mill_h'] = P.horas_mill * P.e_neta / (1 + P.e_neta)
     P['necesario_mill_h'] = P.horas_mill / (1 + P.e)
     P = P.sort_values(['variante', 'pais', 'anio'])
-    P.to_csv(os.path.join(dir_out, 'mundo_horas_paises.csv'), index=False)
-    diag.to_csv(os.path.join(dir_out, 'mundo_horas_ocde_diagnostico.csv'), index=False)
-    pd.DataFrame(excluidos).to_csv(os.path.join(dir_out, 'mundo_horas_excluidos.csv'), index=False)
-    A = agregar(P)
-    A.to_csv(os.path.join(dir_out, 'mundo_horas.csv'), index=False)
-    S = sensibilidad(P, pd.DataFrame(sens_base), share_ees, piv)
-    S.to_csv(os.path.join(dir_out, 'mundo_horas_sensibilidad.csv'), index=False)
-    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med)
+    return P, G
 
 
 def ajuste_bloque_b(P, dir_datos):
@@ -221,7 +256,7 @@ def ajuste_bloque_b(P, dir_datos):
     P['cp_v'] = P.cp_v.fillna(cp) if 'cp_v' in P else 0.0
     def cuota(c, y, k):
         try: return float(W.loc[(c, y), k])
-        except KeyError: return float(ult[k].get(c, np.nan))
+        except KeyError: return float(ult[k].get(c, ult[k].median()))   # sin WIOD (panel ampliado): mediana
     P['b3_pct_va'] = [cuota(c, y, 'renta_pct_va') for c, y in zip(P.pais, P.anio)]
     lab = [float(ls[c].get(y, np.nan)) if c in ls else np.nan for c, y in zip(P.pais, P.anio)]
     P['b4_pct_va'] = [cuota(c, y, 'fin_hogares_pct_va') for c, y in zip(P.pais, P.anio)] * pd.Series(lab, index=P.index).fillna(0.55)

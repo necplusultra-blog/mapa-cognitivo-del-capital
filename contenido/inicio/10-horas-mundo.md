@@ -45,6 +45,27 @@ Sólo cambia la proporción depreciación/PIB de China e India; los demás país
 
 </div>
 
+<div id="amp-bloque" hidden markdown="1">
+
+### ¿Y con más países? Panel ampliado con las economías de la base TiM de la OCDE
+
+Los 42 países de la medición central son los de WIOD, que reúnen la mayor parte de la producción mundial pero dejan fuera a buena parte del Sur global. La base TiM de la OCDE permite medir con el mismo criterio por ramas otras {{amp-n}} economías, entre ellas Pakistán, Bangladés, Filipinas, Egipto, Vietnam, Marruecos, Tailandia, Malasia, Argentina, Sudáfrica y Colombia. Con ellas ({{amp-total}} economías en total), en {{.amp-fin}} hay {{amp-obr}} millones más de asalariados productivos y la masa bruta de plustrabajo llega a {{amp-masa}} mil millones de horas ({{amp-dif}} respecto de la central). La forma de la serie no cambia: la masa bruta crece {{amp-b}} entre 2000 y {{.amp-fin}} (central: {{amp-b0}}); la neta crece {{amp-n18}} entre 2000 y 2018 (central: {{amp-n18c}}) y {{amp-nf}} desde 2018 (central: {{amp-nfc}}). El panel ampliado se publica aparte de la central porque la tasa de plusvalor de estas economías no se ancla en un nivel de WIOD y depende de imputar el ingreso de los trabajadores por cuenta propia.
+{: .llano }
+
+[[leyenda l-amp]]
+[[grafico c-amp corto]]
+
+Fuentes: OCDE, TiM 2025 (ocupados, remuneración de los asalariados y valor agregado por rama, 2000–2022); OIT (ILOSTAT): asalariados y ocupados por sección, horas semanales, participación del trabajo y asalariados modelados; Penn World Table 11.0: depreciación. Para los 42 países de la central, las fuentes del gráfico anterior. Cálculo propio.
+{: .fuente }
+
+[[tabla t-amp: Economía | Asalariados productivos (millones) | e | e neta | Plustrabajo (mil millones de h) | Fuente de los asalariados]]
+
+:::como ¿Cómo se calcula el panel ampliado?
+Para cada economía de TiM que no está en WIOD, cada año y cada sección CIIU rev. 4: la proporción de asalariados s<sub>j</sub> sale de las encuestas de fuerza de trabajo de la OIT (una sola fuente por país, interpolada entre años); sin datos por sección, la proporción total modelada de la OIT. Los ocupados por sección son los de TiM o, si TiM no los trae, la estructura por sección de la OIT por la ocupación total modelada. El ingreso de los no asalariados se imputa con el salario medio de los asalariados de su sección, cp<sub>j</sub> = remuneración<sub>j</sub> × (1 − s<sub>j</sub>) / s<sub>j</sub>, con tope en el valor agregado de la sección (en Vietnam, cuya remuneración en TiM ya incluye ese ingreso, se separa con s<sub>j</sub>). Con el mismo criterio de ramas que la central: v = Σ<sub>productivas</sub> remuneración; pv = Σ<sub>mercado</sub> valor agregado − cp − v; N = Σ<sub>productivas</sub> ocupados × s<sub>j</sub>; H = N × horas semanales por ocupado de la OIT × 52. Educación y salud por su parte capitalista, bloque B con la mediana de los países de WIOD, depreciación de la PWT. Entran las economías con al menos 15 años válidos de TiM entre 2000 y 2022 (quedan fuera Arabia Saudita y Hong Kong); los años con e fuera de rango se interpolan dentro de cada país, para que la suma no salte. Después de 2022, extensión como en la central (participación del trabajo, asalariados modelados y horas de la OIT). Límite principal: donde el trabajo por cuenta propia es masivo y de bajos ingresos, imputarle el salario medio de los asalariados sobrestima su ingreso y subestima e, como en India. Resultados: `mundo_horas_ampliado.csv`, `mundo_horas_paises_ampliado.csv`.
+:::
+
+</div>
+
 ### Tasa de plusvalor mundial en horas: plustrabajo / trabajo necesario
 
 Cuántas horas trabaja para el capital un asalariado productivo del mundo por cada hora que trabaja para reponer su salario. Es casi igual al comienzo y al final del periodo (sube hasta 2007 y baja hasta 2012): en promedio, el capital mundial no ha elevado el grado de explotación en este siglo. La masa crece porque hay más asalariados, no porque cada uno trabaje más para el capital. La versión neta baja, porque cada hora de trabajo pone en movimiento más capital fijo que hay que reponer.
@@ -81,7 +102,7 @@ Fuentes: WIOD, Cuentas Socioeconómicas 2016 y tablas insumo-producto nacionales
 Los países donde se produce más plustrabajo. China e India suman casi dos tercios del total.
 {: .llano }
 
-[[tabla t-hm: País | Asalariados productivos (millones) | e bruta | e neta | Plustrabajo bruto (miles de millones de horas) | % del total | Fuente de e]]
+[[tabla t-hm: País | Asalariados productivos (millones) | e bruta | e neta | Plustrabajo bruto (miles de millones de horas) | % del total | Fuente de los asalariados]]
 
 ### Cuánto pesa cada supuesto (estimación central, con China)
 

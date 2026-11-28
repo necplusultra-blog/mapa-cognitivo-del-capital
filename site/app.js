@@ -433,6 +433,34 @@ function drawHM(H, Pz, meta) {
   set('hm-excl', Pz.excluidos.length ? Pz.excluidos.join(', ') : 'ninguna');
 }
 
+// Panel ampliado (F3e): la masa mundial con las economías de TiM que no están en WIOD
+function drawAMP(M) {
+  if (!M || !M.serie || !M.serie.length) return;
+  $('amp-bloque').hidden = false;
+  const S = M.serie, z = S[S.length - 1], b18 = S.find((r) => r.anio === 2018), a = S[0];
+  const pct = (x, y) => d3.format('+.1f')((x / y - 1) * 100) + PCT;
+  set('amp-n', String(M.n_nuevas)); set('amp-total', String(M.n_total));
+  document.querySelectorAll('.amp-fin').forEach((e) => { e.textContent = z.anio; });
+  set('amp-obr', f0(z.obreros_ampliado - z.obreros_central)); set('amp-masa', f0(z.bruta_ampliado));
+  set('amp-dif', pct(z.bruta_ampliado, z.bruta_central));
+  set('amp-b', pct(z.bruta_ampliado, a.bruta_ampliado)); set('amp-b0', pct(z.bruta_central, a.bruta_central));
+  if (b18) {
+    set('amp-n18', pct(b18.neta_ampliado, a.neta_ampliado)); set('amp-n18c', pct(b18.neta_central, a.neta_central));
+    set('amp-nf', pct(z.neta_ampliado, b18.neta_ampliado)); set('amp-nfc', pct(z.neta_central, b18.neta_central));
+  }
+  const ser = [['bruta_ampliado', 'Bruta, panel ampliado'], ['bruta_central', 'Bruta, 42 países (central)'],
+    ['neta_ampliado', 'Neta, panel ampliado'], ['neta_central', 'Neta, 42 países (central)']];
+  legend('l-amp', ser.map((x) => x[1]));
+  lineChart('c-amp', S, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.0f'), prov: 2015, aria: 'Masa mundial de plustrabajo: 42 países y panel ampliado' });
+  const tb = $('t-amp');
+  if (tb) {
+    tb.replaceChildren();
+    M.paises.slice(0, 15).forEach((r) => { const tr = document.createElement('tr');
+      [r.pais, f1(r.obreros_mill), f2(r.e), r.e_neta == null ? '—' : f2(r.e_neta), f1(r.plustrabajo_mill_h / 1000), r.fuente_obreros || '—']
+        .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tb.append(tr); });
+  }
+}
+
 function drawTF(T) {
   $('transformacion').hidden = false;
   const S = T.serie, z = S[S.length - 1];
@@ -530,6 +558,7 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   D = { meta, bandas, ref, quiebres, decadas, masa, mtasas, mmasa, trim, sens }; draw(); drawSismo(bandas, quiebres); indiceActivo();
   Promise.all([get('eeuu_tiempo'), get('eeuu_descomposicion')]).then(([T, Dc]) => { D.T = T; D.Dc = Dc; drawTiempo(T, Dc); });
   if (meta.mundo_horas) Promise.all([get('mundo_horas'), get('mundo_horas_paises')]).then(([H, Pz]) => { D.H = H; D.Pz = Pz; drawHM(H, Pz, meta); });
+  if (meta.mundo_horas) get('mundo_horas_ampliado').then((M) => { D.AMP = M; drawAMP(M); }).catch(() => {});
   if (meta.contratendencias) get('contratendencias').then((CT) => { D.CT = CT; $('contratendencias').hidden = false; drawCT(CT); });
   if (meta.transformacion) get('transformacion').then((TF) => { D.TF = TF; drawTF(TF); });
   if (meta.robustez_neta) get('robustez_neta').then((RN) => { D.RN = RN; drawRN(RN); });
@@ -537,5 +566,5 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   if (meta.bloque_b) get('bloque_b').then((BB) => { D.BB = BB; drawBB(BB); });
   if (meta.fuerzas) get('fuerzas').then((FZ) => { D.FZ = FZ; drawFZ(FZ); });
   if (meta.ia) Promise.all([get('ia_agregado'), get('ia_empresas')]).then(([A, E]) => { D.iaA = A; D.iaE = E; drawIA(A, E); });
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); }, 150); });
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

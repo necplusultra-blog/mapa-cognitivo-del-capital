@@ -17,6 +17,9 @@ menu: Mundo
 
 - [[archivo mundo_horas.csv]] Serie mundial: obreros productivos, plustrabajo bruto y neto, tasa de plusvalor en horas y peso de China e India (tres variantes de educación y salud, con y sin China).
 - [[archivo mundo_horas_paises.csv]] La misma medición por país, con la fuente de cada dato.
+- [[archivo mundo_horas_ampliado.csv]] Serie mundial del panel ampliado (los 42 países más las economías de TiM fuera de WIOD).
+- [[archivo mundo_horas_paises_ampliado.csv]] Las economías nuevas del panel ampliado, por año.
+- [[archivo mundo_horas_ampliado_diagnostico.csv]] Fuentes y niveles de cada economía nueva (2019).
 - [[archivo mundo_horas_sensibilidad.csv]] Cuánto pesa cada supuesto: diferencia respecto de la estimación central.
 - [[archivo mundo_neta_robustez.csv]] Masa neta con distintas estimaciones de la depreciación de China e India.
 - [[archivo mundo_neta_robustez_resumen.csv]] Su resumen: variación 2000–2018 y desde 2018.
