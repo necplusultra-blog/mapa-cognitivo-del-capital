@@ -16,7 +16,7 @@ publicidad (su peso en WIOD 2014); fuera de la producción capitalista L, O, T; 
 variantes. La serie se encadena al nivel WIOD de 2014 (horas_mundo.combinar_un), de modo que TiM aporta la variación
 medida por rama. No hay consumo de capital fijo por rama: la depreciación sigue la extensión agregada.
 
-India, Indonesia y Rusia (F3d, nov. 2026): en TiM su remuneración es sólo la de los asalariados (D1), sin el ingreso
+Indonesia y Rusia (F3d, nov. 2026; India sólo como sensibilidad): en TiM su remuneración es sólo la de los asalariados (D1), sin el ingreso
 mixto (en la agricultura india, 14–17 % del valor agregado frente a 100 % en China). Se aplica entonces la misma regla
 que a los países de la OCDE (ocde_ramas.py): el ingreso laboral de los no asalariados de cada sección se imputa con el
 salario medio de los asalariados de esa sección,
@@ -27,9 +27,8 @@ Los años sin encuesta toman s_j interpolada linealmente entre los años vecinos
 en Indonesia, 2016–2022. En Rusia el nivel de e de TiM (1,44 en 2014) casi coincide con el de WIOD (1,47); en
 India, en cambio, la imputación con el salario medio de los asalariados lleva e a 0,79, lejos de la ONU y de WIOD (≈ 3),
 porque el ingreso de los cuentapropistas indios es muy inferior al salario medio formal, y la base sería 2020 (pandemia).
-Como en los demás países, sólo se toma su variación, encadenada desde 2020 (último año de la ONU). Pablo decidió
-(28 nov. 2026) usarla en la estimación central, tras considerar estas objeciones; la medición anterior (ONU hasta 2020 y
-extensión agregada después) queda como sensibilidad.
+Por eso India sigue en la central con la ONU (hasta 2020) y la extensión agregada; su variante TiM (encadenada desde
+2020) se publica como sensibilidad (decisión de Pablo, 28 nov. 2026).
 """
 import os
 import numpy as np, pandas as pd
@@ -101,7 +100,7 @@ def _proporcion_asalariados(c, anios):
     return sh.loc[[a for a in anios if a in sh.index]], f
 
 
-def calcular_asalariados(variantes, paises=('IND', 'IDN', 'RUS')):
+def calcular_asalariados(variantes, paises=('IDN', 'RUS')):
     """Países cuya remuneración en TiM es sólo la de los asalariados: se imputa el ingreso de los no asalariados
     (véase la docstring del módulo). Devuelve el mismo formato que calcular(), con segmento propio."""
     if not os.path.exists(FN): return pd.DataFrame()
