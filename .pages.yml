@@ -120,6 +120,26 @@ content:
       primary: seccion
       fields: [seccion, id]
 
+  - name: descargas
+    label: Descargas
+    type: collection
+    path: contenido/descargas
+    format: yaml-frontmatter
+    fields: *campos
+    view:
+      primary: seccion
+      fields: [seccion, id]
+
+  - name: descargas_en
+    label: "English: Downloads"
+    type: collection
+    path: contenido/en/descargas
+    format: yaml-frontmatter
+    fields: *campos
+    view:
+      primary: seccion
+      fields: [seccion, id]
+
   - name: mapa
     label: Pestaña Mapa (textos)
     type: file

@@ -1,0 +1,38 @@
+---
+seccion: "02 Mundo"
+id: mundo
+menu: Mundo
+---
+## Mundo
+
+### Tasa de ganancia con la Penn World Table
+
+- [[archivo mundo_tasas.csv]] Series anuales de la tasa de ganancia mundial, una columna por cálculo.
+- [[archivo mundo_especificaciones.csv]] Las decisiones de cada cálculo mundial y sus quiebres.
+- [[archivo paises_tasa_bruta.csv]] Tasa de ganancia bruta de países seleccionados.
+- [[archivo mundo_masa.csv]] Masa mundial de ganancia, con y sin China.
+- [[archivo mundo_peso_capital.csv]] Peso de países seleccionados en el capital mundial.
+
+### Masa mundial de plustrabajo en horas
+
+- [[archivo mundo_horas.csv]] Serie mundial: obreros productivos, plustrabajo bruto y neto, tasa de plusvalor en horas y peso de China e India (tres variantes de educación y salud, con y sin China).
+- [[archivo mundo_horas_paises.csv]] La misma medición por país, con la fuente de cada dato.
+- [[archivo mundo_horas_sensibilidad.csv]] Cuánto pesa cada supuesto: diferencia respecto de la estimación central.
+- [[archivo mundo_neta_robustez.csv]] Masa neta con distintas estimaciones de la depreciación de China e India.
+- [[archivo mundo_neta_robustez_resumen.csv]] Su resumen: variación 2000–2018 y desde 2018.
+- [[archivo bloque_b_mundo.csv]] Qué cuenta como plusvalor, en la escala mundial.
+- [[archivo bloque_b_cuotas_wiod.csv]] Renta comercial y servicios financieros de los hogares como proporción del valor agregado, por país (WIOD).
+- [[archivo fuerzas_mundo.csv]] Minutos diarios de trabajo productivo, necesario y plustrabajo por habitante.
+
+### Fuentes y diagnósticos de la medición mundial
+
+- [[archivo mundo_horas_ocde_ramas.csv]] Tasa de plusvalor, asalariados y horas por país con las cuentas por rama de la OCDE.
+- [[archivo mundo_horas_ocde_diagnostico.csv]] Comparación de los niveles de la OCDE con los de WIOD en 2014.
+- [[archivo mundo_horas_onu_ramas.csv]] Tasa de plusvalor por país con las cuentas por rama de la ONU (Brasil e India).
+- [[archivo mundo_horas_onu_diagnostico.csv]] Comparación de la ONU con WIOD.
+- [[archivo mundo_horas_tim_ramas.csv]] Tasa de plusvalor por país con la base TiM de la OCDE (China, Indonesia, India y Rusia).
+- [[archivo mundo_horas_tim_diagnostico.csv]] Comparación de TiM con WIOD.
+- [[archivo mundo_horas_ilo_secciones.csv]] Proporción productiva, horas y masa salarial por sección con las encuestas de la OIT.
+- [[archivo mundo_horas_parte_publica.csv]] Parte no capitalista de la educación y la salud por país.
+- [[archivo mundo_horas_calibracion_depreciacion.csv]] Calibración de la depreciación de cada país.
+- [[archivo mundo_horas_excluidos.csv]] Países y años excluidos por tasas de plusvalor negativas.

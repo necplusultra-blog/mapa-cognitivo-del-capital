@@ -170,6 +170,9 @@ article.lectura { max-width: 46rem; margin: 14px 0; padding: 12px 18px 4px; bord
 article.lectura h3 { margin: 0 0 6px; font: 600 1rem/1.35 var(--sans); }
 article.lectura p { margin: .4rem 0 .7rem; font-size: .98rem; }
 article.lectura.activa, article.lectura:focus { outline: none; box-shadow: 0 0 0 1px var(--tinta); }
+article.lectura .ver-grafico { display: none; margin: 0 0 10px; padding: 6px 10px; font: 500 .85rem/1.2 var(--sans); color: var(--tinta);
+  background: transparent; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
+@media (max-width: 900px), (hover: none) { article.lectura .ver-grafico { display: inline-block; } }
 
 /* agradecimiento de la portada */
 .portada .agradecimiento { grid-column: 1 / -1; max-width: 62rem; margin: .4em 0 1em; padding: .2rem 0 .2rem .9rem;

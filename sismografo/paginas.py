@@ -119,8 +119,10 @@ def _version():
 # Idiomas: los textos en inglés viven en contenido/en/<página>/ y sus plantillas en plantillas/en/; se publican en site/en/
 # con nombres de archivo en inglés. Los enlaces internos de los textos traducidos pueden escribirse con los nombres en
 # español: se reescriben al construir.
-NOMBRES = {'es': {'inicio': 'index.html', 'lectura': 'lectura.html', 'metodologia': 'metodologia.html', 'glosario': 'glosario.html', 'mapa': 'mapa.html'},
-           'en': {'inicio': 'index.html', 'lectura': 'reading.html', 'metodologia': 'methodology.html', 'glosario': 'glossary.html', 'mapa': 'map.html'}}
+NOMBRES = {'es': {'inicio': 'index.html', 'lectura': 'lectura.html', 'metodologia': 'metodologia.html', 'glosario': 'glosario.html', 'mapa': 'mapa.html',
+                  'descargas': os.path.join('descargas', 'index.html')},
+           'en': {'inicio': 'index.html', 'lectura': 'reading.html', 'metodologia': 'methodology.html', 'glosario': 'glossary.html', 'mapa': 'map.html',
+                  'descargas': 'downloads.html'}}
 
 
 def _enlaces_en(h):
@@ -128,7 +130,8 @@ def _enlaces_en(h):
     h = re.sub(r'href="(\./)?metodologia\.html', 'href="methodology.html', h)
     h = re.sub(r'href="(\./)?glosario\.html', 'href="glossary.html', h)
     h = re.sub(r'href="(\./)?mapa\.html', 'href="map.html', h)
-    h = re.sub(r'href="(\./)?descargas/', 'href="../descargas/', h)
+    h = re.sub(r'href="(\./)?descargas/"', 'href="downloads.html"', h)   # la página de descargas tiene versión inglesa
+    h = re.sub(r'href="(\./)?descargas/', 'href="../descargas/', h)       # los archivos CSV son los mismos
     return h
 
 
@@ -139,13 +142,14 @@ def construir(dir_site=None):
         base_c = os.path.join(RAIZ, 'contenido') if lang == 'es' else os.path.join(RAIZ, 'contenido', 'en')
         base_p = os.path.join(RAIZ, 'plantillas') if lang == 'es' else os.path.join(RAIZ, 'plantillas', 'en')
         destino = dir_site if lang == 'es' else os.path.join(dir_site, 'en')
-        for pagina in ('inicio', 'lectura', 'metodologia', 'glosario'):
+        for pagina in ('inicio', 'lectura', 'metodologia', 'glosario', 'descargas'):
             archivos = sorted(glob.glob(os.path.join(base_c, pagina, '*.md')))
             fn_p = os.path.join(base_p, f'{pagina}.html')
             if not archivos or not os.path.exists(fn_p): continue
             partes, menu, lugares = [], [], {'portada': [], 'pie': []}
             for fn in archivos:
                 meta, texto = _front(open(fn, encoding='utf-8').read())
+                if pagina == 'descargas': texto = _archivos(texto, lang, archivos)
                 cuerpo = _md(texto)
                 sid = meta.get('id') or re.sub(r'^\d+-', '', os.path.splitext(os.path.basename(fn))[0])
                 oculta = ' hidden' if meta.get('oculta', '').lower() in ('si', 'sí', 'true', 'yes') else ''
@@ -160,9 +164,38 @@ def construir(dir_site=None):
                       .replace('{{portada}}', '\n'.join(lugares['portada'])).replace('{{pie}}', '\n'.join(lugares['pie']))
                       .replace('{{version}}', version))
             if lang == 'en': salida = _enlaces_en(salida)
-            os.makedirs(destino, exist_ok=True)
-            open(os.path.join(destino, NOMBRES[lang][pagina]), 'w', encoding='utf-8').write(salida)
+            fn_s = os.path.join(destino, NOMBRES[lang][pagina])
+            os.makedirs(os.path.dirname(fn_s), exist_ok=True)
+            open(fn_s, 'w', encoding='utf-8').write(salida)
         _mapa(lang, base_c, base_p, destino, version)
+
+
+# ---------------------------------------------------------------- página de descargas
+def _peso(n):
+    return f'{n / 1e6:.1f} MB' if n >= 1e6 else f'{max(1, round(n / 1e3))} KB'
+
+
+def _archivos(texto, lang, archivos_md):
+    """Atajos de la página de descargas: [[archivo nombre.csv]] (enlace y tamaño) y [[descargas resto]] (los CSV de
+    resultados/ que ningún texto menciona, para que un resultado nuevo no quede sin publicar)."""
+    dir_r = os.path.join(RAIZ, 'resultados')
+    base = '' if lang == 'es' else '../descargas/'
+    disponibles = {os.path.basename(f) for f in glob.glob(os.path.join(dir_r, '*.csv'))}
+
+    def enlace(nombre):
+        fn = os.path.join(dir_r, nombre)
+        peso = f' <span class="muted">({_peso(os.path.getsize(fn))})</span>' if os.path.exists(fn) else ''
+        return f'<a href="{base}{nombre}" download><code>{nombre}</code></a>{peso}'
+    texto = re.sub(r'\[\[archivo ([\w.-]+)\]\]\s*', lambda m: enlace(m.group(1)) + (' — ' if lang else ''), texto)
+    if '[[descargas resto]]' in texto:
+        citados = set()
+        for fn in archivos_md:
+            citados |= set(re.findall(r'\[\[archivo ([\w.-]+)\]\]', open(fn, encoding='utf-8').read()))
+        resto = sorted(disponibles - citados)
+        titulo = '## Otros resultados' if lang == 'es' else '## Other results'
+        lista = (titulo + '\n\n' + '\n'.join(f'- {enlace(n)}' for n in resto)) if resto else ''
+        texto = texto.replace('[[descargas resto]]', lista)
+    return texto
 
 
 # ---------------------------------------------------------------- pestaña Mapa

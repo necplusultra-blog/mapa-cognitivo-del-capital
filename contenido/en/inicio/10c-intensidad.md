@@ -16,8 +16,8 @@ Alongside the prolongation of the working day and the increase in productive for
 | Indicator (European Working Conditions Survey) | Coverage | Values |
 |---|---|---|
 | Works at very high speed all or almost all of the time | EU12 (1990–1991) and EU27 (2005) | 19% → 26% |
-| Works at very high speed three-quarters of the time or more | EU (2005, 2010, 2015) | 35% · 32% · 33% |
-| Works to tight deadlines three-quarters of the time or more | EU (2005, 2010, 2015) | 37% · 35% · 36% |
+| Works at very high speed three-quarters of the time or more | EU28 (2005, 2010, 2015) | 35% · 32% · 33% |
+| Works to tight deadlines three-quarters of the time or more | EU28 (2005, 2010, 2015) | 37% · 35% · 36% |
 | Works at high speed three-quarters of the time or more | EU27 (2010, 2015, 2024) | 33% · 33% · 35% |
 | Works to tight deadlines three-quarters of the time or more | EU27 (2010, 2015, 2024) | 33% · 34% · 34% |
 

@@ -16,8 +16,8 @@ Marx distingue, junto a la prolongación de la jornada y al aumento de la fuerza
 | Indicador (Encuesta Europea de Condiciones de Trabajo) | Cobertura | Valores |
 |---|---|---|
 | Trabaja a muy alta velocidad todo o casi todo el tiempo | UE12 (1990–1991) y UE27 (2005) | 19 % → 26 % |
-| Trabaja a muy alta velocidad tres cuartos del tiempo o más | UE (2005, 2010, 2015) | 35 % · 32 % · 33 % |
-| Trabaja con plazos ajustados tres cuartos del tiempo o más | UE (2005, 2010, 2015) | 37 % · 35 % · 36 % |
+| Trabaja a muy alta velocidad tres cuartos del tiempo o más | UE28 (2005, 2010, 2015) | 35 % · 32 % · 33 % |
+| Trabaja con plazos ajustados tres cuartos del tiempo o más | UE28 (2005, 2010, 2015) | 37 % · 35 % · 36 % |
 | Trabaja a alta velocidad tres cuartos del tiempo o más | UE27 (2010, 2015, 2024) | 33 % · 33 % · 35 % |
 | Trabaja con plazos ajustados tres cuartos del tiempo o más | UE27 (2010, 2015, 2024) | 33 % · 34 % · 34 % |
 

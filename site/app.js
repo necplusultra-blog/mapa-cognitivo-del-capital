@@ -227,6 +227,15 @@ function drawLecturas(ref, masa, mtasas, decadas) {
     a.onmouseenter = a.onfocus = () => { if (!fija) marcar(a); };
     a.onmouseleave = a.onblur = () => { if (!fija) marcar(null); };
     a.onclick = () => { fija = fija === a ? null : a; marcar(fija || a); };
+    // En pantallas angostas el gráfico queda lejos de las tarjetas: un botón fija la lectura y lleva al gráfico.
+    if (!a.querySelector('.ver-grafico') && $('c-ref')) {
+      const ing = document.documentElement.lang.startsWith('en');
+      const bt = document.createElement('button');
+      bt.type = 'button'; bt.className = 'ver-grafico';
+      bt.textContent = ing ? 'See these series in the chart ↑' : 'Ver estas series en el gráfico ↑';
+      bt.onclick = (ev) => { ev.stopPropagation(); fija = a; marcar(a); $('c-ref').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      a.append(bt);
+    }
   });
 }
 

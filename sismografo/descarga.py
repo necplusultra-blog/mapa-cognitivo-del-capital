@@ -106,7 +106,9 @@ def descargar_todo(dir_datos, mundo=True):
     for name, url in BEA_FILES.items():
         print('BEA', name); assert _get(url, os.path.join(bea, name)), name
     fred = os.path.join(dir_datos, 'fred'); os.makedirs(fred, exist_ok=True)
-    ids = list(FRED_SERIES) + [f'CES{c}{t}' for c in CES_SUPERSECTORES for t in ('06', '07', '08')]
+    # Las horas semanales de manufactura vienen de AWHMAN (la misma serie del BLS con su identificador propio en FRED):
+    # CES3000000007 ya no existe en FRED (404) y eeuu.py no la usa.
+    ids = list(FRED_SERIES) + [f'CES{c}{t}' for c in CES_SUPERSECTORES for t in ('06', '07', '08') if f'{c}{t}' != '3000000007']
     for s in ids:
         fred_csv(s, fred)
     if mundo:

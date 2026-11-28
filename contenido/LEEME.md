@@ -15,7 +15,8 @@ En unos cinco minutos, GitHub Actions reconstruye y publica el sitio. El avance 
 - `inicio/`: la página principal. Hay un archivo por sección y el número inicial fija el orden. Para reordenar secciones, cambia los números de los nombres.
 - `lectura/`: la página «Primera lectura de los resultados», la interpretación teórica de la medición.
 - `metodologia/`: la página de metodología, también con un archivo por sección.
-- `glosario/`: la pestaña «Glosario» (símbolos, series publicadas y decisiones del multiverso). Las tablas se llenan solas con los datos del mapa; aquí se editan los títulos y los párrafos que las rodean.
+- `glosario/`: la pestaña «Glosario» (símbolos, series publicadas y decisiones de los cálculos). Las tablas se llenan solas con los datos del mapa; aquí se editan los títulos y los párrafos que las rodean.
+- `descargas/`: la página «Descargas» (`site/descargas/index.html`; en inglés, `site/en/downloads.html`). Cada archivo se describe en una línea; un CSV nuevo que nadie describa aparece solo al final, en «Otros resultados».
 - `mapa.yml`: **todos los textos de la pestaña Mapa** (título y bajada de la figura, botones, panel «Cómo leer la figura», leyenda, fichas de los nodos, capa «Símbolos», los pasos del recorrido guiado, los nombres y descripciones de las cinco estaciones del eje, y los títulos, leyendas y rótulos de los paneles A–D dibujados en la figura). En Pages CMS aparece como «Pestaña Mapa (textos)», con un campo por texto. Reglas:
   - Las llaves `{n}`, `{eeuu}`, `{mundo}`, `{fecha}`, `{semilla}`, `{version}`, `{familia}` se reemplazan por cifras o nombres: no las borres.
   - El título de la figura, el párrafo del panel y los textos del recorrido admiten Markdown (`**negrita**`, `*cursiva*`, `` `código` ``).
@@ -48,6 +49,7 @@ Además hay atajos para los elementos que se llenan con datos. No cambies los id
 | `:::como Título` … `:::` | un desplegable de explicación («¿Cómo se calcula?») |
 | `:::como+ Título` … `:::` | lo mismo, abierto por defecto |
 | `[[glosario simbolos]]`, `[[glosario series]]`, `[[glosario decisiones]]` | las tablas de la pestaña Glosario (sólo en `glosario/`) |
+| `[[archivo nombre.csv]]`, `[[descargas resto]]` | en `descargas/`: el enlace a un CSV de resultados con su tamaño; la lista de los CSV que ningún texto menciona |
 | `:::lectura claves \| Título` … `:::` | una tarjeta de lectura teórica (sección «Seis lecturas»); al pasar el cursor se destacan las líneas indicadas en `claves` (separadas por comas; vacío = todas) |
 
 ## Encabezado de cada archivo

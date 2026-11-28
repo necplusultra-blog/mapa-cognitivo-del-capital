@@ -1,0 +1,38 @@
+---
+seccion: "02 Mundo"
+id: mundo
+menu: World
+---
+## World
+
+### Rate of profit with the Penn World Table
+
+- [[archivo mundo_tasas.csv]] Annual series of the world rate of profit, one column per calculation.
+- [[archivo mundo_especificaciones.csv]] The decisions of each world calculation and its breaks.
+- [[archivo paises_tasa_bruta.csv]] Gross rate of profit of selected countries.
+- [[archivo mundo_masa.csv]] World mass of profit, with and without China.
+- [[archivo mundo_peso_capital.csv]] Weight of selected countries in world capital.
+
+### World mass of surplus labour in hours
+
+- [[archivo mundo_horas.csv]] World series: productive workers, gross and net surplus labour, rate of surplus value in hours and weight of China and India (three variants for education and health, with and without China).
+- [[archivo mundo_horas_paises.csv]] The same measurement by country, with the source of each datum.
+- [[archivo mundo_horas_sensibilidad.csv]] How much each assumption weighs: difference from the central estimate.
+- [[archivo mundo_neta_robustez.csv]] Net mass with different estimates of depreciation in China and India.
+- [[archivo mundo_neta_robustez_resumen.csv]] Its summary: change 2000–2018 and since 2018.
+- [[archivo bloque_b_mundo.csv]] What counts as surplus value, on the world scale.
+- [[archivo bloque_b_cuotas_wiod.csv]] Commercial rent and household financial services as a share of value added, by country (WIOD).
+- [[archivo fuerzas_mundo.csv]] Daily minutes of productive, necessary and surplus labour per inhabitant.
+
+### Sources and diagnostics of the world measurement
+
+- [[archivo mundo_horas_ocde_ramas.csv]] Rate of surplus value, employees and hours by country with the OECD accounts by industry.
+- [[archivo mundo_horas_ocde_diagnostico.csv]] Comparison of OECD levels with WIOD levels in 2014.
+- [[archivo mundo_horas_onu_ramas.csv]] Rate of surplus value by country with the UN accounts by industry (Brazil and India).
+- [[archivo mundo_horas_onu_diagnostico.csv]] Comparison of the UN with WIOD.
+- [[archivo mundo_horas_tim_ramas.csv]] Rate of surplus value by country with the OECD TiM database (China, Indonesia, India and Russia).
+- [[archivo mundo_horas_tim_diagnostico.csv]] Comparison of TiM with WIOD.
+- [[archivo mundo_horas_ilo_secciones.csv]] Productive share, hours and wage bill by section with the ILO surveys.
+- [[archivo mundo_horas_parte_publica.csv]] Non-capitalist part of education and health by country.
+- [[archivo mundo_horas_calibracion_depreciacion.csv]] Calibration of each country's depreciation.
+- [[archivo mundo_horas_excluidos.csv]] Countries and years excluded because of negative rates of surplus value.
