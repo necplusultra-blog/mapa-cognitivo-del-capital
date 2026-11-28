@@ -5,7 +5,7 @@ window.MAPA_TEXTOS = {
   "descripcion": "Interactive figure of the project: the set of possible calculations of the rate of profit according to the theoretical decisions of contemporary Marxist literature, for the United States and the world, with their structural breaks and the series published on the site.",
   "saltar": "Skip to panel",
   "antetitulo": "Interactive figure · Cognitive Map of Capital",
-  "titulo": "The set of possible calculations of the rate of profit according to the decisions of contemporary Marxist literature",
+  "titulo": "The set of possible calculations of the rate of profit in the United States and the world according to the different theoretical decisions of contemporary Marxist literature",
   "bajada": "Each calculation combines explicit theoretical decisions; all are published, not one chosen. Hover over or click an element to read it in the panel.",
   "boton_recorrer": "Tour",
   "boton_simbolos": "Symbols",
