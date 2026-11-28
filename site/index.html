@@ -6,7 +6,7 @@
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
 <meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=3f183f32611282211">
+<link rel="stylesheet" href="style.css?v=aef63752611282245">
 <script src="vendor/d3.min.js"></script>
 </head>
 <body>
@@ -651,12 +651,67 @@
 </tbody>
 </table>
 <p class="nota">La estimación del Banco Mundial cubre sólo el trabajo en línea (tareas y servicios a distancia), no el que se hace en un lugar físico, como el transporte o el reparto; el límite superior incluye a quienes lo hacen como actividad secundaria. Según el mismo informe, la demanda de trabajo en línea por plataformas creció un 41 % entre 2016 y el primer trimestre de 2023. El BLS anunció cifras de trabajo por aplicaciones para 2023, todavía no publicadas.</p>
+<h4 id="un-orden-de-magnitud-escenarios-para-el-transporte-y-el-reparto">Un orden de magnitud: escenarios para el transporte y el reparto</h4>
+<p class="llano">Aunque no hay series, sí hay cifras sueltas para los países donde este trabajo más pesa. Con ellas se arman dos escenarios, en trabajadores equivalentes a tiempo completo (ETC), para conductores y repartidores (decisión del autor: el trabajo en línea queda fuera, porque sus cifras son mucho más inciertas y en su mayoría ocasionales). En el escenario bajo trabajan <span id="pl-etc-b">—</span> millones de ETC, que suman <span id="pl-plus-b">—</span> mil millones de horas de plustrabajo, <span id="pl-pct-b">—</span> sobre la masa mundial central; en el alto, <span id="pl-etc-a">—</span> millones de ETC, <span id="pl-plus-a">—</span> mil millones de horas y <span id="pl-pct-a">—</span>. El efecto es pequeño porque la tasa de plusvalor de estas plataformas es baja (<span id="pl-e-b">—</span> a <span id="pl-e-a">—</span>): el conductor o el repartidor trabaja la mayor parte de su jornada para reponer su subsistencia y su vehículo, y la comisión que retiene la plataforma, descontados sus costos, es una parte menor de la tarifa. El sesgo de la medición central es, entonces, hacia abajo pero acotado.</p>
+<table>
+<thead>
+<tr>
+<th>País o región</th>
+<th>ETC, escenario bajo (millones)</th>
+<th>ETC, escenario alto (millones)</th>
+<th>Horas anuales por ETC</th>
+<th>Fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brasil</td>
+<td>0,9</td>
+<td>1,3</td>
+<td>2.350</td>
+<td>IBGE, PNAD Contínua 2022: 1,5 millones trabajan por aplicaciones de servicios; 721 mil conductores y unos 170 mil repartidores en moto por aplicación; 46–48 h semanales</td>
+</tr>
+<tr>
+<td>China</td>
+<td>6,4</td>
+<td>18,6</td>
+<td>2.500</td>
+<td>7,48 millones de conductores con licencia (2024); 7,45 millones de repartidores activos de Meituan, la mitad con menos de 30 días de trabajo al año; 15 millones de repartidores (2024)</td>
+</tr>
+<tr>
+<td>India</td>
+<td>1,0</td>
+<td>3,0</td>
+<td>2.500</td>
+<td>NITI Aayog (2022): 7,7 millones de trabajadores gig en 2020–21, 1,3 millones en el transporte</td>
+</tr>
+<tr>
+<td>EE.UU.</td>
+<td>1,0</td>
+<td>3,5</td>
+<td>2.000</td>
+<td>Encuesta EPOP (NBER): 2,2 % de los ocupados con trabajo de plataforma como empleo principal</td>
+</tr>
+<tr>
+<td>Unión Europea</td>
+<td>0,3</td>
+<td>1,0</td>
+<td>1.800</td>
+<td>Eurostat, piloto 2022: 0,65 % de la población de 15 a 64 años en el último mes; 22,7 % de ellos, más de 30 h al mes</td>
+</tr>
+</tbody>
+</table>
+<p class="fuente">Fuentes: IBGE (2023), PNAD Contínua, módulo de teletrabajo y trabajo por plataformas digitales; Ministerio de Transporte de China y Meituan, citados por Caixin (2025); NITI Aayog (2022); Atkins, Brummet y Johnson (2025), encuesta EPOP (NBER); Eurostat (2023), estadísticas experimentales de empleo en plataformas digitales; Uber, resultados del cuarto trimestre de 2024. Cálculo propio.</p>
+<details class="como">
+<summary>¿Cómo se calculan los escenarios?</summary>
+<p>Plustrabajo de plataforma = Σ<sub>países</sub> ETC × horas anuales × e<sub>p</sub> / (1 + e<sub>p</sub>), con e<sub>p</sub> = plusvalor de la plataforma / ingreso neto del trabajador = (comisión − costos no salariales de la plataforma) / ((1 − comisión) × (1 − costos del vehículo)). Parámetros de Uber (movilidad, cuarto trimestre de 2024): comisión del 30 % de la tarifa; escenario bajo, el plusvalor es su EBITDA ajustado (8 % de las reservas); escenario alto, la comisión menos un 40 % de costos no salariales (18 %). Los costos del vehículo (combustible, desgaste, seguro) son el 35 % del ingreso bruto del conductor. Los ETC convierten personas en tiempo completo según la frecuencia con que trabajan (la mitad de los repartidores de Meituan trabajó menos de 30 días en el año). Sólo entran los países con cifras publicadas; el resto del mundo queda fuera, y parte de los repartidores chinos que trabajan para subcontratistas podría estar ya contada como asalariada, lo que exagera el escenario alto. El resultado se suma a la masa central del último año y figura como fila en «Cuánto pesa cada supuesto» (§ masa mundial en horas). Archivos: <code>plataformas_escenarios.csv</code>, <code>plataformas_parametros.csv</code>.</p>
+</details>
 <details class="como">
 <summary>¿De dónde vienen estos datos y por qué no cambian la medición?</summary>
 <ul>
 <li><strong>Intensidad.</strong> Eurofound, Encuesta Europea de Condiciones de Trabajo (EWCS), olas de 1991, 1995, 2000, 2005, 2010, 2015 y 2024. Las preguntas son: «¿Su trabajo implica trabajar a muy alta velocidad?» y «¿… trabajar con plazos ajustados?», con una escala de frecuencia; los porcentajes son de quienes responden «todo el tiempo», «casi todo el tiempo» o «alrededor de tres cuartos del tiempo», según la fila. La cobertura cambia con la ampliación de la Unión Europea.</li>
 <li><strong>Plataformas.</strong> BLS, Contingent Worker Supplement de la encuesta de población (CPS), mayo de 2017 (preguntas sobre trabajo intermediado electrónicamente, recodificadas por el BLS) y julio de 2023. Banco Mundial (2023), con dos métodos: registro de trabajadores en 545 plataformas (154 millones) y encuestas (hasta 435 millones).</li>
-<li><strong>Por qué no se ajustan las cifras.</strong> Para ajustar la intensidad haría falta convertir respuestas de percepción en horas de trabajo de intensidad normal, y no hay base para hacerlo. Para sumar a los trabajadores de plataformas haría falta su número, sus horas y su ingreso neto por país y año, que no existen como serie. Ambos casos quedan como sesgos declarados, hacia abajo, de la masa y de la tasa de plusvalor en horas.</li>
+<li><strong>Por qué no se ajustan las cifras.</strong> Para ajustar la intensidad haría falta convertir respuestas de percepción en horas de trabajo de intensidad normal, y no hay base para hacerlo. Para sumar a los trabajadores de plataformas haría falta su número, sus horas y su ingreso neto por país y año, que no existen como serie: por eso sólo se calculan los escenarios de arriba, sin cambiar la central. Ambos casos quedan como sesgos declarados, hacia abajo, de la masa y de la tasa de plusvalor en horas.</li>
 </ul>
 </details>
 </section>
@@ -835,10 +890,10 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=3f183f32611282211"></script>
-<script src="explorador.js?v=3f183f32611282211" defer></script>
+<script src="app.js?v=aef63752611282245"></script>
+<script src="explorador.js?v=aef63752611282245" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=3f183f32611282211" defer></script>
-<script src="mapa-cognitivo.js?v=3f183f32611282211" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=aef63752611282245" defer></script>
+<script src="mapa-cognitivo.js?v=aef63752611282245" data-modo="fondo" defer></script>
 </body>
 </html>
