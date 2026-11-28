@@ -185,6 +185,22 @@ def calcular(dir_datos, dir_out):
     A = agregar(P)
     A.to_csv(os.path.join(dir_out, 'mundo_horas.csv'), index=False)
     S = sensibilidad(P, pd.DataFrame(sens_base), share_ees, piv)
+    E_pl = pd.DataFrame()
+    # Plataformas de transporte y reparto (escenarios declarados; decisión del autor, 28 nov. 2026)
+    try:
+        from sismografo import plataformas
+        c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio'); y = int(c.index.max())
+        E, Pp = plataformas.escenarios(float(c.plustrabajo_mmh[y]), float(c.obreros_mill[y])); E_pl = E
+        E.to_csv(os.path.join(dir_out, 'plataformas_escenarios.csv'), index=False)
+        Pp.to_csv(os.path.join(dir_out, 'plataformas_parametros.csv'), index=False)
+        S = pd.concat([S, pd.DataFrame([dict(anio=y, caso=f'Plataformas de transporte y reparto: escenario {r.escenario}',
+                                             plustrabajo_mmh=r.masa_con_plataformas, obreros_mill=r.obreros_con_plataformas,
+                                             diferencia_pct=r.diferencia_pct,
+                                             nota=f'{r.etc_mill:.1f} millones de ETC, e de plataforma {r.e:.2f}; '
+                                                  f'Brasil, China, India, EE.UU. y UE')
+                                        for r in E.itertuples()])], ignore_index=True)
+    except Exception as e:  # noqa: BLE001
+        print('Escenarios de plataformas omitidos:', repr(e))
     A_amp, P_amp = pd.DataFrame(), pd.DataFrame()
     if not X_amp.empty:
         try:
@@ -206,7 +222,7 @@ def calcular(dir_datos, dir_out):
         except Exception as e:  # noqa: BLE001
             print('Agregado del panel ampliado omitido:', repr(e))
     S.to_csv(os.path.join(dir_out, 'mundo_horas_sensibilidad.csv'), index=False)
-    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp)
+    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp, plataformas=E_pl)
 
 
 def _cerrar(P, dir_datos, dir_out):

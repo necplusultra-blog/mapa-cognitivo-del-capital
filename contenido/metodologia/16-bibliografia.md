@@ -60,6 +60,12 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Eurofound (2007). *Fourth European Working Conditions Survey*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
 - Eurofound (2016). *Sixth European Working Conditions Survey: Overview report*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
 - Eurofound (2025). *European Working Conditions Survey 2024: Overview report*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
+- Atkins, R. M. B., Brummet, Q. y Johnson, K. (2025). Understanding the Digital Platform Workforce in the U.S.: Evidence from the Entrepreneurship in the Population Survey. Cambridge (MA): National Bureau of Economic Research. https://www.nber.org/system/files/chapters/c15170/c15170.pdf
+- Caixin (2025). In Depth: Blunting the Insecurity in China’s Gig Economy. *Caixin Global*, 22 de agosto.
+- Eurostat (2023). Employment statistics – digital platform workers. *Statistics Explained* (estadísticas experimentales, piloto de 2022). Luxemburgo: Eurostat.
+- IBGE (2023). *Teletrabalho e trabalho por meio de plataformas digitais 2022*. PNAD Contínua (estadísticas experimentales). Río de Janeiro: Instituto Brasileiro de Geografia e Estatística.
+- NITI Aayog (2022). *India’s Booming Gig and Platform Economy: Perspectives and Recommendations on the Future of Work*. Nueva Delhi: NITI Aayog.
+- Uber Technologies (2025). *Uber Announces Results for Fourth Quarter and Full Year 2024*. San Francisco: Uber Technologies, 5 de febrero.
 - Bai, J. y Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. y Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. y Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.

@@ -20,6 +20,8 @@ menu: World
 - [[archivo mundo_horas_ampliado.csv]] World series of the extended panel (the 42 countries plus the TiM economies outside WIOD).
 - [[archivo mundo_horas_paises_ampliado.csv]] The new economies of the extended panel, by year.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Sources and levels of each new economy (2019).
+- [[archivo plataformas_escenarios.csv]] Low and high scenarios for transport and delivery platform work.
+- [[archivo plataformas_parametros.csv]] Their parameters by country, with the source of each figure.
 - [[archivo mundo_horas_sensibilidad.csv]] How much each assumption weighs: difference from the central estimate.
 - [[archivo mundo_neta_robustez.csv]] Net mass with different estimates of depreciation in China and India.
 - [[archivo mundo_neta_robustez_resumen.csv]] Its summary: change 2000–2018 and since 2018.

@@ -429,6 +429,12 @@ function drawHM(H, Pz, meta) {
   const td = $('t-hmd'); td.replaceChildren();
   const g = (x, f) => (x == null ? '—' : f(x));
   (Pz.diagnostico_ocde || []).forEach((r) => fila(td, [r.pais, g(r.e_wiod_2014, f2), g(r.e_ocde_2014, f2), g(r.N_ocde_sobre_wiod, f2), g(r.H_ocde_sobre_wiod, f2), g(r.r_pwt_2014, f2), g(r.r_ocde_2014, f2), g(r.ultimo_anio_e, String)]));
+  // escenarios de plataformas de transporte y reparto (inicio §10c)
+  (Pz.plataformas || []).forEach((r) => {
+    const k = r.escenario === 'bajo' ? 'b' : 'a';
+    set('pl-etc-' + k, f1(r.etc_mill)); set('pl-e-' + k, f2(r.e)); set('pl-h-' + k, f1(r.horas_mmh));
+    set('pl-plus-' + k, f1(r.plustrabajo_mmh)); set('pl-pct-' + k, '+' + f1(r.diferencia_pct) + PCT);
+  });
   set('hm-kmed', Pz.k_mediana == null ? '—' : f2(Pz.k_mediana));
   set('hm-excl', Pz.excluidos.length ? Pz.excluidos.join(', ') : 'ninguna');
 }

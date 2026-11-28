@@ -77,7 +77,8 @@ def escribir(ee, mu, dir_site):
                                                  fuentes_e=P[(P.anio == ult) & (P.variante == 'educación y salud públicas fuera')].fuente_e.value_counts().to_dict(),
                                                  sensibilidad=json.loads(mu['horas']['S'].round(3).to_json(orient='records')),
                                                  k_mediana=mu['horas'].get('k_mediana'),
-                                                 diagnostico_ocde=json.loads(mu['horas']['diag'].round(3).to_json(orient='records'))))
+                                                 diagnostico_ocde=json.loads(mu['horas']['diag'].round(3).to_json(orient='records')),
+                                                 plataformas=json.loads(mu['horas'].get('plataformas', pd.DataFrame()).round(3).to_json(orient='records'))))
         A2, P2 = mu['horas'].get('A_amp'), mu['horas'].get('P_amp')
         if A2 is not None and not A2.empty and P2 is not None and not P2.empty:
             # panel ampliado (F3e): central frente a central + economías de TiM fuera de WIOD

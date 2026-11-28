@@ -42,8 +42,28 @@ Because the statistics record them as own-account workers, the cognitive map's m
 The World Bank estimate covers only online work (remote tasks and services), not work done in a physical location, such as transport or delivery; the upper bound includes those who do it as a secondary activity. According to the same report, demand for online platform work grew by 41% between 2016 and the first quarter of 2023. The BLS has announced figures on app-based work for 2023, not yet published.
 {: .nota }
 
+#### An order of magnitude: scenarios for transport and delivery
+
+Although there are no series, there are scattered figures for the countries where this work weighs most. With them two scenarios are built, in full-time-equivalent workers (FTE), for drivers and delivery riders (author's decision: online work is left out, because its figures are far more uncertain and mostly occasional). In the low scenario {{pl-etc-b}} million FTE work, adding {{pl-plus-b}} billion hours of surplus labour, {{pl-pct-b}} on the central world mass; in the high scenario, {{pl-etc-a}} million FTE, {{pl-plus-a}} billion hours and {{pl-pct-a}}. The effect is small because the rate of surplus value of these platforms is low ({{pl-e-b}} to {{pl-e-a}}): the driver or rider works most of the working day to replace their subsistence and vehicle, and the commission the platform retains, after its costs, is a minor part of the fare. The bias of the central measurement is, then, downwards but bounded.
+{: .llano }
+
+| Country or region | FTE, low scenario (millions) | FTE, high scenario (millions) | Annual hours per FTE | Source |
+|---|---|---|---|---|
+| Brazil | 0.9 | 1.3 | 2,350 | IBGE, PNAD Contínua 2022: 1.5 million work through service apps; 721 thousand drivers and some 170 thousand motorcycle couriers through apps; 46–48 h a week |
+| China | 6.4 | 18.6 | 2,500 | 7.48 million licensed ride-hailing drivers (2024); 7.45 million active Meituan riders, half with fewer than 30 days of work a year; 15 million delivery workers (2024) |
+| India | 1.0 | 3.0 | 2,500 | NITI Aayog (2022): 7.7 million gig workers in 2020–21, 1.3 million in transport |
+| United States | 1.0 | 3.5 | 2,000 | EPOP survey (NBER): 2.2% of workers with platform work as their main job |
+| European Union | 0.3 | 1.0 | 1,800 | Eurostat, 2022 pilot: 0.65% of the population aged 15 to 64 in the last month; 22.7% of them, more than 30 h a month |
+
+Sources: IBGE (2023), PNAD Contínua, module on telework and work through digital platforms; China's Ministry of Transport and Meituan, cited by Caixin (2025); NITI Aayog (2022); Atkins, Brummet and Johnson (2025), EPOP survey (NBER); Eurostat (2023), experimental statistics on digital platform employment; Uber, fourth-quarter 2024 results. Own calculation.
+{: .fuente }
+
+:::como How are the scenarios calculated?
+Platform surplus labour = Σ<sub>countries</sub> FTE × annual hours × e<sub>p</sub> / (1 + e<sub>p</sub>), with e<sub>p</sub> = surplus value of the platform / net income of the worker = (commission − non-wage costs of the platform) / ((1 − commission) × (1 − vehicle costs)). Uber parameters (mobility, fourth quarter of 2024): a commission of 30% of the fare; low scenario, surplus value is its adjusted EBITDA (8% of gross bookings); high scenario, the commission minus 40% non-wage costs (18%). Vehicle costs (fuel, wear and tear, insurance) are 35% of the driver's gross income. FTE convert persons into full time according to how often they work (half of Meituan's riders worked fewer than 30 days in the year). Only countries with published figures enter; the rest of the world is left out, and some of the Chinese riders who work for subcontractors may already be counted as employees, which exaggerates the high scenario. The result is added to the central mass of the latest year and appears as a row in ‘How much each assumption weighs’ (§ world mass in hours). Files: `plataformas_escenarios.csv`, `plataformas_parametros.csv`.
+:::
+
 :::como Where do these data come from and why do they not change the measurement?
 - **Intensity.** Eurofound, European Working Conditions Survey (EWCS), waves of 1991, 1995, 2000, 2005, 2010, 2015 and 2024. The questions are: ‘Does your job involve working at very high speed?’ and ‘… working to tight deadlines?’, with a frequency scale; the percentages are of those answering ‘all of the time’, ‘almost all of the time’ or ‘around three-quarters of the time’, depending on the row. Coverage changes with the enlargement of the European Union.
 - **Platforms.** BLS, Contingent Worker Supplement to the Current Population Survey (CPS), May 2017 (questions on electronically mediated work, recoded by the BLS) and July 2023. World Bank (2023), with two methods: workers registered on 545 platforms (154 million) and surveys (up to 435 million).
-- **Why the figures are not adjusted.** Adjusting for intensity would require converting perception responses into hours of labour of normal intensity, and there is no basis for doing so. Adding platform workers would require their number, their hours and their net income by country and year, which do not exist as a series. Both cases remain as declared downward biases of the mass and of the rate of surplus value in hours.
+- **Why the figures are not adjusted.** Adjusting for intensity would require converting perception responses into hours of labour of normal intensity, and there is no basis for doing so. Adding platform workers would require their number, their hours and their net income by country and year, which do not exist as a series: that is why only the scenarios above are calculated, without changing the central estimate. Both cases remain as declared downward biases of the mass and of the rate of surplus value in hours.
 :::
