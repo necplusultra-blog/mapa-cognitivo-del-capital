@@ -24,6 +24,7 @@ VARIANTES = (('educación y salud productivas', True), ('educación y salud fuer
 # Variante central (decisión del autor): sólo la parte capitalista de educación y salud es productiva; la pública y la
 # sin fines de lucro quedan fuera (publico.py). Se obtiene combinando las dos variantes anteriores.
 CENTRAL = 'educación y salud públicas fuera'
+_E_IND_SIN_TIM = None   # e de India sin TiM (para la sensibilidad); la llena calcular()
 HORAS_CHINA = 46 * 50   # horas anuales por asalariado (supuesto explícito: 46 h semanales, 50 semanas)
 CACHE_ILO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'datos_cache', 'ilo_chn_asalariados.csv')
 
@@ -151,8 +152,10 @@ def calcular(dir_datos, dir_out):
             if not RT.empty:
                 X, diag_tim = combinar_un(P, X, RT, etiqueta='OCDE TiM por rama')
                 X = combinar_tim_obreros(P, X, RT)
-            # Indonesia y Rusia: TiM con el ingreso de los no asalariados imputado (OIT por sección); India, sólo sensibilidad
+            # India (desde 2020), Indonesia y Rusia: TiM con el ingreso de los no asalariados imputado (OIT por sección).
+            # Se guarda la e de India sin TiM (ONU + extensión agregada) para el cuadro de sensibilidad.
             RA = tim_ramas.calcular_asalariados(VARIANTES)
+            X_sin_ind = X.copy()
             if not RA.empty:
                 X, diag_a = combinar_un(P, X, RA, etiqueta='OCDE TiM por rama')
                 RT = pd.concat([RT, RA], ignore_index=True); diag_tim = pd.concat([diag_tim, diag_a], ignore_index=True)
@@ -162,6 +165,12 @@ def calcular(dir_datos, dir_out):
         except Exception as e:  # noqa: BLE001
             print('Medición TiM por rama omitida:', repr(e))
         try:
+            global _E_IND_SIN_TIM
+            try:   # India sin TiM: la misma cadena (incluida la corrección de la OIT) sin la medición TiM de India
+                Xs, _ = combinar_ilo(P, X_sin_ind, piv)
+                _E_IND_SIN_TIM = Xs[Xs.pais == 'IND'].set_index(['variante', 'anio']).e.copy()
+            except Exception:  # noqa: BLE001
+                _E_IND_SIN_TIM = None
             X, diag_ilo = combinar_ilo(P, X, piv)
             diag_ilo.to_csv(os.path.join(dir_out, 'mundo_horas_ilo_secciones.csv'), index=False)
         except Exception as e:  # noqa: BLE001
@@ -291,22 +300,18 @@ def sensibilidad(P, SB, share_ees, piv):
                 gc = g[g.pais == c].iloc[0]
                 nuevo += gc.plustrabajo_mill_h * (pt_s / pt_b - 1); obreros += gc.obreros_mill * (sb.obreros_mill / b.obreros_mill - 1)
             fila(caso, nuevo, obreros, 'Contraste: excluye la agricultura de ambos países, que según el criterio adoptado es productiva cuando su salario es capital')
-        # India con TiM por rama desde 2020 (sensibilidad, no central): factor sobre e desde el último año de TiM
+        # India sin TiM (medición anterior: ONU hasta 2020 y extensión agregada después), como sensibilidad
         try:
-            from sismografo import tim_ramas
-            RI = tim_ramas.calcular_asalariados(VARIANTES, paises=('IND',))
-            RI = RI[RI.variante == VARIANTES[1][0]].set_index('anio').e if not RI.empty else pd.Series(dtype=float)   # la razón de TiM no depende mucho de la variante
-            if y > base_wiod and len(RI) > 1 and not ind.empty:
-                a0, a1 = int(RI.index.min()), int(RI.index.max())
-                ec = P[(P.variante == vc) & (P.pais == 'IND')].set_index('anio').e
-                if a0 in ec.index and a1 in ec.index and y >= a1:
-                    k_e = ec[a0] * RI[a1] / RI[a0] / ec[a1]
-                    e_y = float(ind.e.iloc[0]); e_alt = e_y * k_e
-                    pt = float(ind.plustrabajo_mill_h.sum())
-                    fila(f'India: e por rama con TiM desde {a0}', tot + pt * ((e_alt / (1 + e_alt)) / (e_y / (1 + e_y)) - 1), g.obreros_mill.sum(),
-                         f'variación de e por rama de TiM {a0}–{a1} (ingreso de los cuentapropistas imputado con el salario medio de los asalariados de cada sección); e de India × {k_e:.2f}')
+            v1 = VARIANTES[1][0]
+            if y > base_wiod and _E_IND_SIN_TIM is not None and not ind.empty and (v1, y) in _E_IND_SIN_TIM.index:
+                e_con = float(P[(P.variante == v1) & (P.pais == 'IND') & (P.anio == y)].e.iloc[0])
+                k_e = float(_E_IND_SIN_TIM[(v1, y)]) / e_con
+                e_y = float(ind.e.iloc[0]); e_alt = e_y * k_e
+                pt = float(ind.plustrabajo_mill_h.sum())
+                fila('India: sin TiM (ONU hasta 2020 y extensión agregada)', tot + pt * ((e_alt / (1 + e_alt)) / (e_y / (1 + e_y)) - 1), g.obreros_mill.sum(),
+                     f'medición anterior al 28 de noviembre de 2026: e de India × {k_e:.2f}')
         except Exception as e_:  # noqa: BLE001
-            print('Sensibilidad India TiM omitida:', repr(e_))
+            print('Sensibilidad India sin TiM omitida:', repr(e_))
         sb = SB[(SB.variante == var) & (SB.caso == 'China: método anterior')]
         if not sb.empty and not chn.empty:
             sb = sb.iloc[0]; b = P[(P.variante == var) & (P.pais == 'CHN') & (P.anio == base_wiod)].iloc[0]
