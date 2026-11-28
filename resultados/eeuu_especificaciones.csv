@@ -292,7 +292,7 @@ B|c|cc|neta|ppi-incl|K-todo|noutil|den-KV,empresarial: plusvalor ampliado (corre
 B|c|cc|neta|ppi-incl|K-todo|util,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,neta,incl,False,True,todo,K,"[1981, 2005]"
 B|c|cc|neta|ppi-incl|K-todo|util|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,neta,incl,False,True,todo,K+V,[2001]
 B|c|cc|neta|ppi-incl|K-prod|noutil,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,neta,incl,False,False,prod,K,"[1984, 1998, 2008]"
-B|c|cc|neta|ppi-incl|K-prod|noutil|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,neta,incl,False,False,prod,K+V,"[1983, 1993, 2008]"
+B|c|cc|neta|ppi-incl|K-prod|noutil|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,neta,incl,False,False,prod,K+V,"[1984, 1995, 2008]"
 B|c|cc|neta|ppi-incl|K-prod|util,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,neta,incl,False,True,prod,K,"[1982, 2005]"
 B|c|cc|neta|ppi-incl|K-prod|util|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,neta,incl,False,True,prod,K+V,"[1982, 2001, 2009, 2017]"
 B|c|cc|neta|ppi-excl|K-todo|noutil,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,neta,excl,False,False,todo,K,"[1983, 1997, 2008]"
@@ -307,7 +307,7 @@ B|c|cc|bruta|ppi-incl|K-todo|noutil,empresarial: plusvalor ampliado (corrección
 B|c|cc|bruta|ppi-incl|K-todo|noutil|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,incl,False,False,todo,K+V,"[1984, 1997, 2008]"
 B|c|cc|bruta|ppi-incl|K-todo|util,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,incl,False,True,todo,K,"[1982, 2001, 2009]"
 B|c|cc|bruta|ppi-incl|K-todo|util|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,incl,False,True,todo,K+V,[2001]
-B|c|cc|bruta|ppi-incl|K-prod|noutil,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,incl,False,False,prod,K,"[1984, 1999, 2008]"
+B|c|cc|bruta|ppi-incl|K-prod|noutil,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,incl,False,False,prod,K,"[1984, 1998, 2008]"
 B|c|cc|bruta|ppi-incl|K-prod|noutil|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,incl,False,False,prod,K+V,"[1983, 1994, 2008]"
 B|c|cc|bruta|ppi-incl|K-prod|util,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,incl,False,True,prod,K,"[1982, 2001, 2009, 2017]"
 B|c|cc|bruta|ppi-incl|K-prod|util|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,incl,False,True,prod,K+V,"[1982, 2001, 2009, 2017]"
@@ -321,7 +321,7 @@ B|c|cc|bruta|ppi-excl|K-prod|util,empresarial: plusvalor ampliado (corrección i
 B|c|cc|bruta|ppi-excl|K-prod|util|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,cc,bruta,excl,False,True,prod,K+V,"[1982, 2001, 2009, 2017]"
 B|c|hc|neta|ppi-incl|K-todo|noutil,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,hc,neta,incl,False,False,todo,K,"[1980, 2000, 2008, 2018]"
 B|c|hc|neta|ppi-incl|K-todo|noutil|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,hc,neta,incl,False,False,todo,K+V,"[1980, 2000, 2008, 2018]"
-B|c|hc|neta|ppi-incl|K-todo|util,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,hc,neta,incl,False,True,todo,K,"[1984, 2001, 2010, 2018]"
+B|c|hc|neta|ppi-incl|K-todo|util,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,hc,neta,incl,False,True,todo,K,"[1984, 2003, 2018]"
 B|c|hc|neta|ppi-incl|K-todo|util|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,hc,neta,incl,False,True,todo,K+V,"[1984, 2001, 2009, 2018]"
 B|c|hc|neta|ppi-incl|K-prod|noutil,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,hc,neta,incl,False,False,prod,K,"[1980, 2000, 2008, 2018]"
 B|c|hc|neta|ppi-incl|K-prod|noutil|den-KV,empresarial: plusvalor ampliado (corrección intra-rama),empresarial,plusvalor ampliado,c,hc,neta,incl,False,False,prod,K+V,"[1980, 2000, 2008, 2018]"

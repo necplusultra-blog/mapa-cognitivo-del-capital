@@ -6,7 +6,7 @@
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
 <meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=323295b2611282043">
+<link rel="stylesheet" href="style.css?v=3f183f32611282211">
 <script src="vendor/d3.min.js"></script>
 </head>
 <body>
@@ -382,6 +382,34 @@
 <p>Sólo cambia la proporción depreciación/PIB de China e India; los demás países quedan como en la central. <strong>Central:</strong> Penn World Table, δ·K/Y. <strong>PWT × 0,8 y × 1,2:</strong> tasa de depreciación un 20 % menor o mayor. <strong>Banco Mundial:</strong> consumo de capital fijo en % del ingreso nacional bruto (NY.ADJ.DKAP.GN.ZS), con el último dato mantenido en los años siguientes. <strong>Mediana:</strong> la mediana de la depreciación/PIB de los demás países medidos ese año. <strong>Constante desde 2018:</strong> la proporción de 2018 congelada, para aislar el efecto de su aumento posterior. En todos los casos, r = k · depreciación/PIB × valor agregado de mercado / v, con la misma calibración k de la central (y, en India 2015–2020, la variación medida por la ONU); e<sub>neta</sub> = e − r; masa neta = horas × e<sub>neta</sub> / (1 + e<sub>neta</sub>), como en la central. Resultado: <code>mundo_neta_robustez.csv</code>.</p>
 </details>
 </div>
+<div hidden id="amp-bloque">
+<h3 id="y-con-mas-paises-panel-ampliado-con-las-economias-de-la-base-tim-de-la-ocde">¿Y con más países? Panel ampliado con las economías de la base TiM de la OCDE</h3>
+<p class="llano">Los 42 países de la medición central son los de WIOD, que reúnen la mayor parte de la producción mundial pero dejan fuera a buena parte del Sur global. La base TiM de la OCDE permite medir con el mismo criterio por ramas otras <span id="amp-n">—</span> economías, entre ellas Pakistán, Bangladés, Filipinas, Egipto, Vietnam, Marruecos, Tailandia, Malasia, Argentina, Sudáfrica y Colombia. Con ellas (<span id="amp-total">—</span> economías en total), en <span class="amp-fin">—</span> hay <span id="amp-obr">—</span> millones más de asalariados productivos y la masa bruta de plustrabajo llega a <span id="amp-masa">—</span> mil millones de horas (<span id="amp-dif">—</span> respecto de la central). La forma de la serie no cambia: la masa bruta crece <span id="amp-b">—</span> entre 2000 y <span class="amp-fin">—</span> (central: <span id="amp-b0">—</span>); la neta crece <span id="amp-n18">—</span> entre 2000 y 2018 (central: <span id="amp-n18c">—</span>) y <span id="amp-nf">—</span> desde 2018 (central: <span id="amp-nfc">—</span>). El panel ampliado se publica aparte de la central porque la tasa de plusvalor de estas economías no se ancla en un nivel de WIOD y depende de imputar el ingreso de los trabajadores por cuenta propia.</p>
+<div class="legend" id="l-amp"></div>
+<figure class="placa">
+<div class="chart short" id="c-amp"></div>
+</figure>
+<p class="fuente">Fuentes: OCDE, TiM 2025 (ocupados, remuneración de los asalariados y valor agregado por rama, 2000–2022); OIT (ILOSTAT): asalariados y ocupados por sección, horas semanales, participación del trabajo y asalariados modelados; Penn World Table 11.0: depreciación. Para los 42 países de la central, las fuentes del gráfico anterior. Cálculo propio.</p>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Economía</th>
+<th>Asalariados productivos (millones)</th>
+<th>e</th>
+<th>e neta</th>
+<th>Plustrabajo (mil millones de h)</th>
+<th>Fuente de los asalariados</th>
+</tr>
+</thead>
+<tbody id="t-amp"></tbody>
+</table>
+</div>
+<details class="como">
+<summary>¿Cómo se calcula el panel ampliado?</summary>
+<p>Para cada economía de TiM que no está en WIOD, cada año y cada sección CIIU rev. 4: la proporción de asalariados s<sub>j</sub> sale de las encuestas de fuerza de trabajo de la OIT (una sola fuente por país, interpolada entre años); sin datos por sección, la proporción total modelada de la OIT. Los ocupados por sección son los de TiM o, si TiM no los trae, la estructura por sección de la OIT por la ocupación total modelada. El ingreso de los no asalariados se imputa con el salario medio de los asalariados de su sección, cp<sub>j</sub> = remuneración<sub>j</sub> × (1 − s<sub>j</sub>) / s<sub>j</sub>, con tope en el valor agregado de la sección (en Vietnam, cuya remuneración en TiM ya incluye ese ingreso, se separa con s<sub>j</sub>). Con el mismo criterio de ramas que la central: v = Σ<sub>productivas</sub> remuneración; pv = Σ<sub>mercado</sub> valor agregado − cp − v; N = Σ<sub>productivas</sub> ocupados × s<sub>j</sub>; H = N × horas semanales por ocupado de la OIT × 52. Educación y salud por su parte capitalista, bloque B con la mediana de los países de WIOD, depreciación de la PWT. Entran las economías con al menos 15 años válidos de TiM entre 2000 y 2022 (quedan fuera Arabia Saudita y Hong Kong); los años con e fuera de rango se interpolan dentro de cada país, para que la suma no salte. Después de 2022, extensión como en la central (participación del trabajo, asalariados modelados y horas de la OIT). Límite principal: donde el trabajo por cuenta propia es masivo y de bajos ingresos, imputarle el salario medio de los asalariados sobrestima su ingreso y subestima e, como en India. Resultados: <code>mundo_horas_ampliado.csv</code>, <code>mundo_horas_paises_ampliado.csv</code>.</p>
+</details>
+</div>
 <h3 id="tasa-de-plusvalor-mundial-en-horas-plustrabajo-trabajo-necesario">Tasa de plusvalor mundial en horas: plustrabajo / trabajo necesario</h3>
 <p class="llano">Cuántas horas trabaja para el capital un asalariado productivo del mundo por cada hora que trabaja para reponer su salario. Es casi igual al comienzo y al final del periodo (sube hasta 2007 y baja hasta 2012): en promedio, el capital mundial no ha elevado el grado de explotación en este siglo. La masa crece porque hay más asalariados, no porque cada uno trabaje más para el capital. La versión neta baja, porque cada hora de trabajo pone en movimiento más capital fijo que hay que reponer.</p>
 <div class="legend" id="l-hme"></div>
@@ -413,7 +441,7 @@
 </details>
 <h3 id="los-mayores-nucleos-de-plustrabajo">Los mayores núcleos de plustrabajo, <span class="hm-fin">—</span></h3>
 <p class="llano">Los países donde se produce más plustrabajo. China e India suman casi dos tercios del total.</p>
-<div class="tablewrap"><table><thead><tr><th>País</th><th>Asalariados productivos (millones)</th><th>e bruta</th><th>e neta</th><th>Plustrabajo bruto (miles de millones de horas)</th><th>% del total</th><th>Fuente de e</th></tr></thead><tbody id="t-hm"></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>País</th><th>Asalariados productivos (millones)</th><th>e bruta</th><th>e neta</th><th>Plustrabajo bruto (miles de millones de horas)</th><th>% del total</th><th>Fuente de los asalariados</th></tr></thead><tbody id="t-hm"></tbody></table></div>
 
 <h3 id="cuanto-pesa-cada-supuesto-estimacion-central-con-china">Cuánto pesa cada supuesto (estimación central, con China)</h3>
 <p class="nota">Cada fila cambia un solo supuesto respecto de la estimación central. Las filas marcadas como contraste no son lecturas alternativas del criterio adoptado: muestran cuánto pesan en la masa mundial los jornaleros eventuales de India y la agricultura asalariada de India y China.</p>
@@ -807,10 +835,10 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=323295b2611282043"></script>
-<script src="explorador.js?v=323295b2611282043" defer></script>
+<script src="app.js?v=3f183f32611282211"></script>
+<script src="explorador.js?v=3f183f32611282211" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=323295b2611282043" defer></script>
-<script src="mapa-cognitivo.js?v=323295b2611282043" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=3f183f32611282211" defer></script>
+<script src="mapa-cognitivo.js?v=3f183f32611282211" data-modo="fondo" defer></script>
 </body>
 </html>
