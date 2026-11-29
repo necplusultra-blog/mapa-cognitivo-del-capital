@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metodología — Mapa cognitivo del capital</title>
 <link rel="alternate" hreflang="en" href="en/methodology.html">
-<link rel="stylesheet" href="style.css?v=d31b2022611290154">
+<link rel="stylesheet" href="style.css?v=9c33b8f2611290230">
 </head>
 <body class="doc">
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -85,7 +85,7 @@
 <div class="f">masa salarial = empleo × salario por hora × horas semanales × 52</div>
 
 <p>La suma de esas masas salariales se escala por la razón remuneración/salarios del sector empresarial, para incluir las prestaciones. La manufactura usa la serie de horas <code>AWHMAN</code>. La agricultura queda fuera, porque la CES no la cubre.</p>
-<p>Tres supersectores se depuran para acercar el criterio intra-rama al criterio por ramas y al numerador, que es el valor agregado del sector empresarial (sin gobierno ni instituciones sin fines de lucro): de los servicios profesionales y empresariales se restan los servicios jurídicos (5411), contables (5412) y de publicidad (5418); de la educación y la salud privadas, la parte empleada por instituciones sin fines de lucro (70 % del empleo en educación, 43 % en salud, 40 % en asistencia social, calculados sobre el empleo total de cada supersector; datos de 2022 de BLS, 2024b, y Newhouse y Abramson, 2024); de otros servicios, la parte sin fines de lucro de las organizaciones religiosas, civiles y similares (60 %). Las proporciones sin fines de lucro se mantienen constantes (el BLS indica que casi no cambian entre 2007 y 2022); antes de 1990 se usa la estructura de 1990. La serie de la publicidad (5418) no está en FRED: se toma de la API pública del BLS, desde 1990, y se guarda una copia; si la API no responde y no hay copia, la publicidad queda dentro. Límite: el empleo total de cada industria se usa como aproximación del empleo de los obreros de producción. Los dos criterios no coinciden del todo: la depuración intra-rama resta también los servicios contables, que el criterio por ramas no puede separar del resto de los servicios profesionales, y no cubre la agricultura, que en el criterio por ramas es productiva. Por eso la diferencia entre V<sub>b</sub> y V<sub>c</sub> que la página principal muestra como «supervisión» incluye también la agricultura (cerca del 1 % de V<sub>b</sub>), los contables y diferencias de cobertura.</p>
+<p>Tres supersectores se depuran para acercar el criterio intra-rama al criterio por ramas y al numerador, que es el valor agregado del sector empresarial (sin gobierno ni instituciones sin fines de lucro): de los servicios profesionales y empresariales se restan los servicios jurídicos (5411), contables (5412) y de publicidad (5418); de la educación y la salud privadas, la parte empleada por instituciones sin fines de lucro (70 % del empleo en educación, 43 % en salud, 40 % en asistencia social, calculados sobre el empleo total de cada supersector; datos de 2022 de BLS, 2024b, y Newhouse y Abramson, 2024); de otros servicios, la parte sin fines de lucro de las organizaciones religiosas, civiles y similares (60 %). Las proporciones sin fines de lucro se mantienen constantes (el BLS indica que casi no cambian entre 2007 y 2022); antes de 1990 se usa la estructura de 1990. La serie de la publicidad (5418) no está en FRED: se toma de la API pública del BLS, desde 1990, y se guarda una copia (la API sin clave entrega tramos de diez años con un cupo diario: los años que aún falten se interpolan); si la API no responde y no hay copia, la publicidad queda dentro. Límite: el empleo total de cada industria se usa como aproximación del empleo de los obreros de producción. Los dos criterios no coinciden del todo: la depuración intra-rama resta también los servicios contables, que el criterio por ramas no puede separar del resto de los servicios profesionales, y no cubre la agricultura, que en el criterio por ramas es productiva. Por eso la diferencia entre V<sub>b</sub> y V<sub>c</sub> que la página principal muestra como «supervisión» incluye también la agricultura (cerca del 1 % de V<sub>b</sub>), los contables y diferencias de cobertura.</p>
 <p>Supersectores productivos: minería y explotación forestal, construcción, manufactura, transporte y almacenamiento, electricidad, gas y agua, información, servicios profesionales y empresariales, educación y salud privadas, ocio y hospitalidad, otros servicios. Improductivos: comercio mayorista, comercio minorista, actividades financieras.</p>
 <p><strong>Variante a.</strong> Todo el trabajo asalariado del sector empresarial es productivo. Sirve como comparación con las medidas convencionales.</p>
 </section>
@@ -596,7 +596,7 @@ fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) =>
 });
 </script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=d31b2022611290154" defer></script>
-<script src="mapa-cognitivo.js?v=d31b2022611290154" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=9c33b8f2611290230" defer></script>
+<script src="mapa-cognitivo.js?v=9c33b8f2611290230" data-modo="fondo" defer></script>
 </body>
 </html>
