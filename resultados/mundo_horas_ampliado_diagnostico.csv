@@ -1,36 +1,36 @@
-pais,e_2019,obreros_mill_2019,horas_semana,fuente_s,fuente_n,fuente_horas,cp_v
-AGO,3.19,1.1,41.6,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,1.05
-ARE,3.12,3.24,52.4,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.07
-ARG,2.4,6.74,36.8,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.72
-BGD,1.96,19.14,46.6,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,1.39
-BLR,1.33,2.67,39.2,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.07
-BRN,5.37,0.09,46.9,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.14
-CHL,1.99,3.26,40.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.67
-CIV,8.0,1.38,42.6,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,4.57
-CMR,2.38,1.5,42.7,OIT por sección,OIT (estructura por sección × ocupación modelada),mediana de las economías nuevas,2.57
-COD,0.23,4.14,33.5,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,1.04
-COL,1.91,5.68,43.4,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.35
-CRI,2.04,0.71,41.5,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.86
-EGY,5.41,11.85,46.5,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.52
-ISL,0.96,0.09,38.4,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.24
-ISR,1.43,1.66,38.7,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.27
-JOR,3.02,0.93,48.4,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.33
-KAZ,2.99,3.42,38.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.6
-KHM,0.96,3.51,46.5,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.83
-LAO,3.48,0.32,41.5,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,3.03
-MAR,3.48,10.44,44.2,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.67
-MMR,0.51,6.63,45.8,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.73
-MYS,3.62,6.8,45.1,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.54
-NGA,0.97,4.94,38.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,2.67
-NZL,2.02,1.13,33.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.33
-PAK,1.62,19.49,46.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,2.26
-PER,2.83,4.51,39.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.43
-PHL,2.51,16.63,42.1,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.13
-SEN,3.05,1.0,45.4,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,2.28
-SGP,3.12,1.9,44.7,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.29
-STP,0.97,0.01,42.7,OIT por sección,OIT (estructura por sección × ocupación modelada),mediana de las economías nuevas,1.38
-THA,2.85,11.59,42.7,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.26
-TUN,1.73,1.63,44.3,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.5
-UKR,1.96,6.31,39.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.31
-VNM,1.36,18.5,40.3,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.65
-ZAF,1.95,7.37,42.9,OIT modelada (total),TiM (ocupados) × OIT (asalariados),OIT,0.29
+pais,e_2019,obreros_mill_2019,horas_semana,fuente_s,fuente_n,fuente_horas,cp_v,ingreso_completo
+AGO,3.19,1.1,41.6,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,1.05,False
+ARE,3.12,3.24,52.4,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.07,False
+ARG,2.4,6.74,36.8,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.72,False
+BGD,1.96,19.14,46.6,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,1.39,False
+BLR,1.45,2.67,39.2,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.06,True
+BRN,5.37,0.09,46.9,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.14,False
+CHL,1.99,3.26,40.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.67,False
+CIV,8.0,1.38,42.6,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,4.57,False
+CMR,2.38,1.5,42.7,OIT por sección,OIT (estructura por sección × ocupación modelada),mediana de las economías nuevas,2.57,False
+COD,4.34,4.14,33.5,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,2.68,True
+COL,1.91,5.68,43.4,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.35,False
+CRI,2.04,0.71,41.5,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.86,False
+EGY,5.41,11.85,46.5,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.52,False
+ISL,0.96,0.09,38.4,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.24,False
+ISR,1.43,1.66,38.7,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.27,False
+JOR,3.02,0.93,48.4,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.33,False
+KAZ,2.99,3.42,38.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.6,False
+KHM,0.96,3.51,46.5,OIT por sección,OIT (estructura por sección × ocupación modelada),OIT,0.83,False
+LAO,3.48,0.32,41.5,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,3.03,False
+MAR,3.48,10.44,44.2,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.67,False
+MMR,0.51,6.63,45.8,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.73,False
+MYS,3.62,6.8,45.1,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.54,False
+NGA,0.97,4.94,38.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,2.67,False
+NZL,2.02,1.13,33.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.33,False
+PAK,1.62,19.49,46.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,2.26,False
+PER,2.83,4.51,39.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.43,False
+PHL,2.51,16.63,42.1,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.13,False
+SEN,3.05,1.0,45.4,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,2.28,False
+SGP,3.12,1.9,44.7,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.29,False
+STP,3.86,0.01,42.7,OIT por sección,OIT (estructura por sección × ocupación modelada),mediana de las economías nuevas,1.31,True
+THA,2.85,11.59,42.7,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,1.26,False
+TUN,1.73,1.63,44.3,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.5,False
+UKR,1.96,6.31,39.0,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.31,False
+VNM,1.36,18.5,40.3,OIT por sección,TiM (ocupados) × OIT (asalariados),OIT,0.65,True
+ZAF,1.95,7.37,42.9,OIT modelada (total),TiM (ocupados) × OIT (asalariados),OIT,0.29,False
