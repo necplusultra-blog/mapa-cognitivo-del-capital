@@ -73,17 +73,17 @@ BLS_SERIES = ['CES6054180001']   # publicidad, relaciones públicas y afines (54
 
 
 def bls_csv(serie, dest_dir, desde=1990):
-    """Serie mensual de la API pública del BLS (v2, sin clave: tramos de 20 años), escrita con el mismo formato que
+    """Serie mensual de la API pública del BLS (v2, sin clave: tramos de 10 años), escrita con el mismo formato que
     las de FRED (fecha, valor). Si la API no responde o rechaza el pedido (cupo diario), se usa la copia guardada en
     datos_cache/bls; si tampoco hay copia, la serie falta y el código sigue sin ella."""
     import json, urllib.request, datetime
     cache = os.path.join(os.path.dirname(CACHE_PWT), 'bls', serie + '.csv')
     dest = os.path.join(dest_dir, serie + '.csv')
     filas = []
-    try:
-        hoy = datetime.date.today().year
-        for a0 in range(desde, hoy + 1, 20):
-            cuerpo = json.dumps({'seriesid': [serie], 'startyear': str(a0), 'endyear': str(min(a0 + 19, hoy))}).encode()
+    hoy = datetime.date.today().year
+    for a0 in range(desde, hoy + 1, 10):
+        try:
+            cuerpo = json.dumps({'seriesid': [serie], 'startyear': str(a0), 'endyear': str(min(a0 + 9, hoy))}).encode()
             req = urllib.request.Request('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=cuerpo,
                                          headers={'Content-type': 'application/json'})
             r = json.load(urllib.request.urlopen(req, timeout=60))
@@ -91,10 +91,13 @@ def bls_csv(serie, dest_dir, desde=1990):
             for x in r['Results']['series'][0]['data']:
                 if x['period'].startswith('M') and x['period'] != 'M13':
                     filas.append((f"{x['year']}-{x['period'][1:]}-01", x['value']))
-    except Exception as e:  # noqa: BLE001
-        print(f'BLS {serie}: {e!r}'[:200]); filas = []
+        except Exception as e:  # noqa: BLE001  (cupo diario u otro rechazo: se conserva lo ya bajado)
+            print(f'BLS {serie} {a0}: {e!r}'[:200]); break
     if filas:
         d = pd.DataFrame(sorted(set(filas)), columns=['observation_date', serie])
+        if os.path.exists(cache):  # lo nuevo se suma a la copia guardada: una respuesta parcial no borra meses ya bajados
+            v = pd.read_csv(cache, dtype=str)
+            d = pd.concat([v[~v.observation_date.isin(d.observation_date)], d.astype(str)]).sort_values('observation_date')
         os.makedirs(os.path.dirname(cache), exist_ok=True)
         d.to_csv(cache, index=False); d.to_csv(dest, index=False); return True
     if os.path.exists(cache):

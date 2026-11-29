@@ -116,8 +116,9 @@ def fraccion_capitalista(D, code):
         if code == '60000000':
             u = f('CES6054110001') + f('CES6054120001')
             pub = os.path.join(D.dir_fred, 'CES6054180001.csv')       # publicidad (API del BLS; puede faltar)
-            if os.path.exists(pub): u = u + f('CES6054180001').reindex(u.index)
             r = 1 - u / f('USPBS')
+            if os.path.exists(pub):  # su peso se interpola en los años que falten y se prolonga en los extremos
+                r = r - (f('CES6054180001') / f('USPBS')).interpolate(limit_area='inside').bfill().ffill()
         elif code == '65000000':
             salud = f('CES6562000001') - f('CES6562400001')
             r = 1 - (ONG_EDU * f('CES6561000001') + ONG_SALUD * salud + ONG_ASIST * f('CES6562400001')) / f('USEHS')
