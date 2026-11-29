@@ -18,9 +18,11 @@ Para cada economía c, año y, sección CIIU rev. 4 j:
   N               Σ_productivas ocupados_j · s_j · peso productivo_j
   H               N × horas semanales por ocupado (OIT, HOW_TEMP) × 52; sin dato, la mediana de las demás economías
 Mismo criterio de ramas que tim_ramas.py (circulación G, K y la parte improductiva de M; fuera L, O, T; P y Q en dos
-variantes). Vietnam registra en TiM el ingreso del trabajo completo (también el de los cuentapropistas, como China):
-v = Σ_productivas LABR_j · s_j · peso y cp_j = LABR_j · (1 − s_j).
-Depreciación: PWT (δ·K/Y), como en la central. Después de 2022 se extiende como la central: e con la participación del
+variantes). Donde la remuneración de TiM ya incluye el ingreso de los cuentapropistas (remuneración / VA mayor que la participación
+del trabajo de la OIT: Vietnam, Congo RD, Santo Tomé), v = Σ_productivas LABR_j · s_j · peso y cp_j = LABR_j · (1 − s_j).
+Depreciación: PWT (δ·K/Y) atribuida a la producción capitalista en proporción a su valor agregado: r = (δK/Y) · (1 + e).
+Tope: ninguna economía nueva puede tener una e mayor que la máxima de los 42 países medidos ese año (se aplica en
+horas_mundo, donde se conoce la central). Después de 2022 se extiende como la central: e con la participación del
 trabajo de la OIT, N con los asalariados modelados de la OIT y las horas con la OIT.
 
 Advertencia (igual que en India): donde el trabajo por cuenta propia es masivo y de bajos ingresos, imputarle el
@@ -41,7 +43,17 @@ CIRC, FUERA, PUB = tim_ramas.CIRC, tim_ramas.FUERA, tim_ramas.PUB
 NUEVOS = ['AGO', 'ARE', 'ARG', 'BGD', 'BLR', 'BRN', 'CHL', 'CIV', 'CMR', 'COD', 'COL', 'CRI', 'EGY', 'HKG', 'ISL', 'ISR',
           'JOR', 'KAZ', 'KHM', 'LAO', 'MAR', 'MMR', 'MYS', 'NGA', 'NZL', 'PAK', 'PER', 'PHL', 'SAU', 'SEN', 'SGP', 'STP',
           'THA', 'TUN', 'UKR', 'VNM', 'ZAF']
-INGRESO_COMPLETO = {'VNM'}   # TiM incluye el ingreso laboral de los cuentapropistas
+# Economías cuya remuneración en TiM ya incluye el ingreso laboral de los cuentapropistas: se detectan porque la
+# remuneración / valor agregado supera la participación total del trabajo que estima la OIT (que imputa ese ingreso).
+# Con los datos de 2026 son Vietnam, Congo (RD) y Santo Tomé y Príncipe.
+def _ingreso_completo(c, g_tot):
+    ls = _ilo(c, 'LAP_2GDP_NOC_RT_A', DIR_ILO)
+    if ls.empty or g_tot.empty: return False
+    a = g_tot[(g_tot.anio >= 2010) & (g_tot.VA_musd > 0)]
+    if a.empty: return False
+    labr = float((a.LABR_musd / a.VA_musd).median())
+    lsv = float(ls[(ls.time >= 2010) & (ls.time <= 2022)].obs_value.median()) / 100
+    return np.isfinite(lsv) and labr > lsv
 HASTA = 2025
 
 
@@ -95,6 +107,7 @@ def calcular(dir_datos):
     for c in NUEVOS:
         g0 = d[(d.pais == c) & d.actividad.isin(SECC)]
         if g0.empty: continue
+        completo = _ingreso_completo(c, d[(d.pais == c) & (d.actividad == '_T')])
         tot_mod, ees_mod = _modelada(c, anios)
         # proporción de asalariados por sección
         Sx = _secciones_ilo(c, 'EES_TEES_SEX_ECO_NB_A'); Ox = _secciones_ilo(c, 'EMP_TEMP_SEX_ECO_NB_A')
@@ -124,7 +137,6 @@ def calcular(dir_datos):
             sv = S.loc[y].reindex(SECC)
             sv = sv.fillna(float(np.nanmedian(sv.values)) if sv.notna().any() else 1.0).clip(lower=0.02)
             emp = E.loc[y].reindex(SECC).fillna(0.0)
-            completo = c in INGRESO_COMPLETO
             if completo:
                 cp_j = g.LABR_musd * (1 - sv); lab_asal = g.LABR_musd * sv
             else:
@@ -143,7 +155,10 @@ def calcular(dir_datos):
                 e = pv / v
                 if not 0 < e < 8: continue
                 Hh = N * float(H_sem.get(y, np.nan)) * 52          # millones de horas
-                r = dd * vam / v if np.isfinite(dd) else np.nan
+                # depreciación atribuida a la producción capitalista en proporción a su parte del valor agregado de
+                # mercado (pv + v): la depreciación de la PWT es la de toda la economía, también la del capital de los
+                # cuentapropistas, masivo en estas economías
+                r = dd * (1 + e) if np.isfinite(dd) else np.nan
                 fila = dict(variante=variante, pais=c, anio=int(y), obreros_mill=N, horas_mill=Hh, e=e, r=r, cp_v=cp / v,
                             dep_pib=dd, china_estimada=False, extension=False, fuente_e='TiM 2025 (panel ampliado)',
                             fuente_obreros=fuente_n + f'; s: {fuente_s}', fuente_horas=fuente_h,
@@ -166,13 +181,13 @@ def calcular(dir_datos):
                 kH = float(H_sem.get(y, np.nan) / H_sem.get(ultimo, np.nan)) if np.isfinite(H_sem.get(y, np.nan)) else 1.0
                 dd = b['dep_pib']
                 filas.append(dict(b, anio=y, obreros_mill=b['obreros_mill'] * kN, horas_mill=b['horas_mill'] * kN * kH, e=e,
-                                  r=dd * (1 + e + b['cp_v']) if np.isfinite(dd) else np.nan, extension=True,
+                                  r=dd * (1 + e) if np.isfinite(dd) else np.nan, extension=True,
                                   fuente_e='OIT (participación del trabajo)'))
         x = [f for f in filas if f['pais'] == c and f['variante'] == VARIANTES[1][0] and f['anio'] == 2019]
         if x:
             diag.append(dict(pais=c, e_2019=round(x[0]['e'], 2), obreros_mill_2019=round(x[0]['obreros_mill'], 2),
                              horas_semana=round(float(H_sem.get(2019, np.nan)), 1), fuente_s=fuente_s, fuente_n=fuente_n,
-                             fuente_horas=fuente_h, cp_v=round(x[0]['cp_v'], 2)))
+                             fuente_horas=fuente_h, cp_v=round(x[0]['cp_v'], 2), ingreso_completo=completo))
     X = _completar(pd.DataFrame(filas))
     D = pd.DataFrame(diag)
     if not D.empty: D = D[D.pais.isin(X.pais.unique())]

@@ -3,7 +3,8 @@
 BEA (cuentas nacionales, activos fijos, PIB por industria), FRED (Z.1, G.17, BLS CES)
 y Penn World Table 11.0 (dataverse.nl; si falla, las series de la PWT replicadas en FRED).
 """
-import os, shutil, socket, time, urllib.request
+import os
+import pandas as pd, shutil, socket, time, urllib.request
 
 # Algunos servidores (dataverse → objectstore) anuncian IPv6, que los runners de GitHub no siempre alcanzan:
 # se fuerza IPv4.
@@ -68,6 +69,39 @@ def fred_csv(series, dest_dir):
     return _get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}', os.path.join(dest_dir, series + '.csv'))
 
 
+BLS_SERIES = ['CES6054180001']   # publicidad, relaciones públicas y afines (5418): FRED no la publica
+
+
+def bls_csv(serie, dest_dir, desde=1990):
+    """Serie mensual de la API pública del BLS (v2, sin clave: tramos de 20 años), escrita con el mismo formato que
+    las de FRED (fecha, valor). Si la API no responde o rechaza el pedido (cupo diario), se usa la copia guardada en
+    datos_cache/bls; si tampoco hay copia, la serie falta y el código sigue sin ella."""
+    import json, urllib.request, datetime
+    cache = os.path.join(os.path.dirname(CACHE_PWT), 'bls', serie + '.csv')
+    dest = os.path.join(dest_dir, serie + '.csv')
+    filas = []
+    try:
+        hoy = datetime.date.today().year
+        for a0 in range(desde, hoy + 1, 20):
+            cuerpo = json.dumps({'seriesid': [serie], 'startyear': str(a0), 'endyear': str(min(a0 + 19, hoy))}).encode()
+            req = urllib.request.Request('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=cuerpo,
+                                         headers={'Content-type': 'application/json'})
+            r = json.load(urllib.request.urlopen(req, timeout=60))
+            if r.get('status') != 'REQUEST_SUCCEEDED': raise RuntimeError('; '.join(r.get('message', [])))
+            for x in r['Results']['series'][0]['data']:
+                if x['period'].startswith('M') and x['period'] != 'M13':
+                    filas.append((f"{x['year']}-{x['period'][1:]}-01", x['value']))
+    except Exception as e:  # noqa: BLE001
+        print(f'BLS {serie}: {e!r}'[:200]); filas = []
+    if filas:
+        d = pd.DataFrame(sorted(set(filas)), columns=['observation_date', serie])
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        d.to_csv(cache, index=False); d.to_csv(dest, index=False); return True
+    if os.path.exists(cache):
+        print(f'BLS {serie}: se usa la copia guardada'); shutil.copy(cache, dest); return True
+    return False
+
+
 def _con_cache(url, dest, nombre):
     cache = os.path.join(os.path.dirname(CACHE_PWT), nombre)
     if _get(url, dest):
@@ -109,8 +143,11 @@ def descargar_todo(dir_datos, mundo=True):
     # Las horas semanales de manufactura vienen de AWHMAN (la misma serie del BLS con su identificador propio en FRED):
     # CES3000000007 ya no existe en FRED (404) y eeuu.py no la usa.
     ids = list(FRED_SERIES) + [f'CES{c}{t}' for c in CES_SUPERSECTORES for t in ('06', '07', '08') if f'{c}{t}' != '3000000007']
+    ids += ['CES4000000006', 'CES4000000007', 'CES4000000008']   # agregado para empalmar transporte y servicios públicos (1964–1971)
     for s in ids:
         fred_csv(s, fred)
+    for s in BLS_SERIES:
+        bls_csv(s, fred)
     if mundo:
         descargar_ocde(dir_datos)
         w = os.path.join(dir_datos, 'wiod'); os.makedirs(w, exist_ok=True)

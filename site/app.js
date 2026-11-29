@@ -179,7 +179,7 @@ function drawCT(CT) {
 // Seis lecturas del debate: series, cifras de las tarjetas, tabla y resaltado de líneas
 const REFS = [['nfc_ebe_cc', 'No financiero, costo corriente (tipo Duménil-Lévy)'], ['corp_ebe_hc', 'Corporativo, costo histórico (tipo Kliman)'],
   ['emp_todo_cc', 'Empresarial, todo productivo (línea de base)'], ['emp_ramas_cc', 'Plusvalor ampliado por ramas (tipo Shaikh-Tonak)'],
-  ['emp_intra_cc', 'Plusvalor ampliado intra-rama, desde 1972 (tipo Moseley)'], ['emp_ramas_cv', 'Plusvalor por ramas sobre c + v (tipo Roberts-Carchedi)']];
+  ['emp_intra_cc', 'Plusvalor ampliado intra-rama, desde 1964 (tipo Moseley)'], ['emp_ramas_cv', 'Plusvalor por ramas sobre c + v (tipo Roberts-Carchedi)']];
 function drawLecturas(ref, masa, mtasas, decadas) {
   const en = (k, a) => { const r = ref.find((q) => q.anio === a); return r ? r[k] : null; };
   const ult = (k) => { const v = ref.filter((q) => q[k] != null); return v[v.length - 1]; };
@@ -336,7 +336,7 @@ function drawRN(R) {
 function drawRP(P) {
   if (!P || !P.serie || !P.serie.length) return;
   $('replicacion').hidden = false;
-  const s1 = [['st_r_ramas_i', 'Shaikh y Tonak: tasa marxiana (por ramas)'], ['mo_r_i', 'Moseley: tasa convencional (desde 1972)'], ['kl_pat_i', 'Kliman: ganancia antes de impuestos, costo histórico'],
+  const s1 = [['st_r_ramas_i', 'Shaikh y Tonak: tasa marxiana (por ramas)'], ['mo_r_i', 'Moseley: tasa convencional (desde 1964)'], ['kl_pat_i', 'Kliman: ganancia antes de impuestos, costo histórico'],
     ['dl_rb_i', 'Duménil y Lévy: tasa amplia, sociedades'], ['ro_hc_i', 'Roberts: toda la economía, costo histórico']];
   legend('l-rp', s1.map((x) => x[1]));
   lineChart('c-rp', P.serie, s1.map(([key, label]) => ({ key, label })), { ref: 100, yfmt: (v) => v, tipfmt: (v) => d3.format('.0f')(v), aria: 'Series de cinco autores reconstruidas con los datos vigentes, índice 1982 = 100' });
@@ -387,7 +387,7 @@ function draw() {
   const tb = $('t-dec'); tb.replaceChildren();
   decadas.forEach((r) => { const tr = document.createElement('tr'); const c = r.clase.includes('baja') ? 'down' : r.clase.includes('sube') ? 'up' : 'dep';
     [[r.tramo], [f1(r.pct_baja) + PCT], [r.clase, c]].forEach(([t, k]) => { const td = document.createElement('td'); td.textContent = t; if (k) td.className = k; tr.append(td); }); tb.append(tr); });
-  legend('l-masa', ['Por ramas (desde 1948)', 'Corrección intra-rama (desde 1972)']);
+  legend('l-masa', ['Por ramas (desde 1948)', 'Corrección intra-rama (desde 1964)']);
   lineChart('c-masa', masa, [{ key: 'masa_ramas', label: 'Por ramas' }, { key: 'masa_intra', label: 'Intra-rama' }], { tipfmt: d3.format(',.0f'), aria: 'Masa de plusvalor en poder de compra' });
   lineChart('c-e', masa, [{ key: 'e_ramas', label: 'Por ramas' }, { key: 'e_intra', label: 'Intra-rama' }], { yfmt: d3.format('.1f'), aria: 'Tasa de plusvalor' });
   set('m-wsrc', `${meta.mundo_fuente}. ${meta.mundo_nbal} países con datos continuos desde 1960 (de ${meta.mundo_n}). Ponderación por stock de capital. Tasas en %.`);

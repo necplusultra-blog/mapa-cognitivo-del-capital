@@ -71,7 +71,7 @@ Tasas netas en %, a costo corriente salvo la de tipo Kliman (costo histórico). 
 - **Tipo Duménil-Lévy:** excedente neto de explotación de las corporaciones no financieras (NIPA 1.14) / su stock neto de activos fijos a costo corriente.
 - **Tipo Kliman:** excedente neto de las corporaciones (total) / stock neto a costo histórico.
 - **Tipo Shaikh-Tonak (plusvalor ampliado por ramas):** (valor agregado empresarial − vivienda arrendada − servicios financieros pagados por los hogares con sus salarios − depreciación − remuneración de las ramas productivas) / stock neto no residencial del sector. Se excluyen como ramas productivas el comercio, las finanzas y seguros, el inmobiliario y los servicios jurídicos.
-- **Tipo Moseley (plusvalor ampliado intra-rama,** desde 1972): igual, pero se resta sólo la remuneración de los obreros de producción y no supervisores de esas ramas.
+- **Tipo Moseley (plusvalor ampliado intra-rama,** desde 1964): igual, pero se resta sólo la remuneración de los obreros de producción y no supervisores de esas ramas.
 - **Tipo Roberts-Carchedi, pv/(c + v):** el plusvalor por ramas dividido por el capital fijo más el capital variable anual. Como v se toma como flujo anual, supone una sola rotación por año. La tasa mundial es la neta de la Penn World Table, ponderada por el capital, con China.
 - **Empresarial, todo productivo:** como la de Shaikh-Tonak, pero restando toda la remuneración del sector. Es la línea de base sin la distinción entre trabajo productivo e improductivo.
 - **Tabla:** valor de cada tasa en los años indicados; la última columna es el cambio porcentual entre 1982 (el mínimo de las medidas empresariales amplias; en las de tipo Duménil-Lévy y Kliman el mínimo es 2001) y el último año.

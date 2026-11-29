@@ -26,20 +26,20 @@ window.TRAD_EN = {
   'Ganancia antes de impuestos / activos fijos a costo histórico': 'Pre-tax profit / fixed assets at historical cost',
   'Tasa amplia r_b, sociedades': 'Broad rate r_b, corporations', 'Tasa amplia r_b, sociedades, sin propiedad intelectual': 'Broad rate r_b, corporations, excluding intellectual property',
   'Toda la economía, costo histórico': 'Whole economy, historical cost', 'Toda la economía, costo corriente': 'Whole economy, current cost',
-  'Shaikh y Tonak: tasa marxiana (por ramas)': 'Shaikh and Tonak: Marxian rate (by industry)', 'Moseley: tasa convencional (desde 1972)': 'Moseley: conventional rate (from 1972)',
+  'Shaikh y Tonak: tasa marxiana (por ramas)': 'Shaikh and Tonak: Marxian rate (by industry)', 'Moseley: tasa convencional (desde 1964)': 'Moseley: conventional rate (from 1964)',
   'Kliman: ganancia antes de impuestos, costo histórico': 'Kliman: pre-tax profit, historical cost', 'Duménil y Lévy: tasa amplia, sociedades': 'Duménil and Lévy: broad rate, corporations',
   'Roberts: toda la economía, costo histórico': 'Roberts: whole economy, historical cost',
   'Series de cinco autores reconstruidas con los datos vigentes, índice 1982 = 100': 'Five authors’ series rebuilt with current data, index 1982 = 100',
   // seis lecturas
   'No financiero, costo corriente (tipo Duménil-Lévy)': 'Non-financial, current cost (Duménil–Lévy type)', 'Corporativo, costo histórico (tipo Kliman)': 'Corporate, historical cost (Kliman type)',
   'Empresarial, todo productivo (línea de base)': 'Business sector, all productive (baseline)', 'Plusvalor ampliado por ramas (tipo Shaikh-Tonak)': 'Broad surplus value by industry (Shaikh–Tonak type)',
-  'Plusvalor ampliado intra-rama, desde 1972 (tipo Moseley)': 'Broad surplus value within industries, from 1972 (Moseley type)', 'Plusvalor por ramas sobre c + v (tipo Roberts-Carchedi)': 'Surplus value by industry over c + v (Roberts–Carchedi type)',
+  'Plusvalor ampliado intra-rama, desde 1964 (tipo Moseley)': 'Broad surplus value within industries, from 1964 (Moseley type)', 'Plusvalor por ramas sobre c + v (tipo Roberts-Carchedi)': 'Surplus value by industry over c + v (Roberts–Carchedi type)',
   'Seis medidas de la tasa de ganancia de EE.UU., a la manera de las corrientes del debate': 'Six measures of the US rate of profit, in the manner of the currents in the debate',
   // especificaciones y quiebres
   'Abanico de las especificaciones de la tasa de ganancia de EE.UU.': 'Spread of the specifications of the US rate of profit', 'Quiebres por año': 'Breaks per year', '{n}: {n} especificaciones': '{n}: {n} specifications',
   'robusto: baja': 'robust: falls', 'robusto: sube': 'robust: rises', 'dependiente de la teoría': 'theory-dependent',
   'h=6, BIC': 'h=6, BIC', 'h=8, BIC (base)': 'h=8, BIC (baseline)', 'h=10, BIC': 'h=10, BIC', 'h=8, LWZ': 'h=8, LWZ',
-  'Tasa de ganancia corporativa trimestral': 'Quarterly corporate rate of profit', 'Por ramas (desde 1948)': 'By industry (from 1948)', 'Corrección intra-rama (desde 1972)': 'Within-industry correction (from 1972)',
+  'Tasa de ganancia corporativa trimestral': 'Quarterly corporate rate of profit', 'Por ramas (desde 1948)': 'By industry (from 1948)', 'Corrección intra-rama (desde 1964)': 'Within-industry correction (from 1964)',
   // EE.UU. en horas
   'Trabajo necesario (semana de 40 h)': 'Necessary labour (40-hour week)', 'Plustrabajo (semana de 40 h)': 'Surplus labour (40-hour week)', 'Semana media pagada (tiempo completo y parcial)': 'Average paid week (full and part time)',
   'Trabajo necesario y plustrabajo semanal': 'Weekly necessary and surplus labour', 'Masa anual de plustrabajo en horas': 'Annual mass of surplus labour in hours',

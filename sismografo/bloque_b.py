@@ -69,7 +69,8 @@ def _eeuu(ee, dir_datos=None):
             print('Salario social neto omitido:', repr(e))
     E = pd.DataFrame(out); E.index.name = 'anio'
     sel = [c for c in E.columns if c.endswith(('_c', '_c_cuentas', '_c_ssn')) or c == 'supervision_pct_v_ramas']
-    E.loc[E.index < 1972, sel] = np.nan
+    from .eeuu import INICIO_C
+    E.loc[E.index < INICIO_C, sel] = np.nan
     return E
 
 

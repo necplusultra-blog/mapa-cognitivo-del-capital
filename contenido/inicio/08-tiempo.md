@@ -7,7 +7,7 @@ menu: EE.UU. en horas de trabajo
 
 La masa de plusvalor es el producto de la tasa de plusvalor (pv/v, el grado de explotación) por el número de obreros productivamente explotados. Medida en dinero, la tasa de plusvalor de los obreros productivos expresa la proporción entre plustrabajo y trabajo necesario en su jornada: de cada semana de trabajo, una fracción 1/(1+e) reproduce el valor de su fuerza de trabajo y una fracción e/(1+e) es plustrabajo.
 
-Todo lo de esta sección se refiere **sólo a EE.UU.** y a los obreros de producción y no supervisores empleados por capital en las ramas productivas (sin Estado ni instituciones sin fines de lucro), desde 1972. La escala mundial en horas está más abajo, en su propia sección.
+Todo lo de esta sección se refiere **sólo a EE.UU.** y a los obreros de producción y no supervisores empleados por capital en las ramas productivas (sin Estado ni instituciones sin fines de lucro), desde 1964. La escala mundial en horas está más abajo, en su propia sección.
 
 [[cifra t-n | Obreros productivos explotados en EE.UU., {{.t-fin}} (millones) | {{.t-ini}}: {{t-n0}}]]
 [[cifra t-nec | Trabajo necesario en una jornada de tiempo completo de {{t-sem}} h | {{.t-ini}}: {{t-nec0}}]]

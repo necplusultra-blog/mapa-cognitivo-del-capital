@@ -175,6 +175,15 @@ def calcular(dir_datos, dir_out):
     try:
         from sismografo import paises_ampliados
         X_amp, diag_amp = paises_ampliados.calcular(dir_datos)
+        if not X_amp.empty:
+            # tope: la e de una economía nueva no supera la máxima de los 42 países medidos en ese año y variante
+            emax = P.groupby(['variante', 'anio']).e.max().rename('emax')
+            X_amp = X_amp.join(emax, on=['variante', 'anio'])
+            tope = X_amp.e > X_amp.emax
+            X_amp.loc[tope, 'e'] = X_amp.loc[tope, 'emax']
+            X_amp.loc[tope, 'r'] = X_amp.loc[tope, 'dep_pib'] * (1 + X_amp.loc[tope, 'e'])
+            X_amp.loc[tope, 'fuente_e'] = X_amp.loc[tope, 'fuente_e'].astype(str) + '; con tope en la e máxima de los 42'
+            X_amp = X_amp.drop(columns='emax')
     except Exception as e:  # noqa: BLE001
         print('Panel ampliado omitido:', repr(e))
     P0 = P.copy()

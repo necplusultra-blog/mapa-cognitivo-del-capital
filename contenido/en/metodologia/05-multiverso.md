@@ -11,7 +11,7 @@ The main set (1948–) combines these forks and adds up to {{m-n}} specification
 | --- | --- | --- |
 | Sector | total corporate · non-financial corporate · business sector | — |
 | Numerator (corporate) | net operating surplus · profit before tax · profit after tax | Duménil-Lévy, Kliman |
-| Numerator (business) | broad surplus (all productive) · broad surplus value by industry · broad surplus value within-industry (separate family, from 1972) | Shaikh-Tonak, Moseley |
+| Numerator (business) | broad surplus (all productive) · broad surplus value by industry · broad surplus value within-industry (separate family, from 1964) | Shaikh-Tonak, Moseley |
 | Capital valuation | current cost · historical cost | Duménil-Lévy, Roberts · Kliman |
 | Net or gross | net of depreciation · gross (profit + depreciation over net stock) | — |
 | Intellectual property | inside K · outside K (treated as an expense: profit − investment in IPP + its depreciation) | debate on the value transfer of IPP |

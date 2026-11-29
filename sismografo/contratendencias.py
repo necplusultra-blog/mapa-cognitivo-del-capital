@@ -5,7 +5,7 @@ descompone el movimiento de la tasa de ganancia por fases:
 
     r = pv/K = e · (V/K)        ⇒   Δln r = Δln e − Δln(K/V)
 
-y, desde 1972, la composición en valor K/V se separa en una composición técnica y un precio relativo:
+y, desde 1964 (índices con base 1972), la composición en valor K/V se separa en una composición técnica y un precio relativo:
 
     K/V = (K_real / H) · (P_K / w)
 

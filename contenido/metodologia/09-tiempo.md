@@ -5,7 +5,7 @@ menu: Del dinero al tiempo de trabajo
 ---
 ## Del dinero al tiempo de trabajo
 
-Se usa la variante c: obreros de producción y no supervisores de las ramas productivas, desde 1972.
+Se usa la variante c: obreros de producción y no supervisores de las ramas productivas, desde 1964 (el tiempo liberado se mide respecto de 1972).
 
 <div class="f">N = Σ empleo productivo · H = Σ empleo × horas semanales × 52</div>
 

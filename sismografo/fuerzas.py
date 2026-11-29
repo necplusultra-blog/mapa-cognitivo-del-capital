@@ -5,7 +5,7 @@ social; el capital convierte en plustrabajo el tiempo que esa reducción libera.
 sociedad futura: muestra, con las mismas series del mapa cognitivo, cuánto tiempo libera el desarrollo de la fuerza
 productiva y en qué se convierte bajo la relación de capital.
 
-EE.UU. (obreros productivos, variante intra-rama, desde 1972), para una jornada de tiempo completo de 40 horas:
+EE.UU. (obreros productivos, variante intra-rama; base 1972, aunque la variante empiece en 1964), para una jornada de tiempo completo de 40 horas:
   - necesario efectivo      = 40 / (1 + e)                          (horas en que el obrero reproduce su salario)
   - necesario a nivel 1972  = 40 · w̃₁₉₇₂ / μ̃_t                      (horas que bastarían, con la productividad de cada
                                                                      año, para reproducir el salario real de 1972)
@@ -57,8 +57,13 @@ def _jornada_tc(dir_datos, anios):
     return s, pd.Series([a < d.index.min() or a > d.index.max() for a in anios], index=anios)
 
 
+BASE = 1972   # año base del tiempo liberado: se mantiene aunque la variante intra-rama empiece en 1964 (F1.6), para
+              # conservar la comparación con los textos publicados («el salario real de 1972»)
+
+
 def calcular(dir_datos, dir_out, ee, hm=None):
     c = ee['masa']['c'].copy()
+    c = c.loc[BASE:]
     defl = c['expresion_monetaria_hora'] / c['expresion_monetaria_hora_real']   # deflactor del PIB / 100
     H = c['horas_productivas_mill']
     w_real = c['V'] / H / defl

@@ -11,7 +11,7 @@ El conjunto principal (1948–) combina estas bifurcaciones y suma {{m-n}} espec
 | --- | --- | --- |
 | Sector | corporativo total · corporativo no financiero · sector empresarial | — |
 | Numerador (corporativo) | excedente neto de explotación · ganancia antes de impuestos · ganancia después de impuestos | Duménil-Lévy, Kliman |
-| Numerador (empresarial) | excedente amplio (todo productivo) · plusvalor ampliado por ramas · plusvalor ampliado intra-rama (familia aparte, desde 1972) | Shaikh-Tonak, Moseley |
+| Numerador (empresarial) | excedente amplio (todo productivo) · plusvalor ampliado por ramas · plusvalor ampliado intra-rama (familia aparte, desde 1964) | Shaikh-Tonak, Moseley |
 | Valuación del capital | costo corriente · costo histórico | Duménil-Lévy, Roberts · Kliman |
 | Neta o bruta | neta de depreciación · bruta (ganancia + depreciación sobre stock neto) | — |
 | Propiedad intelectual | dentro de K · fuera de K (se trata como gasto: ganancia − inversión en PPI + su depreciación) | debate sobre la transferencia de valor de los PPI |

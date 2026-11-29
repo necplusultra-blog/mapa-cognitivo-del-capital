@@ -10,7 +10,7 @@ The cognitive map sets six currents of the Marxist debate to read the same data.
 | Reading | Measure that represents it | Specification |
 |---|---|---|
 | Shaikh (and Tonak) | Broad surplus value by industry | variant b: business value added − compensation in the productive industries, over K |
-| Moseley | Broad surplus value within-industry | variant c (from 1972): only the compensation of production and non-supervisory workers is subtracted |
+| Moseley | Broad surplus value within-industry | variant c (from 1964): only the compensation of production and non-supervisory workers is subtracted |
 | Kliman | Corporate, historical cost | corporate net surplus over K at historical cost |
 | Duménil and Lévy | Non-financial, current cost | net surplus of non-financial corporations over K at current cost |
 | Roberts and Carchedi | pv/(c + v) and world rate | variant b with annual variable capital in the denominator; world net rate from the Penn World Table |

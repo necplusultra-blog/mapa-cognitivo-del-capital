@@ -71,7 +71,7 @@ Net rates in %, at current cost except the Kliman-type rate (historical cost). H
 - **Duménil-Lévy type:** net operating surplus of non-financial corporations (NIPA 1.14) / their net stock of fixed assets at current cost.
 - **Kliman type:** net surplus of corporations (total) / net stock at historical cost.
 - **Shaikh-Tonak type (broad surplus value by industry):** (business value added − rental housing − financial services paid for by households out of their wages − depreciation − compensation in the productive industries) / net non-residential stock of the sector. Trade, finance and insurance, real estate and legal services are excluded from the productive industries.
-- **Moseley type (broad surplus value within-industry,** from 1972): the same, but only the compensation of production and non-supervisory workers in those industries is subtracted.
+- **Moseley type (broad surplus value within-industry,** from 1964): the same, but only the compensation of production and non-supervisory workers in those industries is subtracted.
 - **Roberts-Carchedi type, pv/(c + v):** surplus value by industry divided by fixed capital plus annual variable capital. Since v is taken as an annual flow, it assumes a single turnover per year. The world rate is the Penn World Table net rate, weighted by capital, including China.
 - **Business sector, all productive:** like the Shaikh-Tonak rate, but subtracting all the compensation of the sector. It is the baseline without the distinction between productive and unproductive labour.
 - **Table:** value of each rate in the years indicated; the last column is the percentage change between 1982 (the trough of the broad business-sector measures; in the Duménil-Lévy and Kliman types the trough is 2001) and the latest year.

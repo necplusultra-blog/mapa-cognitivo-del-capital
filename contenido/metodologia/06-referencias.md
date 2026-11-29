@@ -10,7 +10,7 @@ El mapa cognitivo pone a seis corrientes del debate marxista a leer los mismos d
 | Lectura | Medida que la representa | Especificación |
 |---|---|---|
 | Shaikh (y Tonak) | Plusvalor ampliado por ramas | variante b: valor agregado empresarial − remuneración de las ramas productivas, sobre K |
-| Moseley | Plusvalor ampliado intra-rama | variante c (desde 1972): se resta sólo la remuneración de los obreros de producción y no supervisores |
+| Moseley | Plusvalor ampliado intra-rama | variante c (desde 1964): se resta sólo la remuneración de los obreros de producción y no supervisores |
 | Kliman | Corporativo, costo histórico | excedente neto corporativo sobre K a costo histórico |
 | Duménil y Lévy | No financiero, costo corriente | excedente neto de las corporaciones no financieras sobre K a costo corriente |
 | Roberts y Carchedi | pv/(c + v) y tasa mundial | variante b con el capital variable anual en el denominador; tasa neta mundial de la Penn World Table |

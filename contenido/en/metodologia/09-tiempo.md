@@ -5,7 +5,7 @@ menu: From money to labour time
 ---
 ## From money to labour time
 
-Variant c is used: production and non-supervisory workers in the productive industries, from 1972.
+Variant c is used: production and non-supervisory workers in the productive industries, from 1964 (time freed is measured relative to 1972).
 
 <div class="f">N = Σ productive employment · H = Σ employment × weekly hours × 52</div>
 

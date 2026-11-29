@@ -7,7 +7,7 @@ menu: The United States in hours of labour
 
 The mass of surplus value is the product of the rate of surplus value (pv/v, the degree of exploitation) and the number of productively exploited workers. Measured in money, the rate of surplus value of productive workers expresses the proportion between surplus labour and necessary labour in their working day: of each week of labour, a fraction 1/(1+e) reproduces the value of their labour power and a fraction e/(1+e) is surplus labour.
 
-Everything in this section refers **only to the United States** and to production and non-supervisory workers employed by capital in the productive industries (excluding government and non-profit institutions), from 1972. The world scale in hours is further down, in its own section.
+Everything in this section refers **only to the United States** and to production and non-supervisory workers employed by capital in the productive industries (excluding government and non-profit institutions), from 1964. The world scale in hours is further down, in its own section.
 
 [[cifra t-n | Productive workers exploited in the US, {{.t-fin}} (millions) | {{.t-ini}}: {{t-n0}}]]
 [[cifra t-nec | Necessary labour in a full-time week of {{t-sem}} h | {{.t-ini}}: {{t-nec0}}]]

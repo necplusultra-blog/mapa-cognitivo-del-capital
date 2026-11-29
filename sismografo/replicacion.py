@@ -80,7 +80,7 @@ def construir(D, ee):
     # --- Shaikh y Tonak: S* = producto neto empresarial − V*; V* = remuneración en ramas productivas.
     # Es nuestro plusvalor «por ramas» sin la deducción de la explotación secundaria (B4), que ellos no hacen.
     # Su V* son los salarios de los trabajadores productivos (obreros de producción de las ramas productivas): lo más
-    # cercano es nuestra corrección intra-rama, disponible desde 1972. Desde 1948 sólo hay la versión por ramas, que
+    # cercano es nuestra corrección intra-rama, disponible desde 1964. Desde 1948 sólo hay la versión por ramas, que
     # cuenta como V* toda la remuneración de las ramas productivas (supervisores incluidos) y es por eso una cota inferior.
     b = ee['masa']['b']; c = ee['masa']['c']
     Sb = b['S'] + ee['FH'].reindex(b.index); Sc_ = c['S'] + ee['FH'].reindex(c.index)

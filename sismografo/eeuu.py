@@ -11,7 +11,10 @@ from .quiebres import breaks
 from .descarga import CES_SUPERSECTORES
 
 INICIO = 1948
-INICIO_C = 1972   # corrección intra-rama: los datos CES por supersector comienzan en 1972
+INICIO_C = 1964   # corrección intra-rama: los obreros de producción por supersector (CES) comienzan en 1964; transporte y
+                  # electricidad, gas y agua, en 1972: para 1964–1971 se empalman con el agregado «comercio, transporte y
+                  # servicios públicos» (F1.6, nov. 2026)
+EMPALME_TTU = ('43000000', '44220000')
 
 
 def _flat(fn):
@@ -103,14 +106,18 @@ ONG_EDU, ONG_SALUD, ONG_ASIST, ONG_ORG = 0.70, 0.43, 0.40, 0.60
 def fraccion_capitalista(D, code):
     """Fracción de los obreros de producción de un supersector CES que es trabajo asalariado por capital productivo.
     - Servicios profesionales y empresariales: se restan servicios jurídicos (5411) y contables (5412), ramas de
-      circulación (el criterio por ramas de V_b sólo puede separar los jurídicos; véase metodología §3). La publicidad (5418) no tiene serie mensual en FRED.
+      circulación (el criterio por ramas de V_b sólo puede separar los jurídicos; véase metodología §3), y publicidad (5418)
+      cuando su serie se pudo bajar de la API del BLS (FRED no la publica).
     - Educación y salud privadas: se resta la parte empleada por instituciones sin fines de lucro.
     - Otros servicios: se resta la parte sin fines de lucro de las organizaciones religiosas, civiles y similares (813).
     Antes de 1990 (sin detalle por industria) se usa la proporción de 1990."""
     f = lambda s: _fred_anual(os.path.join(D.dir_fred, s + '.csv')).reindex(D.YEARS)
     try:
         if code == '60000000':
-            r = 1 - (f('CES6054110001') + f('CES6054120001')) / f('USPBS')
+            u = f('CES6054110001') + f('CES6054120001')
+            pub = os.path.join(D.dir_fred, 'CES6054180001.csv')       # publicidad (API del BLS; puede faltar)
+            if os.path.exists(pub): u = u + f('CES6054180001').reindex(u.index)
+            r = 1 - u / f('USPBS')
         elif code == '65000000':
             salud = f('CES6562000001') - f('CES6562400001')
             r = 1 - (ONG_EDU * f('CES6561000001') + ONG_SALUD * salud + ONG_ASIST * f('CES6562400001')) / f('USEHS')
@@ -123,6 +130,20 @@ def fraccion_capitalista(D, code):
         return pd.Series(1.0, index=D.YEARS)
 
 
+def _empalme_ttu(D, x, tipo):
+    """Transporte (43) y electricidad, gas y agua (4422) empiezan en 1972 en la CES. Para 1964–1971 se extienden hacia
+    atrás con la variación del supersector agregado «comercio, transporte y servicios públicos» (CES 40000000, desde
+    1964): se supone constante, en esos ocho años, su peso dentro del agregado (empleo) o su relación con el promedio del
+    agregado (horas y salario por hora)."""
+    fn = os.path.join(D.dir_fred, f'CES40000000{tipo}.csv')
+    if not os.path.exists(fn) or x.dropna().empty: return x
+    ttu = _fred_anual(fn)
+    a0 = int(x.dropna().index.min())
+    if a0 not in ttu.index: return x
+    atras = ttu.loc[:a0 - 1] * (x[a0] / ttu[a0])
+    return pd.concat([atras, x.loc[a0:]]).sort_index()
+
+
 def v_produccion(D):
     """Corrección intra-rama (D2c): salarios de trabajadores de producción y no supervisores en
     supersectores productivos (BLS CES), escalados por la razón remuneración/salarios del sector empresarial."""
@@ -133,6 +154,8 @@ def v_produccion(D):
         ahe = _fred_anual(os.path.join(D.dir_fred, f'CES{code}08.csv'))
         hrs_path = os.path.join(D.dir_fred, f'CES{code}07.csv')
         hrs = _fred_anual(hrs_path if os.path.exists(hrs_path) and code != '30000000' else os.path.join(D.dir_fred, 'AWHMAN.csv'))
+        if code in EMPALME_TTU:
+            emp, hrs, ahe = (_empalme_ttu(D, x, t) for x, t in ((emp, '06'), (hrs, '07'), (ahe, '08')))
         emp = emp * fraccion_capitalista(D, code).reindex(emp.index).fillna(1.0)
         pay = emp * 1000 * ahe * hrs * 52 / 1e6   # millones de USD
         tot = pay if tot is None else tot + pay

@@ -28,7 +28,7 @@ Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: e
 S = gross value added of the business sector − value added of rental housing − financial services paid for by households out of their wages (secondary exploitation) − depreciation of the sector's non-residential capital (current cost) − V.
 
 - **By industry:** V is the compensation of all employees in the productive industries (BEA GDP by industry, with SIC–NAICS splices in 1987 and 1997).
-- **Within-industry:** V is only the compensation of production and non-supervisory workers in those industries (BLS, CES), from 1972.
+- **Within-industry:** V is only the compensation of production and non-supervisory workers in those industries (BLS, CES), from 1964.
 
 The mass in purchasing power is S deflated by the GDP deflator (2017 = 100). Deflating surplus value mixes value and use value: the series says how many goods surplus value can buy, not how much unpaid labour it contains. The adequate measure of value is the mass of surplus labour in hours (section ‘The United States in hours of labour’). The rate is S/V.
 :::
