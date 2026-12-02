@@ -6,7 +6,7 @@
 <title>Cognitive Map of Capital — rate and mass of profit and surplus value</title>
 <meta name="description" content="A public, reproducible observatory of the rate and mass of profit and surplus value, in money and in labour time: the United States and the world, as a space of theoretically explicit specifications.">
 <link rel="alternate" hreflang="es" href="../">
-<link rel="stylesheet" href="../style.css?v=a3b12932612020511">
+<link rel="stylesheet" href="../style.css?v=d1a59652612020623">
 <script src="../vendor/d3.min.js"></script>
 </head>
 <body>
@@ -239,6 +239,23 @@
 <li><strong>Within-industry:</strong> V is only the compensation of production and non-supervisory workers in those industries (BLS, CES), from 1964.</li>
 </ul>
 <p>The mass in purchasing power is S deflated by the GDP deflator (2017 = 100). Deflating surplus value mixes value and use value: the series says how many goods surplus value can buy, not how much unpaid labour it contains. The adequate measure of value is the mass of surplus labour in hours (section ‘The United States in hours of labour’). The rate is S/V.</p>
+</details>
+<h3 id="the-rate-of-profit-with-the-turnover-of-variable-capital">The rate of profit with the turnover of variable capital</h3>
+<p class="llano">The rate of profit is surplus value over the whole capital advanced, fixed and variable. But capitalists do not advance a whole year's wages at once: they recover them each time they sell what has been produced and advance them again. The more often variable capital turns over in a year, the less variable capital has to be advanced, and the closer the rate comes to the one that counts only fixed capital. The chart shows the two bounds already in the set of specifications (no variable capital, and a whole year's wages, that is, a single turnover) and, between them, the rate with the estimated turnover. Business inventories amount to between three and four months of value added: variable capital turns over about <span id="k-rot1">—</span> times a year (<span id="k-rot0">—</span> in <span id="k-rot-a0">—</span>). With that turnover, the by-industry rate goes from <span id="k-rrot48">—</span> in 1948 to <span id="k-rrot25">—</span> in the latest year, between <span id="k-rkv25">—</span> (one turnover) and <span id="k-rk25">—</span> (no variable capital). The shape of the curve hardly changes: turnover moves mainly the level. Because turnover speeds up (inventories weigh less and less relative to what is produced), the rate with turnover falls somewhat less steeply than the rate without variable capital: shortening the turnover time is one of the ways in which capital counteracts the fall in the rate of profit (Marx, 2021, ch. IV).</p>
+<div class="legend" id="l-rot"></div>
+
+<figure class="placa"><div class="chart" id="c-rot"></div></figure>
+
+<p class="fuente">Sources: BEA: national accounts (NIPA, table 1.14), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED); Federal Reserve: financial accounts (Z.1, inventories of non-financial corporations, via FRED). Own calculation.</p>
+<details class="como">
+<summary>How is it calculated?</summary>
+<p>r = S / (K + v·τ), with S and V as in the previous charts and K the net fixed capital of the business sector at current cost.</p>
+<ul>
+<li><strong>Turnover period τ</strong> (in years): end-of-year inventories of non-financial corporations (Federal Reserve, Z.1) divided by their gross value added (NIPA, table 1.14). The number of turnovers a year is 1/τ. On the effect of turnover on the rate of profit, see Marx (2021, ch. IV).</li>
+<li><strong>Bound on the period:</strong> value added excludes intermediate consumption, so τ overstates the turnover period and the rate with turnover lies close to its lower bound. With gross output in the denominator, τ would be roughly half.</li>
+<li>Inventories of non-financial corporations are applied to the whole business sector.</li>
+<li>It is a variant: the set of specifications and the central estimate still use K and K + V.</li>
+</ul>
 </details>
 </section>
 <section id="tiempo" class="seccion">
@@ -666,10 +683,10 @@
 <tbody>
 <tr>
 <td>Brazil</td>
-<td>0.9</td>
-<td>1.3</td>
+<td>1.36</td>
+<td>1.59</td>
 <td>2,350</td>
-<td>IBGE, PNAD Contínua 2022: 1.5 million work through service apps; 721 thousand drivers and some 170 thousand motorcycle couriers through apps; 46–48 h a week</td>
+<td>IBGE, PNAD Contínua 2024 (main job): 878 thousand on passenger-transport apps excluding taxis and 485 thousand on delivery apps (low); plus 228 thousand on taxi apps (high); 45–46 h a week</td>
 </tr>
 <tr>
 <td>China</td>
@@ -701,7 +718,7 @@
 </tr>
 </tbody>
 </table>
-<p class="fuente">Sources: IBGE (2023), PNAD Contínua, module on telework and work through digital platforms; China's Ministry of Transport and Meituan, cited by Caixin (2025); NITI Aayog (2022); Atkins, Brummet and Johnson (2025), EPOP survey (NBER); Eurostat (2023), experimental statistics on digital platform employment; Uber, fourth-quarter 2024 results. Own calculation.</p>
+<p class="fuente">Sources: IBGE (2025), PNAD Contínua, module on work through digital platforms (2024); China's Ministry of Transport and Meituan, cited by Caixin (2025); NITI Aayog (2022); Atkins, Brummet and Johnson (2025), EPOP survey (NBER); Eurostat (2023), experimental statistics on digital platform employment; Uber, fourth-quarter 2024 results. Own calculation.</p>
 <details class="como">
 <summary>How are the scenarios calculated?</summary>
 <p>Platform surplus labour = Σ<sub>countries</sub> FTE × annual hours × e<sub>p</sub> / (1 + e<sub>p</sub>), with e<sub>p</sub> = surplus value of the platform / net income of the worker = (commission − non-wage costs of the platform) / ((1 − commission) × (1 − vehicle costs)). Uber parameters (mobility, fourth quarter of 2024): a commission of 30% of the fare; low scenario, surplus value is its adjusted EBITDA (8% of gross bookings); high scenario, the commission minus 40% non-wage costs (18%). Vehicle costs (fuel, wear and tear, insurance) are 35% of the driver's gross income. FTE convert persons into full time according to how often they work (half of Meituan's riders worked fewer than 30 days in the year). Only countries with published figures enter; the rest of the world is left out, and some of the Chinese riders who work for subcontractors may already be counted as employees, which exaggerates the high scenario. The result is added to the central mass of the latest year and appears as a row in ‘How much each assumption weighs’ (§ world mass in hours). Files: <code>plataformas_escenarios.csv</code>, <code>plataformas_parametros.csv</code>.</p>
@@ -890,11 +907,11 @@
 <p>Doctoral research by Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, approved for his candidacy in the Doctoral Programme in Sociology (ICSyH-BUAP), to be completed in August 2029, carried out with a scholarship from SECIHTI (Mexico’s Secretariat of Science, Humanities, Technology and Innovation), number 4052073. Thanks to the Mexican working class, which makes this scholarship possible. Theoretical framework: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>How to cite: Jiménez Cea (2026), <em>Cognitive Map of Capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Open-source code (MIT) and derived data (CC BY 4.0) on <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="downloads.html">Downloads</a>. <a href="methodology.html">Methodology</a>. <a href="glossary.html">Glossary</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Edit the texts</a>.</p>
 </footer>
-<script src="i18n.js?v=a3b12932612020511"></script>
-<script src="../app.js?v=a3b12932612020511"></script>
-<script src="../explorador.js?v=a3b12932612020511" defer></script>
+<script src="i18n.js?v=d1a59652612020623"></script>
+<script src="../app.js?v=d1a59652612020623"></script>
+<script src="../explorador.js?v=d1a59652612020623" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=a3b12932612020511" defer></script>
-<script src="../mapa-cognitivo.js?v=a3b12932612020511" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=d1a59652612020623" defer></script>
+<script src="../mapa-cognitivo.js?v=d1a59652612020623" data-modo="fondo" defer></script>
 </body>
 </html>

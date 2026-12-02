@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metodología — Mapa cognitivo del capital</title>
 <link rel="alternate" hreflang="en" href="en/methodology.html">
-<link rel="stylesheet" href="style.css?v=a3b12932612020511">
+<link rel="stylesheet" href="style.css?v=d1a59652612020623">
 </head>
 <body class="doc">
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -168,7 +168,7 @@
 </tbody>
 </table>
 <p><strong>Alcance de K.</strong> Con «sólo el de ramas productivas», el capital de las ramas que §3 declara improductivas sale del denominador y su depreciación deja de restarse del numerador: como los salarios de esas ramas, se paga con plusvalor (coherencia con el criterio por ramas; corrección de la auditoría de noviembre de 2026). Si la propiedad intelectual ya está fuera de K, de esas ramas sólo se quitan equipo y estructuras, para no restar dos veces su propiedad intelectual.</p>
-<p><strong>Denominador.</strong> La tasa de ganancia se define como pv/(c + v), plusvalor sobre el capital global adelantado. En la bifurcación K + V, v es la remuneración anual del trabajo productivo de la misma variante (a, b o c). Usar el flujo anual equivale a suponer una sola rotación del capital variable por año: si v rota n veces, el capital variable adelantado es v/n y la tasa queda entre las dos variantes publicadas (K y K + V). Las cuentas nacionales no publican el número de rotaciones. La bifurcación sólo existe en el sector empresarial, donde v está definido; en las especificaciones corporativas el denominador es K.</p>
+<p><strong>Denominador.</strong> La tasa de ganancia se define como pv/(c + v), plusvalor sobre el capital global adelantado. En la bifurcación K + V, v es la remuneración anual del trabajo productivo de la misma variante (a, b o c). Usar el flujo anual equivale a suponer una sola rotación del capital variable por año: si v rota n veces, el capital variable adelantado es v/n y la tasa queda entre las dos variantes publicadas (K y K + V). Las cuentas nacionales no publican el número de rotaciones. Una variante aparte lo estima con las existencias de las sociedades no financieras sobre su valor agregado, unas cuatro rotaciones al año desde los años noventa (menos de tres en 1948), y muestra la tasa resultante entre las dos cotas (<a href="index.html#masa-tasa">portada, «La tasa de ganancia con la rotación del capital variable»</a>); el espacio de especificaciones no cambia. La bifurcación sólo existe en el sector empresarial, donde v está definido; en las especificaciones corporativas el denominador es K.</p>
 <p>K es siempre el stock neto de activos fijos del BEA (fin de año). En el sector empresarial se excluyen las instituciones sin fines de lucro y los hogares. La lista completa de especificaciones, con todas sus series, está en las <a href="descargas/">descargas</a> (<code>eeuu_especificaciones.csv</code>, <code>eeuu_tasas_especificaciones.csv</code>).</p>
 <p><strong>Transparencia de las especificaciones.</strong> Publicar todas las combinaciones razonables de decisiones, en lugar de una estimación elegida, es lo que la metodología de las ciencias sociales llama, en la literatura internacional, <em>multiverse analysis</em> (Steegen, Tuerlinckx, Gelman y Vanpaemel, 2016), emparentado con el <em>specification curve analysis</em> (Simonsohn, Simmons y Nelson, 2020). El sitio usa la expresión «espacio de especificaciones» o «conjunto de cálculos posibles»; el método es el mismo: hace visible cuánto de un resultado depende de los datos y cuánto de las decisiones con que se los construye. El sitio ofrece tres accesos a las 288 especificaciones principales y a las 64 intra-rama: el <a href="index.html#explorador">explorador</a> de la portada, donde se elige una opción en cada bifurcación y se ve la curva resultante sobre el abanico; el <a href="mapa.html">mapa</a>, donde cada hoja es una especificación y cada bifurcación muestra la mediana de sus opciones; y la <a href="descargas/eeuu_tabla_especificaciones.csv">tabla de las especificaciones</a> (<code>eeuu_tabla_especificaciones.csv</code>), con una fila por especificación, sus decisiones en palabras, la tasa (%) en 1948, 1982 y el último año, y sus años de quiebre.</p>
 </section>
@@ -570,7 +570,7 @@ python run.py                 # descarga, calcula y escribe resultados/ y site/d
 <li>Atkins, R. M. B., Brummet, Q. y Johnson, K. (2025). Understanding the Digital Platform Workforce in the U.S.: Evidence from the Entrepreneurship in the Population Survey. Cambridge (MA): National Bureau of Economic Research. https://www.nber.org/system/files/chapters/c15170/c15170.pdf</li>
 <li>Caixin (2025). In Depth: Blunting the Insecurity in China’s Gig Economy. <em>Caixin Global</em>, 22 de agosto.</li>
 <li>Eurostat (2023). Employment statistics – digital platform workers. <em>Statistics Explained</em> (estadísticas experimentales, piloto de 2022). Luxemburgo: Eurostat.</li>
-<li>IBGE (2023). <em>Teletrabalho e trabalho por meio de plataformas digitais 2022</em>. PNAD Contínua (estadísticas experimentales). Río de Janeiro: Instituto Brasileiro de Geografia e Estatística.</li>
+<li>IBGE (2025). <em>Trabalho por meio de plataformas digitais 2024</em>. PNAD Contínua (estadísticas experimentales). Río de Janeiro: Instituto Brasileiro de Geografia e Estatística.</li>
 <li>NITI Aayog (2022). <em>India’s Booming Gig and Platform Economy: Perspectives and Recommendations on the Future of Work</em>. Nueva Delhi: NITI Aayog.</li>
 <li>Uber Technologies (2025). <em>Uber Announces Results for Fourth Quarter and Full Year 2024</em>. San Francisco: Uber Technologies, 5 de febrero.</li>
 <li>Bai, J. y Perron, P. (1998). Estimating and testing linear models with multiple structural changes. <em>Econometrica</em>, 66(1), 47–78.</li>
@@ -597,7 +597,7 @@ fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) =>
 });
 </script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=a3b12932612020511" defer></script>
-<script src="mapa-cognitivo.js?v=a3b12932612020511" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=d1a59652612020623" defer></script>
+<script src="mapa-cognitivo.js?v=d1a59652612020623" data-modo="fondo" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
 <meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=a3b12932612020511">
+<link rel="stylesheet" href="style.css?v=d1a59652612020623">
 <script src="vendor/d3.min.js"></script>
 </head>
 <body>
@@ -239,6 +239,23 @@
 <li><strong>Intra-rama:</strong> V es sólo la remuneración de los obreros de producción y no supervisores de esas ramas (BLS, CES), desde 1964.</li>
 </ul>
 <p>La masa en poder de compra es S deflactado con el deflactor del PIB (2017 = 100). Deflactar el plusvalor mezcla valor y valor de uso: la serie dice cuántos bienes puede comprar el plusvalor, no cuánto trabajo impago contiene. La medida adecuada del valor es la masa de plustrabajo en horas (sección «EE.UU. en horas de trabajo»). La tasa es S/V.</p>
+</details>
+<h3 id="la-tasa-de-ganancia-con-la-rotacion-del-capital-variable">La tasa de ganancia con la rotación del capital variable</h3>
+<p class="llano">La tasa de ganancia es el plusvalor sobre todo el capital adelantado, fijo y variable. Pero el capitalista no adelanta de una vez los salarios de todo el año: los recupera cada vez que vende lo producido y los vuelve a adelantar. Cuantas más veces rota el capital variable en el año, menos capital variable hay que adelantar, y más se acerca la tasa a la que sólo cuenta el capital fijo. El gráfico muestra las dos cotas que ya están en el conjunto de especificaciones (sin capital variable y con los salarios de todo el año, es decir, una sola rotación) y, entre ellas, la tasa con la rotación estimada. Las existencias de las empresas equivalen a entre tres y cuatro meses de su valor agregado: el capital variable rota unas <span id="k-rot1">—</span> veces al año (<span id="k-rot0">—</span> en <span id="k-rot-a0">—</span>). Con esa rotación, la tasa por ramas pasa de <span id="k-rrot48">—</span> en 1948 a <span id="k-rrot25">—</span> en el último año, entre <span id="k-rkv25">—</span> (una rotación) y <span id="k-rk25">—</span> (sin capital variable). La forma de la curva casi no cambia: la rotación mueve sobre todo el nivel. Como la rotación se acelera (las existencias pesan cada vez menos frente a lo que se produce), la caída de la tasa con rotación es algo más suave que la de la tasa sin capital variable: la reducción del tiempo de rotación es una de las formas en que el capital contrarresta la baja de la tasa de ganancia (Marx, 2021, cap. IV).</p>
+<div class="legend" id="l-rot"></div>
+
+<figure class="placa"><div class="chart" id="c-rot"></div></figure>
+
+<p class="fuente">Fuentes: BEA: cuentas nacionales (NIPA, cuadro 1.14), PIB por industria y activos fijos; BLS: encuesta de establecimientos (CES, vía FRED); Reserva Federal: cuentas financieras (Z.1, existencias de las sociedades no financieras, vía FRED). Cálculo propio.</p>
+<details class="como">
+<summary>¿Cómo se calcula?</summary>
+<p>r = S / (K + v·τ), con S y V como en los gráficos anteriores y K el capital fijo neto del sector empresarial a costo corriente.</p>
+<ul>
+<li><strong>Periodo de rotación τ</strong> (en años): existencias de las sociedades no financieras a fin de año (Reserva Federal, Z.1) divididas por su valor agregado bruto (NIPA, cuadro 1.14). El número de rotaciones al año es 1/τ. Sobre el efecto de la rotación en la tasa de ganancia, Marx (2021, cap. IV).</li>
+<li><strong>Cota del periodo:</strong> el valor agregado excluye el consumo intermedio, así que τ sobrestima el periodo de rotación y la tasa con rotación queda cerca de su cota inferior. Con el valor bruto de producción en el denominador, τ sería aproximadamente la mitad.</li>
+<li>Las existencias de las sociedades no financieras se aplican a todo el sector empresarial.</li>
+<li>Es una variante: el espacio de especificaciones y la estimación central siguen usando K y K + V.</li>
+</ul>
 </details>
 </section>
 <section id="tiempo" class="seccion">
@@ -666,10 +683,10 @@
 <tbody>
 <tr>
 <td>Brasil</td>
-<td>0,9</td>
-<td>1,3</td>
+<td>1,36</td>
+<td>1,59</td>
 <td>2.350</td>
-<td>IBGE, PNAD Contínua 2022: 1,5 millones trabajan por aplicaciones de servicios; 721 mil conductores y unos 170 mil repartidores en moto por aplicación; 46–48 h semanales</td>
+<td>IBGE, PNAD Contínua 2024 (trabajo principal): 878 mil en aplicaciones de transporte de pasajeros sin taxi y 485 mil en aplicaciones de reparto (bajo); más 228 mil en aplicaciones de taxi (alto); 45–46 h semanales</td>
 </tr>
 <tr>
 <td>China</td>
@@ -701,7 +718,7 @@
 </tr>
 </tbody>
 </table>
-<p class="fuente">Fuentes: IBGE (2023), PNAD Contínua, módulo de teletrabajo y trabajo por plataformas digitales; Ministerio de Transporte de China y Meituan, citados por Caixin (2025); NITI Aayog (2022); Atkins, Brummet y Johnson (2025), encuesta EPOP (NBER); Eurostat (2023), estadísticas experimentales de empleo en plataformas digitales; Uber, resultados del cuarto trimestre de 2024. Cálculo propio.</p>
+<p class="fuente">Fuentes: IBGE (2025), PNAD Contínua, módulo de trabajo por plataformas digitales (2024); Ministerio de Transporte de China y Meituan, citados por Caixin (2025); NITI Aayog (2022); Atkins, Brummet y Johnson (2025), encuesta EPOP (NBER); Eurostat (2023), estadísticas experimentales de empleo en plataformas digitales; Uber, resultados del cuarto trimestre de 2024. Cálculo propio.</p>
 <details class="como">
 <summary>¿Cómo se calculan los escenarios?</summary>
 <p>Plustrabajo de plataforma = Σ<sub>países</sub> ETC × horas anuales × e<sub>p</sub> / (1 + e<sub>p</sub>), con e<sub>p</sub> = plusvalor de la plataforma / ingreso neto del trabajador = (comisión − costos no salariales de la plataforma) / ((1 − comisión) × (1 − costos del vehículo)). Parámetros de Uber (movilidad, cuarto trimestre de 2024): comisión del 30 % de la tarifa; escenario bajo, el plusvalor es su EBITDA ajustado (8 % de las reservas); escenario alto, la comisión menos un 40 % de costos no salariales (18 %). Los costos del vehículo (combustible, desgaste, seguro) son el 35 % del ingreso bruto del conductor. Los ETC convierten personas en tiempo completo según la frecuencia con que trabajan (la mitad de los repartidores de Meituan trabajó menos de 30 días en el año). Sólo entran los países con cifras publicadas; el resto del mundo queda fuera, y parte de los repartidores chinos que trabajan para subcontratistas podría estar ya contada como asalariada, lo que exagera el escenario alto. El resultado se suma a la masa central del último año y figura como fila en «Cuánto pesa cada supuesto» (§ masa mundial en horas). Archivos: <code>plataformas_escenarios.csv</code>, <code>plataformas_parametros.csv</code>.</p>
@@ -890,10 +907,10 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=a3b12932612020511"></script>
-<script src="explorador.js?v=a3b12932612020511" defer></script>
+<script src="app.js?v=d1a59652612020623"></script>
+<script src="explorador.js?v=d1a59652612020623" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=a3b12932612020511" defer></script>
-<script src="mapa-cognitivo.js?v=a3b12932612020511" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=d1a59652612020623" defer></script>
+<script src="mapa-cognitivo.js?v=d1a59652612020623" data-modo="fondo" defer></script>
 </body>
 </html>

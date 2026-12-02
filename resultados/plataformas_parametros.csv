@@ -1,5 +1,5 @@
 pais,etc_bajo,etc_alto,horas,fuente
-Brasil,0.9,1.3,2350,"IBGE, PNAD Contínua 2022: 1,5 M trabajan por aplicaciones de servicios (trabajo principal); 721 mil conductores y unos 170 mil motociclistas de reparto por aplicación; 46–48 h semanales"
+Brasil,1.36,1.59,2350,"IBGE, PNAD Contínua, módulo de trabajo por plataformas digitales, 3.er trimestre de 2024 (trabajo principal): 878 mil en aplicaciones de transporte de pasajeros (sin taxi) y 485 mil en aplicaciones de reparto (bajo); más 228 mil en aplicaciones de taxi (alto); 45–46 h semanales; 86 % por cuenta propia"
 China,6.4,18.6,2500,"Ministerio de Transporte: 7,48 M conductores con licencia (2024); Meituan: 7,45 M repartidores activos (la mitad trabajó menos de 30 días al año); informe de empleo de cuello azul: 15 M repartidores (2024). Bajo: conductores con licencia × 0,5 + repartidores de Meituan × 0,35; alto: 37 M conductores registrados × 0,3 + 15 M repartidores × 0,5"
 India,1.0,3.0,2500,"NITI Aayog (2022): 7,7 M trabajadores gig en 2020–21 (con y sin plataforma), 1,3 M en transporte"
 Estados Unidos,1.0,3.5,2000,"Encuesta EPOP (NBER): 2,2 % de los ocupados con trabajo de plataforma como empleo principal; transporte y reparto, entre un tercio y la totalidad"

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methodology — Cognitive Map of Capital</title>
 <link rel="alternate" hreflang="es" href="../metodologia.html">
-<link rel="stylesheet" href="../style.css?v=a3b12932612020511">
+<link rel="stylesheet" href="../style.css?v=d1a59652612020623">
 </head>
 <body class="doc">
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -168,7 +168,7 @@
 </tbody>
 </table>
 <p><strong>Scope of K.</strong> With ‘productive industries only’, the capital of the industries that §3 declares unproductive leaves the denominator and its depreciation is no longer subtracted from the numerator: like the wages of those industries, it is paid out of surplus value (consistency with the by-industry criterion; correction from the November 2026 audit). If intellectual property is already outside K, only equipment and structures are removed from those industries, so as not to subtract their intellectual property twice.</p>
-<p><strong>Denominator.</strong> The rate of profit is defined as pv/(c + v), surplus value over the total capital advanced. In the K + V fork, v is the annual compensation of productive labour in the same variant (a, b or c). Using the annual flow amounts to assuming a single turnover of variable capital per year: if v turns over n times, the variable capital advanced is v/n and the rate lies between the two published variants (K and K + V). The national accounts do not publish the number of turnovers. The fork exists only in the business sector, where v is defined; in the corporate specifications the denominator is K.</p>
+<p><strong>Denominator.</strong> The rate of profit is defined as pv/(c + v), surplus value over the total capital advanced. In the K + V fork, v is the annual compensation of productive labour in the same variant (a, b or c). Using the annual flow amounts to assuming a single turnover of variable capital per year: if v turns over n times, the variable capital advanced is v/n and the rate lies between the two published variants (K and K + V). The national accounts do not publish the number of turnovers. A separate variant estimates it from the inventories of non-financial corporations over their value added, about four turnovers a year since the 1990s (fewer than three in 1948), and shows the resulting rate between the two bounds (<a href="index.html#masa-tasa">home page, ‘The rate of profit with the turnover of variable capital’</a>); the set of specifications does not change. The fork exists only in the business sector, where v is defined; in the corporate specifications the denominator is K.</p>
 <p>K is always the BEA's net stock of fixed assets (end of year). In the business sector, non-profit institutions and households are excluded. The full list of specifications, with all their series, is in the <a href="downloads.html">downloads</a> (<code>eeuu_especificaciones.csv</code>, <code>eeuu_tasas_especificaciones.csv</code>).</p>
 <p><strong>Transparency of the specifications.</strong> Publishing every reasonable combination of decisions, instead of a chosen estimate, is what the international methodological literature calls <em>multiverse analysis</em> (Steegen, Tuerlinckx, Gelman and Vanpaemel, 2016), related to <em>specification curve analysis</em> (Simonsohn, Simmons and Nelson, 2020). The site uses the terms ‘specification space’ or ‘set of possible calculations’; the method is the same: it makes visible how much of a result depends on the data and how much on the decisions with which they are constructed. The site offers three ways into the 288 main specifications and the 64 within-industry ones: the <a href="index.html#explorador">explorer</a> on the home page, where an option is chosen at each fork and the resulting curve is shown over the fan; the <a href="map.html">map</a>, where each leaf is a specification and each fork shows the median of its options; and the <a href="../descargas/eeuu_specifications_table_en.csv">table of specifications</a> (<code>eeuu_specifications_table_en.csv</code>), with one row per specification, its decisions in words, the rate (%) in 1948, 1982 and the latest year, and its break years.</p>
 </section>
@@ -570,7 +570,7 @@ python run.py                 # downloads, computes and writes resultados/ and s
 <li>Atkins, R. M. B., Brummet, Q. and Johnson, K. (2025). Understanding the Digital Platform Workforce in the U.S.: Evidence from the Entrepreneurship in the Population Survey. Cambridge (MA): National Bureau of Economic Research. https://www.nber.org/system/files/chapters/c15170/c15170.pdf</li>
 <li>Caixin (2025). In Depth: Blunting the Insecurity in China’s Gig Economy. <em>Caixin Global</em>, 22 August.</li>
 <li>Eurostat (2023). Employment statistics – digital platform workers. <em>Statistics Explained</em> (experimental statistics, 2022 pilot). Luxembourg: Eurostat.</li>
-<li>IBGE (2023). <em>Teletrabalho e trabalho por meio de plataformas digitais 2022</em>. PNAD Contínua (experimental statistics). Rio de Janeiro: Instituto Brasileiro de Geografia e Estatística.</li>
+<li>IBGE (2025). <em>Trabalho por meio de plataformas digitais 2024</em>. PNAD Contínua (experimental statistics). Rio de Janeiro: Instituto Brasileiro de Geografia e Estatística.</li>
 <li>NITI Aayog (2022). <em>India’s Booming Gig and Platform Economy: Perspectives and Recommendations on the Future of Work</em>. New Delhi: NITI Aayog.</li>
 <li>Uber Technologies (2025). <em>Uber Announces Results for Fourth Quarter and Full Year 2024</em>. San Francisco: Uber Technologies, 5 February.</li>
 <li>Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. <em>Econometrica</em>, 66(1), 47–78.</li>
@@ -597,7 +597,7 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
 });
 </script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=a3b12932612020511" defer></script>
-<script src="../mapa-cognitivo.js?v=a3b12932612020511" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=d1a59652612020623" defer></script>
+<script src="../mapa-cognitivo.js?v=d1a59652612020623" data-modo="fondo" defer></script>
 </body>
 </html>
