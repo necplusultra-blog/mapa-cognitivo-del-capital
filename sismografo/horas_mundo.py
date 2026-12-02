@@ -25,6 +25,18 @@ VARIANTES = (('educación y salud productivas', True), ('educación y salud fuer
 # sin fines de lucro quedan fuera (publico.py). Se obtiene combinando las dos variantes anteriores.
 CENTRAL = 'educación y salud públicas fuera'
 HORAS_CHINA = 46 * 50   # horas anuales por asalariado (supuesto explícito: 46 h semanales, 50 semanas)
+# Depreciación atribuida al capital (decisión del autor, 1 dic. 2026): la razón PWT δ·K/Y (toda la economía) se aplica
+# sólo al valor agregado capitalista (v + pv), no a todo el valor agregado de mercado: las herramientas, animales y
+# locales de los trabajadores por cuenta propia no son capital, y su desgaste no se descuenta del plusvalor.
+# r = D/v = (δK/Y) · (v + pv)/v = (δK/Y)(1 + e). La regla anterior, (δK/Y) · VA_mercado / v = (δK/Y)(1 + e + cp/v),
+# queda como fila del cuadro de sensibilidad.
+REGLA_DEP = 'proporcional'   # o 'va_mercado'
+
+
+def _r_dep(dd, e, cp_v):
+    return dd * (1 + e + (cp_v if REGLA_DEP == 'va_mercado' else 0.0))
+
+
 CACHE_ILO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'datos_cache', 'ilo_chn_asalariados.csv')
 
 
@@ -85,7 +97,7 @@ def _pais(c, y, piv, improd, fuera, s_chn=None, agro_fuera=False, metodo_china='
     return dict(v=v, cp=cp, vam=vam, pv=vam - cp - v, N=N, H=H)
 
 
-def calcular(dir_datos, dir_out):
+def calcular(dir_datos, dir_out, ligero=False):
     fn = os.path.join(dir_datos, 'wiod', 'Socio_Economic_Accounts.xlsx')
     if not os.path.exists(fn):
         fn = os.path.join(os.path.dirname(CACHE_ILO), 'wiod_sea.xlsx')
@@ -109,10 +121,10 @@ def calcular(dir_datos, dir_out):
                 if not 0 < e < 8:   # datos anómalos (p. ej. Taiwán en algunos años): se excluyen y se registran
                     excluidos.append(dict(variante=variante, pais=c, anio=y, e=round(float(e), 3))); continue
                 dd = float(dep[c].get(y, np.nan)) if c in dep else np.nan
-                r = dd * o['vam'] / o['v'] if not np.isnan(dd) else np.nan
+                r = _r_dep(dd, e, o['cp'] / o['v']) if not np.isnan(dd) else np.nan
                 filas.append(dict(variante=variante, pais=c, anio=y, obreros_mill=o['N'] / 1000, horas_mill=o['H'], e=e,
                                   r=r, cp_v=o['cp'] / o['v'], dep_pib=dd, china_estimada=c == 'CHN',
-                                  fuente_e='WIOD por rama', fuente_obreros='WIOD por rama', fuente_r='PWT (δ·K/Y × VA de mercado)'))
+                                  fuente_e='WIOD por rama', fuente_obreros='WIOD por rama', fuente_r='PWT (δ·K/Y × VA capitalista)'))
                 # variantes de sensibilidad para India y China (solo año base y para el cuadro de sensibilidad)
                 if c in ('IND', 'CHN') and y == Y[-1]:
                     for etiqueta, kw in (('agricultura fuera', dict(agro_fuera=True)),
@@ -172,6 +184,8 @@ def calcular(dir_datos, dir_out):
     # Panel ampliado (F3e): las economías de TiM que no están en WIOD se miden aparte y se publican como variante,
     # sin entrar en la estimación central (decisión pendiente del autor).
     X_amp, diag_amp = pd.DataFrame(), pd.DataFrame()
+    if ligero:   # sólo el agregado central (para el cuadro de sensibilidad de la regla de depreciación)
+        return agregar(_cerrar(P, dir_datos, None)[0])
     try:
         from sismografo import paises_ampliados
         X_amp, diag_amp = paises_ampliados.calcular(dir_datos)
@@ -230,6 +244,30 @@ def calcular(dir_datos, dir_out):
                           ignore_index=True)
         except Exception as e:  # noqa: BLE001
             print('Agregado del panel ampliado omitido:', repr(e))
+    # Regla anterior de depreciación (δK/Y sobre todo el valor agregado de mercado): se recalcula la central entera
+    try:
+        import tempfile
+        global REGLA_DEP
+        regla, REGLA_DEP = REGLA_DEP, 'va_mercado'
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                Av = calcular(dir_datos, tmp, ligero=True)
+        finally:
+            REGLA_DEP = regla
+        c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
+        cv = Av[(Av.variante == CENTRAL) & (Av.china == 'con China')].set_index('anio')
+        y = int(c.index.max())
+        S = pd.concat([S, pd.DataFrame([dict(anio=y, caso='Neta con la regla anterior de depreciación (sobre todo el VA de mercado)',
+                                             plustrabajo_mmh=float(cv.plustrabajo_neto_mmh[y]), obreros_mill=float(cv.obreros_mill[y]),
+                                             diferencia_pct=float((cv.plustrabajo_neto_mmh[y] / c.plustrabajo_mmh[y] - 1) * 100),
+                                             nota=f'atribuye al capital también el desgaste de los medios de los cuentapropistas; neta central '
+                                                  f'{c.plustrabajo_neto_mmh[y]:.0f}; masa neta 2018–{y}: '
+                                                  f'{(cv.plustrabajo_neto_mmh[y] / cv.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} % '
+                                                  f'(central: {(c.plustrabajo_neto_mmh[y] / c.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} %)')])],
+                      ignore_index=True)
+        Av.to_csv(os.path.join(dir_out, 'mundo_horas_regla_dep_anterior.csv'), index=False)
+    except Exception as e:  # noqa: BLE001
+        print('Sensibilidad de la regla de depreciación omitida:', repr(e))
     S.to_csv(os.path.join(dir_out, 'mundo_horas_sensibilidad.csv'), index=False)
     return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp, plataformas=E_pl)
 
@@ -379,7 +417,7 @@ def sensibilidad(P, SB, share_ees, piv):
 
 def calibrar_r(P, X, R):
     """La razón PWT δ·K/Y abarca todo el capital fijo (incluidas viviendas y capital público), por lo que aplicada al
-    valor agregado de mercado sobrestima la depreciación de las ramas capitalistas. Donde la OCDE mide el consumo de
+    valor agregado capitalista sobrestima la depreciación de las ramas capitalistas. Donde la OCDE mide el consumo de
     capital fijo por rama (P51C), se calibra cada país con k = r_OCDE(2014) / r_PWT(2014); para el resto de los países
     se usa la mediana de esos k. El factor se aplica a toda la serie del país (2000–2025)."""
     var = VARIANTES[0][0]; base = int(P.anio.max())
@@ -559,7 +597,7 @@ def combinar_ocde(P, X, R, dep):
                               fuente_e='OCDE por rama' if ult_e is not None and y <= ult_e else 'OIT (participación del trabajo)',
                               fuente_obreros='OCDE por rama' if ult_N is not None and y <= ult_N else xi.fuente_obreros.get(y, 'OIT'),
                               fuente_horas='OCDE por rama' if tieneH and ult_N is not None and y <= ult_N else xi.fuente_horas.get(y, 'OIT'),
-                              fuente_r='OCDE por rama (P51C)' if tieneR and y <= ult_r else 'PWT (δ·K/Y × VA de mercado)'))
+                              fuente_r='OCDE por rama (P51C)' if tieneR and y <= ult_r else 'PWT (δ·K/Y × VA capitalista)'))
         reemplazados.add((c, var))
         if var == VARIANTES[0][0]:
             diag.append(dict(pais=c, e_wiod_2014=b.e, e_ocde_2014=r.e[base], N_ocde_sobre_wiod=(r.N_mill[base] / b.obreros_mill) if tieneN else np.nan,
@@ -675,10 +713,10 @@ def extender(P, dep=None, hasta=2025):
                 e = b.e * odds[y] / odds[base]
                 N = b.obreros_mill * N_idx[y]; H = b.horas_mill * N_idx[y] * h_idx[y]
                 dd = float(dser.reindex(range(base, y + 1)).ffill().get(y, np.nan)) if dser is not None else np.nan
-                # r = D/v = (D/VA) · (VA de mercado / v), con VA de mercado / v = 1 + e + cp/v (cp/v del año base)
-                r = dd * (1 + e + b.cp_v) if not np.isnan(dd) else np.nan
+                # r = D/v = (δK/Y)(1 + e): depreciación del capital en proporción a su valor agregado (véase REGLA_DEP)
+                r = _r_dep(dd, e, b.cp_v) if not np.isnan(dd) else np.nan
                 filas.append(dict(variante=variante, pais=c, anio=y, obreros_mill=N, horas_mill=H, e=e, r=r, cp_v=b.cp_v,
                                   dep_pib=dd, china_estimada=c == 'CHN', extension=True, fuente_e='OIT (participación del trabajo)',
                                   fuente_obreros=fuente_n, fuente_horas='OIT' if h is not None else 'constante',
-                                  fuente_r='PWT (δ·K/Y × VA de mercado)'))
+                                  fuente_r='PWT (δ·K/Y × VA capitalista)'))
     return pd.DataFrame(filas)

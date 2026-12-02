@@ -25,6 +25,7 @@ menu: World
 - [[archivo mundo_horas_sensibilidad.csv]] How much each assumption weighs: difference from the central estimate.
 - [[archivo mundo_neta_robustez.csv]] Net mass with different estimates of depreciation in China and India.
 - [[archivo mundo_neta_robustez_resumen.csv]] Its summary: change 2000–2018 and since 2018.
+- [[archivo mundo_horas_regla_dep_anterior.csv]] World aggregates with the previous depreciation rule (over all market value added), as a contrast.
 - [[archivo bloque_b_mundo.csv]] What counts as surplus value, on the world scale.
 - [[archivo bloque_b_cuotas_wiod.csv]] Commercial rent and household financial services as a share of value added, by country (WIOD).
 - [[archivo fuerzas_mundo.csv]] Daily minutes of productive, necessary and surplus labour per inhabitant.

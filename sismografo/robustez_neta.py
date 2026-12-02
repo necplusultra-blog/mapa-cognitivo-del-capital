@@ -41,7 +41,7 @@ def calcular(dir_out, hm):
     from .horas_mundo import CENTRAL
     Q = hm['P'][hm['P'].variante == CENTRAL].copy()
     Q = Q[Q.dep_pib.notna() & Q.r.notna()]
-    k = Q.r / Q.dep_pib                                                          # VA_mercado / v por país y año
+    k = Q.r / Q.dep_pib                                                          # (1 + e) · k de calibración, por país y año
     bm = _banco_mundial()
     piv = bm.pivot_table(index='anio', columns='pais', values='cfc_pct_inb') / 100 if len(bm) else pd.DataFrame()
     if len(piv): piv = piv.reindex(range(int(piv.index.min()), int(Q.anio.max()) + 1)).ffill()

@@ -25,6 +25,7 @@ menu: Mundo
 - [[archivo mundo_horas_sensibilidad.csv]] Cuánto pesa cada supuesto: diferencia respecto de la estimación central.
 - [[archivo mundo_neta_robustez.csv]] Masa neta con distintas estimaciones de la depreciación de China e India.
 - [[archivo mundo_neta_robustez_resumen.csv]] Su resumen: variación 2000–2018 y desde 2018.
+- [[archivo mundo_horas_regla_dep_anterior.csv]] Agregados mundiales con la regla anterior de depreciación (sobre todo el valor agregado de mercado), como contraste.
 - [[archivo bloque_b_mundo.csv]] Qué cuenta como plusvalor, en la escala mundial.
 - [[archivo bloque_b_cuotas_wiod.csv]] Renta comercial y servicios financieros de los hogares como proporción del valor agregado, por país (WIOD).
 - [[archivo fuerzas_mundo.csv]] Minutos diarios de trabajo productivo, necesario y plustrabajo por habitante.
