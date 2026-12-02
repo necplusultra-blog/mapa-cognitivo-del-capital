@@ -222,13 +222,13 @@ content:
           - name: leyenda_eje
             label: "Leyenda eje"
             type: string
-          - name: leyenda_decisión_eeuu
+          - name: leyenda_decision_eeuu
             label: "Leyenda decisión EE.UU."
             type: string
-          - name: leyenda_decisión_mundo
+          - name: leyenda_decision_mundo
             label: "Leyenda decisión mundo"
             type: string
-          - name: leyenda_especificación
+          - name: leyenda_especificacion
             label: "Leyenda especificación"
             type: string
           - name: leyenda_crisis
@@ -256,7 +256,7 @@ content:
           - name: tipo_hoja
             label: "Tipo: hoja"
             type: string
-          - name: tipo_decisión
+          - name: tipo_decision
             label: "Tipo: bifurcación"
             type: string
           - name: tipo_familia
@@ -289,16 +289,16 @@ content:
           - name: glosario_csv
             label: "Glosario (CSV)"
             type: string
-          - name: decisión_explicita
+          - name: decision_explicita
             label: "Decision explicita"
             type: string
-          - name: abrev_especificaciónes
+          - name: abrev_especificaciones
             label: "Abreviatura de especificaciónes"
             type: string
-          - name: decisiónes_especificación
+          - name: decisiones_especificacion
             label: "Decisiones especificación"
             type: string
-          - name: curva_especificación
+          - name: curva_especificacion
             label: "Curva especificación"
             type: string
           - name: curva_opciones
@@ -328,7 +328,7 @@ content:
           - name: empalmes
             label: "Empalmes"
             type: string
-          - name: esta_especificación
+          - name: esta_especificacion
             label: "Esta especificación"
             type: string
           - name: mediana_rama
@@ -536,10 +536,10 @@ content:
           - name: enlace_plusvalor
             label: "Enlace plusvalor"
             type: string
-          - name: sub_especificación
+          - name: sub_especificacion
             label: "Subtítulo: especificación"
             type: string
-          - name: sub_especificación_mundial
+          - name: sub_especificacion_mundial
             label: "Subtítulo: especificación mundial"
             type: string
           - name: no_aplica
