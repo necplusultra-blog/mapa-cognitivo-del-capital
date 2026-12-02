@@ -1,6 +1,6 @@
 anio,caso,plustrabajo_mmh,obreros_mill,diferencia_pct,nota
 2014,Estimación central (bruta),1402.6647102276468,989.7742057276465,0.0,
-2014,Neta de depreciación,1231.7926066812092,989.7742057276465,-12.1819635370099,pv − consumo de capital fijo de las ramas de mercado
+2014,Neta de depreciación,1257.3802695926236,989.7742057276465,-10.357745480845837,pv − consumo de capital fijo de las ramas de mercado
 2014,Educación y salud públicas incluidas,1513.0518095615234,1118.6424266465604,7.869813685977811,contraste: cuenta como productivo el trabajo pagado con impuestos
 2014,Educación y salud enteras fuera,1348.5865867244775,918.0128687243475,-3.855384904806858,contraste: excluye también las escuelas y clínicas capitalistas
 2014,China: 44 h semanales,1381.4922891402678,989.7742057276465,-1.5094427722461834,jornada supuesta (central: 46 h × 50 semanas)
@@ -9,7 +9,7 @@ anio,caso,plustrabajo_mmh,obreros_mill,diferencia_pct,nota
 2014,India y China: agricultura fuera,1229.6944189186092,889.6324381125902,-12.331549375115125,"Contraste: excluye la agricultura de ambos países, que según el criterio adoptado es productiva cuando su salario es capital"
 2014,China: método anterior (participación general),1442.4057019723393,1018.5206758073329,2.833249560990425,participación de asalariados de toda la economía aplicada también a la agricultura
 2025,Estimación central (bruta),1470.9821280425576,1076.7098443553239,0.0,
-2025,Neta de depreciación,1255.0386727700834,1076.7098443553239,-14.68022290385208,pv − consumo de capital fijo de las ramas de mercado
+2025,Neta de depreciación,1289.3904900361867,1076.7098443553239,-12.34492483250057,pv − consumo de capital fijo de las ramas de mercado
 2025,Educación y salud públicas incluidas,1592.885595912643,1220.4489458104742,8.287216108621443,contraste: cuenta como productivo el trabajo pagado con impuestos
 2025,Educación y salud enteras fuera,1411.4436592923992,994.149548215126,-4.0475317554936385,contraste: excluye también las escuelas y clínicas capitalistas
 2025,China: 44 h semanales,1449.6319304667863,1076.7098443553239,-1.451424675307389,jornada supuesta (central: 46 h × 50 semanas)
@@ -20,4 +20,5 @@ anio,caso,plustrabajo_mmh,obreros_mill,diferencia_pct,nota
 2025,China: método anterior (participación general),1511.0568092566048,1105.3732718677088,2.724348613764249,participación de asalariados de toda la economía aplicada también a la agricultura
 2025,Plataformas de transporte y reparto: escenario bajo,1474.4445579490996,1086.3098443553238,0.2353821872159335,"9.6 millones de ETC, e de plataforma 0.18; Brasil, China, India, EE.UU. y UE"
 2025,Plataformas de transporte y reparto: escenario alto,1489.6496870976757,1104.109844355324,1.2690541033261304,"27.4 millones de ETC, e de plataforma 0.40; Brasil, China, India, EE.UU. y UE"
-2025,Panel ampliado: 35 economías más (OCDE TiM),1817.0679218755856,1315.2076306453566,23.527532200106727,masa neta 2018–2025: +1.9 % (central: -0.1 %)
+2025,Panel ampliado: 35 economías más (OCDE TiM),1817.0679218755856,1315.2076306453566,23.527532200106727,masa neta 2018–2025: +2.3 % (central: +0.4 %)
+2025,Neta con la regla anterior de depreciación (sobre todo el VA de mercado),1255.0386727700834,1076.7098443553239,-14.68022290385208,atribuye al capital también el desgaste de los medios de los cuentapropistas; neta central 1289; masa neta 2018–2025: -0.1 % (central: +0.4 %)
