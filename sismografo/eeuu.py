@@ -277,6 +277,19 @@ def calcular(dir_datos, dir_out):
         r, S_, K = bus(prod, 'cc', False, 'incl', 'todo', False)
         masa[prod] = pd.DataFrame({'S': S_, 'S_real_2017': S_ / DEFL * 100, 'V': V[prod], 'K': K, 'e': S_ / V[prod], 'K_V': K / V[prod], 'r': r})
     masa['c'] = masa['c'].loc[INICIO_C:]
+    # Rotación del capital variable (variante; la central y el espacio de especificaciones no cambian). La bifurcación
+    # K + V usa el flujo salarial anual, es decir, una sola rotación al año. El capital variable adelantado es v·τ, con
+    # τ = periodo de rotación del capital circulante en años (Marx, El Capital II, caps. XV–XVI; III, cap. IV). Se aproxima con las
+    # existencias de las sociedades no financieras (Z.1) sobre su valor agregado bruto (NIPA 1.14): como el
+    # denominador excluye el consumo intermedio, τ es una cota superior del periodo, y la tasa resultante, una cota
+    # inferior entre las tasas con rotación. Queda entre r = S/K (rotación instantánea) y r = S/(K + V) (una al año).
+    tau = (D.INV / D.s('N', 'A455RC')).reindex(Y)
+    for prod in ('b', 'c'):
+        m = masa[prod]; t_ = tau.reindex(m.index)
+        m['tau_rotacion'] = t_
+        m['rotaciones_anuales'] = 1 / t_
+        m['r_KV'] = m['S'] / (m['K'] + m['V'])
+        m['r_rot'] = m['S'] / (m['K'] + t_ * m['V'])
     # Del dinero al tiempo de trabajo (lectura macromonetaria): la tasa de plusvalor medida en dinero es la
     # proporción plustrabajo/trabajo necesario de los obreros productivos. Masa = e × número de obreros.
     c = masa['c']; N_ = D.N_prod.reindex(c.index); H_ = D.H_prod.reindex(c.index)

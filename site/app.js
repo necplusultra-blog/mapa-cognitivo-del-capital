@@ -390,6 +390,17 @@ function draw() {
   legend('l-masa', ['Por ramas (desde 1948)', 'Corrección intra-rama (desde 1964)']);
   lineChart('c-masa', masa, [{ key: 'masa_ramas', label: 'Por ramas' }, { key: 'masa_intra', label: 'Intra-rama' }], { tipfmt: d3.format(',.0f'), aria: 'Masa de plusvalor en poder de compra' });
   lineChart('c-e', masa, [{ key: 'e_ramas', label: 'Por ramas' }, { key: 'e_intra', label: 'Intra-rama' }], { yfmt: d3.format('.1f'), aria: 'Tasa de plusvalor' });
+  // rotación del capital variable (variante): r = S/K, S/(K + v·τ) y S/(K + V)
+  if (masa.length && masa[masa.length - 1].r_ramas_rot != null) {
+    const ROT = [['r_ramas_k', 'Por ramas, S/K (sin capital variable)'], ['r_ramas_rot', 'Por ramas, S/(K + v·τ) (con rotación)'], ['r_ramas_kv', 'Por ramas, S/(K + V) (una rotación al año)'], ['r_intra_rot', 'Intra-rama, S/(K + v·τ) (desde 1964)']];
+    legend('l-rot', ROT.map((x) => x[1]));
+    lineChart('c-rot', masa, ROT.map(([key, label]) => ({ key, label })), { yfmt: (v) => v + PCT, tipfmt: (v) => d3.format('.1f')(v) + PCT, aria: 'Tasa de ganancia con la rotación del capital variable' });
+    const rr = masa.filter((r) => r.rotaciones != null), r0 = rr[0], r1 = rr[rr.length - 1];
+    set('k-rot0', f1(r0.rotaciones)); set('k-rot1', f1(r1.rotaciones)); set('k-rot-a0', r0.anio); set('k-rot-a1', r1.anio);
+    const m0 = masa[0], m1 = masa[masa.length - 1];
+    set('k-rrot48', f1(m0.r_ramas_rot) + PCT); set('k-rrot25', f1(m1.r_ramas_rot) + PCT);
+    set('k-rk25', f1(m1.r_ramas_k) + PCT); set('k-rkv25', f1(m1.r_ramas_kv) + PCT);
+  }
   set('m-wsrc', `${meta.mundo_fuente}. ${meta.mundo_nbal} países con datos continuos desde 1960 (de ${meta.mundo_n}). Ponderación por stock de capital. Tasas en %.`);
   const wk = Object.keys(mtasas[0]).filter((k) => k !== 'anio');
   const name = { bruta: 'Bruta', neta: 'Neta de depreciación', irr: 'Tasa interna de retorno (PWT)' };

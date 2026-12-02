@@ -49,13 +49,13 @@ Although there are no series, there are scattered figures for the countries wher
 
 | Country or region | FTE, low scenario (millions) | FTE, high scenario (millions) | Annual hours per FTE | Source |
 |---|---|---|---|---|
-| Brazil | 0.9 | 1.3 | 2,350 | IBGE, PNAD Contínua 2022: 1.5 million work through service apps; 721 thousand drivers and some 170 thousand motorcycle couriers through apps; 46–48 h a week |
+| Brazil | 1.36 | 1.59 | 2,350 | IBGE, PNAD Contínua 2024 (main job): 878 thousand on passenger-transport apps excluding taxis and 485 thousand on delivery apps (low); plus 228 thousand on taxi apps (high); 45–46 h a week |
 | China | 6.4 | 18.6 | 2,500 | 7.48 million licensed ride-hailing drivers (2024); 7.45 million active Meituan riders, half with fewer than 30 days of work a year; 15 million delivery workers (2024) |
 | India | 1.0 | 3.0 | 2,500 | NITI Aayog (2022): 7.7 million gig workers in 2020–21, 1.3 million in transport |
 | United States | 1.0 | 3.5 | 2,000 | EPOP survey (NBER): 2.2% of workers with platform work as their main job |
 | European Union | 0.3 | 1.0 | 1,800 | Eurostat, 2022 pilot: 0.65% of the population aged 15 to 64 in the last month; 22.7% of them, more than 30 h a month |
 
-Sources: IBGE (2023), PNAD Contínua, module on telework and work through digital platforms; China's Ministry of Transport and Meituan, cited by Caixin (2025); NITI Aayog (2022); Atkins, Brummet and Johnson (2025), EPOP survey (NBER); Eurostat (2023), experimental statistics on digital platform employment; Uber, fourth-quarter 2024 results. Own calculation.
+Sources: IBGE (2025), PNAD Contínua, module on work through digital platforms (2024); China's Ministry of Transport and Meituan, cited by Caixin (2025); NITI Aayog (2022); Atkins, Brummet and Johnson (2025), EPOP survey (NBER); Eurostat (2023), experimental statistics on digital platform employment; Uber, fourth-quarter 2024 results. Own calculation.
 {: .fuente }
 
 :::como How are the scenarios calculated?

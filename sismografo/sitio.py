@@ -32,7 +32,9 @@ def escribir(ee, mu, dir_site):
     _w(f'{d}/eeuu_decadas.json', ee['trans'])
     mb, mc = ee['masa']['b'], ee['masa']['c']
     masa = pd.DataFrame({'masa_ramas': mb['S_real_2017'] / 1000, 'masa_intra': mc['S_real_2017'] / 1000,
-                         'e_ramas': mb['e'], 'e_intra': mc['e'], 'kv_ramas': mb['K_V'], 'kv_intra': mc['K_V']}).round(3)
+                         'e_ramas': mb['e'], 'e_intra': mc['e'], 'kv_ramas': mb['K_V'], 'kv_intra': mc['K_V'],
+                         'r_ramas_k': mb['r'] * 100, 'r_ramas_rot': mb['r_rot'] * 100, 'r_ramas_kv': mb['r_KV'] * 100,
+                         'r_intra_rot': mc['r_rot'] * 100, 'rotaciones': mb['rotaciones_anuales']}).round(3)
     masa.index.name = 'anio'; _w(f'{d}/eeuu_masa.json', _rows(masa))
     tiempo = mc[['obreros_productivos_mill', 'horas_plustrabajo_mill', 'semana_horas', 'semana_necesario', 'semana_plustrabajo', 'semana_tc_necesario', 'semana_tc_plustrabajo',
                  'e', 'plusvalor_por_obrero_real', 'expresion_monetaria_hora', 'expresion_monetaria_hora_real']].copy()

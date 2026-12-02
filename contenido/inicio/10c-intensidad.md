@@ -49,13 +49,13 @@ Aunque no hay series, sí hay cifras sueltas para los países donde este trabajo
 
 | País o región | ETC, escenario bajo (millones) | ETC, escenario alto (millones) | Horas anuales por ETC | Fuente |
 |---|---|---|---|---|
-| Brasil | 0,9 | 1,3 | 2.350 | IBGE, PNAD Contínua 2022: 1,5 millones trabajan por aplicaciones de servicios; 721 mil conductores y unos 170 mil repartidores en moto por aplicación; 46–48 h semanales |
+| Brasil | 1,36 | 1,59 | 2.350 | IBGE, PNAD Contínua 2024 (trabajo principal): 878 mil en aplicaciones de transporte de pasajeros sin taxi y 485 mil en aplicaciones de reparto (bajo); más 228 mil en aplicaciones de taxi (alto); 45–46 h semanales |
 | China | 6,4 | 18,6 | 2.500 | 7,48 millones de conductores con licencia (2024); 7,45 millones de repartidores activos de Meituan, la mitad con menos de 30 días de trabajo al año; 15 millones de repartidores (2024) |
 | India | 1,0 | 3,0 | 2.500 | NITI Aayog (2022): 7,7 millones de trabajadores gig en 2020–21, 1,3 millones en el transporte |
 | EE.UU. | 1,0 | 3,5 | 2.000 | Encuesta EPOP (NBER): 2,2 % de los ocupados con trabajo de plataforma como empleo principal |
 | Unión Europea | 0,3 | 1,0 | 1.800 | Eurostat, piloto 2022: 0,65 % de la población de 15 a 64 años en el último mes; 22,7 % de ellos, más de 30 h al mes |
 
-Fuentes: IBGE (2023), PNAD Contínua, módulo de teletrabajo y trabajo por plataformas digitales; Ministerio de Transporte de China y Meituan, citados por Caixin (2025); NITI Aayog (2022); Atkins, Brummet y Johnson (2025), encuesta EPOP (NBER); Eurostat (2023), estadísticas experimentales de empleo en plataformas digitales; Uber, resultados del cuarto trimestre de 2024. Cálculo propio.
+Fuentes: IBGE (2025), PNAD Contínua, módulo de trabajo por plataformas digitales (2024); Ministerio de Transporte de China y Meituan, citados por Caixin (2025); NITI Aayog (2022); Atkins, Brummet y Johnson (2025), encuesta EPOP (NBER); Eurostat (2023), estadísticas experimentales de empleo en plataformas digitales; Uber, resultados del cuarto trimestre de 2024. Cálculo propio.
 {: .fuente }
 
 :::como ¿Cómo se calculan los escenarios?

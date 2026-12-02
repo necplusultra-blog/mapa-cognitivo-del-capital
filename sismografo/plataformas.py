@@ -21,9 +21,10 @@ import pandas as pd
 
 # ETC en millones (bajo, alto) y horas anuales por ETC; fuente de cada cifra
 PARAMETROS = [
-    dict(pais='Brasil', etc_bajo=0.9, etc_alto=1.3, horas=2350,
-         fuente='IBGE, PNAD Contínua 2022: 1,5 M trabajan por aplicaciones de servicios (trabajo principal); 721 mil '
-                'conductores y unos 170 mil motociclistas de reparto por aplicación; 46–48 h semanales'),
+    dict(pais='Brasil', etc_bajo=1.36, etc_alto=1.59, horas=2350,
+         fuente='IBGE, PNAD Contínua, módulo de trabajo por plataformas digitales, 3.er trimestre de 2024 (trabajo '
+                'principal): 878 mil en aplicaciones de transporte de pasajeros (sin taxi) y 485 mil en aplicaciones de '
+                'reparto (bajo); más 228 mil en aplicaciones de taxi (alto); 45–46 h semanales; 86 % por cuenta propia'),
     dict(pais='China', etc_bajo=6.4, etc_alto=18.6, horas=2500,
          fuente='Ministerio de Transporte: 7,48 M conductores con licencia (2024); Meituan: 7,45 M repartidores activos '
                 '(la mitad trabajó menos de 30 días al año); informe de empleo de cuello azul: 15 M repartidores (2024). '

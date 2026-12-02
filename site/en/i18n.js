@@ -7,6 +7,9 @@ window.TRAD_EN = {
   'Expresión monetaria del tiempo de trabajo': 'Monetary expression of labour time', 'Masa de plusvalor en poder de compra': 'Mass of surplus value in purchasing power',
   'Masa mundial de ganancia': 'World mass of profit', 'Masa mundial de ganancia bruta': 'World gross mass of profit', 'Masa mundial de plustrabajo en horas': 'World mass of surplus labour in hours',
   'Peso del grupo IA': 'Weight of the AI group', 'Sin China': 'Without China', 'Tasa de plusvalor': 'Rate of surplus value', 'Tasa de plusvalor mundial en horas': 'World rate of surplus value in hours',
+  'Por ramas, S/K (sin capital variable)': 'By industry, S/K (no variable capital)', 'Por ramas, S/(K + v·τ) (con rotación)': 'By industry, S/(K + v·τ) (with turnover)',
+  'Por ramas, S/(K + V) (una rotación al año)': 'By industry, S/(K + V) (one turnover a year)', 'Intra-rama, S/(K + v·τ) (desde 1964)': 'Within industries, S/(K + v·τ) (from 1964)',
+  'Tasa de ganancia con la rotación del capital variable': 'Rate of profit with the turnover of variable capital',
   'Horas por obrero (extensión de la jornada)': 'Paid hours per worker (working day and composition of employment)',
   // países y regiones
   'EE.UU.': 'United States', 'Alemania': 'Germany', 'Japón': 'Japan', 'México': 'Mexico', 'Brasil': 'Brazil', 'Mundo': 'World',

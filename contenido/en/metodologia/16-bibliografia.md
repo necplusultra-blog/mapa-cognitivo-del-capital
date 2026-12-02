@@ -63,7 +63,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Atkins, R. M. B., Brummet, Q. and Johnson, K. (2025). Understanding the Digital Platform Workforce in the U.S.: Evidence from the Entrepreneurship in the Population Survey. Cambridge (MA): National Bureau of Economic Research. https://www.nber.org/system/files/chapters/c15170/c15170.pdf
 - Caixin (2025). In Depth: Blunting the Insecurity in China’s Gig Economy. *Caixin Global*, 22 August.
 - Eurostat (2023). Employment statistics – digital platform workers. *Statistics Explained* (experimental statistics, 2022 pilot). Luxembourg: Eurostat.
-- IBGE (2023). *Teletrabalho e trabalho por meio de plataformas digitais 2022*. PNAD Contínua (experimental statistics). Rio de Janeiro: Instituto Brasileiro de Geografia e Estatística.
+- IBGE (2025). *Trabalho por meio de plataformas digitais 2024*. PNAD Contínua (experimental statistics). Rio de Janeiro: Instituto Brasileiro de Geografia e Estatística.
 - NITI Aayog (2022). *India’s Booming Gig and Platform Economy: Perspectives and Recommendations on the Future of Work*. New Delhi: NITI Aayog.
 - Uber Technologies (2025). *Uber Announces Results for Fourth Quarter and Full Year 2024*. San Francisco: Uber Technologies, 5 February.
 - Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
