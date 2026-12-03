@@ -479,7 +479,7 @@ function drawHM(H, Pz, meta) {
   set('hm-excl', Pz.excluidos.length ? Pz.excluidos.join(', ') : 'ninguna');
 }
 
-// Panel ampliado (F3e): la masa mundial con las economías de TiM que no están en WIOD
+// Economías de TiM fuera de WIOD (F3e; en la central desde el 3 dic. 2026) frente a la variante de los 42 países de WIOD
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;
@@ -487,17 +487,17 @@ function drawAMP(M) {
   const pct = (x, y) => d3.format('+.1f')((x / y - 1) * 100) + PCT;
   set('amp-n', String(M.n_nuevas)); set('amp-total', String(M.n_total));
   document.querySelectorAll('.amp-fin').forEach((e) => { e.textContent = z.anio; });
-  set('amp-obr', f0(z.obreros_ampliado - z.obreros_central)); set('amp-masa', f0(z.bruta_ampliado));
-  set('amp-dif', pct(z.bruta_ampliado, z.bruta_central));
-  set('amp-b', pct(z.bruta_ampliado, a.bruta_ampliado)); set('amp-b0', pct(z.bruta_central, a.bruta_central));
+  set('amp-obr', f0(z.obreros_central - z.obreros_42)); set('amp-masa', f0(z.bruta_central)); set('amp-masa42', f0(z.bruta_42));
+  set('amp-dif', pct(z.bruta_central, z.bruta_42));
+  set('amp-b', pct(z.bruta_central, a.bruta_central)); set('amp-b0', pct(z.bruta_42, a.bruta_42));
   if (b18) {
-    set('amp-n18', pct(b18.neta_ampliado, a.neta_ampliado)); set('amp-n18c', pct(b18.neta_central, a.neta_central));
-    set('amp-nf', pct(z.neta_ampliado, b18.neta_ampliado)); set('amp-nfc', pct(z.neta_central, b18.neta_central));
+    set('amp-n18', pct(b18.neta_central, a.neta_central)); set('amp-n18c', pct(b18.neta_42, a.neta_42));
+    set('amp-nf', pct(z.neta_central, b18.neta_central)); set('amp-nfc', pct(z.neta_42, b18.neta_42));
   }
-  const ser = [['bruta_ampliado', 'Bruta, panel ampliado'], ['bruta_central', 'Bruta, 42 países (central)'],
-    ['neta_ampliado', 'Neta, panel ampliado'], ['neta_central', 'Neta, 42 países (central)']];
+  const ser = [['bruta_central', 'Bruta, central (con las economías de TiM)'], ['bruta_42', 'Bruta, sólo los 42 países de WIOD'],
+    ['neta_central', 'Neta, central (con las economías de TiM)'], ['neta_42', 'Neta, sólo los 42 países de WIOD']];
   legend('l-amp', ser.map((x) => x[1]));
-  lineChart('c-amp', S, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.0f'), prov: 2015, aria: 'Masa mundial de plustrabajo: 42 países y panel ampliado' });
+  lineChart('c-amp', S, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.0f'), prov: 2015, aria: 'Masa mundial de plustrabajo: central y sólo los 42 países de WIOD' });
   const tb = $('t-amp');
   if (tb) {
     tb.replaceChildren();

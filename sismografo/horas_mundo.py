@@ -97,6 +97,9 @@ def _pais(c, y, piv, improd, fuera, s_chn=None, agro_fuera=False, metodo_china='
     return dict(v=v, cp=cp, vam=vam, pv=vam - cp - v, N=N, H=H)
 
 
+AMPLIADO_EN_CENTRAL = True   # 3 dic. 2026 (decisión del autor): las 35 economías de TiM fuera de WIOD entran en la central
+
+
 def calcular(dir_datos, dir_out, ligero=False):
     fn = os.path.join(dir_datos, 'wiod', 'Socio_Economic_Accounts.xlsx')
     if not os.path.exists(fn):
@@ -181,11 +184,9 @@ def calcular(dir_datos, dir_out, ligero=False):
         if not X.empty: P = pd.concat([P, X], ignore_index=True)
     except Exception as e:  # noqa: BLE001
         print('Extensión OIT omitida:', repr(e))
-    # Panel ampliado (F3e): las economías de TiM que no están en WIOD se miden aparte y se publican como variante,
-    # sin entrar en la estimación central (decisión pendiente del autor).
+    # Economías de TiM fuera de WIOD (F3e). Desde el 3 dic. 2026 entran en la estimación central (decisión del autor:
+    # «todos a la central, reconociendo las limitaciones»); los 42 países de WIOD quedan como variante de contraste.
     X_amp, diag_amp = pd.DataFrame(), pd.DataFrame()
-    if ligero:   # sólo el agregado central (para el cuadro de sensibilidad de la regla de depreciación)
-        return agregar(_cerrar(P, dir_datos, None)[0])
     try:
         from sismografo import paises_ampliados
         X_amp, diag_amp = paises_ampliados.calcular(dir_datos)
@@ -199,8 +200,13 @@ def calcular(dir_datos, dir_out, ligero=False):
             X_amp.loc[tope, 'fuente_e'] = X_amp.loc[tope, 'fuente_e'].astype(str) + '; con tope en la e máxima de los 42'
             X_amp = X_amp.drop(columns='emax')
     except Exception as e:  # noqa: BLE001
-        print('Panel ampliado omitido:', repr(e))
-    P0 = P.copy()
+        print('Economías de TiM fuera de WIOD omitidas:', repr(e))
+    P42 = P.copy()
+    if AMPLIADO_EN_CENTRAL and not X_amp.empty:
+        P = pd.concat([P, X_amp], ignore_index=True)
+        P['extension'] = P['extension'].fillna(False).astype(bool)
+    if ligero:   # sólo el agregado central (para el cuadro de sensibilidad de la regla de depreciación)
+        return agregar(_cerrar(P, dir_datos, None)[0])
     P, G = _cerrar(P, dir_datos, dir_out)
     P.to_csv(os.path.join(dir_out, 'mundo_horas_paises.csv'), index=False)
     diag.to_csv(os.path.join(dir_out, 'mundo_horas_ocde_diagnostico.csv'), index=False)
@@ -224,26 +230,28 @@ def calcular(dir_datos, dir_out, ligero=False):
                                         for r in E.itertuples()])], ignore_index=True)
     except Exception as e:  # noqa: BLE001
         print('Escenarios de plataformas omitidos:', repr(e))
+    # Variante de contraste: sólo los 42 países de WIOD. A_amp = su agregado; P_amp = las economías de TiM fuera de WIOD
+    # tal como entran en la central (para la tabla por país).
     A_amp, P_amp = pd.DataFrame(), pd.DataFrame()
     if not X_amp.empty:
         try:
-            Pa, _ = _cerrar(pd.concat([P0, X_amp], ignore_index=True), dir_datos, None)
-            A_amp = agregar(Pa)
-            A_amp.to_csv(os.path.join(dir_out, 'mundo_horas_ampliado.csv'), index=False)
-            P_amp = Pa[Pa.pais.isin(X_amp.pais.unique())]
+            P4, _ = _cerrar(P42, dir_datos, None)
+            A_amp = agregar(P4)
+            A_amp.to_csv(os.path.join(dir_out, 'mundo_horas_42_wiod.csv'), index=False)
+            P_amp = P[P.pais.isin(X_amp.pais.unique())]
             P_amp.to_csv(os.path.join(dir_out, 'mundo_horas_paises_ampliado.csv'), index=False)
             diag_amp.to_csv(os.path.join(dir_out, 'mundo_horas_ampliado_diagnostico.csv'), index=False)
             c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
             ca = A_amp[(A_amp.variante == CENTRAL) & (A_amp.china == 'con China')].set_index('anio')
             y = int(c.index.max()); n = int(X_amp.pais.nunique())
-            S = pd.concat([S, pd.DataFrame([dict(anio=y, caso=f'Panel ampliado: {n} economías más (OCDE TiM)',
+            S = pd.concat([S, pd.DataFrame([dict(anio=y, caso=f'Sólo los 42 países de WIOD (sin las {n} economías de TiM)',
                                                  plustrabajo_mmh=float(ca.plustrabajo_mmh[y]), obreros_mill=float(ca.obreros_mill[y]),
                                                  diferencia_pct=float((ca.plustrabajo_mmh[y] / c.plustrabajo_mmh[y] - 1) * 100),
                                                  nota=f'masa neta 2018–{y}: {(ca.plustrabajo_neto_mmh[y] / ca.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} % '
                                                       f'(central: {(c.plustrabajo_neto_mmh[y] / c.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} %)')])],
                           ignore_index=True)
         except Exception as e:  # noqa: BLE001
-            print('Agregado del panel ampliado omitido:', repr(e))
+            print('Variante de los 42 países omitida:', repr(e))
     # Regla anterior de depreciación (δK/Y sobre todo el valor agregado de mercado): se recalcula la central entera
     try:
         import tempfile
@@ -350,7 +358,7 @@ def sensibilidad(P, SB, share_ees, piv):
     """Cuadro de sensibilidad de la masa mundial de plustrabajo (variante principal, con China) en el último año WIOD
     y en el último año de la serie. Cada fila cambia un solo supuesto respecto de la estimación central."""
     var = VARIANTES[0][0]
-    base_wiod = int(P.loc[~P.extension, 'anio'].max()); fin = int(P.anio.max())
+    base_wiod = int(P.loc[~P.extension & (P.fuente_e == 'WIOD por rama'), 'anio'].max()); fin = int(P.anio.max())
     out = []
     for y in (base_wiod, fin):
         vc = CENTRAL if (P.variante == CENTRAL).any() else var

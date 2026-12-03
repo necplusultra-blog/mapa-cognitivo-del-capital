@@ -17,8 +17,8 @@ menu: Mundo
 
 - [[archivo mundo_horas.csv]] Serie mundial: obreros productivos, plustrabajo bruto y neto, tasa de plusvalor en horas y peso de China e India (tres variantes de educación y salud, con y sin China).
 - [[archivo mundo_horas_paises.csv]] La misma medición por país, con la fuente de cada dato.
-- [[archivo mundo_horas_ampliado.csv]] Serie mundial del panel ampliado (los 42 países más las economías de TiM fuera de WIOD).
-- [[archivo mundo_horas_paises_ampliado.csv]] Las economías nuevas del panel ampliado, por año.
+- [[archivo mundo_horas_42_wiod.csv]] Variante de contraste: serie mundial con sólo los 42 países de WIOD (sin las economías de TiM fuera de WIOD, que están en la central desde el 3 dic. 2026).
+- [[archivo mundo_horas_paises_ampliado.csv]] Las 35 economías de TiM fuera de WIOD, por año, tal como entran en la central.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Fuentes y niveles de cada economía nueva (2019).
 - [[archivo plataformas_escenarios.csv]] Escenarios bajo y alto del trabajo de plataformas de transporte y reparto.
 - [[archivo plataformas_parametros.csv]] Sus parámetros por país, con la fuente de cada cifra.

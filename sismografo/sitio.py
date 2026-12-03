@@ -74,7 +74,7 @@ def escribir(ee, mu, dir_site):
         top = (P[(P.anio == ult) & (P.variante == 'educación y salud públicas fuera')].sort_values('plustrabajo_mill_h', ascending=False)
                [['pais', 'obreros_mill', 'e', 'e_neta', 'plustrabajo_mill_h', 'china_estimada', 'fuente_e', 'fuente_obreros']].head(15))
         top['pct'] = top.plustrabajo_mill_h / P[(P.anio == ult) & (P.variante == 'educación y salud públicas fuera')].plustrabajo_mill_h.sum() * 100
-        _w(f'{d}/mundo_horas_paises.json', dict(anio=ult, n_paises=int(P[P.anio == ult].pais.nunique()), base_wiod=int(P[~P.extension].anio.max()), paises=json.loads(top.round(3).to_json(orient='records')),
+        _w(f'{d}/mundo_horas_paises.json', dict(anio=ult, n_paises=int(P[P.anio == ult].pais.nunique()), base_wiod=int(P[~P.extension.astype(bool) & (P.fuente_e == 'WIOD por rama')].anio.max()), paises=json.loads(top.round(3).to_json(orient='records')),
                                                  excluidos=sorted({x['pais'] for x in mu['horas']['excluidos']}),
                                                  fuentes_e=P[(P.anio == ult) & (P.variante == 'educación y salud públicas fuera')].fuente_e.value_counts().to_dict(),
                                                  sensibilidad=json.loads(mu['horas']['S'].round(3).to_json(orient='records')),
@@ -83,14 +83,14 @@ def escribir(ee, mu, dir_site):
                                                  plataformas=json.loads(mu['horas'].get('plataformas', pd.DataFrame()).round(3).to_json(orient='records'))))
         A2, P2 = mu['horas'].get('A_amp'), mu['horas'].get('P_amp')
         if A2 is not None and not A2.empty and P2 is not None and not P2.empty:
-            # panel ampliado (F3e): central frente a central + economías de TiM fuera de WIOD
+            # economías de TiM fuera de WIOD (en la central desde el 3 dic. 2026) frente a la variante de los 42 países
             C = 'educación y salud públicas fuera'
             c0 = A[(A.variante == C) & (A.china == 'con China')].set_index('anio')
             c1 = A2[(A2.variante == C) & (A2.china == 'con China')].set_index('anio')
             serie = pd.DataFrame({'bruta_central': c0.plustrabajo_mmh, 'neta_central': c0.plustrabajo_neto_mmh,
-                                  'bruta_ampliado': c1.plustrabajo_mmh, 'neta_ampliado': c1.plustrabajo_neto_mmh,
-                                  'obreros_central': c0.obreros_mill, 'obreros_ampliado': c1.obreros_mill,
-                                  'e_ampliado': c1.e_horas, 'e_neta_ampliado': c1.e_horas_neta}).round(2)
+                                  'bruta_42': c1.plustrabajo_mmh, 'neta_42': c1.plustrabajo_neto_mmh,
+                                  'obreros_central': c0.obreros_mill, 'obreros_42': c1.obreros_mill,
+                                  'e_central': c0.e_horas, 'e_neta_central': c0.e_horas_neta}).round(2)
             serie.index.name = 'anio'
             q = P2[(P2.variante == C) & (P2.anio == ult)].copy()
             q['plustrabajo_mill_h'] = q.horas_mill * q.e / (1 + q.e)
@@ -98,7 +98,7 @@ def escribir(ee, mu, dir_site):
             f22 = P2[(P2.variante == C) & ~P2.extension.astype(bool)].sort_values('anio').groupby('pais').fuente_e.last()
             q['fuente_e'] = q.pais.map(f22).fillna(q.fuente_e)
             q = q.sort_values('plustrabajo_mill_h', ascending=False)[['pais', 'obreros_mill', 'e', 'e_neta', 'plustrabajo_mill_h', 'fuente_e', 'fuente_obreros']]
-            _w(f'{d}/mundo_horas_ampliado.json', dict(anio=ult, n_nuevas=int(q.pais.nunique()), n_total=int(c1.paises.get(ult, 0)),
+            _w(f'{d}/mundo_horas_ampliado.json', dict(anio=ult, n_nuevas=int(q.pais.nunique()), n_total=int(c0.paises.get(ult, 0)),
                                                        serie=json.loads(serie.reset_index().to_json(orient='records')),
                                                        paises=json.loads(q.round(3).to_json(orient='records'))))
     tf = ee.get('transformacion')
