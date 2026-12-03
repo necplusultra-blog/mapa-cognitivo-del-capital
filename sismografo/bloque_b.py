@@ -57,6 +57,17 @@ def _eeuu(ee, dir_datos=None):
     out['fin_hogares_total_pct_pv_b'] = fht / (Sb + fh) * 100
     Vb = ee['SK']['B|b|cc|neta|ppi-incl|K-todo|noutil'][2]; Vc = ee['SK']['B|c|cc|neta|ppi-incl|K-todo|noutil'][2]
     out['supervision_pct_v_ramas'] = (1 - Vc / Vb) * 100
+    # B2 por ocupaciones (OEWS, 2002–): v = V_b × parte productiva de la masa salarial; lo demás pasa al plusvalor
+    from .ocupaciones import proporciones
+    P = proporciones()
+    if P is not None:
+        Sb, Kb, Vb_ = (x.reindex(fh.index) for x in ee['SK']['B|b|cc|neta|ppi-incl|K-todo|noutil'])
+        for var in ('tope', 'estricto'):
+            s = (P[f'b2_productivo_{var}_pct'] / 100).reindex(fh.index)
+            V2 = Vb_ * s; S2 = Sb + Vb_ - V2
+            out[f'e_b2_{var}'] = S2 / V2
+            out[f'r_b2_{var}'] = S2 / (Kb + V2) * 100
+        for c in P.columns: out[c] = P[c].reindex(fh.index)
     if dir_datos:
         try:
             ssn, comp = _ssn(dir_datos)

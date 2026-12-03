@@ -295,6 +295,35 @@ function drawBB(B) {
   const s2 = [['desplazado_pct_pv_b', 'Plusvalor desplazado desde los salarios hacia las finanzas / plusvalor según las cuentas (por ramas)'], ['supervision_pct_v_ramas', 'Remuneración que no es de obreros de producción y no supervisores / v por ramas']];
   legend('l-bb2', s2.map((x) => x[1]));
   lineChart('c-bb2', E, s2.map(([key, label]) => ({ key, label })), { yfmt: (v) => v + PCT, tipfmt: (v) => d3.format('.1f')(v) + PCT, aria: 'Explotación secundaria y supervisión' });
+  // B2 por ocupaciones (OEWS, 2002–): tasa de plusvalor entre las dos cotas y composición de la masa salarial
+  const O = E.filter((r) => r.e_b2_tope != null);
+  if (O.length) {
+    const s4 = [['e_b', 'Por ramas (todos los asalariados de las ramas productivas)'], ['e_b2_tope', 'Por ocupaciones: dirección técnica productiva hasta el salario de los técnicos'], ['e_b2_estricto', 'Por ocupaciones: toda la dirección técnica improductiva'], ['e_c', 'Intra-rama (obreros de producción y no supervisores)']];
+    legend('l-b2', s4.map((x) => x[1]));
+    lineChart('c-b2', O, s4.map(([key, label]) => ({ key, label })), { yfmt: d3.format('.1f'), tipfmt: f2, aria: 'Tasa de plusvalor de EE.UU. con el criterio por ocupaciones' });
+    const o = O[O.length - 1], o0 = O[0];
+    document.querySelectorAll('.b2-fin').forEach((e) => { e.textContent = o.anio; }); document.querySelectorAll('.b2-a0').forEach((e) => { e.textContent = o0.anio; });
+    set('b2-etc', f2(o.e_b2_tope)); set('b2-eec', f2(o.e_b2_estricto));
+    set('b2-et', f2(o.e_b2_tope)); set('b2-ee', f2(o.e_b2_estricto)); set('b2-eb', f2(o.e_b)); set('b2-ec', f2(o.e_c));
+    set('b2-pt', f0(o.b2_productivo_tope_pct) + PCT); set('b2-pe', f0(o.b2_productivo_estricto_pct) + PCT); set('b2-pc', f0(100 - o.supervision_pct_v_ramas) + PCT);
+    set('b2-et0', f2(o0.e_b2_tope)); set('b2-rt', f1(o.r_b2_tope) + PCT); set('b2-re', f1(o.r_b2_estricto) + PCT);
+    const tb = $('t-b2');
+    if (tb) {
+      tb.replaceChildren();
+      const filas = [
+        ['Obreros, técnicos, ingenieros y demás ocupaciones sin mando', 'Productivo', o.b2_productivo_estricto_pct, o0.b2_productivo_estricto_pct],
+        ['Dirección técnica de la producción, hasta el salario de los técnicos', 'Productivo (variante con tope)', o.b2_direccion_tecnica_pct - o.b2_direccion_excedente_pct, o0.b2_direccion_tecnica_pct - o0.b2_direccion_excedente_pct],
+        ['Dirección técnica, excedente sobre ese salario', 'Plusvalor (salario de dirección)', o.b2_direccion_excedente_pct, o0.b2_direccion_excedente_pct],
+        ['Supervisores directos', 'Improductivo (vigilancia)', o.b2_vigilancia_pct, o0.b2_vigilancia_pct],
+        ['Guardias de seguridad', 'Improductivo (vigilancia de la propiedad)', o.b2_guardias_pct, o0.b2_guardias_pct],
+        ['Recursos humanos y relaciones laborales', 'Improductivo (vigilancia)', o.b2_rrhh_pct, o0.b2_rrhh_pct],
+        ['Ventas, compras, finanzas y contabilidad', 'Improductivo (circulación)', o.b2_circulacion_pct, o0.b2_circulacion_pct],
+        ['Alta dirección', 'Improductivo', o.b2_alta_direccion_pct, o0.b2_alta_direccion_pct],
+        ['Administración general', 'Improductivo', o.b2_administracion_pct, o0.b2_administracion_pct]];
+      filas.forEach((f) => { const fila = document.createElement('tr');
+        [tr(f[0]), tr(f[1]), f1(f[3]) + PCT, f1(f[2]) + PCT].forEach((t) => { const td = document.createElement('td'); td.textContent = t; fila.append(td); }); tb.append(fila); });
+    }
+  }
   const zs = [...E].reverse().find((r) => r.ssn_pct_remuneracion != null);
   if (zs) {
     set('bb-ssn', d3.format('+.1f')(zs.ssn_pct_remuneracion) + PCT); set('bb-essn', f2(zs.e_c_ssn)); set('bb-ec2', f2(zs.e_c));

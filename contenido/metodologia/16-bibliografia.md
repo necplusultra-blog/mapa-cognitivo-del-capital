@@ -57,6 +57,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - BLS (2018). Electronically mediated work: new questions in the Contingent Worker Supplement. *Monthly Labor Review*, septiembre. Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/opub/mlr/2018/article/electronically-mediated-work-new-questions-in-the-contingent-worker-supplement.htm
 - BLS (2024a). *Contingent and Alternative Employment Arrangements — July 2023* (USDL-24-2267). Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/news.release/conemp.nr0.htm
 - BLS (2024b). *Research Data on the Nonprofit Sector, 2007–2022* (Business Employment Dynamics). Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/bdm/nonprofits/nonprofits.htm
+- BLS (2026). *Occupational Employment and Wage Statistics (OEWS): National Industry-Specific Estimates*, 2002–2025. Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/oes/tables.htm
 - Eurofound (2007). *Fourth European Working Conditions Survey*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
 - Eurofound (2016). *Sixth European Working Conditions Survey: Overview report*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
 - Eurofound (2025). *European Working Conditions Survey 2024: Overview report*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
