@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methodology — Cognitive Map of Capital</title>
 <link rel="alternate" hreflang="es" href="../metodologia.html">
-<link rel="stylesheet" href="../style.css?v=d1a59652612020623">
+<link rel="stylesheet" href="../style.css?v=fe101232612031842">
 </head>
 <body class="doc">
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -86,6 +86,7 @@
 
 <p>The sum of these wage bills is scaled by the business sector's compensation/wages ratio, to include benefits. Manufacturing uses the hours series <code>AWHMAN</code>. Agriculture is left out, because the CES does not cover it.</p>
 <p>Three supersectors are adjusted to bring the within-industry criterion closer to the by-industry criterion and to the numerator, which is the value added of the business sector (excluding government and non-profit institutions): from professional and business services, legal (5411), accounting (5412) and advertising (5418) services are subtracted; from private education and health, the share employed by non-profit institutions (70% of employment in education, 43% in health, 40% in social assistance, calculated on the total employment of each supersector; 2022 data from BLS, 2024b, and Newhouse and Abramson, 2024); from other services, the non-profit share of religious, civic and similar organisations (60%). The non-profit shares are held constant (the BLS indicates that they barely change between 2007 and 2022); before 1990 the 1990 structure is used. The series for advertising (5418) is not in FRED: it is taken from the BLS public API, from 1990, and a copy is kept (the keyless API delivers ten-year chunks under a daily quota: any years still missing are interpolated); if the API does not respond and there is no copy, advertising stays in. Limitation: the total employment of each industry is used as a proxy for the employment of production workers. The two criteria do not fully coincide: the within-industry adjustment also subtracts accounting services, which the by-industry criterion cannot separate from the rest of professional services, and it does not cover agriculture, which is productive under the by-industry criterion. That is why the difference between V<sub>b</sub> and V<sub>c</sub> that the main page shows as ‘supervision’ also includes agriculture (about 1% of V<sub>b</sub>), accountants and differences in coverage.</p>
+<p><strong>Occupational criterion (variant, from 2002).</strong> Within the productive industries, the BLS Occupational Employment and Wage Statistics (OEWS) make it possible to separate occupation by occupation (the author's decisions, 2 Dec. 2026): first-line supervisors and personnel departments (supervision), sales, purchasing, accounting and finance (circulation), top executives and general administration are unproductive; production, engineering, construction, computing and logistics managers are productive only up to the pay of technicians and engineers without command in their industry (the excess is wages of superintendence, that is, profit of enterprise), and in a second variant entirely unproductive. The resulting rate of surplus value lies between the by-industry and within-industry criteria. Details on the <a href="index.html#supuestos">home page, ‘What counts as surplus value’</a>.</p>
 <p>Productive supersectors: mining and logging, construction, manufacturing, transportation and warehousing, electricity, gas and water, information, professional and business services, private education and health, leisure and hospitality, other services. Unproductive: wholesale trade, retail trade, financial activities.</p>
 <p><strong>Variant a.</strong> All wage labour in the business sector is productive. It serves as a comparison with conventional measures.</p>
 </section>
@@ -564,6 +565,7 @@ python run.py                 # downloads, computes and writes resultados/ and s
 <li>BLS (2018). Electronically mediated work: new questions in the Contingent Worker Supplement. <em>Monthly Labor Review</em>, September. Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/opub/mlr/2018/article/electronically-mediated-work-new-questions-in-the-contingent-worker-supplement.htm</li>
 <li>BLS (2024a). <em>Contingent and Alternative Employment Arrangements — July 2023</em> (USDL-24-2267). Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/news.release/conemp.nr0.htm</li>
 <li>BLS (2024b). <em>Research Data on the Nonprofit Sector, 2007–2022</em> (Business Employment Dynamics). Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/bdm/nonprofits/nonprofits.htm</li>
+<li>BLS (2026). <em>Occupational Employment and Wage Statistics (OEWS): National Industry-Specific Estimates</em>, 2002–2025. Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/oes/tables.htm</li>
 <li>Eurofound (2007). <em>Fourth European Working Conditions Survey</em>. Luxembourg: Publications Office of the European Union.</li>
 <li>Eurofound (2016). <em>Sixth European Working Conditions Survey: Overview report</em>. Luxembourg: Publications Office of the European Union.</li>
 <li>Eurofound (2025). <em>European Working Conditions Survey 2024: Overview report</em>. Luxembourg: Publications Office of the European Union.</li>
@@ -597,7 +599,7 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
 });
 </script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=d1a59652612020623" defer></script>
-<script src="../mapa-cognitivo.js?v=d1a59652612020623" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=fe101232612031842" defer></script>
+<script src="../mapa-cognitivo.js?v=fe101232612031842" data-modo="fondo" defer></script>
 </body>
 </html>
