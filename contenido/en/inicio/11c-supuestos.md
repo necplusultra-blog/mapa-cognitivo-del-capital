@@ -51,13 +51,13 @@ Sources: BLS (2026): Occupational Employment and Wage Statistics (OEWS), nationa
 {: .fuente }
 
 :::como How is the occupational criterion calculated?
-- **Data.** Employment and mean annual pay for each detailed occupation (SOC) in each 4-digit NAICS industry (OEWS, May of each year; 2002, November). Wage bill = employment × mean pay; pay above the published top code is counted at the top code (lower bound). Purely government industries are excluded. 2006–2008 are interpolated.
+- **Data.** Employment and mean annual pay for each detailed occupation (SOC) in each 4-digit NAICS industry (OEWS, May of each year; 2002, November). Wage bill = employment × mean pay; pay above the published top code is counted at the top code (lower bound). Purely government industries are excluded.
 - **Productive industries.** The same as in the by-industry criterion: mining and logging, construction, manufacturing, transportation and warehousing, utilities, information, professional and business services (without legal, accounting or advertising services), private education and health, leisure and hospitality, and other services.
 - **Productive:** all occupations without command (workers, technicians, engineers, designers, health and education staff, etc.).
 - **Unproductive:** first-line supervisors (every occupation whose title includes ‘supervisor’); security guards (33-9032); human resources and labour relations (11-3040 to 11-3131, 13-1070 to 13-1151, 43-4161); sales, marketing, purchasing, finance, accounting and customer service (11-2, 11-3031, 11-3061, 13-1020, 13-1161, 13-2, 27-3031, 41, 43-3, 43-4051, 43-4151); top executives (11-1); general administration (the rest of 11, 13-1 and 43, and legal occupations, 23).
 - **Technical management** (11-3021, 11-3051, 11-3071, 11-9013, 11-9021, 11-9041, 11-9121). Capped variant: productive up to the mean pay of the occupations without command in computing, engineering and science (SOC 15, 17 and 19) in its supersector; the excess goes to surplus value. Strict variant: entirely unproductive.
 - **Application.** v = by-industry compensation (BEA) × productive share of the wage bill (OEWS); the rest of compensation goes to surplus value: sv = by-industry sv + (by-industry v − v). The rate of profit is sv / (K + v), with the net fixed capital of the business sector at current cost.
-- **Limits.** The OEWS does not include benefits or employer contributions: they are assumed to be distributed in proportion to pay. The mean pay of technical management mixes management and supervision in the same person: the cap is a declared convention. The classification of security guards is a provisional method decision.
+- **Limits.** The OEWS does not include benefits or employer contributions: they are assumed to be distributed in proportion to pay. The mean pay of technical management mixes management and supervision in the same person: the cap is a declared convention.
 :::
 
 ### Net social wage: what the state gives back and what it takes

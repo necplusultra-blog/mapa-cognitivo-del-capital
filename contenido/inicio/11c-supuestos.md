@@ -51,13 +51,13 @@ Fuentes: BLS (2026): Occupational Employment and Wage Statistics (OEWS), estimac
 {: .fuente }
 
 :::como ¿Cómo se calcula el criterio por ocupaciones?
-- **Datos.** Empleo y salario medio anual de cada ocupación detallada (SOC) en cada rama de 4 dígitos del NAICS (OEWS, mayo de cada año; 2002, noviembre). Masa salarial = empleo × salario medio; los salarios por encima del tope publicado se cuentan con el tope (cota inferior). Se excluyen las ramas puramente estatales. 2006–2008 se interpolan.
+- **Datos.** Empleo y salario medio anual de cada ocupación detallada (SOC) en cada rama de 4 dígitos del NAICS (OEWS, mayo de cada año; 2002, noviembre). Masa salarial = empleo × salario medio; los salarios por encima del tope publicado se cuentan con el tope (cota inferior). Se excluyen las ramas puramente estatales.
 - **Ramas productivas.** Las mismas que en el criterio por ramas: minería y explotación forestal, construcción, manufactura, transporte y almacenamiento, electricidad, gas y agua, información, servicios profesionales y empresariales (sin servicios jurídicos, contables ni publicidad), educación y salud privadas, ocio y hospitalidad, y otros servicios.
 - **Productivos:** todas las ocupaciones sin mando (obreros, técnicos, ingenieros, diseñadores, personal de salud y educación, etc.).
 - **Improductivos:** supervisores directos (toda ocupación cuyo título incluye «supervisor»); guardias de seguridad (33-9032); recursos humanos y relaciones laborales (11-3040 a 11-3131, 13-1070 a 13-1151, 43-4161); ventas, marketing, compras, finanzas, contabilidad y servicio al cliente (11-2, 11-3031, 11-3061, 13-1020, 13-1161, 13-2, 27-3031, 41, 43-3, 43-4051, 43-4151); alta dirección (11-1); administración general (resto de 11, 13-1 y 43, y ocupaciones legales, 23).
 - **Dirección técnica** (11-3021, 11-3051, 11-3071, 11-9013, 11-9021, 11-9041, 11-9121). Variante con tope: productiva hasta el salario medio de las ocupaciones sin mando de computación, ingeniería y ciencias (SOC 15, 17 y 19) de su supersector; el excedente pasa al plusvalor. Variante estricta: toda improductiva.
 - **Aplicación.** v = remuneración por ramas (BEA) × parte productiva de la masa salarial (OEWS); el resto de la remuneración pasa al plusvalor: pv = pv por ramas + (v por ramas − v). La tasa de ganancia es pv / (K + v), con el capital fijo neto del sector empresarial a costo corriente.
-- **Límites.** La OEWS no incluye beneficios ni contribuciones patronales: se supone que se reparten en proporción a los salarios. El salario medio de la dirección técnica mezcla dirección y vigilancia en una misma persona: el tope es una convención declarada. La clasificación de los guardias de seguridad es una decisión de método provisional.
+- **Límites.** La OEWS no incluye beneficios ni contribuciones patronales: se supone que se reparten en proporción a los salarios. El salario medio de la dirección técnica mezcla dirección y vigilancia en una misma persona: el tope es una convención declarada.
 :::
 
 ### Salario social neto: lo que el Estado devuelve y lo que cobra

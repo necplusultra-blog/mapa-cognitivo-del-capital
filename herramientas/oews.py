@@ -12,8 +12,8 @@ Clasificación (decisiones de Pablo, 2 dic. 2026), dentro de las ramas productiv
       salario de los técnicos e ingenieros sin mando de su supersector (SOC 15, 17 y 19 de g1); el excedente es salario
       de dirección (ganancia empresarial) y va al plusvalor. Variante estricta: todo g2 improductivo.
   g3  supervisores directos (título con «supervisor») ...................................... improductivo (vigilancia)
-  g3b guardias de seguridad (33-9032) ........................... improductivo (vigilancia de la propiedad; método de
-      Claude, a confirmar por Pablo; se informa por separado)
+  g3b guardias de seguridad (33-9032) ........................... improductivo (vigilancia de la propiedad; confirmado
+      por Pablo el 3 dic.; se informa por separado)
   g4  recursos humanos y relaciones laborales ............................................... improductivo (vigilancia)
   g5  ventas, marketing, compras, finanzas y contabilidad, servicio al cliente .............. improductivo (circulación)
   g6  alta dirección (SOC 11-1) ............................................................. improductivo

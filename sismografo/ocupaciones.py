@@ -8,7 +8,7 @@ Dos variantes:
 - «tope»: los gerentes de producción, ingeniería, construcción, informática, logística y ciencias (g2) son productivos
   hasta el salario medio de los técnicos e ingenieros sin mando de su supersector; el excedente va al plusvalor.
 - «estricta»: todo g2 es improductivo.
-Las proporciones se aplican a la remuneración por ramas (V_b); los años sin tabla (2006–2008) se interpolan.
+Las proporciones se aplican a la remuneración por ramas (V_b); si faltara algún año, se interpola.
 """
 import os
 import pandas as pd
