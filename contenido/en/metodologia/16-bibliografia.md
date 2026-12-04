@@ -81,6 +81,8 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - World Bank and Pact (2019). *2019 State of the Artisanal and Small-Scale Mining Sector*. Washington, D.C.: World Bank.
 - FACT Coalition (2025). *Illegal gold mining in Latin America* [report]. Washington, D.C.: Financial Accountability and Corporate Transparency Coalition.
 - IPE (2025). *Exportaciones de oro ilegal en el Perú* [estimate]. Lima: Instituto Peruano de Economía.
+- Srem, E. (2026). Ghana's Illegal Gold Mining Crisis: A National and Regional Security Threat. *Spotlight*. Washington, D.C.: Africa Center for Strategic Studies, 21 July.
+- Swissaid (2024) [M. Ummel and Y. Schulz]. *On the Trail of African Gold: Quantifying Production and Trade to Combat Illicit Flows*. Bern: Swissaid.
 - Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. and Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. and Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.

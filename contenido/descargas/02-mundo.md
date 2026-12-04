@@ -23,6 +23,8 @@ menu: Mundo
 - [[archivo narco_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
 - [[archivo oro_ilegal_escenarios.csv]] Minería ilegal de oro en América del Sur: escenarios bajo y alto del plustrabajo producido, de la renta minera y de su peso mundial y nacional.
 - [[archivo oro_ilegal_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
+- [[archivo oro_africa_escenarios.csv]] Minería de oro no declarada en África: escenarios bajo y alto del plustrabajo producido, de la renta y de su peso mundial; Ghana, en proporción de su PIB.
+- [[archivo oro_africa_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Fuentes y niveles de cada economía nueva (2019).
 - [[archivo plataformas_escenarios.csv]] Escenarios bajo y alto del trabajo de plataformas de transporte y reparto.
 - [[archivo plataformas_parametros.csv]] Sus parámetros por país, con la fuente de cada cifra.

@@ -75,3 +75,37 @@ Sources: IPE (2025): Peru's illegal gold exports; FACT Coalition (2025): Peru's 
 
 **Limits.** Illegal gold figures are inferred from the gap between recorded production and exports; they do not include gold smuggled out through neighbouring countries. Constant capital (fuel, mercury, machinery) is not deducted. Venezuela, Ecuador, Brazil and Bolivia enter only through the regional total. Results: `oro_ilegal_escenarios.csv` and `oro_ilegal_parametros.csv`.
 :::
+
+### Illegal gold mining in Africa
+
+Africa is the world's largest producer of undeclared gold. Artisanal mining employs millions of people in the Sahel, West and East Africa and eastern DRC; most of its gold is smuggled out, mainly to the United Arab Emirates, and in Burkina Faso, Mali, Niger and eastern DRC armed groups tax the mines to finance themselves. The same criteria apply as in South America, with one clarification: in much of this mining a "sponsor" advances the equipment and shares the output with the miners, and only the strictly waged part is counted as producing surplus value. In the low scenario, the surplus labour produced in Africa's undeclared gold mining is equivalent to {{.oa-sp-b}} of the world mass in {{.oa-anio}}; in the high scenario, to {{.oa-sp-a}}: almost three times South America's figure and far more than the whole cocaine circuit. Because average productivity in the producing countries is very low, gold sold at the world price is worth much more than what that labour produces, and the difference, a rent of {{.oa-r-b}} to {{.oa-r-a}} billion dollars, stays mostly with intermediaries, smugglers and refiners outside Africa. In Ghana, gold from unlicensed small-scale mining is equivalent to about {{.oa-gha-b}} of GDP.
+{: .llano }
+
+| Undeclared gold mining, Africa ({{.oa-anio}}) | Low scenario | High scenario |
+|---|---|---|
+| Value of undeclared gold (billion dollars) | {{.oa-v-b}} | {{.oa-v-a}} |
+| Hours of work in extraction (millions) | {{.oa-h-b}} | {{.oa-h-a}} |
+| … of which waged (millions) | {{.oa-hw-b}} | {{.oa-hw-a}} |
+| Rate of surplus value | {{.oa-e-b}} | {{.oa-e-a}} |
+| Surplus labour produced (million hours) | {{.oa-s-b}} | {{.oa-s-a}} |
+| Share of the world mass of surplus labour | {{.oa-sp-b}} | {{.oa-sp-a}} |
+| Value produced by all the labour, in dollars (billions) | {{.oa-vp-b}} | {{.oa-vp-a}} |
+| Mining rent, extortion and intermediation profit (billion dollars) | {{.oa-r-b}} | {{.oa-r-a}} |
+| Rent, share of the world mass | {{.oa-rp-b}} | {{.oa-rp-a}} |
+| Variant: rent treated as produced, share of the world mass | {{.oa-pp-b}} | {{.oa-pp-a}} |
+| Ghana: gold from unlicensed small-scale mining / GDP | {{.oa-gha-b}} | {{.oa-gha-a}} |
+
+Sources: Swissaid (2024): undeclared African artisanal gold; World Bank and Pact (2019): workers in artisanal and small-scale mining; Srem (2026): small-scale mining and unlicensed miners in Ghana; World Bank and Penn World Table 11.0: GDP and hours worked; for rates of surplus value, the central estimate of the map. Own calculation.
+{: .fuente }
+
+:::como How is illegal gold mining in Africa calculated?
+**Value.** Gold from African artisanal mining that does not appear in declared exports: 321 to 474 tonnes a year, between 23.7 and 35 billion dollars at May 2024 prices (Swissaid, 2024). Swissaid estimates it from artisanal production and destination countries' imports; its latest complete volume figure is for 2022, valued at 2024 prices, and here it is compared with the world mass of {{.oa-anio}}.
+
+**Labour.** Workers in undeclared gold mining: 3 to 5 million (assumption; artisanal and small-scale mining employs 9.9 million people in sub-Saharan Africa, all minerals, with 1 to 1.5 million each in Ghana, Sudan and Tanzania and 2 million in the DRC, according to the World Bank and Pact, 2019) × 2,000–2,500 hours a year (assumption). Waged share: 0.2–0.5 (assumption; the rest work on their own account or under output sharing). Surplus labour = waged hours × e/(1 + e), with e = median of the sub-Saharan economies in the central estimate (Côte d'Ivoire, Cameroon, DRC, Nigeria and South Africa), which already exceeds 4, the floor of the high scenario.
+
+**Rent.** Value of the gold minus the value produced by all the labour, using the median GDP per hour of the producing countries (Ghana, Mali, Burkina Faso, Sudan, Tanzania, DRC, Zimbabwe, Niger and Côte d'Ivoire: {{.oa-mu}} dollars). What remains is mining rent, extortion and intermediaries' profit, converted into world-market hours with μ̄. Unlike South America, rent here is positive in both scenarios.
+
+**National scale.** Ghana's small-scale mining generated about 11 billion dollars in foreign exchange in 2025, and 70–80% of artisanal miners operate without a licence (Srem, 2026). That share is applied to the value and compared with GDP, because Ghana is not among the 77 economies of the central estimate and there is no national mass of surplus labour to compare it with.
+
+**Limits.** "Undeclared" does not coincide exactly with "illegal": it includes gold from licensed miners sold outside official channels. The Ghana and Swissaid figures partly overlap. Most of the large producers (Ghana, Mali, Burkina Faso, Sudan, Tanzania) are not among the economies with their own rate of surplus value; that of their neighbours serves as an approximation. Constant capital (mercury, cyanide, fuel, machinery) is not deducted. Artisanal cobalt in the DRC (6–8% of world supply in 2020, less since) and other minerals are left out. Results: `oro_africa_escenarios.csv` and `oro_africa_parametros.csv`.
+:::

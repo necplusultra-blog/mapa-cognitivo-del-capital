@@ -155,19 +155,47 @@ ORO_NACIONAL = {
 PAISES_ORO = ('PER', 'COL', 'BRA', 'ECU', 'VEN', 'BOL')
 
 
-def mineria(P, A, dir_datos):
+# --- Minería ilegal de oro en África (escenarios declarados; 3 dic. 2026) ---------------------------------------------
+# Mismos criterios que en América Latina. La minería artesanal africana se organiza a menudo con «patrocinadores» que
+# adelantan equipo y se reparten la producción: sólo la parte propiamente asalariada se cuenta como productiva de
+# plusvalor; los grupos armados que gravan las minas (Sahel, este de la RDC) se apropian de él. El oro no declarado se
+# vende al precio mundial (casi todo, vía Emiratos Árabes Unidos): no hay sobreprecio de la prohibición.
+ANIO_AFR = 2024
+ORO_AFR = {
+    'valor_regional': (23.7, 35.0, 'Oro de la minería artesanal africana no declarado en las exportaciones: 321 a 474 toneladas al año, 23.700 a 35.000 millones de USD a precios de mayo de 2024 (Swissaid, 2024)'),
+    'trabajadores': (3.0e6, 5.0e6, 'Trabajadores de la minería de oro no declarada. La minería artesanal y en pequeña escala ocupa a 9,9 millones de personas en África subsahariana, todos los minerales; 1 a 1,5 millones en Ghana, Sudán y Tanzania cada uno, y 2 millones en la RDC (Banco Mundial y Pact, 2019). Supuesto'),
+    'parte_asalariada': (0.20, 0.50, 'Parte asalariada; el resto, mineros por cuenta propia o en reparto de la producción con patrocinadores. Supuesto'),
+    'horas': (2000, 2500, 'Horas anuales por trabajador. Supuesto'),
+    'e_alto': (None, 4.0, 'Tasa de plusvalor: bajo, la mediana de las economías de África subsahariana de la estimación central (Costa de Marfil, Camerún, RDC, Nigeria, Sudáfrica); alto, al menos 4 (superexplotación, trabajo forzado e infantil). Supuesto'),
+}
+ORO_AFR_NACIONAL = {
+    'GHA': (2025, 7.7, 8.8, 'Oro de la pequeña minería en Ghana, 2025: unos 11.000 millones de USD en divisas; el 70-80 % de los mineros artesanales opera sin licencia (Srem, 2026). Se aplica esa proporción al valor. Supuesto'),
+}
+PAISES_ORO_AFR = ('GHA', 'MLI', 'BFA', 'SDN', 'TZA', 'COD', 'ZWE', 'NER', 'CIV')
+E_AFR = ('CIV', 'CMR', 'COD', 'NGA', 'ZAF')
+
+
+def _pib(dir_datos):
+    from sismografo.intercambio import CACHE
+    if not os.path.exists(CACHE): return None
+    w = pd.read_csv(CACHE)
+    return w[w.serie == 'pib'].pivot_table(index='anio', columns='iso3', values='valor')
+
+
+def _mineria(P, A, dir_datos, y, T, NAC, paises_mu, paises_e):
     mu = _mu(dir_datos)
     if mu is None: return pd.DataFrame(), pd.DataFrame()
-    Q = P[P.variante == CENTRAL]; y = ANIO_ORO
+    pib = _pib(dir_datos)
+    Q = P[P.variante == CENTRAL]
     c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
     g = Q[Q.anio == y].set_index('pais'); m = mu.loc[y].reindex(g.index); ok = m.notna()
     mub = float((m[ok] * g.horas_mill[ok]).sum() / g.horas_mill[ok].sum())
-    e0 = float(Q[(Q.anio == y) & Q.pais.isin(['PER', 'COL', 'BRA'])].e.median())
-    mu_reg = float(np.nanmedian([mu.loc[y].get(p, np.nan) for p in PAISES_ORO]))
+    e0 = float(Q[(Q.anio == y) & Q.pais.isin(paises_e)].e.median())
+    mu_reg = float(np.nanmedian([mu.loc[y].get(p, np.nan) for p in paises_mu]))
     masa = float(c.plustrabajo_mmh[y]) * 1000
     filas = []
     for k, esc in ((0, 'bajo'), (1, 'alto')):
-        v = {n: t[k] for n, t in ORO.items()}
+        v = {n: t[k] for n, t in T.items()}
         H = v['trabajadores'] * v['horas'] / 1e6                                  # millones de horas, todo el trabajo
         Hw = H * v['parte_asalariada']
         e = e0 if k == 0 else max(e0, v['e_alto'])
@@ -179,12 +207,24 @@ def mineria(P, A, dir_datos):
                  plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, mu_regional=mu_reg, mu_mundial=mub,
                  valor_producido_mmusd=valor_prod, renta_mmusd=renta, renta_mill_h=renta_h, renta_pct_masa=renta_h / masa * 100,
                  productivo_pct_masa=(S + renta_h) / masa * 100, masa_mundial_mill_h=masa)
-        for p, (yy, lo, hi, _) in ORO_NACIONAL.items():
+        for p, (yy, lo, hi, _) in NAC.items():
             val = (lo, hi)[k]; mp = mu.loc[yy].get(p, np.nan)
             x = Q[(Q.pais == p) & (Q.anio == yy)]; mn = float(x.plustrabajo_mill_h.iloc[0]) if len(x) else np.nan
             f[f'oro_{p}_mmusd'] = val
             f[f'oro_{p}_pct_masa'] = val * 1e9 / mp / 1e6 / mn * 100 if (mp == mp and mn == mn) else np.nan
+            pb = np.nan
+            if pib is not None and p in pib.columns:
+                s_ = pib[p].dropna(); pb = s_.get(yy, s_.iloc[-1] if len(s_) else np.nan)
+            f[f'oro_{p}_pct_pib'] = val * 1e9 / pb * 100 if pb == pb else np.nan
         filas.append(f)
-    Pa = pd.DataFrame([dict(parametro=n, bajo=t[0], alto=t[1], fuente=t[2]) for n, t in ORO.items()] +
-                      [dict(parametro=f'oro_{p}', bajo=t[1], alto=t[2], fuente=t[3]) for p, t in ORO_NACIONAL.items()])
+    Pa = pd.DataFrame([dict(parametro=n, bajo=t[0], alto=t[1], fuente=t[2]) for n, t in T.items()] +
+                      [dict(parametro=f'oro_{p}', bajo=t[1], alto=t[2], fuente=t[3]) for p, t in NAC.items()])
     return pd.DataFrame(filas), Pa
+
+
+def mineria(P, A, dir_datos):
+    return _mineria(P, A, dir_datos, ANIO_ORO, ORO, ORO_NACIONAL, PAISES_ORO, ('PER', 'COL', 'BRA'))
+
+
+def mineria_africa(P, A, dir_datos):
+    return _mineria(P, A, dir_datos, ANIO_AFR, ORO_AFR, ORO_AFR_NACIONAL, PAISES_ORO_AFR, E_AFR)

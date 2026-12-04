@@ -497,6 +497,16 @@ function drawHM(H, Pz, meta) {
     set('or-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('or-per-' + k, f0(r.oro_PER_pct_masa) + PCT); set('or-col-' + k, f1(r.oro_COL_pct_masa) + PCT);
     if (k === 'b') { set('or-anio', String(r.anio)); set('or-mu', f1(r.mu_regional)); }
   });
+  // minería ilegal de oro en África (inicio §10d)
+  (Pz.oro_africa || []).forEach((r) => {
+    const k = r.escenario === 'bajo' ? 'b' : 'a', f3 = d3.format(',.3f');
+    const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+    set('oa-v-' + k, f1(r.valor_mmusd)); set('oa-h-' + k, f0(r.horas_mill)); set('oa-hw-' + k, f0(r.horas_asalariadas_mill));
+    set('oa-e-' + k, f2(r.e)); set('oa-s-' + k, f0(r.plustrabajo_mill_h)); set('oa-sp-' + k, f3(r.pct_masa_mundial) + PCT);
+    set('oa-vp-' + k, f1(r.valor_producido_mmusd)); set('oa-r-' + k, f1(r.renta_mmusd)); set('oa-rp-' + k, f3(r.renta_pct_masa) + PCT);
+    set('oa-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('oa-gha-' + k, f1(r.oro_GHA_pct_pib) + PCT);
+    if (k === 'b') { set('oa-anio', String(r.anio)); set('oa-mu', f2(r.mu_regional)); }
+  });
   set('hm-kmed', Pz.k_mediana == null ? '—' : f2(Pz.k_mediana));
   set('hm-excl', Pz.excluidos.length ? Pz.excluidos.join(', ') : 'ninguna');
 }

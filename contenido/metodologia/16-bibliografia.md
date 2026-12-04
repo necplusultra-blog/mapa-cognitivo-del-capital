@@ -81,6 +81,8 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco Mundial y Pact (2019). *2019 State of the Artisanal and Small-Scale Mining Sector*. Washington, D.C.: Banco Mundial.
 - FACT Coalition (2025). *Illegal gold mining in Latin America* [informe]. Washington, D.C.: Financial Accountability and Corporate Transparency Coalition.
 - IPE (2025). *Exportaciones de oro ilegal en el Perú* [estimación]. Lima: Instituto Peruano de Economía.
+- Srem, E. (2026). Ghana's Illegal Gold Mining Crisis: A National and Regional Security Threat. *Spotlight*. Washington, D.C.: Africa Center for Strategic Studies, 21 de julio.
+- Swissaid (2024) [M. Ummel e Y. Schulz]. *On the Trail of African Gold: Quantifying Production and Trade to Combat Illicit Flows*. Berna: Swissaid.
 - Bai, J. y Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. y Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. y Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.

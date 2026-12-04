@@ -75,3 +75,37 @@ Fuentes: IPE (2025): exportaciones de oro ilegal de Perú; FACT Coalition (2025)
 
 **Límites.** Las cifras de oro ilegal se infieren de la brecha entre producción registrada y exportaciones; no incluyen el oro que sale de contrabando por países vecinos. No se descuenta el capital constante (combustible, mercurio, maquinaria). Venezuela, Ecuador, Brasil y Bolivia entran sólo a través del total regional. Resultados: `oro_ilegal_escenarios.csv` y `oro_ilegal_parametros.csv`.
 :::
+
+### La minería ilegal de oro en África
+
+África es el mayor productor de oro no declarado del mundo. La minería artesanal ocupa a millones de personas en el Sahel, en África occidental y oriental y en el este de la RDC; la mayor parte de su oro sale de contrabando, sobre todo hacia los Emiratos Árabes Unidos, y en Burkina Faso, Malí, Níger y el este de la RDC los grupos armados gravan las minas para financiarse. Rigen los mismos criterios que en América del Sur, con una precisión: en buena parte de esta minería un «patrocinador» adelanta el equipo y se reparte la producción con los mineros, y sólo la parte propiamente asalariada se cuenta como productora de plusvalor. En el escenario bajo, el plustrabajo producido en la minería de oro no declarada de África equivale a {{.oa-sp-b}} de la masa mundial en {{.oa-anio}}; en el alto, a {{.oa-sp-a}}: casi el triple que en América del Sur y mucho más que todo el circuito de la cocaína. Como la productividad media de los países productores es muy baja, el oro vendido al precio mundial vale bastante más que lo que ese trabajo produce, y la diferencia, una renta de {{.oa-r-b}} a {{.oa-r-a}} miles de millones de dólares, queda sobre todo en manos de intermediarios, contrabandistas y refinadoras fuera de África. En Ghana, el oro de la pequeña minería sin licencia equivale a cerca del {{.oa-gha-b}} del PIB.
+{: .llano }
+
+| Minería de oro no declarada, África ({{.oa-anio}}) | Escenario bajo | Escenario alto |
+|---|---|---|
+| Valor del oro no declarado (miles de millones de dólares) | {{.oa-v-b}} | {{.oa-v-a}} |
+| Horas de trabajo en la extracción (millones) | {{.oa-h-b}} | {{.oa-h-a}} |
+| … de ellas, asalariadas (millones) | {{.oa-hw-b}} | {{.oa-hw-a}} |
+| Tasa de plusvalor | {{.oa-e-b}} | {{.oa-e-a}} |
+| Plustrabajo producido (millones de horas) | {{.oa-s-b}} | {{.oa-s-a}} |
+| Parte de la masa mundial de plustrabajo | {{.oa-sp-b}} | {{.oa-sp-a}} |
+| Valor producido por todo el trabajo, en dólares (miles de millones) | {{.oa-vp-b}} | {{.oa-vp-a}} |
+| Renta minera, extorsión y ganancia de intermediación (miles de millones de dólares) | {{.oa-r-b}} | {{.oa-r-a}} |
+| Renta, parte de la masa mundial | {{.oa-rp-b}} | {{.oa-rp-a}} |
+| Variante: renta tratada como producida, parte de la masa mundial | {{.oa-pp-b}} | {{.oa-pp-a}} |
+| Ghana: oro de la pequeña minería sin licencia / PIB | {{.oa-gha-b}} | {{.oa-gha-a}} |
+
+Fuentes: Swissaid (2024): oro de la minería artesanal africana no declarado; Banco Mundial y Pact (2019): trabajadores de la minería artesanal y en pequeña escala; Srem (2026): pequeña minería y mineros sin licencia en Ghana; Banco Mundial y Penn World Table 11.0: PIB y horas trabajadas; para las tasas de plusvalor, la estimación central del mapa. Cálculo propio.
+{: .fuente }
+
+:::como ¿Cómo se calcula la minería ilegal de oro en África?
+**Valor.** Oro de la minería artesanal africana que no aparece en las exportaciones declaradas: 321 a 474 toneladas al año, entre 23.700 y 35.000 millones de dólares a precios de mayo de 2024 (Swissaid, 2024). Swissaid lo estima a partir de la producción artesanal y las importaciones de los países de destino; la última cifra completa de volumen es de 2022, valorada a precios de 2024, y aquí se compara con la masa mundial de {{.oa-anio}}.
+
+**Trabajo.** Trabajadores de la minería de oro no declarada: 3 a 5 millones (supuesto; la minería artesanal y en pequeña escala ocupa a 9,9 millones de personas en África subsahariana, todos los minerales, con 1 a 1,5 millones en Ghana, Sudán y Tanzania cada uno y 2 millones en la RDC, según el Banco Mundial y Pact, 2019) × 2.000–2.500 horas anuales (supuesto). Parte asalariada: 0,2–0,5 (supuesto; el resto trabaja por cuenta propia o en reparto de la producción). Plustrabajo = horas asalariadas × e/(1 + e), con e = mediana de las economías de África subsahariana de la estimación central (Costa de Marfil, Camerún, RDC, Nigeria y Sudáfrica), que ya supera 4, el piso del escenario alto.
+
+**Renta.** Valor del oro menos el valor producido por todo el trabajo, con la mediana del PIB por hora de los países productores (Ghana, Malí, Burkina Faso, Sudán, Tanzania, RDC, Zimbabue, Níger y Costa de Marfil: {{.oa-mu}} dólares). Lo que queda es renta minera, extorsión y ganancia de los intermediarios, que se convierte en horas del mercado mundial con μ̄. A diferencia de América del Sur, aquí la renta es positiva en ambos escenarios.
+
+**Escala nacional.** La pequeña minería de Ghana generó unos 11.000 millones de dólares en divisas en 2025, y el 70-80 % de los mineros artesanales opera sin licencia (Srem, 2026). Se aplica esa proporción al valor y se compara con el PIB, porque Ghana no forma parte de las 77 economías de la estimación central y no hay una masa nacional de plustrabajo con la que compararlo.
+
+**Límites.** «No declarado» no coincide exactamente con «ilegal»: incluye oro de mineros con licencia que se vende por fuera de los canales oficiales. Las cifras de Ghana y las de Swissaid se solapan en parte. La mayoría de los grandes productores (Ghana, Malí, Burkina Faso, Sudán, Tanzania) no están entre las economías con tasa de plusvalor propia; la de las vecinas sirve de aproximación. No se descuenta el capital constante (mercurio, cianuro, combustible, maquinaria). El cobalto artesanal de la RDC (6-8 % de la oferta mundial en 2020, menos desde entonces) y otros minerales quedan fuera. Resultados: `oro_africa_escenarios.csv` y `oro_africa_parametros.csv`.
+:::
