@@ -1,0 +1,7 @@
+parametro,bajo,alto,fuente
+valor_regional,23.7,35.0,"Oro de la minería artesanal africana no declarado en las exportaciones: 321 a 474 toneladas al año, 23.700 a 35.000 millones de USD a precios de mayo de 2024 (Swissaid, 2024)"
+trabajadores,3000000.0,5000000.0,"Trabajadores de la minería de oro no declarada. La minería artesanal y en pequeña escala ocupa a 9,9 millones de personas en África subsahariana, todos los minerales; 1 a 1,5 millones en Ghana, Sudán y Tanzania cada uno, y 2 millones en la RDC (Banco Mundial y Pact, 2019). Supuesto"
+parte_asalariada,0.2,0.5,"Parte asalariada; el resto, mineros por cuenta propia o en reparto de la producción con patrocinadores. Supuesto"
+horas,2000.0,2500.0,Horas anuales por trabajador. Supuesto
+e_alto,,4.0,"Tasa de plusvalor: bajo, la mediana de las economías de África subsahariana de la estimación central (Costa de Marfil, Camerún, RDC, Nigeria, Sudáfrica); alto, al menos 4 (superexplotación, trabajo forzado e infantil). Supuesto"
+oro_GHA,7.7,8.8,"Oro de la pequeña minería en Ghana, 2025: unos 11.000 millones de USD en divisas; el 70-80 % de los mineros artesanales opera sin licencia (Srem, 2026). Se aplica esa proporción al valor. Supuesto"
