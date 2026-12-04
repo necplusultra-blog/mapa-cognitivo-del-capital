@@ -487,6 +487,16 @@ function drawHM(H, Pz, meta) {
     set('nc-mex-' + k, f1(r.captado_MEX_pct_masa) + PCT); set('nc-mexp-' + k, f1(r.produccion_MEX_pct_masa) + PCT);
     if (k === 'b') { set('nc-mu', f1(r.mu_mundial)); document.querySelectorAll('.nc-anio').forEach((e) => { e.textContent = r.anio; }); }
   });
+  // minería ilegal de oro (inicio §10d)
+  (Pz.oro || []).forEach((r) => {
+    const k = r.escenario === 'bajo' ? 'b' : 'a', f3 = d3.format(',.3f');
+    const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+    set('or-v-' + k, f1(r.valor_mmusd)); set('or-h-' + k, f0(r.horas_mill)); set('or-hw-' + k, f0(r.horas_asalariadas_mill));
+    set('or-e-' + k, f2(r.e)); set('or-s-' + k, f0(r.plustrabajo_mill_h)); set('or-sp-' + k, f3(r.pct_masa_mundial) + PCT);
+    set('or-vp-' + k, f1(r.valor_producido_mmusd)); set('or-r-' + k, f1(r.renta_mmusd)); set('or-rp-' + k, f3(r.renta_pct_masa) + PCT);
+    set('or-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('or-per-' + k, f0(r.oro_PER_pct_masa) + PCT); set('or-col-' + k, f1(r.oro_COL_pct_masa) + PCT);
+    if (k === 'b') { set('or-anio', String(r.anio)); set('or-mu', f1(r.mu_regional)); }
+  });
   set('hm-kmed', Pz.k_mediana == null ? '—' : f2(Pz.k_mediana));
   set('hm-excl', Pz.excluidos.length ? Pz.excluidos.join(', ') : 'ninguna');
 }

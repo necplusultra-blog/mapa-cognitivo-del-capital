@@ -231,13 +231,17 @@ def calcular(dir_datos, dir_out, ligero=False):
     except Exception as e:  # noqa: BLE001
         print('Escenarios de plataformas omitidos:', repr(e))
     # Narco-capital: cocaína y drogas sintéticas (escenarios declarados; decisiones del autor, 3 dic. 2026)
-    E_narco = pd.DataFrame()
+    E_narco, E_oro = pd.DataFrame(), pd.DataFrame()
     try:
         from sismografo import narco
         E_narco, Pn = narco.escenarios(P, A, dir_datos)
         if not E_narco.empty:
             E_narco.to_csv(os.path.join(dir_out, 'narco_escenarios.csv'), index=False)
             Pn.to_csv(os.path.join(dir_out, 'narco_parametros.csv'), index=False)
+        E_oro, Po = narco.mineria(P, A, dir_datos)
+        if not E_oro.empty:
+            E_oro.to_csv(os.path.join(dir_out, 'oro_ilegal_escenarios.csv'), index=False)
+            Po.to_csv(os.path.join(dir_out, 'oro_ilegal_parametros.csv'), index=False)
     except Exception as e:  # noqa: BLE001
         print('Escenarios del narco-capital omitidos:', repr(e))
     # Variante de contraste: sólo los 42 países de WIOD. A_amp = su agregado; P_amp = las economías de TiM fuera de WIOD
@@ -287,7 +291,7 @@ def calcular(dir_datos, dir_out, ligero=False):
     except Exception as e:  # noqa: BLE001
         print('Sensibilidad de la regla de depreciación omitida:', repr(e))
     S.to_csv(os.path.join(dir_out, 'mundo_horas_sensibilidad.csv'), index=False)
-    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp, plataformas=E_pl, narco=E_narco)
+    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp, plataformas=E_pl, narco=E_narco, oro=E_oro)
 
 
 def _cerrar(P, dir_datos, dir_out):

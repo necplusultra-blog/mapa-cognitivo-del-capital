@@ -78,6 +78,9 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Tobón, S. y Mejía, D. (2026). *La economía de la cocaína en Colombia* [informe]. Medellín: Centro de Estudios e Incidencia Valor Público, Universidad EAFIT.
 - UNODC (2025). *World Drug Report 2025*. Viena: Oficina de las Naciones Unidas contra la Droga y el Delito.
 - UNODC-SIMCI (2024). *Colombia. Monitoreo de territorios con presencia de cultivos de coca 2023*. Bogotá: UNODC y Gobierno de Colombia.
+- Banco Mundial y Pact (2019). *2019 State of the Artisanal and Small-Scale Mining Sector*. Washington, D.C.: Banco Mundial.
+- FACT Coalition (2025). *Illegal gold mining in Latin America* [informe]. Washington, D.C.: Financial Accountability and Corporate Transparency Coalition.
+- IPE (2025). *Exportaciones de oro ilegal en el Perú* [estimación]. Lima: Instituto Peruano de Economía.
 - Bai, J. y Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. y Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. y Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.

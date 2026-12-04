@@ -21,6 +21,8 @@ menu: World
 - [[archivo mundo_horas_paises_ampliado.csv]] The 35 TiM economies outside WIOD, by year, as they enter the central estimate.
 - [[archivo narco_escenarios.csv]] Narco-capital (cocaine and synthetics): low and high scenarios for surplus labour produced, the rent of prohibition and their world and national weight.
 - [[archivo narco_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
+- [[archivo oro_ilegal_escenarios.csv]] Illegal gold mining in South America: low and high scenarios for surplus labour produced, mining rent and their world and national weight.
+- [[archivo oro_ilegal_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Sources and levels of each new economy (2019).
 - [[archivo plataformas_escenarios.csv]] Low and high scenarios for transport and delivery platform work.
 - [[archivo plataformas_parametros.csv]] Their parameters by country, with the source of each figure.

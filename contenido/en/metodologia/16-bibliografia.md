@@ -78,6 +78,9 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Tobón, S. and Mejía, D. (2026). *La economía de la cocaína en Colombia* [report]. Medellín: Centro de Estudios e Incidencia Valor Público, Universidad EAFIT.
 - UNODC (2025). *World Drug Report 2025*. Vienna: United Nations Office on Drugs and Crime.
 - UNODC-SIMCI (2024). *Colombia. Monitoreo de territorios con presencia de cultivos de coca 2023*. Bogotá: UNODC and Government of Colombia.
+- World Bank and Pact (2019). *2019 State of the Artisanal and Small-Scale Mining Sector*. Washington, D.C.: World Bank.
+- FACT Coalition (2025). *Illegal gold mining in Latin America* [report]. Washington, D.C.: Financial Accountability and Corporate Transparency Coalition.
+- IPE (2025). *Exportaciones de oro ilegal en el Perú* [estimate]. Lima: Instituto Peruano de Economía.
 - Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. and Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. and Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.

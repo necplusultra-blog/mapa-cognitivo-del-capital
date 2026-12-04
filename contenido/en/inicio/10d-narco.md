@@ -40,5 +40,38 @@ Sources: UNODC-SIMCI (2024), DEVIDA (2024) and UNODC (2025): coca hectares; Mej�
 
 **National scale.** The income captured in Colombia (16.5 billion dollars in 2024, 4.4% of GDP; Tobón and Mejía, 2026) and the export revenues of the Mexican cartels (6.2 billion, RAND's best estimate for 2011, to 29 billion, the highest of the published estimates) are converted into hours with each country's GDP per hour and compared with its mass of surplus labour in the central estimate.
 
-**Limits.** All figures on drug trafficking are indirect estimates, with wide ranges. The rent is distributed along the whole chain: a large part stays with distributors in the US and Europe, not with Latin American producers. Cannabis, heroin and fentanyl, synthetics production outside Mexico and laundering work are left out. Since 2014, EU countries include drug trafficking in their GDP, so a small part of this rent is already in the central world mass. Illegal mining will be the next branch to be measured. Results: `narco_escenarios.csv` and `narco_parametros.csv`.
+**Limits.** All figures on drug trafficking are indirect estimates, with wide ranges. The rent is distributed along the whole chain: a large part stays with distributors in the US and Europe, not with Latin American producers. Cannabis, heroin and fentanyl, synthetics production outside Mexico and laundering work are left out. Since 2014, EU countries include drug trafficking in their GDP, so a small part of this rent is already in the central world mass. Illegal gold mining is measured below. Results: `narco_escenarios.csv` and `narco_parametros.csv`.
+:::
+
+### Illegal gold mining
+
+Illegal gold mining is an activity proper to narco-capital: the same armed groups that control the coca territories control the rivers and the mines, and in Colombia and Peru illegal gold already moves as much money as cocaine. The same criteria apply: wage earners in extraction (dredges, backhoes, shafts) produce surplus value; self-employed miners form value but not surplus value; extortion by armed groups is appropriation. There is a decisive difference from cocaine: illegal gold is sold at the world price, once laundered into legal markets, so there is no price premium from prohibition. In the low scenario, the surplus labour produced in illegal gold mining in South America is equivalent to {{.or-sp-b}} of the world mass in {{.or-anio}}; in the high scenario, to {{.or-sp-a}}: more than in the whole cocaine circuit. On the national scale it weighs much more: Peru's illegal gold exports are equivalent to about {{.or-per-b}} of the country's mass of surplus labour, and Colombia's illegal gold to about {{.or-col-b}} of its own.
+{: .llano }
+
+| Illegal gold mining, South America ({{.or-anio}}) | Low scenario | High scenario |
+|---|---|---|
+| Value of illegal gold (billion dollars) | {{.or-v-b}} | {{.or-v-a}} |
+| Hours of labour in extraction (millions) | {{.or-h-b}} | {{.or-h-a}} |
+| … of which wage labour (millions) | {{.or-hw-b}} | {{.or-hw-a}} |
+| Rate of surplus value | {{.or-e-b}} | {{.or-e-a}} |
+| Surplus labour produced (million hours) | {{.or-s-b}} | {{.or-s-a}} |
+| Share of the world mass of surplus labour | {{.or-sp-b}} | {{.or-sp-a}} |
+| Value produced by all labour, in dollars (billions) | {{.or-vp-b}} | {{.or-vp-a}} |
+| Mining rent and extortion (billion dollars) | {{.or-r-b}} | {{.or-r-a}} |
+| Rent, share of the world mass | {{.or-rp-b}} | {{.or-rp-a}} |
+| Variant: rent treated as produced, share of the world mass | {{.or-pp-b}} | {{.or-pp-a}} |
+| Peru: illegal gold / national mass of surplus labour | {{.or-per-b}} | {{.or-per-a}} |
+| Colombia: illegal gold / national mass of surplus labour | {{.or-col-b}} | {{.or-col-a}} |
+
+Sources: IPE (2025): Peru's illegal gold exports; FACT Coalition (2025): Peru's share of the region's illegal gold; Tobón and Mejía (2026): illegal gold in Colombia; World Bank and Pact (2019): workers in artisanal and small-scale mining; World Bank and Penn World Table 11.0: GDP and hours worked; for rates of surplus value and national masses, the central estimate of the map. Own calculation.
+{: .fuente }
+
+:::como How is illegal gold mining calculated?
+**Value.** Illegal gold exports from South America in {{.or-anio}}: Peru's (more than 7 billion dollars according to IPE, 2025; 7.415 billion in another IPE estimate) are 44% of the regional total (FACT Coalition, 2025), which gives between 15.9 and 16.9 billion.
+
+**Labour.** Workers in illegal gold mining: 0.8 to 1.5 million (assumption; artisanal and small-scale mining employs slightly more than 2 million people in Latin America and the Caribbean, all minerals, according to the World Bank and Pact, 2019) × 2,200–2,600 hours a year (assumption). Wage share: 0.3–0.6 (assumption). Surplus labour = wage hours × e/(1 + e), with e = median of Peru, Colombia and Brazil in the central estimate (low) or at least 4 (high: superexploitation, forced labour).
+
+**Rent.** Value of the gold minus the value produced by all labour (wage and self-employed), at the median GDP per hour of the producing countries ({{.or-mu}} dollars). What remains is mining rent and extortion, converted into world-market hours with μ̄. In the high scenario, the labour employed is worth, at the average productivity of those countries, more than the gold that is sold: the individual labour of illegal mining exceeds the socially necessary labour set by large-scale mining on the world market, and the rent falls to zero.
+
+**Limits.** Illegal gold figures are inferred from the gap between recorded production and exports; they do not include gold smuggled out through neighbouring countries. Constant capital (fuel, mercury, machinery) is not deducted. Venezuela, Ecuador, Brazil and Bolivia enter only through the regional total. Results: `oro_ilegal_escenarios.csv` and `oro_ilegal_parametros.csv`.
 :::

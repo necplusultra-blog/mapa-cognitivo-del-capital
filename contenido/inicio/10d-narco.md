@@ -40,5 +40,38 @@ Fuentes: UNODC-SIMCI (2024), DEVIDA (2024) y UNODC (2025): hectáreas de coca; M
 
 **Escala nacional.** El ingreso captado en Colombia (16.500 millones de dólares en 2024, 4,4 % del PIB; Tobón y Mejía, 2026) y los ingresos de exportación de los cárteles mexicanos (6.200 millones, mejor estimación de RAND para 2011, a 29.000 millones, la mayor de las estimaciones publicadas) se convierten en horas con el PIB por hora de cada país y se comparan con su masa de plustrabajo de la estimación central.
 
-**Límites.** Todas las cifras del narcotráfico son estimaciones indirectas, con rangos amplios. La renta se reparte a lo largo de toda la cadena: buena parte queda en los distribuidores de EE.UU. y Europa, no en los productores latinoamericanos. Quedan fuera la marihuana, la heroína y el fentanilo, la producción de sintéticos fuera de México y el trabajo de lavado. Desde 2014, los países de la UE incluyen el narcotráfico en su PIB, así que una pequeña parte de esta renta ya está en la masa mundial central. La minería ilegal será la siguiente rama que se mida. Resultados: `narco_escenarios.csv` y `narco_parametros.csv`.
+**Límites.** Todas las cifras del narcotráfico son estimaciones indirectas, con rangos amplios. La renta se reparte a lo largo de toda la cadena: buena parte queda en los distribuidores de EE.UU. y Europa, no en los productores latinoamericanos. Quedan fuera la marihuana, la heroína y el fentanilo, la producción de sintéticos fuera de México y el trabajo de lavado. Desde 2014, los países de la UE incluyen el narcotráfico en su PIB, así que una pequeña parte de esta renta ya está en la masa mundial central. La minería ilegal de oro se mide más abajo. Resultados: `narco_escenarios.csv` y `narco_parametros.csv`.
+:::
+
+### La minería ilegal de oro
+
+La minería ilegal de oro es una actividad propia del narco-capital: los mismos grupos armados que controlan los territorios de la coca controlan los ríos y las minas, y en Colombia y Perú el oro ilegal ya mueve tanto dinero como la cocaína. Aquí rigen los mismos criterios: los asalariados de la extracción (dragas, retroexcavadoras, socavones) producen plusvalor; los mineros por cuenta propia forman valor, pero no plusvalor; la extorsión de los grupos armados es apropiación. Hay una diferencia decisiva con la cocaína: el oro ilegal se vende al precio mundial, una vez lavado en los mercados legales, de modo que no existe un sobreprecio de la prohibición. En el escenario bajo, el plustrabajo producido en la minería ilegal de oro de América del Sur equivale a {{.or-sp-b}} de la masa mundial en {{.or-anio}}; en el alto, a {{.or-sp-a}}: más que en todo el circuito de la cocaína. En la escala nacional pesa mucho más: las exportaciones de oro ilegal de Perú equivalen a cerca del {{.or-per-b}} de la masa de plustrabajo del país, y el oro ilegal de Colombia, a cerca del {{.or-col-b}} de la suya.
+{: .llano }
+
+| Minería ilegal de oro, América del Sur ({{.or-anio}}) | Escenario bajo | Escenario alto |
+|---|---|---|
+| Valor del oro ilegal (miles de millones de dólares) | {{.or-v-b}} | {{.or-v-a}} |
+| Horas de trabajo en la extracción (millones) | {{.or-h-b}} | {{.or-h-a}} |
+| … de ellas, asalariadas (millones) | {{.or-hw-b}} | {{.or-hw-a}} |
+| Tasa de plusvalor | {{.or-e-b}} | {{.or-e-a}} |
+| Plustrabajo producido (millones de horas) | {{.or-s-b}} | {{.or-s-a}} |
+| Parte de la masa mundial de plustrabajo | {{.or-sp-b}} | {{.or-sp-a}} |
+| Valor producido por todo el trabajo, en dólares (miles de millones) | {{.or-vp-b}} | {{.or-vp-a}} |
+| Renta minera y extorsión (miles de millones de dólares) | {{.or-r-b}} | {{.or-r-a}} |
+| Renta, parte de la masa mundial | {{.or-rp-b}} | {{.or-rp-a}} |
+| Variante: renta tratada como producida, parte de la masa mundial | {{.or-pp-b}} | {{.or-pp-a}} |
+| Perú: oro ilegal / masa nacional de plustrabajo | {{.or-per-b}} | {{.or-per-a}} |
+| Colombia: oro ilegal / masa nacional de plustrabajo | {{.or-col-b}} | {{.or-col-a}} |
+
+Fuentes: IPE (2025): exportaciones de oro ilegal de Perú; FACT Coalition (2025): parte de Perú en el oro ilegal de la región; Tobón y Mejía (2026): oro ilegal en Colombia; Banco Mundial y Pact (2019): trabajadores de la minería artesanal y en pequeña escala; Banco Mundial y Penn World Table 11.0: PIB y horas trabajadas; para las tasas de plusvalor y las masas nacionales, la estimación central del mapa. Cálculo propio.
+{: .fuente }
+
+:::como ¿Cómo se calcula la minería ilegal de oro?
+**Valor.** Exportaciones de oro ilegal de América del Sur en {{.or-anio}}: las de Perú (más de 7.000 millones de dólares según el IPE, 2025; 7.415 millones en otra estimación del IPE) son el 44 % del total regional (FACT Coalition, 2025), lo que da entre 15.900 y 16.900 millones.
+
+**Trabajo.** Trabajadores de la minería ilegal de oro: 0,8 a 1,5 millones (supuesto; la minería artesanal y en pequeña escala ocupa a algo más de 2 millones de personas en América Latina y el Caribe, todos los minerales, según el Banco Mundial y Pact, 2019) × 2.200–2.600 horas anuales (supuesto). Parte asalariada: 0,3–0,6 (supuesto). Plustrabajo = horas asalariadas × e/(1 + e), con e = mediana de Perú, Colombia y Brasil en la estimación central (bajo) o al menos 4 (alto: superexplotación, trabajo forzado).
+
+**Renta.** Valor del oro menos el valor producido por todo el trabajo (asalariado y por cuenta propia), con la mediana del PIB por hora de los países productores ({{.or-mu}} dólares). Lo que queda es renta minera y extorsión, que se convierte en horas del mercado mundial con μ̄. En el escenario alto, el trabajo empleado vale, a la productividad media de esos países, más que el oro que se vende: el trabajo individual de la minería ilegal supera al socialmente necesario, que fija la gran minería en el mercado mundial, y la renta queda en cero.
+
+**Límites.** Las cifras de oro ilegal se infieren de la brecha entre producción registrada y exportaciones; no incluyen el oro que sale de contrabando por países vecinos. No se descuenta el capital constante (combustible, mercurio, maquinaria). Venezuela, Ecuador, Brasil y Bolivia entran sólo a través del total regional. Resultados: `oro_ilegal_escenarios.csv` y `oro_ilegal_parametros.csv`.
 :::

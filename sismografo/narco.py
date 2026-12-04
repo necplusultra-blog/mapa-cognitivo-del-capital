@@ -131,3 +131,60 @@ def escenarios(P, A, dir_datos):
                       [dict(parametro=f'hectareas_{c_["pais"]}', bajo=c_['ha'], alto=c_['ha'], fuente=c_['fuente']) for c_ in CULTIVO] +
                       [dict(parametro=f'captado_{p}', bajo=t[1], alto=t[2], fuente=t[3]) for p, t in NACIONAL.items()])
     return E, Pa
+
+
+# --- Minería ilegal de oro en América Latina (escenarios declarados; 3 dic. 2026) ----------------------------------
+# Actividad propia del narco-capital (observación del autor): los mismos grupos controlan territorios de coca y de oro.
+# Mismos criterios: los asalariados de la extracción (dragas, retroexcavadoras, socavones) son productivos; los
+# mineros por cuenta propia (barequeros) forman valor pero no plusvalor; la extorsión de los grupos armados sobre la
+# producción es apropiación. A diferencia de la cocaína, el oro ilegal se vende al precio mundial: no hay sobreprecio
+# de la prohibición. La diferencia entre su precio y el valor producido por el trabajo (renta minera y extorsión) se
+# trata como renta, y en la variante no central, como si fuera producida.
+ANIO_ORO = 2024
+ORO = {
+    'valor_regional': (15.9, 16.9, 'Exportaciones de oro ilegal de América del Sur, miles de millones de USD, 2024: las de Perú (más de 7.000 millones, IPE, 2025; 7.415 millones, IPE) son el 44 % del total regional (FACT Coalition, 2025)'),
+    'trabajadores': (0.8e6, 1.5e6, 'Trabajadores de la minería ilegal de oro. La minería artesanal y en pequeña escala ocupa a algo más de 2 millones de personas en América Latina y el Caribe, todos los minerales (Banco Mundial y Pact, 2019). Supuesto'),
+    'parte_asalariada': (0.30, 0.60, 'Parte asalariada (dragas, retroexcavadoras, socavones); el resto, mineros por cuenta propia. Supuesto'),
+    'horas': (2200, 2600, 'Horas anuales por trabajador. Supuesto'),
+    'e_alto': (None, 4.0, 'Tasa de plusvalor: bajo, la mediana de Perú, Colombia y Brasil en la estimación central; alto, al menos 4 (superexplotación, trabajo forzado). Supuesto'),
+}
+ORO_NACIONAL = {
+    'PER': (2024, 7.0, 7.4, 'Exportaciones de oro ilegal de Perú, 2024: más de 7.000 millones de USD (IPE, 2025) a 7.415 millones (IPE)'),
+    'COL': (2024, 3.3, 3.3, 'Oro ilegal en Colombia, 2024: alrededor de una quinta parte del ingreso de la cocaína captado en el país (16.500 millones; Tobón y Mejía, 2026)'),
+}
+PAISES_ORO = ('PER', 'COL', 'BRA', 'ECU', 'VEN', 'BOL')
+
+
+def mineria(P, A, dir_datos):
+    mu = _mu(dir_datos)
+    if mu is None: return pd.DataFrame(), pd.DataFrame()
+    Q = P[P.variante == CENTRAL]; y = ANIO_ORO
+    c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
+    g = Q[Q.anio == y].set_index('pais'); m = mu.loc[y].reindex(g.index); ok = m.notna()
+    mub = float((m[ok] * g.horas_mill[ok]).sum() / g.horas_mill[ok].sum())
+    e0 = float(Q[(Q.anio == y) & Q.pais.isin(['PER', 'COL', 'BRA'])].e.median())
+    mu_reg = float(np.nanmedian([mu.loc[y].get(p, np.nan) for p in PAISES_ORO]))
+    masa = float(c.plustrabajo_mmh[y]) * 1000
+    filas = []
+    for k, esc in ((0, 'bajo'), (1, 'alto')):
+        v = {n: t[k] for n, t in ORO.items()}
+        H = v['trabajadores'] * v['horas'] / 1e6                                  # millones de horas, todo el trabajo
+        Hw = H * v['parte_asalariada']
+        e = e0 if k == 0 else max(e0, v['e_alto'])
+        S = Hw * e / (1 + e)
+        valor_prod = H * 1e6 * mu_reg / 1e9                                       # valor producido por todo el trabajo, miles de millones USD
+        renta = max(v['valor_regional'] - valor_prod, 0.0)
+        renta_h = renta * 1e9 / mub / 1e6
+        f = dict(escenario=esc, anio=y, valor_mmusd=v['valor_regional'], horas_mill=H, horas_asalariadas_mill=Hw, e=e,
+                 plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, mu_regional=mu_reg, mu_mundial=mub,
+                 valor_producido_mmusd=valor_prod, renta_mmusd=renta, renta_mill_h=renta_h, renta_pct_masa=renta_h / masa * 100,
+                 productivo_pct_masa=(S + renta_h) / masa * 100, masa_mundial_mill_h=masa)
+        for p, (yy, lo, hi, _) in ORO_NACIONAL.items():
+            val = (lo, hi)[k]; mp = mu.loc[yy].get(p, np.nan)
+            x = Q[(Q.pais == p) & (Q.anio == yy)]; mn = float(x.plustrabajo_mill_h.iloc[0]) if len(x) else np.nan
+            f[f'oro_{p}_mmusd'] = val
+            f[f'oro_{p}_pct_masa'] = val * 1e9 / mp / 1e6 / mn * 100 if (mp == mp and mn == mn) else np.nan
+        filas.append(f)
+    Pa = pd.DataFrame([dict(parametro=n, bajo=t[0], alto=t[1], fuente=t[2]) for n, t in ORO.items()] +
+                      [dict(parametro=f'oro_{p}', bajo=t[1], alto=t[2], fuente=t[3]) for p, t in ORO_NACIONAL.items()])
+    return pd.DataFrame(filas), Pa
