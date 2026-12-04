@@ -19,6 +19,8 @@ menu: World
 - [[archivo mundo_horas_paises.csv]] The same measurement by country, with the source of each datum.
 - [[archivo mundo_horas_42_wiod.csv]] Contrast variant: world series with only the 42 WIOD countries (without the TiM economies outside WIOD, which are in the central estimate since 3 Dec. 2026).
 - [[archivo mundo_horas_paises_ampliado.csv]] The 35 TiM economies outside WIOD, by year, as they enter the central estimate.
+- [[archivo narco_escenarios.csv]] Narco-capital (cocaine and synthetics): low and high scenarios for surplus labour produced, the rent of prohibition and their world and national weight.
+- [[archivo narco_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Sources and levels of each new economy (2019).
 - [[archivo plataformas_escenarios.csv]] Low and high scenarios for transport and delivery platform work.
 - [[archivo plataformas_parametros.csv]] Their parameters by country, with the source of each figure.

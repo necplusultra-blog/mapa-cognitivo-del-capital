@@ -19,6 +19,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 **Interpretive framework**
 
 - Jiménez Cea, P. I. (2026). The immanent dialectic of capital: Falling rate of profit and the crisis of late capitalism. *Capital & Class*. Advance online publication. <https://doi.org/10.1177/03098168261503922>
+- Márquez Covarrubias, H. (2023). Political economy of criminal capital. *Observatorio del Desarrollo*, 34, 30–48.
 - Jiménez Cea, P. I. (in progress). *Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe*. Doctoral thesis in Sociology, ICSyH ‘Alfonso Vélez Pliego’, BUAP.
 
 **Debate on the rate of profit, crisis and the transformation**
@@ -67,6 +68,16 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - IBGE (2025). *Trabalho por meio de plataformas digitais 2024*. PNAD Contínua (experimental statistics). Rio de Janeiro: Instituto Brasileiro de Geografia e Estatística.
 - NITI Aayog (2022). *India’s Booming Gig and Platform Economy: Perspectives and Recommendations on the Future of Work*. New Delhi: NITI Aayog.
 - Uber Technologies (2025). *Uber Announces Results for Fourth Quarter and Full Year 2024*. San Francisco: Uber Technologies, 5 February.
+- DEVIDA (2024). *Perú. Monitoreo de cultivos de coca 2023*. Lima: Comisión Nacional para el Desarrollo y Vida sin Drogas.
+- EMCDDA and Europol (2019). *EU Drug Markets Report 2019*. Luxembourg: Publications Office of the European Union.
+- EMCDDA and Europol (2022). *EU Drug Market: Cocaine*. Luxembourg: Publications Office of the European Union.
+- Kilmer, B., Caulkins, J. P., Bond, B. M. and Reuter, P. (2010). *Reducing Drug Trafficking Revenues and Violence in Mexico: Would Legalizing Marijuana in California Help?* Santa Monica: RAND Corporation.
+- Mejía, D. and Rico, D. M. (2011). La microeconomía de la producción y tráfico de cocaína en Colombia. In A. Gaviria and D. Mejía (eds.), *Políticas antidroga en Colombia: éxitos, fracasos y extravíos*. Bogotá: Universidad de los Andes.
+- Midgette, G., Davenport, S., Caulkins, J. P. and Kilmer, B. (2019). *What America's Users Spend on Illegal Drugs, 2006–2016*. Santa Monica: RAND Corporation. https://doi.org/10.7249/RR3140
+- Prieto-Curiel, R., Campedelli, G. M. and Hope, A. (2023). Reducing cartel recruitment is the only way to lower violence in Mexico. *Science*, 381(6664), 1312–1316. https://doi.org/10.1126/science.adh2888
+- Tobón, S. and Mejía, D. (2026). *La economía de la cocaína en Colombia* [report]. Medellín: Centro de Estudios e Incidencia Valor Público, Universidad EAFIT.
+- UNODC (2025). *World Drug Report 2025*. Vienna: United Nations Office on Drugs and Crime.
+- UNODC-SIMCI (2024). *Colombia. Monitoreo de territorios con presencia de cultivos de coca 2023*. Bogotá: UNODC and Government of Colombia.
 - Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. and Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. and Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.

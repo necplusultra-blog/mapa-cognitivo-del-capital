@@ -475,6 +475,18 @@ function drawHM(H, Pz, meta) {
     set('pl-etc-' + k, f1(r.etc_mill)); set('pl-e-' + k, f2(r.e)); set('pl-h-' + k, f1(r.horas_mmh));
     set('pl-plus-' + k, f1(r.plustrabajo_mmh)); set('pl-pct-' + k, '+' + f1(r.diferencia_pct) + PCT);
   });
+  // narco-capital: cocaína y sintéticos (inicio §10d)
+  (Pz.narco || []).forEach((r) => {
+    const k = r.escenario === 'bajo' ? 'b' : 'a', f3 = d3.format(',.3f');
+    const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+    set('nc-h-' + k, f0(r.horas_productivas_mill)); set('nc-s-' + k, f0(r.plustrabajo_mill_h)); set('nc-e-' + k, f2(r.e_media));
+    set('nc-sp-' + k, f3(r.pct_masa_mundial) + PCT); set('nc-men-' + k, f0(r.menudeo_mmusd)); set('nc-vp-' + k, f1(r.valor_producido_mmusd));
+    set('nc-r-' + k, f0(r.renta_mmusd)); set('nc-rh-' + k, f0(r.renta_mill_h)); set('nc-rp-' + k, f2(r.renta_pct_masa) + PCT);
+    set('nc-pp-' + k, f2(r.productivo_pct_masa) + PCT);
+    set('nc-col-' + k, f0(r.captado_COL_pct_masa) + PCT); set('nc-colp-' + k, f1(r.produccion_COL_pct_masa) + PCT);
+    set('nc-mex-' + k, f1(r.captado_MEX_pct_masa) + PCT); set('nc-mexp-' + k, f1(r.produccion_MEX_pct_masa) + PCT);
+    if (k === 'b') { set('nc-mu', f1(r.mu_mundial)); document.querySelectorAll('.nc-anio').forEach((e) => { e.textContent = r.anio; }); }
+  });
   set('hm-kmed', Pz.k_mediana == null ? '—' : f2(Pz.k_mediana));
   set('hm-excl', Pz.excluidos.length ? Pz.excluidos.join(', ') : 'ninguna');
 }
