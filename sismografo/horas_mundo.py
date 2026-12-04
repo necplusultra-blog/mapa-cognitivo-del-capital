@@ -231,7 +231,7 @@ def calcular(dir_datos, dir_out, ligero=False):
     except Exception as e:  # noqa: BLE001
         print('Escenarios de plataformas omitidos:', repr(e))
     # Narco-capital: cocaína y drogas sintéticas (escenarios declarados; decisiones del autor, 3 dic. 2026)
-    E_narco, E_oro, E_afr = pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
+    E_narco, E_oro, E_afr, E_crim = pd.DataFrame(), pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
     try:
         from sismografo import narco
         E_narco, Pn = narco.escenarios(P, A, dir_datos)
@@ -246,6 +246,12 @@ def calcular(dir_datos, dir_out, ligero=False):
         if not E_afr.empty:
             E_afr.to_csv(os.path.join(dir_out, 'oro_africa_escenarios.csv'), index=False)
             Pf.to_csv(os.path.join(dir_out, 'oro_africa_parametros.csv'), index=False)
+        # Resto de la rama criminal (otras drogas, minerales de conflicto, trabajo forzado) y agregado (4 dic. 2026)
+        from sismografo import criminal
+        E_crim, Pc = criminal.escenarios(P, A, dir_datos, dict(narco=E_narco, oro=E_oro, oro_africa=E_afr))
+        if not E_crim.empty:
+            E_crim.to_csv(os.path.join(dir_out, 'criminal_escenarios.csv'), index=False)
+            Pc.to_csv(os.path.join(dir_out, 'criminal_parametros.csv'), index=False)
     except Exception as e:  # noqa: BLE001
         print('Escenarios del narco-capital omitidos:', repr(e))
     # Variante de contraste: sólo los 42 países de WIOD. A_amp = su agregado; P_amp = las economías de TiM fuera de WIOD
@@ -295,7 +301,7 @@ def calcular(dir_datos, dir_out, ligero=False):
     except Exception as e:  # noqa: BLE001
         print('Sensibilidad de la regla de depreciación omitida:', repr(e))
     S.to_csv(os.path.join(dir_out, 'mundo_horas_sensibilidad.csv'), index=False)
-    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp, plataformas=E_pl, narco=E_narco, oro=E_oro, oro_africa=E_afr)
+    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp, plataformas=E_pl, narco=E_narco, oro=E_oro, oro_africa=E_afr, criminal=E_crim)
 
 
 def _cerrar(P, dir_datos, dir_out):

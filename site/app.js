@@ -494,7 +494,7 @@ function drawHM(H, Pz, meta) {
     set('or-v-' + k, f1(r.valor_mmusd)); set('or-h-' + k, f0(r.horas_mill)); set('or-hw-' + k, f0(r.horas_asalariadas_mill));
     set('or-e-' + k, f2(r.e)); set('or-s-' + k, f0(r.plustrabajo_mill_h)); set('or-sp-' + k, f3(r.pct_masa_mundial) + PCT);
     set('or-vp-' + k, f1(r.valor_producido_mmusd)); set('or-r-' + k, f1(r.renta_mmusd)); set('or-rp-' + k, f3(r.renta_pct_masa) + PCT);
-    set('or-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('or-per-' + k, f0(r.oro_PER_pct_masa) + PCT); set('or-col-' + k, f1(r.oro_COL_pct_masa) + PCT);
+    set('or-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('or-spa-' + k, f3(r.pct_masa_asalariados) + PCT); set('or-per-' + k, f0(r.oro_PER_pct_masa) + PCT); set('or-col-' + k, f1(r.oro_COL_pct_masa) + PCT);
     if (k === 'b') { set('or-anio', String(r.anio)); set('or-mu', f1(r.mu_regional)); }
   });
   // minería ilegal de oro en África (inicio §10d)
@@ -504,9 +504,35 @@ function drawHM(H, Pz, meta) {
     set('oa-v-' + k, f1(r.valor_mmusd)); set('oa-h-' + k, f0(r.horas_mill)); set('oa-hw-' + k, f0(r.horas_asalariadas_mill));
     set('oa-e-' + k, f2(r.e)); set('oa-s-' + k, f0(r.plustrabajo_mill_h)); set('oa-sp-' + k, f3(r.pct_masa_mundial) + PCT);
     set('oa-vp-' + k, f1(r.valor_producido_mmusd)); set('oa-r-' + k, f1(r.renta_mmusd)); set('oa-rp-' + k, f3(r.renta_pct_masa) + PCT);
-    set('oa-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('oa-gha-' + k, f1(r.oro_GHA_pct_pib) + PCT);
+    set('oa-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('oa-spa-' + k, f3(r.pct_masa_asalariados) + PCT); set('oa-gha-' + k, f1(r.oro_GHA_pct_pib) + PCT);
     if (k === 'b') { set('oa-anio', String(r.anio)); set('oa-mu', f2(r.mu_regional)); }
   });
+  // la rama criminal completa (inicio §10d): tabla por línea y agregados
+  const CR = Pz.criminal || [];
+  if (CR.length) {
+    const f3 = d3.format(',.3f'), f2c = d3.format(',.2f');
+    const setc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+    const fila = (lin, esc) => CR.find((r) => r.linea === lin && r.escenario === esc) || {};
+    [['total_criminal', 'tc'], ['total_forzado_legal', 'tf'], ['total_todo', 'tt']].forEach(([lin, c]) => {
+      ['bajo', 'alto'].forEach((esc) => { const r = fila(lin, esc), k = esc === 'bajo' ? 'b' : 'a';
+        setc('cr-' + c + '-s' + k, f2c(r.pct_masa_mundial) + PCT); setc('cr-' + c + '-r' + k, f2c(r.renta_pct_masa) + PCT);
+        setc('cr-' + c + '-p' + k, f2c(r.productivo_pct_masa) + PCT); setc('cr-' + c + '-h' + k, f0(r.plustrabajo_mill_h / 1000)); });
+    });
+    ['sexual', 'forzado_privado'].forEach((lin) => { const r = fila(lin, 'bajo'); setc('cr-' + lin + '-ap', f2c(r.apropiado_pct_masa) + PCT); });
+    const r0 = CR[0]; setc('cr-anio', String(r0.anio_masa));
+    const tb = $('t-crim');
+    if (tb) {
+      tb.replaceChildren();
+      const orden = ['narco', 'cannabis', 'opiaceos', 'meta_asia', 'captagon', 'extasis', 'nuevas', 'oro', 'oro_africa', 'cobalto', 'coltan', 'sexual', 'total_criminal', 'forzado_privado', 'forzado_estatal', 'total_forzado_legal', 'total_todo'];
+      const sinPrecio = ['sexual', 'forzado_privado', 'forzado_estatal', 'total_forzado_legal'];
+      orden.forEach((lin) => { const b = fila(lin, 'bajo'), a = fila(lin, 'alto'); if (!b.linea) return;
+        const tr_ = document.createElement('tr'); if (b.grupo === 'total') tr_.style.fontWeight = '600';
+        const nom = LANG === 'en' ? b.nombre_en : b.nombre;
+        [nom, f3(b.pct_masa_mundial) + PCT, f3(a.pct_masa_mundial) + PCT].concat(sinPrecio.includes(lin) ? ['—', '—'] : [f3(b.renta_pct_masa || 0) + PCT, f3(a.renta_pct_masa || 0) + PCT])
+          .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); });
+        tb.append(tr_); });
+    }
+  }
   set('hm-kmed', Pz.k_mediana == null ? '—' : f2(Pz.k_mediana));
   set('hm-excl', Pz.excluidos.length ? Pz.excluidos.join(', ') : 'ninguna');
 }

@@ -25,6 +25,8 @@ menu: World
 - [[archivo oro_ilegal_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
 - [[archivo oro_africa_escenarios.csv]] Undeclared gold mining in Africa: low and high scenarios for surplus labour produced, rent and their world weight; Ghana, as a share of its GDP.
 - [[archivo oro_africa_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
+- [[archivo criminal_escenarios.csv]] The criminal branch as a whole: surplus labour produced and rent for each line (drugs, illegal mining, conflict minerals, forced labour and trafficking), low and high scenarios, and their aggregates.
+- [[archivo criminal_parametros.csv]] Parameters of each line, with their source or their status as assumptions.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Sources and levels of each new economy (2019).
 - [[archivo plataformas_escenarios.csv]] Low and high scenarios for transport and delivery platform work.
 - [[archivo plataformas_parametros.csv]] Their parameters by country, with the source of each figure.

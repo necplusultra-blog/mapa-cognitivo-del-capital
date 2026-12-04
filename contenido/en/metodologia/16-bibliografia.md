@@ -83,6 +83,22 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - IPE (2025). *Exportaciones de oro ilegal en el Perú* [estimate]. Lima: Instituto Peruano de Economía.
 - Srem, E. (2026). Ghana's Illegal Gold Mining Crisis: A National and Regional Security Threat. *Spotlight*. Washington, D.C.: Africa Center for Strategic Studies, 21 July.
 - Swissaid (2024) [M. Ummel and Y. Schulz]. *On the Trail of African Gold: Quantifying Production and Trade to Combat Illicit Flows*. Bern: Swissaid.
+- AP (2024). What has Assad's fall revealed about the Captagon drug trade in Syria? *Associated Press*, December.
+- Cobalt Institute (2025). *Cobalt Market Report 2024*. London: Cobalt Institute.
+- EMCDDA and Europol (2024). *EU Drug Market Analysis 2024: Key insights for policy and practice*. Luxembourg: Publications Office of the European Union.
+- Fitzgerald, N. D., Abukahok, N. and Palamar, J. J. (2025). When pink powders shift the drug landscape: tusi ("pink cocaine") and other colored powders. *International Journal of Drug Policy*, 146, 105044. https://doi.org/10.1016/j.drugpo.2025.105044
+- UN Group of Experts on the Democratic Republic of the Congo (2024). *Final report*. New York: United Nations Security Council, December.
+- Mongabay (2024). For DRC's artisanal miners, promise of formalization has yielded little. *Mongabay*, October.
+- ILO (2024). *Profits and poverty: The economics of forced labour* (2nd ed.). Geneva: International Labour Organization.
+- ILO, Walk Free and IOM (2022). *Global Estimates of Modern Slavery: Forced Labour and Forced Marriage*. Geneva: ILO.
+- Reuters (2025). Major Rwandan coltan exporter bought smuggled Congolese minerals, UN report says. *Reuters*.
+- UNODC (2017). *Afghanistan Opium Survey 2016: Sustainable development in an opium production environment*. Kabul and Vienna: UNODC.
+- UNODC (2019). *Transnational Organized Crime in Southeast Asia: Evolution, Growth and Impact*. Bangkok: UNODC.
+- UNODC (2024a). *Myanmar Opium Survey 2024: Cultivation, Production, and Implications*. Bangkok: UNODC.
+- UNODC (2024b). *Afghanistan Drug Insights*, vols. 1 and 2 (2024). Vienna: UNODC.
+- UNODC (2026). *World Drug Report 2026*. Vienna: UNODC.
+- UNODC-ROSEAP (2025). *Synthetic Drugs in East and Southeast Asia: Latest developments and challenges 2025*. Bangkok: UNODC.
+- Whitney Economics (2024). *U.S. cannabis sales estimates, 2023* [estimate of the legal and unlicensed market]. Portland: Whitney Economics.
 - Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. and Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. and Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.

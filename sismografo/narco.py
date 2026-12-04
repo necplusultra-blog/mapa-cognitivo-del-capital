@@ -55,7 +55,7 @@ NACIONAL = {
     'COL': (2024, 16.5, 16.5, 'Ingreso de la cocaína captado por organizaciones colombianas, 2024: 16.500 millones de dólares, 4,4 % del PIB (Tobón y Mejía, 2026)'),
     'MEX': (2023, 6.2, 29.0, 'Ingresos de exportación de drogas de las organizaciones mexicanas: 6.200 millones (RAND, mejor estimación para 2011) a 29.000 millones (estimaciones publicadas desde 2006)'),
 }
-# El fentanilo y los opioides, la marihuana, la heroína y la producción de sintéticos fuera de México quedan fuera.
+# El fentanilo y los opioides, el cannabis, la heroína y las demás sintéticas se miden en criminal.py (4 dic. 2026).
 
 
 def _mu(dir_datos):
@@ -135,8 +135,9 @@ def escenarios(P, A, dir_datos):
 
 # --- Minería ilegal de oro en América Latina (escenarios declarados; 3 dic. 2026) ----------------------------------
 # Actividad propia del narco-capital (observación del autor): los mismos grupos controlan territorios de coca y de oro.
-# Mismos criterios: los asalariados de la extracción (dragas, retroexcavadoras, socavones) son productivos; los
-# mineros por cuenta propia (barequeros) forman valor pero no plusvalor; la extorsión de los grupos armados sobre la
+# Criterio (Pablo, 4 dic.): no hace falta un salario. Todo trabajo sometido a un capital (asalariado, forzado, por
+# deudas, en reparto de la producción, obligado a vender al grupo armado) forma plusvalor; su trabajo necesario es el
+# valor de los medios de subsistencia que recibe. Sólo los mineros realmente independientes forman valor sin plusvalor; la extorsión de los grupos armados sobre la
 # producción es apropiación. A diferencia de la cocaína, el oro ilegal se vende al precio mundial: no hay sobreprecio
 # de la prohibición. La diferencia entre su precio y el valor producido por el trabajo (renta minera y extorsión) se
 # trata como renta, y en la variante no central, como si fuera producida.
@@ -144,7 +145,8 @@ ANIO_ORO = 2024
 ORO = {
     'valor_regional': (15.9, 16.9, 'Exportaciones de oro ilegal de América del Sur, miles de millones de USD, 2024: las de Perú (más de 7.000 millones, IPE, 2025; 7.415 millones, IPE) son el 44 % del total regional (FACT Coalition, 2025)'),
     'trabajadores': (0.8e6, 1.5e6, 'Trabajadores de la minería ilegal de oro. La minería artesanal y en pequeña escala ocupa a algo más de 2 millones de personas en América Latina y el Caribe, todos los minerales (Banco Mundial y Pact, 2019). Supuesto'),
-    'parte_asalariada': (0.30, 0.60, 'Parte asalariada (dragas, retroexcavadoras, socavones); el resto, mineros por cuenta propia. Supuesto'),
+    'parte_sometida': (0.50, 0.80, 'Parte del trabajo sometida a un capital, con salario o sin él: asalariados de dragas, retroexcavadoras y socavones, trabajo forzado o por deudas, reparto de la producción con el dueño de la maquinaria, mineros obligados a vender al grupo armado. El resto, mineros realmente independientes. Supuesto'),
+    'parte_asalariada': (0.30, 0.60, 'Variante: sólo la parte asalariada en sentido estricto. Supuesto'),
     'horas': (2200, 2600, 'Horas anuales por trabajador. Supuesto'),
     'e_alto': (None, 4.0, 'Tasa de plusvalor: bajo, la mediana de Perú, Colombia y Brasil en la estimación central; alto, al menos 4 (superexplotación, trabajo forzado). Supuesto'),
 }
@@ -157,14 +159,15 @@ PAISES_ORO = ('PER', 'COL', 'BRA', 'ECU', 'VEN', 'BOL')
 
 # --- Minería ilegal de oro en África (escenarios declarados; 3 dic. 2026) ---------------------------------------------
 # Mismos criterios que en América Latina. La minería artesanal africana se organiza a menudo con «patrocinadores» que
-# adelantan equipo y se reparten la producción: sólo la parte propiamente asalariada se cuenta como productiva de
-# plusvalor; los grupos armados que gravan las minas (Sahel, este de la RDC) se apropian de él. El oro no declarado se
+# adelantan equipo y se reparten la producción: ese trabajo, aunque no tenga salario, está sometido a un capital y forma
+# plusvalor (criterio del 4 dic.); los grupos armados que gravan las minas (Sahel, este de la RDC) se apropian de él. El oro no declarado se
 # vende al precio mundial (casi todo, vía Emiratos Árabes Unidos): no hay sobreprecio de la prohibición.
 ANIO_AFR = 2024
 ORO_AFR = {
     'valor_regional': (23.7, 35.0, 'Oro de la minería artesanal africana no declarado en las exportaciones: 321 a 474 toneladas al año, 23.700 a 35.000 millones de USD a precios de mayo de 2024 (Swissaid, 2024)'),
     'trabajadores': (3.0e6, 5.0e6, 'Trabajadores de la minería de oro no declarada. La minería artesanal y en pequeña escala ocupa a 9,9 millones de personas en África subsahariana, todos los minerales; 1 a 1,5 millones en Ghana, Sudán y Tanzania cada uno, y 2 millones en la RDC (Banco Mundial y Pact, 2019). Supuesto'),
-    'parte_asalariada': (0.20, 0.50, 'Parte asalariada; el resto, mineros por cuenta propia o en reparto de la producción con patrocinadores. Supuesto'),
+    'parte_sometida': (0.50, 0.80, 'Parte del trabajo sometida a un capital, con salario o sin él: asalariados, trabajo forzado, infantil o por deudas, reparto de la producción con «patrocinadores» que adelantan el equipo, minas gravadas por grupos armados. El resto, mineros realmente independientes. Supuesto'),
+    'parte_asalariada': (0.20, 0.50, 'Variante: sólo la parte asalariada en sentido estricto. Supuesto'),
     'horas': (2000, 2500, 'Horas anuales por trabajador. Supuesto'),
     'e_alto': (None, 4.0, 'Tasa de plusvalor: bajo, la mediana de las economías de África subsahariana de la estimación central (Costa de Marfil, Camerún, RDC, Nigeria, Sudáfrica); alto, al menos 4 (superexplotación, trabajo forzado e infantil). Supuesto'),
 }
@@ -197,14 +200,16 @@ def _mineria(P, A, dir_datos, y, T, NAC, paises_mu, paises_e):
     for k, esc in ((0, 'bajo'), (1, 'alto')):
         v = {n: t[k] for n, t in T.items()}
         H = v['trabajadores'] * v['horas'] / 1e6                                  # millones de horas, todo el trabajo
-        Hw = H * v['parte_asalariada']
+        Hw = H * v['parte_sometida']                                              # trabajo sometido a un capital (con o sin salario)
         e = e0 if k == 0 else max(e0, v['e_alto'])
         S = Hw * e / (1 + e)
+        S_asal = H * v['parte_asalariada'] * e / (1 + e)                           # variante: sólo asalariados en sentido estricto
         valor_prod = H * 1e6 * mu_reg / 1e9                                       # valor producido por todo el trabajo, miles de millones USD
         renta = max(v['valor_regional'] - valor_prod, 0.0)
         renta_h = renta * 1e9 / mub / 1e6
         f = dict(escenario=esc, anio=y, valor_mmusd=v['valor_regional'], horas_mill=H, horas_asalariadas_mill=Hw, e=e,
-                 plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, mu_regional=mu_reg, mu_mundial=mub,
+                 plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, plustrabajo_asalariados_mill_h=S_asal,
+                 pct_masa_asalariados=S_asal / masa * 100, mu_regional=mu_reg, mu_mundial=mub,
                  valor_producido_mmusd=valor_prod, renta_mmusd=renta, renta_mill_h=renta_h, renta_pct_masa=renta_h / masa * 100,
                  productivo_pct_masa=(S + renta_h) / masa * 100, masa_mundial_mill_h=masa)
         for p, (yy, lo, hi, _) in NAC.items():

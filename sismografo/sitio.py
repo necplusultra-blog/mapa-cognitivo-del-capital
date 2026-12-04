@@ -83,7 +83,8 @@ def escribir(ee, mu, dir_site):
                                                  plataformas=json.loads(mu['horas'].get('plataformas', pd.DataFrame()).round(3).to_json(orient='records')),
                                                  narco=json.loads(mu['horas'].get('narco', pd.DataFrame()).round(4).to_json(orient='records')),
                                                  oro=json.loads(mu['horas'].get('oro', pd.DataFrame()).round(4).to_json(orient='records')),
-                                                 oro_africa=json.loads(mu['horas'].get('oro_africa', pd.DataFrame()).round(4).to_json(orient='records'))))
+                                                 oro_africa=json.loads(mu['horas'].get('oro_africa', pd.DataFrame()).round(4).to_json(orient='records')),
+                                                 criminal=json.loads(mu['horas'].get('criminal', pd.DataFrame()).round(4).to_json(orient='records'))))
         A2, P2 = mu['horas'].get('A_amp'), mu['horas'].get('P_amp')
         if A2 is not None and not A2.empty and P2 is not None and not P2.empty:
             # economías de TiM fuera de WIOD (en la central desde el 3 dic. 2026) frente a la variante de los 42 países
