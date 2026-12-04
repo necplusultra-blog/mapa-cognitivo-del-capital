@@ -1,7 +1,8 @@
 parametro,bajo,alto,fuente
 valor_regional,15.9,16.9,"Exportaciones de oro ilegal de América del Sur, miles de millones de USD, 2024: las de Perú (más de 7.000 millones, IPE, 2025; 7.415 millones, IPE) son el 44 % del total regional (FACT Coalition, 2025)"
 trabajadores,800000.0,1500000.0,"Trabajadores de la minería ilegal de oro. La minería artesanal y en pequeña escala ocupa a algo más de 2 millones de personas en América Latina y el Caribe, todos los minerales (Banco Mundial y Pact, 2019). Supuesto"
-parte_asalariada,0.3,0.6,"Parte asalariada (dragas, retroexcavadoras, socavones); el resto, mineros por cuenta propia. Supuesto"
+parte_sometida,0.5,0.8,"Parte del trabajo sometida a un capital, con salario o sin él: asalariados de dragas, retroexcavadoras y socavones, trabajo forzado o por deudas, reparto de la producción con el dueño de la maquinaria, mineros obligados a vender al grupo armado. El resto, mineros realmente independientes. Supuesto"
+parte_asalariada,0.3,0.6,Variante: sólo la parte asalariada en sentido estricto. Supuesto
 horas,2200.0,2600.0,Horas anuales por trabajador. Supuesto
 e_alto,,4.0,"Tasa de plusvalor: bajo, la mediana de Perú, Colombia y Brasil en la estimación central; alto, al menos 4 (superexplotación, trabajo forzado). Supuesto"
 oro_PER,7.0,7.4,"Exportaciones de oro ilegal de Perú, 2024: más de 7.000 millones de USD (IPE, 2025) a 7.415 millones (IPE)"
