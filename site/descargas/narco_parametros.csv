@@ -1,0 +1,19 @@
+parametro,bajo,alto,fuente
+jornales_ha,97.0,150.0,"Jornales por hectárea y año en el cultivo de hoja (Rico, 2008, Colombia: 97). Alto: supuesto, por los rendimientos mayores y las cosechas más frecuentes de hoy"
+parte_asalariada,0.4,0.7,"Parte de los jornales hecha por jornaleros asalariados (raspachines); el resto, trabajo familiar por cuenta propia. Supuesto"
+horas_jornal,8.0,8.0,Horas por jornal
+procesamiento,0.2,0.4,"Trabajo de transformación (pasta, base y clorhidrato) como proporción del trabajo de cultivo. Supuesto"
+carteles_mex,160000.0,185000.0,"Miembros activos de los cárteles en México, 2022 (Prieto-Curiel, Campedelli y Hope, 2023)"
+carteles_productivos,0.3,0.5,"Parte de esos miembros en trabajo productivo (laboratorios de sintéticos, procesamiento y transporte); el resto, sicarios, protección, menudeo y administración. Supuesto"
+horas_cartel,2500.0,2900.0,Horas anuales por miembro. Supuesto
+e_alto,,4.0,Tasa de plusvalor de los trabajadores productivos del narco. Bajo: la de su país en la estimación central. Alto: al menos 4 (salario de subsistencia o trabajo forzado; superexplotación). Supuesto
+eeuu_cocaina,24.0,35.0,"EE.UU., cocaína: 24 en 2016 (Midgette et al., 2019); alto: supuesto por el aumento del consumo desde entonces"
+eeuu_metanfetamina,27.0,35.0,"EE.UU., metanfetamina: 27 en 2016 (Midgette et al., 2019); alto: supuesto"
+ue_cocaina,8.5,14.0,"UE, cocaína: 10.500 millones de euros (7.700–12.800) en 2020 (EMCDDA y Europol, 2022), en dólares"
+ue_sinteticos,1.0,1.5,"UE, anfetamina y metanfetamina: al menos 1.000 millones de euros (EMCDDA y Europol, 2019)"
+resto_mundo,1.25,1.6,"Factor por el resto del mundo (América del Sur, Oceanía, Asia), sobre EE.UU. + UE. Supuesto"
+hectareas_COL,253000.0,253000.0,"UNODC-SIMCI, Monitoreo de territorios con presencia de cultivos de coca 2023 (2024)"
+hectareas_PER,92784.0,92784.0,"DEVIDA, Monitoreo de cultivos de coca 2023 (2024)"
+hectareas_BOL,31000.0,31000.0,"UNODC, Informe Mundial sobre las Drogas 2025"
+captado_COL,16.5,16.5,"Ingreso de la cocaína captado por organizaciones colombianas, 2024: 16.500 millones de dólares, 4,4 % del PIB (Tobón y Mejía, 2026)"
+captado_MEX,6.2,29.0,"Ingresos de exportación de drogas de las organizaciones mexicanas: 6.200 millones (RAND, mejor estimación para 2011) a 29.000 millones (estimaciones publicadas desde 2006)"

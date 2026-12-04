@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methodology — Cognitive Map of Capital</title>
 <link rel="alternate" hreflang="es" href="../metodologia.html">
-<link rel="stylesheet" href="../style.css?v=625a1a52612032122">
+<link rel="stylesheet" href="../style.css?v=5ea3e082612040436">
 </head>
 <body class="doc">
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -87,6 +87,7 @@
 <p>The sum of these wage bills is scaled by the business sector's compensation/wages ratio, to include benefits. Manufacturing uses the hours series <code>AWHMAN</code>. Agriculture is left out, because the CES does not cover it.</p>
 <p>Three supersectors are adjusted to bring the within-industry criterion closer to the by-industry criterion and to the numerator, which is the value added of the business sector (excluding government and non-profit institutions): from professional and business services, legal (5411), accounting (5412) and advertising (5418) services are subtracted; from private education and health, the share employed by non-profit institutions (70% of employment in education, 43% in health, 40% in social assistance, calculated on the total employment of each supersector; 2022 data from BLS, 2024b, and Newhouse and Abramson, 2024); from other services, the non-profit share of religious, civic and similar organisations (60%). The non-profit shares are held constant (the BLS indicates that they barely change between 2007 and 2022); before 1990 the 1990 structure is used. The series for advertising (5418) is not in FRED: it is taken from the BLS public API, from 1990, and a copy is kept (the keyless API delivers ten-year chunks under a daily quota: any years still missing are interpolated); if the API does not respond and there is no copy, advertising stays in. Limitation: the total employment of each industry is used as a proxy for the employment of production workers. The two criteria do not fully coincide: the within-industry adjustment also subtracts accounting services, which the by-industry criterion cannot separate from the rest of professional services, and it does not cover agriculture, which is productive under the by-industry criterion. That is why the difference between V<sub>b</sub> and V<sub>c</sub> that the main page shows as ‘supervision’ also includes agriculture (about 1% of V<sub>b</sub>), accountants and differences in coverage.</p>
 <p><strong>Occupational criterion (variant, from 2002).</strong> Within the productive industries, the BLS Occupational Employment and Wage Statistics (OEWS) make it possible to separate occupation by occupation (the author's decisions, 2 Dec. 2026): first-line supervisors and personnel departments (supervision), sales, purchasing, accounting and finance (circulation), top executives and general administration are unproductive; production, engineering, construction, computing and logistics managers are productive only up to the pay of technicians and engineers without command in their industry (the excess is wages of superintendence, that is, profit of enterprise), and in a second variant entirely unproductive. The resulting rate of surplus value lies between the by-industry and within-industry criteria. Details on the <a href="index.html#supuestos">home page, ‘What counts as surplus value’</a>.</p>
+<p><strong>Narco-capital (scenarios, from 3 Dec. 2026).</strong> The same criterion holds in the branch that legality declares criminal (the author's decisions): wage-earning coca labourers, laboratory work and transport are productive; retail dealing, hitmen, ‘protection’ and money laundering are unproductive; slave and forced labour forms surplus value, with a wage reduced to the means of subsistence given by its captors. The price premium of prohibition is rent, surplus value appropriated and not produced; a variant treats it as produced. Details on the <a href="index.html#narco">home page, ‘Narco-capital’</a>.</p>
 <p>Productive supersectors: mining and logging, construction, manufacturing, transportation and warehousing, electricity, gas and water, information, professional and business services, private education and health, leisure and hospitality, other services. Unproductive: wholesale trade, retail trade, financial activities.</p>
 <p><strong>Variant a.</strong> All wage labour in the business sector is productive. It serves as a comparison with conventional measures.</p>
 </section>
@@ -527,6 +528,7 @@ python run.py                 # downloads, computes and writes resultados/ and s
 <p><strong>Interpretive framework</strong></p>
 <ul>
 <li>Jiménez Cea, P. I. (2026). The immanent dialectic of capital: Falling rate of profit and the crisis of late capitalism. <em>Capital &amp; Class</em>. Advance online publication. <a href="https://doi.org/10.1177/03098168261503922">https://doi.org/10.1177/03098168261503922</a></li>
+<li>Márquez Covarrubias, H. (2023). Political economy of criminal capital. <em>Observatorio del Desarrollo</em>, 34, 30–48.</li>
 <li>Jiménez Cea, P. I. (in progress). <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>. Doctoral thesis in Sociology, ICSyH ‘Alfonso Vélez Pliego’, BUAP.</li>
 </ul>
 <p><strong>Debate on the rate of profit, crisis and the transformation</strong></p>
@@ -575,6 +577,16 @@ python run.py                 # downloads, computes and writes resultados/ and s
 <li>IBGE (2025). <em>Trabalho por meio de plataformas digitais 2024</em>. PNAD Contínua (experimental statistics). Rio de Janeiro: Instituto Brasileiro de Geografia e Estatística.</li>
 <li>NITI Aayog (2022). <em>India’s Booming Gig and Platform Economy: Perspectives and Recommendations on the Future of Work</em>. New Delhi: NITI Aayog.</li>
 <li>Uber Technologies (2025). <em>Uber Announces Results for Fourth Quarter and Full Year 2024</em>. San Francisco: Uber Technologies, 5 February.</li>
+<li>DEVIDA (2024). <em>Perú. Monitoreo de cultivos de coca 2023</em>. Lima: Comisión Nacional para el Desarrollo y Vida sin Drogas.</li>
+<li>EMCDDA and Europol (2019). <em>EU Drug Markets Report 2019</em>. Luxembourg: Publications Office of the European Union.</li>
+<li>EMCDDA and Europol (2022). <em>EU Drug Market: Cocaine</em>. Luxembourg: Publications Office of the European Union.</li>
+<li>Kilmer, B., Caulkins, J. P., Bond, B. M. and Reuter, P. (2010). <em>Reducing Drug Trafficking Revenues and Violence in Mexico: Would Legalizing Marijuana in California Help?</em> Santa Monica: RAND Corporation.</li>
+<li>Mejía, D. and Rico, D. M. (2011). La microeconomía de la producción y tráfico de cocaína en Colombia. In A. Gaviria and D. Mejía (eds.), <em>Políticas antidroga en Colombia: éxitos, fracasos y extravíos</em>. Bogotá: Universidad de los Andes.</li>
+<li>Midgette, G., Davenport, S., Caulkins, J. P. and Kilmer, B. (2019). <em>What America's Users Spend on Illegal Drugs, 2006–2016</em>. Santa Monica: RAND Corporation. https://doi.org/10.7249/RR3140</li>
+<li>Prieto-Curiel, R., Campedelli, G. M. and Hope, A. (2023). Reducing cartel recruitment is the only way to lower violence in Mexico. <em>Science</em>, 381(6664), 1312–1316. https://doi.org/10.1126/science.adh2888</li>
+<li>Tobón, S. and Mejía, D. (2026). <em>La economía de la cocaína en Colombia</em> [report]. Medellín: Centro de Estudios e Incidencia Valor Público, Universidad EAFIT.</li>
+<li>UNODC (2025). <em>World Drug Report 2025</em>. Vienna: United Nations Office on Drugs and Crime.</li>
+<li>UNODC-SIMCI (2024). <em>Colombia. Monitoreo de territorios con presencia de cultivos de coca 2023</em>. Bogotá: UNODC and Government of Colombia.</li>
 <li>Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. <em>Econometrica</em>, 66(1), 47–78.</li>
 <li>Bai, J. and Perron, P. (2003). Computation and analysis of multiple structural change models. <em>Journal of Applied Econometrics</em>, 18(1), 1–22.</li>
 <li>Liu, J., Wu, S. and Zidek, J. V. (1997). On segmented multivariate regression. <em>Statistica Sinica</em>, 7(2), 497–525.</li>
@@ -599,7 +611,7 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
 });
 </script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=625a1a52612032122" defer></script>
-<script src="../mapa-cognitivo.js?v=625a1a52612032122" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=5ea3e082612040436" defer></script>
+<script src="../mapa-cognitivo.js?v=5ea3e082612040436" data-modo="fondo" defer></script>
 </body>
 </html>
