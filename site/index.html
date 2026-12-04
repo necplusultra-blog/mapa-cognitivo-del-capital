@@ -6,7 +6,7 @@
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
 <meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=5ea3e082612040436">
+<link rel="stylesheet" href="style.css?v=48f7ee22612040541">
 <script src="vendor/d3.min.js"></script>
 </head>
 <body>
@@ -833,7 +833,88 @@
 <p><strong>Plustrabajo producido.</strong> Para Colombia, Perú y Bolivia: hectáreas de coca (2023) × jornales por hectárea (bajo 97, Mejía y Rico, 2011; alto 150, supuesto por los rendimientos mayores de hoy) × 8 horas × parte asalariada de los jornales (0,4–0,7, supuesto) × (1 + transformación en pasta, base y clorhidrato: 0,2–0,4 del trabajo de cultivo, supuesto). Para México: miembros activos de los cárteles (160.000–185.000) × parte en trabajo productivo, en laboratorios de sintéticos, procesamiento y transporte (0,3–0,5, supuesto) × 2.500–2.900 horas anuales (supuesto). Plustrabajo = horas × e/(1 + e), con e igual a la de cada país en la estimación central (escenario bajo) o al menos 4 (escenario alto: salario de subsistencia o trabajo forzado).</p>
 <p><strong>Renta de la prohibición.</strong> Valor al menudeo de la cocaína y de los sintéticos (metanfetamina, anfetamina) en EE.UU. y la UE, multiplicado por un factor de 1,25–1,6 por el resto del mundo (supuesto). Se le resta el valor producido por el trabajo productivo del circuito (horas × PIB por hora del país productor). Lo que queda es renta: plusvalor apropiado, no producido, que se paga con los salarios y las rentas de los consumidores. Se convierte en horas con μ̄ = <span class="nc-mu">—</span> dólares por hora, la expresión monetaria media de una hora de trabajo de las economías de la masa mundial, ponderada por sus horas productivas. La variante no central suma esa renta al plustrabajo producido, como si toda ella hubiera sido producida.</p>
 <p><strong>Escala nacional.</strong> El ingreso captado en Colombia (16.500 millones de dólares en 2024, 4,4 % del PIB; Tobón y Mejía, 2026) y los ingresos de exportación de los cárteles mexicanos (6.200 millones, mejor estimación de RAND para 2011, a 29.000 millones, la mayor de las estimaciones publicadas) se convierten en horas con el PIB por hora de cada país y se comparan con su masa de plustrabajo de la estimación central.</p>
-<p><strong>Límites.</strong> Todas las cifras del narcotráfico son estimaciones indirectas, con rangos amplios. La renta se reparte a lo largo de toda la cadena: buena parte queda en los distribuidores de EE.UU. y Europa, no en los productores latinoamericanos. Quedan fuera la marihuana, la heroína y el fentanilo, la producción de sintéticos fuera de México y el trabajo de lavado. Desde 2014, los países de la UE incluyen el narcotráfico en su PIB, así que una pequeña parte de esta renta ya está en la masa mundial central. La minería ilegal será la siguiente rama que se mida. Resultados: <code>narco_escenarios.csv</code> y <code>narco_parametros.csv</code>.</p>
+<p><strong>Límites.</strong> Todas las cifras del narcotráfico son estimaciones indirectas, con rangos amplios. La renta se reparte a lo largo de toda la cadena: buena parte queda en los distribuidores de EE.UU. y Europa, no en los productores latinoamericanos. Quedan fuera la marihuana, la heroína y el fentanilo, la producción de sintéticos fuera de México y el trabajo de lavado. Desde 2014, los países de la UE incluyen el narcotráfico en su PIB, así que una pequeña parte de esta renta ya está en la masa mundial central. La minería ilegal de oro se mide más abajo. Resultados: <code>narco_escenarios.csv</code> y <code>narco_parametros.csv</code>.</p>
+</details>
+<h3 id="la-mineria-ilegal-de-oro">La minería ilegal de oro</h3>
+<p class="llano">La minería ilegal de oro es una actividad propia del narco-capital: los mismos grupos armados que controlan los territorios de la coca controlan los ríos y las minas, y en Colombia y Perú el oro ilegal ya mueve tanto dinero como la cocaína. Aquí rigen los mismos criterios: los asalariados de la extracción (dragas, retroexcavadoras, socavones) producen plusvalor; los mineros por cuenta propia forman valor, pero no plusvalor; la extorsión de los grupos armados es apropiación. Hay una diferencia decisiva con la cocaína: el oro ilegal se vende al precio mundial, una vez lavado en los mercados legales, de modo que no existe un sobreprecio de la prohibición. En el escenario bajo, el plustrabajo producido en la minería ilegal de oro de América del Sur equivale a <span class="or-sp-b">—</span> de la masa mundial en <span class="or-anio">—</span>; en el alto, a <span class="or-sp-a">—</span>: más que en todo el circuito de la cocaína. En la escala nacional pesa mucho más: las exportaciones de oro ilegal de Perú equivalen a cerca del <span class="or-per-b">—</span> de la masa de plustrabajo del país, y el oro ilegal de Colombia, a cerca del <span class="or-col-b">—</span> de la suya.</p>
+<table>
+<thead>
+<tr>
+<th>Minería ilegal de oro, América del Sur (<span class="or-anio">—</span>)</th>
+<th>Escenario bajo</th>
+<th>Escenario alto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valor del oro ilegal (miles de millones de dólares)</td>
+<td><span class="or-v-b">—</span></td>
+<td><span class="or-v-a">—</span></td>
+</tr>
+<tr>
+<td>Horas de trabajo en la extracción (millones)</td>
+<td><span class="or-h-b">—</span></td>
+<td><span class="or-h-a">—</span></td>
+</tr>
+<tr>
+<td>… de ellas, asalariadas (millones)</td>
+<td><span class="or-hw-b">—</span></td>
+<td><span class="or-hw-a">—</span></td>
+</tr>
+<tr>
+<td>Tasa de plusvalor</td>
+<td><span class="or-e-b">—</span></td>
+<td><span class="or-e-a">—</span></td>
+</tr>
+<tr>
+<td>Plustrabajo producido (millones de horas)</td>
+<td><span class="or-s-b">—</span></td>
+<td><span class="or-s-a">—</span></td>
+</tr>
+<tr>
+<td>Parte de la masa mundial de plustrabajo</td>
+<td><span class="or-sp-b">—</span></td>
+<td><span class="or-sp-a">—</span></td>
+</tr>
+<tr>
+<td>Valor producido por todo el trabajo, en dólares (miles de millones)</td>
+<td><span class="or-vp-b">—</span></td>
+<td><span class="or-vp-a">—</span></td>
+</tr>
+<tr>
+<td>Renta minera y extorsión (miles de millones de dólares)</td>
+<td><span class="or-r-b">—</span></td>
+<td><span class="or-r-a">—</span></td>
+</tr>
+<tr>
+<td>Renta, parte de la masa mundial</td>
+<td><span class="or-rp-b">—</span></td>
+<td><span class="or-rp-a">—</span></td>
+</tr>
+<tr>
+<td>Variante: renta tratada como producida, parte de la masa mundial</td>
+<td><span class="or-pp-b">—</span></td>
+<td><span class="or-pp-a">—</span></td>
+</tr>
+<tr>
+<td>Perú: oro ilegal / masa nacional de plustrabajo</td>
+<td><span class="or-per-b">—</span></td>
+<td><span class="or-per-a">—</span></td>
+</tr>
+<tr>
+<td>Colombia: oro ilegal / masa nacional de plustrabajo</td>
+<td><span class="or-col-b">—</span></td>
+<td><span class="or-col-a">—</span></td>
+</tr>
+</tbody>
+</table>
+<p class="fuente">Fuentes: IPE (2025): exportaciones de oro ilegal de Perú; FACT Coalition (2025): parte de Perú en el oro ilegal de la región; Tobón y Mejía (2026): oro ilegal en Colombia; Banco Mundial y Pact (2019): trabajadores de la minería artesanal y en pequeña escala; Banco Mundial y Penn World Table 11.0: PIB y horas trabajadas; para las tasas de plusvalor y las masas nacionales, la estimación central del mapa. Cálculo propio.</p>
+<details class="como">
+<summary>¿Cómo se calcula la minería ilegal de oro?</summary>
+<p><strong>Valor.</strong> Exportaciones de oro ilegal de América del Sur en <span class="or-anio">—</span>: las de Perú (más de 7.000 millones de dólares según el IPE, 2025; 7.415 millones en otra estimación del IPE) son el 44 % del total regional (FACT Coalition, 2025), lo que da entre 15.900 y 16.900 millones.</p>
+<p><strong>Trabajo.</strong> Trabajadores de la minería ilegal de oro: 0,8 a 1,5 millones (supuesto; la minería artesanal y en pequeña escala ocupa a algo más de 2 millones de personas en América Latina y el Caribe, todos los minerales, según el Banco Mundial y Pact, 2019) × 2.200–2.600 horas anuales (supuesto). Parte asalariada: 0,3–0,6 (supuesto). Plustrabajo = horas asalariadas × e/(1 + e), con e = mediana de Perú, Colombia y Brasil en la estimación central (bajo) o al menos 4 (alto: superexplotación, trabajo forzado).</p>
+<p><strong>Renta.</strong> Valor del oro menos el valor producido por todo el trabajo (asalariado y por cuenta propia), con la mediana del PIB por hora de los países productores (<span class="or-mu">—</span> dólares). Lo que queda es renta minera y extorsión, que se convierte en horas del mercado mundial con μ̄. En el escenario alto, el trabajo empleado vale, a la productividad media de esos países, más que el oro que se vende: el trabajo individual de la minería ilegal supera al socialmente necesario, que fija la gran minería en el mercado mundial, y la renta queda en cero.</p>
+<p><strong>Límites.</strong> Las cifras de oro ilegal se infieren de la brecha entre producción registrada y exportaciones; no incluyen el oro que sale de contrabando por países vecinos. No se descuenta el capital constante (combustible, mercurio, maquinaria). Venezuela, Ecuador, Brasil y Bolivia entran sólo a través del total regional. Resultados: <code>oro_ilegal_escenarios.csv</code> y <code>oro_ilegal_parametros.csv</code>.</p>
 </details>
 </section>
 <section id="ia" class="seccion" hidden>
@@ -1033,10 +1114,10 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=5ea3e082612040436"></script>
-<script src="explorador.js?v=5ea3e082612040436" defer></script>
+<script src="app.js?v=48f7ee22612040541"></script>
+<script src="explorador.js?v=48f7ee22612040541" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=5ea3e082612040436" defer></script>
-<script src="mapa-cognitivo.js?v=5ea3e082612040436" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=48f7ee22612040541" defer></script>
+<script src="mapa-cognitivo.js?v=48f7ee22612040541" data-modo="fondo" defer></script>
 </body>
 </html>
