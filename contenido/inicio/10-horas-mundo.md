@@ -12,10 +12,11 @@ El mismo criterio que en EE.UU., aplicado rama por rama a {{hm-np}} economías q
 [[cifra hm-masa | Masa anual de plustrabajo, bruta (miles de millones de horas) | 2000: {{hm-masa0}}; {{.hm-base0}}: {{hm-masa14}}]]
 [[cifra hm-masan | Masa neta de depreciación (miles de millones de horas) | 2000: {{hm-masan0}}]]
 [[cifra hm-e | Tasa de plusvalor mundial en horas, bruta y neta | China aporta {{hm-cn}} de la masa; India, {{hm-in}}]]
+[[cifra hm-crim | Plustrabajo adicional de la rama criminal y del trabajo forzado, {{.cr-anio}} (fuera de la central) | <a href="#narco">ver la rama criminal</a>]]
 
 ### Masa mundial de plustrabajo (miles de millones de horas al año)
 
-Horas de trabajo no pagado que el capital obtiene en un año en las economías medidas, que reúnen la mayor parte de la producción mundial. La línea bruta cuenta todo el plustrabajo; la neta descuenta la parte del valor nuevo que sólo repone las máquinas y los edificios gastados. La bruta crece con algunas caídas (2009, la pandemia); la neta cayó en 2008 y 2009, recuperó su nivel de 2007 en 2011, creció con fuerza hasta 2015 y desde entonces casi no crece: cae con la pandemia y apenas supera en 2025 su nivel de 2018. El tramo punteado indica que desde 2015 las cifras se encadenan a las de 2014.
+Horas de trabajo no pagado que el capital obtiene en un año en las economías medidas, que reúnen la mayor parte de la producción mundial. La línea bruta cuenta todo el plustrabajo; la neta descuenta la parte del valor nuevo que sólo repone las máquinas y los edificios gastados. La bruta crece con algunas caídas (2009, la pandemia); la neta cayó en 2008 y 2009, recuperó su nivel de 2007 en 2011, creció con fuerza hasta 2015 y desde entonces casi no crece: cae con la pandemia y apenas supera en 2025 su nivel de 2018. El tramo punteado indica que desde 2015 las cifras se encadenan a las de 2014. A esta masa hay que sumarle, a la vista, la de la rama criminal de la economía y del trabajo forzado, que las estadísticas oficiales no ven: entre {{.cr-tt-sb}} y {{.cr-tt-sa}} más de plustrabajo en {{.cr-anio}} (véase [«Narco-capital y rama criminal»](#narco)).
 {: .llano }
 
 [[leyenda l-hm]]

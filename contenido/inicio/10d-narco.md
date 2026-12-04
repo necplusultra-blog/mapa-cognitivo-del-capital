@@ -1,8 +1,23 @@
 ---
-seccion: "10d El narco-capital"
+seccion: "10d El narco-capital y la rama criminal"
 id: narco
-menu: El narco-capital
+menu: Narco-capital y rama criminal
 ---
+## La rama criminal de la economía capitalista, a la vista
+
+La masa mundial de plustrabajo de este mapa se mide con las estadísticas oficiales de 77 economías, que no ven la rama de la producción que la legalidad declara criminal ni el trabajo forzado. Medidos aparte, con el criterio de que produce plusvalor todo trabajo sometido a un capital, con salario o sin él, suman en {{.cr-anio}} entre {{.cr-tt-sb}} y {{.cr-tt-sa}} más de plustrabajo: entre {{.cr-tt-hb}} y {{.cr-tt-ha}} mil millones de horas, cuando toda la masa neta mundial creció {{.cr-crec}} mil millones de horas entre 2018 y {{.cr-fin}}. No se suman a la estimación central, porque parte de ese trabajo ya puede estar contado en las estadísticas oficiales y las líneas se solapan entre sí; pero no son un apéndice, sino una parte constitutiva del capitalismo contemporáneo. A ese plustrabajo se suma la renta que la rama criminal se apropia por la prohibición y por la minería, entre {{.cr-tc-rb}} y {{.cr-tc-ra}} de la masa mundial: plusvalor producido en otra parte, que no agrega masa, pero la redistribuye hacia el capital criminal.
+{: .llano }
+
+[[leyenda l-crim]]
+[[grafico c-crim]]
+
+Fuentes: las de las subsecciones siguientes (UNODC, OIT, Walk Free y OIM, EMCDDA y Europol, RAND, Swissaid, Banco Mundial y Pact, Grupo de Expertos de la ONU sobre la RDC, entre otras); para la masa neta, la estimación central del mapa. Cálculo propio.
+{: .fuente }
+
+:::como ¿Cómo se calcula este gráfico?
+Cada barra suma el plustrabajo producido por un grupo de líneas de «La rama criminal en su conjunto» (más abajo): drogas (cocaína, sintéticos mexicanos, cannabis, opiáceos y fentanilo, metanfetamina y ketamina de Asia, captagón, éxtasis, nuevas sintéticas); minería ilegal y minerales de conflicto (oro de América del Sur y de África, cobalto, cobre y coltán de la RDC); explotación sexual comercial forzada; trabajo forzado en ramas legales, privado y estatal. El total es su suma. La renta apropiada (de la prohibición y minera) se muestra aparte, en gris, porque no es masa nueva. La barra de referencia es la variación de la masa neta mundial de plustrabajo de la estimación central entre 2018 y el último año. Escenario bajo en tono claro, alto en tono oscuro. El cuadro de sensibilidad de «Masa mundial en horas» incluye las mismas cifras como filas.
+:::
+
 ## El narco-capital: cocaína y drogas sintéticas
 
 Una rama entera de la división capitalista del trabajo social, la que la legalidad vigente declara criminal, emplea fuerza de trabajo pagada por debajo de su costo de subsistencia, y aun trabajo esclavo. Como el valor de una mercancía no depende de que la hayan producido trabajadores con derechos o trabajo forzado, sino del tiempo de trabajo socialmente necesario, esa rama es una fuente de plustrabajo (Jiménez Cea, 2026; Márquez Covarrubias, 2023). Esta sección intenta medir cuánto pesa con las reglas del mapa, separando dos cosas que en el dinero aparecen juntas: el **plustrabajo que se produce** en el cultivo, la transformación y el transporte, y la **renta que se apropia** gracias a la prohibición, que se paga con salarios y rentas de los consumidores y entra en la economía formal mediante el lavado de dinero. Son escenarios declarados, con supuestos a la vista; no entran en la estimación central.

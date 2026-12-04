@@ -510,6 +510,8 @@ function drawHM(H, Pz, meta) {
   // la rama criminal completa (inicio §10d): tabla por línea y agregados
   const CR = Pz.criminal || [];
   if (CR.length) {
+    drawCrim(CR);
+    legend('l-crim', LANG === 'en' ? ['Low scenario (light) and high scenario (dark), billion hours, ' + CR[0].anio_masa] : ['Escenario bajo (claro) y alto (oscuro), miles de millones de horas, ' + CR[0].anio_masa]);
     const f3 = d3.format(',.3f'), f2c = d3.format(',.2f');
     const setc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
     const fila = (lin, esc) => CR.find((r) => r.linea === lin && r.escenario === esc) || {};
@@ -520,6 +522,11 @@ function drawHM(H, Pz, meta) {
     });
     ['sexual', 'forzado_privado'].forEach((lin) => { const r = fila(lin, 'bajo'); setc('cr-' + lin + '-ap', f2c(r.apropiado_pct_masa) + PCT); });
     const r0 = CR[0]; setc('cr-anio', String(r0.anio_masa));
+    setc('cr-crec', f0((r0.crec_neto_mill_h || 0) / 1000)); setc('cr-fin', String(r0.anio_fin || ''));
+    { const b = fila('total_todo', 'bajo'), a2 = fila('total_todo', 'alto');
+      set('cr-portada', '+' + d3.format(',.1f')(b.pct_masa_mundial) + '–' + d3.format(',.1f')(a2.pct_masa_mundial) + PCT);
+      set('hm-crim', '+' + d3.format(',.1f')(b.pct_masa_mundial) + '–' + d3.format(',.1f')(a2.pct_masa_mundial) + PCT);
+      ['cr-portada', 'hm-crim'].forEach((i) => { const el = $(i); if (el) { el.style.whiteSpace = 'nowrap'; if (!el.dataset.fs) { el.dataset.fs = 1; el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 0.72) + 'px'; } } }); }
     const tb = $('t-crim');
     if (tb) {
       tb.replaceChildren();
@@ -538,6 +545,46 @@ function drawHM(H, Pz, meta) {
 }
 
 // Economías de TiM fuera de WIOD (F3e; en la central desde el 3 dic. 2026) frente a la variante de los 42 países de WIOD
+// La rama criminal a la vista: componentes del plustrabajo producido y de la renta, frente al crecimiento de la masa neta
+function drawCrim(CR) {
+  const el = $('c-crim'); if (!el || !CR.length) return;
+  el.replaceChildren();
+  const EN = LANG === 'en';
+  const suma = (esc, f) => d3.sum(CR.filter((r) => r.escenario === esc && f(r)), (r) => r.plustrabajo_mill_h || 0) / 1000;
+  const fila = (lin, esc) => CR.find((r) => r.linea === lin && r.escenario === esc) || {};
+  const cats = [
+    [EN ? 'Drugs' : 'Drogas', (e) => suma(e, (r) => r.grupo === 'drogas'), 0],
+    [EN ? 'Illegal mining and conflict minerals' : 'Minería ilegal y minerales de conflicto', (e) => suma(e, (r) => r.grupo === 'mineria'), 0],
+    [EN ? 'Forced sexual exploitation' : 'Explotación sexual forzada', (e) => suma(e, (r) => r.linea === 'sexual'), 0],
+    [EN ? 'Forced labour in legal branches' : 'Trabajo forzado en ramas legales', (e) => (fila('total_forzado_legal', e).plustrabajo_mill_h || 0) / 1000, 0],
+    [EN ? 'Total surplus labour produced' : 'Total de plustrabajo producido', (e) => (fila('total_todo', e).plustrabajo_mill_h || 0) / 1000, 1],
+    [EN ? 'Rent appropriated (not new mass)' : 'Renta apropiada (no es masa nueva)', (e) => (fila('total_criminal', e).renta_mill_h || 0) / 1000, 2],
+    [(EN ? 'Reference: growth of the net mass, 2018–' : 'Referencia: crecimiento de la masa neta, 2018–') + (CR[0].anio_fin || ''), () => (CR[0].crec_neto_mill_h || 0) / 1000, 3]];
+  const rows = [];
+  cats.forEach(([lab, f, tipo]) => { if (tipo === 3) rows.push({ lab, esc: '', v: f(), tipo });
+    else ['bajo', 'alto'].forEach((e) => rows.push({ lab, esc: e, v: f(e), tipo })); });
+  const W = el.clientWidth || 680, estrecho = W < 560, ml = estrecho ? 6 : Math.min(330, W * 0.45), mr = 62, bh = 13, gap = 9, lh = estrecho ? 16 : 0;
+  const H = rows.length * bh + cats.length * (gap + lh) + 30;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v) * 1.05]).nice().range([ml, W - mr]);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', EN ? 'Surplus labour of the criminal branch and forced labour' : 'Plustrabajo de la rama criminal y del trabajo forzado');
+  const col = (r) => r.tipo === 3 ? 'var(--tinta)' : r.tipo === 2 ? '#9a9a9a' : r.tipo === 1 ? '#b0413e' : C[0];
+  let yy = 4; const fmt = d3.format(EN ? ',.1f' : ',.1f');
+  cats.forEach(([lab, , tipo]) => {
+    const rs = rows.filter((r) => r.lab === lab);
+    svg.append('text').attr('x', estrecho ? ml : ml - 8).attr('y', estrecho ? yy + 11 : yy + (rs.length * bh) / 2 + 4).attr('text-anchor', estrecho ? 'start' : 'end').attr('font-size', 12)
+      .attr('font-weight', tipo === 1 ? 600 : 400).style('fill', 'currentColor').text(lab);
+    yy += lh;
+    rs.forEach((r) => {
+      svg.append('rect').attr('x', ml).attr('y', yy).attr('width', Math.max(1, x(r.v) - ml)).attr('height', bh - 2)
+        .style('fill', col(r)).style('opacity', r.esc === 'bajo' ? 0.55 : 1);
+      svg.append('text').attr('x', x(r.v) + 4).attr('y', yy + bh - 3).attr('font-size', 11).style('fill', 'currentColor')
+        .text(fmt(r.v) + (r.esc ? (EN ? (r.esc === 'bajo' ? ' (low)' : ' (high)') : (r.esc === 'bajo' ? ' (bajo)' : ' (alto)')) : ''));
+      yy += bh; });
+    yy += gap; });
+  svg.append('g').attr('transform', `translate(0,${H - 22})`).call(d3.axisBottom(x).ticks(5));
+}
+
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;

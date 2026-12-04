@@ -1,8 +1,23 @@
 ---
-seccion: "10d Narco-capital"
+seccion: "10d Narco-capital and the criminal branch"
 id: narco
-menu: Narco-capital
+menu: Narco-capital and the criminal branch
 ---
+## The criminal branch of the capitalist economy, in plain view
+
+The world mass of surplus labour in this map is measured with the official statistics of 77 economies, which do not see the branch of production that legality declares criminal, nor forced labour. Measured separately, under the criterion that all labour subjected to a capital produces surplus value, with or without a wage, they add between {{.cr-tt-sb}} and {{.cr-tt-sa}} more surplus labour in {{.cr-anio}}: between {{.cr-tt-hb}} and {{.cr-tt-ha}} billion hours, when the whole net world mass grew by {{.cr-crec}} billion hours between 2018 and {{.cr-fin}}. They are not added to the central estimate, because part of that labour may already be counted in official statistics and the lines overlap with each other; but they are not an appendix: they are a constitutive part of contemporary capitalism. On top of that surplus labour comes the rent the criminal branch appropriates through prohibition and mining, between {{.cr-tc-rb}} and {{.cr-tc-ra}} of the world mass: surplus value produced elsewhere, which adds no mass but redistributes it towards criminal capital.
+{: .llano }
+
+[[leyenda l-crim]]
+[[grafico c-crim]]
+
+Sources: those of the following subsections (UNODC, ILO, Walk Free and IOM, EMCDDA and Europol, RAND, Swissaid, World Bank and Pact, UN Group of Experts on the DRC, among others); for the net mass, the central estimate of the map. Own calculation.
+{: .fuente }
+
+:::como How is this chart calculated?
+Each bar adds up the surplus labour produced by a group of lines from 'The criminal branch as a whole' (below): drugs (cocaine, Mexican synthetics, cannabis, opiates and fentanyl, methamphetamine and ketamine from Asia, captagon, ecstasy, new synthetics); illegal mining and conflict minerals (gold from South America and Africa, cobalt, copper and coltan from the DRC); forced commercial sexual exploitation; forced labour in legal branches, private and state. The total is their sum. The rent appropriated (prohibition and mining rent) is shown separately, in grey, because it is not new mass. The reference bar is the change in the net world mass of surplus labour in the central estimate between 2018 and the latest year. Low scenario in the light shade, high in the dark one. The sensitivity table in 'World mass in hours' includes the same figures as rows.
+:::
+
 ## Narco-capital: cocaine and synthetic drugs
 
 A whole branch of the capitalist division of social labour, the one that prevailing legality declares criminal, employs labour power paid below its cost of subsistence, and even slave labour. Since the value of a commodity does not depend on whether it was produced by workers with rights or by forced labour, but on socially necessary labour time, that branch is a source of surplus labour (Jiménez Cea, 2026; Márquez Covarrubias, 2023). This section tries to measure how much it weighs under the rules of the map, separating two things that appear together in money: the **surplus labour that is produced** in cultivation, processing and transport, and the **rent that is appropriated** thanks to prohibition, which is paid out of consumers' wages and incomes and enters the formal economy through money laundering. These are declared scenarios, with their assumptions in view; they do not enter the central estimate.

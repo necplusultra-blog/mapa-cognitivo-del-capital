@@ -173,6 +173,11 @@ def escenarios(P, A, dir_datos, previos=None):
                             productivo_pct_masa=(S + Rh) / masa * 100, previo=False))
     E = pd.concat([E, pd.DataFrame(tot)], ignore_index=True)
     E['mu_mundial'] = mub; E['masa_mundial_mill_h'] = masa; E['anio_masa'] = ANIO
+    # referencia: crecimiento de la masa neta mundial entre 2018 y el último año (millones de horas)
+    fin = int(c.index.max())
+    if 'plustrabajo_neto_mmh' in c and 2018 in c.index:
+        E['crec_neto_mill_h'] = (float(c.plustrabajo_neto_mmh[fin]) - float(c.plustrabajo_neto_mmh[2018])) * 1000
+        E['anio_fin'] = fin
     Pa = pd.DataFrame([dict(linea=L['id'], nombre=L['nombre'], trabajadores_bajo=L['trabajadores'][0], trabajadores_alto=L['trabajadores'][1],
                             horas_bajo=L['horas'][0], horas_alto=L['horas'][1], parte_sometida_bajo=L['sometida'][0],
                             parte_sometida_alto=L['sometida'][1],

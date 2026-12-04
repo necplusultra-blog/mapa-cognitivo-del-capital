@@ -12,10 +12,11 @@ The same criterion as for the United States, applied industry by industry to {{h
 [[cifra hm-masa | Annual mass of surplus labour, gross (billion hours) | 2000: {{hm-masa0}}; {{.hm-base0}}: {{hm-masa14}}]]
 [[cifra hm-masan | Mass net of depreciation (billion hours) | 2000: {{hm-masan0}}]]
 [[cifra hm-e | World rate of surplus value in hours, gross and net | China contributes {{hm-cn}} of the mass; India, {{hm-in}}]]
+[[cifra hm-crim | Additional surplus labour of the criminal branch and forced labour, {{.cr-anio}} (outside the central estimate) | <a href="#narco">see the criminal branch</a>]]
 
 ### World mass of surplus labour (billion hours per year)
 
-Hours of unpaid labour that capital obtains in a year in the economies measured, which together account for most of world output. The gross line counts all surplus labour; the net line deducts the part of the new value that merely replaces worn-out machines and buildings. The gross line grows with a few dips (2009, the pandemic); the net line fell in 2008 and 2009, recovered its 2007 level in 2011, grew strongly until 2015 and has hardly grown since: it falls with the pandemic and in 2025 barely exceeds its 2018 level. The dotted segment indicates that from 2015 the figures are chained to those of 2014.
+Hours of unpaid labour that capital obtains in a year in the economies measured, which together account for most of world output. The gross line counts all surplus labour; the net line deducts the part of the new value that merely replaces worn-out machines and buildings. The gross line grows with a few dips (2009, the pandemic); the net line fell in 2008 and 2009, recovered its 2007 level in 2011, grew strongly until 2015 and has hardly grown since: it falls with the pandemic and in 2025 barely exceeds its 2018 level. The dotted segment indicates that from 2015 the figures are chained to those of 2014. To this mass must be added, in plain view, that of the criminal branch of the economy and of forced labour, which official statistics do not see: between {{.cr-tt-sb}} and {{.cr-tt-sa}} more surplus labour in {{.cr-anio}} (see ['Narco-capital and the criminal branch'](#narco)).
 {: .llano }
 
 [[leyenda l-hm]]

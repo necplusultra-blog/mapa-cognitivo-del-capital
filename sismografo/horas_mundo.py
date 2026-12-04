@@ -252,6 +252,22 @@ def calcular(dir_datos, dir_out, ligero=False):
         if not E_crim.empty:
             E_crim.to_csv(os.path.join(dir_out, 'criminal_escenarios.csv'), index=False)
             Pc.to_csv(os.path.join(dir_out, 'criminal_parametros.csv'), index=False)
+            # Filas del cuadro de sensibilidad: la rama criminal y el trabajo forzado, a la vista (no entran en la central)
+            c2 = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio'); y2 = int(c2.index.max())
+            tot2 = float(c2.plustrabajo_mmh[y2]); ob2 = float(c2.obreros_mill[y2])
+            filas_c = []
+            for esc in ('bajo', 'alto'):
+                t = E_crim[(E_crim.linea == 'total_todo') & (E_crim.escenario == esc)].iloc[0]
+                filas_c.append(dict(anio=y2, caso=f'Con la rama criminal y el trabajo forzado: escenario {esc}',
+                                    plustrabajo_mmh=tot2 * (1 + t.pct_masa_mundial / 100), obreros_mill=ob2,
+                                    diferencia_pct=t.pct_masa_mundial,
+                                    nota='plustrabajo producido por las drogas, la minería ilegal, la explotación sexual forzada y el trabajo '
+                                         'forzado en ramas legales (inicio §10d); proporción medida sobre la masa de 2024; no entra en la central por solapamientos'))
+                if esc == 'alto':
+                    filas_c.append(dict(anio=y2, caso='Con la rama criminal, el trabajo forzado y la renta tratada como producida: escenario alto',
+                                        plustrabajo_mmh=tot2 * (1 + t.productivo_pct_masa / 100), obreros_mill=ob2,
+                                        diferencia_pct=t.productivo_pct_masa, nota='variante no central: la renta de la prohibición y la renta minera como si fueran producidas'))
+            S = pd.concat([S, pd.DataFrame(filas_c)], ignore_index=True)
     except Exception as e:  # noqa: BLE001
         print('Escenarios del narco-capital omitidos:', repr(e))
     # Variante de contraste: sólo los 42 países de WIOD. A_amp = su agregado; P_amp = las economías de TiM fuera de WIOD
