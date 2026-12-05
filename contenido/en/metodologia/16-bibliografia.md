@@ -108,11 +108,13 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Agnew, D. J., Pearce, J., Pramod, G., Peatman, T., Watson, R., Beddington, J. R. and Pitcher, T. J. (2009). Estimating the worldwide extent of illegal fishing. *PLoS ONE*, 4(2), e4570. https://doi.org/10.1371/journal.pone.0004570
 - FAO (2024). *The State of World Fisheries and Aquaculture 2024: Blue Transformation in action*. Rome: FAO. https://doi.org/10.4060/cd0683en
 - FAO (2025). *Global forest products facts and figures 2024*. Rome: FAO.
+- FAOSTAT (2026). *Forestry Production and Trade* [industrial roundwood: production, export quantity and value by country, 2022–2024; bulk file 'Forestry_E_All_Data (Normalized)', April 2026 version]. Rome: FAO. https://www.fao.org/faostat/
 - BLS (2025). *Consumer Price Index for All Urban Consumers (CPI-U), U.S. city average, annual average*. Washington, D.C.: Bureau of Labor Statistics.
 - Kimberley Process (2025). *Central African Republic: Annual Rough Diamond Summary 2024*. kimberleyprocess.com.
 - May, C. (2017). *Transnational Crime and the Developing World*. Washington, D.C.: Global Financial Integrity.
 - ILO (2019). *Decent work in forestry* [policy guidance note, Decent Work in the Rural Economy series]. Geneva: International Labour Organization.
 - Smillie, I. (2005). *Background Paper on Micro Development Issues* [for the Diamond Development Initiative]. Ottawa: Partnership Africa Canada.
+- Skrdlik, J. and Dunn, O. (2022, 18 November). Duplicity and destitution: How Sierra Leone's artisanal diamonds fail to benefit local communities. *OCCRP*. https://www.occrp.org/en/37-ccblog/ccblog/17046-duplicity-and-destitution-how-sierra-leones-artisanal-diamonds-fail-to-benefit-local-communities
 - Verité (n.d.). *Trafficking Risk in Sub-Saharan African Supply Chains: Diamonds*. Amherst (Mass.): Verité.
 - Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. and Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.

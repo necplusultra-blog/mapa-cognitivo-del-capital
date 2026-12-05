@@ -23,13 +23,69 @@ Para cada línea, escenarios bajo y alto:
 Todos los parámetros llevan su fuente o se rotulan como supuesto. Las sumas mezclan años (2021–2024; el valor de la pesca es de 2014, en dólares de 2024) y se comparan con
 la masa mundial de plustrabajo de 2024.
 """
+import functools
+import os
+
 import numpy as np
 import pandas as pd
 
-from sismografo.narco import _mu, CENTRAL
+from sismografo.narco import _mu, CENTRAL, RAIZ
 
 ANIO = 2024
 E_ALTO = 4.0
+
+# --- Precio de la madera en rollo por país (FAOSTAT, decisión de Pablo del 5 dic. 2026) ---------------------------
+# Valor unitario de exportación de la madera en rollo industrial (valor / cantidad exportada, 2022–2024) de cada país
+# productor, ponderado por su producción de 2024. Si un país exporta menos de 0,1 millones de m³ al año (Indonesia y
+# Myanmar prohíben exportar trozas; Perú y Laos casi no exportan), su valor unitario no es representativo y se usa el
+# del mercado mundial. El valor unitario de exportación es un precio en puerto (FOB): incluye el transporte hasta el
+# puerto, de modo que sobrestima algo lo que se paga en el monte.
+FAO_MADERA = os.path.join(RAIZ, 'datos_cache', 'fao', 'madera_rollo_industrial.csv')
+M49 = {'BRA': '076', 'IDN': '360', 'COD': '180', 'PNG': '598', 'MMR': '104', 'PER': '604', 'CMR': '120', 'LAO': '418',
+       'MOZ': '508', 'RUS': '643'}
+ANIOS_PRECIO_MADERA = (2022, 2023, 2024)
+UMBRAL_EXPORT_M3 = 0.1e6
+
+
+def precio_madera():
+    """(precio medio en USD/m³, producción mundial de 2024 en m³, tabla por país) o None si falta el archivo."""
+    if not os.path.exists(FAO_MADERA): return None
+    X = pd.read_csv(FAO_MADERA, dtype={'m49': str})
+    def suma(m49, cod, anios):
+        v = X[(X.m49 == m49) & (X.cod_elemento == cod) & X.anio.isin(anios)].valor
+        return float(v.sum()) if len(v) else np.nan
+    A = ANIOS_PRECIO_MADERA
+    p_mundo = suma('001', 5922, A) * 1000 / suma('001', 5916, A)
+    filas = []
+    for iso, m in M49.items():
+        q, v, prod = suma(m, 5916, A), suma(m, 5922, A) * 1000, suma(m, 5516, (ANIO,))
+        rep = q == q and q / len(A) >= UMBRAL_EXPORT_M3
+        filas.append(dict(pais=iso, produccion_m3=prod, export_m3_anual=q / len(A), valor_unitario_export=v / q if q else np.nan,
+                          representativo=rep, precio_usado=v / q if rep else p_mundo))
+    T = pd.DataFrame(filas); ok = T.produccion_m3 > 0
+    precio = float((T.precio_usado[ok] * T.produccion_m3[ok]).sum() / T.produccion_m3[ok].sum())
+    T['precio_medio_ponderado'] = precio; T['precio_mercado_mundial'] = p_mundo
+    T['produccion_mundial_m3'] = suma('001', 5516, (ANIO,))
+    return precio, float(T.produccion_mundial_m3.iloc[0]), T
+
+
+# --- Capital constante transferido (decisión de Pablo del 5 dic. 2026: tala y pesca) ------------------------------
+# Consumo intermedio / producción bruta de la silvicultura (A02) y la pesca (A03) en las cuentas de WIOD (SEA, 2014),
+# mediana de los países productores que tienen WIOD. No incluye el desgaste del capital fijo (barcos, motosierras),
+# que queda dentro del valor agregado.
+@functools.lru_cache(maxsize=None)
+def _sea():
+    fn = os.path.join(RAIZ, 'datos_cache', 'wiod_sea.xlsx')
+    return pd.read_excel(fn, 'DATA') if os.path.exists(fn) else None
+
+
+def consumo_intermedio(sector, paises):
+    D = _sea()
+    if D is None: return np.nan, ()
+    g = D[(D.code == sector) & D.variable.isin(['GO', 'II'])].pivot_table(index='country', columns='variable', values=2014)
+    g = g[g.GO > 0]; r = (g.II / g.GO)
+    sel = r.reindex([p for p in paises if p in r.index])
+    return (float(sel.median()), tuple(sel.index)) if len(sel) else (float(r.median()), ())
 
 # Cada línea: trabajadores, horas anuales y parte sometida (bajo, alto); países productores para μ y e; valor de venta
 # (miles de millones de USD; None si no tiene precio propio) y lo apropiado según otra fuente (referencia).
@@ -91,21 +147,22 @@ LINEAS = [
          nombre='Diamantes aluviales artesanales de contrabando', nombre_en='Smuggled artisanal alluvial diamonds',
          trabajadores=(0.5e6, 1.0e6), horas=(1500, 2200), sometida=(0.60, 0.90),
          paises=('COD', 'AGO', 'CAF', 'SLE', 'GIN', 'LBR'),
-         valor=(0.5, 1.5),
-         fuente='Entre 1 y 1,5 millones de excavadores artesanales de diamantes aluviales en el mundo, alrededor de un millón en África (Smillie, 2005, para la Diamond Development Initiative); hasta el 70 % de la producción de la RDC sería ilícita (Verité, s. f.); la República Centroafricana declara sólo unos 10 M USD al año (Proceso de Kimberley, 2025) aunque tiene 80–100 mil excavadores (Verité, s. f.). Trabajadores en canales ilegales o de contrabando: 0,5–1 millón, de la mitad de un millón a dos tercios de 1,5 millones (supuesto). Valor: supuesto. Parte sometida: excavadores financiados por «patrocinadores» que se quedan con la producción a cambio de comida y herramientas (Smillie, 2005)'),
+         valor=(0.5, 1.5), ingreso_diario=(3.0, 2.0), jornada=(8, 10),
+         fuente='Entre 1 y 1,5 millones de excavadores artesanales de diamantes aluviales en el mundo, alrededor de un millón en África (Smillie, 2005, para la Diamond Development Initiative); hasta el 70 % de la producción de la RDC sería ilícita (Verité, s. f.); la República Centroafricana declara sólo unos 10 M USD al año (Proceso de Kimberley, 2025) aunque tiene 80–100 mil excavadores (Verité, s. f.). Trabajadores en canales ilegales o de contrabando: 0,5–1 millón, de la mitad de un millón a dos tercios de 1,5 millones (supuesto). Valor: supuesto. Parte sometida: excavadores financiados por «patrocinadores» que se quedan con la producción a cambio de comida y herramientas (Smillie, 2005). Superexplotación: los excavadores de Sierra Leona reciben 2–3 USD al día por jornadas de hasta 10 horas (Skrdlik y Dunn, 2022); 8–10 horas en los escenarios bajo y alto'),
     # --- Tala y pesca ilegales -----------------------------------------------------------------------------------
     dict(id='madera', grupo='extraccion', anio=2024,
          nombre='Tala ilegal', nombre_en='Illegal logging',
          trabajadores=(1.9e6, 3.8e6), horas=(1800, 2400), sometida=(0.40, 0.70),
          paises=('BRA', 'IDN', 'COD', 'PNG', 'MMR', 'PER', 'CMR', 'LAO', 'MOZ', 'RUS'),
-         valor=(round(0.15 * 1.96e9 * 60 / 1e9, 1), round(0.30 * 1.96e9 * 120 / 1e9, 1)),
-         fuente='Valor de la madera en rollo de tala ilegal (desde el 5 dic. 2026): 15–30 % de los 1.960 millones de m³ de madera en rollo industrial extraídos en 2024 (FAO, 2025) × 60–120 USD/m³ (supuesto de precio de la madera en rollo en los países productores) = 17,6–70,6 mil M USD; antes se usaba el valor de May (2017), 52–157 mil M USD de 2014, que es el 10–30 % del comercio mundial de productos forestales, incluidos los elaborados, y sobrestimaba la renta. La tala ilegal sería entre el 15 y el 30 % de la producción mundial de madera, y hasta el 90 % en algunos países tropicales; la silvicultura y la extracción de madera empleaban unos 12,7 millones de personas en 2011 (OIT, 2019). Trabajadores: 12,7 M × 15–30 % (supuesto de proporcionalidad). Parte sometida: motosierristas y cuadrillas de los madereros, contratistas y subcontratistas (supuesto). El trabajo forzado en la tala ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
+         valor=(round(0.15 * 1.96e9 * 60 / 1e9, 1), round(0.30 * 1.96e9 * 120 / 1e9, 1)),   # respaldo si falta FAOSTAT
+         parte_ilegal=(0.15, 0.30), sector_wiod='A02', tipo_renta='tierra',
+         fuente='Valor de la madera en rollo de tala ilegal (desde el 5 dic. 2026, tarde): 15–30 % de la madera en rollo industrial extraída en 2024 (FAOSTAT, 2026) × el valor unitario de exportación de la madera en rollo industrial de los países productores en 2022–2024, ponderado por su producción (FAOSTAT, 2026; para Indonesia, Myanmar, Perú y Laos, que casi no exportan trozas, el del mercado mundial). Se resta el capital constante transferido (consumo intermedio de la silvicultura según WIOD). Antes se usaban 60–120 USD/m³ (supuesto) y, hasta el 5 dic., el valor de May (2017), 52–157 mil M USD de 2014, que es el 10–30 % del comercio mundial de productos forestales, incluidos los elaborados, y sobrestimaba la renta. La tala ilegal sería entre el 15 y el 30 % de la producción mundial de madera, y hasta el 90 % en algunos países tropicales; la silvicultura y la extracción de madera empleaban unos 12,7 millones de personas en 2011 (OIT, 2019). Trabajadores: 12,7 M × 15–30 % (supuesto de proporcionalidad). Parte sometida: motosierristas y cuadrillas de los madereros, contratistas y subcontratistas (supuesto). El trabajo forzado en la tala ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
     dict(id='pesca', grupo='extraccion', anio=2024,
          nombre='Pesca ilegal, no declarada y no reglamentada', nombre_en='Illegal, unreported and unregulated fishing',
          trabajadores=(0.7e6, 2.0e6), horas=(2500, 3500), sometida=(0.60, 0.90),
          paises=('CHN', 'IDN', 'THA', 'VNM', 'KOR', 'PHL', 'SEN', 'PER'),
-         valor=(round(15.5 * IPC_2024_2014, 1), round(36.4 * IPC_2024_2014, 1)),
-         fuente='Valor: 15,5–36,4 mil M USD al año de 2014 (May, 2017), llevados a dólares de 2024 con el índice de precios al consumidor de EE.UU. (× 1,325, BLS); la pesca INDNR sería de 11 a 26 millones de toneladas al año, un 13–31 % de la captura en las pesquerías estudiadas (Agnew et al., 2009). La pesca de captura ocupa 33,6 millones de personas en 2022, cerca del 90 % en la pesca en pequeña escala (FAO, 2024). Trabajadores: tripulaciones de flotas industriales y semiindustriales INDNR y pescadores subordinados a armadores e intermediarios, 2–6 % de los pescadores (supuesto); se excluyen los pescadores realmente independientes. Jornadas largas en el mar (supuesto). El trabajo forzado a bordo ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
+         valor=(round(15.5 * IPC_2024_2014, 1), round(36.4 * IPC_2024_2014, 1)), sector_wiod='A03', tipo_renta='tierra',
+         fuente='Valor: 15,5–36,4 mil M USD al año de 2014 (May, 2017), llevados a dólares de 2024 con el índice de precios al consumidor de EE.UU. (× 1,325, BLS); la pesca INDNR sería de 11 a 26 millones de toneladas al año, un 13–31 % de la captura en las pesquerías estudiadas (Agnew et al., 2009). La pesca de captura ocupa 33,6 millones de personas en 2022, cerca del 90 % en la pesca en pequeña escala (FAO, 2024). Trabajadores: tripulaciones de flotas industriales y semiindustriales INDNR y pescadores subordinados a armadores e intermediarios, 2–6 % de los pescadores (supuesto); se excluyen los pescadores realmente independientes. Jornadas largas en el mar (supuesto). Se resta el capital constante transferido (consumo intermedio de la pesca según WIOD). El trabajo forzado a bordo ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
     # --- Trabajo forzado y trata fuera del narco -----------------------------------------------------------------
     dict(id='sexual', grupo='forzado', anio=2021,
          nombre='Explotación sexual comercial forzada', nombre_en='Forced commercial sexual exploitation',
@@ -125,6 +182,13 @@ LINEAS = [
 ]
 
 
+def _cedido(r, mub, masa):
+    """Valor cedido de las líneas de narco.py (oro): valor producido por todo el trabajo − valor de venta, si es positivo."""
+    V, vp = getattr(r, 'valor_mmusd', np.nan), getattr(r, 'valor_producido_mmusd', np.nan)
+    Ce = max(vp - V, 0.0) if V == V and vp == vp else 0.0
+    return dict(valor_cedido_mmusd=Ce, valor_cedido_mill_h=Ce * 1e9 / mub / 1e6, valor_cedido_pct_masa=Ce * 1e9 / mub / 1e6 / masa * 100)
+
+
 def escenarios(P, A, dir_datos, previos=None):
     """Devuelve (E, Pa). `previos`: dict con los DataFrames de narco (cocaína), oro y oro_africa para el agregado."""
     mu = _mu(dir_datos)
@@ -136,24 +200,53 @@ def escenarios(P, A, dir_datos, previos=None):
     masa = float(c.plustrabajo_mmh[ANIO]) * 1000
     e_mundo = float(c.e_horas[ANIO])
     mu_all = float(np.nanmedian(mu.loc[ANIO].values))
+    # Economías de medición agregada (sin ramas): no sirven para la e baja (decisión de Pablo del 5 dic. 2026: criterio
+    # A, sólo economías medidas por ramas; el criterio B, con los países productores de medición agregada, queda como
+    # sensibilidad). Si ningún productor está medido por ramas, se usa la e mundial.
+    agregadas = set(Q[Q.panel == 'agregado'].pais) if 'panel' in Q else set()
+    pm = precio_madera()
     filas = []
     for L in LINEAS:
-        es = Q[(Q.anio == ANIO) & Q.pais.isin(L['paises'])].e
-        e0 = float(es.median()) if len(es) else e_mundo
+        q = Q[(Q.anio == ANIO) & Q.pais.isin(L['paises'])]
+        esA = q[~q.pais.isin(agregadas)].e
+        e0 = float(esA.median()) if len(esA) else e_mundo
+        e0B = float(q.e.median()) if len(q) else e_mundo
+        paises_e = ' '.join(sorted(q[~q.pais.isin(agregadas)].pais))
         mus = [mu.loc[ANIO].get(p, np.nan) for p in L['paises']]
         mu_reg = float(np.nanmedian(mus)) if np.isfinite(mus).any() else np.nan
+        mu_l = mu_reg if mu_reg == mu_reg else mu_all
+        ic, paises_ic = consumo_intermedio(L['sector_wiod'], L['paises']) if L.get('sector_wiod') else (0.0, ())
+        tipo_renta = L.get('tipo_renta') or {'drogas': 'prohibicion', 'mineria': 'minera', 'extraccion': 'tierra'}.get(L['grupo'])
         for k, esc in ((0, 'bajo'), (1, 'alto')):
             H = L['trabajadores'][k] * L['horas'][k] / 1e6
             Hs = H * L['sometida'][k]
-            e = e0 if k == 0 else max(e0, E_ALTO)
+            # Superexplotación documentada (decisión de Pablo del 5 dic. 2026: no suponer explotación «normal» donde hay
+            # pruebas de lo contrario): si se conoce el ingreso diario, e = valor producido en la jornada / ingreso − 1.
+            e_doc = L['jornada'][k] * mu_l / L['ingreso_diario'][k] - 1 if L.get('ingreso_diario') else -np.inf
+            e = max(e0, e_doc) if k == 0 else max(e0, E_ALTO, e_doc)
+            eB = max(e0B, e_doc) if k == 0 else max(e0B, E_ALTO, e_doc)
             S = Hs * e / (1 + e)
             f = dict(linea=L['id'], grupo=L['grupo'], nombre=L['nombre'], nombre_en=L['nombre_en'], escenario=esc,
                      anio_datos=L['anio'], trabajadores=L['trabajadores'][k], horas_mill=H, horas_sometidas_mill=Hs, e=e,
-                     plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, mu_regional=mu_reg)
+                     e_documentada=e_doc if np.isfinite(e_doc) else np.nan, paises_e=paises_e,
+                     plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, mu_regional=mu_reg,
+                     e_b=eB, plustrabajo_b_mill_h=Hs * eB / (1 + eB), tipo_renta=tipo_renta)
             if L.get('valor'):
-                V = L['valor'][k]; vp = H * 1e6 * (mu_reg if mu_reg == mu_reg else mu_all) / 1e9
-                R = max(V - vp, 0.0); Rh = R * 1e9 / mub / 1e6
-                f.update(valor_mmusd=V, valor_producido_mmusd=vp, renta_mmusd=R, renta_mill_h=Rh, renta_pct_masa=Rh / masa * 100)
+                V = L['valor'][k]
+                if L.get('parte_ilegal') and pm:
+                    V = L['parte_ilegal'][k] * pm[1] * pm[0] / 1e9
+                    f.update(precio_m3=pm[0], volumen_mundial_m3=pm[1], parte_ilegal=L['parte_ilegal'][k])
+                cc = ic * V                                    # capital constante transferido (tala y pesca)
+                vp = H * 1e6 * mu_l / 1e9                      # valor nuevo producido por todo el trabajo
+                dif = V - cc - vp
+                R = max(dif, 0.0); Rh = R * 1e9 / mub / 1e6
+                # Valor cedido (decisión de Pablo del 5 dic. 2026): si el valor de las horas trabajadas supera lo que se
+                # obtiene por la mercancía, la diferencia es valor transferido fuera de los productores
+                Ce = max(-dif, 0.0); Ceh = Ce * 1e9 / mub / 1e6
+                f.update(valor_mmusd=V, capital_constante_mmusd=cc, parte_consumo_intermedio=ic,
+                         paises_consumo_intermedio=' '.join(paises_ic), valor_producido_mmusd=vp,
+                         renta_mmusd=R, renta_mill_h=Rh, renta_pct_masa=Rh / masa * 100,
+                         valor_cedido_mmusd=Ce, valor_cedido_mill_h=Ceh, valor_cedido_pct_masa=Ceh / masa * 100)
             else:
                 f.update(renta_mmusd=0.0, renta_mill_h=0.0, renta_pct_masa=0.0)
             if L.get('apropiado'):
@@ -174,7 +267,9 @@ def escenarios(P, A, dir_datos, previos=None):
                               anio_datos=int(r.anio), plustrabajo_mill_h=r.plustrabajo_mill_h,
                               pct_masa_mundial=r.plustrabajo_mill_h / masa * 100,
                               renta_mmusd=r.renta_mmusd, renta_mill_h=r.renta_mill_h, renta_pct_masa=r.renta_mill_h / masa * 100,
-                              previo=True))
+                              tipo_renta='prohibicion' if grupo == 'drogas' else 'minera',
+                              e_b=getattr(r, 'e', np.nan), plustrabajo_b_mill_h=r.plustrabajo_mill_h,
+                              **_cedido(r, mub, masa), previo=True))
     if extra:
         E = pd.concat([pd.DataFrame(extra), E.assign(previo=False)], ignore_index=True)
     # Agregados: rama criminal (drogas, minería, explotación sexual forzada) y trabajo forzado en ramas legales
@@ -190,10 +285,18 @@ def escenarios(P, A, dir_datos, previos=None):
                 ('total_todo', 'Total', 'Total', X.linea.notna())):
             Y = X[mask]
             S = float(Y.plustrabajo_mill_h.sum()); Rh = float(Y.renta_mill_h.fillna(0).sum())
+            SB = float(Y.plustrabajo_b_mill_h.fillna(Y.plustrabajo_mill_h).sum())
+            Ceh = float(Y.valor_cedido_mill_h.fillna(0).sum()) if 'valor_cedido_mill_h' in Y else 0.0
+            por_tipo = {f'renta_{t}_mill_h': float(Y[Y.tipo_renta == t].renta_mill_h.fillna(0).sum()) for t in ('prohibicion', 'minera', 'tierra')}
             tot.append(dict(linea=clave, grupo='total', nombre=nombre, nombre_en=nombre_en, escenario=esc, anio_datos=ANIO,
                             plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, renta_mill_h=Rh,
                             renta_mmusd=float(Y.renta_mmusd.fillna(0).sum()), renta_pct_masa=Rh / masa * 100,
-                            productivo_pct_masa=(S + Rh) / masa * 100, previo=False))
+                            productivo_pct_masa=(S + Rh) / masa * 100,
+                            plustrabajo_b_mill_h=SB, pct_masa_b=SB / masa * 100,
+                            valor_cedido_mmusd=float(Y.valor_cedido_mmusd.fillna(0).sum()) if 'valor_cedido_mmusd' in Y else 0.0,
+                            valor_cedido_mill_h=Ceh, valor_cedido_pct_masa=Ceh / masa * 100,
+                            **{k: v for k, v in por_tipo.items()}, **{k.replace('_mill_h', '_pct_masa'): v / masa * 100 for k, v in por_tipo.items()},
+                            previo=False))
     E = pd.concat([E, pd.DataFrame(tot)], ignore_index=True)
     E['mu_mundial'] = mub; E['masa_mundial_mill_h'] = masa; E['anio_masa'] = ANIO
     # referencia: crecimiento de la masa neta mundial entre 2018 y el último año (millones de horas)

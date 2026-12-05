@@ -108,11 +108,13 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Agnew, D. J., Pearce, J., Pramod, G., Peatman, T., Watson, R., Beddington, J. R. y Pitcher, T. J. (2009). Estimating the worldwide extent of illegal fishing. *PLoS ONE*, 4(2), e4570. https://doi.org/10.1371/journal.pone.0004570
 - FAO (2024). *El estado mundial de la pesca y la acuicultura 2024: La transformación azul en acción*. Roma: FAO. https://doi.org/10.4060/cd0683es
 - FAO (2025). *Global forest products facts and figures 2024*. Roma: FAO.
+- FAOSTAT (2026). *Forestry Production and Trade* [madera en rollo industrial: producción, cantidad y valor de las exportaciones por país, 2022–2024; archivo masivo «Forestry_E_All_Data (Normalized)», versión de abril de 2026]. Roma: FAO. https://www.fao.org/faostat/
 - BLS (2025). *Consumer Price Index for All Urban Consumers (CPI-U), U.S. city average, annual average*. Washington, D.C.: Bureau of Labor Statistics.
 - May, C. (2017). *Transnational Crime and the Developing World*. Washington, D.C.: Global Financial Integrity.
 - OIT (2019). *Decent work in forestry* [nota de orientación de políticas, serie Trabajo decente en la economía rural]. Ginebra: Organización Internacional del Trabajo.
 - Proceso de Kimberley (2025). *Central African Republic: Annual Rough Diamond Summary 2024*. kimberleyprocess.com.
 - Smillie, I. (2005). *Background Paper on Micro Development Issues* [para la Diamond Development Initiative]. Ottawa: Partnership Africa Canada.
+- Skrdlik, J. y Dunn, O. (2022, 18 de noviembre). Duplicity and destitution: How Sierra Leone's artisanal diamonds fail to benefit local communities. *OCCRP*. https://www.occrp.org/en/37-ccblog/ccblog/17046-duplicity-and-destitution-how-sierra-leones-artisanal-diamonds-fail-to-benefit-local-communities
 - Verité (s. f.). *Trafficking Risk in Sub-Saharan African Supply Chains: Diamonds*. Amherst (Mass.): Verité.
 - Bai, J. y Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. y Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.

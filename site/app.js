@@ -580,6 +580,18 @@ function drawHM(H, Pz, meta) {
         setc('cr-' + c + '-p' + k, f2c(r.productivo_pct_masa) + PCT); setc('cr-' + c + '-h' + k, f0(r.plustrabajo_mill_h / 1000)); });
     });
     ['sexual', 'forzado_privado'].forEach((lin) => { const r = fila(lin, 'bajo'); setc('cr-' + lin + '-ap', f2c(r.apropiado_pct_masa) + PCT); });
+    // renta por tipo, valor cedido y sensibilidad con las economías de medición agregada (5 dic. 2026, tarde)
+    ['bajo', 'alto'].forEach((esc) => { const r = fila('total_criminal', esc), k = esc === 'bajo' ? 'b' : 'a';
+      if (r.renta_prohibicion_pct_masa != null) { setc('cr-rp-' + k, f2c(r.renta_prohibicion_pct_masa) + PCT); setc('cr-rm-' + k, f2c(r.renta_minera_pct_masa) + PCT); setc('cr-rt-' + k, f2c(r.renta_tierra_pct_masa) + PCT); }
+      if (r.valor_cedido_mmusd != null) { setc('cr-ced-' + k, f1(r.valor_cedido_mmusd)); setc('cr-cedp-' + k, f3(r.valor_cedido_pct_masa) + PCT); }
+      if (r.pct_masa_b != null) setc('cr-sb-' + k, f2c(r.pct_masa_b) + PCT);
+      const m = fila('madera', esc); if (m.valor_mmusd != null) { setc('cr-mad-v-' + k, f1(m.valor_mmusd)); setc('cr-mad-r-' + k, f1(m.renta_mmusd)); }
+      const d = fila('diamantes', esc); if (d.e != null) setc('cr-dia-e-' + k, f2(d.e)); if (d.e_documentada != null) setc('cr-dia-ed-' + k, f2(d.e_documentada)); });
+    { const m = fila('madera', 'bajo'), pz = fila('pesca', 'bajo');
+      if (m.precio_m3 != null) setc('cr-mad-p', f0(m.precio_m3));
+      if (m.volumen_mundial_m3 != null) setc('cr-mad-q', f0(m.volumen_mundial_m3 / 1e6));
+      if (m.parte_consumo_intermedio != null) setc('cr-ic-mad', f0(m.parte_consumo_intermedio * 100) + PCT);
+      if (pz.parte_consumo_intermedio != null) setc('cr-ic-pes', f0(pz.parte_consumo_intermedio * 100) + PCT); }
     const r0 = CR[0]; setc('cr-anio', String(r0.anio_masa));
     setc('cr-crec', f0((r0.crec_neto_mill_h || 0) / 1000)); setc('cr-fin', String(r0.anio_fin || ''));
     { const b = fila('total_todo', 'bajo'), a2 = fila('total_todo', 'alto');
@@ -594,7 +606,7 @@ function drawHM(H, Pz, meta) {
       orden.forEach((lin) => { const b = fila(lin, 'bajo'), a = fila(lin, 'alto'); if (!b.linea) return;
         const tr_ = document.createElement('tr'); if (b.grupo === 'total') tr_.style.fontWeight = '600';
         const nom = LANG === 'en' ? b.nombre_en : b.nombre;
-        [nom, f3(b.pct_masa_mundial) + PCT, f3(a.pct_masa_mundial) + PCT].concat(sinPrecio.includes(lin) ? ['—', '—'] : [f3(b.renta_pct_masa || 0) + PCT, f3(a.renta_pct_masa || 0) + PCT])
+        [nom, f3(b.pct_masa_mundial) + PCT, f3(a.pct_masa_mundial) + PCT].concat(sinPrecio.includes(lin) ? ['—', '—', '—', '—'] : [f3(b.renta_pct_masa || 0) + PCT, f3(a.renta_pct_masa || 0) + PCT, f3(b.valor_cedido_pct_masa || 0) + PCT, f3(a.valor_cedido_pct_masa || 0) + PCT])
           .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); });
         tb.append(tr_); });
     }
