@@ -76,7 +76,12 @@ body.doc .portada h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); }
 /* cuerpo: índice lateral + contenido */
 .cuerpo { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(24px, 4vw, 64px);
           padding: 48px clamp(20px, 4vw, 56px) 40px; max-width: 1320px; }
-.indice { position: sticky; top: 76px; align-self: start; font-family: var(--sans); font-size: .88rem; }
+.indice { position: sticky; top: 76px; align-self: start; font-family: var(--sans); font-size: .88rem;
+  /* barra propia: con muchas secciones, el índice se recorre sin bajar toda la página (4 dic. 2026) */
+  max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; padding-right: 8px;
+  scrollbar-width: thin; scrollbar-color: var(--reticula) transparent; }
+.indice::-webkit-scrollbar { width: 6px; }
+.indice::-webkit-scrollbar-thumb { background: var(--reticula); border-radius: 3px; }
 .indice p { color: var(--gris); margin: 0 0 8px; }
 .indice ul, .indice ol { list-style: none; margin: 0; padding: 0; }
 .indice li { margin: 0; }
@@ -84,7 +89,7 @@ body.doc .portada h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); }
 .indice a:hover, .indice a.activa { color: var(--tinta); border-left-color: var(--estilete); }
 @media (max-width: 900px) {
   .cuerpo { grid-template-columns: 1fr; padding-top: 24px; }
-  .indice { position: static; }
+  .indice { position: static; max-height: none; overflow: visible; padding-right: 0; }
   .indice ul, .indice ol { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .indice a { border-left: 0; padding: 2px 0; text-decoration: underline; text-decoration-color: var(--reticula); }
 }

@@ -27,6 +27,7 @@ menu: Mundo
 - [[archivo oro_africa_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
 - [[archivo criminal_escenarios.csv]] La rama criminal en su conjunto: plustrabajo producido y renta de cada línea (drogas, minería ilegal, minerales de conflicto, trabajo forzado y trata), escenarios bajo y alto, y sus agregados.
 - [[archivo criminal_parametros.csv]] Parámetros de cada línea, con su fuente o su carácter de supuesto.
+- [[archivo criminal_serie.csv]] Primera serie 2016–2024 del plustrabajo producido por la rama criminal y el trabajo forzado, por componente y escenario, y su peso en la masa mundial.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Fuentes y niveles de cada economía nueva (2019).
 - [[archivo plataformas_escenarios.csv]] Escenarios bajo y alto del trabajo de plataformas de transporte y reparto.
 - [[archivo plataformas_parametros.csv]] Sus parámetros por país, con la fuente de cada cifra.

@@ -185,3 +185,71 @@ def escenarios(P, A, dir_datos, previos=None):
                             valor_alto=L['valor'][1] if L.get('valor') else None,
                             paises=' '.join(L['paises']), fuente=L['fuente']) for L in LINEAS])
     return E, Pa
+
+
+# --- Serie temporal 2016–2024 (4 dic. 2026) --------------------------------------------------------------------------
+# Primera serie de la rama criminal. Sólo cambian, año a año, las líneas que tienen datos anuales o periódicos
+# comparables; las demás quedan en su nivel de 2024 (se declara en el sitio):
+#   · trabajo forzado y explotación sexual forzada: estimaciones mundiales de la OIT de 2016 y 2021 (comparables entre
+#     sí; la de 2012 usa otro método), interpoladas en línea recta y mantenidas en 2022–2024 (no hay estimación nueva);
+#     la e baja de cada año es la e mundial de la estimación central de ese año;
+#   · cocaína (y sintéticos mexicanos, en la misma línea): superficie de coca de Colombia, Perú y Bolivia;
+#   · opiáceos: superficie de amapola de Afganistán y Myanmar (México y Laos, constantes).
+# Cannabis, metanfetamina asiática, captagón, éxtasis, nuevas sintéticas, oro, cobalto y coltán: nivel de 2024.
+SERIE_ANIOS = list(range(2016, 2025))
+VICTIMAS_OIT = {  # millones de personas: privado sin explotación sexual, explotación sexual, impuesto por el Estado
+    2016: (16.0, 4.8, 4.1),   # OIT y Walk Free (2017)
+    2021: (17.3, 6.3, 3.9),   # OIT, Walk Free y OIM (2022)
+}
+COCA_HA = {  # Colombia (UNODC-SIMCI), Perú (UNODC y DEVIDA; DEVIDA desde 2018), Bolivia (UNODC)
+    2016: (146000, 43900, 23100), 2017: (171000, 49900, 24500), 2018: (169000, 54134, 23100),
+    2019: (154000, 54655, 25500), 2020: (143000, 61777, 29400), 2021: (204000, 80681, 30500),
+    2022: (230000, 95008, 29900), 2023: (253000, 92784, 31000), 2024: (261000, 89755, 31000),  # Bolivia 2024: igual a 2023
+}
+AMAPOLA_HA = {  # Afganistán, Myanmar (UNODC); Myanmar 2016 sin encuesta: interpolado entre 2015 (55.500) y 2017
+    2016: (201000, 48000), 2017: (328000, 41000), 2018: (263000, 37300), 2019: (163000, 33100), 2020: (224000, 29500),
+    2021: (177000, 30200), 2022: (233000, 40100), 2023: (10800, 47100), 2024: (12800, 45200),
+}
+AMAPOLA_RESTO = 30000  # México y Laos, constantes (centro del supuesto de LINEAS)
+
+
+def _victimas(y):
+    a, b = VICTIMAS_OIT[2016], VICTIMAS_OIT[2021]
+    if y <= 2016: return a
+    if y >= 2021: return b
+    t = (y - 2016) / 5
+    return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+
+
+def serie(E, A):
+    """Serie 2016–2024 del plustrabajo producido por la rama criminal y el trabajo forzado (escenarios bajo y alto)."""
+    if E is None or E.empty: return pd.DataFrame()
+    c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
+    L = {l['id']: l for l in LINEAS}
+    coca_base = sum(COCA_HA[2023]); amap_base = sum(AMAPOLA_HA[2024]) + AMAPOLA_RESTO
+    filas = []
+    for esc, k in (('bajo', 0), ('alto', 1)):
+        X = E[E.escenario == esc].set_index('linea')
+        S24 = X.plustrabajo_mill_h
+        fijo_drogas = float(S24.reindex(['cannabis', 'meta_asia', 'captagon', 'extasis', 'nuevas']).fillna(0).sum())
+        fijo_mineria = float(S24.reindex(['oro', 'oro_africa', 'cobalto', 'coltan']).fillna(0).sum())
+        for y in SERIE_ANIOS:
+            if y not in c.index: continue
+            e_y = float(c.e_horas[y]); e = e_y if k == 0 else max(e_y, E_ALTO)
+            fe = e / (1 + e)
+            pr, sx, st = _victimas(y)
+            frac_priv = L['forzado_privado']['trabajadores'][k] / 17.3e6     # parte productiva del trabajo forzado privado
+            S_priv = pr * 1e6 * frac_priv * L['forzado_privado']['horas'][k] / 1e6 * fe
+            S_sex = sx * 1e6 * L['sexual']['horas'][k] / 1e6 * fe
+            S_est = st * 1e6 * L['forzado_estatal']['sometida'][k] * L['forzado_estatal']['horas'][k] / 1e6 * fe
+            S_coca = float(S24.get('narco', 0)) * sum(COCA_HA[y]) / coca_base
+            S_opi = float(S24.get('opiaceos', 0)) * (sum(AMAPOLA_HA[y]) + AMAPOLA_RESTO) / amap_base
+            drogas = S_coca + S_opi + fijo_drogas
+            total = drogas + fijo_mineria + S_sex + S_priv + S_est
+            masa = float(c.plustrabajo_mmh[y]) * 1000
+            filas.append(dict(anio=y, escenario=esc, e=e, drogas_mill_h=drogas, cocaina_mill_h=S_coca, opiaceos_mill_h=S_opi,
+                              mineria_mill_h=fijo_mineria, sexual_mill_h=S_sex, forzado_legal_mill_h=S_priv + S_est,
+                              total_mill_h=total, masa_mundial_mill_h=masa, pct_masa_mundial=total / masa * 100,
+                              victimas_privado_mill=pr, victimas_sexual_mill=sx, victimas_estado_mill=st,
+                              coca_ha=sum(COCA_HA[y]), amapola_ha=sum(AMAPOLA_HA[y]) + AMAPOLA_RESTO))
+    return pd.DataFrame(filas)

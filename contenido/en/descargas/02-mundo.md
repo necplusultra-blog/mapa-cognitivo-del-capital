@@ -27,6 +27,7 @@ menu: World
 - [[archivo oro_africa_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
 - [[archivo criminal_escenarios.csv]] The criminal branch as a whole: surplus labour produced and rent for each line (drugs, illegal mining, conflict minerals, forced labour and trafficking), low and high scenarios, and their aggregates.
 - [[archivo criminal_parametros.csv]] Parameters of each line, with their source or their status as assumptions.
+- [[archivo criminal_serie.csv]] First 2016–2024 series of the surplus labour produced by the criminal branch and forced labour, by component and scenario, and its weight in the world mass.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Sources and levels of each new economy (2019).
 - [[archivo plataformas_escenarios.csv]] Low and high scenarios for transport and delivery platform work.
 - [[archivo plataformas_parametros.csv]] Their parameters by country, with the source of each figure.

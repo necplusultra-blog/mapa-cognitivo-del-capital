@@ -123,7 +123,12 @@ function drawSismo(bandas, quiebres) {
 
 function indiceActivo() {
   const links = [...document.querySelectorAll('.indice a')]; if (!links.length || !('IntersectionObserver' in window)) return;
-  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('activa', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+  const nav = document.querySelector('.indice');
+  const seguir = (a) => { // mantiene a la vista, dentro del índice, la sección activa
+    if (!nav || nav.scrollHeight <= nav.clientHeight) return;
+    const t = a.offsetTop - nav.offsetTop;
+    if (t < nav.scrollTop + 40 || t > nav.scrollTop + nav.clientHeight - 60) nav.scrollTop = t - nav.clientHeight / 3; };
+  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('activa', on); if (on) seguir(a); }); }), { rootMargin: '-30% 0px -60% 0px' });
   document.querySelectorAll('main > section[id]').forEach((s) => obs.observe(s));
 }
 
@@ -511,6 +516,29 @@ function drawHM(H, Pz, meta) {
   const CR = Pz.criminal || [];
   if (CR.length) {
     drawCrim(CR);
+    { // serie 2016–2024 (miles de millones de horas)
+      const SS = Pz.criminal_serie || [];
+      const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+      if (SS.length && $('c-crim-serie')) {
+        const EN = LANG === 'en', anios = [...new Set(SS.map((r) => r.anio))];
+        const g = (y, esc, k) => { const r = SS.find((x) => x.anio === y && x.escenario === esc); return r ? r[k] / 1000 : null; };
+        const rows = anios.map((y) => ({ anio: y, tb: g(y, 'bajo', 'total_mill_h'), ta: g(y, 'alto', 'total_mill_h'),
+          fa: g(y, 'alto', 'forzado_legal_mill_h'), sa: g(y, 'alto', 'sexual_mill_h'), da: g(y, 'alto', 'drogas_mill_h') }));
+        const ser = EN ? [['ta', 'Total, high scenario'], ['tb', 'Total, low scenario'], ['fa', 'Forced labour in legal branches (high)'], ['sa', 'Forced sexual exploitation (high)'], ['da', 'Drugs (high)']]
+                       : [['ta', 'Total, escenario alto'], ['tb', 'Total, escenario bajo'], ['fa', 'Trabajo forzado en ramas legales (alto)'], ['sa', 'Explotación sexual forzada (alto)'], ['da', 'Drogas (alto)']];
+        lineChart('c-crim-serie', rows, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.1f'), yfmt: d3.format(',.0f'), aria: EN ? 'Surplus labour of the criminal branch, 2016–2024' : 'Plustrabajo de la rama criminal, 2016–2024' });
+        legend('l-crim-serie', ser.map(([, l]) => l));
+        const p = (y, esc) => (SS.find((x) => x.anio === y && x.escenario === esc) || {}).pct_masa_mundial;
+        const t = (y, esc) => (SS.find((x) => x.anio === y && x.escenario === esc) || {}).total_mill_h;
+        const y0 = anios[0], y1 = anios[anios.length - 1], f1c = d3.format(',.1f'), f2c = d3.format(',.2f');
+        document.querySelectorAll('.cs-y0').forEach((e) => { e.textContent = y0; }); document.querySelectorAll('.cs-y1').forEach((e) => { e.textContent = y1; });
+        [['b', 'bajo'], ['a', 'alto']].forEach(([k, esc]) => {
+          sc('cs-p0' + k, f2c(p(y0, esc)) + PCT); sc('cs-p1' + k, f2c(p(y1, esc)) + PCT);
+          sc('cs-g' + k, f1c((t(y1, esc) / t(y0, esc) - 1) * 100) + PCT); });
+        const m0 = (SS.find((x) => x.anio === y0) || {}).masa_mundial_mill_h, m1 = (SS.find((x) => x.anio === y1) || {}).masa_mundial_mill_h;
+        sc('cs-gm', (m1 >= m0 ? '+' : '') + f1c((m1 / m0 - 1) * 100) + PCT);
+      }
+    }
     legend('l-crim', LANG === 'en' ? ['Low scenario (light) and high scenario (dark), billion hours, ' + CR[0].anio_masa] : ['Escenario bajo (claro) y alto (oscuro), miles de millones de horas, ' + CR[0].anio_masa]);
     const f3 = d3.format(',.3f'), f2c = d3.format(',.2f');
     const setc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });

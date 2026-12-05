@@ -18,6 +18,25 @@ Sources: those of the following subsections (UNODC, ILO, Walk Free and IOM, EMCD
 Each bar adds up the surplus labour produced by a group of lines from 'The criminal branch as a whole' (below): drugs (cocaine, Mexican synthetics, cannabis, opiates and fentanyl, methamphetamine and ketamine from Asia, captagon, ecstasy, new synthetics); illegal mining and conflict minerals (gold from South America and Africa, cobalt, copper and coltan from the DRC); forced commercial sexual exploitation; forced labour in legal branches, private and state. The total is their sum. The rent appropriated (prohibition and mining rent) is shown separately, in grey, because it is not new mass. The reference bar is the change in the net world mass of surplus labour in the central estimate between 2018 and the latest year. Low scenario in the light shade, high in the dark one. The sensitivity table in 'World mass in hours' includes the same figures as rows.
 :::
 
+### Is the criminal branch growing? A first series, 2016–2024
+
+Between {{.cs-y0}} and {{.cs-y1}}, the surplus labour produced by the criminal branch and forced labour grew by {{.cs-gb}} in the low scenario and {{.cs-ga}} in the high one, while the gross world mass of surplus labour in the central estimate changed by {{.cs-gm}}. Its weight went from {{.cs-p0b}} to {{.cs-p1b}} of the world mass in the low scenario, and from {{.cs-p0a}} to {{.cs-p1a}} in the high one; the 2020 peak mainly reflects the fall of the legal mass during the pandemic. Almost all of the increase comes from forced labour and, above all, from forced sexual exploitation, which according to the ILO went from 4.8 to 6.3 million victims between 2016 and 2021. This is a first, incomplete series: many lines stay at their 2024 level for lack of annual data, and forced labour has no estimate after 2021, so the series shows only part of the movement.
+{: .llano }
+
+[[leyenda l-crim-serie]]
+[[grafico c-crim-serie]]
+
+Sources: ILO and Walk Free (2017) and ILO, Walk Free and IOM (2022): victims of forced labour; UNODC (2017–2025): coca area in Colombia and Bolivia and opium poppy area in Afghanistan and Myanmar; DEVIDA (2019–2025): coca area in Peru; for the other lines, 'The criminal branch as a whole'; for the world mass and rates of surplus value, the central estimate of the map. Own calculation.
+{: .fuente }
+
+:::como How is the series calculated?
+**What changes each year.** (1) Forced labour and forced sexual exploitation, with the ILO's two comparable global estimates: 2016 (16.0 million victims in the private economy, 4.8 in sexual exploitation, 4.1 state-imposed) and 2021 (17.3, 6.3 and 3.9), linearly interpolated in 2017–2020 and held in 2022–2024 because there is no later estimate. The 2012 estimate uses a different method and is not spliced. The low rate of surplus value for each year is the world e of the central estimate for that year; the high one, at least 4. (2) Cocaine (and Mexican synthetics, which are in the same line), in proportion to the coca area of Colombia, Peru and Bolivia: from about 213,000 hectares in 2016 to over 380,000 in 2024. (3) Opiates, in proportion to the opium poppy area of Afghanistan and Myanmar (Mexico and Laos, constant); the Taliban ban made Afghanistan's fall from 233,000 hectares in 2022 to 10,800 in 2023.
+
+**What stays fixed.** Cannabis, methamphetamine and ketamine from Asia, captagon, ecstasy, new synthetics, gold from South America and Africa, cobalt and coltan stay at their 2024 level, because there are no comparable annual series of their labour. The series therefore underestimates the movement of those lines, which very probably grew (the price of gold almost doubled over the period, and illegal mining expanded with it). Rent is not calculated year by year either.
+
+**Limits.** Cultivated area approximates labour assuming constant hours per hectare. Myanmar had no survey in 2016 (interpolated between 2015 and 2017) and Bolivia 2024 repeats 2023. Results: `criminal_serie.csv`.
+:::
+
 ## Narco-capital: cocaine and synthetic drugs
 
 A whole branch of the capitalist division of social labour, the one that prevailing legality declares criminal, employs labour power paid below its cost of subsistence, and even slave labour. Since the value of a commodity does not depend on whether it was produced by workers with rights or by forced labour, but on socially necessary labour time, that branch is a source of surplus labour (Jiménez Cea, 2026; Márquez Covarrubias, 2023). This section tries to measure how much it weighs under the rules of the map, separating two things that appear together in money: the **surplus labour that is produced** in cultivation, processing and transport, and the **rent that is appropriated** thanks to prohibition, which is paid out of consumers' wages and incomes and enters the formal economy through money laundering. These are declared scenarios, with their assumptions in view; they do not enter the central estimate.

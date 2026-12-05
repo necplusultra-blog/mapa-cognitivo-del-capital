@@ -18,6 +18,25 @@ Fuentes: las de las subsecciones siguientes (UNODC, OIT, Walk Free y OIM, EMCDDA
 Cada barra suma el plustrabajo producido por un grupo de líneas de «La rama criminal en su conjunto» (más abajo): drogas (cocaína, sintéticos mexicanos, cannabis, opiáceos y fentanilo, metanfetamina y ketamina de Asia, captagón, éxtasis, nuevas sintéticas); minería ilegal y minerales de conflicto (oro de América del Sur y de África, cobalto, cobre y coltán de la RDC); explotación sexual comercial forzada; trabajo forzado en ramas legales, privado y estatal. El total es su suma. La renta apropiada (de la prohibición y minera) se muestra aparte, en gris, porque no es masa nueva. La barra de referencia es la variación de la masa neta mundial de plustrabajo de la estimación central entre 2018 y el último año. Escenario bajo en tono claro, alto en tono oscuro. El cuadro de sensibilidad de «Masa mundial en horas» incluye las mismas cifras como filas.
 :::
 
+### ¿Crece la rama criminal? Una primera serie, 2016–2024
+
+Entre {{.cs-y0}} y {{.cs-y1}}, el plustrabajo producido por la rama criminal y el trabajo forzado creció {{.cs-gb}} en el escenario bajo y {{.cs-ga}} en el alto, mientras la masa mundial bruta de plustrabajo de la estimación central variaba {{.cs-gm}}. Su peso pasó de {{.cs-p0b}} a {{.cs-p1b}} de la masa mundial en el escenario bajo, y de {{.cs-p0a}} a {{.cs-p1a}} en el alto; el máximo de 2020 refleja sobre todo la caída de la masa legal durante la pandemia. Casi todo el aumento viene del trabajo forzado y, en especial, de la explotación sexual forzada, que según la OIT pasó de 4,8 a 6,3 millones de víctimas entre 2016 y 2021. Es una primera serie, incompleta: muchas líneas quedan fijas en su nivel de 2024 por falta de datos anuales, y el trabajo forzado no tiene estimación posterior a 2021, de modo que la serie muestra sólo una parte del movimiento.
+{: .llano }
+
+[[leyenda l-crim-serie]]
+[[grafico c-crim-serie]]
+
+Fuentes: OIT y Walk Free (2017) y OIT, Walk Free y OIM (2022): víctimas de trabajo forzado; UNODC (2017–2025): superficie de coca de Colombia y Bolivia y de amapola de Afganistán y Myanmar; DEVIDA (2019–2025): superficie de coca del Perú; para las demás líneas, «La rama criminal en su conjunto»; para la masa mundial y las tasas de plusvalor, la estimación central del mapa. Cálculo propio.
+{: .fuente }
+
+:::como ¿Cómo se calcula la serie?
+**Qué cambia cada año.** (1) El trabajo forzado y la explotación sexual forzada, con las dos estimaciones mundiales comparables de la OIT: 2016 (16,0 millones de víctimas en la economía privada, 4,8 en explotación sexual, 4,1 impuestas por el Estado) y 2021 (17,3, 6,3 y 3,9), interpoladas en línea recta en 2017–2020 y mantenidas en 2022–2024 porque no hay estimación posterior. La estimación de 2012 usa otro método y no se empalma. La tasa de plusvalor baja de cada año es la e mundial de la estimación central de ese año; la alta, al menos 4. (2) La cocaína (y los sintéticos mexicanos, que van en la misma línea), en proporción a la superficie de coca de Colombia, el Perú y Bolivia: de unas 213.000 hectáreas en 2016 a más de 380.000 en 2024. (3) Los opiáceos, en proporción a la superficie de amapola de Afganistán y Myanmar (México y Laos, constantes); la prohibición talibán hizo caer la de Afganistán de 233.000 hectáreas en 2022 a 10.800 en 2023.
+
+**Qué queda fijo.** El cannabis, la metanfetamina y la ketamina de Asia, el captagón, el éxtasis, las nuevas sintéticas, el oro de América del Sur y de África, el cobalto y el coltán quedan en su nivel de 2024, porque no hay series anuales comparables de su trabajo. La serie subestima, por tanto, el movimiento de esas líneas, que con toda probabilidad crecieron (el precio del oro casi se duplicó en el periodo, y con él se expandió la minería ilegal). Tampoco se calcula la renta año por año.
+
+**Límites.** La superficie cultivada aproxima el trabajo suponiendo constantes las horas por hectárea. Myanmar no tuvo encuesta en 2016 (se interpola entre 2015 y 2017) y Bolivia 2024 repite 2023. Resultados: `criminal_serie.csv`.
+:::
+
 ## El narco-capital: cocaína y drogas sintéticas
 
 Una rama entera de la división capitalista del trabajo social, la que la legalidad vigente declara criminal, emplea fuerza de trabajo pagada por debajo de su costo de subsistencia, y aun trabajo esclavo. Como el valor de una mercancía no depende de que la hayan producido trabajadores con derechos o trabajo forzado, sino del tiempo de trabajo socialmente necesario, esa rama es una fuente de plustrabajo (Jiménez Cea, 2026; Márquez Covarrubias, 2023). Esta sección intenta medir cuánto pesa con las reglas del mapa, separando dos cosas que en el dinero aparecen juntas: el **plustrabajo que se produce** en el cultivo, la transformación y el transporte, y la **renta que se apropia** gracias a la prohibición, que se paga con salarios y rentas de los consumidores y entra en la economía formal mediante el lavado de dinero. Son escenarios declarados, con supuestos a la vista; no entran en la estimación central.
