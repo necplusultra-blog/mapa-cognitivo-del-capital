@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globe — Cognitive Map of Capital</title>
+<meta name="description" content="Planetary representation of the project&#x27;s data: where the productive proletariat is, how much surplus labour each economy yields and where value is transferred on the world market, in 181 economies, 2000 to 2025.">
+<link rel="alternate" hreflang="es" href="../globo.html">
+<link rel="stylesheet" href="../style.css?v=cdc62c62612051938">
+<link rel="stylesheet" href="../mapa.css?v=cdc62c62612051938">
+<link rel="stylesheet" href="../globo.css?v=cdc62c62612051938">
+</head>
+<body class="pagina-mapa pagina-globo" data-base="../" data-lang="en">
+<a class="saltar" href="#panel">Skip to the panel</a>
+<header class="barra">
+  <a class="marca" href="./">Cognitive Map of Capital</a>
+  <nav aria-label="Pages"><a href="map.html">Map</a><a href="globe.html" aria-current="page">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a><span class="idioma" role="group" aria-label="Language / Idioma"><a class="cambiar-idioma" href="../globo.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span></nav>
+</header>
+<div class="escenario">
+  <div class="figura">
+    <div class="lamina globo-lamina" id="lamina">
+      <div id="globo" class="globo" role="img" aria-label="The world's surplus labour on the sphere"></div>
+      <div class="globo-rotulo">
+        <div class="kicker">Interactive figure · Planetary representation</div>
+        <h1>The world's surplus labour on the sphere</h1>
+        <p class="bajada" id="bajada">Productive proletariat, mass of surplus labour and value transfers in {n} economies, {desde}–{hasta}. Drag to turn the globe; hover over or click a country to read it in the panel.</p>
+      </div>
+      <div class="globo-mandos" id="mandos" role="toolbar"></div>
+      <div class="globo-tiempo" id="tiempo"></div>
+      <div class="globo-tip" id="tip" hidden></div>
+      <div id="estado" aria-live="polite"></div>
+    </div>
+  </div>
+  <aside class="panel globo-panel" id="panel" aria-live="polite"></aside>
+</div>
+<script src="globo-textos.js?v=cdc62c62612051938"></script>
+<script src="../vendor/d3.min.js?v=cdc62c62612051938"></script>
+<script src="../vendor/topojson-client.min.js?v=cdc62c62612051938"></script>
+<script src="../vendor/globe.gl.min.js?v=cdc62c62612051938"></script>
+<script src="../globo.js?v=cdc62c62612051938"></script>
+</body>
+</html>
