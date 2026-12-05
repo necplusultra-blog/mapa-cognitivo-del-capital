@@ -6,7 +6,7 @@
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
 <meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=cdc62c62612051938">
+<link rel="stylesheet" href="style.css?v=73511d62612052026">
 <script src="vendor/d3.min.js"></script>
 </head>
 <body>
@@ -48,6 +48,7 @@
 <li><a href="#contratendencias">Contratendencias</a></li>
 <li><a href="#intensidad">Lo que las horas no ven</a></li>
 <li><a href="#narco">Narco-capital y rama criminal</a></li>
+<li><a href="#guerra">Guerra y armas</a></li>
 <li><a href="#ia">Corporaciones de la IA</a></li>
 <li><a href="#transformacion">Valores y precios</a></li>
 <li><a href="#supuestos">Qué cuenta como plusvalor</a></li>
@@ -1094,6 +1095,37 @@
 <p><strong>Límites.</strong> Casi todas las cifras son estimaciones indirectas y muchos parámetros son supuestos; las de trabajo forzado son de 2021, antes de la expansión de los complejos de estafas del Sudeste Asiático (cuyos trabajadores forzados no producen mercancías: la estafa es apropiación). Hay solapamientos: parte del trabajo forzado de la OIT está en la minería y en los cultivos ilícitos, y parte del trabajo forzado en ramas legales ya puede estar en la estimación central cuando las encuestas cuentan a esos trabajadores como asalariados; por eso nada de esto se suma a la central. También se solapan la tala, la pesca y los diamantes con el trabajo forzado que cuenta la OIT, y parte de los taladores y pescadores ya puede estar entre los asalariados de las estadísticas oficiales. Quedan fuera el jade, el tráfico de fauna y el contrabando de migrantes (un servicio de transporte cuya clasificación queda pendiente). Resultados: <code>criminal_escenarios.csv</code> y <code>criminal_parametros.csv</code>.</p>
 </details>
 </section>
+<section id="guerra" class="seccion" hidden>
+<h2 id="guerra-gasto-militar-e-industria-de-armas">Guerra, gasto militar e industria de armas</h2>
+<p class="llano">El reparto mundial del plusvalor no ocurre en un mercado pacífico. En <span class="gu-anio">—</span>, los Estados gastaron en sus ejércitos <span class="gu-gasto">—</span> mil millones de dólares, el <span class="gu-pct-pib">—</span> del producto mundial. Expresado en tiempo de trabajo, ese gasto equivale a <span class="gu-horas">—</span> mil millones de horas: el <span class="gu-pct-masa">—</span> de toda la masa mundial de plustrabajo de la estimación central. Las cien mayores empresas de armas vendieron en 2024 armas y servicios militares por 679 mil millones de dólares, la cifra más alta que ha registrado SIPRI, y casi la mitad corresponde a empresas de Estados Unidos. Al mismo tiempo, el número de conflictos armados en que participan Estados llegó en 2025 al máximo desde 1946. El gráfico sigue el gasto militar mundial y su peso frente a la masa de plustrabajo; la tabla, a los mayores exportadores de armas.</p>
+<div class="cifras"><div class="cifra"><div class="valor" id="gu-gasto-c">—</div><div class="etiqueta">mil millones de USD de gasto militar mundial</div><div class="nota">SIPRI, vía Banco Mundial</div></div><div class="cifra"><div class="valor" id="gu-pct-masa-c">—</div><div class="etiqueta">de la masa mundial de plustrabajo</div><div class="nota">gasto militar ÷ μ̄</div></div><div class="cifra"><div class="valor" id="gu-conf-c">—</div><div class="etiqueta">países con muertes en combate</div><div class="nota">último año de UCDP</div></div></div>
+
+<div class="legend" id="l-guerra"></div>
+<figure class="placa"><div class="chart" id="c-guerra"></div></figure>
+
+<p class="fuente">Fuentes: SIPRI, Military Expenditure Database, y UCDP, vía Banco Mundial (indicadores MS.MIL.XPND.CD, MS.MIL.XPND.GD.ZS y VC.BTL.DETH); para la masa de plustrabajo y μ̄, la estimación central del mapa. Cálculo propio.</p>
+<div class="tablewrap"><table><thead><tr><th>País</th><th>Parte de las transferencias mundiales de armas</th><th>Valor (millones de TIV)</th></tr></thead><tbody id="t-armas"></tbody></table></div>
+
+<p class="fuente">Fuentes: SIPRI, Arms Transfers Database, valores indicadores de tendencia (TIV), vía Banco Mundial (MS.MIL.XPRT.KD). Los TIV miden el volumen de transferencias de armas convencionales mayores, no su precio de venta.</p>
+<details class="como">
+<summary>¿Cómo se calcula?</summary>
+<p><strong>Gasto militar.</strong> Suma del gasto militar de todos los países con dato en dólares corrientes (SIPRI); el último año se omite si cubre mucho menos gasto que el anterior. SIPRI publica para 2025 un total de 2.887 mil millones de dólares, algo mayor porque estima los países que faltan.</p>
+<p><strong>Equivalente en horas.</strong> Gasto militar ÷ μ̄, la expresión monetaria media del tiempo de trabajo (PIB por hora trabajada de cada país, ponderado por las horas productivas de la estimación central), la misma que usa la rama criminal. Es una equivalencia para comparar magnitudes. No dice de qué parte del producto social se financia el gasto militar: los impuestos recaen sobre el plusvalor y también sobre los salarios, y una parte se cubre con deuda pública.</p>
+<p><strong>Conflictos.</strong> Países con al menos 25 muertes en combate en el año, el umbral con que UCDP define un conflicto armado activo. UCDP atribuye las muertes al país donde ocurre el conflicto (las de Gaza figuran bajo Israel).</p>
+<p><strong>Exportadores.</strong> Suma de los TIV de los últimos cinco años con datos, como hace SIPRI, para suavizar la irregularidad de las entregas.</p>
+</details>
+<h3 id="la-industria-de-armas-en-el-campo-de-las-contratendencias">La industria de armas en el campo de las contratendencias</h3>
+<p class="llano">¿Qué lugar ocupa la producción de armas en la dinámica de la tasa de ganancia? La pregunta divide a la tradición marxista. Los trabajadores de las empresas capitalistas de armas que venden sus productos con ganancia están dentro de la masa de plustrabajo de este mapa: con el criterio del sitio, su trabajo es productivo, porque está sometido a un capital y produce mercancías. Los soldados y el personal civil de los ministerios de defensa, pagados con impuestos, no lo están. Pero el producto de esa industria no vuelve a entrar en la producción: no es medio de producción ni medio de vida de los trabajadores. Es plusvalor consumido por el Estado.</p>
+<p>Las lecturas principales son cuatro:</p>
+<ul>
+<li><strong>Mercado sustituto y realización del plusvalor.</strong> Rosa Luxemburg (1913, cap. 32) vio en el militarismo un «campo de la acumulación del capital»: el Estado compra, con impuestos que pesan sobre los trabajadores, mercancías que de otro modo no encontrarían comprador. Paul Baran y Paul Sweezy (1966, cap. 7) retomaron la idea para el capitalismo monopolista: el gasto militar absorbe un excedente que el consumo privado y la inversión no alcanzan a absorber.</li>
+<li><strong>Economía armamentista permanente.</strong> T. N. Vance (1950) y Michael Kidron (1967, 1970) sostuvieron que el gasto en armas, al desviar plusvalor de la acumulación hacia un sector cuyos productos no entran en la reproducción, frena el aumento de la composición orgánica del capital y, con él, la caída de la tasa de ganancia. Sería, en sentido estricto, una contratendencia.</li>
+<li><strong>Crítica de esa tesis.</strong> Ernest Mandel (1972, cap. 9) aceptó que la producción de armas ofrece mercados y sobreganancias a los grandes capitales, pero negó que pueda contrarrestar de modo duradero la caída de la tasa: el gasto militar es una deducción del plusvalor social y, financiado con inflación o deuda, traslada el problema en lugar de resolverlo.</li>
+<li><strong>Destrucción de capital.</strong> La guerra destruye capital y fuerza de trabajo. Para las lecturas que ponen la desvalorización del capital en el centro de la salida de las crisis (Grossmann, 1929; Mattick, 1969; Kliman, 2012), la destrucción bélica es una forma extrema de esa desvalorización, que restablece la rentabilidad del capital que sobrevive.</li>
+</ul>
+<p>El mapa no zanja este debate: muestra sus magnitudes. El gasto militar mundial equivale a una parte creciente de la masa de plustrabajo y la exportación de armas está concentrada en pocos países. Varios de los conflictos con más muertes ocurren donde están las líneas de la rama criminal y las rutas del oro: Sudán, la República Democrática del Congo, el Sahel, Myanmar. La pestaña <strong>Globo</strong> permite verlo en la capa «Guerra y armas», junto a la tasa de plusvalor de cada país, la rama criminal y las rutas del oro y de la cocaína.</p>
+<p class="fuente">Fuentes: Luxemburg (1913); Vance (1950); Kidron (1967, 1970); Baran y Sweezy (1966); Mandel (1972); Grossmann (1929); Mattick (1969); Kliman (2012); SIPRI, «The SIPRI Top 100 arms-producing and military services companies, 2024» (diciembre de 2025) y «Trends in world military expenditure, 2025» (abril de 2026); UCDP, comunicado del 9 de junio de 2026.</p>
+</section>
 <section id="ia" class="seccion" hidden>
 <h2 id="las-corporaciones-de-la-inteligencia-artificial">Las corporaciones de la inteligencia artificial</h2>
 <p>Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD, según sus estados financieros ante la SEC. En <span id="ia-fin">—</span> se apropiaron del <span id="ia-pct-corp">—</span> de las ganancias corporativas de EE.UU. y de alrededor del <span id="ia-pct-mundo">—</span> de la masa mundial de ganancia bruta; su inversión equivale al <span id="ia-pct-inv">—</span> de la inversión privada no residencial de EE.UU.</p>
@@ -1291,10 +1323,10 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=cdc62c62612051938"></script>
-<script src="explorador.js?v=cdc62c62612051938" defer></script>
+<script src="app.js?v=73511d62612052026"></script>
+<script src="explorador.js?v=73511d62612052026" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=cdc62c62612051938" defer></script>
-<script src="mapa-cognitivo.js?v=cdc62c62612051938" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=73511d62612052026" defer></script>
+<script src="mapa-cognitivo.js?v=73511d62612052026" data-modo="fondo" defer></script>
 </body>
 </html>

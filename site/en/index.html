@@ -6,7 +6,7 @@
 <title>Cognitive Map of Capital — rate and mass of profit and surplus value</title>
 <meta name="description" content="A public, reproducible observatory of the rate and mass of profit and surplus value, in money and in labour time: the United States and the world, as a space of theoretically explicit specifications.">
 <link rel="alternate" hreflang="es" href="../">
-<link rel="stylesheet" href="../style.css?v=cdc62c62612051938">
+<link rel="stylesheet" href="../style.css?v=73511d62612052026">
 <script src="../vendor/d3.min.js"></script>
 </head>
 <body>
@@ -48,6 +48,7 @@
 <li><a href="#contratendencias">Countertendencies</a></li>
 <li><a href="#intensidad">What the hours do not see</a></li>
 <li><a href="#narco">Narco-capital and the criminal branch</a></li>
+<li><a href="#guerra">War and arms</a></li>
 <li><a href="#ia">AI corporations</a></li>
 <li><a href="#transformacion">Values and prices</a></li>
 <li><a href="#supuestos">What counts as surplus value</a></li>
@@ -1094,6 +1095,37 @@
 <p><strong>Limits.</strong> Almost all figures are indirect estimates and many parameters are assumptions; the forced labour figures are for 2021, before the expansion of the scam compounds of Southeast Asia (whose forced workers produce no commodities: fraud is appropriation). There are overlaps: part of the ILO's forced labour is in mining and illicit crops, and part of forced labour in legal branches may already be in the central estimate when surveys count those workers as employees; that is why none of this is added to the central estimate. Logging, fishing and diamonds also overlap with the forced labour counted by the ILO, and some loggers and fishers may already be among the employees of official statistics. Jade, wildlife trafficking and migrant smuggling (a transport service whose classification is pending) are left out. Results: <code>criminal_escenarios.csv</code> and <code>criminal_parametros.csv</code>.</p>
 </details>
 </section>
+<section id="guerra" class="seccion" hidden>
+<h2 id="war-military-expenditure-and-the-arms-industry">War, military expenditure and the arms industry</h2>
+<p class="llano">The world distribution of surplus value does not take place in a peaceful market. In <span class="gu-anio">—</span>, states spent <span class="gu-gasto">—</span> billion dollars on their armed forces, <span class="gu-pct-pib">—</span> of world output. Expressed in labour time, this spending is equivalent to <span class="gu-horas">—</span> billion hours: <span class="gu-pct-masa">—</span> of the entire world mass of surplus labour in the central estimate. In 2024 the hundred largest arms companies sold arms and military services worth 679 billion dollars, the highest figure SIPRI has recorded, almost half of it by US companies. At the same time, the number of armed conflicts involving states reached in 2025 its highest level since 1946. The chart follows world military expenditure and its weight relative to the mass of surplus labour; the table, the largest arms exporters.</p>
+<div class="cifras"><div class="cifra"><div class="valor" id="gu-gasto-c">—</div><div class="etiqueta">billion US$ of world military expenditure</div><div class="nota">SIPRI, via World Bank</div></div><div class="cifra"><div class="valor" id="gu-pct-masa-c">—</div><div class="etiqueta">of the world mass of surplus labour</div><div class="nota">military expenditure ÷ μ̄</div></div><div class="cifra"><div class="valor" id="gu-conf-c">—</div><div class="etiqueta">countries with battle-related deaths</div><div class="nota">latest UCDP year</div></div></div>
+
+<div class="legend" id="l-guerra"></div>
+<figure class="placa"><div class="chart" id="c-guerra"></div></figure>
+
+<p class="fuente">Sources: SIPRI, Military Expenditure Database, and UCDP, via World Bank (indicators MS.MIL.XPND.CD, MS.MIL.XPND.GD.ZS and VC.BTL.DETH); for the mass of surplus labour and μ̄, the map's central estimate. Own calculation.</p>
+<div class="tablewrap"><table><thead><tr><th>Country</th><th>Share of world arms transfers</th><th>Value (million TIV)</th></tr></thead><tbody id="t-armas"></tbody></table></div>
+
+<p class="fuente">Sources: SIPRI, Arms Transfers Database, trend-indicator values (TIV), via World Bank (MS.MIL.XPRT.KD). TIVs measure the volume of transfers of major conventional arms, not their sale price.</p>
+<details class="como">
+<summary>How is it calculated?</summary>
+<p><strong>Military expenditure.</strong> Sum of the military expenditure of all countries with data, in current dollars (SIPRI); the latest year is dropped if it covers much less spending than the previous one. SIPRI publishes a total of 2,887 billion dollars for 2025, somewhat higher because it estimates the missing countries.</p>
+<p><strong>Equivalent in hours.</strong> Military expenditure ÷ μ̄, the average monetary expression of labour time (GDP per hour worked in each country, weighted by the productive hours of the central estimate), the same used for the criminal branch. It is an equivalence for comparing magnitudes. It does not say which part of the social product finances military spending: taxes fall on surplus value and also on wages, and part is covered by public debt.</p>
+<p><strong>Conflicts.</strong> Countries with at least 25 battle-related deaths in the year, the threshold UCDP uses to define an active armed conflict. UCDP attributes deaths to the country where the conflict takes place (those in Gaza appear under Israel).</p>
+<p><strong>Exporters.</strong> Sum of TIVs over the latest five years with data, as SIPRI does, to smooth the irregularity of deliveries.</p>
+</details>
+<h3 id="the-arms-industry-in-the-field-of-the-countertendencies">The arms industry in the field of the countertendencies</h3>
+<p class="llano">What place does arms production occupy in the dynamics of the rate of profit? The question divides the Marxist tradition. Workers in capitalist arms firms that sell their products at a profit are inside this map's mass of surplus labour: by the site's criterion their labour is productive, because it is subjected to a capital and produces commodities. Soldiers and civilian staff of defence ministries, paid out of taxes, are not. But the product of this industry does not re-enter production: it is neither a means of production nor a means of subsistence for workers. It is surplus value consumed by the state.</p>
+<p>There are four main readings:</p>
+<ul>
+<li><strong>Substitute market and realisation of surplus value.</strong> Rosa Luxemburg (1913, ch. 32) saw militarism as a 'province of accumulation': the state buys, with taxes that weigh on workers, commodities that would otherwise find no buyer. Paul Baran and Paul Sweezy (1966, ch. 7) took up the idea for monopoly capitalism: military spending absorbs a surplus that private consumption and investment cannot absorb.</li>
+<li><strong>Permanent arms economy.</strong> T. N. Vance (1950) and Michael Kidron (1967, 1970) argued that arms spending, by diverting surplus value from accumulation towards a sector whose products do not enter reproduction, slows the rise in the organic composition of capital and, with it, the fall in the rate of profit. It would be, strictly speaking, a countertendency.</li>
+<li><strong>Critique of that thesis.</strong> Ernest Mandel (1972, ch. 9) accepted that arms production offers markets and surplus profits to big capital, but denied that it can durably counteract the fall in the rate: military spending is a deduction from social surplus value and, financed by inflation or debt, shifts the problem rather than solving it.</li>
+<li><strong>Destruction of capital.</strong> War destroys capital and labour power. For the readings that place the devaluation of capital at the centre of the way out of crises (Grossmann, 1929; Mattick, 1969; Kliman, 2012), destruction in war is an extreme form of that devaluation, restoring the profitability of the capital that survives.</li>
+</ul>
+<p>The map does not settle this debate: it shows its magnitudes. World military expenditure is equivalent to a growing share of the mass of surplus labour, and arms exports are concentrated in a few countries. Several of the deadliest conflicts take place where the lines of the criminal branch and the gold routes are: Sudan, the Democratic Republic of the Congo, the Sahel, Myanmar. The <strong>Globe</strong> tab makes this visible in the 'War and arms' layer, alongside each country's rate of surplus value, the criminal branch and the gold and cocaine routes.</p>
+<p class="fuente">Sources: Luxemburg (1913); Vance (1950); Kidron (1967, 1970); Baran and Sweezy (1966); Mandel (1972); Grossmann (1929); Mattick (1969); Kliman (2012); SIPRI, 'The SIPRI Top 100 arms-producing and military services companies, 2024' (December 2025) and 'Trends in world military expenditure, 2025' (April 2026); UCDP, press release of 9 June 2026.</p>
+</section>
 <section id="ia" class="seccion" hidden>
 <h2 id="the-artificial-intelligence-corporations">The artificial intelligence corporations</h2>
 <p>Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom and AMD, according to their financial statements filed with the SEC. In <span id="ia-fin">—</span> they appropriated <span id="ia-pct-corp">—</span> of US corporate profits and around <span id="ia-pct-mundo">—</span> of the world mass of gross profit; their investment is equivalent to <span id="ia-pct-inv">—</span> of US private non-residential investment.</p>
@@ -1291,11 +1323,11 @@
 <p>Doctoral research by Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, approved for his candidacy in the Doctoral Programme in Sociology (ICSyH-BUAP), to be completed in August 2029, carried out with a scholarship from SECIHTI (Mexico’s Secretariat of Science, Humanities, Technology and Innovation), number 4052073. Thanks to the Mexican working class, which makes this scholarship possible. Theoretical framework: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>How to cite: Jiménez Cea (2026), <em>Cognitive Map of Capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Open-source code (MIT) and derived data (CC BY 4.0) on <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="downloads.html">Downloads</a>. <a href="methodology.html">Methodology</a>. <a href="glossary.html">Glossary</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Edit the texts</a>.</p>
 </footer>
-<script src="i18n.js?v=cdc62c62612051938"></script>
-<script src="../app.js?v=cdc62c62612051938"></script>
-<script src="../explorador.js?v=cdc62c62612051938" defer></script>
+<script src="i18n.js?v=73511d62612052026"></script>
+<script src="../app.js?v=73511d62612052026"></script>
+<script src="../explorador.js?v=73511d62612052026" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=cdc62c62612051938" defer></script>
-<script src="../mapa-cognitivo.js?v=cdc62c62612051938" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=73511d62612052026" defer></script>
+<script src="../mapa-cognitivo.js?v=73511d62612052026" data-modo="fondo" defer></script>
 </body>
 </html>
