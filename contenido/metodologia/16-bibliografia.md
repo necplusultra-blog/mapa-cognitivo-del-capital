@@ -118,3 +118,5 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - OCDE (2026). *Inter-Country Input-Output (ICIO) Tables*, edición 2026. París: OCDE. https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html
 - OCDE (2025). *Trade in Employment (TiM)*, edición 2025. París: OCDE. https://www.oecd.org/en/data/datasets/trade-in-employment.html
 - Timmer, M. P., Dietzenbacher, E., Los, B., Stehrer, R. y de Vries, G. J. (2015). An illustrated user guide to the World Input–Output Database: The case of global automotive production. *Review of International Economics*, 23(3), 575–605.
+- Banco de la Reserva de India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [base de datos, versión de julio de 2024, 1980-81 a 2022-23]. Bombay: Reserve Bank of India.
+- Chattopadhyay, S. K., Nath, S., Sengupta, S. y Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Bombay: Reserve Bank of India.

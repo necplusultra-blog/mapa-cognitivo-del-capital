@@ -118,3 +118,5 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - OECD (2026). *Inter-Country Input-Output (ICIO) Tables*, 2026 edition. Paris: OECD. https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html
 - OECD (2025). *Trade in Employment (TiM)*, 2025 edition. Paris: OECD. https://www.oecd.org/en/data/datasets/trade-in-employment.html
 - Timmer, M. P., Dietzenbacher, E., Los, B., Stehrer, R. and de Vries, G. J. (2015). An illustrated user guide to the World Input–Output Database: The case of global automotive production. *Review of International Economics*, 23(3), 575–605.
+- Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India.
+- Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India.

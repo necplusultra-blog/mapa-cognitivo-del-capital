@@ -154,6 +154,15 @@ def calcular(dir_datos, dir_out, ligero=False):
         try:
             from sismografo import un_ramas
             RU = un_ramas.calcular(piv)
+            # India: ingreso laboral de los cuentapropistas medido con KLEMS (5 dic. 2026) en lugar del ingreso mixto agrícola
+            try:
+                from sismografo import klems_india
+                RK, diag_k = klems_india.calcular(piv)
+                if not RK.empty:
+                    RU = pd.concat([RU[RU.pais != 'IND'], RK], ignore_index=True)
+                    diag_k.to_csv(os.path.join(dir_out, 'mundo_horas_india_klems.csv'), index=False)
+            except Exception as e:  # noqa: BLE001
+                print('India con KLEMS omitida:', repr(e))
             if not RU.empty:
                 X, diag_un = combinar_un(P, X, RU)
                 RU.to_csv(os.path.join(dir_out, 'mundo_horas_onu_ramas.csv'), index=False)
@@ -576,7 +585,8 @@ def combinar_un(P, X, RU, etiqueta='ONU por rama (tabla 2.6)'):
             y = int(X.at[i, 'anio'])
             X.at[i, 'e'] = nuevo[y]; X.at[i, 'r'] = nuevo_r[y]
             if y in medidos:
-                X.at[i, 'fuente_e'] = etiqueta
+                X.at[i, 'fuente_e'] = ('ONU (remuneración y VA) e India KLEMS (ingreso laboral de los cuentapropistas) por rama'
+                                       if c == 'IND' and (R.segmento == 'KLEMS').any() else etiqueta)
             if y in medidos_r:
                 X.at[i, 'fuente_r'] = 'ONU por rama (CCF), encadenada a la r calibrada de 2014'
         if var == VARIANTES[0][0] and medidos:

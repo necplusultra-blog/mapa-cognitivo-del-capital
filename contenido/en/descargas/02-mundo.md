@@ -18,6 +18,7 @@ menu: World
 - [[archivo mundo_horas.csv]] World series: productive workers, gross and net surplus labour, rate of surplus value in hours and weight of China and India (three variants for education and health, with and without China).
 - [[archivo mundo_horas_paises.csv]] The same measurement by country, with the source of each datum.
 - [[archivo mundo_horas_42_wiod.csv]] Contrast variant: world series with only the 42 WIOD countries (without the TiM economies outside WIOD, which are in the central estimate since 3 Dec. 2026).
+- [[archivo mundo_horas_india_klems.csv]] India with KLEMS: rate of surplus value with the labour income of the self-employed from India KLEMS against that of the UN alone, and labour income of the self-employed as a % of market value added (2011–2022).
 - [[archivo mundo_horas_77_ramas.csv]] Contrast variant: world series with only the 77 economies measured by industry (without those of aggregate measurement, which are in the central estimate since 5 Dec. 2026).
 - [[archivo mundo_horas_paises_agregados.csv]] The economies of Sub-Saharan Africa, Central Asia and the Middle East of aggregate measurement, by year, as they enter the central estimate.
 - [[archivo mundo_horas_agregados_diagnostico.csv]] Employees, productive employees, labour share and e of each economy of aggregate measurement (2019; ‘education and health out’ variant, before the cap and the block B adjustments).

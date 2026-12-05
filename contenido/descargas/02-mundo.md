@@ -18,6 +18,7 @@ menu: Mundo
 - [[archivo mundo_horas.csv]] Serie mundial: obreros productivos, plustrabajo bruto y neto, tasa de plusvalor en horas y peso de China e India (tres variantes de educación y salud, con y sin China).
 - [[archivo mundo_horas_paises.csv]] La misma medición por país, con la fuente de cada dato.
 - [[archivo mundo_horas_42_wiod.csv]] Variante de contraste: serie mundial con sólo los 42 países de WIOD (sin las economías de TiM fuera de WIOD, que están en la central desde el 3 dic. 2026).
+- [[archivo mundo_horas_india_klems.csv]] India con KLEMS: tasa de plusvalor con el ingreso laboral de los cuentapropistas de India KLEMS frente a la de la ONU sola, e ingreso laboral de los cuentapropistas en % del valor agregado de mercado (2011–2022).
 - [[archivo mundo_horas_77_ramas.csv]] Variante de contraste: serie mundial con sólo las 77 economías medidas por ramas (sin las de medición agregada, que están en la central desde el 5 dic. 2026).
 - [[archivo mundo_horas_paises_agregados.csv]] Las economías de África subsahariana, Asia central y Oriente Medio de medición agregada, por año, tal como entran en la central.
 - [[archivo mundo_horas_agregados_diagnostico.csv]] Asalariados, asalariados productivos, participación del trabajo y e de cada economía de medición agregada (2019; variante «educación y salud fuera», antes del tope y de los ajustes del bloque B).
