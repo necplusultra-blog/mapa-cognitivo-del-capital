@@ -217,6 +217,33 @@ def flujos_bilaterales(validos, max_por_anio=260):
     return dict(anios=sorted(int(a) for a in out), flujos=out, total=totales)
 
 
+# --------------------------------------------------------------------------- la mina planetaria
+def flujos_mineros(validos, max_por_anio=240):
+    fn = os.path.join(RAIZ, 'datos_cache', 'externo', 'icio', 'icio_bilateral_mineria.csv.gz')
+    if not os.path.exists(fn): return None
+    B = pd.read_csv(fn)
+    B = B[B.de.isin(validos) & B.a.isin(validos) & (B.grupo != 'servicios_mineros')]
+    out, tot = {}, {}
+    for y, g in B.groupby('anio'):
+        g = g.sort_values('exportaciones_musd', ascending=False)
+        tot[str(int(y))] = {k: round(float(v) / 1e3, 1) for k, v in g.groupby('grupo').exportaciones_musd.sum().items()}
+        out[str(int(y))] = [[r.de, r.a, r.grupo, round(float(r.exportaciones_musd) / 1e3, 3), round(float(r.horas_mill), 1)]
+                            for r in g.head(max_por_anio).itertuples()]
+    return dict(anios=sorted(int(a) for a in out), flujos=out, total=tot)
+
+
+def mineria(paises, anios):
+    fn = os.path.join(RAIZ, 'resultados', 'mineria_paises.csv')
+    if not os.path.exists(fn): return
+    M = pd.read_csv(fn)
+    for iso, P in paises.items():
+        g = M[M.iso3 == iso].set_index('anio').reindex(anios)
+        def col(c, n=2, esc=1):
+            return [_r(v / esc, n) if v is not None and np.isfinite(v) else None for v in (g[c] if c in g else [np.nan] * len(anios))]
+        P['renta'] = col('renta_total_pct_pib'); P['renta_min'] = col('renta_minerales_pct_pib')
+        P['horas_min'] = col('horas_mineria_mill', 1)
+
+
 # --------------------------------------------------------------------------- apropiación por las corporaciones de la IA
 SEDES = {'Microsoft': (47.674, -122.121, 'Redmond'), 'Alphabet': (37.422, -122.084, 'Mountain View'), 'Amazon': (47.622, -122.337, 'Seattle'),
          'Meta': (37.485, -122.148, 'Menlo Park'), 'Nvidia': (37.371, -121.964, 'Santa Clara'), 'Oracle': (30.243, -97.722, 'Austin'),
@@ -443,6 +470,9 @@ def construir(dir_res=None, dir_site=None):
     ia_ = apropiacion_ia(validos, mu_m)
     rut = rutas(paises)
     gue = guerra(paises, anios)
+    mineria(paises, anios)
+    mi = flujos_mineros(validos)
+    if mi: flujos['mineria'] = mi
 
     # rama criminal
     crim = []

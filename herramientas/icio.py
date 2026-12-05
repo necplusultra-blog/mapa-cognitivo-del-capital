@@ -36,6 +36,9 @@ icio_paises.csv   : pais, anio, expresion_monetaria_usd_hora (μ_c), desviacion_
                     horas_recibidas_mill, transferencia_mill_h, horas_totales_mill, transferencia_pct_horas, fuente_horas
 icio_bilateral.csv.gz : anio, de, a, exportaciones_musd, horas_mill — comercio entre cada par de economías (parte
                     capitalista de la rama exportadora, bienes intermedios y finales) y las horas que contiene (λ)
+icio_bilateral_mineria.csv.gz : anio, grupo, de, a, exportaciones_musd, horas_mill — lo mismo para las ramas de la
+                    minería (B05 carbón, B06 petróleo y gas, B07 minerales metálicos, B08 otra minería, B09 servicios) y
+                    los metales básicos (C24), con más de medio millón de dólares
 icio_registro.txt : diagnóstico (archivos, ramas, correspondencias con TiM, imputaciones)
 """
 import io, os, re, sys, time, urllib.request, zipfile
@@ -194,6 +197,10 @@ def lambdas(T, y, tim, avh, G, fm):
     return phi, horas, fuente, lam, sin_tim
 
 
+GRUPOS_MINEROS = {'carbon': ['B05'], 'petroleo_gas': ['B06'], 'minerales_metalicos': ['B07'], 'otra_mineria': ['B08'],
+                  'servicios_mineros': ['B09'], 'metales_basicos': ['C24A', 'C24B', 'C241', 'C242', 'C24']}
+
+
 def bilateral(T, phi, lam, y):
     """Comercio entre cada par de economías (parte capitalista de la rama exportadora) y las horas que contiene:
     E[c, p] = Σ_k∈c φ_k (Z[k, ramas de p] + F[k, demanda final de p]);  H[c, p] = Σ_k∈c λ_k φ_k (…).
@@ -213,6 +220,17 @@ def bilateral(T, phi, lam, y):
         for j, p in enumerate(eco):
             if i != j and Ep[i, j] > 0:
                 filas.append(dict(anio=y, de=c, a=p, exportaciones_musd=Ep[i, j], horas_mill=Hp[i, j]))
+    # comercio de la minería y de los metales básicos por par de economías (capa «Mina planetaria» del globo)
+    rama = T['rama']; mineria = []
+    for grupo, ramas in GRUPOS_MINEROS.items():
+        m = np.isin(rama, ramas)
+        if not m.any(): continue
+        Eg, Hg = (col[m].T @ E[m]), (col[m].T @ H[m])
+        for i, c in enumerate(eco):
+            for j, p in enumerate(eco):
+                if i != j and Eg[i, j] > 0.5:   # más de medio millón de dólares
+                    mineria.append(dict(anio=y, grupo=grupo, de=c, a=p, exportaciones_musd=Eg[i, j], horas_mill=Hg[i, j]))
+    bilateral.mineria = mineria
     return filas
 
 
@@ -253,13 +271,13 @@ def main():
     os.makedirs(DEST, exist_ok=True)
     tim, avh, G, fm = insumos()
     log(f'TiM: {tim.index.get_level_values(0).nunique()} economías; g: {len(G)} observaciones; φ_M: {len(fm)} países')
-    R, P, BI = [], [], []
+    R, P, BI, MI = [], [], [], []
     def procesar(T, y, t0):
         if y == 2000 or not R: log(f'  {y}: {len(T["x"])} filas; ramas = {sorted(str(r) for r in set(T["rama"]))}; economías = {len(set(T["pais"]))}; demanda final = {T["F"].shape[1]} columnas')
         r, p, sin = calcular_anio(T, y, tim, avh, G, fm)
         if sin: log(f'  {y}: ramas sin código TiM: {sorted(sin)}')
         phi, lam = calcular_anio.ultimo
-        BI.extend(bilateral(T, phi, lam, y))
+        BI.extend(bilateral(T, phi, lam, y)); MI.extend(getattr(bilateral, 'mineria', []))
         R.extend(r); P.extend(p)
         log(f'  {y}: {len(p)} economías calculadas en {time.time() - t0:.0f} s')
     # CSV ya descomprimidos (ICIO_CSVS=<carpeta>, busca también en subcarpetas), p. ej. la carpeta «OCDE Datos» de Pablo
@@ -290,6 +308,7 @@ def main():
     pd.DataFrame(R).to_csv(os.path.join(DEST, 'icio_ramas.csv.gz'), index=False, compression='gzip', float_format='%.6g')
     pd.DataFrame(P).to_csv(os.path.join(DEST, 'icio_paises.csv'), index=False, float_format='%.6g')
     pd.DataFrame(BI).to_csv(os.path.join(DEST, 'icio_bilateral.csv.gz'), index=False, compression='gzip', float_format='%.6g')
+    pd.DataFrame(MI).to_csv(os.path.join(DEST, 'icio_bilateral_mineria.csv.gz'), index=False, compression='gzip', float_format='%.6g')
     open(os.path.join(DEST, 'icio_registro.txt'), 'w').write('\n'.join(LOG) + '\n')
 
 

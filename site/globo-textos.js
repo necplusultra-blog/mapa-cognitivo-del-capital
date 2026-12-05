@@ -6,7 +6,7 @@ window.GLOBO_TEXTOS = {
   "saltar": "Ir al panel",
   "antetitulo": "Figura interactiva · Representación planetaria",
   "titulo": "El plustrabajo del mundo sobre la esfera",
-  "bajada": "Proletariado productivo, masa de plustrabajo, transferencias de valor, apropiación, rutas criminales y guerra en {n} economías, {desde}–{hasta}. Arrastre para girar el globo; pase el cursor o pinche un país para leerlo en el panel; pulse Recorrer para una visita guiada."
+  "bajada": "Proletariado productivo, masa de plustrabajo, transferencias de valor, la mina planetaria, apropiación, rutas criminales y guerra en {n} economías, {desde}–{hasta}. Arrastre para girar el globo; pase el cursor o pinche un país para leerlo en el panel; pulse Recorrer para una visita guiada."
  },
  "mandos": {
   "columnas": "Columnas",
@@ -18,10 +18,12 @@ window.GLOBO_TEXTOS = {
   "color_densidad": "Proletarios productivos por cada 100 habitantes",
   "color_minutos": "Minutos diarios de plustrabajo por habitante",
   "color_icio": "Transferencia de valor (precios de producción)",
+  "color_renta": "Renta de los recursos naturales (% del PIB)",
   "color_gasto": "Gasto militar (% del PIB)",
   "color_ninguno": "Sin color",
   "flujos": "Flujos de valor",
   "flujos_icio": "Transferencias de valor entre países (ICIO)",
+  "flujos_mineria": "La mina planetaria (minería y metales)",
   "flujos_ia": "Apropiación por las corporaciones de la IA",
   "flujos_cocaina": "Rutas de la cocaína",
   "flujos_oro": "Rutas del oro ilegal",
@@ -71,7 +73,10 @@ window.GLOBO_TEXTOS = {
   "leyenda_ia": "arco: ganancia de una corporación de la IA que se origina en las ventas a ese país, hacia su sede",
   "leyenda_cocaina": "arco: tramo de una ruta de la cocaína; grosor según el volumen que indica la fuente",
   "leyenda_oro": "arco: tramo de una ruta del oro ilegal o no declarado; grosor según las toneladas documentadas o el volumen que indica la fuente",
-  "leyenda_guerra": "rombo: país con al menos 25 muertes en combate en el año (UCDP); tamaño según las muertes"
+  "leyenda_guerra": "rombo: país con al menos 25 muertes en combate en el año (UCDP); tamaño según las muertes",
+  "renta": "renta de los recursos naturales (% del PIB)",
+  "horas_min": "horas trabajadas en la minería",
+  "leyenda_mina": "cuadrado: zona de extracción, según las horas trabajadas en la minería; arco: exportaciones mineras o de metales básicos, con el color de su grupo"
  },
  "criminal": {
   "titulo": "Rama criminal (2024, escenario bajo – alto)",
@@ -85,10 +90,10 @@ window.GLOBO_TEXTOS = {
  },
  "como": {
   "titulo": "¿Cómo se calcula?",
-  "texto": "<strong>Economías y cifras.</strong> Las 181 economías y todas sus cifras son las de la estimación central de la masa mundial de plustrabajo (sección «Masa mundial en horas» de la página principal y «Escala mundial» de la metodología): proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y neta de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor nuevos.</p>\n<p><strong>Ubicación dentro de cada país.</strong> Las estadísticas dan el número de proletarios productivos de cada país, no su lugar de trabajo. El total se divide en una parte agrícola y otra no agrícola: en los 42 países de WIOD, con la parte de la agricultura en los asalariados de sus ramas productivas, la misma base de la estimación central (en China la central no cuenta asalariados agrícolas); en los demás, con la parte de la agricultura en los asalariados de las ramas mercantiles según las encuestas de la OIT. La parte no agrícola se reparte entre las ciudades de más de 15 mil habitantes (hasta 120 por país) y la agrícola entre las localidades de 1.000 a 15.000 habitantes (hasta 150 por país), siempre según su población (GeoNames). Las localidades indican el poblamiento rural, no los campos de cultivo; las columnas agrupan los puntos en celdas hexagonales.</p>\n<p><strong>Por habitante.</strong> Población de las Penn World Table 11.0; 2024 y 2025 prolongan el crecimiento medio de 2018–2023. Doce economías pequeñas sin población en la PWT quedan sin cifras por habitante. Minutos diarios = masa de plustrabajo ÷ población ÷ 365 × 60.</p>\n<p><strong>Transferencias de valor entre países (ICIO).</strong> Con las tablas mundiales de insumo-producto de la OCDE (sección «Valores y precios»), para cada par de economías se calcula el comercio en los dos sentidos (sólo la parte capitalista de la rama que exporta) y las horas de trabajo directo e indirecto que contiene. Si un dólar de lo que el país B vende al país A contiene más horas que un dólar de lo que A vende a B, en el intercambio a igual valor A recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), con V la media del comercio en los dos sentidos. Se dibujan los 140 mayores traspasos del año (2000–2024). La suma por país no coincide exactamente con la transferencia por país de «Valores y precios», que compara el conjunto de sus exportaciones con el de sus importaciones.</p>\n<p><strong>Apropiación por las corporaciones de la IA.</strong> Ganancia operativa del último ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD (sección «Corporaciones de la IA»), repartida por región según los ingresos que cada una declara en su informe 10-K y, dentro de cada región, según el PIB de los países. Supone el mismo margen en todas las regiones. Las ventas registradas por lugar de facturación (Nvidia, Broadcom) atribuyen a Taiwán o Singapur ventas a ensambladores que trabajan para clientes de otros países. En horas: ganancia ÷ μ̄, la expresión monetaria media del tiempo de trabajo.</p>\n<p><strong>Rutas de la cocaína y del oro.</strong> Tramos esquemáticos documentados por UNODC (cocaína, según incautaciones de 2018–2021), Swissaid (oro africano, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA y Pardo-Herrera (2022). El grosor sigue las toneladas cuando la fuente las da; si no, sólo distingue volumen alto, bajo o flujo documentado.</p>\n<p><strong>Rama criminal.</strong> Escenarios bajo y alto de 2024 de la sección «Narco-capital y rama criminal»; los países productores son los que declaran las fuentes de cada línea.</p>\n<p><strong>Guerra y armas.</strong> Muertes en combate de UCDP y gasto militar y transferencias de armas de SIPRI, vía Banco Mundial (sección «Guerra y armas»). Un país aparece con rombo si tuvo al menos 25 muertes en combate en el año (en 2025, último dato: 2024)."
+  "texto": "<strong>Economías y cifras.</strong> Las 181 economías y todas sus cifras son las de la estimación central de la masa mundial de plustrabajo (sección «Masa mundial en horas» de la página principal y «Escala mundial» de la metodología): proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y neta de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor nuevos.</p>\n<p><strong>Ubicación dentro de cada país.</strong> Las estadísticas dan el número de proletarios productivos de cada país, no su lugar de trabajo. El total se divide en una parte agrícola y otra no agrícola: en los 42 países de WIOD, con la parte de la agricultura en los asalariados de sus ramas productivas, la misma base de la estimación central (en China la central no cuenta asalariados agrícolas); en los demás, con la parte de la agricultura en los asalariados de las ramas mercantiles según las encuestas de la OIT. La parte no agrícola se reparte entre las ciudades de más de 15 mil habitantes (hasta 120 por país) y la agrícola entre las localidades de 1.000 a 15.000 habitantes (hasta 150 por país), siempre según su población (GeoNames). Las localidades indican el poblamiento rural, no los campos de cultivo; las columnas agrupan los puntos en celdas hexagonales.</p>\n<p><strong>Por habitante.</strong> Población de las Penn World Table 11.0; 2024 y 2025 prolongan el crecimiento medio de 2018–2023. Doce economías pequeñas sin población en la PWT quedan sin cifras por habitante. Minutos diarios = masa de plustrabajo ÷ población ÷ 365 × 60.</p>\n<p><strong>Transferencias de valor entre países (ICIO).</strong> Con las tablas mundiales de insumo-producto de la OCDE (sección «Valores y precios»), para cada par de economías se calcula el comercio en los dos sentidos (sólo la parte capitalista de la rama que exporta) y las horas de trabajo directo e indirecto que contiene. Si un dólar de lo que el país B vende al país A contiene más horas que un dólar de lo que A vende a B, en el intercambio a igual valor A recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), con V la media del comercio en los dos sentidos. Se dibujan los 140 mayores traspasos del año (2000–2024). La suma por país no coincide exactamente con la transferencia por país de «Valores y precios», que compara el conjunto de sus exportaciones con el de sus importaciones.</p>\n<p><strong>La mina planetaria.</strong> Comercio de las ramas de la minería (carbón, petróleo y gas, minerales metálicos, otra minería) y de los metales básicos entre cada par de economías, con las tablas ICIO de la OCDE; se dibujan los 180 mayores flujos del año en dólares, y cada arco indica también las horas de trabajo directo e indirecto que contiene. Los cuadrados miden las horas trabajadas en la minería de cada economía de ICIO; el color «Renta de los recursos naturales», la estimación del Banco Mundial (hasta 2021). Sigue a Arboleda (2020).</p>\n<p><strong>Apropiación por las corporaciones de la IA.</strong> Ganancia operativa del último ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD (sección «Corporaciones de la IA»), repartida por región según los ingresos que cada una declara en su informe 10-K y, dentro de cada región, según el PIB de los países. Supone el mismo margen en todas las regiones. Las ventas registradas por lugar de facturación (Nvidia, Broadcom) atribuyen a Taiwán o Singapur ventas a ensambladores que trabajan para clientes de otros países. En horas: ganancia ÷ μ̄, la expresión monetaria media del tiempo de trabajo.</p>\n<p><strong>Rutas de la cocaína y del oro.</strong> Tramos esquemáticos documentados por UNODC (cocaína, según incautaciones de 2018–2021), Swissaid (oro africano, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA y Pardo-Herrera (2022). El grosor sigue las toneladas cuando la fuente las da; si no, sólo distingue volumen alto, bajo o flujo documentado.</p>\n<p><strong>Rama criminal.</strong> Escenarios bajo y alto de 2024 de la sección «Narco-capital y rama criminal»; los países productores son los que declaran las fuentes de cada línea.</p>\n<p><strong>Guerra y armas.</strong> Muertes en combate de UCDP y gasto militar y transferencias de armas de SIPRI, vía Banco Mundial (sección «Guerra y armas»). Un país aparece con rombo si tuvo al menos 25 muertes en combate en el año (en 2025, último dato: 2024)."
  },
  "fuentes": {
-  "texto": "Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP y SIPRI vía Banco Mundial; rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT)."
+  "texto": "Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial, renta de los recursos naturales; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP y SIPRI vía Banco Mundial; rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT)."
  },
  "flujos": {
   "icio_titulo": "Transferencias de valor entre países, {anio}",
@@ -108,7 +113,7 @@ window.GLOBO_TEXTOS = {
  },
  "guerra": {
   "titulo": "Guerra y armas",
-  "parrafo": "Los rombos marcan los países con conflictos armados activos (al menos 25 muertes en combate en el año, según UCDP). El color «Gasto militar» muestra qué parte del PIB destina cada Estado al ejército. La relación de la guerra y la industria de armas con el reparto del plusvalor y con las contratendencias se discute en la sección «Guerra y armas» de la página principal.",
+  "parrafo": "Los rombos marcan los países con conflictos armados activos (al menos 25 muertes en combate en el año, según UCDP); el color «Gasto militar», qué parte del PIB destina cada Estado al ejército. La industria de armas produce plusvalor como cualquier otra y, a través de los presupuestos militares, se apropia de una parte del plusvalor que los Estados captan de la masa mundial: de ahí la necesidad de un estado de guerra permanente. Véase la sección «Guerra y armas» de la página principal.",
   "gasto_mundial": "gasto militar mundial, {anio}",
   "gasto_horas": "de la masa mundial de plustrabajo ({horas} mil M h a μ̄)",
   "conflictos": "{n} países con muertes en combate en el año (último dato de UCDP)",
@@ -148,6 +153,11 @@ window.GLOBO_TEXTOS = {
     "texto": "Los arcos siguen el tiempo de trabajo que pasa de un país a otro cuando cambian mercancías a igual valor: de India hacia EE.UU., China y el Golfo; de China hacia EE.UU., Japón, Corea y Europa; de Vietnam, México y Marruecos hacia sus principales compradores. El color muestra qué parte de sus horas cede o recibe cada economía."
    },
    {
+    "clave": "mina",
+    "titulo": "La mina planetaria",
+    "texto": "Los flujos de extracción van de la periferia a los centros: petróleo y gas del Golfo, Rusia y Noruega; minerales metálicos de Australia, Brasil, Chile, Perú y la República Democrática del Congo hacia China, Japón, Corea y Europa. El color muestra la renta de los recursos naturales; los cuadrados, dónde se trabaja en la minería."
+   },
+   {
     "clave": "ia",
     "titulo": "La apropiación por las corporaciones de la IA",
     "texto": "Las corporaciones de la IA no producen el plusvalor que ganan: lo apropian a escala mundial. Los arcos llevan a sus sedes la parte de su ganancia que viene de las ventas en cada país."
@@ -165,7 +175,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "guerra",
     "titulo": "Guerra y armas",
-    "texto": "Los rombos marcan los conflictos armados activos; el color, el gasto militar como parte del PIB. El gasto militar mundial equivale a cerca del 8 % de la masa mundial de plustrabajo."
+    "texto": "Los rombos marcan los conflictos armados activos; el color, el gasto militar como parte del PIB. El gasto militar mundial equivale a cerca del 8 % de la masa mundial de plustrabajo: plusvalor apropiado por los Estados que pasa a la industria de armas."
    },
    {
     "clave": "tiempo",
@@ -173,5 +183,17 @@ window.GLOBO_TEXTOS = {
     "texto": "De 2000 a 2025, el proletariado productivo pasó de unos 970 a unos 1.440 millones de personas y la masa de plustrabajo creció cerca de 46 %. Observe cómo se desplaza hacia Asia."
    }
   ]
+ },
+ "mina": {
+  "titulo": "La mina planetaria, {anio}",
+  "parrafo": "Martín Arboleda (2020) llama «mina planetaria» al sistema de extracción del capitalismo tardío: zonas de extracción dispersas por el planeta, unidas por cadenas logísticas a los centros de procesamiento y acumulación. Los arcos muestran los mayores flujos de carbón, petróleo y gas, minerales metálicos, otra minería y metales básicos entre pares de países ({total} mil millones de dólares entre los países de la tabla); los cuadrados, las horas trabajadas en la minería; el color, la renta de los recursos naturales.",
+  "grupo_carbon": "carbón",
+  "grupo_petroleo_gas": "petróleo y gas",
+  "grupo_minerales_metalicos": "minerales metálicos",
+  "grupo_otra_mineria": "otra minería",
+  "grupo_servicios_mineros": "servicios mineros",
+  "grupo_metales_basicos": "metales básicos",
+  "zonas": "mayores zonas de extracción por horas trabajadas en la minería (personas ocupadas, base TiM)",
+  "nota": "Tablas ICIO de la OCDE (96 economías; las demás están agrupadas en regiones y no tienen flujos propios: Guinea, Ghana, Malí, Irak, Irán, Venezuela) y Banco Mundial (renta de los recursos naturales, hasta 2021). Las horas de la minería incluyen a los trabajadores por cuenta propia."
  }
 };

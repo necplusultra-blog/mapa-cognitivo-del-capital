@@ -160,3 +160,9 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .globo-guia button:disabled { opacity: .35; cursor: default; }
 .globo-guia #g-salir { margin-left: auto; }
 @media (max-width: 900px) { .globo-guia { width: calc(100% - 32px); bottom: 64px; } }
+/* la mina planetaria: zonas de extracción (horas trabajadas en la minería) */
+.marca-mina { position: relative; transform: translate(-50%, -50%); pointer-events: none; border: 1.5px solid #d0783f; background: rgba(208, 120, 63, .14); transition: opacity .25s; }
+.marca-mina::after { content: ''; position: absolute; inset: 40%; background: #d0783f; }
+.simbolo .min { height: 9px; width: 9px; border: 1.5px solid #d0783f; margin: 3px 3px 0; }
+.leyenda-grupos { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .7rem; color: var(--gris); margin: .2rem 0 .5rem; }
+.leyenda-grupos i { display: inline-block; width: 10px; height: 3px; vertical-align: middle; margin-right: 5px; }

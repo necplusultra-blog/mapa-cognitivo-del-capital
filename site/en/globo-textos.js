@@ -6,7 +6,7 @@ window.GLOBO_TEXTOS = {
   "saltar": "Skip to the panel",
   "antetitulo": "Interactive figure · Planetary representation",
   "titulo": "The world's surplus labour on the sphere",
-  "bajada": "Productive proletariat, mass of surplus labour, value transfers, appropriation, criminal routes and war in {n} economies, {desde}–{hasta}. Drag to turn the globe; hover over or click a country to read it in the panel; press Tour for a guided visit."
+  "bajada": "Productive proletariat, mass of surplus labour, value transfers, the planetary mine, appropriation, criminal routes and war in {n} economies, {desde}–{hasta}. Drag to turn the globe; hover over or click a country to read it in the panel; press Tour for a guided visit."
  },
  "mandos": {
   "columnas": "Columns",
@@ -18,10 +18,12 @@ window.GLOBO_TEXTOS = {
   "color_densidad": "Productive proletarians per 100 inhabitants",
   "color_minutos": "Daily minutes of surplus labour per inhabitant",
   "color_icio": "Value transfer (prices of production)",
+  "color_renta": "Natural resource rents (% of GDP)",
   "color_gasto": "Military expenditure (% of GDP)",
   "color_ninguno": "No colour",
   "flujos": "Value flows",
   "flujos_icio": "Value transfers between countries (ICIO)",
+  "flujos_mineria": "The planetary mine (mining and metals)",
   "flujos_ia": "Appropriation by AI corporations",
   "flujos_cocaina": "Cocaine routes",
   "flujos_oro": "Illegal gold routes",
@@ -71,7 +73,10 @@ window.GLOBO_TEXTOS = {
   "leyenda_ia": "arc: profit of an AI corporation originating in its sales to that country, towards its headquarters",
   "leyenda_cocaina": "arc: leg of a cocaine route; width according to the volume given by the source",
   "leyenda_oro": "arc: leg of an illegal or undeclared gold route; width according to the documented tonnes or the volume given by the source",
-  "leyenda_guerra": "diamond: country with at least 25 battle-related deaths in the year (UCDP); size according to deaths"
+  "leyenda_guerra": "diamond: country with at least 25 battle-related deaths in the year (UCDP); size according to deaths",
+  "renta": "natural resource rents (% of GDP)",
+  "horas_min": "hours worked in mining",
+  "leyenda_mina": "square: extraction zone, by hours worked in mining; arc: mining or basic-metals exports, coloured by group"
  },
  "criminal": {
   "titulo": "Criminal branch (2024, low – high scenario)",
@@ -85,10 +90,10 @@ window.GLOBO_TEXTOS = {
  },
  "como": {
   "titulo": "How is it calculated?",
-  "texto": "<strong>Economies and figures.</strong> The 181 economies and all their figures are those of the central estimate of the world mass of surplus labour («World mass in hours» on the home page and «World scale» in the methodology): productive proletarians, hours, rate of surplus value in hours and gross and net mass of surplus labour, 2000 to 2025. The globe makes no new value calculations.</p>\n<p><strong>Location within each country.</strong> Statistics give the number of productive proletarians in each country, not their place of work. The total is divided into an agricultural and a non-agricultural part: in the 42 WIOD countries, with the share of agriculture in the wage labourers of their productive industries, the same basis as the central estimate (in China the central estimate counts no agricultural wage labourers); elsewhere, with the share of agriculture in the wage labourers of market industries according to ILO surveys. The non-agricultural part is shared out among cities of more than 15,000 inhabitants (up to 120 per country) and the agricultural part among localities of 1,000 to 15,000 inhabitants (up to 150 per country), always by population (GeoNames). Localities indicate rural settlement, not cropland; the columns group the points into hexagonal cells.</p>\n<p><strong>Per inhabitant.</strong> Population from the Penn World Table 11.0; 2024 and 2025 extend the average growth of 2018–2023. Twelve small economies without population in the PWT have no per-inhabitant figures. Daily minutes = mass of surplus labour ÷ population ÷ 365 × 60.</p>\n<p><strong>Value transfers between countries (ICIO).</strong> With the OECD world input–output tables («Values and prices»), for each pair of economies the trade in both directions (only the capitalist part of the exporting industry) and the hours of direct and indirect labour it contains are computed. If a dollar of what country B sells to country A contains more hours than a dollar of what A sells to B, in exchange at equal value A receives labour time from B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), where V is the mean of trade in both directions. The 140 largest transfers of the year are drawn (2000–2024). The sum by country does not exactly match the transfer by country in «Values and prices», which compares all of a country's exports with all of its imports.</p>\n<p><strong>Appropriation by AI corporations.</strong> Operating profit for the latest fiscal year of Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom and AMD («AI corporations»), shared out by region according to the revenues each declares in its 10-K report and, within each region, according to countries' GDP. It assumes the same margin in all regions. Sales recorded by billing location (Nvidia, Broadcom) attribute to Taiwan or Singapore sales to assemblers working for customers in other countries. In hours: profit ÷ μ̄, the average monetary expression of labour time.</p>\n<p><strong>Cocaine and gold routes.</strong> Schematic legs documented by UNODC (cocaine, according to seizures in 2018–2021), Swissaid (African gold, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA and Pardo-Herrera (2022). Width follows tonnes where the source gives them; otherwise it only distinguishes high volume, low volume or documented flow.</p>\n<p><strong>Criminal branch.</strong> Low and high 2024 scenarios from «Narco-capital and the criminal branch»; producing countries are those declared by the sources of each line.</p>\n<p><strong>War and arms.</strong> Battle-related deaths from UCDP and military expenditure and arms transfers from SIPRI, via the World Bank («War and arms» section). A country appears with a diamond if it had at least 25 battle-related deaths in the year (in 2025, latest figure: 2024)."
+  "texto": "<strong>Economies and figures.</strong> The 181 economies and all their figures are those of the central estimate of the world mass of surplus labour («World mass in hours» on the home page and «World scale» in the methodology): productive proletarians, hours, rate of surplus value in hours and gross and net mass of surplus labour, 2000 to 2025. The globe makes no new value calculations.</p>\n<p><strong>Location within each country.</strong> Statistics give the number of productive proletarians in each country, not their place of work. The total is divided into an agricultural and a non-agricultural part: in the 42 WIOD countries, with the share of agriculture in the wage labourers of their productive industries, the same basis as the central estimate (in China the central estimate counts no agricultural wage labourers); elsewhere, with the share of agriculture in the wage labourers of market industries according to ILO surveys. The non-agricultural part is shared out among cities of more than 15,000 inhabitants (up to 120 per country) and the agricultural part among localities of 1,000 to 15,000 inhabitants (up to 150 per country), always by population (GeoNames). Localities indicate rural settlement, not cropland; the columns group the points into hexagonal cells.</p>\n<p><strong>Per inhabitant.</strong> Population from the Penn World Table 11.0; 2024 and 2025 extend the average growth of 2018–2023. Twelve small economies without population in the PWT have no per-inhabitant figures. Daily minutes = mass of surplus labour ÷ population ÷ 365 × 60.</p>\n<p><strong>Value transfers between countries (ICIO).</strong> With the OECD world input–output tables («Values and prices»), for each pair of economies the trade in both directions (only the capitalist part of the exporting industry) and the hours of direct and indirect labour it contains are computed. If a dollar of what country B sells to country A contains more hours than a dollar of what A sells to B, in exchange at equal value A receives labour time from B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), where V is the mean of trade in both directions. The 140 largest transfers of the year are drawn (2000–2024). The sum by country does not exactly match the transfer by country in «Values and prices», which compares all of a country's exports with all of its imports.</p>\n<p><strong>The planetary mine.</strong> Trade of the mining industries (coal, oil and gas, metal ores, other mining) and of basic metals between each pair of economies, from the OECD ICIO tables; the 180 largest flows of the year in dollars are drawn, and each arc also gives the hours of direct and indirect labour it contains. Squares measure hours worked in mining in each ICIO economy; the «Natural resource rents» colour, the World Bank estimate (to 2021). Follows Arboleda (2020).</p>\n<p><strong>Appropriation by AI corporations.</strong> Operating profit for the latest fiscal year of Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom and AMD («AI corporations»), shared out by region according to the revenues each declares in its 10-K report and, within each region, according to countries' GDP. It assumes the same margin in all regions. Sales recorded by billing location (Nvidia, Broadcom) attribute to Taiwan or Singapore sales to assemblers working for customers in other countries. In hours: profit ÷ μ̄, the average monetary expression of labour time.</p>\n<p><strong>Cocaine and gold routes.</strong> Schematic legs documented by UNODC (cocaine, according to seizures in 2018–2021), Swissaid (African gold, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA and Pardo-Herrera (2022). Width follows tonnes where the source gives them; otherwise it only distinguishes high volume, low volume or documented flow.</p>\n<p><strong>Criminal branch.</strong> Low and high 2024 scenarios from «Narco-capital and the criminal branch»; producing countries are those declared by the sources of each line.</p>\n<p><strong>War and arms.</strong> Battle-related deaths from UCDP and military expenditure and arms transfers from SIPRI, via the World Bank («War and arms» section). A country appears with a diamond if it had at least 25 battle-related deaths in the year (in 2025, latest figure: 2024)."
  },
  "fuentes": {
-  "texto": "Sources: the project's central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP and SIPRI via the World Bank; criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT)."
+  "texto": "Sources: the project's central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; World Bank, natural resource rents; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP and SIPRI via the World Bank; criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT)."
  },
  "flujos": {
   "icio_titulo": "Value transfers between countries, {anio}",
@@ -108,7 +113,7 @@ window.GLOBO_TEXTOS = {
  },
  "guerra": {
   "titulo": "War and arms",
-  "parrafo": "Diamonds mark countries with active armed conflicts (at least 25 battle-related deaths in the year, according to UCDP). The «Military expenditure» colour shows what share of GDP each state devotes to the military. The relation of war and the arms industry to the distribution of surplus value and to the countertendencies is discussed in the «War and arms» section of the home page.",
+  "parrafo": "Diamonds mark countries with active armed conflicts (at least 25 battle-related deaths in the year, according to UCDP); the «Military expenditure» colour, what share of GDP each state devotes to the military. The arms industry produces surplus value like any other and, through military budgets, appropriates part of the surplus value that states capture from the world mass: hence the necessity of a permanent state of war. See the «War and arms» section of the home page.",
   "gasto_mundial": "world military expenditure, {anio}",
   "gasto_horas": "of the world mass of surplus labour ({horas} bn h at μ̄)",
   "conflictos": "{n} countries with battle-related deaths in the year (latest UCDP figure)",
@@ -148,6 +153,11 @@ window.GLOBO_TEXTOS = {
     "texto": "The arcs follow the labour time that passes from one country to another when they exchange commodities at equal value: from India to the United States, China and the Gulf; from China to the United States, Japan, Korea and Europe; from Vietnam, Mexico and Morocco to their main buyers."
    },
    {
+    "clave": "mina",
+    "titulo": "The planetary mine",
+    "texto": "Flows of extraction run from the periphery to the centres: oil and gas from the Gulf, Russia and Norway; metal ores from Australia, Brazil, Chile, Peru and the DR Congo to China, Japan, Korea and Europe. The colour shows natural resource rents; the squares, where mining labour takes place."
+   },
+   {
     "clave": "ia",
     "titulo": "Appropriation by AI corporations",
     "texto": "AI corporations do not produce the surplus value they earn: they appropriate it on a world scale. The arcs carry to their headquarters the part of their profit that comes from sales in each country."
@@ -165,7 +175,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "guerra",
     "titulo": "War and arms",
-    "texto": "Diamonds mark active armed conflicts; colour, military expenditure as a share of GDP. World military expenditure is equivalent to about 8% of the world mass of surplus labour."
+    "texto": "Diamonds mark active armed conflicts; colour, military expenditure as a share of GDP. World military expenditure is equivalent to about 8% of the world mass of surplus labour: surplus value appropriated by states that passes to the arms industry."
    },
    {
     "clave": "tiempo",
@@ -173,5 +183,17 @@ window.GLOBO_TEXTOS = {
     "texto": "From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 46%. Watch it shift towards Asia."
    }
   ]
+ },
+ "mina": {
+  "titulo": "The planetary mine, {anio}",
+  "parrafo": "Martín Arboleda (2020) calls the extractive system of late capitalism the «planetary mine»: zones of extraction scattered across the planet, tied by logistical chains to the centres of processing and accumulation. The arcs show the largest flows of coal, oil and gas, metal ores, other mining and basic metals between pairs of countries (US${total} bn among the countries in the table); the squares, hours worked in mining; the colour, natural resource rents.",
+  "grupo_carbon": "coal",
+  "grupo_petroleo_gas": "oil and gas",
+  "grupo_minerales_metalicos": "metal ores",
+  "grupo_otra_mineria": "other mining",
+  "grupo_servicios_mineros": "mining services",
+  "grupo_metales_basicos": "basic metals",
+  "zonas": "largest extraction zones by hours worked in mining (persons employed, TiM basis)",
+  "nota": "OECD ICIO tables (96 economies; the rest are grouped in regions and have no flows of their own: Guinea, Ghana, Mali, Iraq, Iran, Venezuela) and World Bank (natural resource rents, to 2021). Mining hours include the self-employed."
  }
 };

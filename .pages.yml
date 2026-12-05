@@ -634,6 +634,9 @@ content:
           - name: color_icio
             label: "color icio"
             type: string
+          - name: color_renta
+            label: "color renta"
+            type: string
           - name: color_gasto
             label: "color gasto"
             type: string
@@ -645,6 +648,9 @@ content:
             type: string
           - name: flujos_icio
             label: "flujos icio"
+            type: string
+          - name: flujos_mineria
+            label: "flujos mineria"
             type: string
           - name: flujos_ia
             label: "flujos ia"
@@ -794,6 +800,15 @@ content:
           - name: leyenda_guerra
             label: "leyenda guerra"
             type: string
+          - name: renta
+            label: "renta"
+            type: string
+          - name: horas_min
+            label: "horas min"
+            type: string
+          - name: leyenda_mina
+            label: "leyenda mina"
+            type: text
       - name: criminal
         label: "Rama criminal"
         type: object
@@ -939,6 +954,40 @@ content:
               - name: texto
                 label: "Texto (Markdown)"
                 type: text
+      - name: mina
+        label: "La mina planetaria"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: grupo_carbon
+            label: "grupo carbon"
+            type: string
+          - name: grupo_petroleo_gas
+            label: "grupo petroleo gas"
+            type: string
+          - name: grupo_minerales_metalicos
+            label: "grupo minerales metalicos"
+            type: string
+          - name: grupo_otra_mineria
+            label: "grupo otra mineria"
+            type: string
+          - name: grupo_servicios_mineros
+            label: "grupo servicios mineros"
+            type: string
+          - name: grupo_metales_basicos
+            label: "grupo metales basicos"
+            type: string
+          - name: zonas
+            label: "zonas"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
 
   - name: globo_en
     label: "English: Globe tab (texts)"

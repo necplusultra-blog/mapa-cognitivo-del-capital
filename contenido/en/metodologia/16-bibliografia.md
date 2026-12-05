@@ -67,7 +67,10 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - SIPRI. *Military Expenditure Database* and *Arms Transfers Database*, via World Bank, *World Development Indicators* (MS.MIL.XPND.CD, MS.MIL.XPND.GD.ZS, MS.MIL.XPRT.KD, MS.MIL.MPRT.KD).
 - UCDP, Uppsala Conflict Data Program. Battle-related deaths, via World Bank (VC.BTL.DETH); Uppsala University (2026), 'UCDP: record number of conflicts between states', press release, 9 June 2026.
 
-**Gold and cocaine routes (Globe tab)**
+**The planetary mine and the gold and cocaine routes (Globe tab)**
+
+- Arboleda, M. (2020). *Planetary Mine: Territories of Extraction under Late Capitalism*. London: Verso.
+- World Bank. *World Development Indicators*: total natural resource rents and mineral, oil, gas and coal rents (% of GDP; NY.GDP.TOTL.RT.ZS, NY.GDP.MINR.RT.ZS, NY.GDP.PETR.RT.ZS, NY.GDP.NGAS.RT.ZS, NY.GDP.COAL.RT.ZS).
 
 - UNODC (2023). *Global Report on Cocaine 2023: Local dynamics, global challenges*. Vienna: UNODC.
 - UNODC (2023). *World Drug Report 2023*, annex 7.2.4: Main cocaine trafficking flows as described by reported seizures, 2018–2021. Vienna: UNODC.

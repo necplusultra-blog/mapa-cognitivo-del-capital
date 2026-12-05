@@ -16,6 +16,8 @@
   var B = document.body, BASE = B.getAttribute('data-base') || '', LANG = B.getAttribute('data-lang') || 'es';
   var C = { ocre: '#d6c39a', agua: '#8cc0bd', cede: '#e2673f', recibe: '#7ea6d8', crimen: '#ff4d5e', tinta: '#e8e4d8', gris: '#9b978b',
     ia: '#b49cf0', coca: '#f2efe6', oro: '#e8b84a', guerra: '#ff8a3d' };
+  // la mina planetaria: un color por grupo de la minería (ICIO)
+  var CMIN = { carbon: '#9a9a9a', petroleo_gas: '#3fa39b', minerales_metalicos: '#d0783f', otra_mineria: '#c9b48c', metales_basicos: '#9fb6d0' };
 
   function T(k, vars) {
     var v = k.split('.').reduce(function (o, p) { return o && o[p]; }, TX);
@@ -45,11 +47,12 @@
     if (k === 'minutos') { var m = P.plus[j], q = P.pob[j]; return m != null && q ? m * 1e3 / q / 365 * 60 : null; }
     if (k === 'icio' || k === 'comercio') { var f = flujoPais(k, P.iso, anio); return f ? f[1] : null; }
     if (k === 'gasto') return serieCercana(P.gasto_pct, j);
+    if (k === 'renta') return serieCercana(P.renta, j, 5);
     if (k === 'muertes') return serieCercana(P.muertes, j);
     var a = P[k]; return a ? a[j] : null;
   }
   // último valor disponible hasta el año (las series de guerra terminan antes que la estimación central)
-  function serieCercana(a, j) { if (!a) return null; for (var k = j; k >= Math.max(0, j - 2); k--) if (a[k] != null) return a[k]; return null; }
+  function serieCercana(a, j, atras) { if (!a) return null; for (var k = j; k >= Math.max(0, j - (atras || 2)); k--) if (a[k] != null) return a[k]; return null; }
   function anioFlujo(fuente, anio) {
     var F = D.flujos[fuente]; if (!F) return null;
     var a = F.anios.filter(function (y) { return y <= anio; });
@@ -83,6 +86,8 @@
     var div = d3.interpolateRgbBasis([C.cede, '#5b3a33', '#252b35', '#33465e', C.recibe]);
     ESC.icio = { f: d3.scaleDiverging(div).domain([-50, 0, 50]).clamp(true), d: [-50, 50], dec: 0, div: true };
     var rampaG = d3.interpolateRgbBasis(['#1f1b1a', '#4a2a22', '#8a3d26', '#e2673f', '#ffd2a8']);
+    var rampaR = d3.interpolateRgbBasis(['#1c1a17', '#3d2a1c', '#7a4524', '#d0783f', '#f3c99a']);
+    ESC.renta = { f: d3.scaleSequential(rampaR).domain([0, 30]).clamp(true), d: [0, 30], dec: 0, suf: ' %' };
     ESC.gasto = { f: d3.scaleSequential(rampaG).domain([0, 6]).clamp(true), d: [0, 6], dec: 0, suf: ' %' };
   }
   function colorPais(iso) {
@@ -149,6 +154,14 @@
       });
       if (S.sel) A = A.filter(function (a) { return a.de === S.sel; });
       A = A.filter(function (a) { return a.de !== 'USA'; }).slice(0, S.sel ? 20 : 150);   // el origen estadounidense se lee en el panel
+    } else if (m === 'mineria' && D.flujos.mineria) {
+      var Fm = D.flujos.mineria, ya = Fm.anios.filter(function (y) { return y <= S.anio; }), y0 = ya.length ? ya[ya.length - 1] : Fm.anios[0];
+      (Fm.flujos[String(y0)] || []).forEach(function (f) {
+        var P = D.paises[f[0]], Q = D.paises[f[1]]; if (!P || !Q || !P.centro || !Q.centro) return;
+        A.push({ modo: 'mineria', startLat: P.centro[0], startLng: P.centro[1], endLat: Q.centro[0], endLng: Q.centro[1], v: f[3], h: f[4], grupo: f[2], de: f[0], a: f[1] });
+      });
+      if (S.sel) A = A.filter(function (a) { return a.de === S.sel || a.a === S.sel; });
+      A = A.slice(0, S.sel ? 60 : 180);
     } else if ((m === 'cocaina' || m === 'oro') && D.rutas) {
       (D.rutas[m] || []).forEach(function (r) {
         var v = r.toneladas || (r.volumen === 'alto' ? 30 : r.volumen === 'documentado' ? 15 : 6);
@@ -161,6 +174,7 @@
   }
   function colorArco(d) {
     if (d.modo === 'ia') return ['rgba(180, 156, 240, .15)', 'rgba(180, 156, 240, .95)'];
+    if (d.modo === 'mineria') { var c = d3.color(CMIN[d.grupo] || C.ocre); var c0 = c.copy({ opacity: 0.25 }), c1 = c.copy({ opacity: 0.95 }); return [c0.formatRgb(), c1.formatRgb()]; }
     if (d.modo === 'cocaina') return ['rgba(242, 239, 230, .35)', 'rgba(242, 239, 230, .95)'];
     if (d.modo === 'oro') return ['rgba(232, 184, 74, .4)', 'rgba(232, 184, 74, 1)'];
     return ['rgba(226, 103, 63, .85)', 'rgba(126, 166, 216, .85)'];
@@ -168,6 +182,7 @@
   function etiquetaArco(d) {
     var h;
     if (d.modo === 'icio') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + '<br><span class="n">' + fmt(d.v, 2) + ' ' + T('panel.mil_millones_h') + '</span>';
+    else if (d.modo === 'mineria') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + ' · ' + esc(T('mina.grupo_' + d.grupo)) + '<br><span class="n">' + fmt(d.v, 2) + ' ' + T('panel.mil_millones_usd') + ' · ' + fmt(d.h, 0) + ' M h</span>';
     else if (d.modo === 'ia') h = esc(nom(d.de)) + ' → ' + esc(d.a) + '<br><span class="n">' + fmt(d.v, 2) + ' ' + T('panel.mil_millones_usd') + (d.h != null ? ' · ' + fmt(d.h, 2) + ' ' + T('panel.mil_millones_h') : '') + '</span>';
     else { var r = d.r; h = esc(LANG === 'es' ? r.de_es : r.de_en) + ' → ' + esc(LANG === 'es' ? r.a_es : r.a_en) + '<br><span class="n">' + (r.toneladas ? fmt(r.toneladas, 1) + ' t' : esc(T('rutas.volumen_' + r.volumen))) + '</span><br><span class="k">' + esc(r.fuente) + '</span>'; }
     return '<div class="globo-tip" style="position:static">' + h + '</div>';
@@ -195,6 +210,17 @@
     });
     return R;
   }
+  function zonasExtraccion() {
+    if (S.flujos !== 'mineria') return [];
+    var j = i(S.anio), R = [], mx = 0;
+    Object.keys(D.paises).forEach(function (iso) { var v = serieCercana(D.paises[iso].horas_min, j, 3); if (v && v > mx) mx = v; });
+    Object.keys(D.paises).forEach(function (iso) {
+      var P = D.paises[iso], v = serieCercana(P.horas_min, j, 3);
+      if (!v || !P.centro) return;
+      R.push({ lat: P.centro[0], lng: P.centro[1], tipo: 'mina', iso: iso, px: 5 + 30 * Math.sqrt(v / (mx || 1)), v: v });
+    });
+    return R;
+  }
   function sedesIA() {
     if (S.flujos !== 'ia' || !D.ia) return [];
     return D.ia.empresas.filter(function (e) { return e.lat != null; }).map(function (e) { return { lat: e.lat, lng: e.lng, tipo: 'sede', nombre: e.empresa }; });
@@ -214,7 +240,7 @@
      .polygonAltitude(function (f) { return f.properties.iso === S.sel ? 0.012 : f.properties.iso === S.hover ? 0.009 : 0.004; })
      .polygonStrokeColor(function (f) { return f.properties.iso === S.sel ? C.ocre : 'rgba(232, 228, 216, .16)'; });
     G.arcsData(arcos());
-    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA()));
+    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion()));
     setTimeout(leyenda, 60);
     if (todo !== false) { panel(); chispa(); }
   }
@@ -234,7 +260,7 @@
       .hexTopColor(function (d) { return colHex(d.sumWeight * escalaHex); })
       .hexSideColor(function (d) { var c = d3.color(colHex(d.sumWeight * escalaHex)).darker(1.1); c.opacity = 0.92; return c.formatRgb(); })
       .arcColor(colorArco)
-      .arcStroke(function (d) { return d.modo === 'cocaina' || d.modo === 'oro' ? 0.25 + 1.1 * Math.sqrt(d.s) : 0.08 + 0.95 * Math.sqrt(d.s); })
+      .arcStroke(function (d) { return d.modo === 'cocaina' || d.modo === 'oro' ? 0.25 + 1.1 * Math.sqrt(d.s) : d.modo === 'mineria' ? 0.1 + 1.2 * Math.sqrt(d.s) : 0.08 + 0.95 * Math.sqrt(d.s); })
       .arcAltitudeAutoScale(0.26).arcDashLength(0.28).arcDashGap(0.72).arcDashInitialGap(function () { return Math.random(); })
       .arcDashAnimateTime(function (d) { return 2600 + 1800 * (1 - d.s); }).arcsTransitionDuration(0)
       .arcLabel(etiquetaArco)
@@ -243,6 +269,9 @@
         if (d.tipo === 'guerra') {
           e.className = 'marca-guerra'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
           e.title = nom(d.iso) + ': ' + fmt(d.v, 0); return e;
+        }
+        if (d.tipo === 'mina') {
+          e.className = 'marca-mina'; e.style.width = e.style.height = d.px.toFixed(0) + 'px'; return e;
         }
         if (d.tipo === 'sede') {
           e.className = 'marca-sede'; e.textContent = d.nombre; return e;
@@ -320,6 +349,11 @@
     h += fila(T('panel.e'), fmt(P.e[j], 2));
     var dn = val(P, 'densidad', S.anio); if (dn != null) h += fila(T('panel.densidad'), fmt(dn, 1));
     var fi = flujoPais('icio', iso, S.anio); if (fi) h += fila(T('panel.transferencia_icio'), (fi[1] > 0 ? '+' : '') + fmt(fi[1], 1) + ' %');
+    if (S.flujos === 'mineria' || S.color === 'renta') {
+      var rn = serieCercana(P.renta, j, 5), hm = serieCercana(P.horas_min, j, 3);
+      if (rn != null) h += fila(T('panel.renta'), fmt(rn, 1) + ' %');
+      if (hm != null) h += fila(T('panel.horas_min'), fmt(hm, 0) + ' M h');
+    }
     if (S.guerra || S.color === 'gasto') {
       var g = serieCercana(P.gasto_pct, j), m = serieCercana(P.muertes, j);
       if (g != null) h += fila(T('panel.gasto'), fmt(g, 1) + ' %');
@@ -358,8 +392,8 @@
     }
     var h = '<button class="plegar" id="plegar" aria-expanded="false">' + esc(LANG === 'es' ? 'Capas' : 'Layers') + '</button><fieldset>';
     h += selector('columnas', ['obreros', 'plus', 'plus_neto']);
-    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'gasto', 'ninguno']);
-    h += selector('flujos', ['icio', 'ia', 'cocaina', 'oro', 'ninguno']);
+    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'ninguno']);
+    h += selector('flujos', ['icio', 'mineria', 'ia', 'cocaina', 'oro', 'ninguno']);
     h += '<label class="chk"><input type="checkbox" id="chk-crimen"' + (S.criminal ? ' checked' : '') + '> <i class="marca-crimen"></i><span>' + esc(T('mandos.criminal')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-guerra"' + (S.guerra ? ' checked' : '') + '> <i class="marca-guerra-mini"></i><span>' + esc(T('mandos.guerra')) + '</span></label>';
     h += '<button class="btn-recorrer" id="btn-recorrer">' + esc(T('mandos.recorrer')) + '</button>';
@@ -475,6 +509,26 @@
           '<span class="barra-r"><span style="width:' + (f[2] / mx * 100).toFixed(1) + '%;background:' + C.recibe + '"></span></span></li>';
       });
       h += '</ol><p class="fuente">' + esc(T('panel.mil_millones_h')) + '</p>';
+    } else if (m === 'mineria' && D.flujos.mineria) {
+      var Fm = D.flujos.mineria, ya = Fm.anios.filter(function (y) { return y <= S.anio; }), y0 = ya.length ? ya[ya.length - 1] : Fm.anios[0];
+      var Lm = (Fm.flujos[String(y0)] || []).slice();
+      if (S.sel) Lm = Lm.filter(function (f) { return f[0] === S.sel || f[1] === S.sel; });
+      var tg = Fm.total[String(y0)] || {}, ttot = d3.sum(Object.keys(tg), function (k) { return tg[k]; });
+      h += '<h3>' + esc(T('mina.titulo', { anio: y0 })) + '</h3><p class="muted">' + T('mina.parrafo', { total: fmt(ttot, 0) }) + '</p>';
+      h += '<div class="leyenda-grupos">' + Object.keys(CMIN).map(function (k) { return '<span><i style="background:' + CMIN[k] + '"></i>' + esc(T('mina.grupo_' + k)) + (tg[k] != null ? ' · ' + fmt(tg[k], 0) : '') + '</span>'; }).join('') + '</div>';
+      h += '<ol class="ranking">';
+      var mxm = Lm.length ? Lm[0][3] : 1;
+      Lm.slice(0, 10).forEach(function (f, k) {
+        h += '<li data-iso="' + f[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(f[0])) + ' → ' + esc(nom(f[1])) + '</span><span class="val">' + fmt(f[3], 1) + '</span>' +
+          '<span class="barra-r"><span style="width:' + (f[3] / mxm * 100).toFixed(1) + '%;background:' + (CMIN[f[2]] || C.ocre) + '"></span></span></li>';
+      });
+      h += '</ol><p class="fuente">' + esc(T('panel.mil_millones_usd')) + '</p>';
+      var j2 = i(S.anio), Z = [];
+      Object.keys(D.paises).forEach(function (iso) { var v = serieCercana(D.paises[iso].horas_min, j2, 3); if (v) Z.push([iso, v]); });
+      Z.sort(function (a, b) { return b[1] - a[1]; });
+      h += '<p class="fuente">' + esc(T('mina.zonas')) + '</p><ol class="ranking">';
+      Z.slice(0, 8).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + '</span><span class="val">' + fmt(x[1], 0) + ' M h</span><span class="barra-r"><span style="width:' + (x[1] / Z[0][1] * 100).toFixed(1) + '%;background:#d0783f"></span></span></li>'; });
+      h += '</ol><p class="fuente">' + T('mina.nota') + '</p>';
     } else if (m === 'ia' && D.ia) {
       h += '<h3>' + esc(T('flujos.ia_titulo')) + '</h3><p class="muted">' + T('flujos.ia_parrafo', { mu: fmt(D.ia.mu_mundial, 1) }) + '</p><ol class="ranking">';
       var E = D.ia.empresas.slice().sort(function (a, b) { return b.ganancia_musd - a.ganancia_musd; }), mx2 = E.length ? E[0].ganancia_musd : 1;
@@ -580,6 +634,7 @@
     } else if (S.flujos !== 'ninguno') {
       h += '<div class="simbolo"><i class="arc arc-' + S.flujos + '"></i><span>' + esc(T('panel.leyenda_' + S.flujos)) + '</span></div>';
     }
+    if (S.flujos === 'mineria') h += '<div class="simbolo"><i class="min"></i><span>' + esc(T('panel.leyenda_mina')) + '</span></div>';
     if (S.guerra) h += '<div class="simbolo"><i class="gue"></i><span>' + esc(T('panel.leyenda_guerra')) + '</span></div>';
     if (S.criminal) h += '<div class="simbolo"><i class="ani"></i><span>' + esc(T('panel.leyenda_criminal')) + '</span></div>';
     el.innerHTML = h;
@@ -593,6 +648,7 @@
     plusvalor:   { vista: { lat: 28, lng: 20, altitude: 2.5 }, columnas: 'plus', color: 'e', flujos: 'ninguno', criminal: false, guerra: false },
     minutos:     { vista: { lat: 10, lng: 10, altitude: 2.6 }, columnas: 'plus', color: 'minutos', flujos: 'ninguno', criminal: false, guerra: false },
     transferencia: { vista: { lat: 35, lng: 40, altitude: 2.4 }, columnas: 'obreros', color: 'icio', flujos: 'icio', criminal: false, guerra: false },
+    mina:        { vista: { lat: 8, lng: 75, altitude: 2.75 }, columnas: 'obreros', color: 'renta', flujos: 'mineria', criminal: false, guerra: false },
     ia:          { vista: { lat: 35, lng: -60, altitude: 2.5 }, columnas: 'obreros', color: 'ninguno', flujos: 'ia', criminal: false, guerra: false },
     cocaina:     { vista: { lat: 10, lng: -45, altitude: 2.3 }, columnas: 'obreros', color: 'ninguno', flujos: 'cocaina', criminal: true, guerra: false },
     oro:         { vista: { lat: 12, lng: 25, altitude: 2.2 }, columnas: 'obreros', color: 'ninguno', flujos: 'oro', criminal: true, guerra: false },

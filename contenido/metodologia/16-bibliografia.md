@@ -67,7 +67,10 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - SIPRI. *Military Expenditure Database* y *Arms Transfers Database*, vía Banco Mundial, *World Development Indicators* (MS.MIL.XPND.CD, MS.MIL.XPND.GD.ZS, MS.MIL.XPRT.KD, MS.MIL.MPRT.KD).
 - UCDP, Uppsala Conflict Data Program. Muertes relacionadas con combates, vía Banco Mundial (VC.BTL.DETH); Universidad de Uppsala (2026), «UCDP: record number of conflicts between states», comunicado del 9 de junio de 2026.
 
-**Rutas del oro y de la cocaína (pestaña Globo)**
+**La mina planetaria y las rutas del oro y de la cocaína (pestaña Globo)**
+
+- Arboleda, M. (2020). *Planetary Mine: Territories of Extraction under Late Capitalism*. Londres: Verso.
+- Banco Mundial. *World Development Indicators*: renta total de los recursos naturales y renta de los minerales, el petróleo, el gas y el carbón (% del PIB; NY.GDP.TOTL.RT.ZS, NY.GDP.MINR.RT.ZS, NY.GDP.PETR.RT.ZS, NY.GDP.NGAS.RT.ZS, NY.GDP.COAL.RT.ZS).
 
 - UNODC (2023). *Global Report on Cocaine 2023: Local dynamics, global challenges*. Viena: UNODC.
 - UNODC (2023). *World Drug Report 2023*, anexo 7.2.4: Main cocaine trafficking flows as described by reported seizures, 2018–2021. Viena: UNODC.
