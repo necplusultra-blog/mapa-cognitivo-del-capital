@@ -24,6 +24,7 @@ Versión en inglés británico (*Cognitive Map of Capital*): https://necplusultr
 - **Quiebres endógenos** por especificación: tendencias lineales por tramos con selección por BIC, más un análisis de sensibilidad (tramo mínimo de 6, 8 o 10 años; criterio BIC o LWZ). Ningún corte se fija de antemano.
 - **Estimación trimestral** de la tasa corporativa: ganancias trimestrales sobre capital interpolado. Los trimestres con capital extrapolado se marcan como provisionales.
 - **Mundo**: núcleo reducido con la Penn World Table 11.0 (tasa bruta, neta y tasa interna de retorno), ponderada por capital o PIB, con y sin China.
+- **Globo** (pestaña `globo.html`, `sismografo/globo.py`): representación planetaria, en una esfera giratoria (globe.gl, three.js), del proletariado productivo, la masa de plustrabajo, la tasa de plusvalor y las transferencias de valor de las 181 economías de la estimación central, 2000–2025, con los países productores de la rama criminal. No hace cálculos nuevos: reúne los resultados ya publicados.
 
 Los resultados muestran la manifestación fenoménica de determinaciones categoriales; no las demuestran.
 

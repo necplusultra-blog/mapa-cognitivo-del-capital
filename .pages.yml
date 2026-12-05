@@ -575,6 +575,240 @@ content:
     format: yaml
     fields: *campos_mapa
 
+  - name: globo
+    label: Pestaña Globo (textos)
+    type: file
+    path: contenido/globo.yml
+    format: yaml
+    fields: &campos_globo
+      - name: cabecera
+        label: "Cabecera"
+        type: object
+        fields:
+          - name: titulo_pestana
+            label: "titulo pestana"
+            type: string
+          - name: descripcion
+            label: "descripcion"
+            type: text
+          - name: saltar
+            label: "saltar"
+            type: string
+          - name: antetitulo
+            label: "antetitulo"
+            type: string
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: bajada
+            label: "bajada"
+            type: text
+      - name: mandos
+        label: "Mandos (selectores y botones)"
+        type: object
+        fields:
+          - name: columnas
+            label: "columnas"
+            type: string
+          - name: columnas_obreros
+            label: "columnas obreros"
+            type: string
+          - name: columnas_plus
+            label: "columnas plus"
+            type: string
+          - name: columnas_plus_neto
+            label: "columnas plus neto"
+            type: string
+          - name: color
+            label: "color"
+            type: string
+          - name: color_e
+            label: "color e"
+            type: string
+          - name: color_densidad
+            label: "color densidad"
+            type: string
+          - name: color_minutos
+            label: "color minutos"
+            type: string
+          - name: color_icio
+            label: "color icio"
+            type: string
+          - name: color_ninguno
+            label: "color ninguno"
+            type: string
+          - name: flujos
+            label: "flujos"
+            type: string
+          - name: flujos_icio
+            label: "flujos icio"
+            type: string
+          - name: flujos_comercio
+            label: "flujos comercio"
+            type: string
+          - name: flujos_ninguno
+            label: "flujos ninguno"
+            type: string
+          - name: criminal
+            label: "criminal"
+            type: string
+          - name: girar
+            label: "girar"
+            type: string
+          - name: reproducir
+            label: "reproducir"
+            type: string
+          - name: pausar
+            label: "pausar"
+            type: string
+          - name: anio
+            label: "anio"
+            type: string
+          - name: encuadre
+            label: "encuadre"
+            type: string
+      - name: panel
+        label: "Panel lateral"
+        type: object
+        fields:
+          - name: antetitulo_mundo
+            label: "antetitulo mundo"
+            type: string
+          - name: antetitulo_pais
+            label: "antetitulo pais"
+            type: string
+          - name: obreros
+            label: "obreros"
+            type: string
+          - name: plus
+            label: "plus"
+            type: string
+          - name: plus_neto
+            label: "plus neto"
+            type: string
+          - name: e
+            label: "e"
+            type: string
+          - name: minutos
+            label: "minutos"
+            type: string
+          - name: densidad
+            label: "densidad"
+            type: string
+          - name: parte
+            label: "parte"
+            type: string
+          - name: transferencia_icio
+            label: "transferencia icio"
+            type: string
+          - name: transferencia_comercio
+            label: "transferencia comercio"
+            type: string
+          - name: millones
+            label: "millones"
+            type: string
+          - name: mil_millones_h
+            label: "mil millones h"
+            type: string
+          - name: sin_dato
+            label: "sin dato"
+            type: string
+          - name: medicion_ramas
+            label: "medicion ramas"
+            type: string
+          - name: medicion_ampliada
+            label: "medicion ampliada"
+            type: string
+          - name: medicion_agregada
+            label: "medicion agregada"
+            type: string
+          - name: cede
+            label: "cede"
+            type: string
+          - name: recibe
+            label: "recibe"
+            type: string
+          - name: volver_mundo
+            label: "volver mundo"
+            type: string
+          - name: serie
+            label: "serie"
+            type: string
+          - name: mayores
+            label: "mayores"
+            type: string
+          - name: leyenda
+            label: "leyenda"
+            type: string
+          - name: leyenda_columna
+            label: "leyenda columna"
+            type: string
+          - name: leyenda_flujo
+            label: "leyenda flujo"
+            type: text
+          - name: leyenda_criminal
+            label: "leyenda criminal"
+            type: string
+          - name: flujos_anio
+            label: "flujos anio"
+            type: string
+          - name: ayuda
+            label: "ayuda"
+            type: text
+          - name: nota_datos
+            label: "nota datos"
+            type: string
+      - name: criminal
+        label: "Rama criminal"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: sin_lugar
+            label: "sin lugar"
+            type: string
+          - name: total
+            label: "total"
+            type: text
+      - name: lectura
+        label: "Cómo leer el globo"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+      - name: como
+        label: "¿Cómo se calcula?"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: texto
+            label: "texto"
+            type: text
+      - name: fuentes
+        label: "Fuentes"
+        type: object
+        fields:
+          - name: texto
+            label: "texto"
+            type: text
+
+  - name: globo_en
+    label: "English: Globe tab (texts)"
+    type: file
+    path: contenido/en/globo.yml
+    format: yaml
+    fields: *campos_globo
+
   - name: guia
     label: Guía de edición
     type: file

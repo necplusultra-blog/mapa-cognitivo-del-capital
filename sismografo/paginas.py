@@ -120,9 +120,9 @@ def _version():
 # con nombres de archivo en inglés. Los enlaces internos de los textos traducidos pueden escribirse con los nombres en
 # español: se reescriben al construir.
 NOMBRES = {'es': {'inicio': 'index.html', 'lectura': 'lectura.html', 'metodologia': 'metodologia.html', 'glosario': 'glosario.html', 'mapa': 'mapa.html',
-                  'descargas': os.path.join('descargas', 'index.html')},
+                  'globo': 'globo.html', 'descargas': os.path.join('descargas', 'index.html')},
            'en': {'inicio': 'index.html', 'lectura': 'reading.html', 'metodologia': 'methodology.html', 'glosario': 'glossary.html', 'mapa': 'map.html',
-                  'descargas': 'downloads.html'}}
+                  'globo': 'globe.html', 'descargas': 'downloads.html'}}
 
 
 def _enlaces_en(h):
@@ -130,6 +130,7 @@ def _enlaces_en(h):
     h = re.sub(r'href="(\./)?metodologia\.html', 'href="methodology.html', h)
     h = re.sub(r'href="(\./)?glosario\.html', 'href="glossary.html', h)
     h = re.sub(r'href="(\./)?mapa\.html', 'href="map.html', h)
+    h = re.sub(r'href="(\./)?globo\.html', 'href="globe.html', h)
     h = re.sub(r'href="(\./)?descargas/"', 'href="downloads.html"', h)   # la página de descargas tiene versión inglesa
     h = re.sub(r'href="(\./)?descargas/', 'href="../descargas/', h)       # los archivos CSV son los mismos
     return h
@@ -168,6 +169,7 @@ def construir(dir_site=None):
             os.makedirs(os.path.dirname(fn_s), exist_ok=True)
             open(fn_s, 'w', encoding='utf-8').write(salida)
         _mapa(lang, base_c, base_p, destino, version)
+        _mapa(lang, base_c, base_p, destino, version, pagina='globo')
 
 
 # ---------------------------------------------------------------- página de descargas
@@ -215,22 +217,23 @@ def _convertir(x, clave=''):
     return _md_linea(x) if clave in MD_MAPA else str(x)
 
 
-def textos_mapa(lang='es'):
-    fn = os.path.join(RAIZ, 'contenido', 'mapa.yml') if lang == 'es' else os.path.join(RAIZ, 'contenido', 'en', 'mapa.yml')
+def textos_mapa(lang='es', pagina='mapa'):
+    fn = os.path.join(RAIZ, 'contenido', f'{pagina}.yml') if lang == 'es' else os.path.join(RAIZ, 'contenido', 'en', f'{pagina}.yml')
     if not os.path.exists(fn): return {}
     return yaml.safe_load(open(fn, encoding='utf-8')) or {}
 
 
-def _mapa(lang, base_c, base_p, destino, version):
-    """site/mapa-textos.js y mapa.html (en/map.html) a partir de contenido/mapa.yml y plantillas/mapa.html."""
+def _mapa(lang, base_c, base_p, destino, version, pagina='mapa'):
+    """site/<pagina>-textos.js y <pagina>.html a partir de contenido/<pagina>.yml y plantillas/<pagina>.html.
+    Sirve para la pestaña Mapa (mapa.yml → MAPA_TEXTOS) y para la pestaña Globo (globo.yml → GLOBO_TEXTOS)."""
     import json
-    crudo = textos_mapa(lang)
+    crudo = textos_mapa(lang, pagina)
     tx = _convertir(crudo)
     os.makedirs(destino, exist_ok=True)
-    with open(os.path.join(destino, 'mapa-textos.js'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(destino, f'{pagina}-textos.js'), 'w', encoding='utf-8') as f:
         f.write('/* Generado por sismografo/paginas.py a partir de contenido/' + ('' if lang == 'es' else 'en/')
-                + 'mapa.yml: no editar aquí. */\nwindow.MAPA_TEXTOS = ' + json.dumps(tx, ensure_ascii=False, indent=1) + ';\n')
-    fn_p = os.path.join(base_p, 'mapa.html')
+                + f'{pagina}.yml: no editar aquí. */\nwindow.{pagina.upper()}_TEXTOS = ' + json.dumps(tx, ensure_ascii=False, indent=1) + ';\n')
+    fn_p = os.path.join(base_p, f'{pagina}.html')
     if not os.path.exists(fn_p): return
     cab = crudo.get('cabecera') or {}
 
@@ -241,7 +244,8 @@ def _mapa(lang, base_c, base_p, destino, version):
         return _md_linea(v) if k == 'titulo' else html.escape(str(v), quote=True)
     salida = open(fn_p, encoding='utf-8').read().replace('{{version}}', version)
     salida = re.sub(r'\{\{cabecera\.(\w+)\}\}', campo, salida)
-    open(os.path.join(destino, NOMBRES[lang]['mapa']), 'w', encoding='utf-8').write(salida)
+    if lang == 'en': salida = _enlaces_en(salida)
+    open(os.path.join(destino, NOMBRES[lang][pagina]), 'w', encoding='utf-8').write(salida)
 
 
 if __name__ == '__main__':

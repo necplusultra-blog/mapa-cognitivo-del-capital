@@ -8,4 +8,6 @@ Se pueden copiar, redistribuir y adaptar con cualquier fin, con la condición de
 
 Los datos originales pertenecen a sus fuentes (BEA, Reserva Federal, BLS, Penn World Table) y se rigen por sus propios términos. La Penn World Table se distribuye bajo CC BY 4.0 (Feenstra, Inklaar y Timmer, 2015, *American Economic Review* 105(10): 3150–3182).
 
+La pestaña Globo usa, además, la población de las ciudades de GeoNames (https://www.geonames.org, CC BY 4.0; caché en `datos_cache/geonames_ciudades.csv`) y los polígonos de los países de Natural Earth (dominio público), en la versión de `world-atlas` (ISC; `site/vendor/paises-50m.json`). Las bibliotecas de `site/vendor/` conservan sus licencias junto a cada archivo (d3, globe.gl, three.js, topojson-client, world-atlas).
+
 El código del repositorio se rige por la licencia MIT (`LICENSE`).
