@@ -639,7 +639,7 @@ function drawAMP(M) {
   if (con77 && G.n) {
     const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
     set('agr-n', String(G.n)); set('agr-obr', f0(z.obreros_central - z.obreros_77)); set('agr-masa77', f0(z.bruta_77));
-    set('agr-dif', pct(z.bruta_central, z.bruta_77));
+    set('agr-dif', d3.format('.1f')((z.bruta_central / z.bruta_77 - 1) * 100) + PCT);
     if (b18) { set('agr-nf', pct(z.neta_central, b18.neta_central)); set('agr-nfc', pct(z.neta_77, b18.neta_77)); }
     const rg = (n) => (G.regiones || []).find((r) => r.region_mapa === n) || {};
     [['ssa', 'África subsahariana'], ['me', 'Oriente Medio y norte de África'], ['ac', 'Asia central']].forEach(([k, n]) => {
@@ -651,7 +651,7 @@ function drawAMP(M) {
           .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tg.append(tr); }); }
   }
   legend('l-amp', ser.map((x) => x[1]));
-  lineChart('c-amp', S, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.0f'), prov: 2015, aria: 'Masa mundial de plustrabajo: central y sólo los 42 países de WIOD' });
+  lineChart('c-amp', S, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.0f'), prov: 2015, aria: 'Masa mundial de plustrabajo: central, sólo las 77 economías medidas por ramas y sólo los 42 países de WIOD' });
   const tb = $('t-amp');
   if (tb) {
     tb.replaceChildren();

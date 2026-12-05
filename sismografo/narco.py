@@ -169,7 +169,7 @@ ORO_AFR = {
     'parte_sometida': (0.50, 0.80, 'Parte del trabajo sometida a un capital, con salario o sin él: asalariados, trabajo forzado, infantil o por deudas, reparto de la producción con «patrocinadores» que adelantan el equipo, minas gravadas por grupos armados. El resto, mineros realmente independientes. Supuesto'),
     'parte_asalariada': (0.20, 0.50, 'Variante: sólo la parte asalariada en sentido estricto. Supuesto'),
     'horas': (2000, 2500, 'Horas anuales por trabajador. Supuesto'),
-    'e_alto': (None, 4.0, 'Tasa de plusvalor: bajo, la mediana de las economías de África subsahariana de la estimación central (Costa de Marfil, Camerún, RDC, Nigeria, Sudáfrica); alto, al menos 4 (superexplotación, trabajo forzado e infantil). Supuesto'),
+    'e_alto': (None, 4.0, 'Tasa de plusvalor: bajo, la mediana de las economías de África subsahariana medidas por ramas en la estimación central (Costa de Marfil, Camerún, RDC, Nigeria, Sudáfrica); alto, al menos 4 (superexplotación, trabajo forzado e infantil). Supuesto'),
 }
 ORO_AFR_NACIONAL = {
     'GHA': (2025, 7.7, 8.8, 'Oro de la pequeña minería en Ghana, 2025: unos 11.000 millones de USD en divisas; el 70-80 % de los mineros artesanales opera sin licencia (Srem, 2026). Se aplica esa proporción al valor. Supuesto'),

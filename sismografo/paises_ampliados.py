@@ -162,7 +162,7 @@ def calcular(dir_datos):
                 fila = dict(variante=variante, pais=c, anio=int(y), obreros_mill=N, horas_mill=Hh, e=e, r=r, cp_v=cp / v,
                             dep_pib=dd, china_estimada=False, extension=False, fuente_e='TiM 2025 (panel ampliado)',
                             fuente_obreros=fuente_n + f'; s: {fuente_s}', fuente_horas=fuente_h,
-                            fuente_r='PWT (δ·K/Y × VA de mercado)', panel='ampliado')
+                            fuente_r='PWT (δ·K/Y × (1 + e), VA capitalista)', panel='ampliado')
                 filas.append(fila); base[(variante, int(y))] = fila
         # extensión 2023–HASTA, como la central (participación del trabajo, asalariados modelados, horas OIT)
         ultimo = max((y for (_, y) in base), default=None)

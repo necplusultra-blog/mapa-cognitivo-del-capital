@@ -20,7 +20,7 @@ menu: World
 - [[archivo mundo_horas_42_wiod.csv]] Contrast variant: world series with only the 42 WIOD countries (without the TiM economies outside WIOD, which are in the central estimate since 3 Dec. 2026).
 - [[archivo mundo_horas_77_ramas.csv]] Contrast variant: world series with only the 77 economies measured by industry (without those of aggregate measurement, which are in the central estimate since 5 Dec. 2026).
 - [[archivo mundo_horas_paises_agregados.csv]] The economies of Sub-Saharan Africa, Central Asia and the Middle East of aggregate measurement, by year, as they enter the central estimate.
-- [[archivo mundo_horas_agregados_diagnostico.csv]] Employees, productive employees, labour share and e of each economy of aggregate measurement (2019).
+- [[archivo mundo_horas_agregados_diagnostico.csv]] Employees, productive employees, labour share and e of each economy of aggregate measurement (2019; ‘education and health out’ variant, before the cap and the block B adjustments).
 - [[archivo mundo_horas_paises_ampliado.csv]] The 35 TiM economies outside WIOD, by year, as they enter the central estimate.
 - [[archivo narco_escenarios.csv]] Narco-capital (cocaine and synthetics): low and high scenarios for surplus labour produced, the rent of prohibition and their world and national weight.
 - [[archivo narco_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
@@ -28,7 +28,7 @@ menu: World
 - [[archivo oro_ilegal_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
 - [[archivo oro_africa_escenarios.csv]] Undeclared gold mining in Africa: low and high scenarios for surplus labour produced, rent and their world weight; Ghana, as a share of its GDP.
 - [[archivo oro_africa_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.
-- [[archivo criminal_escenarios.csv]] The criminal branch as a whole: surplus labour produced and rent for each line (drugs, illegal mining, conflict minerals, forced labour and trafficking), low and high scenarios, and their aggregates.
+- [[archivo criminal_escenarios.csv]] The criminal branch as a whole: surplus labour produced and rent for each line (drugs, illegal mining, conflict minerals, diamonds, illegal logging and fishing, forced labour and trafficking), low and high scenarios, and their aggregates.
 - [[archivo criminal_parametros.csv]] Parameters of each line, with their source or their status as assumptions.
 - [[archivo criminal_serie.csv]] First 2016–2024 series of the surplus labour produced by the criminal branch and forced labour, by component and scenario, and its weight in the world mass.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Sources and levels of each new economy (2019).

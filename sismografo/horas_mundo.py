@@ -290,7 +290,7 @@ def calcular(dir_datos, dir_out, ligero=False):
                 if esc == 'alto':
                     filas_c.append(dict(anio=y2, caso='Con la rama criminal, el trabajo forzado y la renta tratada como producida: escenario alto',
                                         plustrabajo_mmh=tot2 * (1 + t.productivo_pct_masa / 100), obreros_mill=ob2,
-                                        diferencia_pct=t.productivo_pct_masa, nota='variante no central: la renta de la prohibición y la renta minera como si fueran producidas'))
+                                        diferencia_pct=t.productivo_pct_masa, nota='variante no central: la renta de la prohibición, minera, forestal y pesquera como si fuera producida'))
             S = pd.concat([S, pd.DataFrame(filas_c)], ignore_index=True)
     except Exception as e:  # noqa: BLE001
         print('Escenarios del narco-capital omitidos:', repr(e))
@@ -308,7 +308,7 @@ def calcular(dir_datos, dir_out, ligero=False):
             c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
             ca = A_amp[(A_amp.variante == CENTRAL) & (A_amp.china == 'con China')].set_index('anio')
             y = int(c.index.max()); n = int(X_amp.pais.nunique())
-            S = pd.concat([S, pd.DataFrame([dict(anio=y, caso=f'Sólo los 42 países de WIOD (sin las {n} economías de TiM)',
+            S = pd.concat([S, pd.DataFrame([dict(anio=y, caso=f'Sólo los 42 países de WIOD (sin las {n} economías de TiM ni las {int(X_res.pais.nunique()) if not X_res.empty else 0} de medición agregada)',
                                                  plustrabajo_mmh=float(ca.plustrabajo_mmh[y]), obreros_mill=float(ca.obreros_mill[y]),
                                                  diferencia_pct=float((ca.plustrabajo_mmh[y] / c.plustrabajo_mmh[y] - 1) * 100),
                                                  nota=f'masa neta 2018–{y}: {(ca.plustrabajo_neto_mmh[y] / ca.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} % '

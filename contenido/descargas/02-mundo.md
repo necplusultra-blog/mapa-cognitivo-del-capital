@@ -20,7 +20,7 @@ menu: Mundo
 - [[archivo mundo_horas_42_wiod.csv]] Variante de contraste: serie mundial con sólo los 42 países de WIOD (sin las economías de TiM fuera de WIOD, que están en la central desde el 3 dic. 2026).
 - [[archivo mundo_horas_77_ramas.csv]] Variante de contraste: serie mundial con sólo las 77 economías medidas por ramas (sin las de medición agregada, que están en la central desde el 5 dic. 2026).
 - [[archivo mundo_horas_paises_agregados.csv]] Las economías de África subsahariana, Asia central y Oriente Medio de medición agregada, por año, tal como entran en la central.
-- [[archivo mundo_horas_agregados_diagnostico.csv]] Asalariados, asalariados productivos, participación del trabajo y e de cada economía de medición agregada (2019).
+- [[archivo mundo_horas_agregados_diagnostico.csv]] Asalariados, asalariados productivos, participación del trabajo y e de cada economía de medición agregada (2019; variante «educación y salud fuera», antes del tope y de los ajustes del bloque B).
 - [[archivo mundo_horas_paises_ampliado.csv]] Las 35 economías de TiM fuera de WIOD, por año, tal como entran en la central.
 - [[archivo narco_escenarios.csv]] Narco-capital (cocaína y sintéticos): escenarios bajo y alto del plustrabajo producido, de la renta de la prohibición y de su peso mundial y nacional.
 - [[archivo narco_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
@@ -28,7 +28,7 @@ menu: Mundo
 - [[archivo oro_ilegal_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
 - [[archivo oro_africa_escenarios.csv]] Minería de oro no declarada en África: escenarios bajo y alto del plustrabajo producido, de la renta y de su peso mundial; Ghana, en proporción de su PIB.
 - [[archivo oro_africa_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
-- [[archivo criminal_escenarios.csv]] La rama criminal en su conjunto: plustrabajo producido y renta de cada línea (drogas, minería ilegal, minerales de conflicto, trabajo forzado y trata), escenarios bajo y alto, y sus agregados.
+- [[archivo criminal_escenarios.csv]] La rama criminal en su conjunto: plustrabajo producido y renta de cada línea (drogas, minería ilegal, minerales de conflicto, diamantes, tala y pesca ilegales, trabajo forzado y trata), escenarios bajo y alto, y sus agregados.
 - [[archivo criminal_parametros.csv]] Parámetros de cada línea, con su fuente o su carácter de supuesto.
 - [[archivo criminal_serie.csv]] Primera serie 2016–2024 del plustrabajo producido por la rama criminal y el trabajo forzado, por componente y escenario, y su peso en la masa mundial.
 - [[archivo mundo_horas_ampliado_diagnostico.csv]] Fuentes y niveles de cada economía nueva (2019).

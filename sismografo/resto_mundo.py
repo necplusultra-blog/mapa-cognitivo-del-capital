@@ -100,7 +100,7 @@ def calcular(dir_datos, X_amp, existentes):
                 N = ees[y] * f
                 H = N * gg.h
                 dd = float(dser.reindex(range(1990, y + 1)).ffill().get(y, np.nan)) if dser is not None else np.nan
-                fuente_r = 'PWT (δ·K/Y × VA de mercado)'
+                fuente_r = 'PWT (δ·K/Y × (1 + e), VA capitalista)'
                 if not np.isfinite(dd): dd = gg.d; fuente_r = 'mediana de δ·K/Y de las economías de TiM'
                 if not (N > 0 and e > 0): continue
                 filas.append(dict(variante=variante, pais=c, anio=y, obreros_mill=N, horas_mill=H, e=e, r=dd * (1 + e),

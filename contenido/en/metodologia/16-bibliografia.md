@@ -106,7 +106,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Agnew, D. J., Pearce, J., Pramod, G., Peatman, T., Watson, R., Beddington, J. R. and Pitcher, T. J. (2009). Estimating the worldwide extent of illegal fishing. *PLoS ONE*, 4(2), e4570. https://doi.org/10.1371/journal.pone.0004570
 - FAO (2024). *The State of World Fisheries and Aquaculture 2024: Blue Transformation in action*. Rome: FAO. https://doi.org/10.4060/cd0683en
 - Kimberley Process (2025). *Central African Republic: Annual Rough Diamond Summary 2024*. kimberleyprocess.com.
-- May, C. (2017). *Transnational Crime and the Developing World*. Washington: Global Financial Integrity.
+- May, C. (2017). *Transnational Crime and the Developing World*. Washington, D.C.: Global Financial Integrity.
 - ILO (2019). *Decent work in forestry* [policy guidance note, Decent Work in the Rural Economy series]. Geneva: International Labour Organization.
 - Smillie, I. (2005). *Background Paper on Micro Development Issues* [for the Diamond Development Initiative]. Ottawa: Partnership Africa Canada.
 - Verité (n.d.). *Trafficking Risk in Sub-Saharan African Supply Chains: Diamonds*. Amherst (Mass.): Verité.

@@ -148,7 +148,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "criminal",
     "titulo": "Lo que las estadísticas oficiales no ven",
-    "texto": "Las series mundiales de <strong>B</strong> y <strong>C</strong> se miden con las estadísticas oficiales de 135 economías. La rama de la producción que la legalidad declara criminal (drogas, minería, tala y pesca ilegales, explotación sexual forzada) y el trabajo forzado producen, aparte, entre un 2 % y un 4 % más de plustrabajo: del orden de todo el crecimiento de la masa neta mundial desde 2018. No entran en la estimación central, pero son parte constitutiva del capitalismo contemporáneo; la portada los mide en «Narco-capital y rama criminal»."
+    "texto": "Las series mundiales de <strong>B</strong> y <strong>C</strong> se miden con las estadísticas oficiales y las estimaciones modeladas de la OIT de 135 economías. La rama de la producción que la legalidad declara criminal (drogas, minería, tala y pesca ilegales, explotación sexual forzada) y el trabajo forzado producen, aparte, entre un 2 % y un 4 % más de plustrabajo: del orden de todo el crecimiento de la masa neta mundial desde 2018. No entran en la estimación central, pero son parte constitutiva del capitalismo contemporáneo; la portada los mide en «Narco-capital y rama criminal»."
    },
    {
     "clave": "registro",
