@@ -658,6 +658,32 @@ function drawCrim(CR) {
   svg.append('g').attr('transform', `translate(0,${H - 22})`).call(d3.axisBottom(x).ticks(5));
 }
 
+// Guerra y armas (inicio §10e): gasto militar mundial y su equivalente en horas frente a la masa de plustrabajo
+function drawGuerra(GU) {
+  if (!GU || !GU.mundo || !GU.mundo.length || !$('guerra')) return;
+  $('guerra').hidden = false;
+  const M = GU.mundo.filter((r) => r.anio >= 2000), z = M[M.length - 1];
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  sc('gu-anio', String(z.anio)); sc('gu-gasto', f0(z.gasto_militar_mmusd)); sc('gu-pct-pib', f1(z.gasto_militar_pct_pib_mundo) + PCT);
+  sc('gu-horas', f0(z.gasto_militar_mill_h / 1000)); sc('gu-pct-masa', f1(z.gasto_pct_masa_bruta) + PCT);
+  set('gu-gasto-c', f0(z.gasto_militar_mmusd)); set('gu-pct-masa-c', f1(z.gasto_pct_masa_bruta) + PCT);
+  set('gu-conf-c', String((GU.conflictos || []).length) + ' (' + GU.anio_conflictos + ')');
+  const rows = M.map((r) => ({ anio: r.anio, g: r.gasto_militar_mmusd, p: r.gasto_pct_masa_bruta }));
+  legend('l-guerra', ['Gasto militar mundial (mil millones de USD corrientes)']);
+  lineChart('c-guerra', rows, [{ key: 'g', label: 'Gasto militar mundial (mil millones de USD corrientes)' }], { tipfmt: d3.format(',.0f'), aria: 'Gasto militar mundial, 2000 en adelante' });
+  // segundo panel: equivalente en horas como parte de la masa mundial de plustrabajo
+  const el = $('c-guerra');
+  if (el) { const d = document.createElement('div'); d.id = 'c-guerra-pct'; el.after(d);
+    const t = document.createElement('p'); t.className = 'llano-mini'; t.textContent = tr('Equivalente en horas del gasto militar, como parte de la masa mundial de plustrabajo (%)'); el.after(t);
+    lineChart('c-guerra-pct', rows.filter((r) => r.p != null), [{ key: 'p', label: 'Gasto militar ÷ μ̄, % de la masa bruta', c: 3 }], { tipfmt: d3.format('.1f'), yfmt: d3.format('.1f'), height: 180, aria: 'Gasto militar en horas como parte de la masa de plustrabajo' }); }
+  const tb = $('t-armas');
+  if (tb && GU.quinquenio && GU.quinquenio.exportadores) {
+    tb.replaceChildren();
+    GU.quinquenio.exportadores.slice(0, 12).forEach((r) => { const tr_ = document.createElement('tr');
+      [r.pais, f1(r.pct) + PCT, f0(r.tiv_mill)].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); }); tb.append(tr_); });
+  }
+}
+
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;
@@ -807,5 +833,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   if (meta.bloque_b) get('bloque_b').then((BB) => { D.BB = BB; drawBB(BB); });
   if (meta.fuerzas) get('fuerzas').then((FZ) => { D.FZ = FZ; drawFZ(FZ); });
   if (meta.ia) Promise.all([get('ia_agregado'), get('ia_empresas')]).then(([A, E]) => { D.iaA = A; D.iaE = E; drawIA(A, E); });
+  get('guerra').then((GU) => { D.GU = GU; drawGuerra(GU); }).catch(() => {});
   let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

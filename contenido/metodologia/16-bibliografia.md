@@ -52,6 +52,40 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Simonsohn, U., Simmons, J. P. y Nelson, L. D. (2020). Specification curve analysis. *Nature Human Behaviour*, 4(11), 1208–1214. https://doi.org/10.1038/s41562-020-0912-z
 - Steegen, S., Tuerlinckx, F., Gelman, A. y Vanpaemel, W. (2016). Increasing transparency through a multiverse analysis. *Perspectives on Psychological Science*, 11(5), 702–712.
 
+**Guerra, armas y militarismo**
+
+- Baran, P. A. y Sweezy, P. M. (1966). *Monopoly Capital: An Essay on the American Economic and Social Order*. Nueva York: Monthly Review Press.
+- Grossmann, H. (1929). *Das Akkumulations- und Zusammenbruchsgesetz des kapitalistischen Systems*. Leipzig: Hirschfeld.
+- Kidron, M. (1967). A permanent arms economy. *International Socialism* (1.ª serie), 28, 8–12.
+- Kidron, M. (1970). *Western Capitalism since the War* (ed. revisada). Harmondsworth: Penguin.
+- Luxemburg, R. (1913). *Die Akkumulation des Kapitals. Ein Beitrag zur ökonomischen Erklärung des Imperialismus*. Berlín: Buchhandlung Vorwärts.
+- Mandel, E. (1972). *Der Spätkapitalismus*. Fráncfort del Meno: Suhrkamp.
+- Mattick, P. (1969). *Marx and Keynes: The Limits of the Mixed Economy*. Boston: Porter Sargent.
+- Vance, T. N. (1950–1951). The permanent war economy. *New International*, serie de artículos.
+- SIPRI (2025) [L. Scarazzato, N. Tian, D. Lopes da Silva, X. Liang, Z. Karim y J. Guiberteau Ricard]. *The SIPRI Top 100 Arms-producing and Military Services Companies, 2024*. SIPRI Fact Sheet. Estocolmo: SIPRI.
+- SIPRI (2026) [X. Liang y N. Tian]. *Trends in World Military Expenditure, 2025*. SIPRI Fact Sheet. Estocolmo: SIPRI.
+- SIPRI. *Military Expenditure Database* y *Arms Transfers Database*, vía Banco Mundial, *World Development Indicators* (MS.MIL.XPND.CD, MS.MIL.XPND.GD.ZS, MS.MIL.XPRT.KD, MS.MIL.MPRT.KD).
+- UCDP, Uppsala Conflict Data Program. Muertes relacionadas con combates, vía Banco Mundial (VC.BTL.DETH); Universidad de Uppsala (2026), «UCDP: record number of conflicts between states», comunicado del 9 de junio de 2026.
+
+**Rutas del oro y de la cocaína (pestaña Globo)**
+
+- UNODC (2023). *Global Report on Cocaine 2023: Local dynamics, global challenges*. Viena: UNODC.
+- UNODC (2023). *World Drug Report 2023*, anexo 7.2.4: Main cocaine trafficking flows as described by reported seizures, 2018–2021. Viena: UNODC.
+- Swissaid (2025). United Arab Emirates: more than ever a hub for conflict gold [comunicado y datos de importación de 2024]. Lausana: Swissaid.
+- Swissaid (2026). Informe sobre las importaciones de oro ilícito de los Emiratos Árabes Unidos en 2024 (noviembre de 2026). Lausana: Swissaid.
+- Hunter, M., Funari, G. y Pickles, S. (2026). *Shifting Amazon Gold Flows: Illicit gold trafficking to Venezuela and the implications of US action*. Ginebra: Global Initiative Against Transnational Organized Crime.
+- Global Initiative Against Transnational Organized Crime (2026). Illicit gold in Guyana and Suriname [análisis, noviembre de 2026]. Ginebra: GI-TOC.
+- FACT Coalition (2025). *Gold Mining Policy Report*. Washington: Financial Accountability and Corporate Transparency Coalition.
+- Chatham House (2025). Peru is paying a deadly price for its gold fever. *The World Today*, septiembre de 2025.
+- LBMA (2024). Facing facts: gold rush or environmental bust? *Alchemist*, 114.
+- Pardo-Herrera, C. (2022). *Illegal Trade in Gold from Peru and Colombia: Understanding the Dynamics, Routes, and U.S. Linkages*. Arlington: TraCCC, George Mason University.
+
+**Ubicación del proletariado productivo (pestaña Globo)**
+
+- GeoNames (2024). Ciudades y localidades de más de 1.000 habitantes (cities1000), vía los paquetes geonamescache y all-the-cities. Licencia CC BY 4.0.
+- OIT. *Employment by sex, status in employment and economic activity* (EMP_TEMP_SEX_STE_ECO_NB_A), ILOSTAT.
+- Natural Earth. Admin 0 – Countries, 1:50 millones, vía world-atlas 2.0. Dominio público.
+
 **Métodos y bases de datos**
 
 - Banco Mundial [Datta, N., Rong, C., Singh, S., Stinshoff, C. et al.] (2023). *Working Without Borders: The Promise and Peril of Online Gig Work*. Washington, D.C.: Banco Mundial. http://hdl.handle.net/10986/40066

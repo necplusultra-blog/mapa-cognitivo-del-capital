@@ -52,6 +52,40 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Simonsohn, U., Simmons, J. P. and Nelson, L. D. (2020). Specification curve analysis. *Nature Human Behaviour*, 4(11), 1208–1214. https://doi.org/10.1038/s41562-020-0912-z
 - Steegen, S., Tuerlinckx, F., Gelman, A. and Vanpaemel, W. (2016). Increasing transparency through a multiverse analysis. *Perspectives on Psychological Science*, 11(5), 702–712.
 
+**War, arms and militarism**
+
+- Baran, P. A. and Sweezy, P. M. (1966). *Monopoly Capital: An Essay on the American Economic and Social Order*. New York: Monthly Review Press.
+- Grossmann, H. (1929). *Das Akkumulations- und Zusammenbruchsgesetz des kapitalistischen Systems*. Leipzig: Hirschfeld.
+- Kidron, M. (1967). A permanent arms economy. *International Socialism* (1st series), 28, 8–12.
+- Kidron, M. (1970). *Western Capitalism since the War* (revised edn). Harmondsworth: Penguin.
+- Luxemburg, R. (1913). *Die Akkumulation des Kapitals. Ein Beitrag zur ökonomischen Erklärung des Imperialismus*. Berlin: Buchhandlung Vorwärts.
+- Mandel, E. (1972). *Der Spätkapitalismus*. Frankfurt am Main: Suhrkamp.
+- Mattick, P. (1969). *Marx and Keynes: The Limits of the Mixed Economy*. Boston: Porter Sargent.
+- Vance, T. N. (1950–1951). The permanent war economy. *New International*, series of articles.
+- SIPRI (2025) [L. Scarazzato, N. Tian, D. Lopes da Silva, X. Liang, Z. Karim and J. Guiberteau Ricard]. *The SIPRI Top 100 Arms-producing and Military Services Companies, 2024*. SIPRI Fact Sheet. Stockholm: SIPRI.
+- SIPRI (2026) [X. Liang and N. Tian]. *Trends in World Military Expenditure, 2025*. SIPRI Fact Sheet. Stockholm: SIPRI.
+- SIPRI. *Military Expenditure Database* and *Arms Transfers Database*, via World Bank, *World Development Indicators* (MS.MIL.XPND.CD, MS.MIL.XPND.GD.ZS, MS.MIL.XPRT.KD, MS.MIL.MPRT.KD).
+- UCDP, Uppsala Conflict Data Program. Battle-related deaths, via World Bank (VC.BTL.DETH); Uppsala University (2026), 'UCDP: record number of conflicts between states', press release, 9 June 2026.
+
+**Gold and cocaine routes (Globe tab)**
+
+- UNODC (2023). *Global Report on Cocaine 2023: Local dynamics, global challenges*. Vienna: UNODC.
+- UNODC (2023). *World Drug Report 2023*, annex 7.2.4: Main cocaine trafficking flows as described by reported seizures, 2018–2021. Vienna: UNODC.
+- Swissaid (2025). United Arab Emirates: more than ever a hub for conflict gold [press release and 2024 import data]. Lausanne: Swissaid.
+- Swissaid (2026). Report on illicit gold imports into the United Arab Emirates in 2024 (November 2026). Lausanne: Swissaid.
+- Hunter, M., Funari, G. and Pickles, S. (2026). *Shifting Amazon Gold Flows: Illicit gold trafficking to Venezuela and the implications of US action*. Geneva: Global Initiative Against Transnational Organized Crime.
+- Global Initiative Against Transnational Organized Crime (2026). Illicit gold in Guyana and Suriname [analysis, November 2026]. Geneva: GI-TOC.
+- FACT Coalition (2025). *Gold Mining Policy Report*. Washington: Financial Accountability and Corporate Transparency Coalition.
+- Chatham House (2025). Peru is paying a deadly price for its gold fever. *The World Today*, September 2025.
+- LBMA (2024). Facing facts: gold rush or environmental bust? *Alchemist*, 114.
+- Pardo-Herrera, C. (2022). *Illegal Trade in Gold from Peru and Colombia: Understanding the Dynamics, Routes, and U.S. Linkages*. Arlington: TraCCC, George Mason University.
+
+**Location of the productive proletariat (Globe tab)**
+
+- GeoNames (2024). Cities and localities of more than 1,000 inhabitants (cities1000), via the geonamescache and all-the-cities packages. Licence CC BY 4.0.
+- ILO. *Employment by sex, status in employment and economic activity* (EMP_TEMP_SEX_STE_ECO_NB_A), ILOSTAT.
+- Natural Earth. Admin 0 – Countries, 1:50m, via world-atlas 2.0. Public domain.
+
 **Methods and databases**
 
 - World Bank [Datta, N., Rong, C., Singh, S., Stinshoff, C. et al.] (2023). *Working Without Borders: The Promise and Peril of Online Gig Work*. Washington, D.C.: World Bank. http://hdl.handle.net/10986/40066

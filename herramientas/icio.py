@@ -2,7 +2,8 @@
 
 El servidor de la OCDE rechaza las descargas automáticas: los zip se bajan a mano desde
 https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html (versión «regular»/SML) y se procesan
-localmente (ICIO_TMP=<carpeta con los zip> ICIO_ZIPS="2020-2024_SML.zip ..." ICIO_BORRAR=0 python herramientas/icio.py)
+localmente (ICIO_TMP=<carpeta con los zip> ICIO_ZIPS="2020-2024_SML.zip ..." ICIO_BORRAR=0 python herramientas/icio.py,
+o, con los CSV ya descomprimidos, ICIO_CSVS=<carpeta> python herramientas/icio.py)
 o se suben como adjuntos de la versión «icio-2025» del repositorio para el workflow «ICIO OCDE». El script procesa los
 que encuentre. Guarda sólo resultados compactos en datos_cache/externo/icio/. Hoy: 2000–2005 sin 2003 (edición 2025) y 2015–2024
 (edición 2026; 2023 y 2024 son proyecciones de la OCDE). El empleo de TiM llega a 2022: después se mantiene su estructura por rama y se escala con la
@@ -33,6 +34,8 @@ icio_ramas.csv.gz : pais, anio, rama, produccion_musd (parte capitalista), fracc
                     horas_por_dolar (λ), valor_precio (μ_c λ), exportaciones_musd, fuente_horas
 icio_paises.csv   : pais, anio, expresion_monetaria_usd_hora (μ_c), desviacion_media, horas_cedidas_mill,
                     horas_recibidas_mill, transferencia_mill_h, horas_totales_mill, transferencia_pct_horas, fuente_horas
+icio_bilateral.csv.gz : anio, de, a, exportaciones_musd, horas_mill — comercio entre cada par de economías (parte
+                    capitalista de la rama exportadora, bienes intermedios y finales) y las horas que contiene (λ)
 icio_registro.txt : diagnóstico (archivos, ramas, correspondencias con TiM, imputaciones)
 """
 import io, os, re, sys, time, urllib.request, zipfile
@@ -135,7 +138,8 @@ def _serie_cercana(s, pais, anio, defecto):
     return float(z.iloc[(z.index.to_series() - anio).abs().argmin()])
 
 
-def calcular_anio(T, y, tim, avh, G, fm):
+def lambdas(T, y, tim, avh, G, fm):
+    """φ, horas, l y λ = l (I − D_φ A)⁻¹ de un año (véase el encabezado)."""
     Z, x, va, F, pais, rama, pais_fd = T['Z'], T['x'], T['va'], T['F'], T['pais'], T['rama'], T['pais_fd']
     n = len(x)
     gmed = float(G.median()) if len(G) else 0.75; fmmed = float(fm.median()) if len(fm) else 0.45
@@ -187,6 +191,36 @@ def calcular_anio(T, y, tim, avh, G, fm):
         A = np.where(x[None, :] > 0, Z / x[None, :], 0.0)
     Mm = np.eye(n) - phi[:, None] * A
     lam = np.linalg.solve(Mm.T, l)                                                     # λ (I − D_φ A) = l
+    return phi, horas, fuente, lam, sin_tim
+
+
+def bilateral(T, phi, lam, y):
+    """Comercio entre cada par de economías (parte capitalista de la rama exportadora) y las horas que contiene:
+    E[c, p] = Σ_k∈c φ_k (Z[k, ramas de p] + F[k, demanda final de p]);  H[c, p] = Σ_k∈c λ_k φ_k (…).
+    La transferencia entre dos economías se calcula después (sismografo/globo.py)."""
+    Z, F, pais, pais_fd = T['Z'], T['F'], T['pais'], T['pais_fd']
+    eco = np.unique(pais)
+    ic = {c: i for i, c in enumerate(eco)}
+    col = np.zeros((len(pais), len(eco))); col[np.arange(len(pais)), [ic[c] for c in pais]] = 1
+    colf = np.zeros((len(pais_fd), len(eco)))
+    for j, c in enumerate(pais_fd):
+        if c in ic: colf[j, ic[c]] = 1
+    E = (Z @ col + F @ colf) * phi[:, None]                                            # ramas × destinos, millones de USD
+    H = E * lam[:, None]                                                               # millones de horas
+    Ep, Hp = col.T @ E, col.T @ H                                                      # orígenes × destinos
+    filas = []
+    for i, c in enumerate(eco):
+        for j, p in enumerate(eco):
+            if i != j and Ep[i, j] > 0:
+                filas.append(dict(anio=y, de=c, a=p, exportaciones_musd=Ep[i, j], horas_mill=Hp[i, j]))
+    return filas
+
+
+def calcular_anio(T, y, tim, avh, G, fm):
+    Z, x, va, F, pais, rama, pais_fd = T['Z'], T['x'], T['va'], T['F'], T['pais'], T['rama'], T['pais_fd']
+    n = len(x)
+    phi, horas, fuente, lam, sin_tim = lambdas(T, y, tim, avh, G, fm)
+    calcular_anio.ultimo = (phi, lam)   # para bilateral(), sin volver a resolver el sistema
     filas_r, filas_p = [], []
     for c in np.unique(pais):
         m = pais == c
@@ -219,8 +253,25 @@ def main():
     os.makedirs(DEST, exist_ok=True)
     tim, avh, G, fm = insumos()
     log(f'TiM: {tim.index.get_level_values(0).nunique()} economías; g: {len(G)} observaciones; φ_M: {len(fm)} países')
-    R, P = [], []
-    for nombre in ZIPS:
+    R, P, BI = [], [], []
+    def procesar(T, y, t0):
+        if y == 2000 or not R: log(f'  {y}: {len(T["x"])} filas; ramas = {sorted(str(r) for r in set(T["rama"]))}; economías = {len(set(T["pais"]))}; demanda final = {T["F"].shape[1]} columnas')
+        r, p, sin = calcular_anio(T, y, tim, avh, G, fm)
+        if sin: log(f'  {y}: ramas sin código TiM: {sorted(sin)}')
+        phi, lam = calcular_anio.ultimo
+        BI.extend(bilateral(T, phi, lam, y))
+        R.extend(r); P.extend(p)
+        log(f'  {y}: {len(p)} economías calculadas en {time.time() - t0:.0f} s')
+    # CSV ya descomprimidos (ICIO_CSVS=<carpeta>, busca también en subcarpetas), p. ej. la carpeta «OCDE Datos» de Pablo
+    if os.environ.get('ICIO_CSVS'):
+        vistos = set()
+        for raiz, _, fs in sorted(os.walk(os.environ['ICIO_CSVS'])):
+            for f in sorted(fs):
+                y = _anio(f)
+                if not f.lower().endswith('_sml.csv') or y not in ANIOS or y in vistos: continue
+                vistos.add(y); t0 = time.time(); log(f'{os.path.join(raiz, f)}')
+                procesar(leer_tabla(os.path.join(raiz, f)), y, t0)
+    for nombre in (ZIPS if not os.environ.get('ICIO_CSVS') else []):
         z = bajar(nombre)
         if not z: continue
         with zipfile.ZipFile(z) as zf:
@@ -232,16 +283,13 @@ def main():
                 t0 = time.time()
                 with zf.open(i) as f:
                     T = leer_tabla(io.TextIOWrapper(f, encoding='utf-8'))
-                if y == 2000 or not R: log(f'  {y}: {len(T["x"])} filas; ramas = {sorted(str(r) for r in set(T["rama"]))}; economías = {len(set(T["pais"]))}; demanda final = {T["F"].shape[1]} columnas')
-                r, p, sin = calcular_anio(T, y, tim, avh, G, fm)
-                if sin: log(f'  {y}: ramas sin código TiM: {sorted(sin)}')
-                R += r; P += p
-                log(f'  {y}: {len(p)} economías calculadas en {time.time() - t0:.0f} s')
+                procesar(T, y, t0)
         if os.environ.get('ICIO_BORRAR', '1') == '1': os.remove(z)
     if not R:
         print('No se encontró ningún archivo ICIO: no se cambian los resultados guardados.'); return
     pd.DataFrame(R).to_csv(os.path.join(DEST, 'icio_ramas.csv.gz'), index=False, compression='gzip', float_format='%.6g')
     pd.DataFrame(P).to_csv(os.path.join(DEST, 'icio_paises.csv'), index=False, float_format='%.6g')
+    pd.DataFrame(BI).to_csv(os.path.join(DEST, 'icio_bilateral.csv.gz'), index=False, compression='gzip', float_format='%.6g')
     open(os.path.join(DEST, 'icio_registro.txt'), 'w').write('\n'.join(LOG) + '\n')
 
 

@@ -143,6 +143,10 @@ window.TRAD_EN = {
   'Salario social neto de EE.UU.': 'US net social wage', 'Salario social neto / remuneración': 'Net social wage / compensation',
   'Central (con B3 y B4)': 'Central (with B3 and B4)', 'Convención de las cuentas (sin B3 ni B4)': 'National-accounts convention (without B3 or B4)',
   'Sólo B3: + renta comercial': 'B3 only: + commercial rent', 'Sólo B4: − servicios financieros de los hogares': 'B4 only: − household financial services',
+  // Guerra y armas (inicio §10e)
+  'Gasto militar mundial (mil millones de USD corrientes)': 'World military expenditure (current US$ bn)', 'Gasto militar mundial, 2000 en adelante': 'World military expenditure, 2000 onwards',
+  'Equivalente en horas del gasto militar, como parte de la masa mundial de plustrabajo (%)': 'Military expenditure in hours, as a share of the world mass of surplus labour (%)',
+  'Gasto militar ÷ μ̄, % de la masa bruta': 'Military expenditure ÷ μ̄, % of the gross mass', 'Gasto militar en horas como parte de la masa de plustrabajo': 'Military expenditure in hours as a share of the mass of surplus labour',
 };
 // Unidades y expresiones dentro de cadenas compuestas (se reemplazan donde aparezcan)
 window.TRAD_EN_UNIDADES = [

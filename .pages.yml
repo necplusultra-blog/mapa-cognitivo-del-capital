@@ -634,6 +634,9 @@ content:
           - name: color_icio
             label: "color icio"
             type: string
+          - name: color_gasto
+            label: "color gasto"
+            type: string
           - name: color_ninguno
             label: "color ninguno"
             type: string
@@ -643,14 +646,26 @@ content:
           - name: flujos_icio
             label: "flujos icio"
             type: string
-          - name: flujos_comercio
-            label: "flujos comercio"
+          - name: flujos_ia
+            label: "flujos ia"
+            type: string
+          - name: flujos_cocaina
+            label: "flujos cocaina"
+            type: string
+          - name: flujos_oro
+            label: "flujos oro"
             type: string
           - name: flujos_ninguno
             label: "flujos ninguno"
             type: string
           - name: criminal
             label: "criminal"
+            type: string
+          - name: guerra
+            label: "guerra"
+            type: string
+          - name: recorrer
+            label: "recorrer"
             type: string
           - name: girar
             label: "girar"
@@ -758,6 +773,27 @@ content:
           - name: nota_datos
             label: "nota datos"
             type: string
+          - name: mil_millones_usd
+            label: "mil millones usd"
+            type: string
+          - name: gasto
+            label: "gasto"
+            type: string
+          - name: muertes
+            label: "muertes"
+            type: string
+          - name: leyenda_ia
+            label: "leyenda ia"
+            type: text
+          - name: leyenda_cocaina
+            label: "leyenda cocaina"
+            type: string
+          - name: leyenda_oro
+            label: "leyenda oro"
+            type: text
+          - name: leyenda_guerra
+            label: "leyenda guerra"
+            type: string
       - name: criminal
         label: "Rama criminal"
         type: object
@@ -801,6 +837,108 @@ content:
           - name: texto
             label: "texto"
             type: text
+      - name: flujos
+        label: "Flujos (textos del panel)"
+        type: object
+        fields:
+          - name: icio_titulo
+            label: "icio titulo"
+            type: string
+          - name: icio_parrafo
+            label: "icio parrafo"
+            type: text
+          - name: ia_titulo
+            label: "ia titulo"
+            type: string
+          - name: ia_parrafo
+            label: "ia parrafo"
+            type: text
+          - name: ia_total
+            label: "ia total"
+            type: text
+      - name: rutas
+        label: "Rutas de la cocaína y del oro"
+        type: object
+        fields:
+          - name: volumen_alto
+            label: "volumen alto"
+            type: string
+          - name: volumen_bajo
+            label: "volumen bajo"
+            type: string
+          - name: volumen_documentado
+            label: "volumen documentado"
+            type: string
+          - name: cocaina_titulo
+            label: "cocaina titulo"
+            type: string
+          - name: cocaina_parrafo
+            label: "cocaina parrafo"
+            type: text
+          - name: oro_titulo
+            label: "oro titulo"
+            type: string
+          - name: oro_parrafo
+            label: "oro parrafo"
+            type: text
+      - name: guerra
+        label: "Guerra y armas"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: gasto_mundial
+            label: "gasto mundial"
+            type: string
+          - name: gasto_horas
+            label: "gasto horas"
+            type: string
+          - name: conflictos
+            label: "conflictos"
+            type: string
+          - name: exportadores
+            label: "exportadores"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
+      - name: recorrido
+        label: "Recorrido guiado"
+        type: object
+        fields:
+          - name: paso
+            label: "paso"
+            type: string
+          - name: anterior
+            label: "anterior"
+            type: string
+          - name: siguiente
+            label: "siguiente"
+            type: string
+          - name: terminar
+            label: "terminar"
+            type: string
+          - name: salir
+            label: "salir"
+            type: string
+          - name: pasos
+            label: "Pasos del recorrido"
+            type: object
+            list: true
+            fields:
+              - name: clave
+                label: "Clave (no cambiar)"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: texto
+                label: "Texto (Markdown)"
+                type: text
 
   - name: globo_en
     label: "English: Globe tab (texts)"

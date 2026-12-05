@@ -4,7 +4,7 @@
     python run.py --sin-descarga  # recalcula con los datos ya descargados
 """
 import argparse, json, os
-from sismografo import globo, mapa, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
+from sismografo import globo, guerra, mapa, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
@@ -64,6 +64,10 @@ if __name__ == '__main__':
         mapa.construir()   # site/data/mapa.json: topología del mapa cognitivo (fondo y pestaña Mapa)
     except Exception as e:  # noqa: BLE001
         print('Mapa cognitivo omitido:', repr(e))
+    try:
+        guerra.calcular(descarga=not a.sin_descarga)   # gasto militar, armas y conflictos (inicio §10e)
+    except Exception as e:  # noqa: BLE001
+        print('Guerra y armas omitida:', repr(e))
     try:
         globo.construir()   # site/data/globo.json: representación planetaria (pestaña Globo)
     except Exception as e:  # noqa: BLE001

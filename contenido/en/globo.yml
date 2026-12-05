@@ -1,12 +1,13 @@
 # Texts of the Globe tab (en/globe.html). Edit them in Pages CMS («Globe tab (English)») or here.
 # {anio}, {n}, {fecha}… are replaced by figures: do not delete them. Long texts accept Markdown.
+# In the tour, each step's «clave» decides layers and camera: do not change it.
 cabecera:
   titulo_pestana: Globe — Cognitive Map of Capital
   descripcion: 'Planetary representation of the project''s data: where the productive proletariat is, how much surplus labour each economy yields and where value is transferred on the world market, in 181 economies, 2000 to 2025.'
   saltar: Skip to the panel
   antetitulo: Interactive figure · Planetary representation
   titulo: The world's surplus labour on the sphere
-  bajada: Productive proletariat, mass of surplus labour and value transfers in {n} economies, {desde}–{hasta}. Drag to turn the globe; hover over or click a country to read it in the panel.
+  bajada: Productive proletariat, mass of surplus labour, value transfers, appropriation, criminal routes and war in {n} economies, {desde}–{hasta}. Drag to turn the globe; hover over or click a country to read it in the panel; press Tour for a guided visit.
 mandos:
   columnas: Columns
   columnas_obreros: Productive proletariat
@@ -17,12 +18,17 @@ mandos:
   color_densidad: Productive proletarians per 100 inhabitants
   color_minutos: Daily minutes of surplus labour per inhabitant
   color_icio: Value transfer (prices of production)
+  color_gasto: Military expenditure (% of GDP)
   color_ninguno: No colour
   flujos: Value flows
-  flujos_icio: Prices of production (ICIO)
-  flujos_comercio: Hours embodied in trade
+  flujos_icio: Value transfers between countries (ICIO)
+  flujos_ia: Appropriation by AI corporations
+  flujos_cocaina: Cocaine routes
+  flujos_oro: Illegal gold routes
   flujos_ninguno: No flows
   criminal: Criminal branch
+  guerra: War and arms
+  recorrer: Tour
   girar: Rotate
   reproducir: Play
   pausar: Pause
@@ -53,14 +59,21 @@ panel:
   mayores: the ten largest masses of surplus labour
   leyenda: key
   leyenda_columna: 'column: {capa} of the cities in that cell (tallest, {max})'
-  leyenda_flujo: 'arc: value transferred from the ceding country (red) to the receiving one (blue); the moving stroke shows the direction'
+  leyenda_flujo: 'arc: labour time passing from the ceding country (red) to the receiving one (blue) in the trade between them; the moving stroke shows the direction'
   leyenda_criminal: 'ring: producing country of a line of the criminal branch'
-  flujos_anio: 'flows for {anio}, the latest year with data'
+  flujos_anio: flows for {anio}, the latest year with data
   ayuda: 'drag: rotate · wheel or pinch: zoom · click a country: pin it · Esc: back to the world'
   nota_datos: 'Data: {fecha}. Everything drawn comes from the data published on the site.'
+  mil_millones_usd: US$ bn
+  gasto: military expenditure (% of GDP)
+  muertes: battle-related deaths (UCDP)
+  leyenda_ia: 'arc: profit of an AI corporation originating in its sales to that country, towards its headquarters'
+  leyenda_cocaina: 'arc: leg of a cocaine route; width according to the volume given by the source'
+  leyenda_oro: 'arc: leg of an illegal or undeclared gold route; width according to the documented tonnes or the volume given by the source'
+  leyenda_guerra: 'diamond: country with at least 25 battle-related deaths in the year (UCDP); size according to deaths'
 criminal:
   titulo: Criminal branch (2024, low – high scenario)
-  parrafo: 'The lines of the criminal branch are not part of the central estimate. Rings mark the producing countries declared by the sources of each line; forced labour and forced commercial sexual exploitation have no location in the sources and appear only in this list.'
+  parrafo: The lines of the criminal branch are not part of the central estimate. Rings mark the producing countries declared by the sources of each line; forced labour and forced commercial sexual exploitation have no location in the sources and appear only in this list.
   sin_lugar: no location in the sources
   total: 'Criminal branch: {bajo}–{alto} % of the world mass; with forced labour in legal industries, {tbajo}–{talto} %.'
 lectura:
@@ -68,15 +81,86 @@ lectura:
   parrafo: 'Fredric Jameson called **cognitive mapping** the representation that enables a subject to situate themselves within a social totality that exceeds their experience. The globe places the site''s results on the surface of the planet: the **columns** show where the productive proletariat is concentrated (or the mass of surplus labour it yields), the **colour** of each country a ratio (the rate of surplus value, the weight of the productive proletariat in the population, surplus labour per inhabitant or the value transfer) and the **arcs** the redistribution of value on the world market. What is shown is phenomenal appearance, not categorial demonstration.'
 como:
   titulo: How is it calculated?
-  texto: |
-    **Economies and figures.** The 181 economies and all their figures are those of the central estimate of the world mass of surplus labour («World mass in hours» on the home page and «World scale» in the methodology): productive proletarians, hours, rate of surplus value in hours and gross and net mass of surplus labour, 2000 to 2025. The globe makes no new value calculations.
+  texto: '**Economies and figures.** The 181 economies and all their figures are those of the central estimate of the world mass of surplus labour («World mass in hours» on the home page and «World scale» in the methodology): productive proletarians, hours, rate of surplus value in hours and gross and net mass of surplus labour, 2000 to 2025. The globe makes no new value calculations.
 
-    **Location within each country.** Statistics give the number of productive proletarians in each country, not their place of work. To place them on the sphere, each country's total is shared out among its cities of more than 15,000 inhabitants (up to 120 per country) in proportion to their population, and the cities are grouped into hexagonal cells; the height of each column is the sum. This is an approximation: it concentrates rural wage labourers in the cities.
+
+    **Location within each country.** Statistics give the number of productive proletarians in each country, not their place of work. The total is divided into an agricultural and a non-agricultural part: in the 42 WIOD countries, with the share of agriculture in the wage labourers of their productive industries, the same basis as the central estimate (in China the central estimate counts no agricultural wage labourers); elsewhere, with the share of agriculture in the wage labourers of market industries according to ILO surveys. The non-agricultural part is shared out among cities of more than 15,000 inhabitants (up to 120 per country) and the agricultural part among localities of 1,000 to 15,000 inhabitants (up to 150 per country), always by population (GeoNames). Localities indicate rural settlement, not cropland; the columns group the points into hexagonal cells.
+
 
     **Per inhabitant.** Population from the Penn World Table 11.0; 2024 and 2025 extend the average growth of 2018–2023. Twelve small economies without population in the PWT have no per-inhabitant figures. Daily minutes = mass of surplus labour ÷ population ÷ 365 × 60.
 
-    **Flows.** The sources give, for each economy, a net balance (hours ceded minus hours received), not flows between pairs of countries. The arcs share out the balance of each ceding economy among the receiving ones, in proportion to what each receives: value is redistributed through the world market as a whole. The 160 largest arcs are drawn. **Prices of production (ICIO):** hours each economy cedes or receives when its commodities sell at prices of production («Values and prices», OECD ICIO tables; 2000–2005 without 2003, and 2015–2024). **Trade:** hours embodied in exports minus those embodied in imports, valued at world average productivity («Countertendencies», foreign trade; 2005–2023). Outside those years the latest available year is shown.
+
+    **Value transfers between countries (ICIO).** With the OECD world input–output tables («Values and prices»), for each pair of economies the trade in both directions (only the capitalist part of the exporting industry) and the hours of direct and indirect labour it contains are computed. If a dollar of what country B sells to country A contains more hours than a dollar of what A sells to B, in exchange at equal value A receives labour time from B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), where V is the mean of trade in both directions. The 140 largest transfers of the year are drawn (2000–2024). The sum by country does not exactly match the transfer by country in «Values and prices», which compares all of a country''s exports with all of its imports.
+
+
+    **Appropriation by AI corporations.** Operating profit for the latest fiscal year of Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom and AMD («AI corporations»), shared out by region according to the revenues each declares in its 10-K report and, within each region, according to countries'' GDP. It assumes the same margin in all regions. Sales recorded by billing location (Nvidia, Broadcom) attribute to Taiwan or Singapore sales to assemblers working for customers in other countries. In hours: profit ÷ μ̄, the average monetary expression of labour time.
+
+
+    **Cocaine and gold routes.** Schematic legs documented by UNODC (cocaine, according to seizures in 2018–2021), Swissaid (African gold, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA and Pardo-Herrera (2022). Width follows tonnes where the source gives them; otherwise it only distinguishes high volume, low volume or documented flow.
+
 
     **Criminal branch.** Low and high 2024 scenarios from «Narco-capital and the criminal branch»; producing countries are those declared by the sources of each line.
+
+
+    **War and arms.** Battle-related deaths from UCDP and military expenditure and arms transfers from SIPRI, via the World Bank («War and arms» section). A country appears with a diamond if it had at least 25 battle-related deaths in the year (in 2025, latest figure: 2024).'
 fuentes:
-  texto: 'Sources: the project''s central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); World Bank; criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT).'
+  texto: 'Sources: the project''s central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP and SIPRI via the World Bank; criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT).'
+flujos:
+  icio_titulo: Value transfers between countries, {anio}
+  icio_parrafo: When one country exchanges commodities with another at equal exchange value, each dollar it hands over may contain more or fewer hours of labour than each dollar it receives. The arcs show the largest of these transfers of labour time between pairs of countries (in total, {total} bn hours across all pairs in the table).
+  ia_titulo: Appropriation by AI corporations
+  ia_parrafo: 'The profits of AI corporations are appropriated surplus value, not value produced in their offices. The arcs share out each company''s operating profit by the country of its sales (as declared in its annual report) and carry it to its headquarters. In hours: profit ÷ μ̄ = US${mu} per hour.'
+  ia_total: 'Operating profit of the group: US${total} bn, {fuera}% originating outside the United States; equivalent to {horas} bn hours of world surplus labour. Arcs from the United States are not drawn.'
+rutas:
+  volumen_alto: high volume
+  volumen_bajo: low volume
+  volumen_documentado: documented flow
+  cocaina_titulo: Cocaine routes
+  cocaina_parrafo: 'Main legs of cocaine trafficking according to seizures (UNODC). Cocaine leaves the Andes via the Pacific, Ecuador and Brazil for the United States and, increasingly, for the North Sea ports, with detours through the Caribbean and West Africa. Width distinguishes only high and low volume: the source gives no tonnes per route.'
+  oro_titulo: Illegal and undeclared gold routes
+  oro_parrafo: Gold from illegal or undeclared artisanal mining in Africa mostly reaches Dubai, where it acquires a legal existence, and from there Switzerland and India; Uganda and Rwanda re-export gold from the DRC, and Sudanese gold also leaves through Egypt, Chad and Libya. Illegal gold from South America goes to India, the Emirates and the United States. Where the source gives tonnes, width follows them.
+guerra:
+  titulo: War and arms
+  parrafo: Diamonds mark countries with active armed conflicts (at least 25 battle-related deaths in the year, according to UCDP). The «Military expenditure» colour shows what share of GDP each state devotes to the military. The relation of war and the arms industry to the distribution of surplus value and to the countertendencies is discussed in the «War and arms» section of the home page.
+  gasto_mundial: world military expenditure, {anio}
+  gasto_horas: of the world mass of surplus labour ({horas} bn h at μ̄)
+  conflictos: '{n} countries with battle-related deaths in the year (latest UCDP figure)'
+  exportadores: largest arms exporters, {desde}–{hasta} (share of world transfers, SIPRI TIV)
+  nota: 'UCDP attributes deaths to the country where the conflict takes place: those in Gaza appear under Israel. Arms transfers between pairs of countries (SIPRI register) will be added as arcs once the file is available.'
+recorrido:
+  paso: Tour · step {n} of {total}
+  anterior: Previous
+  siguiente: Next
+  terminar: Finish
+  salir: Exit
+  pasos:
+  - clave: inicio
+    titulo: The world's productive proletariat
+    texto: 'Each column adds up the productive proletarians of an area: the wage labourers whose labour produces surplus value. Six in ten live in Asia; China and India account for almost half of the world mass of surplus labour.'
+  - clave: campo
+    titulo: In the countryside too
+    texto: Agricultural wage labourers appear in the countryside, not in the cities. In India, according to the basis of the central estimate, about four in ten productive proletarians work in agriculture. The colour shows how many productive proletarians there are per 100 inhabitants.
+  - clave: plusvalor
+    titulo: The rate of surplus value
+    texto: 'The colour shows how many hours of surplus labour each hour of necessary labour yields. The columns now measure the mass of surplus labour: the time capital appropriates without equivalent.'
+  - clave: minutos
+    titulo: Surplus labour per inhabitant
+    texto: Divided among the whole population, world surplus labour amounts to about 41 minutes a day per inhabitant of the planet. The colour shows each country's share.
+  - clave: transferencia
+    titulo: Value changes hands in trade
+    texto: 'The arcs follow the labour time that passes from one country to another when they exchange commodities at equal value: from India to the United States, China and the Gulf; from China to the United States, Japan, Korea and Europe; from Vietnam, Mexico and Morocco to their main buyers.'
+  - clave: ia
+    titulo: Appropriation by AI corporations
+    texto: 'AI corporations do not produce the surplus value they earn: they appropriate it on a world scale. The arcs carry to their headquarters the part of their profit that comes from sales in each country.'
+  - clave: cocaina
+    titulo: 'The criminal branch: cocaine'
+    texto: Rings mark the producing countries of the lines of the criminal branch; arcs, the cocaine routes from the Andes to the United States and Europe, according to seizures recorded by UNODC.
+  - clave: oro
+    titulo: 'The criminal branch: gold'
+    texto: Gold from illegal or undeclared artisanal mining in Africa and South America reaches Dubai, Switzerland, India and the United States. In 2024 the Emirates imported some 453 tonnes of African gold not declared by the producing countries (Swissaid).
+  - clave: guerra
+    titulo: War and arms
+    texto: Diamonds mark active armed conflicts; colour, military expenditure as a share of GDP. World military expenditure is equivalent to about 8% of the world mass of surplus labour.
+  - clave: tiempo
+    titulo: Twenty-five years
+    texto: From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 46%. Watch it shift towards Asia.

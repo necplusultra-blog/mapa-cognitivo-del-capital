@@ -6,7 +6,7 @@
 body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fondo-globo: #0a0d12; }
 .pagina-globo .escenario { grid-template-columns: minmax(0, 1fr) 372px; }
 .globo-lamina { background: radial-gradient(ellipse at 42% 46%, #141a24 0%, var(--fondo-globo) 62%); border-top: 1px solid var(--borde); }
-.globo { position: absolute; inset: 0; cursor: grab; }
+.globo { position: absolute; inset: 0; cursor: grab; isolation: isolate; z-index: 0; }
 .globo:active { cursor: grabbing; }
 .globo canvas { display: block; outline: none; }
 
@@ -136,3 +136,27 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .anillo-crimen::after { animation-delay: calc(var(--d, 0s) - 1.2s); inset: 35%; border-width: 0; background: var(--crimen); opacity: .9; animation: none; }
 @keyframes pulso-crimen { 0% { transform: scale(.25); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .anillo-crimen::before { animation: none; transform: scale(.7); opacity: .8; } }
+
+/* guerra: rombos (muertes en combate, UCDP), distintos de los anillos de la rama criminal */
+.marca-guerra { position: relative; transform: translate(-50%, -50%); pointer-events: none; transition: opacity .25s; }
+.marca-guerra::before { content: ''; position: absolute; inset: 15%; border: 1.5px solid #ff8a3d; background: rgba(255, 138, 61, .16); transform: rotate(45deg); }
+.marca-guerra::after { content: ''; position: absolute; inset: 42%; background: #ff8a3d; transform: rotate(45deg); }
+.marca-guerra-mini { display: inline-block; width: 8px; height: 8px; border: 1.5px solid #ff8a3d; transform: rotate(45deg); margin: 4px 2px 0; flex: none; }
+/* sedes de las corporaciones de la IA */
+.marca-sede { transform: translate(-50%, -50%); pointer-events: none; font: 600 9px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #b49cf0;
+  white-space: nowrap; padding: 2px 4px; border: 1px solid rgba(180, 156, 240, .6); background: rgba(10, 13, 18, .8); border-radius: 2px; transition: opacity .25s; }
+.simbolo .arc-ia { border-image: linear-gradient(90deg, rgba(180, 156, 240, .2), #b49cf0) 1; }
+.simbolo .arc-cocaina { border-image: linear-gradient(90deg, rgba(242, 239, 230, .3), #f2efe6) 1; }
+.simbolo .arc-oro { border-image: linear-gradient(90deg, rgba(232, 184, 74, .4), #e8b84a) 1; }
+.simbolo .gue { height: 9px; width: 9px; border: 1.5px solid #ff8a3d; transform: rotate(45deg); margin: 3px 3px 0; }
+.globo-mandos .btn-recorrer { border-color: var(--ocre) !important; color: var(--ocre) !important; }
+/* recorrido guiado */
+.globo-guia { left: clamp(16px, 2.2vw, 28px); bottom: 86px; top: auto; z-index: 4; width: min(430px, calc(100% - 300px)); }
+.globo-guia h2 { font: 400 1.15rem/1.2 var(--serif); margin: .25rem 0 .35rem; }
+.globo-guia p { font: 400 .84rem/1.5 var(--sans); margin: 0 0 .6rem; }
+.globo-guia .kicker { font: 500 .66rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ocre); }
+.globo-guia .fila { display: flex; gap: 6px; }
+.globo-guia button { font: 500 .78rem var(--sans); color: var(--tinta); background: transparent; border: 1px solid var(--borde); border-radius: 3px; min-height: 28px; padding: 0 10px; cursor: pointer; }
+.globo-guia button:disabled { opacity: .35; cursor: default; }
+.globo-guia #g-salir { margin-left: auto; }
+@media (max-width: 900px) { .globo-guia { width: calc(100% - 32px); bottom: 64px; } }

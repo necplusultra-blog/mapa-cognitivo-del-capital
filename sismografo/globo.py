@@ -9,15 +9,31 @@ Reúne, por economía y por año, lo que ya calculan otros módulos, sin cálcul
   - líneas de la rama criminal con sus países productores (criminal_escenarios.csv y los países declarados en
     criminal.py, narco.py).
 
-Ubicación dentro de cada país. Las estadísticas dan el número de asalariados productivos por país, no su lugar de
-trabajo. Para situarlos sobre la esfera, el globo reparte el total de cada país entre sus ciudades de más de 15 mil
-habitantes en proporción a su población (GeoNames, CC BY 4.0; caché en datos_cache/geonames_ciudades.csv). Es una
-aproximación declarada en la página: concentra en las ciudades a los asalariados agrícolas, que viven en el campo.
+Ubicación dentro de cada país (decisión de Pablo del 5 dic. 2026: los asalariados del campo deben aparecer en el
+campo). Las estadísticas dan el número de proletarios productivos por país, no su lugar de trabajo. El total de cada
+país se divide en una parte agrícola y una no agrícola: en los países de WIOD, con la parte de la agricultura en los
+asalariados de sus ramas productivas (la misma base de la estimación central; China sin asalariados agrícolas, como en
+la central); en los demás, con la proporción de asalariados de la agricultura entre los asalariados de las ramas
+mercantiles (OIT, encuestas de fuerza de trabajo; herramientas/ilo_agricultura.py). La parte
+no agrícola se reparte entre las ciudades de más de 15 mil habitantes según su población; la agrícola, entre las
+localidades de 1.000 a 15.000 habitantes (GeoNames, CC BY 4.0; cachés datos_cache/geonames_ciudades.csv y
+geonames_localidades.csv). Las localidades son un indicador del poblamiento rural; mejor sería una malla de población
+rural (GHS-POP), pendiente del archivo.
 
-Flujos. Las tablas dan, para cada economía, un saldo neto (horas cedidas menos horas recibidas), no flujos bilaterales.
-Los arcos se dibujan con un reparto de fondo común: el saldo de cada economía que cede se distribuye entre las que
-reciben en proporción a lo que cada una recibe. Es coherente con la idea de que el valor se redistribuye a través del
-mercado mundial en su conjunto, no en el comercio entre dos países; la página lo declara.
+Flujos de valor bilaterales (ICIO). Para cada par de economías c, p: E[c→p] dólares de exportación (parte capitalista)
+y H[c→p] horas que contienen (λ de herramientas/icio.py). Horas por dólar de cada sentido: h_cp = H/E. La transferencia
+entre ambas, a igual valor de cambio, es T = V × (h_pc − h_cp), con V la media del comercio en los dos sentidos: si un
+dólar de lo que p vende a c contiene más horas que un dólar de lo que c vende a p, c recibe tiempo de trabajo de p.
+T es antisimétrica (T[c,p] = −T[p,c]). Se publican los mayores flujos de cada año.
+
+Apropiación por las corporaciones de la IA. Ganancia operativa del último ejercicio de cada empresa (ia_empresas.csv),
+repartida por región según la parte de los ingresos que declara en su 10-K (datos_cache/ia_geografia.csv) y, dentro de
+cada región, según el PIB de los países. Supone márgenes iguales en todas las regiones (declarado).
+
+Rutas de la cocaína y del oro: tramos documentados por UNODC, Swissaid, GI-TOC y otras fuentes, con su volumen cuando
+la fuente lo da (toneladas) o cualitativo (alto, bajo). Son esquemáticos.
+
+Guerra y armas: muertes en combate (UCDP), gasto militar y comercio de armas (SIPRI), vía Banco Mundial (guerra.py).
 """
 import gettext
 import json
@@ -30,6 +46,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CENTRAL = 'educación y salud públicas fuera'
 CACHE_CIUDADES = os.path.join(RAIZ, 'datos_cache', 'geonames_ciudades.csv')
 MAX_CIUDADES = 120   # por país, en el JSON (las mayores; los pesos se renormalizan entre ellas)
+MAX_LOCALIDADES = 150   # localidades rurales de 1.000 a 15.000 habitantes por país (muestra fija de la caché)
 
 # Países productores de las líneas que no los declaran en criminal_parametros.csv (véanse narco.py y criminal.py)
 PRODUCTORES_EXTRA = {'narco': ('COL', 'PER', 'BOL', 'MEX'),
@@ -111,6 +128,247 @@ def _r(x, n=3):
     return None if x is None or not np.isfinite(x) else round(float(x), n)
 
 
+# --------------------------------------------------------------------------- asalariados agrícolas
+def _region_wb():
+    g = pd.read_csv(os.path.join(RAIZ, 'datos_cache', 'banco_mundial_grupos.csv'))
+    g['region'] = g.region.astype(str).str.strip()
+    return g[g.region != 'Aggregates'].set_index('iso3').region.to_dict()
+
+
+def _agricola_wiod():
+    """Parte de la agricultura (A01–A03) en los asalariados de las ramas productivas de WIOD (EMPE), 2000–2014: el mismo
+    conjunto con que horas_mundo.py cuenta a los proletarios productivos de los 42 países. China: 0, porque la
+    estimación central excluye a sus asalariados agrícolas (método «no agrícola»)."""
+    from sismografo.horas_mundo import CIRCULACION, FUERA, PUBLICAS, AGRO
+    fn = os.path.join(RAIZ, 'datos_cache', 'wiod_sea.xlsx')
+    if not os.path.exists(fn): return pd.DataFrame()
+    d = pd.read_excel(fn, sheet_name='DATA', engine='calamine')
+    yc = [c for c in d.columns if str(c).isdigit()]
+    E = d[d.variable == 'EMPE'].set_index(['country', 'code'])[yc]
+    improd = set(CIRCULACION + FUERA + PUBLICAS)
+    out = {}
+    for c in E.index.get_level_values(0).unique():
+        e = E.loc[c]; prod = [k for k in e.index if k not in improd]
+        den = e.loc[prod].sum()
+        out[c] = (e.loc[[k for k in AGRO if k in e.index]].sum() / den).where(den > 0)
+    S = pd.DataFrame(out); S.index = [int(x) for x in S.index]
+    S['CHN'] = 0.0
+    return S
+
+
+def agricola(paises, anios):
+    """Parte agrícola de los proletarios productivos de cada país y año.
+    1) Países de WIOD: la de WIOD (EMPE), 2000–2014; después se mantiene la de 2014.
+    2) Los demás: la parte de la agricultura en los asalariados de las ramas mercantiles (agricultura, industria,
+       construcción, minería y servicios públicos, servicios de mercado) de las encuestas de la OIT, interpolada entre
+       encuestas; fuera de ellas, el valor más cercano; sin encuestas, la mediana de la región del Banco Mundial."""
+    fn = os.path.join(RAIZ, 'datos_cache', 'ilo_asalariados_agricolas.csv')
+    out = {}
+    if not os.path.exists(fn): return {p: [0.0] * len(anios) for p in paises}, set()
+    W = _agricola_wiod()
+    A = pd.read_csv(fn)
+    den = A[['agr', 'man', 'con', 'mel', 'mkt']].sum(axis=1, min_count=4)
+    A['s'] = (A.agr / den).where(den > 0)
+    A = A.dropna(subset=['s'])
+    S = A.pivot_table(index='anio', columns='pais', values='s').reindex(range(min(anios) - 10, max(anios) + 1))
+    S = S.interpolate(limit_area='inside').ffill().bfill().reindex(anios)
+    reg = _region_wb()
+    con_dato = set(S.columns)
+    med = {}
+    for r in set(reg.values()):
+        cols = [c for c in S.columns if reg.get(c) == r]
+        med[r] = S[cols].median(axis=1) if cols else S.median(axis=1)
+    glob = S.median(axis=1)
+    for p in paises:
+        if p in W.columns and W[p].notna().any():
+            v = W[p].reindex(range(min(anios), max(anios) + 1)).ffill().bfill().reindex(anios); con_dato.add(p)
+        else:
+            v = S[p] if p in S.columns else med.get(reg.get(p), glob)
+        out[p] = [round(float(x), 4) for x in v.clip(0, 0.95).values]
+    return out, con_dato
+
+
+def localidades():
+    return pd.read_csv(os.path.join(RAIZ, 'datos_cache', 'geonames_localidades.csv'))
+
+
+# --------------------------------------------------------------------------- flujos bilaterales ICIO
+def flujos_bilaterales(validos, max_por_anio=260):
+    fn = os.path.join(RAIZ, 'datos_cache', 'externo', 'icio', 'icio_bilateral.csv.gz')
+    if not os.path.exists(fn): return None
+    B = pd.read_csv(fn)
+    B = B[~B.de.str.contains('_') & ~B.a.str.contains('_')]
+    out, totales = {}, {}
+    for y, g in B.groupby('anio'):
+        E = g.set_index(['de', 'a'])
+        inv = E.rename_axis(['a', 'de']).reorder_levels(['de', 'a'])
+        J = E.join(inv, rsuffix='_inv', how='inner').reset_index()
+        J = J[J.de < J.a]                                                  # cada par una vez
+        h1 = J.horas_mill / J.exportaciones_musd                          # horas por dólar de c → p
+        h2 = J.horas_mill_inv / J.exportaciones_musd_inv                  # horas por dólar de p → c
+        V = (J.exportaciones_musd + J.exportaciones_musd_inv) / 2
+        T = V * (h2 - h1)                                                  # > 0: c (de) recibe de p (a)
+        F = pd.DataFrame({'origen': np.where(T > 0, J.a, J.de), 'destino': np.where(T > 0, J.de, J.a), 'h': T.abs(),
+                          'v': V})
+        F = F[F.origen.isin(validos) & F.destino.isin(validos)].sort_values('h', ascending=False)
+        tot = F.h.sum()
+        totales[str(int(y))] = round(float(tot) / 1e3, 1)
+        out[str(int(y))] = [[r.origen, r.destino, round(float(r.h) / 1e3, 3), round(float(r.v) / 1e3, 2)] for r in F.head(max_por_anio).itertuples()]
+    return dict(anios=sorted(int(a) for a in out), flujos=out, total=totales)
+
+
+# --------------------------------------------------------------------------- apropiación por las corporaciones de la IA
+SEDES = {'Microsoft': (47.674, -122.121, 'Redmond'), 'Alphabet': (37.422, -122.084, 'Mountain View'), 'Amazon': (47.622, -122.337, 'Seattle'),
+         'Meta': (37.485, -122.148, 'Menlo Park'), 'Nvidia': (37.371, -121.964, 'Santa Clara'), 'Oracle': (30.243, -97.722, 'Austin'),
+         'Broadcom': (37.413, -122.149, 'Palo Alto'), 'AMD': (37.383, -121.971, 'Santa Clara')}
+# miembros geográficos que forman una partición de los ingresos de cada empresa (los agregados se descartan)
+PARTICION = {'Broadcom': ['country:US', 'avgo:ChinaincludingHongKongMember', 'country:SG', 'country:TW', 'avgo:AllOtherGeographiesMemberMember'],
+             'Meta': ['country:US', 'meta:USCanadaMember', 'srt:EuropeMember', 'srt:AsiaPacificMember', 'meta:RestOfWorldMember']}
+REG = {'EAP': 'East Asia & Pacific', 'ECA': 'Europe & Central Asia', 'LAC': 'Latin America & Caribbean', 'SAS': 'South Asia',
+       'MNA': 'Middle East, North Africa, Afghanistan & Pakistan', 'SSA': 'Sub-Saharan Africa', 'NAC': 'North America'}
+
+
+def _miembro(m, reg):
+    """Países de un miembro geográfico del XBRL; None = el resto del mundo (lo que la empresa no nombra)."""
+    import pycountry
+    if m.startswith('country:'):
+        c = pycountry.countries.get(alpha_2=m.split(':')[1]); return [c.alpha_3] if c else []
+    k = m.split(':')[1].lower()
+    por = lambda *rs: [p for p, r in reg.items() if r in [REG[x] for x in rs]]  # noqa: E731
+    if 'chinaincludinghongkong' in k: return ['CHN', 'HKG']
+    if 'uscanada' in k: return ['CAN']                                     # Meta: EE.UU. y Canadá menos EE.UU.
+    if 'emea' in k: return por('ECA', 'MNA', 'SSA')
+    if 'asiapacific' in k: return por('EAP', 'SAS')
+    if 'americasexcludingunitedstates' in k: return por('LAC') + ['CAN']
+    if k == 'europemember': return por('ECA')
+    if 'restofworld' in k and 'meta' in m: return por('LAC', 'MNA', 'SSA')
+    return None
+
+
+def apropiacion_ia(validos, mu_mundial):
+    fg, fe = os.path.join(RAIZ, 'datos_cache', 'ia_geografia.csv'), os.path.join(RAIZ, 'resultados', 'ia_empresas.csv')
+    if not (os.path.exists(fg) and os.path.exists(fe)): return None
+    G = pd.read_csv(fg); E = pd.read_csv(fe)
+    reg = _region_wb()
+    pib = pd.read_csv(os.path.join(RAIZ, 'datos_cache', 'banco_mundial_comercio.csv'))
+    pib = pib[pib.serie == 'pib'].sort_values('anio').groupby('iso3').valor.last()
+    flujos, empresas = [], []
+    for emp, g in G.groupby('empresa'):
+        e = E[E.empresa == emp].dropna(subset=['ganancia_operativa']).sort_values('anio')
+        if not len(e): continue
+        gan = float(e.ganancia_operativa.iloc[-1]); anio = int(e.anio.iloc[-1])
+        miembros = PARTICION.get(emp, list(g.miembro))
+        g = g.set_index('miembro')
+        rev = {m: float(g.ingresos_musd[m]) for m in miembros if m in g.index}
+        if emp == 'Meta' and 'meta:USCanadaMember' in rev: rev['meta:USCanadaMember'] -= rev.get('country:US', 0)
+        tot = sum(rev.values())
+        nombrados = set()
+        asign = {}
+        for m in rev:
+            ps = _miembro(m, reg)
+            if ps is not None:
+                ps = [p for p in ps if p not in nombrados or m.startswith('country:')]
+                asign[m] = ps; nombrados |= set(ps)
+        for m in rev:
+            if m not in asign: asign[m] = [p for p in validos if p not in nombrados]
+        por_pais = {}
+        for m, ps in asign.items():
+            ps = [p for p in ps if p in validos and p in pib.index]
+            w = pib.reindex(ps).fillna(0); 
+            if w.sum() <= 0: continue
+            for p, wi in (w / w.sum()).items():
+                por_pais[p] = por_pais.get(p, 0) + gan * rev[m] / tot * wi
+        sede = SEDES.get(emp)
+        empresas.append(dict(empresa=emp, anio=anio, ganancia_musd=gan, sede=sede[2] if sede else '', lat=sede[0] if sede else None,
+                             lng=sede[1] if sede else None, informe=str(g.informe.iloc[0]), fin=str(g.fin_ejercicio.iloc[0]),
+                             fuera_eeuu_pct=round((1 - por_pais.get('USA', 0) / gan) * 100, 1) if gan else None))
+        for p, v in por_pais.items():
+            flujos.append([p, emp, round(v / 1e3, 4), round(v * 1e6 / mu_mundial / 1e9, 4) if mu_mundial else None])
+    flujos.sort(key=lambda x: -x[2])
+    return dict(empresas=empresas, flujos=flujos, mu_mundial=mu_mundial)
+
+
+# --------------------------------------------------------------------------- rutas de la cocaína y del oro
+NODOS = {
+    'andes': (3.9, -77.0, 'Pacífico colombiano', 'Colombian Pacific'), 'guayaquil': (-2.2, -79.9, 'Guayaquil', 'Guayaquil'),
+    'callao': (-12.05, -77.15, 'Callao', 'Callao'), 'santos': (-23.96, -46.33, 'Santos', 'Santos'),
+    'centroamerica': (14.6, -87.2, 'Centroamérica', 'Central America'), 'mexico': (19.4, -99.1, 'México', 'Mexico'),
+    'eeuu': (34.0, -98.0, 'Estados Unidos', 'United States'), 'caribe': (18.5, -70.0, 'Caribe', 'Caribbean'),
+    'mar_norte': (51.6, 4.2, 'Amberes, Róterdam, Hamburgo', 'Antwerp, Rotterdam, Hamburg'), 'iberia': (39.5, -6.0, 'Península ibérica', 'Iberian Peninsula'),
+    'africa_occ': (11.8, -15.6, 'África occidental', 'West Africa'), 'africa_norte': (33.5, -7.6, 'África del norte', 'North Africa'),
+    'africa_austral': (-29.9, 31.0, 'África austral', 'Southern Africa'), 'oceania': (-33.9, 151.2, 'Oceanía', 'Oceania'),
+    'asia_or': (22.3, 114.2, 'Asia oriental', 'East Asia'), 'europa_se': (43.5, 20.0, 'Europa sudoriental', 'South-eastern Europe'),
+    'dubai': (25.2, 55.3, 'Dubái', 'Dubai'), 'suiza': (46.8, 8.2, 'Suiza', 'Switzerland'), 'india': (19.1, 72.9, 'India', 'India'),
+    'miami': (25.8, -80.2, 'Miami', 'Miami'), 'venezuela': (8.0, -66.0, 'Venezuela', 'Venezuela'),
+}
+UNODC = 'UNODC, World Drug Report 2023, anexo 7.2.4 (flujos de la cocaína según incautaciones, 2018–2021); UNODC, Global Report on Cocaine 2023'
+RUTAS = {
+    'cocaina': [
+        ('andes', 'centroamerica', 'alto', None, UNODC), ('centroamerica', 'mexico', 'alto', None, UNODC), ('mexico', 'eeuu', 'alto', None, UNODC),
+        ('andes', 'caribe', 'alto', None, UNODC), ('caribe', 'mar_norte', 'alto', None, UNODC), ('guayaquil', 'mar_norte', 'alto', None, UNODC),
+        ('santos', 'mar_norte', 'alto', None, UNODC), ('santos', 'africa_occ', 'bajo', None, UNODC), ('andes', 'africa_occ', 'bajo', None, UNODC),
+        ('africa_occ', 'iberia', 'bajo', None, UNODC), ('africa_occ', 'africa_norte', 'bajo', None, UNODC), ('africa_norte', 'iberia', 'bajo', None, UNODC),
+        ('santos', 'africa_austral', 'bajo', None, UNODC), ('callao', 'oceania', 'bajo', None, UNODC), ('callao', 'asia_or', 'bajo', None, UNODC),
+        ('centroamerica', 'mar_norte', 'bajo', None, UNODC), ('mar_norte', 'europa_se', 'bajo', None, UNODC)],
+    'oro': [
+        ('SDN', 'dubai', 'documentado', 29, 'Swissaid (2025): importaciones directas de los EAU desde Sudán, 2024'),
+        ('EGY', 'dubai', 'documentado', 27, 'Swissaid (2025): tránsito de oro sudanés por Egipto, 2024'),
+        ('TCD', 'dubai', 'documentado', 18, 'Swissaid (2025): tránsito por Chad, 2024'),
+        ('LBY', 'dubai', 'documentado', 9, 'Swissaid (2025): tránsito por Libia, 2024'),
+        ('UGA', 'dubai', 'documentado', 31, 'Swissaid (2025): Uganda, centro de reexportación de oro de la RDC, 2024'),
+        ('RWA', 'dubai', 'documentado', 19, 'Swissaid (2025): Ruanda, centro de reexportación de oro de la RDC, 2024'),
+        ('COD', 'UGA', 'alto', None, 'Swissaid (2025); Grupo de Expertos de la ONU sobre la RDC (2024)'),
+        ('COD', 'RWA', 'alto', None, 'Swissaid (2025); Grupo de Expertos de la ONU sobre la RDC (2024)'),
+        ('MLI', 'dubai', 'alto', None, 'Swissaid (2026): Guinea, Malí y Sudán entre los principales orígenes del oro africano no declarado'),
+        ('GIN', 'dubai', 'alto', None, 'Swissaid (2026)'), ('GHA', 'dubai', 'alto', None, 'Swissaid (2024, 2026)'),
+        ('BFA', 'dubai', 'alto', None, 'Swissaid (2024)'),
+        ('dubai', 'suiza', 'bajo', None, 'Swissaid (2024): el oro blanqueado en los EAU llega a refinerías de Suiza'),
+        ('dubai', 'india', 'bajo', None, 'Swissaid (2024): India, otro gran importador de oro africano'),
+        ('PER', 'india', 'alto', None, 'Chatham House (2025); FACT Coalition (2025)'), ('PER', 'dubai', 'alto', None, 'Chatham House (2025)'),
+        ('PER', 'miami', 'documentado', None, 'FACT Coalition (2025): exportaciones de oro peruano a EE.UU. cercanas a mil millones de dólares en 2023'),
+        ('venezuela', 'COL', 'documentado', None, 'Pardo-Herrera (2022, GMU): 68,2 t de oro contrabandeado por Cúcuta y exportado a EE.UU., 2010–2021'),
+        ('COL', 'miami', 'documentado', None, 'Pardo-Herrera (2022, GMU)'),
+        ('BOL', 'india', 'alto', None, 'LBMA (2024): exportaciones bolivianas a India y los EAU por encima de la producción conocida'),
+        ('BOL', 'dubai', 'alto', None, 'LBMA (2024)'),
+        ('GUY', 'dubai', 'documentado', 12.6, 'GI-TOC (2026): diferencia entre importaciones de los EAU y exportaciones declaradas de Guyana, 2018–2024'),
+        ('BRA', 'venezuela', 'bajo', None, 'GI-TOC (2026): Venezuela como destino regional del oro ilícito'),
+        ('GUY', 'venezuela', 'bajo', None, 'GI-TOC (2026)')],
+}
+
+
+def rutas(paises):
+    def pos(k):
+        if k in NODOS: return NODOS[k][0], NODOS[k][1], NODOS[k][2], NODOS[k][3]
+        P = paises.get(k)
+        return (P['centro'][0], P['centro'][1], P['es'], P['en']) if P and P.get('centro') else None
+    out = {}
+    for tipo, L in RUTAS.items():
+        R = []
+        for de, a, vol, t, fuente in L:
+            p, q = pos(de), pos(a)
+            if not p or not q: continue
+            R.append(dict(de=de, a=a, lat1=p[0], lng1=p[1], lat2=q[0], lng2=q[1], de_es=p[2], de_en=p[3], a_es=q[2], a_en=q[3],
+                          volumen=vol, toneladas=t, fuente=fuente))
+        out[tipo] = R
+    return out
+
+
+# --------------------------------------------------------------------------- guerra y armas
+def guerra(paises, anios):
+    fn = os.path.join(RAIZ, 'resultados', 'guerra_paises.csv')
+    if not os.path.exists(fn): return None
+    W = pd.read_csv(fn)
+    for iso, P in paises.items():
+        g = W[W.iso3 == iso].set_index('anio').reindex(anios)
+        def col(c, n=2): return [_r(v, n) if c in g else None for v in (g[c] if c in g else [None] * len(anios))]
+        P['muertes'] = col('muertes_combate', 0); P['gasto_pct'] = col('gasto_militar_pct_pib', 2)
+        P['armas_x'] = [_r(v / 1e6, 1) if v is not None and np.isfinite(v) else None for v in (g.exportaciones_armas_tiv if 'exportaciones_armas_tiv' in g else [None] * len(anios))]
+        P['armas_m'] = [_r(v / 1e6, 1) if v is not None and np.isfinite(v) else None for v in (g.importaciones_armas_tiv if 'importaciones_armas_tiv' in g else [None] * len(anios))]
+    fj = os.path.join(RAIZ, 'site', 'data', 'guerra.json')
+    return json.load(open(fj)) if os.path.exists(fj) else {}
+
+
+
 def construir(dir_res=None, dir_site=None):
     dir_res = dir_res or os.path.join(RAIZ, 'resultados')
     dir_site = dir_site or os.path.join(RAIZ, 'site')
@@ -120,6 +378,8 @@ def construir(dir_res=None, dir_site=None):
     nombre = _nombres()
     POB = _poblacion(anios)
     CI = ciudades()
+    LO = localidades()
+    AGR, agr_con_dato = agricola(sorted(D.pais.unique()), anios)
 
     paises, puntos = {}, []
     for iso, g in D.groupby('pais'):
@@ -136,11 +396,19 @@ def construir(dir_res=None, dir_site=None):
             obreros=[_r(v) for v in g.obreros_mill], plus=[_r(v / 1e3, 4) for v in g.plustrabajo_mill_h],
             plus_neto=[_r(v / 1e3, 4) for v in g.plustrabajo_neto_mill_h], necesario=[_r(v / 1e3, 4) for v in g.necesario_mill_h],
             e=[_r(v) for v in g.e], e_neta=[_r(v) for v in g.e_neta], horas=[_r(v / 1e3, 4) for v in g.horas_mill],
-            pob=[_r(v) for v in pob.values])
+            pob=[_r(v) for v in pob.values], agr=AGR.get(iso), agr_dato=iso in agr_con_dato)
+        # puntos: [lat, lng, país, peso no agrícola, peso agrícola]; el peso de cada año es
+        # obreros × ((1 − agr) × peso no agrícola + agr × peso agrícola)
+        rur = LO[LO.pais == iso].head(MAX_LOCALIDADES)
         if len(c):
             w = c.poblacion / c.poblacion.sum()
-            for (_, fila), wi in zip(c.iterrows(), w):
-                puntos.append([float(fila.lat), float(fila.lon), iso, round(float(wi), 5)])
+            wr = w if not len(rur) else 0 * w      # sin localidades rurales: la parte agrícola también va a las ciudades
+            for (_, fila), wi, wri in zip(c.iterrows(), w, wr):
+                puntos.append([float(fila.lat), float(fila.lon), iso, round(float(wi), 5), round(float(wri), 5)])
+        if len(rur):
+            w = rur.poblacion / rur.poblacion.sum()
+            for (_, fila), wi in zip(rur.iterrows(), w):
+                puntos.append([float(fila.lat), float(fila.lon), iso, 0.0, round(float(wi), 5)])
 
     # totales mundiales (comprobación contra las cifras del sitio)
     tot = D.groupby('anio').agg(obreros=('obreros_mill', 'sum'), plus=('plustrabajo_mill_h', 'sum'),
@@ -162,6 +430,19 @@ def construir(dir_res=None, dir_site=None):
         flujos['comercio'] = dict(anios=sorted(int(a) for a in I.anio.unique()), paises={
             iso: {str(int(r.anio)): [_r(r.transferencia_horas / 1e9, 3), _r(r.transferencia_pct_horas, 2)] for r in g.itertuples()}
             for iso, g in I.groupby('iso3')})
+
+    validos = set(paises)
+    bil = flujos_bilaterales(validos)
+    if bil: flujos['icio_bilateral'] = bil
+    # μ̄ del último año (como en la rama criminal) para expresar en horas la apropiación por las corporaciones de la IA
+    mu_m = None
+    fe = os.path.join(dir_res, 'criminal_escenarios.csv')
+    if os.path.exists(fe):
+        q = pd.read_csv(fe)
+        if 'mu_mundial' in q and q.mu_mundial.notna().any(): mu_m = float(q.mu_mundial.dropna().iloc[0])
+    ia_ = apropiacion_ia(validos, mu_m)
+    rut = rutas(paises)
+    gue = guerra(paises, anios)
 
     # rama criminal
     crim = []
@@ -189,7 +470,7 @@ def construir(dir_res=None, dir_site=None):
                mundo=dict(obreros=[_r(v, 1) for v in tot.obreros], plus=[_r(v / 1e3, 1) for v in tot.plus],
                           plus_neto=[_r(v / 1e3, 1) for v in tot.plus_neto], horas=[_r(v / 1e3, 1) for v in tot.horas],
                           pob=[_r(v, 1) for v in pob_mundo.values]),
-               flujos=flujos, criminal=crim, criminal_totales=crim_tot)
+               flujos=flujos, criminal=crim, criminal_totales=crim_tot, ia=ia_, rutas=rut, guerra=gue)
     os.makedirs(os.path.join(dir_site, 'data'), exist_ok=True)
     with open(os.path.join(dir_site, 'data', 'globo.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
