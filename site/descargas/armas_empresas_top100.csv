@@ -1,0 +1,1801 @@
+anio,rango,empresa,pais_nombre,pais,ingresos_armas_musd,ingresos_totales_musd
+2024,1,Lockheed Martin Corp.,United States,USA,64650.0,71040.0
+2024,2,RTX,United States,USA,43600.0,80740.0
+2024,3,Northrop Grumman Corp.,United States,USA,37850.0,41030.0
+2024,4,BAE Systems,United Kingdom,GBR,33790.0,35400.0
+2024,5,General Dynamics Corp.,United States,USA,33630.0,47720.0
+2024,6,Boeing,United States,USA,30550.0,66520.0
+2024,7,Rostec,Russia,RUS,27120.0,38890.0
+2024,8,AVIC,China,CHN,20320.0,81290.0
+2024,9,CETC,China,CHN,18920.0,55230.0
+2024,10,L3Harris Technologies,United States,USA,16210.0,21330.0
+2024,11,NORINCO,China,CHN,13970.0,61580.0
+2024,12,Leonardo,Italy,ITA,13830.0,19210.0
+2024,13,Airbus,Trans-European,Trans-European,13370.0,74890.0
+2024,14,CSSC,China,CHN,12330.0,49630.0
+2024,15,Thales,France,FRA,11800.0,22260.0
+2024,16,HII,United States,USA,10280.0,11540.0
+2024,17,CASC,China,CHN,10230.0,34100.0
+2024,18,Leidos,United States,USA,9370.0,16660.0
+2024,19,Amentum,United States,USA,8330.0,13860.0
+2024,20,Rheinmetall,Germany,DEU,8240.0,10550.0
+2024,21,Hanwha Group,South Korea,KOR,7970.0,64100.0
+2024,22,Booz Allen Hamilton,United States,USA,7810.0,11980.0
+2024,23,Rolls-Royce,United Kingdom,GBR,7200.0,22810.0
+2024,24,CACI International,United States,USA,6510.0,8630.0
+2024,25,Elbit Systems,Israel,ISR,6280.0,6830.0
+2024,26,AECC,China,CHN,6260.0,
+2024,27,Honeywell International,United States,USA,6090.0,38500.0
+2024,28,Saab,Sweden,SWE,5550.0,6030.0
+2024,29,Safran,France,FRA,5320.0,29550.0
+2024,30,MBDA,Trans-European,Trans-European,5260.0,5310.0
+2024,31,Israel Aerospace Industries,Israel,ISR,5190.0,6110.0
+2024,32,Mitsubishi Heavy Industries,Japan,JPN,5030.0,33190.0
+2024,33,GE Aerospace,United States,USA,4890.0,38700.0
+2024,34,Rafael,Israel,ISR,4700.0,4800.0
+2024,35,KBR,United States,USA,4680.0,7740.0
+2024,36,Naval Group,France,FRA,4660.0,4710.0
+2024,37,EDGE Group,United Arab Emirates,ARE,4660.0,4900.0
+2024,38,CSGC,China,CHN,4580.0,44680.0
+2024,39,Babcock International Group,United Kingdom,GBR,4570.0,6170.0
+2024,40,Dassault Aviation Group,France,FRA,4290.0,6740.0
+2024,41,United Shipbuilding Corp.,Russia,RUS,4110.0,4960.0
+2024,42,KNDS,Trans-European,Trans-European,4110.0,4110.0
+2024,43,Science Applications International Corp.,United States,USA,3890.0,7480.0
+2024,44,Hindustan Aeronautics,India,IND,3810.0,4010.0
+2024,45,V2X,United States,USA,3760.0,4320.0
+2024,46,Czechoslovak Group,Czechia,CZE,3630.0,4340.0
+2024,47,ASELSAN,Türkiye,TUR,3470.0,3660.0
+2024,48,Textron,United States,USA,3290.0,13700.0
+2024,49,TransDigm Group,United States,USA,3180.0,7940.0
+2024,50,NCSIST,Taiwan,TWN,3110.0,3190.0
+2024,51,PGZ,Poland,POL,3040.0,3380.0
+2024,52,JSC Ukrainian Defense Industry,Ukraine,UKR,3010.0,3010.0
+2024,53,Fincantieri,Italy,ITA,2990.0,8790.0
+2024,54,Parker-Hannifin Corp.,United States,USA,2740.0,19850.0
+2024,55,Kawasaki Heavy Industries,Japan,JPN,2650.0,14060.0
+2024,56,Bechtel Corp.,United States,USA,2640.0,23000.0
+2024,57,ST Engineering,Singapore,SGP,2620.0,8440.0
+2024,58,Bharat Electronics,India,IND,2470.0,2750.0
+2024,59,Serco Group,United Kingdom,GBR,2420.0,6760.0
+2024,60,LIG Nex1,South Korea,KOR,2400.0,2400.0
+2024,61,ThyssenKrupp,Germany,DEU,2290.0,37900.0
+2024,62,Hensoldt,Germany,DEU,2240.0,2420.0
+2024,63,Parsons Corp.,United States,USA,2220.0,6750.0
+2024,64,Fujitsu,Japan,JPN,2190.0,23440.0
+2024,65,Turkish Aerospace Industries,Türkiye,TUR,2160.0,2700.0
+2024,66,Oshkosh Corp.,United States,USA,2160.0,10730.0
+2024,67,Diehl,Germany,DEU,2110.0,5080.0
+2024,68,BWX Technologies,United States,USA,2070.0,2700.0
+2024,69,Teledyne Technologies,United States,USA,2050.0,5670.0
+2024,70,Korea Aerospace Industries,South Korea,KOR,2010.0,2640.0
+2024,71,QinetiQ,United Kingdom,GBR,1950.0,2470.0
+2024,72,Sierra Nevada Corp.,United States,USA,1940.0,2000.0
+2024,73,Baykar,Türkiye,TUR,1900.0,2000.0
+2024,74,General Atomics,United States,USA,1890.0,
+2024,75,Eaton,United States,USA,1870.0,24880.0
+2024,76,Mitsubishi Electric Corp.,Japan,JPN,1850.0,36460.0
+2024,77,SpaceX,United States,USA,1810.0,
+2024,78,Curtiss-Wright Corp.,United States,USA,1790.0,3120.0
+2024,79,Kongsberg Gruppen,Norway,NOR,1780.0,4550.0
+2024,80,Hyundai Rotem,South Korea,KOR,1730.0,3210.0
+2024,81,Amphenol Corp.,United States,USA,1670.0,15220.0
+2024,82,CNNC,China,CHN,1670.0,38750.0
+2024,83,NEC Corp.,Japan,JPN,1540.0,22600.0
+2024,84,United Launch Alliance,United States,USA,1540.0,
+2024,85,CAE,Canada,CAN,1460.0,3440.0
+2024,86,Moog,United States,USA,1400.0,3610.0
+2024,87,Roketsan,Türkiye,TUR,1390.0,1390.0
+2024,88,Navantia,Spain,ESP,1270.0,1650.0
+2024,89,HEICO Corp.,United States,USA,1250.0,3860.0
+2024,90,Melrose Industries,United Kingdom,GBR,1240.0,4430.0
+2024,91,Mazagon Dock Shipbuilders,India,IND,1230.0,1370.0
+2024,92,ViaSat,United States,USA,1220.0,4520.0
+2024,93,MKE,Türkiye,TUR,1210.0,1210.0
+2024,94,Howmet Aerospace,United States,USA,1160.0,7430.0
+2024,95,Keysight Technologies,United States,USA,1150.0,4980.0
+2024,96,DEFEND ID,Indonesia,IDN,1140.0,1640.0
+2024,97,TTM Technologies,United States,USA,1130.0,2440.0
+2024,98,Mitre Corp.,United States,USA,1120.0,
+2024,99,The Aerospace Corp.,United States,USA,1100.0,1400.0
+2024,100,Ultra Electronics Group,United Kingdom,GBR,1070.0,1240.0
+2023,1,Lockheed Martin Corp.,United States,USA,60810.0,67570.0
+2023,2,RTX,United States,USA,40660.0,68920.0
+2023,3,Northrop Grumman Corp.,United States,USA,35570.0,39290.0
+2023,4,Boeing,United States,USA,31100.0,77790.0
+2023,5,General Dynamics Corp.,United States,USA,30200.0,42270.0
+2023,6,BAE Systems,United Kingdom,GBR,29040.0,30370.0
+2023,7,Rostec,Russia,RUS,21680.0,33350.0
+2023,8,CETC,China,CHN,21370.0,55990.0
+2023,9,AVIC,China,CHN,20850.0,83430.0
+2023,10,NORINCO,China,CHN,20560.0,76600.0
+2023,11,L3Harris Technologies,United States,USA,14760.0,19420.0
+2023,12,Airbus,Trans-European,Trans-European,12890.0,70710.0
+2023,13,Leonardo,Italy,ITA,12390.0,16520.0
+2023,14,CASC,China,CHN,12350.0,41170.0
+2023,15,CSSC,China,CHN,11480.0,48950.0
+2023,16,Thales,France,FRA,10350.0,19910.0
+2023,17,HII,United States,USA,10300.0,11450.0
+2023,18,CASIC,China,CHN,8850.0,27640.0
+2023,19,Leidos,United States,USA,8730.0,15440.0
+2023,20,Booz Allen Hamilton,United States,USA,6900.0,10660.0
+2023,21,Rolls-Royce,United Kingdom,GBR,6290.0,19120.0
+2023,22,AECC,China,CHN,5780.0,
+2023,23,Amentum,United States,USA,5760.0,7870.0
+2023,24,Hanwha Group,South Korea,KOR,5710.0,61350.0
+2023,25,CACI International,United States,USA,5700.0,7660.0
+2023,26,Rheinmetall,Germany,DEU,5480.0,7750.0
+2023,27,Elbit Systems,Israel,ISR,5380.0,5980.0
+2023,28,CSGC,China,CHN,5130.0,43930.0
+2023,29,Honeywell International,United States,USA,4990.0,36660.0
+2023,30,MBDA,Trans-European,Trans-European,4760.0,4810.0
+2023,31,General Electric,United States,USA,4710.0,67950.0
+2023,32,Naval Group,France,FRA,4550.0,4600.0
+2023,33,Safran,France,FRA,4510.0,25060.0
+2023,34,Israel Aerospace Industries,Israel,ISR,4490.0,5330.0
+2023,35,Saab,Sweden,SWE,4360.0,4850.0
+2023,36,KBR,United States,USA,4230.0,6960.0
+2023,37,Babcock International Group,United Kingdom,GBR,3970.0,5450.0
+2023,38,United Shipbuilding Corp.,Russia,RUS,3900.0,4700.0
+2023,39,Mitsubishi Heavy Industries,Japan,JPN,3890.0,33210.0
+2023,40,Science Applications International Corp.,United States,USA,3870.0,7440.0
+2023,41,Rafael,Israel,ISR,3730.0,3810.0
+2023,42,Hindustan Aeronautics,India,IND,3710.0,3910.0
+2023,43,KNDS,Trans-European,Trans-European,3510.0,3510.0
+2023,44,V2X,United States,USA,3410.0,3960.0
+2023,45,Dassault Aviation Group,France,FRA,3220.0,5190.0
+2023,46,NCSIST,Taiwan,TWN,3220.0,3360.0
+2023,47,Bechtel Corp.,United States,USA,2970.0,20600.0
+2023,48,Textron,United States,USA,2940.0,13680.0
+2023,49,Fincantieri,Italy,ITA,2820.0,8270.0
+2023,50,Parker-Hannifin Corp.,United States,USA,2600.0,19930.0
+2023,51,TransDigm Group,United States,USA,2570.0,6590.0
+2023,52,ASELSAN,Türkiye,TUR,2440.0,2560.0
+2023,53,Jacobs Engineering Group,United States,USA,2350.0,16350.0
+2023,54,Korea Aerospace Industries,South Korea,KOR,2290.0,2910.0
+2023,55,Serco Group,United Kingdom,GBR,2280.0,6640.0
+2023,56,ST Engineering,Singapore,SGP,2230.0,7520.0
+2023,57,JSC Ukrainian Defense Industry,Ukraine,UKR,2210.0,2210.0
+2023,58,General Atomics,United States,USA,2120.0,
+2023,59,Teledyne Technologies,United States,USA,2110.0,5640.0
+2023,60,PGZ,Poland,POL,2060.0,2290.0
+2023,61,Kawasaki Heavy Industries,Japan,JPN,2060.0,13190.0
+2023,62,Oshkosh Corp.,United States,USA,2000.0,9660.0
+2023,63,ThyssenKrupp,Germany,DEU,1990.0,40550.0
+2023,64,Bharat Electronics,India,IND,1940.0,2400.0
+2023,65,Sierra Nevada Corp.,United States,USA,1930.0,1990.0
+2023,66,Baykar,Türkiye,TUR,1900.0,2000.0
+2023,67,BWX Technologies,United States,USA,1890.0,2500.0
+2023,68,Fujitsu,Japan,JPN,1850.0,26790.0
+2023,69,QinetiQ,United Kingdom,GBR,1850.0,2370.0
+2023,70,Hensoldt,Germany,DEU,1850.0,2000.0
+2023,71,CNNC,China,CHN,1840.0,39680.0
+2023,72,Parsons Corp.,United States,USA,1840.0,5440.0
+2023,73,LIG Nex1,South Korea,KOR,1770.0,1770.0
+2023,74,Eaton,United States,USA,1710.0,23200.0
+2023,75,Turkish Aerospace Industries,Türkiye,TUR,1700.0,2210.0
+2023,76,Curtiss-Wright Corp.,United States,USA,1580.0,2850.0
+2023,77,Kongsberg Gruppen,Norway,NOR,1500.0,3840.0
+2023,78,Amphenol Corp.,United States,USA,1380.0,12560.0
+2023,79,CAE,Canada,CAN,1370.0,3170.0
+2023,80,Diehl,Germany,DEU,1350.0,4200.0
+2023,81,Czechoslovak Group,Czechia,CZE,1270.0,1880.0
+2023,82,Keysight Technologies,United States,USA,1250.0,5460.0
+2023,83,Moog,United States,USA,1240.0,3320.0
+2023,84,Hyundai Rotem,South Korea,KOR,1210.0,2750.0
+2023,85,Navantia,Spain,ESP,1190.0,1550.0
+2023,86,Melrose Industries,United Kingdom,GBR,1190.0,4160.0
+2023,87,ViaSat,United States,USA,1140.0,4280.0
+2023,88,NEC Corp.,Japan,JPN,1140.0,24800.0
+2023,89,Fluor Corp.,United States,USA,1110.0,15470.0
+2023,90,Mitre Corp.,United States,USA,1100.0,2360.0
+2023,91,Mazagon Dock Shipbuilders,India,IND,1090.0,1150.0
+2023,92,Roketsan,Türkiye,TUR,1080.0,1080.0
+2023,93,The Aerospace Corp.,United States,USA,1060.0,1290.0
+2023,94,Mitsubishi Electric Corp.,Japan,JPN,1050.0,37500.0
+2023,95,HEICO Corp.,United States,USA,1040.0,2970.0
+2023,96,United Launch Alliance,United States,USA,1030.0,
+2023,97,Howmet Aerospace,United States,USA,1020.0,6640.0
+2023,98,NVL,Germany,DEU,1010.0,2020.0
+2023,99,TTM Technologies,United States,USA,1010.0,2230.0
+2023,100,Arconic,United States,USA,970.0,7840.0
+2022,1,Lockheed Martin Corp.,United States,USA,59390.0,65980.0
+2022,2,Raytheon Technologies,United States,USA,39570.0,67070.0
+2022,3,Northrop Grumman Corp.,United States,USA,32300.0,36600.0
+2022,4,Boeing,United States,USA,29300.0,66610.0
+2022,5,General Dynamics Corp.,United States,USA,28120.0,39410.0
+2022,6,BAE Systems,United Kingdom,GBR,26480.0,27730.0
+2022,7,NORINCO,China,CHN,22060.0,82540.0
+2022,8,CETC,China,CHN,21820.0,56310.0
+2022,9,AVIC,China,CHN,20620.0,82500.0
+2022,10,Rostec,Russia,RUS,16810.0,30300.0
+2022,11,CASC,China,CHN,13960.0,44410.0
+2022,12,Leonardo,Italy,ITA,12840.0,15480.0
+2022,13,L3Harris Technologies,United States,USA,12630.0,17060.0
+2022,14,Airbus,Trans-European,Trans-European,12090.0,61810.0
+2022,15,CASIC,China,CHN,11770.0,37360.0
+2022,16,CSSC,China,CHN,10440.0,51440.0
+2022,17,HII,United States,USA,9630.0,10680.0
+2022,18,Thales,France,FRA,9420.0,18480.0
+2022,19,Leidos,United States,USA,8240.0,14400.0
+2022,20,Booz Allen Hamilton,United States,USA,5900.0,9260.0
+2022,21,CSGC,China,CHN,5880.0,42830.0
+2022,22,Amentum,United States,USA,5730.0,7680.0
+2022,23,Rolls-Royce,United Kingdom,GBR,5670.0,15650.0
+2022,24,AECC,China,CHN,5140.0,
+2022,25,Dassault Aviation Group,France,FRA,5070.0,7290.0
+2022,26,Elbit Systems,Israel,ISR,4960.0,5510.0
+2022,27,CACI International,United States,USA,4820.0,6700.0
+2022,28,Honeywell International,United States,USA,4630.0,35470.0
+2022,29,Rheinmetall,Germany,DEU,4550.0,6740.0
+2022,30,Naval Group,France,FRA,4530.0,4580.0
+2022,31,General Electric,United States,USA,4410.0,76560.0
+2022,32,Peraton,United States,USA,4410.0,7000.0
+2022,33,MBDA,Trans-European,Trans-European,4380.0,4430.0
+2022,34,United Shipbuilding Corp.,Russia,RUS,4280.0,5440.0
+2022,35,KBR,United States,USA,4270.0,6560.0
+2022,36,Safran,France,FRA,4200.0,20020.0
+2022,37,Israel Aerospace Industries,Israel,ISR,4100.0,4970.0
+2022,38,Science Applications International Corp.,United States,USA,3780.0,7700.0
+2022,39,Saab,Sweden,SWE,3700.0,4150.0
+2022,40,Babcock International Group,United Kingdom,GBR,3680.0,5470.0
+2022,41,Hindustan Aeronautics,India,IND,3460.0,3640.0
+2022,42,Rafael,Israel,ISR,3380.0,3450.0
+2022,43,KNDS,Trans-European,Trans-European,3370.0,3370.0
+2022,44,Mitsubishi Heavy Industries,Japan,JPN,3360.0,32000.0
+2022,45,Textron,United States,USA,2910.0,12870.0
+2022,46,Hanwha Aerospace,South Korea,KOR,2780.0,5560.0
+2022,47,Fincantieri,Italy,ITA,2760.0,7830.0
+2022,48,Bechtel Corp.,United States,USA,2740.0,16800.0
+2022,49,NCSIST,Taiwan,TWN,2590.0,2860.0
+2022,50,V2X,United States,USA,2520.0,2890.0
+2022,51,TransDigm Group,United States,USA,2330.0,5430.0
+2022,52,Parker-Hannifin Corp.,United States,USA,2270.0,19070.0
+2022,53,ManTech International Corp.,United States,USA,2190.0,2690.0
+2022,54,ST Engineering,Singapore,SGP,2180.0,6550.0
+2022,55,General Atomics,United States,USA,2140.0,
+2022,56,Jacobs Engineering Group,United States,USA,2090.0,14920.0
+2022,57,Oshkosh Corp.,United States,USA,2060.0,8280.0
+2022,58,Teledyne Technologies,United States,USA,2020.0,5460.0
+2022,59,ASELSAN,Türkiye,TUR,2020.0,2130.0
+2022,60,CNNC,China,CHN,1940.0,39050.0
+2022,61,ThyssenKrupp,Germany,DEU,1930.0,43270.0
+2022,62,Bharat Electronics,India,IND,1920.0,2210.0
+2022,63,Serco Group,United Kingdom,GBR,1850.0,5880.0
+2022,64,Kawasaki Heavy Industries,Japan,JPN,1830.0,13140.0
+2022,65,LIG Nex1,South Korea,KOR,1720.0,1720.0
+2022,66,BWX Technologies,United States,USA,1700.0,2230.0
+2022,67,Hensoldt,Germany,DEU,1660.0,1800.0
+2022,68,QinetiQ,United Kingdom,GBR,1620.0,1950.0
+2022,69,PGZ,Poland,POL,1600.0,1780.0
+2022,70,Sierra Nevada Corp.,United States,USA,1560.0,1660.0
+2022,71,Korea Aerospace Industries,South Korea,KOR,1550.0,2150.0
+2022,72,Parsons Corp.,United States,USA,1540.0,4200.0
+2022,73,Eaton,United States,USA,1520.0,20750.0
+2022,74,Aerojet Rocketdyne,United States,USA,1500.0,2240.0
+2022,75,Baykar,Türkiye,TUR,1420.0,1500.0
+2022,76,CAE,Canada,CAN,1420.0,3230.0
+2022,77,Curtiss-Wright Corp.,United States,USA,1390.0,2560.0
+2022,78,Moog,United States,USA,1280.0,3040.0
+2022,79,Fujitsu,Japan,JPN,1270.0,28280.0
+2022,80,UkrOboronProm,Ukraine,UKR,1260.0,1280.0
+2022,81,Kongsberg Gruppen,Norway,NOR,1230.0,3310.0
+2022,82,Keysight Technologies,United States,USA,1170.0,5420.0
+2022,83,Amphenol Corp.,United States,USA,1140.0,12620.0
+2022,84,Turkish Aerospace Industries,Türkiye,TUR,1090.0,1480.0
+2022,85,United Launch Alliance,United States,USA,1070.0,1160.0
+2022,86,Melrose Industries,United Kingdom,GBR,1060.0,9290.0
+2022,87,The Aerospace Corp.,United States,USA,1040.0,1190.0
+2022,88,Fluor Corp.,United States,USA,1030.0,13740.0
+2022,89,Mitre Corp.,United States,USA,1020.0,2200.0
+2022,90,Navantia,Spain,ESP,990.0,1410.0
+2022,91,Austal,Australia,AUS,980.0,1100.0
+2022,92,Mazagon Dock Shipbuilders,India,IND,970.0,1000.0
+2022,93,Mercury Systems,United States,USA,960.0,970.0
+2022,94,Diehl,Germany,DEU,950.0,3690.0
+2022,95,Ball Corp.,United States,USA,930.0,15350.0
+2022,96,Ultra Electronics Group,United Kingdom,GBR,930.0,1220.0
+2022,97,Howmet Aerospace,United States,USA,920.0,5660.0
+2022,98,Roketsan,Türkiye,TUR,860.0,860.0
+2022,99,TTM Technologies,United States,USA,860.0,2500.0
+2022,100,HEICO Corp.,United States,USA,860.0,2210.0
+2021,1,Lockheed Martin Corp.,United States,USA,60340.0,67040.0
+2021,2,Raytheon Technologies,United States,USA,41850.0,64390.0
+2021,3,Boeing,United States,USA,33420.0,62290.0
+2021,4,Northrop Grumman Corp.,United States,USA,29880.0,35670.0
+2021,5,General Dynamics Corp.,United States,USA,27550.0,38470.0
+2021,6,BAE Systems,United Kingdom,GBR,27080.0,28300.0
+2021,7,NORINCO,China,CHN,21570.0,81610.0
+2021,8,AVIC,China,CHN,20110.0,80450.0
+2021,9,Rostec,Russia,RUS,15550.0,28030.0
+2021,10,CETC,China,CHN,14990.0,55440.0
+2021,11,CASC,China,CHN,14260.0,43410.0
+2021,12,Leonardo,Italy,ITA,13870.0,16720.0
+2021,13,L3Harris Technologies,United States,USA,13360.0,17810.0
+2021,14,CASIC,China,CHN,12870.0,40850.0
+2021,15,CSSC,China,CHN,10870.0,52650.0
+2021,16,Airbus,Trans-European,Trans-European,10850.0,61670.0
+2021,17,Thales,France,FRA,9770.0,19150.0
+2021,18,HII,United States,USA,8570.0,9520.0
+2021,19,Leidos,United States,USA,8030.0,13740.0
+2021,20,Dassault Aviation Group,France,FRA,6250.0,8550.0
+2021,21,CSGC,China,CHN,5910.0,44360.0
+2021,22,Rolls-Royce,United Kingdom,GBR,5650.0,15060.0
+2021,23,Booz Allen Hamilton,United States,USA,5600.0,8360.0
+2021,24,Honeywell International,United States,USA,5150.0,34390.0
+2021,25,Safran,France,FRA,5050.0,18040.0
+2021,26,Amentum,United States,USA,5020.0,6400.0
+2021,27,MBDA,Trans-European,Trans-European,4960.0,5010.0
+2021,28,AECC,China,CHN,4940.0,
+2021,29,Peraton,United States,USA,4830.0,7000.0
+2021,30,Elbit Systems,Israel,ISR,4750.0,5280.0
+2021,31,Naval Group,France,FRA,4740.0,4790.0
+2021,32,Rheinmetall,Germany,DEU,4450.0,6690.0
+2021,33,CACI International,United States,USA,4330.0,6200.0
+2021,34,General Electric,United States,USA,4140.0,74200.0
+2021,35,Mitsubishi Heavy Industries,Japan,JPN,4110.0,35160.0
+2021,36,Saab,Sweden,SWE,4090.0,4570.0
+2021,37,United Shipbuilding Corp.,Russia,RUS,4020.0,5090.0
+2021,38,Tactical Missiles Corp.,Russia,RUS,3990.0,4070.0
+2021,39,Israel Aerospace Industries,Israel,ISR,3870.0,4480.0
+2021,40,Science Applications International Corp.,United States,USA,3550.0,7390.0
+2021,41,KBR,United States,USA,3530.0,7340.0
+2021,42,Textron,United States,USA,3350.0,12380.0
+2021,43,Hindustan Aeronautics,India,IND,3300.0,3470.0
+2021,44,Hanwha Aerospace,South Korea,KOR,3250.0,5610.0
+2021,45,KNDS,Trans-European,Trans-European,3190.0,3190.0
+2021,46,Babcock International Group,United Kingdom,GBR,3100.0,5640.0
+2021,47,Rafael,Israel,ISR,3010.0,3080.0
+2021,48,Fincantieri,Italy,ITA,2870.0,7880.0
+2021,49,General Atomics,United States,USA,2570.0,
+2021,50,Oshkosh Corp.,United States,USA,2530.0,7740.0
+2021,51,Bechtel Corp.,United States,USA,2470.0,17500.0
+2021,52,TransDigm Group,United States,USA,2400.0,4800.0
+2021,53,ThyssenKrupp,Germany,DEU,2390.0,40230.0
+2021,54,ASELSAN,Türkiye,TUR,2160.0,2280.0
+2021,55,ST Engineering,Singapore,SGP,2160.0,5730.0
+2021,56,ManTech International Corp.,United States,USA,2080.0,2550.0
+2021,57,Kawasaki Heavy Industries,Japan,JPN,2070.0,13670.0
+2021,58,Jacobs Engineering Group,United States,USA,2040.0,14090.0
+2021,59,NCSIST,Taiwan,TWN,1970.0,2060.0
+2021,60,Serco Group,United Kingdom,GBR,1870.0,6410.0
+2021,61,Sierra Nevada Corp.,United States,USA,1860.0,2110.0
+2021,62,Bharat Electronics,India,IND,1830.0,2040.0
+2021,63,CNNC,China,CHN,1810.0,38250.0
+2021,64,Korea Aerospace Industries,South Korea,KOR,1800.0,2230.0
+2021,65,Parker-Hannifin Corp.,United States,USA,1780.0,15860.0
+2021,66,BWX Technologies,United States,USA,1650.0,2120.0
+2021,67,Teledyne Technologies,United States,USA,1640.0,4610.0
+2021,68,Vectrus,United States,USA,1630.0,1780.0
+2021,69,Hensoldt,Germany,DEU,1610.0,1740.0
+2021,70,LIG Nex1,South Korea,KOR,1590.0,1590.0
+2021,71,QinetiQ,United Kingdom,GBR,1510.0,1820.0
+2021,72,Aerojet Rocketdyne,United States,USA,1470.0,2190.0
+2021,73,Eaton,United States,USA,1460.0,19630.0
+2021,74,Fluor Corp.,United States,USA,1430.0,12440.0
+2021,75,Parsons Corp.,United States,USA,1430.0,3660.0
+2021,76,PGZ,Poland,POL,1430.0,1580.0
+2021,77,Fujitsu,Japan,JPN,1410.0,32670.0
+2021,78,UkrOboronProm,Ukraine,UKR,1400.0,1480.0
+2021,79,Curtiss-Wright Corp.,United States,USA,1380.0,2510.0
+2021,80,CAE,Canada,CAN,1280.0,2690.0
+2021,81,Moog,United States,USA,1250.0,2850.0
+2021,82,Hanwha Corp.,South Korea,KOR,1240.0,3440.0
+2021,83,Turkish Aerospace Industries,Türkiye,TUR,1200.0,1400.0
+2021,84,Amphenol Corp.,United States,USA,1200.0,10880.0
+2021,85,Melrose Industries,United Kingdom,GBR,1190.0,10310.0
+2021,86,Kongsberg Gruppen,Norway,NOR,1170.0,3190.0
+2021,87,Keysight Technologies,United States,USA,1140.0,4940.0
+2021,88,Ball Corp.,United States,USA,1090.0,13810.0
+2021,89,Navantia,Spain,ESP,1080.0,1540.0
+2021,90,Cobham,United Kingdom,GBR,1040.0,1740.0
+2021,91,The Aerospace Corp.,United States,USA,1030.0,1160.0
+2021,92,Pacific Architects and Engineers,United States,USA,980.0,2910.0
+2021,93,ViaSat,United States,USA,980.0,2790.0
+2021,94,Mitre Corp.,United States,USA,970.0,2100.0
+2021,95,Mercury Systems,United States,USA,960.0,990.0
+2021,96,Howmet Aerospace,United States,USA,950.0,4970.0
+2021,97,Austal,Australia,AUS,940.0,1070.0
+2021,98,Diehl,Germany,DEU,870.0,3750.0
+2021,99,Meggitt,United Kingdom,GBR,850.0,2050.0
+2021,100,Mitsubishi Electric Corp.,Japan,JPN,850.0,40780.0
+2020,1,Lockheed Martin Corp.,United States,USA,58210.0,65400.0
+2020,2,Raytheon Technologies,United States,USA,36780.0,56590.0
+2020,3,Boeing,United States,USA,32740.0,58160.0
+2020,4,Northrop Grumman Corp.,United States,USA,30420.0,36800.0
+2020,5,General Dynamics Corp.,United States,USA,26950.0,37930.0
+2020,6,BAE Systems,United Kingdom,GBR,24640.0,25870.0
+2020,7,NORINCO,China,CHN,17930.0,71000.0
+2020,8,Rostec,Russia,RUS,17160.0,25970.0
+2020,9,AVIC,China,CHN,16980.0,67920.0
+2020,10,CETC,China,CHN,14610.0,34300.0
+2020,11,L3Harris Technologies,United States,USA,14190.0,18190.0
+2020,12,CASC,China,CHN,13280.0,38730.0
+2020,13,Airbus,Trans-European,Trans-European,11990.0,56890.0
+2020,14,CASIC,China,CHN,11870.0,37690.0
+2020,15,Leonardo,Italy,ITA,11160.0,15290.0
+2020,16,CSSC,China,CHN,9370.0,46540.0
+2020,17,Thales,France,FRA,9050.0,19370.0
+2020,18,Huntington Ingalls Industries,United States,USA,8240.0,9360.0
+2020,19,Leidos,United States,USA,7340.0,12300.0
+2020,20,Almaz-Antey,Russia,RUS,6040.0,6570.0
+2020,21,Honeywell International,United States,USA,5790.0,32640.0
+2020,22,Booz Allen Hamilton,United States,USA,5500.0,7860.0
+2020,23,Rolls-Royce,United Kingdom,GBR,5380.0,15160.0
+2020,24,CSGC,China,CHN,5360.0,33860.0
+2020,25,EDGE Group,United Arab Emirates,ARE,4750.0,5000.0
+2020,26,General Electric,United States,USA,4570.0,76620.0
+2020,27,Safran,France,FRA,4510.0,18810.0
+2020,28,Mitsubishi Heavy Industries,Japan,JPN,4420.0,34660.0
+2020,29,Rheinmetall,Germany,DEU,4240.0,6700.0
+2020,30,Elbit Systems,Israel,ISR,4240.0,4660.0
+2020,31,CACI International,United States,USA,4190.0,6040.0
+2020,32,MBDA,Trans-European,Trans-European,4050.0,4090.0
+2020,33,AECC,China,CHN,3790.0,
+2020,34,Naval Group,France,FRA,3750.0,3790.0
+2020,35,Dassault Aviation Group,France,FRA,3720.0,6260.0
+2020,36,United Shipbuilding Corp.,Russia,RUS,3700.0,4680.0
+2020,37,Textron,United States,USA,3530.0,11650.0
+2020,38,Israel Aerospace Industries,Israel,ISR,3510.0,4180.0
+2020,39,Saab,Sweden,SWE,3390.0,3850.0
+2020,40,Science Applications International Corp.,United States,USA,3320.0,7060.0
+2020,41,Tactical Missiles Corp.,Russia,RUS,3250.0,3320.0
+2020,42,Perspecta,United States,USA,3160.0,4510.0
+2020,43,Amentum,United States,USA,3090.0,4120.0
+2020,44,KBR,United States,USA,3090.0,5770.0
+2020,45,Hindustan Aeronautics,India,IND,2970.0,3120.0
+2020,46,Babcock International Group,United Kingdom,GBR,2850.0,5090.0
+2020,47,Hanwha Aerospace,South Korea,KOR,2810.0,4510.0
+2020,48,General Atomics,United States,USA,2760.0,
+2020,49,Rafael,Israel,ISR,2690.0,2750.0
+2020,50,Kawasaki Heavy Industries,Japan,JPN,2440.0,13940.0
+2020,51,Oshkosh Corp.,United States,USA,2260.0,6860.0
+2020,52,ASELSAN,Türkiye,TUR,2200.0,2290.0
+2020,53,TransDigm Group,United States,USA,2190.0,5100.0
+2020,54,Bechtel Corp.,United States,USA,2170.0,17600.0
+2020,55,Fincantieri,Italy,ITA,2050.0,5920.0
+2020,56,ThyssenKrupp,Germany,DEU,2010.0,40400.0
+2020,57,Jacobs Engineering Group,United States,USA,1990.0,13570.0
+2020,58,ManTech International Corp.,United States,USA,1940.0,2520.0
+2020,59,Sierra Nevada Corp.,United States,USA,1920.0,2380.0
+2020,60,Indian Ordnance Factories,India,IND,1900.0,1940.0
+2020,61,ST Engineering,Singapore,SGP,1890.0,5220.0
+2020,62,Parker-Hannifin Corp.,United States,USA,1840.0,14350.0
+2020,63,Korea Aerospace Industries,South Korea,KOR,1800.0,2380.0
+2020,64,Serco Group,United Kingdom,GBR,1730.0,5450.0
+2020,65,Fluor Corp.,United States,USA,1700.0,15670.0
+2020,66,NCSIST,Taiwan,TWN,1690.0,1800.0
+2020,67,BWX Technologies,United States,USA,1670.0,2120.0
+2020,68,Cobham,United Kingdom,GBR,1650.0,2540.0
+2020,69,DynCorp International,United States,USA,1570.0,
+2020,70,Melrose Industries,United Kingdom,GBR,1470.0,9900.0
+2020,71,CNNC,China,CHN,1470.0,32650.0
+2020,72,Bharat Electronics,India,IND,1460.0,1870.0
+2020,73,Krauss-Maffei Wegmann,Germany,DEU,1410.0,1480.0
+2020,74,Parsons Corp.,United States,USA,1380.0,3920.0
+2020,75,PGZ,Poland,POL,1370.0,1530.0
+2020,76,LIG Nex1,South Korea,KOR,1360.0,1360.0
+2020,77,Vectrus,United States,USA,1330.0,1400.0
+2020,78,Aerojet Rocketdyne,United States,USA,1330.0,2070.0
+2020,79,Fujitsu,Japan,JPN,1320.0,33630.0
+2020,80,UkrOboronProm,Ukraine,UKR,1320.0,1390.0
+2020,81,Hensoldt,Germany,DEU,1270.0,1380.0
+2020,82,Curtiss-Wright Corp.,United States,USA,1260.0,2390.0
+2020,83,QinetiQ,United Kingdom,GBR,1240.0,1640.0
+2020,84,Moog,United States,USA,1200.0,2890.0
+2020,85,Nexter,France,FRA,1190.0,1250.0
+2020,86,Hanwha Corp.,South Korea,KOR,1170.0,3400.0
+2020,87,Pacific Architects and Engineers,United States,USA,1090.0,2720.0
+2020,88,Ball Corp.,United States,USA,1080.0,11780.0
+2020,89,Teledyne Technologies,United States,USA,1050.0,3090.0
+2020,90,Amphenol Corp.,United States,USA,1030.0,8560.0
+2020,91,United Launch Alliance,United States,USA,1020.0,2000.0
+2020,92,Howmet Aerospace,United States,USA,1020.0,5260.0
+2020,93,The Aerospace Corp.,United States,USA,1000.0,1150.0
+2020,94,Meggitt,United Kingdom,GBR,980.0,2160.0
+2020,95,ViaSat,United States,USA,960.0,2260.0
+2020,96,Keysight Technologies,United States,USA,930.0,3130.0
+2020,97,Austal,Australia,AUS,920.0,1080.0
+2020,98,Mitsubishi Electric Corp.,Japan,JPN,920.0,39260.0
+2020,99,CAE,Canada,CAN,910.0,2220.0
+2020,100,Mercury Systems,United States,USA,910.0,920.0
+2019,1,Lockheed Martin Corp.,United States,USA,53230.0,59810.0
+2019,2,Boeing,United States,USA,32450.0,76560.0
+2019,3,Northrop Grumman Corp.,United States,USA,29220.0,33840.0
+2019,4,General Dynamics Corp.,United States,USA,26560.0,39350.0
+2019,5,Raytheon,United States,USA,25320.0,29180.0
+2019,6,BAE Systems,United Kingdom,GBR,22830.0,24470.0
+2019,7,Rostec,Russia,RUS,18860.0,27380.0
+2019,8,AVIC,China,CHN,16710.0,66850.0
+2019,9,NORINCO,China,CHN,15580.0,68720.0
+2019,10,CETC,China,CHN,15090.0,32950.0
+2019,11,L3Harris Technologies,United States,USA,13920.0,18070.0
+2019,12,United Technologies Corp.,United States,USA,13100.0,77050.0
+2019,13,CASC,China,CHN,12930.0,36210.0
+2019,14,CASIC,China,CHN,11850.0,37610.0
+2019,15,Airbus,Trans-European,Trans-European,11290.0,78910.0
+2019,16,Leonardo,Italy,ITA,11110.0,15430.0
+2019,17,Almaz-Antey,Russia,RUS,9420.0,9660.0
+2019,18,Thales,France,FRA,9390.0,20600.0
+2019,19,Huntington Ingalls Industries,United States,USA,7740.0,8900.0
+2019,20,Leidos,United States,USA,6300.0,11090.0
+2019,21,CSIC - MERGED!,China,CHN,6190.0,41260.0
+2019,22,Dassault Aviation Group,France,FRA,5760.0,8220.0
+2019,23,Rolls-Royce,United Kingdom,GBR,5530.0,19730.0
+2019,24,Honeywell International,United States,USA,5330.0,36710.0
+2019,25,Booz Allen Hamilton,United States,USA,5140.0,7460.0
+2019,26,EDGE Group,United Arab Emirates,ARE,4750.0,5000.0
+2019,27,CSGC,China,CHN,4610.0,28550.0
+2019,28,United Shipbuilding Corp.,Russia,RUS,4500.0,5420.0
+2019,29,General Electric,United States,USA,4390.0,95200.0
+2019,30,Naval Group,France,FRA,4110.0,4160.0
+2019,31,MBDA,Trans-European,Trans-European,4100.0,4150.0
+2019,32,Elbit Systems,Israel,ISR,4060.0,4510.0
+2019,33,CACI International,United States,USA,4000.0,5720.0
+2019,34,Rheinmetall,Germany,DEU,3940.0,7000.0
+2019,35,Mitsubishi Heavy Industries,Japan,JPN,3910.0,37070.0
+2019,36,Safran,France,FRA,3550.0,27590.0
+2019,37,Tactical Missiles Corp.,Russia,RUS,3480.0,3550.0
+2019,38,Science Applications International Corp.,United States,USA,3320.0,6380.0
+2019,39,Textron,United States,USA,3310.0,13630.0
+2019,40,CSSC - MERGED!,China,CHN,3310.0,16530.0
+2019,41,Babcock International Group,United Kingdom,GBR,3240.0,6220.0
+2019,42,AECC,China,CHN,3190.0,
+2019,43,Saab,Sweden,SWE,3190.0,3750.0
+2019,44,KBR,United States,USA,3180.0,5640.0
+2019,45,Perspecta,United States,USA,3110.0,4500.0
+2019,46,AECOM,United States,USA,3090.0,13640.0
+2019,47,Israel Aerospace Industries,Israel,ISR,3080.0,4110.0
+2019,48,Hindustan Aeronautics,India,IND,2930.0,3090.0
+2019,49,General Atomics,United States,USA,2880.0,
+2019,50,Hanwha Aerospace,South Korea,KOR,2730.0,4520.0
+2019,51,Bechtel Corp.,United States,USA,2670.0,21800.0
+2019,52,Rafael,Israel,ISR,2670.0,2720.0
+2019,53,Kawasaki Heavy Industries,Japan,JPN,2360.0,15060.0
+2019,54,ASELSAN,Türkiye,TUR,2170.0,2290.0
+2019,55,Fincantieri,Italy,ITA,2130.0,6550.0
+2019,56,Oshkosh Corp.,United States,USA,2030.0,8380.0
+2019,57,ThyssenKrupp,Germany,DEU,2020.0,47020.0
+2019,58,TransDigm Group,United States,USA,1930.0,5220.0
+2019,59,Indian Ordnance Factories,India,IND,1900.0,1940.0
+2019,60,Fluor Corp.,United States,USA,1810.0,17320.0
+2019,61,Cobham,United Kingdom,GBR,1800.0,2630.0
+2019,62,ManTech International Corp.,United States,USA,1710.0,2220.0
+2019,63,ST Engineering,Singapore,SGP,1690.0,5770.0
+2019,64,Jacobs Engineering Group,United States,USA,1680.0,12740.0
+2019,65,PGZ,Poland,POL,1660.0,1850.0
+2019,66,Sierra Nevada Corp.,United States,USA,1590.0,1990.0
+2019,67,Parker-Hannifin Corp.,United States,USA,1510.0,13700.0
+2019,68,Korea Aerospace Industries,South Korea,KOR,1500.0,2670.0
+2019,69,Serco Group,United Kingdom,GBR,1490.0,4650.0
+2019,70,Krauss-Maffei Wegmann,Germany,DEU,1490.0,1570.0
+2019,71,BWX Technologies,United States,USA,1480.0,1900.0
+2019,72,Bharat Electronics,India,IND,1470.0,1790.0
+2019,73,United Launch Alliance,United States,USA,1430.0,1900.0
+2019,74,NCSIST,Taiwan,TWN,1390.0,1460.0
+2019,75,Parsons Corp.,United States,USA,1350.0,3960.0
+2019,76,Turkish Aerospace Industries,Türkiye,TUR,1330.0,1540.0
+2019,77,Vectrus,United States,USA,1320.0,1380.0
+2019,78,UkrOboronProm,Ukraine,UKR,1310.0,1380.0
+2019,79,DynCorp International,United States,USA,1280.0,
+2019,80,LIG Nex1,South Korea,KOR,1250.0,1250.0
+2019,81,Aerojet Rocketdyne,United States,USA,1230.0,1980.0
+2019,82,Nexter,France,FRA,1170.0,1230.0
+2019,83,Austal,Australia,AUS,1160.0,1450.0
+2019,84,Hensoldt,Germany,DEU,1150.0,1250.0
+2019,85,Moog,United States,USA,1090.0,2910.0
+2019,86,Pacific Architects and Engineers,United States,USA,1080.0,2760.0
+2019,87,Curtiss-Wright Corp.,United States,USA,1080.0,2490.0
+2019,88,Meggitt,United Kingdom,GBR,1050.0,2910.0
+2019,89,Fujitsu,Japan,JPN,1050.0,35390.0
+2019,90,Precision Castparts Corp.,United States,USA,1030.0,10300.0
+2019,91,Melrose Industries,United Kingdom,GBR,1030.0,14010.0
+2019,92,QinetiQ,United Kingdom,GBR,1030.0,1370.0
+2019,93,ViaSat,United States,USA,1020.0,2310.0
+2019,94,Hyundai Heavy Industries,South Korea,KOR,1010.0,4680.0
+2019,95,CAE,Canada,CAN,1000.0,2730.0
+2019,96,Hanwha Corp.,South Korea,KOR,990.0,3810.0
+2019,97,Amphenol Corp.,United States,USA,990.0,8230.0
+2019,98,Keysight Technologies,United States,USA,980.0,3170.0
+2019,99,Teledyne Technologies,United States,USA,970.0,3160.0
+2019,100,The Aerospace Corp.,United States,USA,950.0,1100.0
+2018,1,Lockheed Martin Corp.,United States,USA,47260.0,53760.0
+2018,2,Boeing,United States,USA,32120.0,101130.0
+2018,3,Northrop Grumman Corp.,United States,USA,26190.0,30100.0
+2018,4,General Dynamics Corp.,United States,USA,24380.0,36190.0
+2018,5,Raytheon,United States,USA,23440.0,27060.0
+2018,6,BAE Systems,United Kingdom,GBR,22320.0,23810.0
+2018,7,Rostec,Russia,RUS,18340.0,26180.0
+2018,8,AVIC,China,CHN,16580.0,66320.0
+2018,9,NORINCO,China,CHN,14880.0,68700.0
+2018,10,CASC,China,CHN,13930.0,37510.0
+2018,11,CETC,China,CHN,13860.0,33320.0
+2018,12,CASIC,China,CHN,11770.0,37430.0
+2018,13,Airbus,Trans-European,Trans-European,11650.0,75200.0
+2018,14,Leonardo,Italy,ITA,9820.0,14450.0
+2018,15,Almaz-Antey,Russia,RUS,9640.0,9870.0
+2018,16,Thales,France,FRA,9440.0,18770.0
+2018,17,United Technologies Corp.,United States,USA,9310.0,66500.0
+2018,18,L3 Technologies,United States,USA,8250.0,10240.0
+2018,19,Huntington Ingalls Industries,United States,USA,7200.0,8180.0
+2018,20,CSIC,China,CHN,6920.0,46120.0
+2018,21,Rolls-Royce,United Kingdom,GBR,5510.0,20090.0
+2018,22,Honeywell International,United States,USA,5430.0,41800.0
+2018,23,Leidos,United States,USA,5000.0,10190.0
+2018,24,Harris Corp.,United States,USA,4970.0,6800.0
+2018,25,United Shipbuilding Corp.,Russia,RUS,4700.0,5570.0
+2018,26,Booz Allen Hamilton,United States,USA,4680.0,6700.0
+2018,27,Naval Group,France,FRA,4220.0,4260.0
+2018,28,CSGC,China,CHN,4210.0,33890.0
+2018,29,General Electric,United States,USA,4100.0,97010.0
+2018,30,Rheinmetall,Germany,DEU,3800.0,7260.0
+2018,31,MBDA,Trans-European,Trans-European,3780.0,3780.0
+2018,32,Mitsubishi Heavy Industries,Japan,JPN,3620.0,36950.0
+2018,33,Tactical Missiles Corp.,Russia,RUS,3580.0,3660.0
+2018,34,Textron,United States,USA,3500.0,13970.0
+2018,35,CACI International,United States,USA,3490.0,4990.0
+2018,36,CSSC,China,CHN,3460.0,17290.0
+2018,37,Elbit Systems,Israel,ISR,3320.0,3680.0
+2018,38,Saab,Sweden,SWE,3240.0,3810.0
+2018,39,Safran,France,FRA,3240.0,24850.0
+2018,40,Babcock International Group,United Kingdom,GBR,3180.0,6880.0
+2018,41,AECC,China,CHN,2980.0,
+2018,42,Dassault Aviation Group,France,FRA,2930.0,6000.0
+2018,43,Hindustan Aeronautics,India,IND,2830.0,2980.0
+2018,44,Science Applications International Corp.,United States,USA,2800.0,4660.0
+2018,45,AECOM,United States,USA,2770.0,20160.0
+2018,46,General Atomics,United States,USA,2750.0,
+2018,47,Israel Aerospace Industries,Israel,ISR,2650.0,3680.0
+2018,48,Rockwell Collins,United States,USA,2630.0,8670.0
+2018,49,KBR,United States,USA,2600.0,4910.0
+2018,50,Perspecta,United States,USA,2590.0,4030.0
+2018,51,Rafael,Israel,ISR,2540.0,2600.0
+2018,52,Fluor Corp.,United States,USA,2390.0,18850.0
+2018,53,Hanwha Aerospace,South Korea,KOR,2320.0,4050.0
+2018,54,Kawasaki Heavy Industries,Japan,JPN,2260.0,14460.0
+2018,55,Bechtel Corp.,United States,USA,2000.0,25500.0
+2018,56,Fincantieri,Italy,ITA,1900.0,6460.0
+2018,57,Oshkosh Corp.,United States,USA,1850.0,7710.0
+2018,58,ASELSAN,Türkiye,TUR,1740.0,1870.0
+2018,59,Indian Ordnance Factories,India,IND,1650.0,1680.0
+2018,60,ThyssenKrupp,Germany,DEU,1650.0,50400.0
+2018,61,Korea Aerospace Industries,South Korea,KOR,1620.0,2530.0
+2018,62,Cobham,United Kingdom,GBR,1590.0,2480.0
+2018,63,DynCorp International,United States,USA,1560.0,2150.0
+2018,64,ST Engineering,Singapore,SGP,1540.0,4970.0
+2018,65,Parker-Hannifin Corp,United States,USA,1470.0,14320.0
+2018,66,Krauss-Maffei Wegmann,Germany,DEU,1440.0,1510.0
+2018,67,ManTech International Corp.,United States,USA,1430.0,1960.0
+2018,68,Jacobs Engineering Group,United States,USA,1370.0,14990.0
+2018,69,LIG Nex1,South Korea,KOR,1340.0,1340.0
+2018,70,TransDigm Group,United States,USA,1330.0,3810.0
+2018,71,Melrose Industries,United Kingdom,GBR,1320.0,16330.0
+2018,72,United Launch Alliance,United States,USA,1320.0,1800.0
+2018,73,UkrOboronProm,Ukraine,UKR,1300.0,1380.0
+2018,74,Fujitsu,Japan,JPN,1270.0,35810.0
+2018,75,Serco Group,United Kingdom,GBR,1260.0,4280.0
+2018,76,PGZ,Poland,POL,1250.0,1390.0
+2018,77,Vectrus,United States,USA,1230.0,1280.0
+2018,78,Aerojet Rocketdyne,United States,USA,1220.0,1900.0
+2018,79,Hensoldt,Germany,DEU,1200.0,1300.0
+2018,80,Bharat Electronics,India,IND,1170.0,1730.0
+2018,81,Austal,Australia,AUS,1140.0,1380.0
+2018,82,Sierra Nevada Corp.,United States,USA,1100.0,1690.0
+2018,83,Nexter,France,FRA,1080.0,1140.0
+2018,84,Turkish Aerospace Industries,Türkiye,TUR,1070.0,1250.0
+2018,85,BWX Technologies,United States,USA,1070.0,1800.0
+2018,86,Engility,United States,USA,1070.0,1610.0
+2018,87,IHI Corp.,Japan,JPN,1040.0,13440.0
+2018,88,NCSIST,Taiwan,TWN,1020.0,1080.0
+2018,89,Precision Castparts Corp.,United States,USA,1020.0,10200.0
+2018,90,CAE,Canada,CAN,1010.0,2550.0
+2018,91,Pacific Architects and Engineers,United States,USA,990.0,2610.0
+2018,92,Parsons Corp.,United States,USA,990.0,3560.0
+2018,93,Meggitt,United Kingdom,GBR,970.0,2780.0
+2018,94,The Aerospace Corp.,United States,USA,970.0,1050.0
+2018,95,Curtiss-Wright Corp.,United States,USA,970.0,2410.0
+2018,96,Moog,United States,USA,920.0,2710.0
+2018,97,Navantia,Spain,ESP,910.0,1310.0
+2018,98,QinetiQ,United Kingdom,GBR,910.0,1220.0
+2018,99,RUAG,Switzerland,CHE,900.0,2040.0
+2018,100,Teledyne Technologies,United States,USA,880.0,2900.0
+2017,1,Lockheed Martin Corp.,United States,USA,43880.0,49960.0
+2017,2,Boeing,United States,USA,29450.0,93390.0
+2017,3,Northrop Grumman Corp.,United States,USA,22370.0,25800.0
+2017,4,Raytheon,United States,USA,22040.0,25350.0
+2017,5,BAE Systems,United Kingdom,GBR,22010.0,23370.0
+2017,6,General Dynamics Corp.,United States,USA,20790.0,30970.0
+2017,7,Rostec,Russia,RUS,19400.0,27250.0
+2017,8,NORINCO,China,CHN,17190.0,64650.0
+2017,9,AVIC,China,CHN,14970.0,59890.0
+2017,10,CASC,China,CHN,13210.0,34250.0
+2017,11,CETC,China,CHN,12170.0,30180.0
+2017,12,CASIC,China,CHN,10530.0,34060.0
+2017,13,Airbus Group,Trans-European,Trans-European,9980.0,66510.0
+2017,14,Thales,France,FRA,8960.0,17720.0
+2017,15,Leonardo,Italy,ITA,8820.0,12930.0
+2017,16,Almaz-Antey,Russia,RUS,8570.0,9130.0
+2017,17,United Technologies Corp.,United States,USA,7780.0,59840.0
+2017,18,L3 Technologies,United States,USA,7750.0,9750.0
+2017,19,Huntington Ingalls Industries,United States,USA,6470.0,7440.0
+2017,20,CSIC,China,CHN,6170.0,41160.0
+2017,21,Rolls-Royce,United Kingdom,GBR,5050.0,19350.0
+2017,22,United Shipbuilding Corp.,Russia,RUS,4980.0,5590.0
+2017,23,CSGC,China,CHN,4630.0,44780.0
+2017,24,CSSC,China,CHN,4520.0,22580.0
+2017,25,Honeywell International,United States,USA,4460.0,40530.0
+2017,26,Harris Corp.,United States,USA,4450.0,6180.0
+2017,27,Leidos,United States,USA,4380.0,10170.0
+2017,28,Booz Allen Hamilton,United States,USA,4320.0,5800.0
+2017,29,Naval Group,France,FRA,4110.0,4150.0
+2017,30,Textron,United States,USA,4100.0,14200.0
+2017,31,General Electric,United States,USA,3990.0,99300.0
+2017,32,Tactical Missiles Corp.,Russia,RUS,3600.0,3630.0
+2017,33,Mitsubishi Heavy Industries,Japan,JPN,3570.0,36670.0
+2017,34,Rheinmetall,Germany,DEU,3410.0,6620.0
+2017,35,MBDA,Trans-European,Trans-European,3380.0,3500.0
+2017,36,Babcock International Group,United Kingdom,GBR,3230.0,6880.0
+2017,37,Bechtel Corp.,United States,USA,3150.0,25900.0
+2017,38,Saab,Sweden,SWE,3080.0,3670.0
+2017,39,Elbit Systems,Israel,ISR,3040.0,3380.0
+2017,40,CACI International,United States,USA,2980.0,4470.0
+2017,41,Safran,France,FRA,2900.0,19010.0
+2017,42,Hindustan Aeronautics,India,IND,2820.0,2970.0
+2017,43,AECC,China,CHN,2800.0,
+2017,44,Science Applications International Corp.,United States,USA,2760.0,4450.0
+2017,45,CSRA,United States,USA,2580.0,5400.0
+2017,46,Israel Aerospace Industries,Israel,ISR,2460.0,3520.0
+2017,47,Orbital ATK,United States,USA,2390.0,4760.0
+2017,48,Rockwell Collins,United States,USA,2300.0,6820.0
+2017,49,Indian Ordnance Factories,India,IND,2260.0,2300.0
+2017,50,General Atomics,United States,USA,2220.0,
+2017,51,Rafael,Israel,ISR,2200.0,2250.0
+2017,52,Kawasaki Heavy Industries,Japan,JPN,2140.0,14040.0
+2017,53,Hanwha Techwin,South Korea,KOR,2120.0,3720.0
+2017,54,Dassault Aviation Group,France,FRA,2100.0,5470.0
+2017,55,AECOM,United States,USA,2070.0,18200.0
+2017,56,Fluor Corp.,United States,USA,2070.0,19520.0
+2017,57,United Launch Alliance,United States,USA,1950.0,
+2017,58,ThyssenKrupp,Germany,DEU,1910.0,46500.0
+2017,59,Oshkosh Corp.,United States,USA,1840.0,6830.0
+2017,60,KBR,United States,USA,1750.0,4170.0
+2017,61,ST Engineering,Singapore,SGP,1670.0,4780.0
+2017,62,Krauss-Maffei Wegmann,Germany,DEU,1650.0,1740.0
+2017,63,Fincantieri,Italy,ITA,1650.0,5630.0
+2017,64,Cobham,United Kingdom,GBR,1580.0,2630.0
+2017,65,LIG Nex1,South Korea,KOR,1550.0,1550.0
+2017,66,IHI Corp.,Japan,JPN,1470.0,14190.0
+2017,67,ASELSAN,Türkiye,TUR,1440.0,1500.0
+2017,68,DynCorp International,United States,USA,1420.0,2000.0
+2017,69,GKN,United Kingdom,GBR,1410.0,13350.0
+2017,70,ManTech International Corp.,United States,USA,1360.0,1720.0
+2017,71,Bharat Electronics,India,IND,1310.0,1550.0
+2017,72,Engility,United States,USA,1300.0,1930.0
+2017,73,BWX Technologies,United States,USA,1300.0,1690.0
+2017,74,Serco Group,United Kingdom,GBR,1250.0,4240.0
+2017,75,Turkish Aerospace Industries,Türkiye,TUR,1240.0,1440.0
+2017,76,Aerojet Rocketdyne,United States,USA,1220.0,1880.0
+2017,77,TransDigm Group,United States,USA,1190.0,3500.0
+2017,78,PGZ,Poland,POL,1180.0,1310.0
+2017,79,Vencore,United States,USA,1130.0,1370.0
+2017,80,Pacific Architects and Engineers,United States,USA,1130.0,2330.0
+2017,81,Hensoldt,Germany,DEU,1120.0,1210.0
+2017,82,Fujitsu,Japan,JPN,1120.0,36560.0
+2017,83,Vectrus,United States,USA,1120.0,1120.0
+2017,84,Austal,Australia,AUS,1030.0,1070.0
+2017,85,Sierra Nevada Corp.,United States,USA,1020.0,1600.0
+2017,86,UkrOboronProm,Ukraine,UKR,1020.0,1070.0
+2017,87,DXC,United States,USA,1000.0,24560.0
+2017,88,Nexter,France,FRA,960.0,1010.0
+2017,89,Embraer,Brazil,BRA,950.0,5840.0
+2017,90,Precision Castparts Corp.,United States,USA,950.0,9520.0
+2017,91,DSME,South Korea,KOR,940.0,9780.0
+2017,92,Jacobs Engineering Group,United States,USA,900.0,10020.0
+2017,93,Curtiss-Wright Corp.,United States,USA,890.0,2270.0
+2017,94,The Aerospace Corp.,United States,USA,890.0,970.0
+2017,95,Meggitt,United Kingdom,GBR,880.0,2600.0
+2017,96,Teledyne Technologies,United States,USA,880.0,2600.0
+2017,97,RUAG,Switzerland,CHE,870.0,1990.0
+2017,98,Moog,United States,USA,860.0,2500.0
+2017,99,Korea Aerospace Industries,South Korea,KOR,860.0,1830.0
+2017,100,Cubic Corp.,United States,USA,850.0,1490.0
+2016,1,Lockheed Martin Corp.,United States,USA,40630.0,47290.0
+2016,2,Boeing,United States,USA,29510.0,94570.0
+2016,3,BAE Systems,United Kingdom,GBR,23690.0,25350.0
+2016,4,Raytheon,United States,USA,22910.0,24070.0
+2016,5,Northrop Grumman Corp.,United States,USA,21400.0,24510.0
+2016,6,General Dynamics Corp.,United States,USA,19200.0,30650.0
+2016,7,NORINCO,China,CHN,17320.0,61260.0
+2016,8,AVIC,China,CHN,14290.0,55820.0
+2016,9,Rostec,Russia,RUS,13210.0,18870.0
+2016,10,CASC,China,CHN,12810.0,32060.0
+2016,11,Airbus Group,Trans-European,Trans-European,12520.0,73650.0
+2016,12,CETC,China,CHN,10970.0,27160.0
+2016,13,CASIC,China,CHN,9490.0,30550.0
+2016,14,Leonardo,Italy,ITA,8500.0,13280.0
+2016,15,Thales,France,FRA,8170.0,16470.0
+2016,16,CSGC,China,CHN,8080.0,71080.0
+2016,17,L3 Technologies,United States,USA,7630.0,9210.0
+2016,18,United Technologies Corp.,United States,USA,6870.0,57240.0
+2016,19,Huntington Ingalls Industries,United States,USA,6720.0,7070.0
+2016,20,CSIC,China,CHN,6170.0,42110.0
+2016,21,Almaz-Antey,Russia,RUS,6110.0,6540.0
+2016,22,CSSC,China,CHN,5970.0,29850.0
+2016,23,Rolls-Royce,United Kingdom,GBR,4880.0,18600.0
+2016,24,Textron,United States,USA,4760.0,13790.0
+2016,25,Leidos,United States,USA,4300.0,7040.0
+2016,26,Harris Corp.,United States,USA,4200.0,5900.0
+2016,27,United Shipbuilding Corp.,Russia,RUS,4060.0,4500.0
+2016,28,Booz Allen Hamilton,United States,USA,4000.0,5800.0
+2016,29,Mitsubishi Heavy Industries,Japan,JPN,3670.0,35950.0
+2016,30,General Electric,United States,USA,3590.0,123780.0
+2016,31,Honeywell International,United States,USA,3480.0,39300.0
+2016,32,DCNS,France,FRA,3480.0,3530.0
+2016,33,Babcock International Group,United Kingdom,GBR,3380.0,7040.0
+2016,34,Rheinmetall,Germany,DEU,3260.0,6200.0
+2016,35,MBDA,Trans-European,Trans-European,3240.0,3270.0
+2016,36,Elbit Systems,Israel,ISR,2930.0,3260.0
+2016,37,CACI International,United States,USA,2830.0,4360.0
+2016,38,Bechtel Corp.,United States,USA,2820.0,32900.0
+2016,39,Saab,Sweden,SWE,2770.0,3340.0
+2016,40,Hindustan Aeronautics,India,IND,2770.0,2920.0
+2016,41,AECC,China,CHN,2650.0,
+2016,42,Science Applications International Corp.,United States,USA,2630.0,4450.0
+2016,43,Israel Aerospace Industries,Israel,ISR,2610.0,3580.0
+2016,44,Safran,France,FRA,2600.0,18230.0
+2016,45,Tactical Missiles Corp.,Russia,RUS,2530.0,2580.0
+2016,46,Indian Ordnance Factories,India,IND,2280.0,2380.0
+2016,47,CSRA,United States,USA,2250.0,4990.0
+2016,48,Hanwha Techwin,South Korea,KOR,2250.0,3030.0
+2016,49,Rockwell Collins,United States,USA,2230.0,5260.0
+2016,50,Kawasaki Heavy Industries,Japan,JPN,2170.0,13950.0
+2016,51,AECOM,United States,USA,2120.0,17410.0
+2016,52,Rafael,Israel,ISR,1990.0,2030.0
+2016,53,Orbital ATK,United States,USA,1920.0,4460.0
+2016,54,General Atomics,United States,USA,1910.0,
+2016,55,Fluor Corp.,United States,USA,1900.0,19040.0
+2016,56,ThyssenKrupp,Germany,DEU,1770.0,43430.0
+2016,57,Korea Aerospace Industries,South Korea,KOR,1760.0,2540.0
+2016,58,ST Engineering,Singapore,SGP,1690.0,4840.0
+2016,59,Fincantieri,Italy,ITA,1600.0,4900.0
+2016,60,Krauss-Maffei Wegmann,Germany,DEU,1600.0,1660.0
+2016,61,LIG Nex1,South Korea,KOR,1600.0,1600.0
+2016,62,Cobham,United Kingdom,GBR,1550.0,2620.0
+2016,63,Serco Group,United Kingdom,GBR,1500.0,4710.0
+2016,64,United Launch Alliance,United States,USA,1470.0,1800.0
+2016,65,ManTech International Corp.,United States,USA,1460.0,1600.0
+2016,66,Dassault Aviation Group,France,FRA,1380.0,3970.0
+2016,67,IHI Corp.,Japan,JPN,1370.0,13650.0
+2016,68,Oshkosh Corp.,United States,USA,1350.0,6280.0
+2016,69,Engility,United States,USA,1350.0,2080.0
+2016,70,DynCorp International,United States,USA,1280.0,1840.0
+2016,71,BWX Technologies,United States,USA,1250.0,1550.0
+2016,72,GKN,United Kingdom,GBR,1210.0,11910.0
+2016,73,ASELSAN,Türkiye,TUR,1200.0,1250.0
+2016,74,Hewlett Packard Enterprise Company,United States,USA,1200.0,50120.0
+2016,75,Vectrus,United States,USA,1190.0,1190.0
+2016,76,DSME,South Korea,KOR,1190.0,11040.0
+2016,77,Aerojet Rocketdyne,United States,USA,1180.0,1760.0
+2016,78,Bharat Electronics,India,IND,1160.0,1310.0
+2016,79,Fujitsu,Japan,JPN,1150.0,41420.0
+2016,80,Pacific Architects and Engineers,United States,USA,1150.0,2230.0
+2016,81,PGZ,Poland,POL,1140.0,1270.0
+2016,82,Turkish Aerospace Industries,Türkiye,TUR,1120.0,1300.0
+2016,83,KBR,United States,USA,1090.0,4270.0
+2016,84,UkrOboronProm,Ukraine,UKR,1060.0,1110.0
+2016,85,Jacobs Engineering Group,United States,USA,990.0,10960.0
+2016,86,TransDigm Group,United States,USA,950.0,3170.0
+2016,87,Austal,Australia,AUS,940.0,970.0
+2016,88,Meggitt,United Kingdom,GBR,940.0,2690.0
+2016,89,Embraer,Brazil,BRA,930.0,6220.0
+2016,90,Nexter,France,FRA,910.0,960.0
+2016,91,Sierra Nevada Corp.,United States,USA,900.0,
+2016,92,Precision Castparts Corp.,United States,USA,880.0,8800.0
+2016,93,Cubic Corp.,United States,USA,880.0,1460.0
+2016,94,The Aerospace Corp.,United States,USA,870.0,940.0
+2016,95,Vencore,United States,USA,860.0,1170.0
+2016,96,Mitsubishi Electric Corp.,Japan,JPN,830.0,38930.0
+2016,97,Moog,United States,USA,830.0,2410.0
+2016,98,QinetiQ,United Kingdom,GBR,820.0,1060.0
+2016,99,RUAG,Switzerland,CHE,820.0,1910.0
+2016,100,NEC Corp.,Japan,JPN,810.0,24480.0
+2015,1,Lockheed Martin Corp.,United States,USA,36440.0,46130.0
+2015,2,Boeing,United States,USA,27960.0,96110.0
+2015,3,BAE Systems,United Kingdom,GBR,26470.0,27810.0
+2015,4,Raytheon,United States,USA,21780.0,23250.0
+2015,5,Northrop Grumman Corp.,United States,USA,20060.0,23260.0
+2015,6,General Dynamics Corp.,United States,USA,19240.0,31470.0
+2015,7,NORINCO,China,CHN,16910.0,62160.0
+2015,8,AVIC,China,CHN,15090.0,59710.0
+2015,9,Rostec,Russia,RUS,13100.0,18710.0
+2015,10,Airbus Group,Trans-European,Trans-European,12860.0,71480.0
+2015,11,CASC,China,CHN,12330.0,30830.0
+2015,12,CETC,China,CHN,12000.0,26650.0
+2015,13,United Technologies Corp.,United States,USA,9500.0,61050.0
+2015,14,Finmeccanica,Italy,ITA,9300.0,14410.0
+2015,15,CSGC,China,CHN,9080.0,70720.0
+2015,16,L-3 Communications,United States,USA,8770.0,10470.0
+2015,17,Thales,France,FRA,8100.0,15600.0
+2015,18,Almaz-Antey,Russia,RUS,7380.0,7830.0
+2015,19,Huntington Ingalls Industries,United States,USA,6740.0,7020.0
+2015,20,CSSC,China,CHN,6090.0,30470.0
+2015,21,CSIC,China,CHN,5320.0,35450.0
+2015,22,Rolls-Royce,United Kingdom,GBR,5230.0,20400.0
+2015,23,Harris Corp.,United States,USA,4920.0,7470.0
+2015,24,United Shipbuilding Corp.,Russia,RUS,4140.0,4610.0
+2015,25,Booz Allen Hamilton,United States,USA,3900.0,5400.0
+2015,26,Textron,United States,USA,3650.0,13420.0
+2015,27,Mitsubishi Heavy Industries,Japan,JPN,3470.0,33430.0
+2015,28,Babcock International Group,United Kingdom,GBR,3400.0,7400.0
+2015,29,Honeywell International,United States,USA,3380.0,38580.0
+2015,30,DCNS,France,FRA,3330.0,3370.0
+2015,31,Leidos,United States,USA,3290.0,4710.0
+2015,32,MBDA,Trans-European,Trans-European,3160.0,3220.0
+2015,33,General Electric,United States,USA,2990.0,117400.0
+2015,34,Rheinmetall,Germany,DEU,2870.0,5750.0
+2015,35,Science Applications International Corp.,United States,USA,2850.0,4320.0
+2015,36,Elbit Systems,Israel,ISR,2800.0,3110.0
+2015,37,Israel Aerospace Industries,Israel,ISR,2780.0,3710.0
+2015,38,Bechtel Corp.,United States,USA,2650.0,32300.0
+2015,39,Saab,Sweden,SWE,2640.0,3220.0
+2015,40,CACI International,United States,USA,2440.0,3740.0
+2015,41,Tactical Missiles Corp.,Russia,RUS,2390.0,2500.0
+2015,42,Safran,France,FRA,2380.0,19310.0
+2015,43,Hindustan Aeronautics,India,IND,2350.0,2610.0
+2015,44,Rockwell Collins,United States,USA,2220.0,5240.0
+2015,45,Indian Ordnance Factories,India,IND,2180.0,2260.0
+2015,46,AECOM,United States,USA,2150.0,17990.0
+2015,47,CSRA,United States,USA,2070.0,4250.0
+2015,48,Fluor Corp.,United States,USA,2050.0,18110.0
+2015,49,General Atomics,United States,USA,2020.0,
+2015,50,Hewlett-Packard Company,United States,USA,2000.0,103360.0
+2015,51,Rafael,Israel,ISR,1980.0,2020.0
+2015,52,Cobham,United Kingdom,GBR,1960.0,3170.0
+2015,53,ThyssenKrupp,Germany,DEU,1890.0,47440.0
+2015,54,Kawasaki Heavy Industries,Japan,JPN,1880.0,12730.0
+2015,55,Dassault Aviation Group,France,FRA,1850.0,4630.0
+2015,56,United Launch Alliance,United States,USA,1730.0,
+2015,57,LIG Nex1,South Korea,KOR,1680.0,1680.0
+2015,58,ST Engineering,Singapore,SGP,1660.0,4610.0
+2015,59,Korea Aerospace Industries,South Korea,KOR,1650.0,2690.0
+2015,60,Serco Group,United Kingdom,GBR,1630.0,5980.0
+2015,61,Orbital ATK,United States,USA,1630.0,3170.0
+2015,62,Fincantieri,Italy,ITA,1500.0,4640.0
+2015,63,ManTech International Corp.,United States,USA,1420.0,1560.0
+2015,64,Engility,United States,USA,1300.0,2090.0
+2015,65,IHI Corp.,Japan,JPN,1270.0,12720.0
+2015,66,Aerojet Rocketdyne,United States,USA,1220.0,1710.0
+2015,67,PGZ,Poland,POL,1190.0,1330.0
+2015,68,Vectrus,United States,USA,1180.0,1180.0
+2015,69,Jacobs Engineering Group,United States,USA,1150.0,12120.0
+2015,70,BWX Technologies,United States,USA,1150.0,1420.0
+2015,71,Nexter,France,FRA,1130.0,1190.0
+2015,72,Hanwha Techwin,South Korea,KOR,1080.0,2310.0
+2015,73,Krauss-Maffei Wegmann,Germany,DEU,1030.0,1090.0
+2015,74,Sierra Nevada Corp.,United States,USA,1010.0,
+2015,75,DSME,South Korea,KOR,1000.0,13650.0
+2015,76,ASELSAN,Türkiye,TUR,1000.0,1020.0
+2015,77,DynCorp International,United States,USA,990.0,1920.0
+2015,78,Austal,Australia,AUS,980.0,1010.0
+2015,79,Bharat Electronics,India,IND,960.0,1180.0
+2015,80,GKN,United Kingdom,GBR,950.0,11750.0
+2015,81,Oshkosh Corp.,United States,USA,940.0,6100.0
+2015,82,Pacific Architects and Engineers,United States,USA,940.0,2100.0
+2015,83,QinetiQ,United Kingdom,GBR,910.0,1160.0
+2015,84,Triumph Group,United States,USA,890.0,3890.0
+2015,85,Turkish Aerospace Industries,Türkiye,TUR,890.0,1040.0
+2015,86,Moog,United States,USA,880.0,2530.0
+2015,87,Pilatus Aircraft,Switzerland,CHE,870.0,1170.0
+2015,88,Meggitt,United Kingdom,GBR,870.0,2520.0
+2015,89,UkrOboronProm,Ukraine,UKR,870.0,920.0
+2015,90,Cubic Corp.,United States,USA,860.0,1430.0
+2015,91,Vencore,United States,USA,850.0,1170.0
+2015,92,Precision Castparts Corp.,United States,USA,840.0,9300.0
+2015,93,Fujitsu,Japan,JPN,830.0,39150.0
+2015,94,The Aerospace Corp.,United States,USA,830.0,920.0
+2015,95,Mitsubishi Electric Corp.,Japan,JPN,820.0,36300.0
+2015,96,RUAG,Switzerland,CHE,820.0,1810.0
+2015,97,Embraer,Brazil,BRA,810.0,5830.0
+2015,98,Curtiss-Wright Corp.,United States,USA,790.0,2210.0
+2015,99,TransDigm Group,United States,USA,790.0,2710.0
+2015,100,Teledyne Technologies,United States,USA,780.0,2300.0
+2014,1,Lockheed Martin Corp.,United States,USA,36480.0,45600.0
+2014,2,Boeing,United States,USA,28300.0,90760.0
+2014,3,BAE Systems,United Kingdom,GBR,25580.0,27210.0
+2014,4,Raytheon,United States,USA,21370.0,22830.0
+2014,5,Northrop Grumman Corp.,United States,USA,19660.0,23980.0
+2014,6,General Dynamics Corp.,United States,USA,18600.0,30850.0
+2014,7,Airbus Group,Trans-European,Trans-European,14490.0,80520.0
+2014,8,United Technologies Corp.,United States,USA,13020.0,65100.0
+2014,9,Finmeccanica,Italy,ITA,10540.0,19460.0
+2014,10,L-3 Communications,United States,USA,9810.0,12120.0
+2014,11,Thales,France,FRA,8600.0,17210.0
+2014,12,Huntington Ingalls Industries,United States,USA,6680.0,6960.0
+2014,13,United Aircraft Corp.,Russia,RUS,6120.0,7680.0
+2014,14,United Shipbuilding Corp.,Russia,RUS,5990.0,7340.0
+2014,15,Rolls-Royce,United Kingdom,GBR,5430.0,24020.0
+2014,16,Almaz-Antey,Russia,RUS,5130.0,5450.0
+2014,17,Honeywell International,United States,USA,4750.0,40310.0
+2014,18,Textron,United States,USA,4450.0,13880.0
+2014,19,DCNS,France,FRA,3980.0,4070.0
+2014,20,Mitsubishi Heavy Industries,Japan,JPN,3920.0,37680.0
+2014,21,Booz Allen Hamilton,United States,USA,3900.0,5280.0
+2014,22,Russian Helicopters,Russia,RUS,3890.0,4430.0
+2014,23,Babcock International Group,United Kingdom,GBR,3560.0,7420.0
+2014,24,Leidos,United States,USA,3390.0,5060.0
+2014,25,General Electric,United States,USA,3210.0,148590.0
+2014,26,Science Applications International Corp.,United States,USA,3170.0,4120.0
+2014,27,MBDA,Trans-European,Trans-European,3120.0,3180.0
+2014,28,Harris Corp.,United States,USA,3110.0,5080.0
+2014,29,Safran,France,FRA,3100.0,20370.0
+2014,30,AECOM Technology Corp.,United States,USA,3080.0,19500.0
+2014,31,Rheinmetall,Germany,DEU,2970.0,6220.0
+2014,32,Israel Aerospace Industries,Israel,ISR,2880.0,3950.0
+2014,33,Tactical Missiles Corp.,Russia,RUS,2810.0,2910.0
+2014,34,Elbit Systems,Israel,ISR,2810.0,2960.0
+2014,35,CACI International,United States,USA,2730.0,3310.0
+2014,36,Saab,Sweden,SWE,2710.0,3430.0
+2014,37,United Launch Alliance,United States,USA,2520.0,
+2014,38,Bechtel Corp.,United States,USA,2480.0,37200.0
+2014,39,Alliant Techsystems,United States,USA,2340.0,4230.0
+2014,40,Hindustan Aeronautics,India,IND,2330.0,2560.0
+2014,41,High Precision Systems,Russia,RUS,2320.0,2320.0
+2014,42,ThyssenKrupp,Germany,DEU,2310.0,54800.0
+2014,43,Hewlett-Packard Company,United States,USA,2300.0,111450.0
+2014,44,United Instrument Manufacturing Corp.,Russia,RUS,2290.0,2540.0
+2014,45,KRET,Russia,RUS,2240.0,2750.0
+2014,46,United Engine Corp.,Russia,RUS,2240.0,3670.0
+2014,47,Rockwell Collins,United States,USA,2230.0,4980.0
+2014,48,Computer Sciences Corp.,United States,USA,2230.0,12170.0
+2014,49,Exelis,United States,USA,2230.0,3280.0
+2014,50,Serco Group,United Kingdom,GBR,2180.0,7830.0
+2014,51,Kawasaki Heavy Industries,Japan,JPN,2080.0,14030.0
+2014,52,General Atomics,United States,USA,2060.0,
+2014,53,ST Engineering,Singapore,SGP,2010.0,5160.0
+2014,54,Rafael,Israel,ISR,2000.0,2050.0
+2014,55,Cobham,United Kingdom,GBR,1860.0,3050.0
+2014,56,Indian Ordnance Factories,India,IND,1800.0,1860.0
+2014,57,Oshkosh Corp.,United States,USA,1730.0,6810.0
+2014,58,ManTech International Corp.,United States,USA,1690.0,1770.0
+2014,59,Fincantieri,Italy,ITA,1590.0,5840.0
+2014,60,Fluor Corp.,United States,USA,1500.0,21530.0
+2014,61,PGZ,Poland,POL,1460.0,1620.0
+2014,62,Embraer,Brazil,BRA,1460.0,6350.0
+2014,63,UralVagonZavod,Russia,RUS,1450.0,3320.0
+2014,64,LIG Nex1,South Korea,KOR,1330.0,1330.0
+2014,65,Nexter,France,FRA,1320.0,1390.0
+2014,66,Dassault Aviation Group,France,FRA,1320.0,4880.0
+2014,67,DynCorp International,United States,USA,1300.0,2250.0
+2014,68,Austal,Australia,AUS,1240.0,1280.0
+2014,69,The Babcock & Wilcox Companies,United States,USA,1200.0,2920.0
+2014,70,GenCorp,United States,USA,1180.0,1600.0
+2014,71,IHI Corp.,Japan,JPN,1180.0,13740.0
+2014,72,Vectrus,United States,USA,1170.0,1200.0
+2014,73,Korea Aerospace Industries,South Korea,KOR,1160.0,2200.0
+2014,74,Jacobs Engineering Group,United States,USA,1140.0,12700.0
+2014,75,ASELSAN,Türkiye,TUR,1130.0,1160.0
+2014,76,Sierra Nevada Corp.,United States,USA,1100.0,
+2014,77,Mitsubishi Electric Corp.,Japan,JPN,1040.0,40810.0
+2014,78,Samsung Techwin,South Korea,KOR,1030.0,2560.0
+2014,79,Triumph Group,United States,USA,1010.0,3890.0
+2014,80,Precision Castparts Corp.,United States,USA,1000.0,10010.0
+2014,81,QinetiQ,United Kingdom,GBR,990.0,1260.0
+2014,82,GKN,United Kingdom,GBR,990.0,12280.0
+2014,83,Pilatus Aircraft,Switzerland,CHE,960.0,1280.0
+2014,84,NEC Corp.,Japan,JPN,960.0,27710.0
+2014,85,Bharat Electronics,India,IND,950.0,1100.0
+2014,86,Hanwha Corp.,South Korea,KOR,950.0,35570.0
+2014,87,Krauss-Maffei Wegmann,Germany,DEU,940.0,990.0
+2014,88,Engility,United States,USA,930.0,1370.0
+2014,89,ASC,Australia,AUS,920.0,930.0
+2014,90,Kongsberg Gruppen,Norway,NOR,920.0,2640.0
+2014,91,Meggitt,United Kingdom,GBR,890.0,2560.0
+2014,92,Fujitsu,Japan,JPN,890.0,44870.0
+2014,93,Moog,United States,USA,860.0,2650.0
+2014,94,Turkish Aerospace Industries,Türkiye,TUR,850.0,1000.0
+2014,95,UkrOboronProm,Ukraine,UKR,840.0,880.0
+2014,96,RTI Group,Russia,RUS,840.0,2110.0
+2014,97,RUAG,Switzerland,CHE,840.0,1940.0
+2014,98,CNH Industrial,Trans-European,Trans-European,820.0,32960.0
+2014,99,Cubic Corp.,United States,USA,800.0,1400.0
+2014,100,Patria Group,Finland,FIN,800.0,910.0
+2013,1,Lockheed Martin Corp.,United States,USA,35400.0,45360.0
+2013,2,Boeing,United States,USA,30700.0,86620.0
+2013,3,BAE Systems,United Kingdom,GBR,26840.0,28000.0
+2013,4,Raytheon,United States,USA,21950.0,23710.0
+2013,5,Northrop Grumman Corp.,United States,USA,20200.0,24660.0
+2013,6,General Dynamics Corp.,United States,USA,18660.0,31220.0
+2013,7,EADS,Trans-European,Trans-European,15740.0,78690.0
+2013,8,United Technologies Corp.,United States,USA,11900.0,62630.0
+2013,9,Finmeccanica,Italy,ITA,10560.0,21290.0
+2013,10,Thales,France,FRA,10370.0,18850.0
+2013,11,L-3 Communications,United States,USA,10340.0,12630.0
+2013,12,Almaz-Antey,Russia,RUS,8170.0,8550.0
+2013,13,Huntington Ingalls Industries,United States,USA,6550.0,6820.0
+2013,14,United Aircraft Corp.,Russia,RUS,5580.0,6910.0
+2013,15,Rolls-Royce,United Kingdom,GBR,5550.0,24250.0
+2013,16,United Shipbuilding Corp.,Russia,RUS,5110.0,6390.0
+2013,17,Honeywell International,United States,USA,4870.0,39060.0
+2013,18,DCNS,France,FRA,4380.0,4460.0
+2013,19,Textron,United States,USA,4160.0,12100.0
+2013,20,Booz Allen Hamilton,United States,USA,4100.0,5480.0
+2013,21,Science Applications International Corp.,United States,USA,3930.0,5770.0
+2013,22,Leidos,United States,USA,3930.0,5770.0
+2013,23,General Electric,United States,USA,3850.0,146050.0
+2013,24,MBDA,Trans-European,Trans-European,3650.0,3720.0
+2013,25,Mitsubishi Heavy Industries,Japan,JPN,3590.0,34320.0
+2013,26,Exelis,United States,USA,3560.0,4820.0
+2013,27,Russian Helicopters,Russia,RUS,3500.0,4340.0
+2013,28,Babcock International Group,United Kingdom,GBR,3270.0,5550.0
+2013,29,Oshkosh Corp.,United States,USA,3050.0,7670.0
+2013,30,CACI International,United States,USA,3030.0,3570.0
+2013,31,Safran,France,FRA,3000.0,19520.0
+2013,32,Saab,Sweden,SWE,2950.0,3650.0
+2013,33,Rheinmetall,Germany,DEU,2860.0,5870.0
+2013,34,Harris Corp.,United States,USA,2850.0,5010.0
+2013,35,Elbit Systems,Israel,ISR,2840.0,2930.0
+2013,36,United Engine Corp.,Russia,RUS,2720.0,4990.0
+2013,37,Hewlett-Packard Company,United States,USA,2700.0,112300.0
+2013,38,Israel Aerospace Industries,Israel,ISR,2660.0,3640.0
+2013,39,Serco Group,United Kingdom,GBR,2560.0,8040.0
+2013,40,Bechtel Corp.,United States,USA,2470.0,39400.0
+2013,41,Computer Sciences Corp.,United States,USA,2400.0,13000.0
+2013,42,Rockwell Collins,United States,USA,2400.0,4610.0
+2013,43,Hindustan Aeronautics,India,IND,2390.0,2580.0
+2013,44,URS Corp.,United States,USA,2310.0,10990.0
+2013,45,Tactical Missiles Corp.,Russia,RUS,2230.0,2420.0
+2013,46,ManTech International Corp.,United States,USA,2210.0,2310.0
+2013,47,General Atomics,United States,USA,2170.0,
+2013,48,DynCorp International,United States,USA,2150.0,3290.0
+2013,49,Kawasaki Heavy Industries,Japan,JPN,2030.0,14200.0
+2013,50,ST Engineering,Singapore,SGP,2010.0,5300.0
+2013,51,Rafael,Israel,ISR,2010.0,2050.0
+2013,52,Fluor Corp.,United States,USA,1970.0,27350.0
+2013,53,Dassault Aviation Group,France,FRA,1860.0,6100.0
+2013,54,KRET,Russia,RUS,1850.0,2430.0
+2013,55,Indian Ordnance Factories,India,IND,1830.0,1920.0
+2013,56,Cobham,United Kingdom,GBR,1820.0,2800.0
+2013,57,Alliant Techsystems,United States,USA,1820.0,4780.0
+2013,58,UkrOboronProm,Ukraine,UKR,1780.0,1870.0
+2013,59,ThyssenKrupp,Germany,DEU,1770.0,52830.0
+2013,60,Fincantieri,Italy,ITA,1660.0,5060.0
+2013,61,Korea Aerospace Industries,South Korea,KOR,1400.0,1840.0
+2013,62,IHI Corp.,Japan,JPN,1340.0,13360.0
+2013,63,United Launch Alliance,United States,USA,1270.0,
+2013,64,NEC Corp.,Japan,JPN,1220.0,31180.0
+2013,65,Embraer,Brazil,BRA,1210.0,6320.0
+2013,66,QinetiQ,United Kingdom,GBR,1190.0,1860.0
+2013,67,Mitsubishi Electric Corp.,Japan,JPN,1170.0,41540.0
+2013,68,GenCorp,United States,USA,1120.0,1380.0
+2013,69,ASELSAN,Türkiye,TUR,1110.0,1140.0
+2013,70,LIG Nex1,South Korea,KOR,1100.0,1100.0
+2013,71,Kongsberg Gruppen,Norway,NOR,1080.0,2780.0
+2013,72,Triumph Group,United States,USA,1050.0,3760.0
+2013,73,Precision Castparts Corp.,United States,USA,1050.0,9530.0
+2013,74,Austal,Australia,AUS,1030.0,1080.0
+2013,75,Krauss-Maffei Wegmann,Germany,DEU,1010.0,1060.0
+2013,76,Patria Group,Finland,FIN,1000.0,1100.0
+2013,77,Nexter,France,FRA,990.0,1050.0
+2013,78,Engility,United States,USA,990.0,1410.0
+2013,79,Meggitt,United Kingdom,GBR,960.0,2560.0
+2013,80,Samsung Techwin,South Korea,KOR,960.0,2660.0
+2013,81,GKN,United Kingdom,GBR,950.0,11870.0
+2013,82,Volvo Group,Sweden,SWE,950.0,41850.0
+2013,83,UralVagonZavod,Russia,RUS,940.0,2340.0
+2013,84,Hanwha Corp.,South Korea,KOR,930.0,35370.0
+2013,85,Fujitsu,Japan,JPN,920.0,48800.0
+2013,86,Chemring Group,United Kingdom,GBR,920.0,980.0
+2013,87,Jacobs Engineering Group,United States,USA,920.0,11820.0
+2013,88,Sozvezdie,Russia,RUS,910.0,1140.0
+2013,89,Bharat Electronics,India,IND,900.0,1050.0
+2013,90,Navantia,Spain,ESP,900.0,940.0
+2013,91,ASC,Australia,AUS,880.0,890.0
+2013,92,Moog,United States,USA,860.0,2610.0
+2013,93,Cubic Corp.,United States,USA,840.0,1360.0
+2013,94,RUAG,Switzerland,CHE,830.0,1890.0
+2013,95,AAR CORP,United States,USA,830.0,2040.0
+2013,96,CNH Industrial,Trans-European,Trans-European,820.0,34230.0
+2013,97,Diehl,Germany,DEU,810.0,3860.0
+2013,98,Motor Sich,Ukraine,UKR,810.0,1780.0
+2013,99,CAE,Canada,CAN,800.0,2050.0
+2013,100,Alion Science & Technology Corp.,United States,USA,800.0,850.0
+2012,1,Lockheed Martin Corp.,United States,USA,36000.0,47180.0
+2012,2,Boeing,United States,USA,30600.0,81700.0
+2012,3,BAE Systems,United Kingdom,GBR,27220.0,28460.0
+2012,4,Raytheon,United States,USA,22500.0,24410.0
+2012,5,General Dynamics Corp.,United States,USA,20940.0,31510.0
+2012,6,Northrop Grumman Corp.,United States,USA,19400.0,25220.0
+2012,7,EADS,Trans-European,Trans-European,15400.0,72600.0
+2012,8,Finmeccanica,Italy,ITA,12530.0,22130.0
+2012,9,United Technologies Corp.,United States,USA,12120.0,57710.0
+2012,10,L-3 Communications,United States,USA,10840.0,13150.0
+2012,11,Thales,France,FRA,8880.0,18200.0
+2012,12,Science Applications International Corp.,United States,USA,7820.0,11170.0
+2012,13,Huntington Ingalls Industries,United States,USA,6440.0,6710.0
+2012,14,Almaz-Antey,Russia,RUS,5810.0,6190.0
+2012,15,Honeywell International,United States,USA,5110.0,37670.0
+2012,16,Rolls-Royce,United Kingdom,GBR,4990.0,19290.0
+2012,17,United Aircraft Corp.,Russia,RUS,4380.0,5550.0
+2012,18,General Electric,United States,USA,4100.0,147360.0
+2012,19,Oshkosh Corp.,United States,USA,3950.0,8140.0
+2012,20,ITT Exelis,United States,USA,3800.0,5520.0
+2012,21,MBDA,Trans-European,Trans-European,3790.0,3860.0
+2012,22,Computer Sciences Corp.,United States,USA,3690.0,14990.0
+2012,23,DCNS,France,FRA,3600.0,3770.0
+2012,24,Textron,United States,USA,3550.0,12240.0
+2012,25,Russian Helicopters,Russia,RUS,3520.0,4080.0
+2012,26,Harris Corp.,United States,USA,3220.0,5110.0
+2012,27,Booz Allen Hamilton,United States,USA,3200.0,5760.0
+2012,28,CACI International,United States,USA,3180.0,3680.0
+2012,29,Babcock International Group,United Kingdom,GBR,3180.0,5120.0
+2012,30,Safran,France,FRA,3080.0,17430.0
+2012,31,Mitsubishi Heavy Industries,Japan,JPN,3010.0,35320.0
+2012,32,Rheinmetall,Germany,DEU,3000.0,6050.0
+2012,33,DynCorp International,United States,USA,3000.0,4040.0
+2012,34,Saab,Sweden,SWE,2910.0,3540.0
+2012,35,URS Corp.,United States,USA,2850.0,10970.0
+2012,36,Elbit Systems,Israel,ISR,2750.0,2890.0
+2012,37,Rockwell Collins,United States,USA,2590.0,4730.0
+2012,38,Israel Aerospace Industries,Israel,ISR,2540.0,3340.0
+2012,39,Hewlett-Packard Company,United States,USA,2500.0,120360.0
+2012,40,ManTech International Corp.,United States,USA,2470.0,2580.0
+2012,41,United Engine Corp.,Russia,RUS,2460.0,4090.0
+2012,42,Hindustan Aeronautics,India,IND,2430.0,2680.0
+2012,43,Kawasaki Heavy Industries,Japan,JPN,2430.0,16150.0
+2012,44,United Launch Alliance,United States,USA,2390.0,
+2012,45,Bechtel Corp.,United States,USA,2340.0,37900.0
+2012,46,United Shipbuilding Corp.,Russia,RUS,2330.0,5190.0
+2012,47,Alliant Techsystems,United States,USA,2330.0,4360.0
+2012,48,Fluor Corp.,United States,USA,2260.0,27580.0
+2012,49,Serco Group,United Kingdom,GBR,2200.0,7760.0
+2012,50,Indian Ordnance Factories,India,IND,2130.0,2240.0
+2012,51,General Atomics,United States,USA,2070.0,
+2012,52,ST Engineering,Singapore,SGP,1890.0,5110.0
+2012,53,Cobham,United Kingdom,GBR,1880.0,2760.0
+2012,54,IHI Corp.,Japan,JPN,1880.0,15740.0
+2012,55,Rafael,Israel,ISR,1700.0,1730.0
+2012,56,ThyssenKrupp,Germany,DEU,1530.0,60470.0
+2012,57,NEC Corp.,Japan,JPN,1520.0,38500.0
+2012,58,UkrOboronProm,Ukraine,UKR,1520.0,1600.0
+2012,59,Dassault Aviation Group,France,FRA,1470.0,5070.0
+2012,60,Fincantieri,Italy,ITA,1450.0,3060.0
+2012,61,Mitsubishi Electric Corp.,Japan,JPN,1420.0,44710.0
+2012,62,QinetiQ,United Kingdom,GBR,1410.0,2100.0
+2012,63,KRET,Russia,RUS,1380.0,1970.0
+2012,64,Engility,United States,USA,1250.0,1660.0
+2012,65,Kongsberg Gruppen,Norway,NOR,1180.0,2690.0
+2012,66,UralVagonZavod,Russia,RUS,1130.0,3140.0
+2012,67,Navantia,Spain,ESP,1130.0,1260.0
+2012,68,Fujitsu,Japan,JPN,1130.0,54920.0
+2012,69,Chemring Group,United Kingdom,GBR,1120.0,1170.0
+2012,70,Samsung Techwin,South Korea,KOR,1080.0,2600.0
+2012,71,Embraer,Brazil,BRA,1060.0,6240.0
+2012,72,Korea Aerospace Industries,South Korea,KOR,1030.0,1360.0
+2012,73,Triumph Group,United States,USA,1030.0,3700.0
+2012,74,Jacobs Engineering Group,United States,USA,1000.0,10890.0
+2012,75,Navistar,United States,USA,1000.0,12700.0
+2012,76,Precision Castparts Corp.,United States,USA,1000.0,8350.0
+2012,77,Tactical Missiles Corp.,Russia,RUS,990.0,1040.0
+2012,78,Meggitt,United Kingdom,GBR,990.0,2540.0
+2012,79,Krauss-Maffei Wegmann,Germany,DEU,980.0,1030.0
+2012,80,Bharat Electronics,India,IND,970.0,1130.0
+2012,81,ASC,Australia,AUS,950.0,950.0
+2012,82,RUAG,Switzerland,CHE,930.0,1860.0
+2012,83,Sierra Nevada Corp.,United States,USA,910.0,1200.0
+2012,84,Nexter,France,FRA,910.0,950.0
+2012,85,GKN,United Kingdom,GBR,900.0,10910.0
+2012,86,Patria Group,Finland,FIN,890.0,980.0
+2012,87,Austal,Australia,AUS,880.0,930.0
+2012,88,KBR,United States,USA,880.0,7920.0
+2012,89,Cubic Corp.,United States,USA,870.0,1380.0
+2012,90,ASELSAN,Türkiye,TUR,860.0,910.0
+2012,91,LIG Nex1,South Korea,KOR,850.0,850.0
+2012,92,CAE,Canada,CAN,840.0,2110.0
+2012,93,AAR CORP,United States,USA,840.0,2140.0
+2012,94,GenCorp,United States,USA,830.0,1000.0
+2012,95,Bumar Group,Poland,POL,820.0,1030.0
+2012,96,Ultra Electronics Group,United Kingdom,GBR,820.0,1200.0
+2012,97,Moog,United States,USA,820.0,2470.0
+2012,98,Diehl,Germany,DEU,800.0,3640.0
+2012,99,RTI Group,Russia,RUS,800.0,2400.0
+2012,100,The Aerospace Corp.,United States,USA,800.0,900.0
+2011,1,Lockheed Martin Corp.,United States,USA,36270.0,46500.0
+2011,2,Boeing,United States,USA,30300.0,68740.0
+2011,3,BAE Systems,United Kingdom,GBR,29510.0,30640.0
+2011,4,General Dynamics Corp.,United States,USA,23330.0,32680.0
+2011,5,Raytheon,United States,USA,22900.0,24790.0
+2011,6,Northrop Grumman Corp.,United States,USA,20340.0,26410.0
+2011,7,EADS,Trans-European,Trans-European,16400.0,68330.0
+2011,8,Finmeccanica,Italy,ITA,14560.0,24070.0
+2011,9,L-3 Communications,United States,USA,12520.0,15170.0
+2011,10,United Technologies Corp.,United States,USA,11150.0,55750.0
+2011,11,Thales,France,FRA,9480.0,18110.0
+2011,12,Science Applications International Corp.,United States,USA,7940.0,10590.0
+2011,13,Huntington Ingalls Industries,United States,USA,6380.0,6580.0
+2011,14,Honeywell International,United States,USA,5280.0,36530.0
+2011,15,United Aircraft Corp.,Russia,RUS,4850.0,5500.0
+2011,16,Rolls-Royce,United Kingdom,GBR,4730.0,18070.0
+2011,17,Oshkosh Corp.,United States,USA,4370.0,7540.0
+2011,18,ITT Exelis,United States,USA,4150.0,5840.0
+2011,19,MBDA,Trans-European,Trans-European,4100.0,4170.0
+2011,20,General Electric,United States,USA,4100.0,147300.0
+2011,21,Almaz-Antey,Russia,RUS,3990.0,4340.0
+2011,22,Computer Sciences Corp.,United States,USA,3860.0,15360.0
+2011,23,Mitsubishi Heavy Industries,Japan,JPN,3620.0,35350.0
+2011,24,DCNS,France,FRA,3610.0,3610.0
+2011,25,Textron,United States,USA,3500.0,11280.0
+2011,26,Harris Corp.,United States,USA,3400.0,5930.0
+2011,27,CACI International,United States,USA,3380.0,3770.0
+2011,28,United Shipbuilding Corp.,Russia,RUS,3380.0,4220.0
+2011,29,Babcock International Group,United Kingdom,GBR,3220.0,5200.0
+2011,30,Booz Allen Hamilton,United States,USA,3100.0,5860.0
+2011,31,Safran,France,FRA,3090.0,16320.0
+2011,32,Saab,Sweden,SWE,3080.0,3620.0
+2011,33,Rheinmetall,Germany,DEU,2980.0,6190.0
+2011,34,Hewlett-Packard Company,United States,USA,2930.0,127250.0
+2011,35,Rockwell Collins,United States,USA,2810.0,4810.0
+2011,36,Hindustan Aeronautics,India,IND,2790.0,3040.0
+2011,37,ManTech International Corp.,United States,USA,2770.0,2870.0
+2011,38,Russian Helicopters,Russia,RUS,2740.0,3540.0
+2011,39,DynCorp International,United States,USA,2690.0,3720.0
+2011,40,Elbit Systems,Israel,ISR,2680.0,2820.0
+2011,41,URS Corp.,United States,USA,2670.0,9550.0
+2011,42,Alliant Techsystems,United States,USA,2550.0,4610.0
+2011,43,Indian Ordnance Factories,India,IND,2520.0,2660.0
+2011,44,Israel Aerospace Industries,Israel,ISR,2500.0,3430.0
+2011,45,Goodrich Corp.,United States,USA,2420.0,8080.0
+2011,46,Bechtel Corp.,United States,USA,2330.0,32900.0
+2011,47,Fluor Corp.,United States,USA,2260.0,23380.0
+2011,48,Kawasaki Heavy Industries,Japan,JPN,2250.0,16340.0
+2011,49,Serco Group,United Kingdom,GBR,2230.0,7440.0
+2011,50,KBR,United States,USA,2180.0,9260.0
+2011,51,Cobham,United Kingdom,GBR,2160.0,2970.0
+2011,52,ThyssenKrupp,Germany,DEU,2080.0,68250.0
+2011,53,Navistar,United States,USA,2000.0,13960.0
+2011,54,ST Engineering,Singapore,SGP,1950.0,4760.0
+2011,55,Rafael,Israel,ISR,1940.0,1980.0
+2011,56,General Atomics,United States,USA,1710.0,
+2011,57,Mitsubishi Electric Corp.,Japan,JPN,1670.0,45600.0
+2011,58,Navantia,Spain,ESP,1650.0,1740.0
+2011,59,IHI Corp.,Japan,JPN,1610.0,15310.0
+2011,60,QinetiQ,United Kingdom,GBR,1580.0,2360.0
+2011,61,Kongsberg Gruppen,Norway,NOR,1440.0,2700.0
+2011,62,Fincantieri,Italy,ITA,1390.0,3310.0
+2011,63,UkrOboronProm,Ukraine,UKR,1340.0,1400.0
+2011,64,United Engine Corp.,Russia,RUS,1330.0,2220.0
+2011,65,Tactical Missiles Corp.,Russia,RUS,1260.0,1320.0
+2011,66,Fujitsu,Japan,JPN,1250.0,55980.0
+2011,67,Krauss-Maffei Wegmann,Germany,DEU,1240.0,1310.0
+2011,68,Dassault Aviation Group,France,FRA,1240.0,4590.0
+2011,69,NEC Corp.,Japan,JPN,1140.0,38050.0
+2011,70,AM General,United States,USA,1130.0,
+2011,71,Nexter,France,FRA,1120.0,1180.0
+2011,72,Samsung Techwin,South Korea,KOR,1100.0,2660.0
+2011,73,Triumph Group,United States,USA,1090.0,3410.0
+2011,74,Chemring Group,United Kingdom,GBR,1080.0,1190.0
+2011,75,Jacobs Engineering Group,United States,USA,1050.0,10380.0
+2011,76,RUAG,Switzerland,CHE,1040.0,2000.0
+2011,77,Diehl,Germany,DEU,1010.0,4070.0
+2011,78,Moog,United States,USA,1000.0,2330.0
+2011,79,GKN,United Kingdom,GBR,970.0,9790.0
+2011,80,Meggitt,United Kingdom,GBR,940.0,2330.0
+2011,81,AAR CORP,United States,USA,930.0,2070.0
+2011,82,Bharat Electronics,India,IND,920.0,1220.0
+2011,83,CAE,Canada,CAN,900.0,1840.0
+2011,84,UralVagonZavod,Russia,RUS,900.0,3000.0
+2011,85,Korea Aerospace Industries,South Korea,KOR,890.0,1160.0
+2011,86,Cubic Corp.,United States,USA,870.0,1290.0
+2011,87,Precision Castparts Corp.,United States,USA,870.0,7200.0
+2011,88,Embraer,Brazil,BRA,860.0,5890.0
+2011,89,Ultra Electronics Group,United Kingdom,GBR,860.0,1170.0
+2011,90,ASELSAN,Türkiye,TUR,850.0,900.0
+2011,91,Plasan Sasa,Israel,ISR,840.0,890.0
+2011,92,The Aerospace Corp.,United States,USA,840.0,940.0
+2011,93,Doosan,South Korea,KOR,830.0,22550.0
+2011,94,Bumar Group,Poland,POL,830.0,970.0
+2011,95,ASC,Australia,AUS,830.0,830.0
+2011,96,Curtiss-Wright Corp.,United States,USA,830.0,2020.0
+2011,97,LIG Nex1,South Korea,KOR,820.0,820.0
+2011,98,Mitre Corp.,United States,USA,790.0,1390.0
+2011,99,United Launch Alliance,United States,USA,780.0,
+2011,100,Patria Group,Finland,FIN,770.0,860.0
+2008,1,BAE Systems,United Kingdom,GBR,30670.0,32280.0
+2008,2,Boeing,United States,USA,30000.0,60910.0
+2008,3,Lockheed Martin Corp.,United States,USA,29880.0,42730.0
+2008,4,Northrop Grumman Corp.,United States,USA,26090.0,33890.0
+2008,5,General Dynamics Corp.,United States,USA,21070.0,29300.0
+2008,6,Raytheon,United States,USA,21030.0,23170.0
+2008,7,EADS,Trans-European,Trans-European,17900.0,63350.0
+2008,8,Finmeccanica,Italy,ITA,13240.0,25040.0
+2008,9,L-3 Communications,United States,USA,12160.0,14900.0
+2008,10,Thales,France,FRA,10760.0,18540.0
+2008,11,United Technologies Corp.,United States,USA,9980.0,58680.0
+2008,12,Science Applications International Corp.,United States,USA,7350.0,10070.0
+2008,13,KBR,United States,USA,5730.0,11580.0
+2008,14,Honeywell International,United States,USA,5310.0,36560.0
+2008,15,ITT Corporation,United States,USA,5170.0,11700.0
+2008,16,Rolls-Royce,United Kingdom,GBR,4720.0,16700.0
+2008,17,Almaz-Antey,Russia,RUS,4340.0,4620.0
+2008,18,Computer Sciences Corp.,United States,USA,4200.0,16740.0
+2008,19,AM General,United States,USA,4040.0,
+2008,20,Navistar,United States,USA,3900.0,14720.0
+2008,21,MBDA,Trans-European,Trans-European,3880.0,3950.0
+2008,22,Mitsubishi Heavy Industries,Japan,JPN,3870.0,32660.0
+2008,23,DCNS,France,FRA,3660.0,3660.0
+2008,24,General Electric,United States,USA,3650.0,182520.0
+2008,25,Textron,United States,USA,3420.0,14250.0
+2008,26,Saab,Sweden,SWE,3000.0,3610.0
+2008,27,Safran,France,FRA,2810.0,15120.0
+2008,28,URS Corp.,United States,USA,2680.0,10090.0
+2008,29,Alliant Techsystems,United States,USA,2680.0,4580.0
+2008,30,Rheinmetall,Germany,DEU,2660.0,5670.0
+2008,31,Agility,Kuwait,KWT,2560.0,6830.0
+2008,32,Hewlett-Packard Company,United States,USA,2540.0,136020.0
+2008,33,Elbit Systems,Israel,ISR,2520.0,2640.0
+2008,34,Harris Corp.,United States,USA,2480.0,5310.0
+2008,35,United Aircraft Corp.,Russia,RUS,2400.0,3520.0
+2008,36,CACI International,United States,USA,2400.0,2730.0
+2008,37,Rockwell Collins,United States,USA,2370.0,4770.0
+2008,38,Israel Aerospace Industries,Israel,ISR,2230.0,3600.0
+2008,39,Booz Allen Hamilton,United States,USA,2200.0,4350.0
+2008,40,QinetiQ,United Kingdom,GBR,2170.0,2970.0
+2008,41,Dassault Aviation Group,France,FRA,2100.0,5490.0
+2008,42,Oshkosh Corp.,United States,USA,2070.0,7140.0
+2008,43,Babcock International Group,United Kingdom,GBR,2020.0,3500.0
+2008,44,Serco Group,United Kingdom,GBR,1950.0,5740.0
+2008,45,Krauss-Maffei Wegmann,Germany,DEU,1950.0,2050.0
+2008,46,Cobham,United Kingdom,GBR,1910.0,2700.0
+2008,47,Hindustan Aeronautics,India,IND,1910.0,2380.0
+2008,48,Navantia,Spain,ESP,1880.0,2140.0
+2008,49,DynCorp International,United States,USA,1860.0,3090.0
+2008,50,Goodrich Corp.,United States,USA,1770.0,7060.0
+2008,51,ThyssenKrupp,Germany,DEU,1760.0,78220.0
+2008,52,ManTech International Corp.,United States,USA,1760.0,1870.0
+2008,53,Indian Ordnance Factories,India,IND,1560.0,1660.0
+2008,54,Rafael,Israel,ISR,1530.0,1530.0
+2008,55,Kawasaki Heavy Industries,Japan,JPN,1480.0,12950.0
+2008,56,Bechtel Corp.,United States,USA,1460.0,31400.0
+2008,57,Force Protection,United States,USA,1330.0,1330.0
+2008,58,ST Engineering,Singapore,SGP,1280.0,3780.0
+2008,59,VT Group,United Kingdom,GBR,1210.0,2020.0
+2008,60,Mitsubishi Electric Corp.,Japan,JPN,1190.0,35460.0
+2008,61,Tactical Missiles Corp.,Russia,RUS,1150.0,1210.0
+2008,62,Bumar Group,Poland,POL,1100.0,1350.0
+2008,63,GKN,United Kingdom,GBR,1070.0,8040.0
+2008,64,Indra,Spain,ESP,1000.0,3490.0
+2008,65,Jacobs Engineering Group,United States,USA,960.0,11250.0
+2008,66,Diehl,Germany,DEU,940.0,3120.0
+2008,67,General Atomics,United States,USA,910.0,
+2008,68,Bharat Electronics,India,IND,900.0,1060.0
+2008,69,Precision Castparts Corp.,United States,USA,890.0,6830.0
+2008,70,Nexter,France,FRA,850.0,850.0
+2008,71,Meggitt,United Kingdom,GBR,830.0,2140.0
+2008,72,VSE Corp.,United States,USA,830.0,1040.0
+2008,73,NEC Corp.,Japan,JPN,820.0,40790.0
+2008,74,Shaw Group,United States,USA,800.0,7000.0
+2008,75,LIG Nex1,South Korea,KOR,770.0,770.0
+2008,76,Chugach Alaska Corporation,United States,USA,760.0,950.0
+2008,77,RUAG,Switzerland,CHE,760.0,1420.0
+2008,78,The Aerospace Corp.,United States,USA,750.0,840.0
+2008,79,Samsung Techwin,South Korea,KOR,750.0,2120.0
+2008,80,Kongsberg Gruppen,Norway,NOR,740.0,1960.0
+2008,81,Mitre Corp.,United States,USA,740.0,1240.0
+2008,82,Ultra Electronics Group,United Kingdom,GBR,730.0,950.0
+2008,83,MTU Aero Engines,Germany,DEU,730.0,3990.0
+2008,84,Moog,United States,USA,720.0,1900.0
+2008,85,Tetra Tech,United States,USA,720.0,2150.0
+2008,86,ARINC,United States,USA,700.0,1160.0
+2008,87,Teledyne Technologies,United States,USA,680.0,1890.0
+2008,88,Russian Helicopters,Russia,RUS,680.0,1280.0
+2008,89,CAE,Canada,CAN,680.0,1560.0
+2008,90,FIAT,Italy,ITA,680.0,86940.0
+2008,91,Patria Group,Finland,FIN,670.0,780.0
+2008,92,Fincantieri,Italy,ITA,670.0,4300.0
+2008,93,Curtiss-Wright Corp.,United States,USA,660.0,1830.0
+2008,94,Alion Science & Technology Corp.,United States,USA,640.0,740.0
+2008,95,Avio,Italy,ITA,630.0,2430.0
+2008,96,IHI Corp.,Japan,JPN,630.0,13430.0
+2008,97,Chemring Group,United Kingdom,GBR,620.0,650.0
+2008,98,Israel Military Industries,Israel,ISR,620.0,650.0
+2008,99,Cubic Corp.,United States,USA,610.0,880.0
+2008,100,KBP,Russia,RUS,610.0,610.0
+2004,1,Boeing,United States,USA,28980.0,52460.0
+2004,2,Lockheed Martin Corp.,United States,USA,26150.0,35530.0
+2004,3,Northrop Grumman Corp.,United States,USA,22160.0,29850.0
+2004,4,BAE Systems,United Kingdom,GBR,16460.0,17320.0
+2004,5,General Dynamics Corp.,United States,USA,15150.0,19180.0
+2004,6,Raytheon,United States,USA,14970.0,20250.0
+2004,7,EADS,Trans-European,Trans-European,9470.0,39460.0
+2004,8,Thales,France,FRA,8950.0,12780.0
+2004,9,Finmeccanica,Italy,ITA,7960.0,11660.0
+2004,10,United Technologies Corp.,United States,USA,6740.0,37450.0
+2004,11,Halliburton,United States,USA,6570.0,20470.0
+2004,12,L-3 Communications,United States,USA,5640.0,6900.0
+2004,13,Science Applications International Corp.,United States,USA,4670.0,7190.0
+2004,14,Computer Sciences Corp.,United States,USA,4330.0,14060.0
+2004,15,Honeywell International,United States,USA,4190.0,25600.0
+2004,16,MBDA,Trans-European,Trans-European,3790.0,3850.0
+2004,17,Rolls-Royce,United Kingdom,GBR,3310.0,10880.0
+2004,18,DCN,France,FRA,3240.0,3240.0
+2004,19,General Electric,United States,USA,3000.0,123810.0
+2004,20,Mitsubishi Heavy Industries,Japan,JPN,2770.0,23950.0
+2004,21,ITT Industries,United States,USA,2410.0,6760.0
+2004,22,GKN,United Kingdom,GBR,2400.0,8150.0
+2004,23,United Defense Industries,United States,USA,2290.0,2290.0
+2004,24,Snecma Groupe,France,FRA,1950.0,8460.0
+2004,25,Saab,Sweden,SWE,1930.0,2430.0
+2004,26,Alliant Techsystems,United States,USA,1740.0,2800.0
+2004,27,Rheinmetall,Germany,DEU,1720.0,4240.0
+2004,28,Dassault Aviation Group,France,FRA,1670.0,4300.0
+2004,29,Harris Corp.,United States,USA,1550.0,2520.0
+2004,30,Rockwell Collins,United States,USA,1540.0,2930.0
+2004,31,Sukhoi,Russia,RUS,1470.0,1500.0
+2004,32,Goodrich Corp.,United States,USA,1420.0,4730.0
+2004,33,CACI International,United States,USA,1390.0,1620.0
+2004,34,QinetiQ,United Kingdom,GBR,1390.0,1600.0
+2004,35,Israel Aircraft Industries,Israel,ISR,1370.0,2050.0
+2004,36,Kawasaki Heavy Industries,Japan,JPN,1350.0,11480.0
+2004,37,Textron,United States,USA,1300.0,10240.0
+2004,38,Indian Ordnance Factories,India,IND,1300.0,1370.0
+2004,39,Titan Corp.,United States,USA,1290.0,2050.0
+2004,40,DRS Technologies,United States,USA,1260.0,1310.0
+2004,41,Smiths Group,United Kingdom,GBR,1240.0,4850.0
+2004,42,Almaz-Antey,Russia,RUS,1190.0,1330.0
+2004,43,URS Corp.,United States,USA,1150.0,3380.0
+2004,44,Anteon International Corp,United States,USA,1130.0,1270.0
+2004,45,New Izar,Spain,ESP,1090.0,1370.0
+2004,46,SAGEM Groupe,France,FRA,1090.0,4440.0
+2004,47,Booz Allen Hamilton,United States,USA,1060.0,2490.0
+2004,48,VT Group,United Kingdom,GBR,1040.0,1360.0
+2004,49,Electronic Data Systems,United States,USA,990.0,20670.0
+2004,50,Elbit Systems,Israel,ISR,940.0,940.0
+2004,51,ThyssenKrupp,Germany,DEU,930.0,48870.0
+2004,52,Hindustan Aeronautics,India,IND,900.0,1000.0
+2004,53,Cobham,United Kingdom,GBR,900.0,1800.0
+2004,54,Serco Group,United Kingdom,GBR,890.0,3000.0
+2004,55,AM General,United States,USA,860.0,
+2004,56,ST Engineering,Singapore,SGP,850.0,1740.0
+2004,57,Engineered Support Systems,United States,USA,840.0,880.0
+2004,58,Mitsubishi Electric Corp.,Japan,JPN,840.0,31520.0
+2004,59,Bechtel Corp.,United States,USA,800.0,17400.0
+2004,60,Oshkosh Truck Corp.,United States,USA,770.0,2260.0
+2004,61,ManTech International Corp.,United States,USA,770.0,840.0
+2004,62,Ishikawajima-Harima Heavy Industries,Japan,JPN,760.0,10070.0
+2004,63,Rafael,Israel,ISR,760.0,800.0
+2004,64,Krauss-Maffei Wegmann,Germany,DEU,750.0,750.0
+2004,65,GIAT Industries,France,FRA,730.0,730.0
+2004,66,Babcock International Group,United Kingdom,GBR,700.0,1390.0
+2004,67,Diehl,Germany,DEU,650.0,1980.0
+2004,68,RUAG,Switzerland,CHE,620.0,970.0
+2004,69,Bharat Electronics,India,IND,620.0,710.0
+2004,70,MTU Aero Engines,Germany,DEU,620.0,2380.0
+2004,71,Indra,Spain,ESP,610.0,1350.0
+2004,72,Armor Holdings,United States,USA,610.0,980.0
+2004,73,NEC Corp.,Japan,JPN,600.0,43400.0
+2004,74,Irkut,Russia,RUS,580.0,620.0
+2004,75,Jacobs Engineering Group,United States,USA,580.0,4590.0
+2004,76,Fincantieri,Italy,ITA,560.0,2700.0
+2004,77,Avio,Italy,ITA,560.0,1520.0
+2004,78,Chugach Alaska Corporation,United States,USA,550.0,700.0
+2004,79,Stewart & Stevenson,United States,USA,550.0,1160.0
+2004,80,Precision Castparts Corp.,United States,USA,540.0,2920.0
+2004,81,ARINC,United States,USA,530.0,730.0
+2004,82,The Aerospace Corp.,United States,USA,510.0,600.0
+2004,83,Mitre Corp.,United States,USA,500.0,870.0
+2004,84,Shaw Group,United States,USA,480.0,3020.0
+2004,85,Curtiss-Wright Corp.,United States,USA,480.0,960.0
+2004,86,EDO,United States,USA,480.0,540.0
+2004,87,DaimlerChrysler,Germany,DEU,470.0,176470.0
+2004,88,Samsung Techwin,South Korea,KOR,460.0,1730.0
+2004,89,CAE,Canada,CAN,460.0,760.0
+2004,90,Korea Aerospace Industries,South Korea,KOR,450.0,570.0
+2004,91,Cubic Corp.,United States,USA,450.0,720.0
+2004,92,Ultra Electronics Group,United Kingdom,GBR,450.0,590.0
+2004,93,Aerokosmicheskoe Oborudovanie,Russia,RUS,440.0,580.0
+2004,94,Marine United,Japan,JPN,440.0,1130.0
+2004,95,Tenix,Australia,AUS,440.0,650.0
+2004,96,Denel,South Africa,ZAF,440.0,590.0
+2004,97,ADI,Australia,AUS,440.0,510.0
+2004,98,Vought Aircraft Industries,United States,USA,440.0,1220.0
+2004,99,Moog,United States,USA,430.0,940.0
+2004,100,Ericsson,Sweden,SWE,410.0,17960.0
+2003,1,Boeing,United States,USA,25870.0,50490.0
+2003,2,Lockheed Martin Corp.,United States,USA,24910.0,31820.0
+2003,3,Northrop Grumman Corp.,United States,USA,20310.0,26400.0
+2003,4,BAE Systems,United Kingdom,GBR,15760.0,20540.0
+2003,5,Raytheon,United States,USA,13140.0,18110.0
+2003,6,General Dynamics Corp.,United States,USA,13100.0,16620.0
+2003,7,Thales,France,FRA,8350.0,11930.0
+2003,8,EADS,Trans-European,Trans-European,8010.0,34010.0
+2003,9,United Technologies Corp.,United States,USA,6210.0,31030.0
+2003,10,Finmeccanica,Italy,ITA,5300.0,9760.0
+2003,11,L-3 Communications,United States,USA,4480.0,5060.0
+2003,12,Honeywell International,United States,USA,3970.0,23100.0
+2003,13,Computer Sciences Corp.,United States,USA,3780.0,14770.0
+2003,14,Science Applications International Corp.,United States,USA,3700.0,6720.0
+2003,15,Rolls-Royce,United Kingdom,GBR,3020.0,9220.0
+2003,16,Halliburton,United States,USA,3010.0,16270.0
+2003,17,MBDA,Trans-European,Trans-European,2650.0,2710.0
+2003,18,Mitsubishi Heavy Industries,Japan,JPN,2600.0,20470.0
+2003,19,General Electric,United States,USA,2400.0,134640.0
+2003,20,DCN,France,FRA,2150.0,2150.0
+2003,21,United Defense Industries,United States,USA,2050.0,2050.0
+2003,22,GKN,United Kingdom,GBR,2020.0,7490.0
+2003,23,Dassault Aviation Group,France,FRA,1810.0,3720.0
+2003,24,Rheinmetall,Germany,DEU,1810.0,4800.0
+2003,25,ITT Industries,United States,USA,1790.0,5610.0
+2003,26,Saab,Sweden,SWE,1700.0,2130.0
+2003,27,SNECMA Groupe,France,FRA,1670.0,7260.0
+2003,28,Alliant Techsystems,United States,USA,1460.0,2370.0
+2003,29,Sukhoi,Russia,RUS,1430.0,1500.0
+2003,30,Textron,United States,USA,1400.0,9860.0
+2003,31,Goodrich Corp.,United States,USA,1320.0,4380.0
+2003,32,Indian Ordnance Factories,India,IND,1310.0,1390.0
+2003,33,Israel Aircraft Industries,Israel,ISR,1310.0,1870.0
+2003,34,Rockwell Collins,United States,USA,1270.0,2540.0
+2003,35,Kawasaki Heavy Industries,Japan,JPN,1200.0,10010.0
+2003,36,Harris Corp.,United States,USA,1170.0,2090.0
+2003,37,QinetiQ,United Kingdom,GBR,1110.0,1300.0
+2003,38,ThyssenKrupp,Germany,DEU,1110.0,40790.0
+2003,39,Smiths Group,United Kingdom,GBR,1100.0,4300.0
+2003,40,Titan Corp.,United States,USA,1010.0,1780.0
+2003,41,URS Corp.,United States,USA,990.0,3190.0
+2003,42,Almaz-Antey,Russia,RUS,960.0,1060.0
+2003,43,CACI International,United States,USA,950.0,1150.0
+2003,44,DRS Technologies,United States,USA,940.0,1000.0
+2003,45,Booz Allen Hamilton,United States,USA,940.0,1970.0
+2003,46,DaimlerChrysler,Germany,DEU,930.0,153990.0
+2003,47,Anteon International Corp,United States,USA,920.0,1040.0
+2003,48,Elbit Systems,Israel,ISR,900.0,900.0
+2003,49,ST Engineering,Singapore,SGP,890.0,1620.0
+2003,50,VT Group,United Kingdom,GBR,840.0,1100.0
+2003,51,Izar,Spain,ESP,830.0,1930.0
+2003,52,SAGEM Groupe,France,FRA,830.0,3590.0
+2003,53,GIAT Industries,France,FRA,820.0,820.0
+2003,54,Rafael,Israel,ISR,790.0,830.0
+2003,55,Mitsubishi Electric Corp.,Japan,JPN,770.0,28550.0
+2003,56,Bechtel Corp.,United States,USA,750.0,16300.0
+2003,57,Krauss-Maffei Wegmann,Germany,DEU,710.0,710.0
+2003,58,Electronic Data Systems,United States,USA,690.0,21480.0
+2003,59,Cobham,United Kingdom,GBR,680.0,1360.0
+2003,60,Serco Group,United Kingdom,GBR,660.0,2540.0
+2003,61,Oshkosh Truck Corp.,United States,USA,660.0,1930.0
+2003,62,Hindustan Aeronautics,India,IND,650.0,820.0
+2003,63,ManTech International Corp.,United States,USA,640.0,700.0
+2003,64,Diehl,Germany,DEU,630.0,1750.0
+2003,65,Ishikawajima-Harima Heavy Industries,Japan,JPN,620.0,9040.0
+2003,66,RUAG,Switzerland,CHE,620.0,910.0
+2003,67,Jacobs Engineering Group,United States,USA,610.0,4620.0
+2003,68,Alvis,United Kingdom,GBR,570.0,570.0
+2003,69,Fincantieri,Italy,ITA,570.0,2640.0
+2003,70,Avio,Italy,ITA,560.0,1440.0
+2003,71,Engineered Support Systems,United States,USA,540.0,570.0
+2003,72,Korea Aerospace Industries,South Korea,KOR,540.0,670.0
+2003,73,Babcock International Group,United Kingdom,GBR,520.0,740.0
+2003,74,Indra,Spain,ESP,510.0,1110.0
+2003,75,The Aerospace Corp.,United States,USA,510.0,580.0
+2003,76,Aerokosmicheskoe Oborudovanie,Russia,RUS,490.0,590.0
+2003,77,Irkut,Russia,RUS,480.0,520.0
+2003,78,AM General,United States,USA,480.0,
+2003,79,NEC Corp.,Japan,JPN,470.0,42330.0
+2003,80,Israel Military Industries,Israel,ISR,460.0,510.0
+2003,81,Bharat Electronics,India,IND,460.0,600.0
+2003,82,Mitre Corp.,United States,USA,460.0,790.0
+2003,83,Samsung Techwin,South Korea,KOR,460.0,1460.0
+2003,84,CAE,Canada,CAN,450.0,780.0
+2003,85,Denel,South Africa,ZAF,450.0,590.0
+2003,86,Stewart & Stevenson,United States,USA,450.0,1180.0
+2003,87,Chugach Alaska Corporation,United States,USA,440.0,550.0
+2003,88,Precision Castparts Corp.,United States,USA,430.0,1910.0
+2003,89,Kongsberg Gruppen,Norway,NOR,430.0,940.0
+2003,90,ADI,Australia,AUS,420.0,460.0
+2003,91,EDO,United States,USA,410.0,460.0
+2003,92,Ericsson,Sweden,SWE,400.0,14560.0
+2003,93,UMPO,Russia,RUS,390.0,410.0
+2003,94,Toshiba Corp.,Japan,JPN,380.0,48130.0
+2003,95,Tenix,Australia,AUS,370.0,570.0
+2003,96,Ultra Electronics Group,United Kingdom,GBR,370.0,460.0
+2003,97,Cubic Corp.,United States,USA,370.0,630.0
+2003,98,Moog,United States,USA,360.0,760.0
+2003,99,Curtiss-Wright Corp.,United States,USA,350.0,750.0
+2003,100,ARINC,United States,USA,350.0,640.0
+2002,1,Boeing,United States,USA,23560.0,54070.0
+2002,2,Northrop Grumman Corp.,United States,USA,21000.0,22650.0
+2002,3,Lockheed Martin Corp.,United States,USA,18870.0,26580.0
+2002,4,BAE Systems,United Kingdom,GBR,14070.0,18230.0
+2002,5,Raytheon,United States,USA,12020.0,16760.0
+2002,6,General Dynamics Corp.,United States,USA,9820.0,13830.0
+2002,7,Thales,France,FRA,6840.0,10450.0
+2002,8,United Technologies Corp.,United States,USA,5640.0,28210.0
+2002,9,EADS,Trans-European,Trans-European,5630.0,28130.0
+2002,10,Honeywell International,United States,USA,3720.0,22270.0
+2002,11,Finmeccanica,Italy,ITA,3720.0,7530.0
+2002,12,L-3 Communications,United States,USA,3020.0,4010.0
+2002,13,Science Applications International Corp.,United States,USA,3000.0,5900.0
+2002,14,Rolls-Royce,United Kingdom,GBR,2850.0,8690.0
+2002,15,Mitsubishi Heavy Industries,Japan,JPN,2400.0,20690.0
+2002,16,General Electric,United States,USA,2200.0,132230.0
+2002,17,Computer Sciences Corp.,United States,USA,1980.0,11350.0
+2002,18,GKN,United Kingdom,GBR,1800.0,6680.0
+2002,19,United Defense Industries,United States,USA,1730.0,1730.0
+2002,20,MBDA,Trans-European,Trans-European,1650.0,1690.0
+2002,21,Rheinmetall,Germany,DEU,1580.0,4300.0
+2002,22,ITT Industries,United States,USA,1510.0,4960.0
+2002,23,Textron,United States,USA,1390.0,10660.0
+2002,24,Direction des Constructions Navales,France,FRA,1370.0,1370.0
+2002,25,DynCorp,United States,USA,1360.0,
+2002,26,Saab,Sweden,SWE,1310.0,1700.0
+2002,27,Israel Aircraft Industries,Israel,ISR,1260.0,2070.0
+2002,28,Alliant Techsystems,United States,USA,1250.0,2170.0
+2002,29,URS Corp.,United States,USA,1200.0,3190.0
+2002,30,SNECMA Groupe,France,FRA,1160.0,6120.0
+2002,31,Indian Ordnance Factories,India,IND,1160.0,1340.0
+2002,32,Dassault Aviation Group,France,FRA,1140.0,3240.0
+2002,33,Rockwell Collins,United States,USA,1120.0,2490.0
+2002,34,Smiths Group,United Kingdom,GBR,1100.0,3890.0
+2002,35,Goodrich Corp.,United States,USA,1020.0,3910.0
+2002,36,Harris Corp.,United States,USA,960.0,1880.0
+2002,37,KnAAPO,Russia,RUS,960.0,1010.0
+2002,38,ThyssenKrupp,Germany,DEU,960.0,34540.0
+2002,39,DaimlerChrysler,Germany,DEU,940.0,138690.0
+2002,40,Halliburton,United States,USA,930.0,12570.0
+2002,41,QinetiQ,United Kingdom,GBR,930.0,1160.0
+2002,42,General Motors Company,United States,USA,900.0,186760.0
+2002,43,Kawasaki Heavy Industries,Japan,JPN,880.0,9890.0
+2002,44,Elbit Systems,Israel,ISR,860.0,860.0
+2002,45,ST Engineering,Singapore,SGP,830.0,1460.0
+2002,46,Booz Allen Hamilton,United States,USA,800.0,1620.0
+2002,47,Mitsubishi Electric Corp.,Japan,JPN,780.0,29020.0
+2002,48,GIAT Industries,France,FRA,730.0,730.0
+2002,49,Titan Corp.,United States,USA,730.0,1390.0
+2002,50,Rafael,Israel,ISR,720.0,760.0
+2002,51,FIAT,Italy,ITA,720.0,52370.0
+2002,52,CACI International,United States,USA,680.0,840.0
+2002,53,VT Group,United Kingdom,GBR,660.0,850.0
+2002,54,Anteon International Corp,United States,USA,640.0,830.0
+2002,55,Ishikawajima-Harima Heavy Industries,Japan,JPN,640.0,8130.0
+2002,56,SAGEM Groupe,France,FRA,620.0,2600.0
+2002,57,DRS Technologies,United States,USA,610.0,680.0
+2002,58,Korea Aerospace Industries,South Korea,KOR,610.0,760.0
+2002,59,Oshkosh Truck Corp.,United States,USA,600.0,1740.0
+2002,60,Krauss-Maffei Wegmann,Germany,DEU,570.0,570.0
+2002,61,Electronic Data Systems,United States,USA,570.0,21500.0
+2002,62,Bechtel Corp.,United States,USA,550.0,11600.0
+2002,63,Cobham,United Kingdom,GBR,540.0,1100.0
+2002,64,Serco Group,United Kingdom,GBR,540.0,1990.0
+2002,65,Hindustan Aeronautics,India,IND,510.0,640.0
+2002,66,Diehl,Germany,DEU,510.0,1350.0
+2002,67,Veridian Corp.,United States,USA,500.0,1020.0
+2002,68,Irkut,Russia,RUS,490.0,530.0
+2002,69,Aerokosmicheskoe Oborudovanie,Russia,RUS,480.0,530.0
+2002,70,RUAG,Switzerland,CHE,470.0,650.0
+2002,71,Fincantieri,Italy,ITA,460.0,2060.0
+2002,72,The Aerospace Corp.,United States,USA,450.0,510.0
+2002,73,Stewart & Stevenson,United States,USA,450.0,1180.0
+2002,74,Jacobs Engineering Group,United States,USA,450.0,4560.0
+2002,75,Mitre Corp.,United States,USA,440.0,740.0
+2002,76,Babcock International Group,United Kingdom,GBR,440.0,640.0
+2002,77,ManTech International Corp.,United States,USA,430.0,500.0
+2002,78,Samsung Techwin,South Korea,KOR,420.0,1170.0
+2002,79,Bharat Electronics,India,IND,410.0,520.0
+2002,80,Precision Castparts Corp.,United States,USA,410.0,1810.0
+2002,81,NEC Corp.,Japan,JPN,410.0,37440.0
+2002,82,CAE,Canada,CAN,390.0,720.0
+2002,83,Izar,Spain,ESP,390.0,1450.0
+2002,84,Engineered Support Systems,United States,USA,380.0,410.0
+2002,85,ARINC,United States,USA,370.0,610.0
+2002,86,Raytheon Aerospace Company,United States,USA,370.0,
+2002,87,Toshiba Corp.,Japan,JPN,370.0,43020.0
+2002,88,Areva,France,FRA,360.0,7780.0
+2002,89,Indra,Spain,ESP,360.0,820.0
+2002,90,Silicon Graphics,United States,USA,360.0,1340.0
+2002,91,Israel Military Industries,Israel,ISR,350.0,390.0
+2002,92,Elisra,Israel,ISR,350.0,360.0
+2002,93,Alvis,United Kingdom,GBR,340.0,340.0
+2002,94,Kongsberg Gruppen,Norway,NOR,330.0,870.0
+2002,95,ADI,Australia,AUS,330.0,390.0
+2002,96,UMPO,Russia,RUS,320.0,340.0
+2002,97,Denel,South Africa,ZAF,320.0,420.0
+2002,98,Ultra Electronics Group,United Kingdom,GBR,320.0,390.0
+2002,99,Cubic Corp.,United States,USA,310.0,560.0
+2002,100,Integrated Defense Technologies,United States,USA,300.0,300.0
