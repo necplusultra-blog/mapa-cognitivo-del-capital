@@ -103,6 +103,13 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - UNODC (2026). *World Drug Report 2026*. Vienna: UNODC.
 - UNODC-ROSEAP (2025). *Synthetic Drugs in East and Southeast Asia: Latest developments and challenges 2025*. Bangkok: UNODC.
 - Whitney Economics (2024). *U.S. cannabis sales estimates, 2023* [estimate of the legal and unlicensed market]. Portland: Whitney Economics.
+- Agnew, D. J., Pearce, J., Pramod, G., Peatman, T., Watson, R., Beddington, J. R. and Pitcher, T. J. (2009). Estimating the worldwide extent of illegal fishing. *PLoS ONE*, 4(2), e4570. https://doi.org/10.1371/journal.pone.0004570
+- FAO (2024). *The State of World Fisheries and Aquaculture 2024: Blue Transformation in action*. Rome: FAO. https://doi.org/10.4060/cd0683en
+- Kimberley Process (2025). *Central African Republic: Annual Rough Diamond Summary 2024*. kimberleyprocess.com.
+- May, C. (2017). *Transnational Crime and the Developing World*. Washington: Global Financial Integrity.
+- ILO (2019). *Decent work in forestry* [policy guidance note, Decent Work in the Rural Economy series]. Geneva: International Labour Organization.
+- Smillie, I. (2005). *Background Paper on Micro Development Issues* [for the Diamond Development Initiative]. Ottawa: Partnership Africa Canada.
+- Verité (n.d.). *Trafficking Risk in Sub-Saharan African Supply Chains: Diamonds*. Amherst (Mass.): Verité.
 - Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. and Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. and Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.

@@ -201,9 +201,31 @@ def calcular(dir_datos, dir_out, ligero=False):
             X_amp = X_amp.drop(columns='emax')
     except Exception as e:  # noqa: BLE001
         print('Economías de TiM fuera de WIOD omitidas:', repr(e))
+    # África subsahariana, Asia central y Oriente Medio sin tablas por rama (5 dic. 2026, decisión del autor): medición
+    # agregada con la OIT calibrada en las economías de TiM (sismografo/resto_mundo.py), con el mismo tope en la e.
+    X_res, diag_res = pd.DataFrame(), pd.DataFrame()
+    try:
+        from sismografo import resto_mundo
+        existentes = set(P.pais.unique()) | (set(X_amp.pais.unique()) if not X_amp.empty else set())
+        X_res, diag_res = resto_mundo.calcular(dir_datos, X_amp, existentes)
+        if not X_res.empty:
+            emax = P.groupby(['variante', 'anio']).e.max().rename('emax')
+            X_res = X_res.join(emax, on=['variante', 'anio'])
+            tope = X_res.e > X_res.emax
+            X_res.loc[tope, 'e'] = X_res.loc[tope, 'emax']
+            X_res.loc[tope, 'r'] = X_res.loc[tope, 'dep_pib'] * (1 + X_res.loc[tope, 'e'])
+            X_res.loc[tope, 'fuente_e'] = X_res.loc[tope, 'fuente_e'].astype(str) + '; con tope en la e máxima de los 42'
+            X_res = X_res.drop(columns='emax')
+            X_res = X_res[X_res.anio.isin(P.anio.unique())]
+    except Exception as e:  # noqa: BLE001
+        print('Economías de medición agregada omitidas:', repr(e))
     P42 = P.copy()
     if AMPLIADO_EN_CENTRAL and not X_amp.empty:
         P = pd.concat([P, X_amp], ignore_index=True)
+        P['extension'] = P['extension'].fillna(False).astype(bool)
+    P77 = P.copy()
+    if AMPLIADO_EN_CENTRAL and not X_res.empty:
+        P = pd.concat([P, X_res], ignore_index=True)
         P['extension'] = P['extension'].fillna(False).astype(bool)
     if ligero:   # sólo el agregado central (para el cuadro de sensibilidad de la regla de depreciación)
         return agregar(_cerrar(P, dir_datos, None)[0])
@@ -263,7 +285,7 @@ def calcular(dir_datos, dir_out, ligero=False):
                 filas_c.append(dict(anio=y2, caso=f'Con la rama criminal y el trabajo forzado: escenario {esc}',
                                     plustrabajo_mmh=tot2 * (1 + t.pct_masa_mundial / 100), obreros_mill=ob2,
                                     diferencia_pct=t.pct_masa_mundial,
-                                    nota='plustrabajo producido por las drogas, la minería ilegal, la explotación sexual forzada y el trabajo '
+                                    nota='plustrabajo producido por las drogas, la minería, la tala y la pesca ilegales, la explotación sexual forzada y el trabajo '
                                          'forzado en ramas legales (inicio §10d); proporción medida sobre la masa de 2024; no entra en la central por solapamientos'))
                 if esc == 'alto':
                     filas_c.append(dict(anio=y2, caso='Con la rama criminal, el trabajo forzado y la renta tratada como producida: escenario alto',
@@ -294,6 +316,27 @@ def calcular(dir_datos, dir_out, ligero=False):
                           ignore_index=True)
         except Exception as e:  # noqa: BLE001
             print('Variante de los 42 países omitida:', repr(e))
+    # Variante de contraste: las 77 economías medidas por ramas, sin las de medición agregada
+    A77, P_agr = pd.DataFrame(), pd.DataFrame()
+    if not X_res.empty:
+        try:
+            P7, _ = _cerrar(P77, dir_datos, None)
+            A77 = agregar(P7)
+            A77.to_csv(os.path.join(dir_out, 'mundo_horas_77_ramas.csv'), index=False)
+            P_agr = P[P.pais.isin(X_res.pais.unique())]
+            P_agr.to_csv(os.path.join(dir_out, 'mundo_horas_paises_agregados.csv'), index=False)
+            diag_res.to_csv(os.path.join(dir_out, 'mundo_horas_agregados_diagnostico.csv'), index=False)
+            c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
+            c7 = A77[(A77.variante == CENTRAL) & (A77.china == 'con China')].set_index('anio')
+            y = int(c.index.max()); n = int(X_res.pais.nunique())
+            S = pd.concat([S, pd.DataFrame([dict(anio=y, caso=f'Sin las {n} economías de medición agregada (sólo las 77 medidas por ramas)',
+                                                 plustrabajo_mmh=float(c7.plustrabajo_mmh[y]), obreros_mill=float(c7.obreros_mill[y]),
+                                                 diferencia_pct=float((c7.plustrabajo_mmh[y] / c.plustrabajo_mmh[y] - 1) * 100),
+                                                 nota=f'masa neta 2018–{y}: {(c7.plustrabajo_neto_mmh[y] / c7.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} % '
+                                                      f'(central: {(c.plustrabajo_neto_mmh[y] / c.plustrabajo_neto_mmh[2018] - 1) * 100:+.1f} %)')])],
+                          ignore_index=True)
+        except Exception as e:  # noqa: BLE001
+            print('Variante de las 77 economías omitida:', repr(e))
     # Regla anterior de depreciación (δK/Y sobre todo el valor agregado de mercado): se recalcula la central entera
     try:
         import tempfile
@@ -319,7 +362,7 @@ def calcular(dir_datos, dir_out, ligero=False):
     except Exception as e:  # noqa: BLE001
         print('Sensibilidad de la regla de depreciación omitida:', repr(e))
     S.to_csv(os.path.join(dir_out, 'mundo_horas_sensibilidad.csv'), index=False)
-    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp, plataformas=E_pl, narco=E_narco, oro=E_oro, oro_africa=E_afr, criminal=E_crim, criminal_serie=S_crim)
+    return dict(A=A, P=P, excluidos=excluidos, diag=diag, S=S, k_mediana=k_med, A_amp=A_amp, P_amp=P_amp, A77=A77, P_agr=P_agr, plataformas=E_pl, narco=E_narco, oro=E_oro, oro_africa=E_afr, criminal=E_crim, criminal_serie=S_crim)
 
 
 def _cerrar(P, dir_datos, dir_out):

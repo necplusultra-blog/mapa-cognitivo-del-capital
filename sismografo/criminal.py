@@ -1,7 +1,8 @@
 """La rama criminal de la producción capitalista: otras drogas, minerales de conflicto y trabajo forzado
 (escenarios declarados; 4 dic. 2026).
 
-Amplía `narco.py` (cocaína, sintéticos mexicanos, oro ilegal) para que el mapa cubra todas las ramas de la producción,
+Amplía `narco.py` (cocaína, sintéticos mexicanos, oro ilegal) con otras drogas, cobalto, coltán, diamantes, tala y
+pesca ilegales (5 dic.) y trabajo forzado, para que el mapa cubra todas las ramas de la producción,
 también las que la legalidad declara criminales (pedido de Pablo, 4 dic.).
 
 Criterio (Pablo, 4 dic.): no hace falta un salario para que un trabajador sea productivo. El esclavo alimentado con
@@ -19,7 +20,7 @@ Para cada línea, escenarios bajo y alto:
   positiva), convertida en horas del mercado mundial con μ̄. El trabajo forzado en ramas legales no tiene precio de
   venta propio: se muestra, como referencia, la ganancia ilegal que estima la OIT, convertida con μ̄.
 
-Todos los parámetros llevan su fuente o se rotulan como supuesto. Las sumas mezclan años (2021–2024) y se comparan con
+Todos los parámetros llevan su fuente o se rotulan como supuesto. Las sumas mezclan años (2014–2024: la tala y la pesca sólo tienen estimaciones de valor de 2014) y se comparan con
 la masa mundial de plustrabajo de 2024.
 """
 import numpy as np
@@ -83,6 +84,25 @@ LINEAS = [
          paises=('COD', 'RWA'),
          valor=(0.07, 0.20), apropiado=(0.0096, 0.0096),
          fuente='Rubaya, bajo control del M23 desde abril de 2024: unas 120 t de coltán al mes, 15 % del coltán mundial; el M23 recauda al menos 800 mil USD al mes (Grupo de Expertos de la ONU, 2024); precio de referencia: 150 t exportadas por 6,6 M USD (Reuters, 2025). Producción total del este de la RDC 1,5–4,5 mil t (supuesto). Trabajadores: supuesto'),
+    dict(id='diamantes', grupo='mineria', anio=2024,
+         nombre='Diamantes aluviales artesanales de contrabando', nombre_en='Smuggled artisanal alluvial diamonds',
+         trabajadores=(0.5e6, 1.0e6), horas=(1500, 2200), sometida=(0.60, 0.90),
+         paises=('COD', 'AGO', 'CAF', 'SLE', 'GIN', 'LBR'),
+         valor=(0.5, 1.5),
+         fuente='Entre 1 y 1,5 millones de excavadores artesanales de diamantes aluviales en el mundo, alrededor de un millón en África (Smillie, 2005, para la Diamond Development Initiative); hasta el 70 % de la producción de la RDC sería ilícita (Verité, s. f.); la República Centroafricana declara sólo unos 10 M USD al año (Proceso de Kimberley, 2025) frente a 80–100 mil excavadores. Trabajadores en canales ilegales o de contrabando: la mitad o dos tercios (supuesto). Valor: supuesto. Parte sometida: excavadores financiados por «patrocinadores» que se quedan con la producción a cambio de comida y herramientas (Smillie, 2005)'),
+    # --- Tala y pesca ilegales -----------------------------------------------------------------------------------
+    dict(id='madera', grupo='extraccion', anio=2014,
+         nombre='Tala ilegal', nombre_en='Illegal logging',
+         trabajadores=(1.9e6, 3.8e6), horas=(1800, 2400), sometida=(0.40, 0.70),
+         paises=('BRA', 'IDN', 'COD', 'PNG', 'MMR', 'PER', 'CMR', 'LAO', 'MOZ', 'RUS'),
+         valor=(52.0, 157.0),
+         fuente='Valor de la madera de tala ilegal: 52–157 mil M USD al año (May, 2017; incluye productos de madera elaborada). La tala ilegal sería entre el 15 y el 30 % de la producción mundial de madera, y hasta el 90 % en algunos países tropicales; la silvicultura y la extracción de madera empleaban unos 12,7 millones de personas en 2011 (OIT, 2019). Trabajadores: 12,7 M × 15–30 % (supuesto de proporcionalidad). Parte sometida: motosierristas y cuadrillas de los madereros, contratistas y subcontratistas (supuesto). El trabajo forzado en la tala ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
+    dict(id='pesca', grupo='extraccion', anio=2014,
+         nombre='Pesca ilegal, no declarada y no reglamentada', nombre_en='Illegal, unreported and unregulated fishing',
+         trabajadores=(0.7e6, 2.0e6), horas=(2500, 3500), sometida=(0.60, 0.90),
+         paises=('CHN', 'IDN', 'THA', 'VNM', 'KOR', 'PHL', 'SEN', 'PER'),
+         valor=(15.5, 36.4),
+         fuente='Valor: 15,5–36,4 mil M USD al año (May, 2017); cerca de uno de cada cinco peces de captura marina vendría de la pesca INDNR (Agnew et al., 2009). La pesca de captura ocupa 33,6 millones de personas en 2022, más del 90 % en la pesca en pequeña escala (FAO, 2024). Trabajadores: tripulaciones de flotas industriales y semiindustriales INDNR y pescadores subordinados a armadores e intermediarios, 2–6 % de los pescadores (supuesto); se excluyen los pescadores realmente independientes. Jornadas largas en el mar (supuesto). El trabajo forzado a bordo ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
     # --- Trabajo forzado y trata fuera del narco -----------------------------------------------------------------
     dict(id='sexual', grupo='forzado', anio=2021,
          nombre='Explotación sexual comercial forzada', nombre_en='Forced commercial sexual exploitation',
@@ -159,9 +179,9 @@ def escenarios(P, A, dir_datos, previos=None):
     for esc in ('bajo', 'alto'):
         X = E[E.escenario == esc]
         for clave, nombre, nombre_en, mask in (
-                ('total_criminal', 'Rama criminal: drogas, minería ilegal y explotación sexual forzada',
-                 'Criminal branch: drugs, illegal mining and forced sexual exploitation',
-                 X.grupo.isin(['drogas', 'mineria']) | (X.linea == 'sexual')),
+                ('total_criminal', 'Rama criminal: drogas, minería, tala y pesca ilegales y explotación sexual forzada',
+                 'Criminal branch: drugs, illegal mining, logging and fishing, and forced sexual exploitation',
+                 X.grupo.isin(['drogas', 'mineria', 'extraccion']) | (X.linea == 'sexual')),
                 ('total_forzado_legal', 'Trabajo forzado en ramas legales (privado y estatal)',
                  'Forced labour in legal branches (private and state)', X.linea.isin(['forzado_privado', 'forzado_estatal'])),
                 ('total_todo', 'Total', 'Total', X.linea.notna())):
@@ -195,7 +215,8 @@ def escenarios(P, A, dir_datos, previos=None):
 #     la e baja de cada año es la e mundial de la estimación central de ese año;
 #   · cocaína (y sintéticos mexicanos, en la misma línea): superficie de coca de Colombia, Perú y Bolivia;
 #   · opiáceos: superficie de amapola de Afganistán y Myanmar (México y Laos, constantes).
-# Cannabis, metanfetamina asiática, captagón, éxtasis, nuevas sintéticas, oro, cobalto y coltán: nivel de 2024.
+# Cannabis, metanfetamina asiática, captagón, éxtasis, nuevas sintéticas, cobalto, coltán, diamantes, tala y pesca
+# ilegales: nivel de 2024 (el oro sigue la producción de Perú y las importaciones de los Emiratos, y su precio).
 SERIE_ANIOS = list(range(2016, 2025))
 VICTIMAS_OIT = {  # millones de personas: privado sin explotación sexual, explotación sexual, impuesto por el Estado
     2016: (16.0, 4.8, 4.1),   # OIT y Walk Free (2017)
@@ -269,7 +290,8 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
         X = E[E.escenario == esc].set_index('linea')
         S24 = X.plustrabajo_mill_h
         fijo_drogas = float(S24.reindex(['cannabis', 'meta_asia', 'captagon', 'extasis', 'nuevas']).fillna(0).sum())
-        fijo_mineria = float(S24.reindex(['cobalto', 'coltan']).fillna(0).sum())
+        fijo_mineria = float(S24.reindex(['cobalto', 'coltan', 'diamantes']).fillna(0).sum())
+        fijo_extraccion = float(S24.reindex(['madera', 'pesca']).fillna(0).sum())
         oro = {}
         for clave, paises, idx in (('oro', _n.PAISES_ORO, _idx_oro_latam), ('oro_africa', _n.PAISES_ORO_AFR, _idx_oro_africa)):
             D = previos.get(clave)
@@ -297,10 +319,10 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
                     VP = float(r.valor_producido_mmusd) * i * mr / mr24
                     R = max(V - VP, 0.0); R_oro_usd += R; R_oro_h += R * 1e9 / mb / 1e6
             mineria = fijo_mineria + sum(S_oro.values())
-            total = drogas + mineria + S_sex + S_priv + S_est
+            total = drogas + mineria + fijo_extraccion + S_sex + S_priv + S_est
             masa = float(c.plustrabajo_mmh[y]) * 1000
             filas.append(dict(anio=y, escenario=esc, e=e, drogas_mill_h=drogas, cocaina_mill_h=S_coca, opiaceos_mill_h=S_opi,
-                              mineria_mill_h=mineria, oro_latam_mill_h=S_oro.get('oro', 0.0), oro_africa_mill_h=S_oro.get('oro_africa', 0.0),
+                              mineria_mill_h=mineria, extraccion_mill_h=fijo_extraccion, oro_latam_mill_h=S_oro.get('oro', 0.0), oro_africa_mill_h=S_oro.get('oro_africa', 0.0),
                               renta_oro_mmusd=R_oro_usd, renta_oro_mill_h=R_oro_h, renta_oro_pct_masa=R_oro_h / masa * 100,
                               precio_oro=PRECIO_ORO[y], indice_oro_latam=_idx_oro_latam(y), indice_oro_africa=_idx_oro_africa(y),
                               sexual_mill_h=S_sex, forzado_legal_mill_h=S_priv + S_est,

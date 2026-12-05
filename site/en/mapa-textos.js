@@ -148,7 +148,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "criminal",
     "titulo": "What official statistics do not see",
-    "texto": "The world series in <strong>B</strong> and <strong>C</strong> are measured with the official statistics of 77 economies. The branch of production that legality declares criminal (drugs, illegal mining, forced sexual exploitation) and forced labour produce, separately, between 2% and 4% more surplus labour: of the order of the whole growth of the net world mass since 2018. They do not enter the central estimate, but they are a constitutive part of contemporary capitalism; the home page measures them in 'Narco-capital and the criminal branch'."
+    "texto": "The world series in <strong>B</strong> and <strong>C</strong> are measured with the official statistics of 135 economies. The branch of production that legality declares criminal (drugs, illegal mining, logging and fishing, forced sexual exploitation) and forced labour produce, separately, between 2% and 4% more surplus labour: of the order of the whole growth of the net world mass since 2018. They do not enter the central estimate, but they are a constitutive part of contemporary capitalism; the home page measures them in 'Narco-capital and the criminal branch'."
    },
    {
     "clave": "registro",

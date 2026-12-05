@@ -523,9 +523,9 @@ function drawHM(H, Pz, meta) {
         const EN = LANG === 'en', anios = [...new Set(SS.map((r) => r.anio))];
         const g = (y, esc, k) => { const r = SS.find((x) => x.anio === y && x.escenario === esc); return r ? r[k] / 1000 : null; };
         const rows = anios.map((y) => ({ anio: y, tb: g(y, 'bajo', 'total_mill_h'), ta: g(y, 'alto', 'total_mill_h'),
-          fa: g(y, 'alto', 'forzado_legal_mill_h'), sa: g(y, 'alto', 'sexual_mill_h'), ma: g(y, 'alto', 'mineria_mill_h'), da: g(y, 'alto', 'drogas_mill_h') }));
-        const ser = EN ? [['ta', 'Total, high scenario'], ['tb', 'Total, low scenario'], ['fa', 'Forced labour in legal branches (high)'], ['sa', 'Forced sexual exploitation (high)'], ['ma', 'Illegal mining (high)'], ['da', 'Drugs (high)']]
-                       : [['ta', 'Total, escenario alto'], ['tb', 'Total, escenario bajo'], ['fa', 'Trabajo forzado en ramas legales (alto)'], ['sa', 'Explotación sexual forzada (alto)'], ['ma', 'Minería ilegal (alto)'], ['da', 'Drogas (alto)']];
+          fa: g(y, 'alto', 'forzado_legal_mill_h'), sa: g(y, 'alto', 'sexual_mill_h'), ma: g(y, 'alto', 'mineria_mill_h') + (g(y, 'alto', 'extraccion_mill_h') || 0), da: g(y, 'alto', 'drogas_mill_h') }));
+        const ser = EN ? [['ta', 'Total, high scenario'], ['tb', 'Total, low scenario'], ['fa', 'Forced labour in legal branches (high)'], ['sa', 'Forced sexual exploitation (high)'], ['ma', 'Illegal mining, logging and fishing (high)'], ['da', 'Drugs (high)']]
+                       : [['ta', 'Total, escenario alto'], ['tb', 'Total, escenario bajo'], ['fa', 'Trabajo forzado en ramas legales (alto)'], ['sa', 'Explotación sexual forzada (alto)'], ['ma', 'Minería, tala y pesca ilegales (alto)'], ['da', 'Drogas (alto)']];
         lineChart('c-crim-serie', rows, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.1f'), yfmt: d3.format(',.0f'), aria: EN ? 'Surplus labour of the criminal branch, 2016–2024' : 'Plustrabajo de la rama criminal, 2016–2024' });
         legend('l-crim-serie', ser.map(([, l]) => l));
         const p = (y, esc) => (SS.find((x) => x.anio === y && x.escenario === esc) || {}).pct_masa_mundial;
@@ -561,7 +561,7 @@ function drawHM(H, Pz, meta) {
     const tb = $('t-crim');
     if (tb) {
       tb.replaceChildren();
-      const orden = ['narco', 'cannabis', 'opiaceos', 'meta_asia', 'captagon', 'extasis', 'nuevas', 'oro', 'oro_africa', 'cobalto', 'coltan', 'sexual', 'total_criminal', 'forzado_privado', 'forzado_estatal', 'total_forzado_legal', 'total_todo'];
+      const orden = ['narco', 'cannabis', 'opiaceos', 'meta_asia', 'captagon', 'extasis', 'nuevas', 'oro', 'oro_africa', 'cobalto', 'coltan', 'diamantes', 'madera', 'pesca', 'sexual', 'total_criminal', 'forzado_privado', 'forzado_estatal', 'total_forzado_legal', 'total_todo'];
       const sinPrecio = ['sexual', 'forzado_privado', 'forzado_estatal', 'total_forzado_legal'];
       orden.forEach((lin) => { const b = fila(lin, 'bajo'), a = fila(lin, 'alto'); if (!b.linea) return;
         const tr_ = document.createElement('tr'); if (b.grupo === 'total') tr_.style.fontWeight = '600';
@@ -586,6 +586,7 @@ function drawCrim(CR) {
   const cats = [
     [EN ? 'Drugs' : 'Drogas', (e) => suma(e, (r) => r.grupo === 'drogas'), 0],
     [EN ? 'Illegal mining and conflict minerals' : 'Minería ilegal y minerales de conflicto', (e) => suma(e, (r) => r.grupo === 'mineria'), 0],
+    [EN ? 'Illegal logging and fishing' : 'Tala y pesca ilegales', (e) => suma(e, (r) => r.grupo === 'extraccion'), 0],
     [EN ? 'Forced sexual exploitation' : 'Explotación sexual forzada', (e) => suma(e, (r) => r.linea === 'sexual'), 0],
     [EN ? 'Forced labour in legal branches' : 'Trabajo forzado en ramas legales', (e) => (fila('total_forzado_legal', e).plustrabajo_mill_h || 0) / 1000, 0],
     [EN ? 'Total surplus labour produced' : 'Total de plustrabajo producido', (e) => (fila('total_todo', e).plustrabajo_mill_h || 0) / 1000, 1],
@@ -623,15 +624,32 @@ function drawAMP(M) {
   const pct = (x, y) => d3.format('+.1f')((x / y - 1) * 100) + PCT;
   set('amp-n', String(M.n_nuevas)); set('amp-total', String(M.n_total));
   document.querySelectorAll('.amp-fin').forEach((e) => { e.textContent = z.anio; });
-  set('amp-obr', f0(z.obreros_central - z.obreros_42)); set('amp-masa', f0(z.bruta_central)); set('amp-masa42', f0(z.bruta_42));
+  set('amp-obr', f0(M.obreros_tim != null ? M.obreros_tim : z.obreros_central - z.obreros_42)); set('amp-masa', f0(z.bruta_central)); set('amp-masa42', f0(z.bruta_42));
   set('amp-dif', pct(z.bruta_central, z.bruta_42));
   set('amp-b', pct(z.bruta_central, a.bruta_central)); set('amp-b0', pct(z.bruta_42, a.bruta_42));
   if (b18) {
     set('amp-n18', pct(b18.neta_central, a.neta_central)); set('amp-n18c', pct(b18.neta_42, a.neta_42));
     set('amp-nf', pct(z.neta_central, b18.neta_central)); set('amp-nfc', pct(z.neta_42, b18.neta_42));
   }
-  const ser = [['bruta_central', 'Bruta, central (con las economías de TiM)'], ['bruta_42', 'Bruta, sólo los 42 países de WIOD'],
-    ['neta_central', 'Neta, central (con las economías de TiM)'], ['neta_42', 'Neta, sólo los 42 países de WIOD']];
+  const con77 = z.bruta_77 != null;
+  const ser = [['bruta_central', 'Bruta, central'], ...(con77 ? [['bruta_77', 'Bruta, sólo las 77 economías medidas por ramas']] : []), ['bruta_42', 'Bruta, sólo los 42 países de WIOD'],
+    ['neta_central', 'Neta, central'], ...(con77 ? [['neta_77', 'Neta, sólo las 77 economías medidas por ramas']] : []), ['neta_42', 'Neta, sólo los 42 países de WIOD']];
+  // economías de medición agregada (África subsahariana, Asia central, Oriente Medio; 5 dic. 2026)
+  const G = M.agregados || {};
+  if (con77 && G.n) {
+    const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+    set('agr-n', String(G.n)); set('agr-obr', f0(z.obreros_central - z.obreros_77)); set('agr-masa77', f0(z.bruta_77));
+    set('agr-dif', pct(z.bruta_central, z.bruta_77));
+    if (b18) { set('agr-nf', pct(z.neta_central, b18.neta_central)); set('agr-nfc', pct(z.neta_77, b18.neta_77)); }
+    const rg = (n) => (G.regiones || []).find((r) => r.region_mapa === n) || {};
+    [['ssa', 'África subsahariana'], ['me', 'Oriente Medio y norte de África'], ['ac', 'Asia central']].forEach(([k, n]) => {
+      const r = rg(n); set('agr-' + k + '-n', String(r.n || 0)); set('agr-' + k + '-o', f1(r.obreros_mill || 0)); });
+    const tg = $('t-agr');
+    if (tg) { tg.replaceChildren();
+      G.paises.slice(0, 15).forEach((r) => { const tr = document.createElement('tr');
+        [r.pais, r.region_mapa, f2(r.obreros_mill), f2(r.e), r.e_neta == null ? '—' : f2(r.e_neta), f1(r.plustrabajo_mill_h / 1000)]
+          .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tg.append(tr); }); }
+  }
   legend('l-amp', ser.map((x) => x[1]));
   lineChart('c-amp', S, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.0f'), prov: 2015, aria: 'Masa mundial de plustrabajo: central y sólo los 42 países de WIOD' });
   const tb = $('t-amp');

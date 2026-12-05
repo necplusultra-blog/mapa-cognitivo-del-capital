@@ -18,6 +18,9 @@ menu: World
 - [[archivo mundo_horas.csv]] World series: productive workers, gross and net surplus labour, rate of surplus value in hours and weight of China and India (three variants for education and health, with and without China).
 - [[archivo mundo_horas_paises.csv]] The same measurement by country, with the source of each datum.
 - [[archivo mundo_horas_42_wiod.csv]] Contrast variant: world series with only the 42 WIOD countries (without the TiM economies outside WIOD, which are in the central estimate since 3 Dec. 2026).
+- [[archivo mundo_horas_77_ramas.csv]] Contrast variant: world series with only the 77 economies measured by industry (without those of aggregate measurement, which are in the central estimate since 5 Dec. 2026).
+- [[archivo mundo_horas_paises_agregados.csv]] The economies of Sub-Saharan Africa, Central Asia and the Middle East of aggregate measurement, by year, as they enter the central estimate.
+- [[archivo mundo_horas_agregados_diagnostico.csv]] Employees, productive employees, labour share and e of each economy of aggregate measurement (2019).
 - [[archivo mundo_horas_paises_ampliado.csv]] The 35 TiM economies outside WIOD, by year, as they enter the central estimate.
 - [[archivo narco_escenarios.csv]] Narco-capital (cocaine and synthetics): low and high scenarios for surplus labour produced, the rent of prohibition and their world and national weight.
 - [[archivo narco_parametros.csv]] Parameters of those scenarios, with their source or their status as assumptions.

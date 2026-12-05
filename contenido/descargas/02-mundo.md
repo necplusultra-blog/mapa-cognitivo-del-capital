@@ -18,6 +18,9 @@ menu: Mundo
 - [[archivo mundo_horas.csv]] Serie mundial: obreros productivos, plustrabajo bruto y neto, tasa de plusvalor en horas y peso de China e India (tres variantes de educación y salud, con y sin China).
 - [[archivo mundo_horas_paises.csv]] La misma medición por país, con la fuente de cada dato.
 - [[archivo mundo_horas_42_wiod.csv]] Variante de contraste: serie mundial con sólo los 42 países de WIOD (sin las economías de TiM fuera de WIOD, que están en la central desde el 3 dic. 2026).
+- [[archivo mundo_horas_77_ramas.csv]] Variante de contraste: serie mundial con sólo las 77 economías medidas por ramas (sin las de medición agregada, que están en la central desde el 5 dic. 2026).
+- [[archivo mundo_horas_paises_agregados.csv]] Las economías de África subsahariana, Asia central y Oriente Medio de medición agregada, por año, tal como entran en la central.
+- [[archivo mundo_horas_agregados_diagnostico.csv]] Asalariados, asalariados productivos, participación del trabajo y e de cada economía de medición agregada (2019).
 - [[archivo mundo_horas_paises_ampliado.csv]] Las 35 economías de TiM fuera de WIOD, por año, tal como entran en la central.
 - [[archivo narco_escenarios.csv]] Narco-capital (cocaína y sintéticos): escenarios bajo y alto del plustrabajo producido, de la renta de la prohibición y de su peso mundial y nacional.
 - [[archivo narco_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.

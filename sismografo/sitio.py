@@ -96,6 +96,11 @@ def escribir(ee, mu, dir_site):
                                   'bruta_42': c1.plustrabajo_mmh, 'neta_42': c1.plustrabajo_neto_mmh,
                                   'obreros_central': c0.obreros_mill, 'obreros_42': c1.obreros_mill,
                                   'e_central': c0.e_horas, 'e_neta_central': c0.e_horas_neta}).round(2)
+            A7, P7 = mu['horas'].get('A77'), mu['horas'].get('P_agr')
+            if A7 is not None and not A7.empty:
+                c7 = A7[(A7.variante == C) & (A7.china == 'con China')].set_index('anio')
+                serie['bruta_77'] = c7.plustrabajo_mmh.round(2); serie['neta_77'] = c7.plustrabajo_neto_mmh.round(2)
+                serie['obreros_77'] = c7.obreros_mill.round(2)
             serie.index.name = 'anio'
             q = P2[(P2.variante == C) & (P2.anio == ult)].copy()
             q['plustrabajo_mill_h'] = q.horas_mill * q.e / (1 + q.e)
@@ -103,7 +108,17 @@ def escribir(ee, mu, dir_site):
             f22 = P2[(P2.variante == C) & ~P2.extension.astype(bool)].sort_values('anio').groupby('pais').fuente_e.last()
             q['fuente_e'] = q.pais.map(f22).fillna(q.fuente_e)
             q = q.sort_values('plustrabajo_mill_h', ascending=False)[['pais', 'obreros_mill', 'e', 'e_neta', 'plustrabajo_mill_h', 'fuente_e', 'fuente_obreros']]
+            agr = {}
+            if P7 is not None and not P7.empty:
+                g = P7[(P7.variante == C) & (P7.anio == ult)].copy()
+                g['plustrabajo_mill_h'] = g.horas_mill * g.e / (1 + g.e)
+                reg = g.groupby('region_mapa').agg(n=('pais', 'nunique'), obreros_mill=('obreros_mill', 'sum'),
+                                                   plustrabajo_mill_h=('plustrabajo_mill_h', 'sum')).round(3).reset_index()
+                g = g.sort_values('plustrabajo_mill_h', ascending=False)[['pais', 'region_mapa', 'obreros_mill', 'e', 'e_neta', 'plustrabajo_mill_h']]
+                agr = dict(n=int(g.pais.nunique()), regiones=json.loads(reg.to_json(orient='records')),
+                           paises=json.loads(g.round(3).to_json(orient='records')))
             _w(f'{d}/mundo_horas_ampliado.json', dict(anio=ult, n_nuevas=int(q.pais.nunique()), n_total=int(c0.paises.get(ult, 0)),
+                                                       obreros_tim=round(float(q.obreros_mill.sum()), 2), agregados=agr,
                                                        serie=json.loads(serie.reset_index().to_json(orient='records')),
                                                        paises=json.loads(q.round(3).to_json(orient='records'))))
     tf = ee.get('transformacion')
