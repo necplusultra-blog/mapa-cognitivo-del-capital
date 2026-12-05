@@ -28,6 +28,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR_ILO = os.path.join(RAIZ, 'datos_cache', 'ilo')
 GRUPOS = os.path.join(RAIZ, 'datos_cache', 'banco_mundial_grupos.csv')
 ASIA_CENTRAL = ['KAZ', 'KGZ', 'TJK', 'TKM', 'UZB']
+CAL_ASIA_CENTRAL = ['KAZ', 'BLR', 'UKR']   # economías postsoviéticas de TiM con que se calibra Asia central
 HASTA = 2025
 MIN_ASAL = 0.05   # millones: se omiten las economías con menos de 50 mil asalariados (microestados)
 
@@ -87,6 +88,10 @@ def calcular(dir_datos, X_amp, existentes):
     if C.empty: return pd.DataFrame(), pd.DataFrame()
     C = C[(C.f > 0) & (C.f <= 1.2) & C.k.between(0.1, 10)]
     glob = C.groupby(['variante', 'anio'])[['f', 'k', 'h', 'd']].median()
+    # Asia central (5 dic. 2026): calibrada con las economías postsoviéticas de TiM (Kazajistán, Bielorrusia, Ucrania), no
+    # con la región «Europa y Asia central» del Banco Mundial (que incluye Islandia); f, k, horas y δK/Y de ese grupo
+    cal_ac = C[C.pais.isin(CAL_ASIA_CENTRAL)].groupby(['variante', 'anio'])[['f', 'k', 'h', 'd']].median()
+    n_ac = C[C.pais.isin(CAL_ASIA_CENTRAL)].groupby(['variante', 'anio']).pais.nunique()
     porreg = C.groupby(['region', 'variante', 'anio'])[['f']].agg(['median', 'count'])
     filas, diag = [], []
     for c, region in candidatos().items():
@@ -103,7 +108,10 @@ def calcular(dir_datos, X_amp, existentes):
                 gg = glob.loc[(variante, y)]
                 f = gg.f; fuente_f = 'mediana de las economías de TiM'
                 key = (rw, variante, y)
-                if key in porreg.index and porreg.loc[key][('f', 'count')] >= 3:
+                if region == 'Asia central' and (variante, y) in cal_ac.index and n_ac.get((variante, y), 0) >= 3:
+                    gg = cal_ac.loc[(variante, y)]; f = gg.f
+                    fuente_f = 'mediana de Kazajistán, Bielorrusia y Ucrania (TiM)'
+                elif key in porreg.index and porreg.loc[key][('f', 'count')] >= 3:
                     f = porreg.loc[key][('f', 'median')]; fuente_f = 'mediana de las economías de TiM de la región'
                 e = gg.k * (1 - ls[y]) / ls[y]
                 N = ees[y] * f

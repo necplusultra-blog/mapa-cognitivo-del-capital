@@ -133,7 +133,11 @@ FAM_EN = {'masa y tasa de plusvalor': 'mass and rate of surplus value', 'seis le
           'series de los autores, rehechas': "the authors' series, reconstructed", 'estimación trimestral': 'quarterly estimate',
           'fuerzas productivas': 'productive forces', 'EE.UU. en horas de trabajo': 'the United States in hours of labour',
           'masa mundial en horas': 'world mass in hours', 'contratendencias': 'countertendencies', 'valores y precios': 'values and prices',
-          'corporaciones de la IA': 'AI corporations', 'masa mundial': 'world mass'}
+          'corporaciones de la IA': 'AI corporations', 'masa mundial': 'world mass', 'rama criminal': 'criminal branch'}
+# series de la rama criminal que se publican como familia del mapa (5 dic. 2026)
+SERIES_CRIMINAL = ['total_mill_h', 'pct_masa_mundial', 'drogas_mill_h', 'cocaina_mill_h', 'opiaceos_mill_h', 'cannabis_mill_h',
+                   'meta_asia_mill_h', 'mineria_mill_h', 'oro_latam_mill_h', 'oro_africa_mill_h', 'extraccion_mill_h', 'sexual_mill_h',
+                   'forzado_legal_mill_h', 'renta_drogas_mill_h', 'renta_drogas_pct_masa', 'renta_oro_mill_h', 'renta_mill_h']
 
 
 def construir(destino=None):
@@ -158,6 +162,7 @@ def construir(destino=None):
         (4, 'index.html#transformacion', 'valores y precios', _columnas(tr.get('serie')) + _columnas(tr.get('comercio'))),
         (4, 'index.html#ia', 'corporaciones de la IA', _columnas(_json('ia_empresas.json')) + _columnas(_json('ia_agregado.json'))),
         (4, 'index.html#mundo', 'masa mundial', _columnas(_json('mundo_masa.json'))),
+        (4, 'index.html#narco', 'rama criminal', [c for c in SERIES_CRIMINAL if c in _columnas(_json('mundo_horas_paises.json').get('criminal_serie'))]),
     ]
     salida = {
         'meta': {k: meta.get(k) for k in ('actualizado', 'commit', 'eeuu_fin', 'eeuu_n', 'eeuu_n_intra', 'mundo_fin', 'mundo_n', 'mundo_nbal', 'empalmes')},

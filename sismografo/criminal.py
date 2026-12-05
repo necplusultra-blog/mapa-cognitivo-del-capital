@@ -218,8 +218,8 @@ def escenarios(P, A, dir_datos, previos=None):
 #     la e baja de cada año es la e mundial de la estimación central de ese año;
 #   · cocaína (y sintéticos mexicanos, en la misma línea): superficie de coca de Colombia, Perú y Bolivia;
 #   · opiáceos: superficie de amapola de Afganistán y Myanmar (México y Laos, constantes).
-# Cannabis, metanfetamina asiática, captagón, éxtasis, nuevas sintéticas, cobalto, coltán, diamantes, tala y pesca
-# ilegales: nivel de 2024 (el oro sigue la producción de Perú y las importaciones de los Emiratos, y su precio).
+# Captagón, éxtasis, nuevas sintéticas, cobalto, coltán, diamantes, tala y pesca ilegales: nivel de 2024 (el
+# cannabis sigue a los usuarios de la UNODC y la metanfetamina asiática a las incautaciones, desde el 5 dic.) (el oro sigue la producción de Perú y las importaciones de los Emiratos, y su precio).
 SERIE_ANIOS = list(range(2016, 2025))
 VICTIMAS_OIT = {  # millones de personas: privado sin explotación sexual, explotación sexual, impuesto por el Estado
     2016: (16.0, 4.8, 4.1),   # OIT y Walk Free (2017)
@@ -243,6 +243,17 @@ AMAPOLA_RESTO = 30000  # México y Laos, constantes (centro del supuesto de LINE
 ORO_PERU_T = {2014: 92 / 3, 2023: 92 / 1.19, 2024: 92}
 ORO_UAE_T = {2012: 405 / 2.2, 2020: 234, 2022: 405}
 PRECIO_ORO = {2016: 1251, 2017: 1257, 2018: 1269, 2019: 1393, 2020: 1770, 2021: 1799, 2022: 1800, 2023: 1941, 2024: 2386}  # USD/oz, promedio anual (LBMA)
+
+
+# Cannabis: personas que usaron cannabis en el último año, millones (UNODC, Informe Mundial sobre las Drogas de cada año:
+# 2018 para 2016, 2019 para 2017, …, 2025 para 2023); 2024 = 2023. Índice del volumen del mercado y del trabajo.
+USUARIOS_CANNABIS = {2016: 192, 2017: 188, 2018: 192, 2019: 200, 2020: 209, 2021: 219, 2022: 228, 2023: 244, 2024: 244}
+# Metanfetamina de Asia oriental y sudoriental: incautaciones en toneladas (UNODC-ROSEAP, informes anuales de drogas
+# sintéticas; 2016 ≈ 172 t / 2,8, «casi el triple» en cinco años, según UNODC-ROSEAP 2022). Índice del volumen.
+INCAUT_META = {2016: 61, 2017: 82, 2018: 126, 2019: 142, 2020: 170, 2021: 172, 2022: 151, 2023: 190, 2024: 236}
+# IPC-U de EE.UU., promedio anual (BLS): para llevar a dólares de cada año el valor de las drogas de 2024
+IPC = {2016: 240.007, 2017: 245.120, 2018: 251.107, 2019: 255.657, 2020: 258.811, 2021: 270.970, 2022: 292.655,
+       2023: 304.702, 2024: 313.689}
 
 
 def _interp_log(d, y):
@@ -292,7 +303,8 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
     for esc, k in (('bajo', 0), ('alto', 1)):
         X = E[E.escenario == esc].set_index('linea')
         S24 = X.plustrabajo_mill_h
-        fijo_drogas = float(S24.reindex(['cannabis', 'meta_asia', 'captagon', 'extasis', 'nuevas']).fillna(0).sum())
+        fijo_drogas = float(S24.reindex(['captagon', 'extasis', 'nuevas']).fillna(0).sum())
+        R24 = X.renta_mmusd if 'renta_mmusd' in X else pd.Series(dtype=float)   # renta de 2024 por línea (mil M USD)
         fijo_mineria = float(S24.reindex(['cobalto', 'coltan', 'diamantes']).fillna(0).sum())
         fijo_extraccion = float(S24.reindex(['madera', 'pesca']).fillna(0).sum())
         oro = {}
@@ -311,7 +323,15 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
             S_est = st * 1e6 * L['forzado_estatal']['sometida'][k] * L['forzado_estatal']['horas'][k] / 1e6 * fe
             S_coca = float(S24.get('narco', 0)) * sum(COCA_HA[y]) / coca_base
             S_opi = float(S24.get('opiaceos', 0)) * (sum(AMAPOLA_HA[y]) + AMAPOLA_RESTO) / amap_base
-            drogas = S_coca + S_opi + fijo_drogas
+            i_coca = sum(COCA_HA[y]) / coca_base; i_opi = (sum(AMAPOLA_HA[y]) + AMAPOLA_RESTO) / amap_base
+            i_can = USUARIOS_CANNABIS[y] / USUARIOS_CANNABIS[ANIO]; i_met = INCAUT_META[y] / INCAUT_META[ANIO]
+            S_can = float(S24.get('cannabis', 0)) * i_can
+            S_met = float(S24.get('meta_asia', 0)) * i_met
+            drogas = S_coca + S_opi + S_can + S_met + fijo_drogas
+            # renta de las drogas por año: renta de 2024 de cada línea × índice de volumen × precios (IPC de EE.UU.)
+            # (los opiáceos, no: tras la prohibición de los talibanes en 2023 el precio del opio subió en lugar de caer el valor)
+            idx = {'narco': i_coca, 'cannabis': i_can, 'meta_asia': i_met}
+            R_dro = sum(float(R24.get(l, 0) or 0) * idx.get(l, 1.0) for l in ('narco', 'opiaceos', 'cannabis', 'meta_asia', 'captagon', 'extasis', 'nuevas')) * IPC[y] / IPC[ANIO]
             S_oro, R_oro_usd, R_oro_h = {}, 0.0, 0.0
             mb = mub(y)
             for clave, (r, paises, idx, s24, mr24) in oro.items():
@@ -321,10 +341,14 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
                     mr = mureg(y, paises) or mr24
                     VP = float(r.valor_producido_mmusd) * i * mr / mr24
                     R = max(V - VP, 0.0); R_oro_usd += R; R_oro_h += R * 1e9 / mb / 1e6
+            R_dro_h = R_dro * 1e9 / mb / 1e6 if mb else np.nan
             mineria = fijo_mineria + sum(S_oro.values())
             total = drogas + mineria + fijo_extraccion + S_sex + S_priv + S_est
             masa = float(c.plustrabajo_mmh[y]) * 1000
             filas.append(dict(anio=y, escenario=esc, e=e, drogas_mill_h=drogas, cocaina_mill_h=S_coca, opiaceos_mill_h=S_opi,
+                              cannabis_mill_h=S_can, meta_asia_mill_h=S_met,
+                              renta_drogas_mmusd=R_dro, renta_drogas_mill_h=R_dro_h, renta_drogas_pct_masa=R_dro_h / masa * 100,
+                              renta_mill_h=R_dro_h + R_oro_h, usuarios_cannabis_mill=USUARIOS_CANNABIS[y], incautaciones_meta_t=INCAUT_META[y],
                               mineria_mill_h=mineria, extraccion_mill_h=fijo_extraccion, oro_latam_mill_h=S_oro.get('oro', 0.0), oro_africa_mill_h=S_oro.get('oro_africa', 0.0),
                               renta_oro_mmusd=R_oro_usd, renta_oro_mill_h=R_oro_h, renta_oro_pct_masa=R_oro_h / masa * 100,
                               precio_oro=PRECIO_ORO[y], indice_oro_latam=_idx_oro_latam(y), indice_oro_africa=_idx_oro_africa(y),

@@ -538,6 +538,11 @@ function drawHM(H, Pz, meta) {
         const m0 = (SS.find((x) => x.anio === y0) || {}).masa_mundial_mill_h, m1 = (SS.find((x) => x.anio === y1) || {}).masa_mundial_mill_h;
         const ro = (y) => (SS.find((x) => x.anio === y && x.escenario === 'bajo') || {}).renta_oro_mmusd;
         sc('cs-ro0', f1c(ro(y0))); sc('cs-ro1', f1c(ro(y1)));
+        const rd = (y, esc, c) => (SS.find((x) => x.anio === y && x.escenario === esc) || {})[c];
+        if (rd(y0, 'bajo', 'renta_drogas_mmusd') != null) {
+          sc('cs-rd0', d3.format(',.0f')(rd(y0, 'bajo', 'renta_drogas_mmusd'))); sc('cs-rd1', d3.format(',.0f')(rd(y1, 'bajo', 'renta_drogas_mmusd')));
+          sc('cs-rd0a', d3.format(',.0f')(rd(y0, 'alto', 'renta_drogas_mmusd'))); sc('cs-rd1a', d3.format(',.0f')(rd(y1, 'alto', 'renta_drogas_mmusd')));
+          sc('cs-rdp0', f2c(rd(y0, 'bajo', 'renta_drogas_pct_masa')) + PCT); sc('cs-rdp1', f2c(rd(y1, 'bajo', 'renta_drogas_pct_masa')) + PCT); }
         sc('cs-po0', d3.format(',.0f')((SS.find((x) => x.anio === y0) || {}).precio_oro)); sc('cs-po1', d3.format(',.0f')((SS.find((x) => x.anio === y1) || {}).precio_oro));
         sc('cs-gm', (m1 >= m0 ? '+' : '') + f1c((m1 / m0 - 1) * 100) + PCT);
       }

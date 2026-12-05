@@ -102,6 +102,8 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - UNODC (2024b). *Afghanistan Drug Insights*, vols. 1 and 2 (2024). Vienna: UNODC.
 - UNODC (2026). *World Drug Report 2026*. Vienna: UNODC.
 - UNODC-ROSEAP (2025). *Synthetic Drugs in East and Southeast Asia: Latest developments and challenges 2025*. Bangkok: UNODC.
+- UNODC-ROSEAP (2019–2025). *Synthetic Drugs in East and Southeast Asia: Latest developments and challenges* [annual reports and press releases, 2019 to 2025 editions]. Bangkok: UNODC.
+- UNODC (2018–2025). *World Drug Report* [2018 to 2025 editions: past-year cannabis users]. Vienna: United Nations Office on Drugs and Crime.
 - Whitney Economics (2024). *U.S. cannabis sales estimates, 2023* [estimate of the legal and unlicensed market]. Portland: Whitney Economics.
 - Agnew, D. J., Pearce, J., Pramod, G., Peatman, T., Watson, R., Beddington, J. R. and Pitcher, T. J. (2009). Estimating the worldwide extent of illegal fishing. *PLoS ONE*, 4(2), e4570. https://doi.org/10.1371/journal.pone.0004570
 - FAO (2024). *The State of World Fisheries and Aquaculture 2024: Blue Transformation in action*. Rome: FAO. https://doi.org/10.4060/cd0683en
