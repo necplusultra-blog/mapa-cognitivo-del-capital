@@ -18,6 +18,27 @@ Sources: those of the following subsections (UNODC, ILO, Walk Free and IOM, EMCD
 Each bar adds up the surplus labour produced by a group of lines from 'The criminal branch as a whole' (below): drugs (cocaine, Mexican synthetics, cannabis, opiates and fentanyl, methamphetamine and ketamine from Asia, captagon, ecstasy, new synthetics); illegal mining and conflict minerals (gold from South America and Africa, cobalt, copper and coltan from the DRC, smuggled alluvial diamonds); illegal logging and fishing; forced commercial sexual exploitation; forced labour in legal branches, private and state. The total is their sum. The rent appropriated (prohibition, mining, forest and fishing rent) is shown separately, in grey, because it is not new mass. The reference bar is the change in the net world mass of surplus labour in the central estimate between 2018 and the latest year. Low scenario in the light shade, high in the dark one. The sensitivity table in 'World mass in hours' includes the same figures as rows.
 :::
 
+### The world mass with and without the criminal branch
+
+How much would the world mass of surplus labour change if official statistics saw the criminal branch? In {{.cw-y1}}, the gross mass of the central estimate comes to {{.cw-m1}} billion hours. With the criminal branch proper (drugs, illegal mining, logging and fishing, forced sexual exploitation) it would be {{.cw-cb1}} billion in the low scenario and {{.cw-ca1}} in the high one: {{.cw-db}} and {{.cw-da}} billion hours more, or {{.cw-pb}} and {{.cw-pa}}. Between {{.cw-y0}} and {{.cw-y1}}, the central mass changed by {{.cw-gm}}; with the criminal branch, by {{.cw-gb}} and {{.cw-ga}}. The branch does not change the order of magnitude of the world mass, but it grows faster than it. The three lines are not three measurements of the same thing: the central one measures what national accounts record; the other two add to it, by way of illustration, surplus labour measured separately, part of which may already be counted. The vertical axis does not start at zero, so that the gap between the lines can be seen.
+{: .llano }
+
+[[leyenda l-crim-con]]
+[[grafico c-crim-con]]
+
+Sources: for the gross mass, the central estimate of the map (181 economies; national accounts, ILO, WIOD, TiM, PWT); for the criminal branch, those of the 2016–2024 series (next subsection). Own calculation.
+{: .fuente }
+
+:::como How is this chart calculated?
+**Central estimate.** Gross world mass of surplus labour each year (productive hours × e/(1 + e)), without deducting the replacement of fixed capital, because the surplus labour of the criminal branch is also measured gross.
+
+**With the criminal branch.** The surplus labour produced by the criminal branch proper in the low and high scenarios of the 2016–2024 series is added to the central mass: drugs, illegal mining and conflict minerals, illegal logging and fishing, and forced commercial sexual exploitation. Forced labour in legal branches, private and state-imposed, is not added in the lines because it belongs not to the criminal branch but to legal branches; its sum appears on hover.
+
+**What is not added.** The rent the criminal branch appropriates (prohibition, mining, forestry and fishing rent) is added in no line: it is surplus value produced elsewhere that only changes hands.
+
+**Why it is an illustrative sum.** Part of that labour may already be in official statistics (for instance, fishing or mining wage earners recorded as such), and several lines may overlap with the ILO's forced-labour figures. That is why the central estimate remains the mass without the criminal branch.
+:::
+
 ### Is the criminal branch growing? A first series, 2016–2024
 
 Between {{.cs-y0}} and {{.cs-y1}}, the surplus labour produced by the criminal branch and forced labour grew by {{.cs-gb}} in the low scenario and {{.cs-ga}} in the high one, while the gross world mass of surplus labour in the central estimate changed by {{.cs-gm}}. Its weight went from {{.cs-p0b}} to {{.cs-p1b}} of the world mass in the low scenario, and from {{.cs-p0a}} to {{.cs-p1a}} in the high one; the 2020 jump mainly reflects the fall of the legal mass during the pandemic. The increase has two sources. One is forced labour, above all forced sexual exploitation, which according to the ILO went from 4.8 to 6.3 million victims between 2016 and 2021. The other is illegal gold mining, which expanded with the price of the metal (from {{.cs-po0}} to {{.cs-po1}} dollars an ounce): gold smuggled out of Africa almost doubled, and Peru's illegal gold tripled in a decade. With the price, gold mining rent also rose, from {{.cs-ro0}} to {{.cs-ro1}} billion dollars in the low scenario. Cannabis grows with its users (from 192 to 244 million, according to UNODC) and Asian methamphetamine with seizures, which almost quadrupled. Prohibition rent, which the criminal branch appropriates without producing it, went from {{.cs-rd0}} to {{.cs-rd1}} billion dollars in the low scenario (from {{.cs-rd0a}} to {{.cs-rd1a}} in the high one), between {{.cs-rdp0}} and {{.cs-rdp1}} of the world mass. The series is still incomplete: several lines stay at their 2024 level for lack of annual data, and forced labour has no estimate after 2021.

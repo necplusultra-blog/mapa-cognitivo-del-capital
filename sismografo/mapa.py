@@ -135,7 +135,7 @@ FAM_EN = {'masa y tasa de plusvalor': 'mass and rate of surplus value', 'seis le
           'masa mundial en horas': 'world mass in hours', 'contratendencias': 'countertendencies', 'valores y precios': 'values and prices',
           'corporaciones de la IA': 'AI corporations', 'masa mundial': 'world mass', 'rama criminal': 'criminal branch'}
 # series de la rama criminal que se publican como familia del mapa (5 dic. 2026)
-SERIES_CRIMINAL = ['total_mill_h', 'pct_masa_mundial', 'drogas_mill_h', 'cocaina_mill_h', 'opiaceos_mill_h', 'cannabis_mill_h',
+SERIES_CRIMINAL = ['masa_mundial_mill_h', 'masa_con_rama_mill_h', 'masa_con_todo_mill_h', 'rama_mill_h', 'rama_pct_masa', 'total_mill_h', 'pct_masa_mundial', 'drogas_mill_h', 'cocaina_mill_h', 'opiaceos_mill_h', 'cannabis_mill_h',
                    'meta_asia_mill_h', 'mineria_mill_h', 'oro_latam_mill_h', 'oro_africa_mill_h', 'extraccion_mill_h', 'sexual_mill_h',
                    'forzado_legal_mill_h', 'renta_drogas_mill_h', 'renta_drogas_pct_masa', 'renta_oro_mill_h', 'renta_mill_h']
 

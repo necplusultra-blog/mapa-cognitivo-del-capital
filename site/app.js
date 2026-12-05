@@ -42,9 +42,10 @@ if (LANG === 'en') {
 const $ = (id) => document.getElementById(id);
 const set = (id, v) => { const el = $(id); if (el) el.textContent = LANG === 'en' && v != null ? String(v).replace(/(\d)[\s\u00a0]%/g, '$1%') : v; };
 
-function legend(id, labels) {
+function legend(id, labels, cols) {
   const el = $(id); el.replaceChildren();
-  labels.forEach((l, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = C[i % C.length]; s.append(sw, tr(l)); el.append(s); });
+  // cols (opcional): índice de color de cada etiqueta, igual que s.c en lineChart
+  labels.forEach((l, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = C[(cols ? cols[i] : i) % C.length]; s.append(sw, tr(l)); el.append(s); });
 }
 
 function lineChart(id, rows, series, o = {}) {
@@ -519,6 +520,28 @@ function drawHM(H, Pz, meta) {
     { // serie 2016–2024 (miles de millones de horas)
       const SS = Pz.criminal_serie || [];
       const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+      // la estimación central con y sin la rama criminal (miles de millones de horas brutas)
+      if (SS.length && $('c-crim-con')) {
+        const EN = LANG === 'en', anios = [...new Set(SS.map((r) => r.anio))];
+        const q = (y, esc) => SS.find((x) => x.anio === y && x.escenario === esc) || {};
+        const rama = (r) => r.rama_mill_h != null ? r.rama_mill_h : r.total_mill_h - r.forzado_legal_mill_h;
+        const rows = anios.map((y) => { const b = q(y, 'bajo'), a = q(y, 'alto'), m = b.masa_mundial_mill_h;
+          return { anio: y, m: m / 1000, cb: (m + rama(b)) / 1000, ca: (m + rama(a)) / 1000, tb: (m + b.total_mill_h) / 1000, ta: (m + a.total_mill_h) / 1000 }; });
+        const ser = EN ? [['ca', 'With the criminal branch, high scenario'], ['cb', 'With the criminal branch, low scenario'], ['m', 'Central estimate (without the criminal branch)']]
+                       : [['ca', 'Con la rama criminal, escenario alto'], ['cb', 'Con la rama criminal, escenario bajo'], ['m', 'Estimación central (sin la rama criminal)']];
+        const fx = EN ? ['+ forced labour in legal branches, low', '+ forced labour in legal branches, high'] : ['+ trabajo forzado en ramas legales, bajo', '+ trabajo forzado en ramas legales, alto'];
+        lineChart('c-crim-con', rows, ser.map(([key, label], i) => ({ key, label, c: [2, 1, 0][i] })), { height: 280, tipfmt: d3.format(',.0f'), yfmt: d3.format(',.0f'),
+          tipExtra: (r) => [[fx[0], r.tb], [fx[1], r.ta]],
+          aria: EN ? 'Gross world mass of surplus labour with and without the criminal branch, 2016–2024' : 'Masa mundial bruta de plustrabajo con y sin la rama criminal, 2016–2024' });
+        legend('l-crim-con', ser.map(([, l]) => l), [2, 1, 0]);
+        const y0 = anios[0], y1 = anios[anios.length - 1], r0 = rows[0], r1 = rows[rows.length - 1], fp = d3.format(',.1f'), f0c = d3.format(',.0f');
+        const gr = (k) => { const v = (r1[k] / r0[k] - 1) * 100; return (v >= 0 ? '+' : '') + fp(v) + PCT; };
+        sc('cw-y0', String(y0)); sc('cw-y1', String(y1));
+        sc('cw-m1', f0c(r1.m)); sc('cw-cb1', f0c(r1.cb)); sc('cw-ca1', f0c(r1.ca));
+        sc('cw-db', f0c(r1.cb - r1.m)); sc('cw-da', f0c(r1.ca - r1.m));
+        sc('cw-gm', gr('m')); sc('cw-gb', gr('cb')); sc('cw-ga', gr('ca'));
+        sc('cw-pb', d3.format(',.2f')((r1.cb / r1.m - 1) * 100) + PCT); sc('cw-pa', d3.format(',.2f')((r1.ca / r1.m - 1) * 100) + PCT);
+      }
       if (SS.length && $('c-crim-serie')) {
         const EN = LANG === 'en', anios = [...new Set(SS.map((r) => r.anio))];
         const g = (y, esc, k) => { const r = SS.find((x) => x.anio === y && x.escenario === esc); return r ? r[k] / 1000 : null; };

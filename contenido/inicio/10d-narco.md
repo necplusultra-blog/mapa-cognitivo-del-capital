@@ -18,6 +18,27 @@ Fuentes: las de las subsecciones siguientes (UNODC, OIT, Walk Free y OIM, EMCDDA
 Cada barra suma el plustrabajo producido por un grupo de líneas de «La rama criminal en su conjunto» (más abajo): drogas (cocaína, sintéticos mexicanos, cannabis, opiáceos y fentanilo, metanfetamina y ketamina de Asia, captagón, éxtasis, nuevas sintéticas); minería ilegal y minerales de conflicto (oro de América del Sur y de África, cobalto, cobre y coltán de la RDC, diamantes aluviales de contrabando); tala y pesca ilegales; explotación sexual comercial forzada; trabajo forzado en ramas legales, privado y estatal. El total es su suma. La renta apropiada (de la prohibición, minera, forestal y pesquera) se muestra aparte, en gris, porque no es masa nueva. La barra de referencia es la variación de la masa neta mundial de plustrabajo de la estimación central entre 2018 y el último año. Escenario bajo en tono claro, alto en tono oscuro. El cuadro de sensibilidad de «Masa mundial en horas» incluye las mismas cifras como filas.
 :::
 
+### La masa mundial con y sin la rama criminal
+
+¿Cuánto cambiaría la masa mundial de plustrabajo si las estadísticas oficiales vieran la rama criminal? En {{.cw-y1}}, la masa bruta de la estimación central suma {{.cw-m1}} mil millones de horas. Con la rama criminal propiamente tal (drogas, minería, tala y pesca ilegales, explotación sexual forzada) serían {{.cw-cb1}} mil millones en el escenario bajo y {{.cw-ca1}} en el alto: {{.cw-db}} y {{.cw-da}} mil millones de horas más, un {{.cw-pb}} y un {{.cw-pa}}. Entre {{.cw-y0}} y {{.cw-y1}}, la masa central varió {{.cw-gm}}; con la rama criminal, {{.cw-gb}} y {{.cw-ga}}. La rama no cambia el orden de magnitud de la masa mundial, pero crece más rápido que ella. Las tres líneas no son tres mediciones de lo mismo: la central mide lo que registran las cuentas nacionales; las otras dos le suman, a modo de ilustración, un plustrabajo medido aparte, que en parte puede estar ya contado. El eje vertical no empieza en cero, para que la distancia entre las líneas se vea.
+{: .llano }
+
+[[leyenda l-crim-con]]
+[[grafico c-crim-con]]
+
+Fuentes: para la masa bruta, la estimación central del mapa (181 economías; cuentas nacionales, OIT, WIOD, TiM, PWT); para la rama criminal, las de la serie 2016–2024 (siguiente subsección). Cálculo propio.
+{: .fuente }
+
+:::como ¿Cómo se calcula este gráfico?
+**Estimación central.** Masa bruta mundial de plustrabajo de cada año (horas productivas × e/(1 + e)), sin descontar la reposición del capital fijo, porque el plustrabajo de la rama criminal también se mide en bruto.
+
+**Con la rama criminal.** A la masa central se le suma el plustrabajo producido por la rama criminal propiamente tal en los escenarios bajo y alto de la serie 2016–2024: drogas, minería ilegal y minerales de conflicto, tala y pesca ilegales y explotación sexual comercial forzada. El trabajo forzado en ramas legales, privado y estatal, no se suma en las líneas porque no pertenece a la rama criminal sino a ramas legales; su suma aparece al pasar el cursor.
+
+**Qué no se suma.** La renta que la rama criminal se apropia (de la prohibición, minera, forestal y pesquera) no se agrega en ninguna línea: es plusvalor producido en otra parte y sólo cambia de manos.
+
+**Por qué es una suma ilustrativa.** Una parte de ese trabajo puede estar ya en las estadísticas oficiales (por ejemplo, asalariados de la pesca o de la minería registrados como tales), y varias líneas pueden solaparse con las cifras de trabajo forzado de la OIT. Por eso la estimación central sigue siendo la masa sin la rama criminal.
+:::
+
 ### ¿Crece la rama criminal? Una primera serie, 2016–2024
 
 Entre {{.cs-y0}} y {{.cs-y1}}, el plustrabajo producido por la rama criminal y el trabajo forzado creció {{.cs-gb}} en el escenario bajo y {{.cs-ga}} en el alto, mientras la masa mundial bruta de plustrabajo de la estimación central variaba {{.cs-gm}}. Su peso pasó de {{.cs-p0b}} a {{.cs-p1b}} de la masa mundial en el escenario bajo, y de {{.cs-p0a}} a {{.cs-p1a}} en el alto; el salto de 2020 refleja sobre todo la caída de la masa legal durante la pandemia. El aumento viene de dos fuentes. Una es el trabajo forzado, sobre todo la explotación sexual forzada, que según la OIT pasó de 4,8 a 6,3 millones de víctimas entre 2016 y 2021. La otra es la minería ilegal del oro, que se expandió con el precio del metal (de {{.cs-po0}} a {{.cs-po1}} dólares la onza): el oro que sale de contrabando de África casi se duplicó, y el oro ilegal del Perú se triplicó en una década. Con el precio subió también la renta minera del oro, de {{.cs-ro0}} a {{.cs-ro1}} miles de millones de dólares en el escenario bajo. El cannabis crece con sus usuarios (de 192 a 244 millones, según la UNODC) y la metanfetamina asiática con las incautaciones, que se multiplicaron casi por cuatro. La renta de la prohibición, que la rama criminal se apropia sin producirla, pasó de {{.cs-rd0}} a {{.cs-rd1}} miles de millones de dólares en el escenario bajo (de {{.cs-rd0a}} a {{.cs-rd1a}} en el alto), entre el {{.cs-rdp0}} y el {{.cs-rdp1}} de la masa mundial. Es una serie todavía incompleta: varias líneas quedan fijas en su nivel de 2024 por falta de datos anuales, y el trabajo forzado no tiene estimación posterior a 2021.

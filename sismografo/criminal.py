@@ -354,6 +354,9 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
                               precio_oro=PRECIO_ORO[y], indice_oro_latam=_idx_oro_latam(y), indice_oro_africa=_idx_oro_africa(y),
                               sexual_mill_h=S_sex, forzado_legal_mill_h=S_priv + S_est,
                               total_mill_h=total, masa_mundial_mill_h=masa, pct_masa_mundial=total / masa * 100,
+                              # la rama criminal propiamente tal (sin el trabajo forzado en ramas legales) y la masa central con ella
+                              rama_mill_h=total - S_priv - S_est, rama_pct_masa=(total - S_priv - S_est) / masa * 100,
+                              masa_con_rama_mill_h=masa + total - S_priv - S_est, masa_con_todo_mill_h=masa + total,
                               victimas_privado_mill=pr, victimas_sexual_mill=sx, victimas_estado_mill=st,
                               coca_ha=sum(COCA_HA[y]), amapola_ha=sum(AMAPOLA_HA[y]) + AMAPOLA_RESTO))
     return pd.DataFrame(filas)
