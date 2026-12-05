@@ -14,10 +14,12 @@ independientes (como los campesinos cocaleros por cuenta propia, decisión del 3
 
 Para cada línea, escenarios bajo y alto:
   horas = trabajadores × horas anuales; horas sometidas = horas × parte sometida;
-  plustrabajo producido = horas sometidas × e/(1 + e), con e bajo = mediana de los países productores en la central
-  (o la e mundial si no hay ninguno) y e alto = al menos 4 (salario reducido a la subsistencia);
-  valor producido = horas × μ mediana de los países productores; renta = valor de venta − valor producido (si es
-  positiva), convertida en horas del mercado mundial con μ̄. El trabajo forzado en ramas legales no tiene precio de
+  plustrabajo producido = horas sometidas × e/(1 + e), con e bajo = mediana de los países productores medidos por
+  ramas en la central (o la e mundial si no hay ninguno) y e alto = al menos 4 (salario reducido a la subsistencia);
+  si hay un ingreso diario documentado, e = jornada × μ regional / ingreso − 1 cuando es mayor (superexplotación);
+  valor nuevo = horas × μ mediana de los países productores; capital constante = ic/(1 − ic) × valor nuevo (WIOD);
+  renta = valor de venta − capital constante − valor nuevo (si es positiva), convertida en horas del mercado mundial
+  con μ̄; si es negativa, valor cedido. El trabajo forzado en ramas legales no tiene precio de
   venta propio: se muestra, como referencia, la ganancia ilegal que estima la OIT, convertida con μ̄.
 
 Todos los parámetros llevan su fuente o se rotulan como supuesto. Las sumas mezclan años (2021–2024; el valor de la pesca es de 2014, en dólares de 2024) y se comparan con
@@ -29,7 +31,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from sismografo.narco import _mu, CENTRAL, RAIZ
+from sismografo.narco import _mu, CENTRAL, RAIZ, capital_constante
 
 ANIO = 2024
 E_ALTO = 4.0
@@ -69,23 +71,7 @@ def precio_madera():
     return precio, float(T.produccion_mundial_m3.iloc[0]), T
 
 
-# --- Capital constante transferido (decisión de Pablo del 5 dic. 2026: tala y pesca) ------------------------------
-# Consumo intermedio / producción bruta de la silvicultura (A02) y la pesca (A03) en las cuentas de WIOD (SEA, 2014),
-# mediana de los países productores que tienen WIOD. No incluye el desgaste del capital fijo (barcos, motosierras),
-# que queda dentro del valor agregado.
-@functools.lru_cache(maxsize=None)
-def _sea():
-    fn = os.path.join(RAIZ, 'datos_cache', 'wiod_sea.xlsx')
-    return pd.read_excel(fn, 'DATA') if os.path.exists(fn) else None
-
-
-def consumo_intermedio(sector, paises):
-    D = _sea()
-    if D is None: return np.nan, ()
-    g = D[(D.code == sector) & D.variable.isin(['GO', 'II'])].pivot_table(index='country', columns='variable', values=2014)
-    g = g[g.GO > 0]; r = (g.II / g.GO)
-    sel = r.reindex([p for p in paises if p in r.index])
-    return (float(sel.median()), tuple(sel.index)) if len(sel) else (float(r.median()), ())
+# Capital constante transferido: sismografo.narco.capital_constante (composición técnica de la rama legal en WIOD).
 
 # Cada línea: trabajadores, horas anuales y parte sometida (bajo, alto); países productores para μ y e; valor de venta
 # (miles de millones de USD; None si no tiene precio propio) y lo apropiado según otra fuente (referencia).
@@ -94,56 +80,56 @@ IPC_2024_2014 = 313.689 / 236.736
 
 LINEAS = [
     # --- Drogas ---------------------------------------------------------------------------------------------------
-    dict(id='cannabis', grupo='drogas', anio=2023,
+    dict(id='cannabis', sector_wiod='A01', grupo='drogas', anio=2023,
          nombre='Cannabis ilegal', nombre_en='Illegal cannabis',
          trabajadores=(1.0e6, 2.5e6), horas=(1500, 2200), sometida=(0.30, 0.60),
          paises=('MEX', 'MAR', 'PRY', 'COL', 'ALB', 'NGA', 'USA', 'NLD'),
          valor=(68.0, 136.0),
          fuente='Valor: EE.UU., mercado no autorizado 40–72 mil M USD (103 mil M en total en 2023, 31 en tiendas legales; Whitney Economics, 2024); UE 13 mil M USD (12.100 M EUR en 2021; EMCDDA y Europol, 2024); resto del mundo × 1,3–1,6 (supuesto). Trabajadores: 1–2,5 M en el cultivo y el secado (supuesto: Marruecos, México, Paraguay, Colombia, Albania, Nigeria, cultivos de interior en EE.UU. y Europa). Parte sometida: jornaleros, cultivadores de interior traficados, aparceros (supuesto)'),
-    dict(id='opiaceos', grupo='drogas', anio=2024,
+    dict(id='opiaceos', sector_wiod='A01', grupo='drogas', anio=2024,
          nombre='Opio, heroína y opioides sintéticos', nombre_en='Opium, heroin and synthetic opioids',
          trabajadores=(110e3, 150e3), horas=(2000, 2400), sometida=(0.30, 0.60),
          paises=('MMR', 'AFG', 'MEX', 'LAO'),
          valor=(46.0, 85.0),
          fuente='Cultivo 2024: Myanmar 45.200 ha y Afganistán 12.800 ha (UNODC, 2024a, 2024b), México y Laos 20–40 mil ha (supuesto); 1,17 empleos de tiempo completo por hectárea (Afganistán 2016: 235.100 empleos en 201.000 ha; UNODC, 2017) más laboratorios. Valor: EE.UU. heroína y fentanilo 30–45 mil M USD (heroína: 43 mil M en 2016; Midgette et al., 2019); UE 5,5–8 mil M (EMCDDA y Europol, 2019, 2024); resto × 1,3–1,6 (supuesto). El trabajo de los laboratorios mexicanos de fentanilo ya está en «Cocaína y sintéticos mexicanos»'),
-    dict(id='meta_asia', grupo='drogas', anio=2024,
+    dict(id='meta_asia', sector_wiod='C20', grupo='drogas', anio=2024,
          nombre='Metanfetamina y ketamina de Asia oriental y sudoriental', nombre_en='Methamphetamine and ketamine from East and Southeast Asia',
          trabajadores=(20e3, 80e3), horas=(2500, 3000), sometida=(0.70, 1.00),
          paises=('MMR', 'THA', 'CHN', 'LAO'),
          valor=(20.0, 50.0),
          fuente='Mercado de la metanfetamina de Asia y el Pacífico: 30,3–61,4 mil M USD (UNODC, 2019); se descuenta la parte que ya entra en el factor del resto del mundo de la cocaína y los sintéticos mexicanos (supuesto). Incautaciones récord: 236 t en 2024 (UNODC-ROSEAP, 2025). Trabajadores de laboratorios y transporte en el Estado Shan y la región (supuesto)'),
-    dict(id='captagon', grupo='drogas', anio=2024,
+    dict(id='captagon', sector_wiod='C20', grupo='drogas', anio=2024,
          nombre='Captagón (Siria y Líbano)', nombre_en='Captagon (Syria and Lebanon)',
          trabajadores=(5e3, 20e3), horas=(2500, 3000), sometida=(0.70, 1.00),
          paises=('SYR', 'LBN'),
          valor=(2.0, 10.0),
          fuente='Valor anual: más de 2 mil M USD tras la caída de Assad (estimaciones de la UNODC y de incautaciones) a unos 10 mil M (New Lines Institute, citado por AP, 2024); otras estimaciones llegan a 57 mil M. Trabajadores: supuesto'),
-    dict(id='extasis', grupo='drogas', anio=2021,
+    dict(id='extasis', sector_wiod='C20', grupo='drogas', anio=2021,
          nombre='Éxtasis (MDMA)', nombre_en='Ecstasy (MDMA)',
          trabajadores=(2e3, 8e3), horas=(2000, 2500), sometida=(0.80, 1.00),
          paises=('NLD', 'BEL'),
          valor=(1.0, 3.0),
          fuente='UE: unos 600 M EUR al menudeo en 2021 (2 % de 31 mil M; EMCDDA y Europol, 2024); Europa es proveedora mundial de MDMA; resto del mundo × 1,5–4 (supuesto). Laboratorios en los Países Bajos y Bélgica (supuesto)'),
-    dict(id='nuevas', grupo='drogas', anio=2024,
+    dict(id='nuevas', sector_wiod='C20', grupo='drogas', anio=2024,
          nombre='Nuevas sintéticas: tusi, ketamina fuera de Asia, catinonas', nombre_en='New synthetics: tusi, ketamine outside Asia, cathinones',
          trabajadores=(5e3, 20e3), horas=(2000, 2500), sometida=(0.80, 1.00),
          paises=('COL', 'IND', 'CHN', 'NLD'),
          valor=(1.0, 5.0),
          fuente='Sin estimaciones publicadas del valor de mercado: supuesto. El tusi (mezcla de ketamina, MDMA y cafeína teñida de rosa) nació en Colombia y se extiende por Europa y EE.UU. (Fitzgerald, Abukahok y Palamar, 2025); la ketamina crece en Europa (UNODC, 2026)'),
     # --- Minerales de conflicto -----------------------------------------------------------------------------------
-    dict(id='cobalto', grupo='mineria', anio=2024,
+    dict(id='cobalto', sector_wiod='B', ingreso_diario=(9.0, 5.3), jornada=(9.5, 9.5), grupo='mineria', anio=2024,
          nombre='Cobalto y cobre artesanales (RDC)', nombre_en='Artisanal cobalt and copper (DRC)',
          trabajadores=(150e3, 255e3), horas=(2000, 2500), sometida=(0.50, 0.80),
          paises=('COD',),
          valor=(0.3, 1.5),
-         fuente='Unos 200 mil trabajadores en la minería artesanal de cobre y cobalto de Katanga (Mongabay, 2024); el cobalto artesanal fue cerca del 2 % de la oferta de la RDC en 2024 (Cobalt Institute, 2025). Valor: supuesto. Parte sometida: negociantes, cooperativas que controlan los pozos, trabajo infantil (supuesto)'),
-    dict(id='coltan', grupo='mineria', anio=2024,
+         fuente='Unos 200 mil trabajadores en la minería artesanal de cobre y cobalto de Katanga (Mongabay, 2024); el cobalto artesanal fue cerca del 2 % de la oferta de la RDC en 2024 (Cobalt Institute, 2025). Valor: supuesto. Parte sometida: negociantes, cooperativas que controlan los pozos, trabajo infantil (supuesto). Ingreso: unos 9 USD diarios en los sitios artesanales y una mediana un 41 % menor entre quienes sufren trabajo forzado; los trabajadores del cobalto trabajan 9,5 horas diarias (Departamento de Trabajo de EE.UU. e ICF, 2023)'),
+    dict(id='coltan', sector_wiod='B', ingreso_diario=(5.15, 1.72), jornada=(8, 12), grupo='mineria', anio=2024,
          nombre='Coltán del este de la RDC', nombre_en='Coltan from eastern DRC',
          trabajadores=(15e3, 50e3), horas=(2200, 2600), sometida=(0.60, 0.90),
          paises=('COD', 'RWA'),
          valor=(0.07, 0.20), apropiado=(0.0096, 0.0096),
-         fuente='Rubaya, bajo control del M23 desde abril de 2024: unas 120 t de coltán al mes, 15 % del coltán mundial; el M23 recauda al menos 800 mil USD al mes (Grupo de Expertos de la ONU, 2024); precio de referencia: 150 t exportadas por 6,6 M USD (Reuters, 2025). Producción total del este de la RDC 1,5–4,5 mil t (supuesto). Trabajadores: supuesto'),
-    dict(id='diamantes', grupo='mineria', anio=2024,
+         fuente='Rubaya, bajo control del M23 desde abril de 2024: el M23 controla el comercio de unas 120 t de coltán al mes (Rubaya produce el 15 % del coltán mundial; Reuters, 2025b); el M23 recauda al menos 800 mil USD al mes (Grupo de Expertos de la ONU, 2024, informe de mitad de período); precio de referencia: 150 t exportadas por 6,6 M USD (Reuters, 2025a). Producción total del este de la RDC 1,5–4,5 mil t (supuesto). Trabajadores: supuesto. Ingreso: un excavador de Rubaya declaró que su jornada había subido al menos al triple, a 15.000 francos congoleños (5,15 USD), con el M23 (Reuters, 2025b); escenario alto: un tercio de esa cifra, 1,72 USD (supuesto: el pago anterior al M23); jornadas de 8 a 12 horas (Reuters, 2025b, informa de turnos de 12 horas)'),
+    dict(id='diamantes', sector_wiod='B', grupo='mineria', anio=2024,
          nombre='Diamantes aluviales artesanales de contrabando', nombre_en='Smuggled artisanal alluvial diamonds',
          trabajadores=(0.5e6, 1.0e6), horas=(1500, 2200), sometida=(0.60, 0.90),
          paises=('COD', 'AGO', 'CAF', 'SLE', 'GIN', 'LBR'),
@@ -162,7 +148,7 @@ LINEAS = [
          trabajadores=(0.7e6, 2.0e6), horas=(2500, 3500), sometida=(0.60, 0.90),
          paises=('CHN', 'IDN', 'THA', 'VNM', 'KOR', 'PHL', 'SEN', 'PER'),
          valor=(round(15.5 * IPC_2024_2014, 1), round(36.4 * IPC_2024_2014, 1)), sector_wiod='A03', tipo_renta='tierra',
-         fuente='Valor: 15,5–36,4 mil M USD al año de 2014 (May, 2017), llevados a dólares de 2024 con el índice de precios al consumidor de EE.UU. (× 1,325, BLS); la pesca INDNR sería de 11 a 26 millones de toneladas al año, un 13–31 % de la captura en las pesquerías estudiadas (Agnew et al., 2009). La pesca de captura ocupa 33,6 millones de personas en 2022, cerca del 90 % en la pesca en pequeña escala (FAO, 2024). Trabajadores: tripulaciones de flotas industriales y semiindustriales INDNR y pescadores subordinados a armadores e intermediarios, 2–6 % de los pescadores (supuesto); se excluyen los pescadores realmente independientes. Jornadas largas en el mar (supuesto). Se resta el capital constante transferido (consumo intermedio de la pesca según WIOD). El trabajo forzado a bordo ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
+         fuente='Valor: 15,5–36,4 mil M USD al año, de alrededor de 2014 (May, 2017, no indica el año de los precios; se supone 2014), llevados a dólares de 2024 con el índice de precios al consumidor de EE.UU. (× 1,325, BLS); la pesca INDNR sería de 11 a 26 millones de toneladas al año, un 13–31 % de la captura en las pesquerías estudiadas (Agnew et al., 2009). La pesca de captura ocupa 33,6 millones de personas en 2022 (FAO, 2024). Trabajadores: tripulaciones de flotas industriales y semiindustriales INDNR y pescadores subordinados a armadores e intermediarios, 2–6 % de los pescadores (supuesto); se excluyen los pescadores realmente independientes. Jornadas largas en el mar (supuesto). Se resta el capital constante transferido (consumo intermedio de la pesca según WIOD). El trabajo forzado a bordo ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
     # --- Trabajo forzado y trata fuera del narco -----------------------------------------------------------------
     dict(id='sexual', grupo='forzado', anio=2021,
          nombre='Explotación sexual comercial forzada', nombre_en='Forced commercial sexual exploitation',
@@ -185,7 +171,8 @@ LINEAS = [
 def _cedido(r, mub, masa):
     """Valor cedido de las líneas de narco.py (oro): valor producido por todo el trabajo − valor de venta, si es positivo."""
     V, vp = getattr(r, 'valor_mmusd', np.nan), getattr(r, 'valor_producido_mmusd', np.nan)
-    Ce = max(vp - V, 0.0) if V == V and vp == vp else 0.0
+    cc = getattr(r, 'capital_constante_mmusd', 0.0); cc = cc if cc == cc else 0.0
+    Ce = max(cc + vp - V, 0.0) if V == V and vp == vp else 0.0
     return dict(valor_cedido_mmusd=Ce, valor_cedido_mill_h=Ce * 1e9 / mub / 1e6, valor_cedido_pct_masa=Ce * 1e9 / mub / 1e6 / masa * 100)
 
 
@@ -215,8 +202,8 @@ def escenarios(P, A, dir_datos, previos=None):
         mus = [mu.loc[ANIO].get(p, np.nan) for p in L['paises']]
         mu_reg = float(np.nanmedian(mus)) if np.isfinite(mus).any() else np.nan
         mu_l = mu_reg if mu_reg == mu_reg else mu_all
-        ic, paises_ic = consumo_intermedio(L['sector_wiod'], L['paises']) if L.get('sector_wiod') else (0.0, ())
-        tipo_renta = L.get('tipo_renta') or {'drogas': 'prohibicion', 'mineria': 'minera', 'extraccion': 'tierra'}.get(L['grupo'])
+        # renta de la prohibición (drogas) o renta de la tierra usurpada (minería, tala y pesca; decisión de Pablo del 5 dic.)
+        tipo_renta = L.get('tipo_renta') or {'drogas': 'prohibicion', 'mineria': 'tierra', 'extraccion': 'tierra'}.get(L['grupo'])
         for k, esc in ((0, 'bajo'), (1, 'alto')):
             H = L['trabajadores'][k] * L['horas'][k] / 1e6
             Hs = H * L['sometida'][k]
@@ -236,8 +223,8 @@ def escenarios(P, A, dir_datos, previos=None):
                 if L.get('parte_ilegal') and pm:
                     V = L['parte_ilegal'][k] * pm[1] * pm[0] / 1e9
                     f.update(precio_m3=pm[0], volumen_mundial_m3=pm[1], parte_ilegal=L['parte_ilegal'][k])
-                cc = ic * V                                    # capital constante transferido (tala y pesca)
                 vp = H * 1e6 * mu_l / 1e9                      # valor nuevo producido por todo el trabajo
+                cc, ic, paises_ic = capital_constante(L['sector_wiod'], tuple(L['paises']), vp) if L.get('sector_wiod') else (0.0, 0.0, ())
                 dif = V - cc - vp
                 R = max(dif, 0.0); Rh = R * 1e9 / mub / 1e6
                 # Valor cedido (decisión de Pablo del 5 dic. 2026): si el valor de las horas trabajadas supera lo que se
@@ -267,7 +254,7 @@ def escenarios(P, A, dir_datos, previos=None):
                               anio_datos=int(r.anio), plustrabajo_mill_h=r.plustrabajo_mill_h,
                               pct_masa_mundial=r.plustrabajo_mill_h / masa * 100,
                               renta_mmusd=r.renta_mmusd, renta_mill_h=r.renta_mill_h, renta_pct_masa=r.renta_mill_h / masa * 100,
-                              tipo_renta='prohibicion' if grupo == 'drogas' else 'minera',
+                              tipo_renta='prohibicion' if grupo == 'drogas' else 'tierra',
                               e_b=getattr(r, 'e', np.nan), plustrabajo_b_mill_h=r.plustrabajo_mill_h,
                               **_cedido(r, mub, masa), previo=True))
     if extra:
@@ -287,7 +274,7 @@ def escenarios(P, A, dir_datos, previos=None):
             S = float(Y.plustrabajo_mill_h.sum()); Rh = float(Y.renta_mill_h.fillna(0).sum())
             SB = float(Y.plustrabajo_b_mill_h.fillna(Y.plustrabajo_mill_h).sum())
             Ceh = float(Y.valor_cedido_mill_h.fillna(0).sum()) if 'valor_cedido_mill_h' in Y else 0.0
-            por_tipo = {f'renta_{t}_mill_h': float(Y[Y.tipo_renta == t].renta_mill_h.fillna(0).sum()) for t in ('prohibicion', 'minera', 'tierra')}
+            por_tipo = {f'renta_{t}_mill_h': float(Y[Y.tipo_renta == t].renta_mill_h.fillna(0).sum()) for t in ('prohibicion', 'tierra')}
             tot.append(dict(linea=clave, grupo='total', nombre=nombre, nombre_en=nombre_en, escenario=esc, anio_datos=ANIO,
                             plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, renta_mill_h=Rh,
                             renta_mmusd=float(Y.renta_mmusd.fillna(0).sum()), renta_pct_masa=Rh / masa * 100,
@@ -443,7 +430,8 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
                     V = float(r.valor_mmusd) * i * PRECIO_ORO[y] / PRECIO_ORO[ANIO]
                     mr = mureg(y, paises) or mr24
                     VP = float(r.valor_producido_mmusd) * i * mr / mr24
-                    R = max(V - VP, 0.0); R_oro_usd += R; R_oro_h += R * 1e9 / mb / 1e6
+                    CC = float(getattr(r, 'capital_constante_mmusd', 0.0) or 0.0) * i * mr / mr24   # proporcional al valor nuevo
+                    R = max(V - CC - VP, 0.0); R_oro_usd += R; R_oro_h += R * 1e9 / mb / 1e6
             R_dro_h = R_dro * 1e9 / mb / 1e6 if mb else np.nan
             mineria = fijo_mineria + sum(S_oro.values())
             total = drogas + mineria + fijo_extraccion + S_sex + S_priv + S_est

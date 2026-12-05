@@ -486,7 +486,7 @@ function drawHM(H, Pz, meta) {
     const k = r.escenario === 'bajo' ? 'b' : 'a', f3 = d3.format(',.3f');
     const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
     set('nc-h-' + k, f0(r.horas_productivas_mill)); set('nc-s-' + k, f0(r.plustrabajo_mill_h)); set('nc-e-' + k, f2(r.e_media));
-    set('nc-sp-' + k, f3(r.pct_masa_mundial) + PCT); set('nc-men-' + k, f0(r.menudeo_mmusd)); set('nc-vp-' + k, f1(r.valor_producido_mmusd));
+    set('nc-sp-' + k, f3(r.pct_masa_mundial) + PCT); set('nc-men-' + k, f0(r.menudeo_mmusd)); set('nc-vp-' + k, f1(r.valor_producido_mmusd)); set('nc-cc-' + k, f1(r.capital_constante_mmusd || 0));
     set('nc-r-' + k, f0(r.renta_mmusd)); set('nc-rh-' + k, f0(r.renta_mill_h)); set('nc-rp-' + k, f2(r.renta_pct_masa) + PCT);
     set('nc-pp-' + k, f2(r.productivo_pct_masa) + PCT);
     set('nc-col-' + k, f0(r.captado_COL_pct_masa) + PCT); set('nc-colp-' + k, f1(r.produccion_COL_pct_masa) + PCT);
@@ -499,7 +499,8 @@ function drawHM(H, Pz, meta) {
     const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
     set('or-v-' + k, f1(r.valor_mmusd)); set('or-h-' + k, f0(r.horas_mill)); set('or-hw-' + k, f0(r.horas_asalariadas_mill));
     set('or-e-' + k, f2(r.e)); set('or-s-' + k, f0(r.plustrabajo_mill_h)); set('or-sp-' + k, f3(r.pct_masa_mundial) + PCT);
-    set('or-vp-' + k, f1(r.valor_producido_mmusd)); set('or-r-' + k, f1(r.renta_mmusd)); set('or-rp-' + k, f3(r.renta_pct_masa) + PCT);
+    set('or-vp-' + k, f1(r.valor_producido_mmusd)); set('or-cc-' + k, f1(r.capital_constante_mmusd || 0));
+    set('or-ced-' + k, f1(Math.max((r.capital_constante_mmusd || 0) + r.valor_producido_mmusd - r.valor_mmusd, 0))); set('or-r-' + k, f1(r.renta_mmusd)); set('or-rp-' + k, f3(r.renta_pct_masa) + PCT);
     set('or-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('or-spa-' + k, f3(r.pct_masa_asalariados) + PCT); set('or-per-' + k, f0(r.oro_PER_pct_masa) + PCT); set('or-col-' + k, f1(r.oro_COL_pct_masa) + PCT);
     if (k === 'b') { set('or-anio', String(r.anio)); set('or-mu', f1(r.mu_regional)); }
   });
@@ -509,7 +510,7 @@ function drawHM(H, Pz, meta) {
     const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
     set('oa-v-' + k, f1(r.valor_mmusd)); set('oa-h-' + k, f0(r.horas_mill)); set('oa-hw-' + k, f0(r.horas_asalariadas_mill));
     set('oa-e-' + k, f2(r.e)); set('oa-s-' + k, f0(r.plustrabajo_mill_h)); set('oa-sp-' + k, f3(r.pct_masa_mundial) + PCT);
-    set('oa-vp-' + k, f1(r.valor_producido_mmusd)); set('oa-r-' + k, f1(r.renta_mmusd)); set('oa-rp-' + k, f3(r.renta_pct_masa) + PCT);
+    set('oa-vp-' + k, f1(r.valor_producido_mmusd)); set('oa-cc-' + k, f1(r.capital_constante_mmusd || 0)); set('oa-r-' + k, f1(r.renta_mmusd)); set('oa-rp-' + k, f3(r.renta_pct_masa) + PCT);
     set('oa-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('oa-spa-' + k, f3(r.pct_masa_asalariados) + PCT); set('oa-gha-' + k, f1(r.oro_GHA_pct_pib) + PCT);
     if (k === 'b') { set('oa-anio', String(r.anio)); set('oa-mu', f2(r.mu_regional)); }
   });
@@ -582,7 +583,7 @@ function drawHM(H, Pz, meta) {
     ['sexual', 'forzado_privado'].forEach((lin) => { const r = fila(lin, 'bajo'); setc('cr-' + lin + '-ap', f2c(r.apropiado_pct_masa) + PCT); });
     // renta por tipo, valor cedido y sensibilidad con las economías de medición agregada (5 dic. 2026, tarde)
     ['bajo', 'alto'].forEach((esc) => { const r = fila('total_criminal', esc), k = esc === 'bajo' ? 'b' : 'a';
-      if (r.renta_prohibicion_pct_masa != null) { setc('cr-rp-' + k, f2c(r.renta_prohibicion_pct_masa) + PCT); setc('cr-rm-' + k, f2c(r.renta_minera_pct_masa) + PCT); setc('cr-rt-' + k, f2c(r.renta_tierra_pct_masa) + PCT); }
+      if (r.renta_prohibicion_pct_masa != null) { setc('cr-rp-' + k, f2c(r.renta_prohibicion_pct_masa) + PCT); setc('cr-rt-' + k, f2c(r.renta_tierra_pct_masa) + PCT); }
       if (r.valor_cedido_mmusd != null) { setc('cr-ced-' + k, f1(r.valor_cedido_mmusd)); setc('cr-cedp-' + k, f3(r.valor_cedido_pct_masa) + PCT); }
       if (r.pct_masa_b != null) setc('cr-sb-' + k, f2c(r.pct_masa_b) + PCT);
       const m = fila('madera', esc); if (m.valor_mmusd != null) { setc('cr-mad-v-' + k, f1(m.valor_mmusd)); setc('cr-mad-r-' + k, f1(m.renta_mmusd)); }

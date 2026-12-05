@@ -18,6 +18,7 @@ Unidades: las sumas de dinero se convierten en horas con la expresión monetaria
 dólares corrientes / horas trabajadas (Banco Mundial y PWT): μ̄ mundial (promedio ponderado por las horas productivas,
 como en la ponderación del mercado mundial) o μ del país, para comparar con su masa nacional.
 """
+import functools
 import os
 import numpy as np
 import pandas as pd
@@ -57,6 +58,39 @@ NACIONAL = {
 }
 # El fentanilo y los opioides, el cannabis, la heroína y las demás sintéticas se miden en criminal.py (4 dic. 2026).
 
+# --- Capital constante transferido (decisión de Pablo del 5 dic. 2026: en toda la rama criminal) -------------------
+# Se estima con la composición técnica de la rama legal equivalente en las cuentas de WIOD (SEA, 2014): consumo
+# intermedio / producción bruta (ic) de los países productores que tienen WIOD o, si no hay ninguno, de las economías
+# emergentes de WIOD. El capital constante es proporcional al valor nuevo producido por el trabajo, c = ic/(1 − ic) ×
+# valor nuevo, no al precio de venta, que incluye la renta. No incluye el desgaste del capital fijo (queda en el
+# valor agregado de las cuentas). Ramas: A01 agricultura (cultivos ilícitos), C20 química (laboratorios), B minería,
+# A02 silvicultura, A03 pesca.
+EMERGENTES_WIOD = ('BRA', 'CHN', 'IDN', 'IND', 'MEX', 'RUS', 'TUR', 'BGR', 'ROU')
+
+
+@functools.lru_cache(maxsize=None)
+def _sea():
+    fn = os.path.join(RAIZ, 'datos_cache', 'wiod_sea.xlsx')
+    return pd.read_excel(fn, 'DATA') if os.path.exists(fn) else None
+
+
+@functools.lru_cache(maxsize=None)
+def consumo_intermedio(sector, paises):
+    """(ic, países usados): mediana de consumo intermedio / producción bruta de la rama en 2014."""
+    D = _sea()
+    if D is None: return 0.0, ()
+    g = D[(D.code == sector) & D.variable.isin(['GO', 'II'])].pivot_table(index='country', columns='variable', values=2014)
+    g = g[(g.GO > 0) & (g.II > 0)]; r = g.II / g.GO
+    for grupo in (paises, EMERGENTES_WIOD):
+        sel = r.reindex([p for p in grupo if p in r.index]).dropna()
+        if len(sel): return float(sel.median()), tuple(sel.index)
+    return float(r.median()), ()
+
+
+def capital_constante(sector, paises, valor_nuevo):
+    ic, usados = consumo_intermedio(sector, tuple(paises))
+    return ic / (1 - ic) * valor_nuevo, ic, usados
+
 
 def _mu(dir_datos):
     """μ por país y año: PIB en dólares corrientes / horas trabajadas (como en transformacion.ponderacion_mundial)."""
@@ -86,7 +120,12 @@ def escenarios(P, A, dir_datos):
         return float((m[ok] * g.horas_mill[ok]).sum() / g.horas_mill[ok].sum())
 
     def e_pais(p, y):
+        # criterio A (decisión de Pablo del 5 dic. 2026): un país de medición agregada (Bolivia) toma la mediana de los
+        # productores de coca medidos por ramas (Colombia y Perú)
         x = Q[(Q.pais == p) & (Q.anio == y)]
+        if len(x) and 'panel' in x and x.panel.iloc[0] == 'agregado':
+            m = Q[(Q.anio == y) & Q.pais.isin([c['pais'] for c in CULTIVO]) & (Q.panel != 'agregado')]
+            if len(m): return float(m.e.median())
         return float(x.e.iloc[0]) if len(x) else float(Q[Q.anio == y].e.median())
 
     def masa_pais(p, y):
@@ -110,10 +149,14 @@ def escenarios(P, A, dir_datos):
         menudeo = (m['eeuu_cocaina'] + m['eeuu_metanfetamina'] + m['ue_cocaina'] + m['ue_sinteticos']) * m['resto_mundo']  # miles de millones USD
         # valor producido por el trabajo productivo, en dólares, con la μ de cada país productor
         valor_prod = sum(h_prod[p] * 1e6 * float(mu.loc[ANIO].get(p, mub)) for p in h_prod) / 1e9
-        renta = max(menudeo - valor_prod, 0.0)
+        # capital constante: cultivo y transformación andinos con la composición de la agricultura; laboratorios
+        # mexicanos con la de la química
+        cc = sum(capital_constante('C20' if p == 'MEX' else 'A01', (p,), h_prod[p] * 1e6 * float(mu.loc[ANIO].get(p, mub)) / 1e9)[0]
+                 for p in h_prod)
+        renta = max(menudeo - cc - valor_prod, 0.0)
         renta_h = renta * 1e9 / mub / 1e6                                             # millones de horas del mercado mundial
         f = dict(escenario=esc, anio=ANIO, horas_productivas_mill=H, plustrabajo_mill_h=S, e_media=S / (H - S) if H > S else np.nan,
-                 pct_masa_mundial=S / masa * 100, menudeo_mmusd=menudeo, valor_producido_mmusd=valor_prod,
+                 pct_masa_mundial=S / masa * 100, menudeo_mmusd=menudeo, valor_producido_mmusd=valor_prod, capital_constante_mmusd=cc,
                  renta_mmusd=renta, mu_mundial=mub, renta_mill_h=renta_h, renta_pct_masa=renta_h / masa * 100,
                  productivo_mill_h=S + renta_h, productivo_pct_masa=(S + renta_h) / masa * 100,
                  masa_mundial_mill_h=masa)
@@ -139,7 +182,7 @@ def escenarios(P, A, dir_datos):
 # deudas, en reparto de la producción, obligado a vender al grupo armado) forma plusvalor; su trabajo necesario es el
 # valor de los medios de subsistencia que recibe. Sólo los mineros realmente independientes forman valor sin plusvalor; la extorsión de los grupos armados sobre la
 # producción es apropiación. A diferencia de la cocaína, el oro ilegal se vende al precio mundial: no hay sobreprecio
-# de la prohibición. La diferencia entre su precio y el valor producido por el trabajo (renta minera y extorsión) se
+# de la prohibición. La diferencia entre su precio y el capital constante más el valor producido por el trabajo (renta de la tierra usurpada y extorsión) se
 # trata como renta, y en la variante no central, como si fuera producida.
 ANIO_ORO = 2024
 ORO = {
@@ -169,6 +212,8 @@ ORO_AFR = {
     'parte_sometida': (0.50, 0.80, 'Parte del trabajo sometida a un capital, con salario o sin él: asalariados, trabajo forzado, infantil o por deudas, reparto de la producción con «patrocinadores» que adelantan el equipo, minas gravadas por grupos armados. El resto, mineros realmente independientes. Supuesto'),
     'parte_asalariada': (0.20, 0.50, 'Variante: sólo la parte asalariada en sentido estricto. Supuesto'),
     'horas': (2000, 2500, 'Horas anuales por trabajador. Supuesto'),
+    'ingreso_diario': (50 / 6, 25 / 6, 'Ingreso diario en USD: los peones de pozo ganan unos 25 USD por semana y los especialistas unos 50 (Kamituga, Kivu del Sur, RDC; Geenen, Stoop y Verpoorten, 2021), en seis días de trabajo (supuesto)'),
+    'jornada': (8, 10, 'Horas por jornada. Supuesto'),
     'e_alto': (None, 4.0, 'Tasa de plusvalor: bajo, la mediana de las economías de África subsahariana medidas por ramas en la estimación central (Costa de Marfil, Camerún, RDC, Nigeria, Sudáfrica); alto, al menos 4 (superexplotación, trabajo forzado e infantil). Supuesto'),
 }
 ORO_AFR_NACIONAL = {
@@ -201,16 +246,21 @@ def _mineria(P, A, dir_datos, y, T, NAC, paises_mu, paises_e):
         v = {n: t[k] for n, t in T.items()}
         H = v['trabajadores'] * v['horas'] / 1e6                                  # millones de horas, todo el trabajo
         Hw = H * v['parte_sometida']                                              # trabajo sometido a un capital (con o sin salario)
-        e = e0 if k == 0 else max(e0, v['e_alto'])
+        # superexplotación documentada (5 dic. 2026): e = valor producido en la jornada / ingreso diario − 1
+        e_doc = v['jornada'] * mu_reg / v['ingreso_diario'] - 1 if 'ingreso_diario' in v else -np.inf
+        e = max(e0, e_doc) if k == 0 else max(e0, v['e_alto'], e_doc)
         S = Hw * e / (1 + e)
         S_asal = H * v['parte_asalariada'] * e / (1 + e)                           # variante: sólo asalariados en sentido estricto
         valor_prod = H * 1e6 * mu_reg / 1e9                                       # valor producido por todo el trabajo, miles de millones USD
-        renta = max(v['valor_regional'] - valor_prod, 0.0)
+        cc, ic, _ = capital_constante('B', tuple(paises_mu), valor_prod)          # capital constante (mercurio, combustible, máquinas)
+        renta = max(v['valor_regional'] - cc - valor_prod, 0.0)
         renta_h = renta * 1e9 / mub / 1e6
         f = dict(escenario=esc, anio=y, valor_mmusd=v['valor_regional'], horas_mill=H, horas_asalariadas_mill=Hw, e=e,
                  plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, plustrabajo_asalariados_mill_h=S_asal,
                  pct_masa_asalariados=S_asal / masa * 100, mu_regional=mu_reg, mu_mundial=mub,
-                 valor_producido_mmusd=valor_prod, renta_mmusd=renta, renta_mill_h=renta_h, renta_pct_masa=renta_h / masa * 100,
+                 valor_producido_mmusd=valor_prod, capital_constante_mmusd=cc, parte_consumo_intermedio=ic,
+                 e_documentada=e_doc if np.isfinite(e_doc) else np.nan,
+                 renta_mmusd=renta, renta_mill_h=renta_h, renta_pct_masa=renta_h / masa * 100,
                  productivo_pct_masa=(S + renta_h) / masa * 100, masa_mundial_mill_h=masa)
         for p, (yy, lo, hi, _) in NAC.items():
             val = (lo, hi)[k]; mp = mu.loc[yy].get(p, np.nan)

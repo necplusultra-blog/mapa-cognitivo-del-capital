@@ -25,7 +25,7 @@ menu: Mundo
 - [[archivo mundo_horas_paises_ampliado.csv]] Las 35 economías de TiM fuera de WIOD, por año, tal como entran en la central.
 - [[archivo narco_escenarios.csv]] Narco-capital (cocaína y sintéticos): escenarios bajo y alto del plustrabajo producido, de la renta de la prohibición y de su peso mundial y nacional.
 - [[archivo narco_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
-- [[archivo oro_ilegal_escenarios.csv]] Minería ilegal de oro en América del Sur: escenarios bajo y alto del plustrabajo producido, de la renta minera y de su peso mundial y nacional.
+- [[archivo oro_ilegal_escenarios.csv]] Minería ilegal de oro en América del Sur: escenarios bajo y alto del plustrabajo producido, de la renta de la tierra usurpada y de su peso mundial y nacional.
 - [[archivo oro_ilegal_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.
 - [[archivo oro_africa_escenarios.csv]] Minería de oro no declarada en África: escenarios bajo y alto del plustrabajo producido, de la renta y de su peso mundial; Ghana, en proporción de su PIB.
 - [[archivo oro_africa_parametros.csv]] Parámetros de esos escenarios, con su fuente o su carácter de supuesto.

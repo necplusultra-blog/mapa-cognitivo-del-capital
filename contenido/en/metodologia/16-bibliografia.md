@@ -91,11 +91,12 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Cobalt Institute (2025). *Cobalt Market Report 2024*. London: Cobalt Institute.
 - EMCDDA and Europol (2024). *EU Drug Market Analysis 2024: Key insights for policy and practice*. Luxembourg: Publications Office of the European Union.
 - Fitzgerald, N. D., Abukahok, N. and Palamar, J. J. (2025). When pink powders shift the drug landscape: tusi ("pink cocaine") and other colored powders. *International Journal of Drug Policy*, 146, 105044. https://doi.org/10.1016/j.drugpo.2025.105044
-- UN Group of Experts on the Democratic Republic of the Congo (2024). *Final report*. New York: United Nations Security Council, December.
+- UN Group of Experts on the Democratic Republic of the Congo (2024). *Midterm report* (S/2024/969, 27 December). New York: United Nations Security Council. https://digitallibrary.un.org/record/4071242
 - Mongabay (2024). For DRC's artisanal miners, promise of formalization has yielded little. *Mongabay*, October.
 - ILO (2024). *Profits and poverty: The economics of forced labour* (2nd ed.). Geneva: International Labour Organization.
 - ILO, Walk Free and IOM (2022). *Global Estimates of Modern Slavery: Forced Labour and Forced Marriage*. Geneva: ILO.
-- Reuters (2025). Major Rwandan coltan exporter bought smuggled Congolese minerals, UN report says. *Reuters*.
+- Reuters (2025a) [R. Levinson, D. Lewis and S. Rolley]. Major Rwandan coltan exporter bought smuggled Congolese minerals, UN report says. *Reuters*, 3 July. https://www.mining.com/web/major-rwandan-coltan-exporter-bought-smuggled-congolese-minerals-un-report-says
+- Reuters (2025b) [G. Paravicini and D. Lewis]. Inside the mine that feeds the tech world – and funds Congo's rebels. *Reuters*, 13 August. https://www.miningweekly.com/article/inside-the-mine-that-feeds-the-tech-world---and-funds-congos-rebels-2025-08-13
 - UNODC (2017). *Afghanistan Opium Survey 2016: Sustainable development in an opium production environment*. Kabul and Vienna: UNODC.
 - UNODC (2019). *Transnational Organized Crime in Southeast Asia: Evolution, Growth and Impact*. Bangkok: UNODC.
 - UNODC (2024a). *Myanmar Opium Survey 2024: Cultivation, Production, and Implications*. Bangkok: UNODC.
@@ -107,15 +108,17 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Whitney Economics (2024). *U.S. cannabis sales estimates, 2023* [estimate of the legal and unlicensed market]. Portland: Whitney Economics.
 - Agnew, D. J., Pearce, J., Pramod, G., Peatman, T., Watson, R., Beddington, J. R. and Pitcher, T. J. (2009). Estimating the worldwide extent of illegal fishing. *PLoS ONE*, 4(2), e4570. https://doi.org/10.1371/journal.pone.0004570
 - FAO (2024). *The State of World Fisheries and Aquaculture 2024: Blue Transformation in action*. Rome: FAO. https://doi.org/10.4060/cd0683en
-- FAO (2025). *Global forest products facts and figures 2024*. Rome: FAO.
+- FAO (2025). *Global forest products facts and figures 2024*. Rome: FAO. https://www.fao.org/newsroom/detail/global-forest-products-trade-and-production-show-signs-of-recovery-in-2024/en
 - FAOSTAT (2026). *Forestry Production and Trade* [industrial roundwood: production, export quantity and value by country, 2022–2024; bulk file 'Forestry_E_All_Data (Normalized)', April 2026 version]. Rome: FAO. https://www.fao.org/faostat/
 - BLS (2025). *Consumer Price Index for All Urban Consumers (CPI-U), U.S. city average, annual average*. Washington, D.C.: Bureau of Labor Statistics.
 - Kimberley Process (2025). *Central African Republic: Annual Rough Diamond Summary 2024*. kimberleyprocess.com.
-- May, C. (2017). *Transnational Crime and the Developing World*. Washington, D.C.: Global Financial Integrity.
+- May, C. [Channing] (2017). *Transnational Crime and the Developing World*. Washington, D.C.: Global Financial Integrity, March. https://www.gfintegrity.org/wp-content/uploads/2017/03/Transnational_Crime-final.pdf
 - ILO (2019). *Decent work in forestry* [policy guidance note, Decent Work in the Rural Economy series]. Geneva: International Labour Organization.
-- Smillie, I. (2005). *Background Paper on Micro Development Issues* [for the Diamond Development Initiative]. Ottawa: Partnership Africa Canada.
+- Smillie, I. (2005). *Background Paper on Micro Development Issues* [for the Diamond Development Initiative], August. Ottawa: Partnership Africa Canada. https://africaportal.org/wp-content/uploads/2023/05/Background_Paper_on_Micro_Development_Issues.pdf
 - Skrdlik, J. and Dunn, O. (2022, 18 November). Duplicity and destitution: How Sierra Leone's artisanal diamonds fail to benefit local communities. *OCCRP*. https://www.occrp.org/en/37-ccblog/ccblog/17046-duplicity-and-destitution-how-sierra-leones-artisanal-diamonds-fail-to-benefit-local-communities
-- Verité (n.d.). *Trafficking Risk in Sub-Saharan African Supply Chains: Diamonds*. Amherst (Mass.): Verité.
+- US Department of Labor and ICF (2023). *Forced Labor in Cobalt Mining in the Democratic Republic of the Congo: Final Report* [prepared by ICF Macro with Marakuja Kivu Research for the Bureau of International Labor Affairs]. Washington, D.C.: U.S. Department of Labor, 30 May. https://www.dol.gov/sites/dolgov/files/ILAB/DRC-FL-Cobalt-Report-508.pdf
+- Geenen, S., Stoop, N. and Verpoorten, M. (2021). How much do artisanal miners earn? An inquiry among Congolese gold miners. *Resources Policy*, 70, 101893. https://doi.org/10.1016/j.resourpol.2020.101893
+- Verité (n.d.). *Trafficking Risk in Sub-Saharan African Supply Chains: Diamonds*. Amherst (Mass.): Verité. https://verite.org/africa/explore-by-commodity/diamonds/
 - Bai, J. and Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. and Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
 - Liu, J., Wu, S. and Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.
@@ -124,5 +127,5 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - OECD (2026). *Inter-Country Input-Output (ICIO) Tables*, 2026 edition. Paris: OECD. https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html
 - OECD (2025). *Trade in Employment (TiM)*, 2025 edition. Paris: OECD. https://www.oecd.org/en/data/datasets/trade-in-employment.html
 - Timmer, M. P., Dietzenbacher, E., Los, B., Stehrer, R. and de Vries, G. J. (2015). An illustrated user guide to the World Input–Output Database: The case of global automotive production. *Review of International Economics*, 23(3), 575–605.
-- Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India.
-- Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India.
+- Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
+- Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
