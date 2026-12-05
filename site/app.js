@@ -523,9 +523,9 @@ function drawHM(H, Pz, meta) {
         const EN = LANG === 'en', anios = [...new Set(SS.map((r) => r.anio))];
         const g = (y, esc, k) => { const r = SS.find((x) => x.anio === y && x.escenario === esc); return r ? r[k] / 1000 : null; };
         const rows = anios.map((y) => ({ anio: y, tb: g(y, 'bajo', 'total_mill_h'), ta: g(y, 'alto', 'total_mill_h'),
-          fa: g(y, 'alto', 'forzado_legal_mill_h'), sa: g(y, 'alto', 'sexual_mill_h'), da: g(y, 'alto', 'drogas_mill_h') }));
-        const ser = EN ? [['ta', 'Total, high scenario'], ['tb', 'Total, low scenario'], ['fa', 'Forced labour in legal branches (high)'], ['sa', 'Forced sexual exploitation (high)'], ['da', 'Drugs (high)']]
-                       : [['ta', 'Total, escenario alto'], ['tb', 'Total, escenario bajo'], ['fa', 'Trabajo forzado en ramas legales (alto)'], ['sa', 'Explotación sexual forzada (alto)'], ['da', 'Drogas (alto)']];
+          fa: g(y, 'alto', 'forzado_legal_mill_h'), sa: g(y, 'alto', 'sexual_mill_h'), ma: g(y, 'alto', 'mineria_mill_h'), da: g(y, 'alto', 'drogas_mill_h') }));
+        const ser = EN ? [['ta', 'Total, high scenario'], ['tb', 'Total, low scenario'], ['fa', 'Forced labour in legal branches (high)'], ['sa', 'Forced sexual exploitation (high)'], ['ma', 'Illegal mining (high)'], ['da', 'Drugs (high)']]
+                       : [['ta', 'Total, escenario alto'], ['tb', 'Total, escenario bajo'], ['fa', 'Trabajo forzado en ramas legales (alto)'], ['sa', 'Explotación sexual forzada (alto)'], ['ma', 'Minería ilegal (alto)'], ['da', 'Drogas (alto)']];
         lineChart('c-crim-serie', rows, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.1f'), yfmt: d3.format(',.0f'), aria: EN ? 'Surplus labour of the criminal branch, 2016–2024' : 'Plustrabajo de la rama criminal, 2016–2024' });
         legend('l-crim-serie', ser.map(([, l]) => l));
         const p = (y, esc) => (SS.find((x) => x.anio === y && x.escenario === esc) || {}).pct_masa_mundial;
@@ -536,6 +536,9 @@ function drawHM(H, Pz, meta) {
           sc('cs-p0' + k, f2c(p(y0, esc)) + PCT); sc('cs-p1' + k, f2c(p(y1, esc)) + PCT);
           sc('cs-g' + k, f1c((t(y1, esc) / t(y0, esc) - 1) * 100) + PCT); });
         const m0 = (SS.find((x) => x.anio === y0) || {}).masa_mundial_mill_h, m1 = (SS.find((x) => x.anio === y1) || {}).masa_mundial_mill_h;
+        const ro = (y) => (SS.find((x) => x.anio === y && x.escenario === 'bajo') || {}).renta_oro_mmusd;
+        sc('cs-ro0', f1c(ro(y0))); sc('cs-ro1', f1c(ro(y1)));
+        sc('cs-po0', d3.format(',.0f')((SS.find((x) => x.anio === y0) || {}).precio_oro)); sc('cs-po1', d3.format(',.0f')((SS.find((x) => x.anio === y1) || {}).precio_oro));
         sc('cs-gm', (m1 >= m0 ? '+' : '') + f1c((m1 / m0 - 1) * 100) + PCT);
       }
     }

@@ -83,6 +83,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - IPE (2025). *Exportaciones de oro ilegal en el Perú* [estimación]. Lima: Instituto Peruano de Economía.
 - Srem, E. (2026). Ghana's Illegal Gold Mining Crisis: A National and Regional Security Threat. *Spotlight*. Washington, D.C.: Africa Center for Strategic Studies, 21 de julio.
 - Swissaid (2024) [M. Ummel e Y. Schulz]. *On the Trail of African Gold: Quantifying Production and Trade to Combat Illicit Flows*. Berna: Swissaid.
+- LBMA (2025). *LBMA Gold Price*: precios promedio anuales. Londres: London Bullion Market Association.
 - DEVIDA (2019–2025). *Monitoreo de la superficie cultivada con arbusto de hoja de coca en producción* [informes anuales]. Lima: Comisión Nacional para el Desarrollo y Vida sin Drogas.
 - OIT y Walk Free (2017). *Global Estimates of Modern Slavery: Forced Labour and Forced Marriage*. Ginebra: OIT.
 - UNODC (2017–2025). Informes anuales de monitoreo de cultivos ilícitos: *Monitoreo de territorios afectados por cultivos ilícitos* (Colombia, con SIMCI), *Monitoreo de cultivos de coca* (Bolivia), *Afghanistan Opium Survey* y *Myanmar Opium Survey*. Viena: UNODC.

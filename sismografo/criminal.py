@@ -211,6 +211,32 @@ AMAPOLA_HA = {  # Afganistán, Myanmar (UNODC); Myanmar 2016 sin encuesta: inter
     2021: (177000, 30200), 2022: (233000, 40100), 2023: (10800, 47100), 2024: (12800, 45200),
 }
 AMAPOLA_RESTO = 30000  # México y Laos, constantes (centro del supuesto de LINEAS)
+# Oro ilegal (5 dic.): índices de volumen como aproximación del trabajo, y precio para el valor y la renta.
+#   América del Sur: oro ilegal exportado por el Perú (IPE): 92 t en 2024, casi 20 % más que en 2023 y tres veces lo de
+#   una década antes; interpolación logarítmica 2014–2023.
+#   África: oro introducido de contrabando en los Emiratos Árabes Unidos (Swissaid, 2024): 234 t en 2020, 405 t en 2022,
+#   «más del doble» que en 2012; interpolación logarítmica 2012–2020 y lineal 2020–2022; 2023–2024 = 2022 (sin dato).
+ORO_PERU_T = {2014: 92 / 3, 2023: 92 / 1.19, 2024: 92}
+ORO_UAE_T = {2012: 405 / 2.2, 2020: 234, 2022: 405}
+PRECIO_ORO = {2016: 1251, 2017: 1257, 2018: 1269, 2019: 1393, 2020: 1770, 2021: 1799, 2022: 1800, 2023: 1941, 2024: 2386}  # USD/oz, promedio anual (LBMA)
+
+
+def _interp_log(d, y):
+    ks = sorted(d)
+    if y in d: return d[y]
+    if y < ks[0]: return d[ks[0]]
+    if y > ks[-1]: return d[ks[-1]]
+    a = max(k for k in ks if k < y); b = min(k for k in ks if k > y)
+    return d[a] * (d[b] / d[a]) ** ((y - a) / (b - a))
+
+
+def _idx_oro_latam(y): return _interp_log(ORO_PERU_T, y) / ORO_PERU_T[2024]
+
+
+def _idx_oro_africa(y):
+    if 2020 < y < 2022: v = ORO_UAE_T[2020] + (ORO_UAE_T[2022] - ORO_UAE_T[2020]) * (y - 2020) / 2
+    else: v = _interp_log(ORO_UAE_T, y)
+    return v / ORO_UAE_T[2022]
 
 
 def _victimas(y):
@@ -221,10 +247,21 @@ def _victimas(y):
     return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
 
 
-def serie(E, A):
+def serie(E, A, P=None, dir_datos=None, previos=None):
     """Serie 2016–2024 del plustrabajo producido por la rama criminal y el trabajo forzado (escenarios bajo y alto)."""
     if E is None or E.empty: return pd.DataFrame()
     c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
+    previos = previos or {}
+    from sismografo import narco as _n
+    mu = _mu(dir_datos) if dir_datos else None
+    def mub(y):  # μ̄ del año: PIB por hora ponderado por las horas productivas de la central
+        if mu is None or P is None or y not in mu.index: return None
+        g = P[(P.variante == CENTRAL) & (P.anio == y)].set_index('pais'); m = mu.loc[y].reindex(g.index); ok = m.notna()
+        return float((m[ok] * g.horas_mill[ok]).sum() / g.horas_mill[ok].sum()) if ok.any() else None
+    def mureg(y, paises):
+        if mu is None or y not in mu.index: return None
+        v = [mu.loc[y].get(p, np.nan) for p in paises]
+        return float(np.nanmedian(v)) if np.isfinite(v).any() else None
     L = {l['id']: l for l in LINEAS}
     coca_base = sum(COCA_HA[2023]); amap_base = sum(AMAPOLA_HA[2024]) + AMAPOLA_RESTO
     filas = []
@@ -232,7 +269,12 @@ def serie(E, A):
         X = E[E.escenario == esc].set_index('linea')
         S24 = X.plustrabajo_mill_h
         fijo_drogas = float(S24.reindex(['cannabis', 'meta_asia', 'captagon', 'extasis', 'nuevas']).fillna(0).sum())
-        fijo_mineria = float(S24.reindex(['oro', 'oro_africa', 'cobalto', 'coltan']).fillna(0).sum())
+        fijo_mineria = float(S24.reindex(['cobalto', 'coltan']).fillna(0).sum())
+        oro = {}
+        for clave, paises, idx in (('oro', _n.PAISES_ORO, _idx_oro_latam), ('oro_africa', _n.PAISES_ORO_AFR, _idx_oro_africa)):
+            D = previos.get(clave)
+            r = D[D.escenario == esc].iloc[0] if D is not None and not D.empty else None
+            oro[clave] = (r, paises, idx, float(S24.get(clave, 0)), mureg(ANIO, paises))
         for y in SERIE_ANIOS:
             if y not in c.index: continue
             e_y = float(c.e_horas[y]); e = e_y if k == 0 else max(e_y, E_ALTO)
@@ -245,10 +287,23 @@ def serie(E, A):
             S_coca = float(S24.get('narco', 0)) * sum(COCA_HA[y]) / coca_base
             S_opi = float(S24.get('opiaceos', 0)) * (sum(AMAPOLA_HA[y]) + AMAPOLA_RESTO) / amap_base
             drogas = S_coca + S_opi + fijo_drogas
-            total = drogas + fijo_mineria + S_sex + S_priv + S_est
+            S_oro, R_oro_usd, R_oro_h = {}, 0.0, 0.0
+            mb = mub(y)
+            for clave, (r, paises, idx, s24, mr24) in oro.items():
+                i = idx(y); S_oro[clave] = s24 * i
+                if r is not None and mb and mr24:
+                    V = float(r.valor_mmusd) * i * PRECIO_ORO[y] / PRECIO_ORO[ANIO]
+                    mr = mureg(y, paises) or mr24
+                    VP = float(r.valor_producido_mmusd) * i * mr / mr24
+                    R = max(V - VP, 0.0); R_oro_usd += R; R_oro_h += R * 1e9 / mb / 1e6
+            mineria = fijo_mineria + sum(S_oro.values())
+            total = drogas + mineria + S_sex + S_priv + S_est
             masa = float(c.plustrabajo_mmh[y]) * 1000
             filas.append(dict(anio=y, escenario=esc, e=e, drogas_mill_h=drogas, cocaina_mill_h=S_coca, opiaceos_mill_h=S_opi,
-                              mineria_mill_h=fijo_mineria, sexual_mill_h=S_sex, forzado_legal_mill_h=S_priv + S_est,
+                              mineria_mill_h=mineria, oro_latam_mill_h=S_oro.get('oro', 0.0), oro_africa_mill_h=S_oro.get('oro_africa', 0.0),
+                              renta_oro_mmusd=R_oro_usd, renta_oro_mill_h=R_oro_h, renta_oro_pct_masa=R_oro_h / masa * 100,
+                              precio_oro=PRECIO_ORO[y], indice_oro_latam=_idx_oro_latam(y), indice_oro_africa=_idx_oro_africa(y),
+                              sexual_mill_h=S_sex, forzado_legal_mill_h=S_priv + S_est,
                               total_mill_h=total, masa_mundial_mill_h=masa, pct_masa_mundial=total / masa * 100,
                               victimas_privado_mill=pr, victimas_sexual_mill=sx, victimas_estado_mill=st,
                               coca_ha=sum(COCA_HA[y]), amapola_ha=sum(AMAPOLA_HA[y]) + AMAPOLA_RESTO))

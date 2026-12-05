@@ -252,7 +252,7 @@ def calcular(dir_datos, dir_out, ligero=False):
         if not E_crim.empty:
             E_crim.to_csv(os.path.join(dir_out, 'criminal_escenarios.csv'), index=False)
             Pc.to_csv(os.path.join(dir_out, 'criminal_parametros.csv'), index=False)
-            S_crim = criminal.serie(E_crim, A)
+            S_crim = criminal.serie(E_crim, A, P, dir_datos, dict(oro=E_oro, oro_africa=E_afr))
             if not S_crim.empty: S_crim.to_csv(os.path.join(dir_out, 'criminal_serie.csv'), index=False)
             # Filas del cuadro de sensibilidad: la rama criminal y el trabajo forzado, a la vista (no entran en la central)
             c2 = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio'); y2 = int(c2.index.max())
