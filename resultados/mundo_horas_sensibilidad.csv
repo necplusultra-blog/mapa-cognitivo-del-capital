@@ -1,27 +1,28 @@
 anio,caso,plustrabajo_mmh,obreros_mill,diferencia_pct,nota
-2014,Estimación central (bruta),1682.052515013353,1180.4954213150077,0.0,
-2014,Neta de depreciación,1510.1076366357547,1180.4954213150077,-10.222325215347583,pv − consumo de capital fijo de las ramas de mercado
-2014,Educación y salud públicas incluidas,1809.2927017957836,1327.0854823617806,7.564578730255667,contraste: cuenta como productivo el trabajo pagado con impuestos
-2014,Educación y salud enteras fuera,1610.386788100149,1089.8771419683765,-4.260611739142705,contraste: excluye también las escuelas y clínicas capitalistas
-2014,China: 44 h semanales,1660.6976501462764,1180.4954213150077,-1.2695718282557333,jornada supuesta (central: 46 h × 50 semanas)
-2014,China: 49 h semanales,1714.0848123139679,1180.4954213150077,1.9043577423836,jornada supuesta (central: 46 h × 50 semanas)
-2014,India: nivel de asalariados de la OIT,1354.531043652389,999.0437334268939,-19.471536615987517,"asalariados productivos de India × 0.29 (asalariados OIT / WIOD en 2014). Contraste: excluye a los jornaleros eventuales, que según el criterio adoptado son productivos"
-2014,India y China: agricultura fuera,1509.0273350252041,1080.3536536999513,-10.286550416458029,"Contraste: excluye la agricultura de ambos países, que según el criterio adoptado es productiva cuando su salario es capital"
-2014,China: método anterior (participación general),1722.1359568119576,1209.5760162739962,2.3830077504022773,participación de asalariados de toda la economía aplicada también a la agricultura
-2025,Estimación central (bruta),1817.0679218755856,1315.2076306453566,0.0,
-2025,Neta de depreciación,1596.0964983481938,1315.2076306453566,-12.160878570752832,pv − consumo de capital fijo de las ramas de mercado
-2025,Educación y salud públicas incluidas,1956.1632416727748,1477.7605136487946,7.65493232931076,contraste: cuenta como productivo el trabajo pagado con impuestos
-2025,Educación y salud enteras fuera,1736.064890095927,1209.2575983660583,-4.457897847651548,contraste: excluye también las escuelas y clínicas capitalistas
-2025,China: 44 h semanales,1795.5139413044799,1315.2076306453566,-1.1861956458324108,jornada supuesta (central: 46 h × 50 semanas)
-2025,China: 49 h semanales,1849.398892732244,1315.2076306453566,1.7792934687486106,jornada supuesta (central: 46 h × 50 semanas)
-2025,India: nivel de asalariados de la OIT,1477.1705235763468,1112.946521590352,-18.70581689364673,"asalariados productivos de India × 0.29 (asalariados OIT / WIOD en 2014). Contraste: excluye a los jornaleros eventuales, que según el criterio adoptado son productivos"
-2025,India y China: agricultura fuera,1637.687568340563,1203.5813062154662,-9.871967435860373,"Contraste: excluye la agricultura de ambos países, que según el criterio adoptado es productiva cuando su salario es capital"
-2025,India: e por rama con TiM desde 2020,1834.50492327545,1315.2076306453566,0.9596229832655734,variación de e por rama de TiM 2020–2022 (ingreso de los cuentapropistas imputado con el salario medio de los asalariados de cada sección); e de India × 1.16
-2025,China: método anterior (participación general),1857.5251072114738,1344.236238326821,2.2265092487092186,participación de asalariados de toda la economía aplicada también a la agricultura
-2025,Plataformas de transporte y reparto: escenario bajo,1820.6919966419407,1325.2676306453566,0.1994463015237402,"10.1 millones de ETC, e de plataforma 0.18; Brasil, China, India, EE.UU. y UE"
-2025,Plataformas de transporte y reparto: escenario alto,1835.9286620330658,1342.8976306453567,1.037976617737667,"27.7 millones de ETC, e de plataforma 0.40; Brasil, China, India, EE.UU. y UE"
-2025,Con la rama criminal y el trabajo forzado: escenario bajo,1849.8867542254256,1315.2076306453566,1.8061422996210466,"plustrabajo producido por las drogas, la minería ilegal, la explotación sexual forzada y el trabajo forzado en ramas legales (inicio §10d); proporción medida sobre la masa de 2024; no entra en la central por solapamientos"
-2025,Con la rama criminal y el trabajo forzado: escenario alto,1884.6084351147572,1315.2076306453566,3.71700542539191,"plustrabajo producido por las drogas, la minería ilegal, la explotación sexual forzada y el trabajo forzado en ramas legales (inicio §10d); proporción medida sobre la masa de 2024; no entra en la central por solapamientos"
-2025,"Con la rama criminal, el trabajo forzado y la renta tratada como producida: escenario alto",1905.8266601785815,1315.2076306453566,4.8847231979847425,variante no central: la renta de la prohibición y la renta minera como si fueran producidas
-2025,Sólo los 42 países de WIOD (sin las 35 economías de TiM),1470.9821280425576,1076.7098443553239,-19.046387296067437,masa neta 2018–2025: +0.4 % (central: +2.3 %)
-2025,Neta con la regla anterior de depreciación (sobre todo el VA de mercado),1561.3963407356657,1315.2076306453566,-14.070557190620292,atribuye al capital también el desgaste de los medios de los cuentapropistas; neta central 1596; masa neta 2018–2025: +1.9 % (central: +2.3 %)
+2014,Estimación central (bruta),1795.9562724400976,1247.1272763467107,0.0,
+2014,Neta de depreciación,1617.279012923019,1247.1272763467107,-9.948864694479253,pv − consumo de capital fijo de las ramas de mercado
+2014,Educación y salud públicas incluidas,1937.696428924832,1404.9705912415575,7.892183048096024,contraste: cuenta como productivo el trabajo pagado con impuestos
+2014,Educación y salud enteras fuera,1716.2751440503714,1149.758491174402,-4.436696461516099,contraste: excluye también las escuelas y clínicas capitalistas
+2014,China: 44 h semanales,1774.556107347912,1247.1272763467107,-1.1915749520510222,jornada supuesta (central: 46 h × 50 semanas)
+2014,China: 49 h semanales,1828.0565200783756,1247.1272763467107,1.7873624280765332,jornada supuesta (central: 46 h × 50 semanas)
+2014,India: nivel de asalariados de la OIT,1468.4348010791334,1065.6755884585968,-18.236606112685195,"asalariados productivos de India × 0.29 (asalariados OIT / WIOD en 2014). Contraste: excluye a los jornaleros eventuales, que según el criterio adoptado son productivos"
+2014,India y China: agricultura fuera,1622.9174637630244,1146.9855087316544,-9.63491212633879,"Contraste: excluye la agricultura de ambos países, que según el criterio adoptado es productiva cuando su salario es capital"
+2014,China: método anterior (participación general),1836.1247435258417,1276.2908327865314,2.2366062972774214,participación de asalariados de toda la economía aplicada también a la agricultura
+2025,Estimación central (bruta),1968.6733865590218,1403.860249129332,0.0,
+2025,Neta de depreciación,1737.0116442175208,1403.860249129332,-11.767403568471801,pv − consumo de capital fijo de las ramas de mercado
+2025,Educación y salud públicas incluidas,2127.614157197183,1581.5453050530073,8.073496178864325,contraste: cuenta como productivo el trabajo pagado con impuestos
+2025,Educación y salud enteras fuera,1877.1548311945912,1289.4252197818837,-4.648742447033971,contraste: excluye también las escuelas y clínicas capitalistas
+2025,China: 44 h semanales,1947.0688072802777,1403.860249129332,-1.0974181611966505,jornada supuesta (central: 46 h × 50 semanas)
+2025,China: 49 h semanales,2001.0802554771376,1403.860249129332,1.6461272417949813,jornada supuesta (central: 46 h × 50 semanas)
+2025,India: nivel de asalariados de la OIT,1628.7759882597827,1201.5991400743274,-17.26530163001463,"asalariados productivos de India × 0.29 (asalariados OIT / WIOD en 2014). Contraste: excluye a los jornaleros eventuales, que según el criterio adoptado son productivos"
+2025,India y China: agricultura fuera,1789.2778102730144,1292.2339246994416,-9.112510867004032,"Contraste: excluye la agricultura de ambos países, que según el criterio adoptado es productiva cuando su salario es capital"
+2025,India: e por rama con TiM desde 2020,1986.1103879588861,1403.860249129332,0.8857234277109827,variación de e por rama de TiM 2020–2022 (ingreso de los cuentapropistas imputado con el salario medio de los asalariados de cada sección); e de India × 1.16
+2025,China: método anterior (participación general),2009.2255465231892,1432.9795291595917,2.0598724115962863,participación de asalariados de toda la economía aplicada también a la agricultura
+2025,Plataformas de transporte y reparto: escenario bajo,1972.2974613253768,1413.920249129332,0.18408715184033342,"10.1 millones de ETC, e de plataforma 0.18; Brasil, China, India, EE.UU. y UE"
+2025,Plataformas de transporte y reparto: escenario alto,1987.534126716502,1431.550249129332,0.9580431312908828,"27.7 millones de ETC, e de plataforma 0.40; Brasil, China, India, EE.UU. y UE"
+2025,Con la rama criminal y el trabajo forzado: escenario bajo,2003.872990927478,1403.860249129332,1.787985991418342,"plustrabajo producido por las drogas, la minería, la tala y la pesca ilegales, la explotación sexual forzada y el trabajo forzado en ramas legales (inicio §10d); proporción medida sobre la masa de 2024; no entra en la central por solapamientos"
+2025,Con la rama criminal y el trabajo forzado: escenario alto,2048.1529550346454,1403.860249129332,4.037214553631125,"plustrabajo producido por las drogas, la minería, la tala y la pesca ilegales, la explotación sexual forzada y el trabajo forzado en ramas legales (inicio §10d); proporción medida sobre la masa de 2024; no entra en la central por solapamientos"
+2025,"Con la rama criminal, el trabajo forzado y la renta tratada como producida: escenario alto",2076.9992685714046,1403.860249129332,5.502481150604765,variante no central: la renta de la prohibición y la renta minera como si fueran producidas
+2025,Sólo los 42 países de WIOD (sin las 35 economías de TiM),1470.9821280425576,1076.7098443553239,-25.28053977436867,masa neta 2018–2025: +0.4 % (central: +3.3 %)
+2025,Sin las 58 economías de medición agregada (sólo las 77 medidas por ramas),1817.0679218755856,1315.2076306453566,-7.700894710037309,masa neta 2018–2025: +2.3 % (central: +3.3 %)
+2025,Neta con la regla anterior de depreciación (sobre todo el VA de mercado),1702.2249981101593,1403.860249129332,-13.534413085889208,atribuye al capital también el desgaste de los medios de los cuentapropistas; neta central 1737; masa neta 2018–2025: +3.0 % (central: +3.3 %)

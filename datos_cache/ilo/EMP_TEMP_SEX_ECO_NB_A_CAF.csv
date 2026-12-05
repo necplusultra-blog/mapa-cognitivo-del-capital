@@ -1,0 +1,4 @@
+﻿"ref_area","source","indicator","sex","classif1","time","obs_value","obs_status","note_classif","note_indicator","note_source"
+"CAF","AA:969","EMP_TEMP_SEX_ECO_NB","SEX_T","ECO_SECTOR_TOTAL","2003",1162.024,,,,"T2:79"
+"CAF","AA:969","EMP_TEMP_SEX_ECO_NB","SEX_M","ECO_SECTOR_TOTAL","2003",618.355,,,,"T2:79"
+"CAF","AA:969","EMP_TEMP_SEX_ECO_NB","SEX_F","ECO_SECTOR_TOTAL","2003",543.669,,,,"T2:79"
