@@ -67,6 +67,11 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - SIPRI. *Military Expenditure Database* and *Arms Transfers Database*, via World Bank, *World Development Indicators* (MS.MIL.XPND.CD, MS.MIL.XPND.GD.ZS, MS.MIL.XPRT.KD, MS.MIL.MPRT.KD).
 - UCDP, Uppsala Conflict Data Program. Battle-related deaths, via World Bank (VC.BTL.DETH); Uppsala University (2026), 'UCDP: record number of conflicts between states', press release, 9 June 2026.
 
+- Högbladh, S. (2026). *UCDP GED Codebook version 26.1*. Uppsala: Department of Peace and Conflict Research, Uppsala University.
+- SIPRI. *SIPRI Arms Industry Database*: The SIPRI Top 100 arms-producing and military services companies, 2002–2024 (Excel, accessed 5 December 2026).
+- SIPRI. *SIPRI Arms Transfers Database*: transfer register of major conventional arms with deliveries in 2000–2025 (generated 5 December 2026).
+- Sundberg, R. and Melander, E. (2013). Introducing the UCDP Georeferenced Event Dataset. *Journal of Peace Research*, 50(4), 523–532.
+
 **The planetary mine and the gold and cocaine routes (Globe tab)**
 
 - Arboleda, M. (2020). *Planetary Mine: Territories of Extraction under Late Capitalism*. London: Verso.

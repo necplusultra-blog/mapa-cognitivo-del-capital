@@ -24,6 +24,14 @@ Fuentes: SIPRI, Military Expenditure Database, y UCDP, vía Banco Mundial (indic
 Fuentes: SIPRI, Arms Transfers Database, valores indicadores de tendencia (TIV), vía Banco Mundial (MS.MIL.XPRT.KD). Los TIV miden el volumen de transferencias de armas convencionales mayores, no su precio de venta.
 {: .fuente }
 
+La industria de armas está tan concentrada como la exportación. Las cien mayores empresas vendieron en {{.gu-top-anio}} armas y servicios militares por {{.gu-top-total}} mil millones de dólares; las de Estados Unidos, {{.gu-top-usa}} mil millones. En 2025, la violencia organizada mató a {{.gu-ged-total}} personas según UCDP: {{.gu-ged-1}} en conflictos con participación de un Estado, {{.gu-ged-2}} en conflictos entre grupos armados no estatales y {{.gu-ged-3}} en violencia unilateral contra civiles. El globo sitúa cada una de esas muertes en su lugar, junto a las transferencias de armas entre países.
+{: .llano }
+
+[[tabla t-armas-empresas: Empresa | País | Ingresos por armas (millones de USD) | Parte de sus ingresos totales]]
+
+Fuentes: SIPRI, Arms Industry Database, Top 100 de 2002 a 2024 (millones de dólares corrientes); UCDP Georeferenced Event Dataset 26.1 (Sundberg y Melander, 2013; Högbladh, 2026).
+{: .fuente }
+
 :::como ¿Cómo se calcula?
 **Gasto militar.** Suma del gasto militar de todos los países con dato en dólares corrientes (SIPRI); el último año se omite si cubre mucho menos gasto que el anterior. SIPRI publica para 2025 un total de 2.887 mil millones de dólares, algo mayor porque estima los países que faltan.
 

@@ -35,7 +35,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
 
-  var D, META = {}, FEAT = [], G, IDX = {};
+  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false;
   var S = { anio: null, columnas: 'obreros', color: 'e', flujos: 'icio', criminal: false, guerra: false, sel: null, linea: null, girar: true, hover: null, paso: null };
   var maxHex = 0, escalaHex = 1, reproduciendo = null, VISTA = { lat: 22, lng: 78, altitude: window.innerWidth <= 900 ? 3.3 : 2.6 };
 
@@ -162,6 +162,17 @@
       });
       if (S.sel) A = A.filter(function (a) { return a.de === S.sel || a.a === S.sel; });
       A = A.slice(0, S.sel ? 60 : 180);
+    } else if (m === 'armas') {
+      if (!datosGuerra() || !GG.armas) return [];
+      var y1 = Math.min(S.anio, 2025), y0 = y1 - 4, acc = {};
+      GG.armas.forEach(function (f) { if (f[2] >= y0 && f[2] <= y1) { var k = f[0] + '>' + f[1]; acc[k] = (acc[k] || 0) + f[3]; } });
+      Object.keys(acc).forEach(function (k) {
+        var p = k.split('>'), P = D.paises[p[0]], Q = D.paises[p[1]]; if (!P || !Q || !P.centro || !Q.centro) return;
+        A.push({ modo: 'armas', startLat: P.centro[0], startLng: P.centro[1], endLat: Q.centro[0], endLng: Q.centro[1], v: acc[k], de: p[0], a: p[1], y0: y0, y1: y1 });
+      });
+      A.sort(function (a, b) { return b.v - a.v; });
+      if (S.sel) A = A.filter(function (a) { return a.de === S.sel || a.a === S.sel; });
+      A = A.slice(0, S.sel ? 50 : 130);
     } else if ((m === 'cocaina' || m === 'oro') && D.rutas) {
       (D.rutas[m] || []).forEach(function (r) {
         var v = r.toneladas || (r.volumen === 'alto' ? 30 : r.volumen === 'documentado' ? 15 : 6);
@@ -174,6 +185,7 @@
   }
   function colorArco(d) {
     if (d.modo === 'ia') return ['rgba(180, 156, 240, .15)', 'rgba(180, 156, 240, .95)'];
+    if (d.modo === 'armas') return ['rgba(255, 138, 61, .25)', 'rgba(255, 138, 61, 1)'];
     if (d.modo === 'mineria') { var c = d3.color(CMIN[d.grupo] || C.ocre); var c0 = c.copy({ opacity: 0.25 }), c1 = c.copy({ opacity: 0.95 }); return [c0.formatRgb(), c1.formatRgb()]; }
     if (d.modo === 'cocaina') return ['rgba(242, 239, 230, .35)', 'rgba(242, 239, 230, .95)'];
     if (d.modo === 'oro') return ['rgba(232, 184, 74, .4)', 'rgba(232, 184, 74, 1)'];
@@ -182,6 +194,7 @@
   function etiquetaArco(d) {
     var h;
     if (d.modo === 'icio') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + '<br><span class="n">' + fmt(d.v, 2) + ' ' + T('panel.mil_millones_h') + '</span>';
+    else if (d.modo === 'armas') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + '<br><span class="n">' + fmt(d.v, 0) + ' ' + T('armas.tiv') + ' · ' + d.y0 + '–' + d.y1 + '</span>';
     else if (d.modo === 'mineria') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + ' · ' + esc(T('mina.grupo_' + d.grupo)) + '<br><span class="n">' + fmt(d.v, 2) + ' ' + T('panel.mil_millones_usd') + ' · ' + fmt(d.h, 0) + ' M h</span>';
     else if (d.modo === 'ia') h = esc(nom(d.de)) + ' → ' + esc(d.a) + '<br><span class="n">' + fmt(d.v, 2) + ' ' + T('panel.mil_millones_usd') + (d.h != null ? ' · ' + fmt(d.h, 2) + ' ' + T('panel.mil_millones_h') : '') + '</span>';
     else { var r = d.r; h = esc(LANG === 'es' ? r.de_es : r.de_en) + ' → ' + esc(LANG === 'es' ? r.a_es : r.a_en) + '<br><span class="n">' + (r.toneladas ? fmt(r.toneladas, 1) + ' t' : esc(T('rutas.volumen_' + r.volumen))) + '</span><br><span class="k">' + esc(r.fuente) + '</span>'; }
@@ -199,7 +212,37 @@
     });
     return R;
   }
+  // site/data/guerra_globo.json (sismografo/armas.py): UCDP GED, registro de SIPRI y Top 100; se carga al pedirlo
+  function datosGuerra() {
+    if (GG || cargandoGG) return GG;
+    cargandoGG = true;
+    fetch(BASE + 'data/guerra_globo.json').then(function (r) { return r.json(); }).then(function (j) { GG = j; actualizarCapas(); }).catch(function () { GG = {}; });
+    return null;
+  }
+  function anioGG(clave, anio) {
+    if (!GG || !GG[clave]) return null;
+    var a = Object.keys(GG[clave]).map(Number).filter(function (y) { return y <= anio; });
+    return a.length ? Math.max.apply(null, a) : null;
+  }
+  // violencia organizada (UCDP GED): una espiga por celda de 0,5°, altura según las muertes, color según el tipo
+  var CTIPO = { 1: '#ff8a3d', 2: '#f2c14e', 3: '#ff4d5e' };
+  function puntosGuerra() {
+    if (!S.guerra || !datosGuerra()) return [];
+    var y = anioGG('celdas', S.anio); if (y == null) return [];
+    return GG.celdas[String(y)].map(function (c) { return { lat: c[0], lng: c[1], tipo: c[2], v: c[3] }; });
+  }
   function marcadoresGuerra() {
+    // industria de armas: un cuadrado por país sede, según los ingresos por armas de sus empresas en el Top 100 de SIPRI
+    if (!S.guerra || !datosGuerra() || !GG.industria_paises) return [];
+    var y = anioGG('industria_paises', S.anio); if (y == null) return [];
+    var X = GG.industria_paises[String(y)], mx = d3.max(Object.keys(X), function (k) { return X[k]; }) || 1, R = [];
+    Object.keys(X).forEach(function (iso) {
+      var P = D.paises[iso]; if (!P || !P.centro) return;
+      R.push({ lat: P.centro[0], lng: P.centro[1], tipo: 'industria', iso: iso, px: 7 + 34 * Math.sqrt(X[iso] / mx), v: X[iso] });
+    });
+    return R;
+  }
+  function marcadoresGuerraViejo() {
     if (!S.guerra) return [];
     var j = i(S.anio), R = [], mx = 0;
     Object.keys(D.paises).forEach(function (iso) { var v = serieCercana(D.paises[iso].muertes, j); if (v && v > mx) mx = v; });
@@ -240,6 +283,7 @@
      .polygonAltitude(function (f) { return f.properties.iso === S.sel ? 0.012 : f.properties.iso === S.hover ? 0.009 : 0.004; })
      .polygonStrokeColor(function (f) { return f.properties.iso === S.sel ? C.ocre : 'rgba(232, 228, 216, .16)'; });
     G.arcsData(arcos());
+    G.pointsData(puntosGuerra());
     G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion()));
     setTimeout(leyenda, 60);
     if (todo !== false) { panel(); chispa(); }
@@ -266,6 +310,9 @@
       .arcLabel(etiquetaArco)
       .htmlElement(function (d) {
         var e = document.createElement('div');
+        if (d.tipo === 'industria') {
+          e.className = 'marca-industria'; e.style.width = e.style.height = d.px.toFixed(0) + 'px'; return e;
+        }
         if (d.tipo === 'guerra') {
           e.className = 'marca-guerra'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
           e.title = nom(d.iso) + ': ' + fmt(d.v, 0); return e;
@@ -288,6 +335,9 @@
         return e;
       })
       .htmlAltitude(0.02).htmlTransitionDuration(0)
+      .pointLat('lat').pointLng('lng').pointRadius(0.22).pointsMerge(true).pointsTransitionDuration(0)
+      .pointAltitude(function (d) { return 0.006 + 0.22 * Math.sqrt(d.v / 20000); })
+      .pointColor(function (d) { return CTIPO[d.tipo] || C.guerra; })
       .htmlElementVisibilityModifier(function (e, v) { e.style.opacity = v ? 1 : 0; });
     var mat = G.globeMaterial(); mat.color.set('#0d1219'); if (mat.emissive) mat.emissive.set('#06090d'); if ('shininess' in mat) mat.shininess = 4;
     var ctl = G.controls(); ctl.autoRotate = true; ctl.autoRotateSpeed = 0.32; ctl.enableDamping = true; ctl.minDistance = 130; ctl.maxDistance = 650;
@@ -355,7 +405,7 @@
       if (hm != null) h += fila(T('panel.horas_min'), fmt(hm, 0) + ' M h');
     }
     if (S.guerra || S.color === 'gasto') {
-      var g = serieCercana(P.gasto_pct, j), m = serieCercana(P.muertes, j);
+      var g = serieCercana(P.gasto_pct, j), yg = GG ? anioGG('muertes_paises', S.anio) : null, m = yg != null ? (GG.muertes_paises[String(yg)] || {})[iso] : null;
       if (g != null) h += fila(T('panel.gasto'), fmt(g, 1) + ' %');
       if (m != null) h += fila(T('panel.muertes'), fmt(m, 0));
     }
@@ -393,7 +443,7 @@
     var h = '<button class="plegar" id="plegar" aria-expanded="false">' + esc(LANG === 'es' ? 'Capas' : 'Layers') + '</button><fieldset>';
     h += selector('columnas', ['obreros', 'plus', 'plus_neto']);
     h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'ninguno']);
-    h += selector('flujos', ['icio', 'mineria', 'ia', 'cocaina', 'oro', 'ninguno']);
+    h += selector('flujos', ['icio', 'mineria', 'ia', 'armas', 'cocaina', 'oro', 'ninguno']);
     h += '<label class="chk"><input type="checkbox" id="chk-crimen"' + (S.criminal ? ' checked' : '') + '> <i class="marca-crimen"></i><span>' + esc(T('mandos.criminal')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-guerra"' + (S.guerra ? ' checked' : '') + '> <i class="marca-guerra-mini"></i><span>' + esc(T('mandos.guerra')) + '</span></label>';
     h += '<button class="btn-recorrer" id="btn-recorrer">' + esc(T('mandos.recorrer')) + '</button>';
@@ -547,27 +597,34 @@
   }
   function seccionGuerra() {
     var G2 = D.guerra || {}, h = '<h3>' + esc(T('guerra.titulo')) + '</h3><p class="muted">' + T('guerra.parrafo') + '</p>';
-    var j = i(S.anio), L = [];
-    Object.keys(D.paises).forEach(function (iso) { var v = serieCercana(D.paises[iso].muertes, j); if (v >= 25) L.push([iso, v]); });
-    L.sort(function (a, b) { return b[1] - a[1]; });
     var mw = (G2.mundo || []).filter(function (r) { return r.anio <= S.anio; }).pop();
     if (mw) h += '<div class="cifras">' + cifra(fmt(mw.gasto_militar_mmusd, 0), T('panel.mil_millones_usd'), T('guerra.gasto_mundial', { anio: mw.anio })) +
       cifra(fmt(mw.gasto_pct_masa_bruta, 1), '%', T('guerra.gasto_horas', { horas: fmt(mw.gasto_militar_mill_h / 1e3, 0) })) + '</div>';
-    h += '<p class="fuente">' + esc(T('guerra.conflictos', { n: L.length })) + '</p><ol class="ranking">';
-    var mx = L.length ? L[0][1] : 1;
-    L.slice(0, 10).forEach(function (x, k) {
-      h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + '</span><span class="val">' + fmt(x[1], 0) + '</span>' +
-        '<span class="barra-r"><span style="width:' + (x[1] / mx * 100).toFixed(1) + '%;background:' + C.guerra + '"></span></span></li>';
-    });
-    h += '</ol>';
-    var Q = G2.quinquenio || {};
-    if (Q.exportadores) {
-      h += '<p class="fuente">' + esc(T('guerra.exportadores', { desde: Q.desde, hasta: Q.hasta })) + '</p><ol class="ranking">';
-      Q.exportadores.slice(0, 8).forEach(function (x, k) {
-        h += '<li data-iso="' + x.pais + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x.pais)) + '</span><span class="val">' + fmt(x.pct, 1) + ' %</span>' +
-          '<span class="barra-r"><span style="width:' + (x.pct / Q.exportadores[0].pct * 100).toFixed(1) + '%;background:' + C.guerra + '"></span></span></li>';
+    if (!datosGuerra()) return h + '<p class="fuente">…</p>';
+    var yc = anioGG('muertes_tipo', S.anio);
+    if (yc != null) {
+      var mt = GG.muertes_tipo[String(yc)] || {};
+      h += '<p class="fuente">' + esc(T('guerra.violencia', { anio: yc })) + '</p><div class="leyenda-grupos">' + [1, 2, 3].map(function (t) {
+        return '<span><i style="background:' + CTIPO[t] + '"></i>' + esc(T('guerra.tipo_' + t)) + ' · ' + fmt(mt[String(t)] || 0, 0) + '</span>'; }).join('') + '</div>';
+      var L = (GG.conflictos[String(yc)] || []).slice(0, 10), mx = L.length ? L[0][3] : 1;
+      h += '<ol class="ranking">';
+      L.forEach(function (c, k) {
+        h += '<li data-iso="' + c[1] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(c[0]) + '</span><span class="val">' + fmt(c[3], 0) + '</span>' +
+          '<span class="barra-r"><span style="width:' + (c[3] / mx * 100).toFixed(1) + '%;background:' + CTIPO[c[2]] + '"></span></span></li>';
       });
       h += '</ol>';
+    }
+    var yi = anioGG('industria_paises', S.anio);
+    if (yi != null && GG.empresas) {
+      var X = GG.industria_paises[String(yi)], tot = GG.industria_total[String(yi)];
+      var Lp = Object.keys(X).sort(function (a, b) { return X[b] - X[a]; }).slice(0, 8), mxp = X[Lp[0]];
+      h += '<p class="fuente">' + esc(T('guerra.industria', { anio: yi, total: fmt(tot / 1e3, 0) })) + '</p><ol class="ranking">';
+      Lp.forEach(function (p, k) {
+        h += '<li' + (D.paises[p] ? ' data-iso="' + p + '"' : '') + '><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(D.paises[p] ? nom(p) : p) + '</span><span class="val">' + fmt(X[p] / 1e3, 1) + '</span>' +
+          '<span class="barra-r"><span style="width:' + (X[p] / mxp * 100).toFixed(1) + '%;background:#c9ced6"></span></span></li>';
+      });
+      h += '</ol>';
+      if (yi === GG.empresas.anio) h += '<p class="fuente">' + esc(T('guerra.empresas', { anio: yi })) + ': ' + GG.empresas.lista.slice(0, 8).map(function (e) { return esc(e[0]) + ' (' + fmt(e[2] / 1e3, 1) + ')'; }).join(', ') + '.</p>';
     }
     h += '<p class="fuente">' + T('guerra.nota') + '</p>';
     return h;
@@ -635,7 +692,7 @@
       h += '<div class="simbolo"><i class="arc arc-' + S.flujos + '"></i><span>' + esc(T('panel.leyenda_' + S.flujos)) + '</span></div>';
     }
     if (S.flujos === 'mineria') h += '<div class="simbolo"><i class="min"></i><span>' + esc(T('panel.leyenda_mina')) + '</span></div>';
-    if (S.guerra) h += '<div class="simbolo"><i class="gue"></i><span>' + esc(T('panel.leyenda_guerra')) + '</span></div>';
+    if (S.guerra) h += '<div class="simbolo"><i class="gue-esp"></i><span>' + esc(T('panel.leyenda_guerra')) + '</span></div><div class="simbolo"><i class="ind"></i><span>' + esc(T('panel.leyenda_industria')) + '</span></div>';
     if (S.criminal) h += '<div class="simbolo"><i class="ani"></i><span>' + esc(T('panel.leyenda_criminal')) + '</span></div>';
     el.innerHTML = h;
   }
@@ -652,7 +709,7 @@
     ia:          { vista: { lat: 35, lng: -60, altitude: 2.5 }, columnas: 'obreros', color: 'ninguno', flujos: 'ia', criminal: false, guerra: false },
     cocaina:     { vista: { lat: 10, lng: -45, altitude: 2.3 }, columnas: 'obreros', color: 'ninguno', flujos: 'cocaina', criminal: true, guerra: false },
     oro:         { vista: { lat: 12, lng: 25, altitude: 2.2 }, columnas: 'obreros', color: 'ninguno', flujos: 'oro', criminal: true, guerra: false },
-    guerra:      { vista: { lat: 35, lng: 35, altitude: 2.0 }, columnas: 'obreros', color: 'gasto', flujos: 'ninguno', criminal: false, guerra: true },
+    guerra:      { vista: { lat: 30, lng: 30, altitude: 2.3 }, columnas: 'obreros', color: 'gasto', flujos: 'armas', criminal: false, guerra: true },
     tiempo:      { vista: { lat: 22, lng: 78, altitude: 2.6 }, columnas: 'plus', color: 'e', flujos: 'icio', criminal: false, guerra: false, reproducir: true }
   };
   function pasos() {

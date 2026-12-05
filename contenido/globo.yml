@@ -25,6 +25,7 @@ mandos:
   flujos_icio: Transferencias de valor entre países (ICIO)
   flujos_mineria: La mina planetaria (minería y metales)
   flujos_ia: Apropiación por las corporaciones de la IA
+  flujos_armas: Transferencias de armas (SIPRI)
   flujos_cocaina: Rutas de la cocaína
   flujos_oro: Rutas del oro ilegal
   flujos_ninguno: Sin flujos
@@ -72,10 +73,12 @@ panel:
   leyenda_ia: 'arco: ganancia de una corporación de la IA que se origina en las ventas a ese país, hacia su sede'
   leyenda_cocaina: 'arco: tramo de una ruta de la cocaína; grosor según el volumen que indica la fuente'
   leyenda_oro: 'arco: tramo de una ruta del oro ilegal o no declarado; grosor según las toneladas documentadas o el volumen que indica la fuente'
-  leyenda_guerra: 'rombo: país con al menos 25 muertes en combate en el año (UCDP); tamaño según las muertes'
+  leyenda_guerra: 'espiga: muertes por violencia organizada en una celda de 0,5° (UCDP GED); naranja, conflicto con participación estatal; amarillo, conflicto no estatal; rojo, violencia unilateral contra civiles'
   renta: renta de los recursos naturales (% del PIB)
   horas_min: horas trabajadas en la minería
   leyenda_mina: 'cuadrado: zona de extracción, según las horas trabajadas en la minería; arco: exportaciones mineras o de metales básicos, con el color de su grupo'
+  leyenda_industria: 'cuadrado gris: país sede de empresas del Top 100 de SIPRI, según sus ingresos por armas'
+  leyenda_armas: 'arco: armas convencionales mayores entregadas por el país proveedor al receptor en los cinco años hasta el seleccionado (TIV de SIPRI)'
 criminal:
   titulo: Rama criminal (2024, escenario bajo – alto)
   parrafo: Las líneas de la rama criminal no entran en la estimación central. Los anillos señalan los países productores que declaran las fuentes de cada línea; el trabajo forzado y la explotación sexual comercial forzada no tienen ubicación en las fuentes y sólo aparecen en esta lista.
@@ -110,9 +113,9 @@ como:
     **Rama criminal.** Escenarios bajo y alto de 2024 de la sección «Narco-capital y rama criminal»; los países productores son los que declaran las fuentes de cada línea.
 
 
-    **Guerra y armas.** Muertes en combate de UCDP y gasto militar y transferencias de armas de SIPRI, vía Banco Mundial (sección «Guerra y armas»). Un país aparece con rombo si tuvo al menos 25 muertes en combate en el año (en 2025, último dato: 2024).'
+    **Guerra y armas.** Violencia organizada: UCDP Georeferenced Event Dataset 26.1, muertes («best») de cada evento sumadas en celdas de 0,5° por año y tipo (conflicto estatal, no estatal, violencia unilateral contra civiles). Transferencias de armas: registro de SIPRI de las armas convencionales mayores entregadas en 2000–2025; el TIV entregado de cada acuerdo se reparte en partes iguales entre sus años de entrega, los actores no estatales se asignan al país donde actúan y los arcos suman los cinco años hasta el seleccionado, como hace SIPRI. Los TIV miden volumen, no precio. Industria: ingresos por armas y servicios militares del Top 100 de SIPRI por país sede. Gasto militar: SIPRI vía Banco Mundial (sección «Guerra y armas»).'
 fuentes:
-  texto: 'Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial, renta de los recursos naturales; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP y SIPRI vía Banco Mundial; rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT).'
+  texto: 'Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial, renta de los recursos naturales; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI, registro de transferencias y Top 100; SIPRI y UCDP vía Banco Mundial; rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT).'
 flujos:
   icio_titulo: Transferencias de valor entre países, {anio}
   icio_parrafo: Cuando un país cambia mercancías con otro a igual valor de cambio, cada dólar que entrega puede contener más o menos horas de trabajo que cada dólar que recibe. Los arcos muestran los mayores de esos traspasos de tiempo de trabajo entre pares de países (en total, {total} mil millones de horas entre todos los pares de la tabla).
@@ -129,12 +132,16 @@ rutas:
   oro_parrafo: El oro de la minería artesanal ilegal o no declarada de África llega sobre todo a Dubái, donde adquiere existencia legal, y de ahí a Suiza y a la India; Uganda y Ruanda reexportan oro de la RDC, y el de Sudán sale también por Egipto, Chad y Libia. El oro ilegal de América del Sur va a la India, a los Emiratos y a EE.UU. Donde la fuente da toneladas, el grosor las sigue.
 guerra:
   titulo: Guerra y armas
-  parrafo: 'Los rombos marcan los países con conflictos armados activos (al menos 25 muertes en combate en el año, según UCDP); el color «Gasto militar», qué parte del PIB destina cada Estado al ejército. La industria de armas produce plusvalor como cualquier otra y, a través de los presupuestos militares, se apropia de una parte del plusvalor que los Estados captan de la masa mundial: de ahí la necesidad de un estado de guerra permanente. Véase la sección «Guerra y armas» de la página principal.'
+  parrafo: 'Las espigas sitúan, celda por celda, las muertes por violencia organizada; los cuadrados grises, los países sede de la industria de armas; los arcos de «Transferencias de armas», quién arma a quién. La industria de armas produce plusvalor como cualquier otra y, por medio de los presupuestos militares, se apropia de una parte del plusvalor que los Estados captan de la masa mundial: de ahí la necesidad de un estado de guerra permanente. Véase la sección «Guerra y armas» de la página principal.'
   gasto_mundial: gasto militar mundial, {anio}
   gasto_horas: de la masa mundial de plustrabajo ({horas} mil M h a μ̄)
-  conflictos: '{n} países con muertes en combate en el año (último dato de UCDP)'
-  exportadores: mayores exportadores de armas, {desde}–{hasta} (parte de las transferencias mundiales, TIV de SIPRI)
-  nota: 'UCDP atribuye las muertes al país donde ocurre el conflicto: las de Gaza figuran bajo Israel. Las transferencias de armas entre pares de países (registro de SIPRI) se añadirán como arcos cuando esté el archivo.'
+  nota: UCDP GED 26.1 (eventos georreferenciados de violencia organizada letal, 2000–2025); SIPRI, registro de transferencias 2000–2025 (el TIV de cada acuerdo se reparte en partes iguales entre sus años de entrega) y Top 100 2002–2024. «Trans-European» agrupa a Airbus y MBDA. Las muertes de Gaza figuran bajo Israel, como en UCDP.
+  violencia: muertes por violencia organizada, {anio} (UCDP GED)
+  tipo_1: estatal
+  tipo_2: no estatal
+  tipo_3: unilateral contra civiles
+  industria: 'ingresos por armas del Top 100 de SIPRI por país sede, {anio}: {total} mil millones de USD'
+  empresas: mayores empresas, {anio}, mil millones de USD
 recorrido:
   paso: Recorrido · paso {n} de {total}
   anterior: Anterior
@@ -171,7 +178,7 @@ recorrido:
     texto: El oro de la minería artesanal ilegal o no declarada de África y América del Sur llega a Dubái, Suiza, la India y EE.UU. En 2024, los Emiratos importaron unas 453 toneladas de oro africano no declarado por los países productores (Swissaid).
   - clave: guerra
     titulo: Guerra y armas
-    texto: 'Los rombos marcan los conflictos armados activos; el color, el gasto militar como parte del PIB. El gasto militar mundial equivale a cerca del 8 % de la masa mundial de plustrabajo: plusvalor apropiado por los Estados que pasa a la industria de armas.'
+    texto: 'Las espigas marcan dónde murieron personas por violencia organizada en 2025: Ucrania, Sudán, Gaza, el este de la RDC, el Sahel. Los arcos muestran quién arma a quién (2021–2025): EE.UU. a Arabia Saudita, Ucrania y Japón; Rusia a India; China a Pakistán. El gasto militar mundial equivale a cerca del 8 % de la masa mundial de plustrabajo.'
   - clave: tiempo
     titulo: Veinticinco años
     texto: De 2000 a 2025, el proletariado productivo pasó de unos 970 a unos 1.440 millones de personas y la masa de plustrabajo creció cerca de 46 %. Observe cómo se desplaza hacia Asia.
@@ -186,3 +193,5 @@ mina:
   grupo_metales_basicos: metales básicos
   zonas: mayores zonas de extracción por horas trabajadas en la minería (personas ocupadas, base TiM)
   nota: 'Tablas ICIO de la OCDE (96 economías; las demás están agrupadas en regiones y no tienen flujos propios: Guinea, Ghana, Malí, Irak, Irán, Venezuela) y Banco Mundial (renta de los recursos naturales, hasta 2021). Las horas de la minería incluyen a los trabajadores por cuenta propia.'
+armas:
+  tiv: millones de TIV

@@ -684,6 +684,23 @@ function drawGuerra(GU) {
   }
 }
 
+// Guerra y armas (inicio §10e): Top 100 de SIPRI y muertes por violencia organizada de UCDP GED
+function drawGuerraDetalle(GG) {
+  if (!GG || !$('guerra')) return;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  if (GG.empresas) {
+    const y = String(GG.empresas.anio), X = GG.industria_paises[y] || {};
+    sc('gu-top-anio', y); sc('gu-top-total', f0(GG.industria_total[y] / 1000)); sc('gu-top-usa', f0((X.USA || 0) / 1000));
+    const tb = $('t-armas-empresas');
+    if (tb) { tb.replaceChildren();
+      GG.empresas.lista.slice(0, 15).forEach((e) => { const tr_ = document.createElement('tr');
+        [e[0], e[1], f0(e[2]), e[3] ? f0(e[2] / e[3] * 100) + PCT : '—'].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); }); tb.append(tr_); }); }
+  }
+  const ys = Object.keys(GG.muertes_tipo || {}).map(Number), y = ys.length ? String(Math.max(...ys)) : null;
+  if (y) { const m = GG.muertes_tipo[y]; const t = (m['1'] || 0) + (m['2'] || 0) + (m['3'] || 0);
+    sc('gu-ged-total', f0(t)); sc('gu-ged-1', f0(m['1'] || 0)); sc('gu-ged-2', f0(m['2'] || 0)); sc('gu-ged-3', f0(m['3'] || 0)); }
+}
+
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;
@@ -834,5 +851,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   if (meta.fuerzas) get('fuerzas').then((FZ) => { D.FZ = FZ; drawFZ(FZ); });
   if (meta.ia) Promise.all([get('ia_agregado'), get('ia_empresas')]).then(([A, E]) => { D.iaA = A; D.iaE = E; drawIA(A, E); });
   get('guerra').then((GU) => { D.GU = GU; drawGuerra(GU); }).catch(() => {});
+  get('guerra_globo').then(drawGuerraDetalle).catch(() => {});
   let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

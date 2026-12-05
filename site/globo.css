@@ -166,3 +166,8 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .simbolo .min { height: 9px; width: 9px; border: 1.5px solid #d0783f; margin: 3px 3px 0; }
 .leyenda-grupos { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .7rem; color: var(--gris); margin: .2rem 0 .5rem; }
 .leyenda-grupos i { display: inline-block; width: 10px; height: 3px; vertical-align: middle; margin-right: 5px; }
+/* industria de armas: países sede de las empresas del Top 100 de SIPRI */
+.marca-industria { position: relative; transform: translate(-50%, -50%); pointer-events: none; border: 1.5px solid #c9ced6; background: rgba(201, 206, 214, .1); transition: opacity .25s; }
+.marca-industria::after { content: ''; position: absolute; inset: 42%; background: #c9ced6; }
+.simbolo .gue-esp { width: 3px; height: 12px; background: linear-gradient(to top, #ff4d5e, #ff8a3d); margin: 1px 6px 0; }
+.simbolo .ind { height: 9px; width: 9px; border: 1.5px solid #c9ced6; margin: 3px 3px 0; }

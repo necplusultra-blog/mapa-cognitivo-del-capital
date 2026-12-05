@@ -25,6 +25,7 @@ mandos:
   flujos_icio: Value transfers between countries (ICIO)
   flujos_mineria: The planetary mine (mining and metals)
   flujos_ia: Appropriation by AI corporations
+  flujos_armas: Arms transfers (SIPRI)
   flujos_cocaina: Cocaine routes
   flujos_oro: Illegal gold routes
   flujos_ninguno: No flows
@@ -72,10 +73,12 @@ panel:
   leyenda_ia: 'arc: profit of an AI corporation originating in its sales to that country, towards its headquarters'
   leyenda_cocaina: 'arc: leg of a cocaine route; width according to the volume given by the source'
   leyenda_oro: 'arc: leg of an illegal or undeclared gold route; width according to the documented tonnes or the volume given by the source'
-  leyenda_guerra: 'diamond: country with at least 25 battle-related deaths in the year (UCDP); size according to deaths'
+  leyenda_guerra: 'spike: deaths from organised violence in a 0.5° cell (UCDP GED); orange, conflict involving a state; yellow, non-state conflict; red, one-sided violence against civilians'
   renta: natural resource rents (% of GDP)
   horas_min: hours worked in mining
   leyenda_mina: 'square: extraction zone, by hours worked in mining; arc: mining or basic-metals exports, coloured by group'
+  leyenda_industria: 'grey square: home country of SIPRI Top 100 companies, by their arms revenues'
+  leyenda_armas: 'arc: major conventional arms delivered by the supplier to the recipient in the five years to the selected one (SIPRI TIV)'
 criminal:
   titulo: Criminal branch (2024, low – high scenario)
   parrafo: The lines of the criminal branch are not part of the central estimate. Rings mark the producing countries declared by the sources of each line; forced labour and forced commercial sexual exploitation have no location in the sources and appear only in this list.
@@ -110,9 +113,9 @@ como:
     **Criminal branch.** Low and high 2024 scenarios from «Narco-capital and the criminal branch»; producing countries are those declared by the sources of each line.
 
 
-    **War and arms.** Battle-related deaths from UCDP and military expenditure and arms transfers from SIPRI, via the World Bank («War and arms» section). A country appears with a diamond if it had at least 25 battle-related deaths in the year (in 2025, latest figure: 2024).'
+    **War and arms.** Organised violence: UCDP Georeferenced Event Dataset 26.1, deaths (''best'') of each event summed in 0.5° cells by year and type (state-based conflict, non-state conflict, one-sided violence against civilians). Arms transfers: SIPRI register of major conventional arms delivered in 2000–2025; each deal''s delivered TIV is shared equally among its delivery years, non-state actors are assigned to the country where they operate, and the arcs add up the five years to the selected one, as SIPRI does. TIVs measure volume, not price. Industry: arms and military services revenues of the SIPRI Top 100 by home country. Military expenditure: SIPRI via World Bank («War and arms» section).'
 fuentes:
-  texto: 'Sources: the project''s central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; World Bank, natural resource rents; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP and SIPRI via the World Bank; criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT).'
+  texto: 'Sources: the project''s central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; World Bank, natural resource rents; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI transfer register and Top 100; SIPRI and UCDP via the World Bank; criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT).'
 flujos:
   icio_titulo: Value transfers between countries, {anio}
   icio_parrafo: When one country exchanges commodities with another at equal exchange value, each dollar it hands over may contain more or fewer hours of labour than each dollar it receives. The arcs show the largest of these transfers of labour time between pairs of countries (in total, {total} bn hours across all pairs in the table).
@@ -129,12 +132,16 @@ rutas:
   oro_parrafo: Gold from illegal or undeclared artisanal mining in Africa mostly reaches Dubai, where it acquires a legal existence, and from there Switzerland and India; Uganda and Rwanda re-export gold from the DRC, and Sudanese gold also leaves through Egypt, Chad and Libya. Illegal gold from South America goes to India, the Emirates and the United States. Where the source gives tonnes, width follows them.
 guerra:
   titulo: War and arms
-  parrafo: 'Diamonds mark countries with active armed conflicts (at least 25 battle-related deaths in the year, according to UCDP); the «Military expenditure» colour, what share of GDP each state devotes to the military. The arms industry produces surplus value like any other and, through military budgets, appropriates part of the surplus value that states capture from the world mass: hence the necessity of a permanent state of war. See the «War and arms» section of the home page.'
+  parrafo: 'Spikes locate, cell by cell, deaths from organised violence; grey squares, the home countries of the arms industry; the «Arms transfers» arcs, who arms whom. The arms industry produces surplus value like any other and, through military budgets, appropriates part of the surplus value that states capture from the world mass: hence the necessity of a permanent state of war. See the «War and arms» section of the home page.'
   gasto_mundial: world military expenditure, {anio}
   gasto_horas: of the world mass of surplus labour ({horas} bn h at μ̄)
-  conflictos: '{n} countries with battle-related deaths in the year (latest UCDP figure)'
-  exportadores: largest arms exporters, {desde}–{hasta} (share of world transfers, SIPRI TIV)
-  nota: 'UCDP attributes deaths to the country where the conflict takes place: those in Gaza appear under Israel. Arms transfers between pairs of countries (SIPRI register) will be added as arcs once the file is available.'
+  nota: UCDP GED 26.1 (georeferenced events of lethal organised violence, 2000–2025); SIPRI transfer register 2000–2025 (each deal's TIV is shared equally among its delivery years) and Top 100 2002–2024. «Trans-European» groups Airbus and MBDA. Deaths in Gaza appear under Israel, as in UCDP.
+  violencia: deaths from organised violence, {anio} (UCDP GED)
+  tipo_1: state-based
+  tipo_2: non-state
+  tipo_3: one-sided against civilians
+  industria: 'arms revenues of the SIPRI Top 100 by home country, {anio}: US${total} bn'
+  empresas: largest companies, {anio}, US$ bn
 recorrido:
   paso: Tour · step {n} of {total}
   anterior: Previous
@@ -171,7 +178,7 @@ recorrido:
     texto: Gold from illegal or undeclared artisanal mining in Africa and South America reaches Dubai, Switzerland, India and the United States. In 2024 the Emirates imported some 453 tonnes of African gold not declared by the producing countries (Swissaid).
   - clave: guerra
     titulo: War and arms
-    texto: 'Diamonds mark active armed conflicts; colour, military expenditure as a share of GDP. World military expenditure is equivalent to about 8% of the world mass of surplus labour: surplus value appropriated by states that passes to the arms industry.'
+    texto: 'Spikes mark where people died from organised violence in 2025: Ukraine, Sudan, Gaza, eastern DRC, the Sahel. Arcs show who arms whom (2021–2025): the United States arms Saudi Arabia, Ukraine and Japan; Russia, India; China, Pakistan. World military expenditure is equivalent to about 8% of the world mass of surplus labour.'
   - clave: tiempo
     titulo: Twenty-five years
     texto: From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 46%. Watch it shift towards Asia.
@@ -186,3 +193,5 @@ mina:
   grupo_metales_basicos: basic metals
   zonas: largest extraction zones by hours worked in mining (persons employed, TiM basis)
   nota: 'OECD ICIO tables (96 economies; the rest are grouped in regions and have no flows of their own: Guinea, Ghana, Mali, Iraq, Iran, Venezuela) and World Bank (natural resource rents, to 2021). Mining hours include the self-employed.'
+armas:
+  tiv: million TIV

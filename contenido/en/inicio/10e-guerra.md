@@ -24,6 +24,14 @@ Sources: SIPRI, Military Expenditure Database, and UCDP, via World Bank (indicat
 Sources: SIPRI, Arms Transfers Database, trend-indicator values (TIV), via World Bank (MS.MIL.XPRT.KD). TIVs measure the volume of transfers of major conventional arms, not their sale price.
 {: .fuente }
 
+The arms industry is as concentrated as arms exports. In {{.gu-top-anio}} the hundred largest companies sold arms and military services worth {{.gu-top-total}} billion dollars; US companies, {{.gu-top-usa}} billion. In 2025, organised violence killed {{.gu-ged-total}} people according to UCDP: {{.gu-ged-1}} in conflicts involving a state, {{.gu-ged-2}} in conflicts between non-state armed groups and {{.gu-ged-3}} in one-sided violence against civilians. The globe places each of these deaths where it occurred, alongside arms transfers between countries.
+{: .llano }
+
+[[tabla t-armas-empresas: Company | Country | Arms revenues (US$ million) | Share of total revenues]]
+
+Sources: SIPRI, Arms Industry Database, Top 100 2002–2024 (current US$ million); UCDP Georeferenced Event Dataset 26.1 (Sundberg and Melander, 2013; Högbladh, 2026).
+{: .fuente }
+
 :::como How is it calculated?
 **Military expenditure.** Sum of the military expenditure of all countries with data, in current dollars (SIPRI); the latest year is dropped if it covers much less spending than the previous one. SIPRI publishes a total of 2,887 billion dollars for 2025, somewhat higher because it estimates the missing countries.
 
