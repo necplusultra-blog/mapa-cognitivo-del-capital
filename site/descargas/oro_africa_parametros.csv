@@ -4,5 +4,5 @@ trabajadores,3000000.0,5000000.0,"Trabajadores de la minería de oro no declarad
 parte_sometida,0.5,0.8,"Parte del trabajo sometida a un capital, con salario o sin él: asalariados, trabajo forzado, infantil o por deudas, reparto de la producción con «patrocinadores» que adelantan el equipo, minas gravadas por grupos armados. El resto, mineros realmente independientes. Supuesto"
 parte_asalariada,0.2,0.5,Variante: sólo la parte asalariada en sentido estricto. Supuesto
 horas,2000.0,2500.0,Horas anuales por trabajador. Supuesto
-e_alto,,4.0,"Tasa de plusvalor: bajo, la mediana de las economías de África subsahariana de la estimación central (Costa de Marfil, Camerún, RDC, Nigeria, Sudáfrica); alto, al menos 4 (superexplotación, trabajo forzado e infantil). Supuesto"
+e_alto,,4.0,"Tasa de plusvalor: bajo, la mediana de las economías de África subsahariana medidas por ramas en la estimación central (Costa de Marfil, Camerún, RDC, Nigeria, Sudáfrica); alto, al menos 4 (superexplotación, trabajo forzado e infantil). Supuesto"
 oro_GHA,7.7,8.8,"Oro de la pequeña minería en Ghana, 2025: unos 11.000 millones de USD en divisas; el 70-80 % de los mineros artesanales opera sin licencia (Srem, 2026). Se aplica esa proporción al valor. Supuesto"
