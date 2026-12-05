@@ -1,4 +1,5 @@
-"""Economías de África subsahariana, Asia central y Oriente Medio fuera de las 77 (5 dic. 2026, decisión del autor).
+"""Economías del resto del mundo fuera de las 77 (5 dic. 2026, decisión del autor): primero África subsahariana, Asia
+central y Oriente Medio; después, todas las demás.
 
 Las 77 economías de la estimación central (42 de WIOD y 35 de la base TiM de la OCDE) se miden por ramas. Para las
 economías de África subsahariana, Asia central y Oriente Medio (con el norte de África y Afganistán, según la región
@@ -31,15 +32,23 @@ HASTA = 2025
 MIN_ASAL = 0.05   # millones: se omiten las economías con menos de 50 mil asalariados (microestados)
 
 
+REGIONES = {'Sub-Saharan Africa': 'África subsahariana', 'Latin America & Caribbean': 'América Latina y el Caribe',
+            'East Asia & Pacific': 'Asia oriental y el Pacífico', 'South Asia': 'Asia del Sur',
+            'Europe & Central Asia': 'Europa', 'North America': 'América del Norte'}
+
+
 def candidatos():
-    """Economías de las tres regiones según la clasificación del Banco Mundial (sin agregados)."""
+    """Todas las economías del mundo según la clasificación del Banco Mundial (sin agregados), con su región del mapa.
+    Desde el 5 dic. 2026 (decisión del autor), no sólo África subsahariana, Asia central y Oriente Medio."""
     g = pd.read_csv(GRUPOS)
     g['region'] = g.region.astype(str).str.strip()
-    g = g[g.ingreso != 'Aggregates']
-    ssa = g[g.region == 'Sub-Saharan Africa'].iso3.tolist()
-    me = g[g.region.str.startswith('Middle East')].iso3.tolist()
-    return dict(**{c: 'África subsahariana' for c in ssa}, **{c: 'Oriente Medio y norte de África' for c in me},
-                **{c: 'Asia central' for c in ASIA_CENTRAL})
+    g = g[(g.ingreso != 'Aggregates') & g.region.ne('') & g.region.ne('nan')]
+    out = {}
+    for c, r in zip(g.iso3, g.region):
+        if c in ASIA_CENTRAL: out[c] = 'Asia central'
+        elif r.startswith('Middle East'): out[c] = 'Oriente Medio y norte de África'
+        elif r in REGIONES: out[c] = REGIONES[r]
+    return out
 
 
 def _ees(c, anios):

@@ -642,7 +642,7 @@ function drawAMP(M) {
     set('agr-dif', d3.format('.1f')((z.bruta_central / z.bruta_77 - 1) * 100) + PCT);
     if (b18) { set('agr-nf', pct(z.neta_central, b18.neta_central)); set('agr-nfc', pct(z.neta_77, b18.neta_77)); }
     const rg = (n) => (G.regiones || []).find((r) => r.region_mapa === n) || {};
-    [['ssa', 'África subsahariana'], ['me', 'Oriente Medio y norte de África'], ['ac', 'Asia central']].forEach(([k, n]) => {
+    [['ssa', 'África subsahariana'], ['me', 'Oriente Medio y norte de África'], ['ac', 'Asia central'], ['al', 'América Latina y el Caribe'], ['ao', 'Asia oriental y el Pacífico'], ['as', 'Asia del Sur'], ['eu', 'Europa']].forEach(([k, n]) => {
       const r = rg(n); set('agr-' + k + '-n', String(r.n || 0)); set('agr-' + k + '-o', f1(r.obreros_mill || 0)); });
     const tg = $('t-agr');
     if (tg) { tg.replaceChildren();

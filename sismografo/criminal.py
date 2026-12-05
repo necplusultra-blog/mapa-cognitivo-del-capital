@@ -20,7 +20,7 @@ Para cada línea, escenarios bajo y alto:
   positiva), convertida en horas del mercado mundial con μ̄. El trabajo forzado en ramas legales no tiene precio de
   venta propio: se muestra, como referencia, la ganancia ilegal que estima la OIT, convertida con μ̄.
 
-Todos los parámetros llevan su fuente o se rotulan como supuesto. Las sumas mezclan años (2014–2024: la tala y la pesca sólo tienen estimaciones de valor de 2014) y se comparan con
+Todos los parámetros llevan su fuente o se rotulan como supuesto. Las sumas mezclan años (2021–2024; el valor de la pesca es de 2014, en dólares de 2024) y se comparan con
 la masa mundial de plustrabajo de 2024.
 """
 import numpy as np
@@ -33,6 +33,9 @@ E_ALTO = 4.0
 
 # Cada línea: trabajadores, horas anuales y parte sometida (bajo, alto); países productores para μ y e; valor de venta
 # (miles de millones de USD; None si no tiene precio propio) y lo apropiado según otra fuente (referencia).
+# IPC-U de EE.UU., promedio anual: 313,689 (2024) / 236,736 (2014) (BLS); para llevar valores de 2014 a dólares de 2024
+IPC_2024_2014 = 313.689 / 236.736
+
 LINEAS = [
     # --- Drogas ---------------------------------------------------------------------------------------------------
     dict(id='cannabis', grupo='drogas', anio=2023,
@@ -91,18 +94,18 @@ LINEAS = [
          valor=(0.5, 1.5),
          fuente='Entre 1 y 1,5 millones de excavadores artesanales de diamantes aluviales en el mundo, alrededor de un millón en África (Smillie, 2005, para la Diamond Development Initiative); hasta el 70 % de la producción de la RDC sería ilícita (Verité, s. f.); la República Centroafricana declara sólo unos 10 M USD al año (Proceso de Kimberley, 2025) aunque tiene 80–100 mil excavadores (Verité, s. f.). Trabajadores en canales ilegales o de contrabando: 0,5–1 millón, de la mitad de un millón a dos tercios de 1,5 millones (supuesto). Valor: supuesto. Parte sometida: excavadores financiados por «patrocinadores» que se quedan con la producción a cambio de comida y herramientas (Smillie, 2005)'),
     # --- Tala y pesca ilegales -----------------------------------------------------------------------------------
-    dict(id='madera', grupo='extraccion', anio=2014,
+    dict(id='madera', grupo='extraccion', anio=2024,
          nombre='Tala ilegal', nombre_en='Illegal logging',
          trabajadores=(1.9e6, 3.8e6), horas=(1800, 2400), sometida=(0.40, 0.70),
          paises=('BRA', 'IDN', 'COD', 'PNG', 'MMR', 'PER', 'CMR', 'LAO', 'MOZ', 'RUS'),
-         valor=(52.0, 157.0),
-         fuente='Valor de la madera de tala ilegal: 52–157 mil M USD al año (May, 2017: 10–30 % del comercio mundial de productos forestales en 2014; incluye productos elaborados, por lo que la renta tiende a sobrestimarse; precios no actualizados). La tala ilegal sería entre el 15 y el 30 % de la producción mundial de madera, y hasta el 90 % en algunos países tropicales; la silvicultura y la extracción de madera empleaban unos 12,7 millones de personas en 2011 (OIT, 2019). Trabajadores: 12,7 M × 15–30 % (supuesto de proporcionalidad). Parte sometida: motosierristas y cuadrillas de los madereros, contratistas y subcontratistas (supuesto). El trabajo forzado en la tala ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
-    dict(id='pesca', grupo='extraccion', anio=2014,
+         valor=(round(0.15 * 1.96e9 * 60 / 1e9, 1), round(0.30 * 1.96e9 * 120 / 1e9, 1)),
+         fuente='Valor de la madera en rollo de tala ilegal (desde el 5 dic. 2026): 15–30 % de los 1.960 millones de m³ de madera en rollo industrial extraídos en 2024 (FAO, 2025) × 60–120 USD/m³ (supuesto de precio de la madera en rollo en los países productores) = 17,6–70,6 mil M USD; antes se usaba el valor de May (2017), 52–157 mil M USD de 2014, que es el 10–30 % del comercio mundial de productos forestales, incluidos los elaborados, y sobrestimaba la renta. La tala ilegal sería entre el 15 y el 30 % de la producción mundial de madera, y hasta el 90 % en algunos países tropicales; la silvicultura y la extracción de madera empleaban unos 12,7 millones de personas en 2011 (OIT, 2019). Trabajadores: 12,7 M × 15–30 % (supuesto de proporcionalidad). Parte sometida: motosierristas y cuadrillas de los madereros, contratistas y subcontratistas (supuesto). El trabajo forzado en la tala ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
+    dict(id='pesca', grupo='extraccion', anio=2024,
          nombre='Pesca ilegal, no declarada y no reglamentada', nombre_en='Illegal, unreported and unregulated fishing',
          trabajadores=(0.7e6, 2.0e6), horas=(2500, 3500), sometida=(0.60, 0.90),
          paises=('CHN', 'IDN', 'THA', 'VNM', 'KOR', 'PHL', 'SEN', 'PER'),
-         valor=(15.5, 36.4),
-         fuente='Valor: 15,5–36,4 mil M USD al año (May, 2017); la pesca INDNR sería de 11 a 26 millones de toneladas al año, un 13–31 % de la captura en las pesquerías estudiadas (Agnew et al., 2009). La pesca de captura ocupa 33,6 millones de personas en 2022, cerca del 90 % en la pesca en pequeña escala (FAO, 2024). Trabajadores: tripulaciones de flotas industriales y semiindustriales INDNR y pescadores subordinados a armadores e intermediarios, 2–6 % de los pescadores (supuesto); se excluyen los pescadores realmente independientes. Jornadas largas en el mar (supuesto). El trabajo forzado a bordo ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
+         valor=(round(15.5 * IPC_2024_2014, 1), round(36.4 * IPC_2024_2014, 1)),
+         fuente='Valor: 15,5–36,4 mil M USD al año de 2014 (May, 2017), llevados a dólares de 2024 con el índice de precios al consumidor de EE.UU. (× 1,325, BLS); la pesca INDNR sería de 11 a 26 millones de toneladas al año, un 13–31 % de la captura en las pesquerías estudiadas (Agnew et al., 2009). La pesca de captura ocupa 33,6 millones de personas en 2022, cerca del 90 % en la pesca en pequeña escala (FAO, 2024). Trabajadores: tripulaciones de flotas industriales y semiindustriales INDNR y pescadores subordinados a armadores e intermediarios, 2–6 % de los pescadores (supuesto); se excluyen los pescadores realmente independientes. Jornadas largas en el mar (supuesto). El trabajo forzado a bordo ya contado por la OIT puede solaparse con la línea de trabajo forzado'),
     # --- Trabajo forzado y trata fuera del narco -----------------------------------------------------------------
     dict(id='sexual', grupo='forzado', anio=2021,
          nombre='Explotación sexual comercial forzada', nombre_en='Forced commercial sexual exploitation',

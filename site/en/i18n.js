@@ -23,7 +23,7 @@ window.TRAD_EN = {
   'Ventas, compras, finanzas y contabilidad': 'Sales, purchasing, finance and accounting', 'Improductivo (circulación)': 'Unproductive (circulation)',
   'Alta dirección': 'Top executives', 'Improductivo': 'Unproductive', 'Administración general': 'General administration',
   'Bruta, central': 'Gross, central', 'Neta, central': 'Net, central', 'Bruta, sólo las 77 economías medidas por ramas': 'Gross, only the 77 economies measured by industry', 'Neta, sólo las 77 economías medidas por ramas': 'Net, only the 77 economies measured by industry',
-  'África subsahariana': 'Sub-Saharan Africa', 'Oriente Medio y norte de África': 'Middle East and North Africa', 'Asia central': 'Central Asia',
+  'África subsahariana': 'Sub-Saharan Africa', 'Oriente Medio y norte de África': 'Middle East and North Africa', 'Asia central': 'Central Asia', 'América Latina y el Caribe': 'Latin America and the Caribbean', 'Asia oriental y el Pacífico': 'East Asia and the Pacific', 'Asia del Sur': 'South Asia', 'Europa': 'Europe',
   'Bruta, central (con las economías de TiM)': 'Gross, central (with the TiM economies)', 'Bruta, sólo los 42 países de WIOD': 'Gross, only the 42 WIOD countries',
   'Neta, central (con las economías de TiM)': 'Net, central (with the TiM economies)', 'Neta, sólo los 42 países de WIOD': 'Net, only the 42 WIOD countries',
   'Masa mundial de plustrabajo: central y sólo los 42 países de WIOD': 'World mass of surplus labour: central and only the 42 WIOD countries', 'Masa mundial de plustrabajo: central, sólo las 77 economías medidas por ramas y sólo los 42 países de WIOD': 'World mass of surplus labour: central, only the 77 economies measured by industry and only the 42 WIOD countries',

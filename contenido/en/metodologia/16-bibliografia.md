@@ -105,6 +105,8 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Whitney Economics (2024). *U.S. cannabis sales estimates, 2023* [estimate of the legal and unlicensed market]. Portland: Whitney Economics.
 - Agnew, D. J., Pearce, J., Pramod, G., Peatman, T., Watson, R., Beddington, J. R. and Pitcher, T. J. (2009). Estimating the worldwide extent of illegal fishing. *PLoS ONE*, 4(2), e4570. https://doi.org/10.1371/journal.pone.0004570
 - FAO (2024). *The State of World Fisheries and Aquaculture 2024: Blue Transformation in action*. Rome: FAO. https://doi.org/10.4060/cd0683en
+- FAO (2025). *Global forest products facts and figures 2024*. Rome: FAO.
+- BLS (2025). *Consumer Price Index for All Urban Consumers (CPI-U), U.S. city average, annual average*. Washington, D.C.: Bureau of Labor Statistics.
 - Kimberley Process (2025). *Central African Republic: Annual Rough Diamond Summary 2024*. kimberleyprocess.com.
 - May, C. (2017). *Transnational Crime and the Developing World*. Washington, D.C.: Global Financial Integrity.
 - ILO (2019). *Decent work in forestry* [policy guidance note, Decent Work in the Rural Economy series]. Geneva: International Labour Organization.

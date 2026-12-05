@@ -232,7 +232,6 @@ def calcular(dir_datos, dir_out, ligero=False):
     if AMPLIADO_EN_CENTRAL and not X_amp.empty:
         P = pd.concat([P, X_amp], ignore_index=True)
         P['extension'] = P['extension'].fillna(False).astype(bool)
-    P77 = P.copy()
     if AMPLIADO_EN_CENTRAL and not X_res.empty:
         P = pd.concat([P, X_res], ignore_index=True)
         P['extension'] = P['extension'].fillna(False).astype(bool)
@@ -329,11 +328,15 @@ def calcular(dir_datos, dir_out, ligero=False):
     A77, P_agr = pd.DataFrame(), pd.DataFrame()
     if not X_res.empty:
         try:
-            P7, _ = _cerrar(P77, dir_datos, None)
+            P7 = P[~P.pais.isin(X_res.pais.unique())]   # mismas filas que la central (auditoría: variante pura)
             A77 = agregar(P7)
             A77.to_csv(os.path.join(dir_out, 'mundo_horas_77_ramas.csv'), index=False)
             P_agr = P[P.pais.isin(X_res.pais.unique())]
             P_agr.to_csv(os.path.join(dir_out, 'mundo_horas_paises_agregados.csv'), index=False)
+            if not diag_res.empty:   # e final de la central (tras el tope y el bloque B), junto a la e antes de ellos
+                ef = P_agr[(P_agr.variante == CENTRAL) & (P_agr.anio == 2019)].set_index('pais').e
+                diag_res['e_central_2019'] = diag_res.pais.map(ef).round(2)
+                diag_res = diag_res.rename(columns={'e_2019': 'e_antes_tope_y_bloque_b_2019'})
             diag_res.to_csv(os.path.join(dir_out, 'mundo_horas_agregados_diagnostico.csv'), index=False)
             c = A[(A.variante == CENTRAL) & (A.china == 'con China')].set_index('anio')
             c7 = A77[(A77.variante == CENTRAL) & (A77.china == 'con China')].set_index('anio')
@@ -391,6 +394,17 @@ def _cerrar(P, dir_datos, dir_out):
         P = ajuste_bloque_b(P, dir_datos)
     except Exception as e:  # noqa: BLE001
         print('Ajustes B3/B4 omitidos:', repr(e))
+    # Tope final (auditoría del 5 dic. 2026): después del bloque B, ninguna economía de fuera de WIOD supera la e máxima
+    # de los 42 países ese año; r se reescala con (1 + e), como en su construcción.
+    if 'panel' in P and P.panel.notna().any() and P.panel.isna().any():
+        emax = P[P.panel.isna()].groupby(['variante', 'anio']).e.max()
+        tope = [emax.get((v, y), np.inf) for v, y in zip(P.variante, P.anio)]
+        t = P.panel.notna() & (P.e > pd.Series(tope, index=P.index))
+        if t.any():
+            e_nueva = pd.Series(tope, index=P.index)[t]
+            P.loc[t, 'r'] = P.loc[t, 'r'] * (1 + e_nueva) / (1 + P.loc[t, 'e'])
+            P.loc[t, 'e'] = e_nueva
+            P.loc[t, 'fuente_e'] = P.loc[t, 'fuente_e'].astype(str).str.replace('; con tope en la e máxima de los 42', '', regex=False) + '; con tope en la e máxima de los 42'
     P['e_neta'] = P.e - P.r
     P['plustrabajo_mill_h'] = P.horas_mill * P.e / (1 + P.e)
     P['plustrabajo_neto_mill_h'] = P.horas_mill * P.e_neta / (1 + P.e_neta)
@@ -503,8 +517,18 @@ def sensibilidad(P, SB, share_ees, piv):
                     k_e = ec[a0] * RI[a1] / RI[a0] / ec[a1]
                     e_y = float(ind.e.iloc[0]); e_alt = e_y * k_e
                     pt = float(ind.plustrabajo_mill_h.sum())
+                    # efecto en la masa neta (auditoría del 5 dic.): r se reescala con (1 + e), como en su construcción
+                    nota_neta = ''
+                    try:
+                        i0 = ind.iloc[0]; r0 = float(i0.e - i0.e_neta); r2 = r0 * (1 + e_alt) / (1 + e_y); en2 = e_alt - r2
+                        dn = float(i0.horas_mill) * (en2 / (1 + en2) - i0.e_neta / (1 + i0.e_neta))
+                        Nn = P[P.variante == vc].groupby('anio').plustrabajo_neto_mill_h.sum()
+                        if 2018 in Nn.index and y in Nn.index:
+                            nota_neta = f'; masa neta 2018–{y}: {((Nn[y] + dn) / Nn[2018] - 1) * 100:+.1f} % (central: {(Nn[y] / Nn[2018] - 1) * 100:+.1f} %)'
+                    except Exception:  # noqa: BLE001
+                        pass
                     fila(f'India: e por rama con TiM desde {a0}', tot + pt * ((e_alt / (1 + e_alt)) / (e_y / (1 + e_y)) - 1), g.obreros_mill.sum(),
-                         f'variación de e por rama de TiM {a0}–{a1} (ingreso de los cuentapropistas imputado con el salario medio de los asalariados de cada sección); e de India × {k_e:.2f}')
+                         f'variación de e por rama de TiM {a0}–{a1} (ingreso de los cuentapropistas imputado con el salario medio de los asalariados de cada sección); e de India × {k_e:.2f}{nota_neta}')
         except Exception as e_:  # noqa: BLE001
             print('Sensibilidad India TiM omitida:', repr(e_))
         sb = SB[(SB.variante == var) & (SB.caso == 'China: método anterior')]
