@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Si usas este software o sus datos, cítalo así."
 title: "Mapa cognitivo del capital: tasa y masa de ganancia y de plusvalor (EE.UU. y mundo)"
-version: "1.1.0"
-date-released: "2026-12-03"
+version: "1.2.0"
+date-released: "2026-12-05"
 doi: "10.5281/zenodo.24551894"
 identifiers:
   - type: doi

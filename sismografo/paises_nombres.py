@@ -11,7 +11,7 @@ MANUAL = {
     'Laos': 'LAO', 'Taiwan': 'TWN', 'Tanzania': 'TZA', 'Venezuela': 'VEN', 'Bolivia': 'BOL', 'Moldova': 'MDA', 'Palestine': 'PSE',
     'Kosovo': 'XKX', 'Brunei': 'BRN', 'Czechia': 'CZE', 'Cabo Verde': 'CPV', 'Timor-Leste': 'TLS', 'United States': 'USA',
     'United Kingdom': 'GBR', 'Western Sahara': 'ESH', 'Soviet Union': 'RUS', 'Micronesia': 'FSM', 'Macedonia': 'MKD',
-    'Israel/Palestine': 'PSE', 'Libya': 'LBY', 'Turkey': 'TUR', 'Syria rebels*': 'SYR', 'Ukraine Rebels*': 'UKR',
+    'Israel/Palestine': 'PSE', 'Libya': 'LBY', 'Turkey': 'TUR', 'Cape Verde': 'CPV', 'Congo, D.R.': 'COD', 'Congo, Rep.': 'COG', 'Korea, North': 'PRK', 'Korea, South': 'KOR', 'Syria rebels*': 'SYR', 'Ukraine Rebels*': 'UKR',
     # UCDP
     'DR Congo (Zaire)': 'COD', 'Russia (Soviet Union)': 'RUS', 'Myanmar (Burma)': 'MMR', 'Yemen (North Yemen)': 'YEM',
     'Cambodia (Kampuchea)': 'KHM', 'Zimbabwe (Rhodesia)': 'ZWE', 'Madagascar (Malagasy)': 'MDG', 'Serbia (Yugoslavia)': 'SRB',

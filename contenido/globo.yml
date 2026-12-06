@@ -76,9 +76,10 @@ panel:
   leyenda_guerra: 'espiga: muertes por violencia organizada en una celda de 0,5° (UCDP GED); naranja, conflicto con participación estatal; amarillo, conflicto no estatal; rojo, violencia unilateral contra civiles'
   renta: renta de los recursos naturales (% del PIB)
   horas_min: horas trabajadas en la minería
-  leyenda_mina: 'cuadrado: zona de extracción, según las horas trabajadas en la minería; arco: exportaciones mineras o de metales básicos, con el color de su grupo'
+  leyenda_mina: 'cuadrado: zona de extracción, según las horas trabajadas en la minería; etiqueta: mayor productor de un mineral clave y su parte mundial; arco: exportaciones mineras o de metales básicos, con el color de su grupo'
   leyenda_industria: 'cuadrado gris: país sede de empresas del Top 100 de SIPRI, según sus ingresos por armas'
   leyenda_armas: 'arco: armas convencionales mayores entregadas por el país proveedor al receptor en los cinco años hasta el seleccionado (TIV de SIPRI)'
+  minerales: principales minerales (parte de la producción mundial)
 criminal:
   titulo: Rama criminal (2024, escenario bajo – alto)
   parrafo: Las líneas de la rama criminal no entran en la estimación central. Los anillos señalan los países productores que declaran las fuentes de cada línea; el trabajo forzado y la explotación sexual comercial forzada no tienen ubicación en las fuentes y sólo aparecen en esta lista.
@@ -101,7 +102,7 @@ como:
     **Transferencias de valor entre países (ICIO).** Con las tablas mundiales de insumo-producto de la OCDE (sección «Valores y precios»), para cada par de economías se calcula el comercio en los dos sentidos (sólo la parte capitalista de la rama que exporta) y las horas de trabajo directo e indirecto que contiene. Si un dólar de lo que el país B vende al país A contiene más horas que un dólar de lo que A vende a B, en el intercambio a igual valor A recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), con V la media del comercio en los dos sentidos. Se dibujan los 140 mayores traspasos del año (2000–2024). La suma por país no coincide exactamente con la transferencia por país de «Valores y precios», que compara el conjunto de sus exportaciones con el de sus importaciones.
 
 
-    **La mina planetaria.** Comercio de las ramas de la minería (carbón, petróleo y gas, minerales metálicos, otra minería) y de los metales básicos entre cada par de economías, con las tablas ICIO de la OCDE; se dibujan los 180 mayores flujos del año en dólares, y cada arco indica también las horas de trabajo directo e indirecto que contiene. Los cuadrados miden las horas trabajadas en la minería de cada economía de ICIO; el color «Renta de los recursos naturales», la estimación del Banco Mundial (hasta 2021). Sigue a Arboleda (2020).
+    **La mina planetaria.** Comercio de las ramas de la minería (carbón, petróleo y gas, minerales metálicos, otra minería) y de los metales básicos entre cada par de economías, con las tablas ICIO de la OCDE; se dibujan los 180 mayores flujos del año en dólares, y cada arco indica también las horas de trabajo directo e indirecto que contiene. Los cuadrados miden las horas trabajadas en la minería de cada economía de ICIO; el color «Renta de los recursos naturales», la estimación del Banco Mundial (hasta 2021). Las etiquetas y la ficha de cada país dan la parte de la producción mundial de cada mineral según World Mining Data 2026 (Ministerio Federal de Finanzas de Austria; 65 minerales, 168 países, 2020–2024); como sus unidades físicas no son comparables, no se suman minerales distintos. Sigue a Arboleda (2020).
 
 
     **Apropiación por las corporaciones de la IA.** Ganancia operativa del último ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD (sección «Corporaciones de la IA»), repartida por región según los ingresos que cada una declara en su informe 10-K y, dentro de cada región, según el PIB de los países. Supone el mismo margen en todas las regiones. Las ventas registradas por lugar de facturación (Nvidia, Broadcom) atribuyen a Taiwán o Singapur ventas a ensambladores que trabajan para clientes de otros países. En horas: ganancia ÷ μ̄, la expresión monetaria media del tiempo de trabajo.
@@ -115,7 +116,7 @@ como:
 
     **Guerra y armas.** Violencia organizada: UCDP Georeferenced Event Dataset 26.1, muertes («best») de cada evento sumadas en celdas de 0,5° por año y tipo (conflicto estatal, no estatal, violencia unilateral contra civiles). Transferencias de armas: registro de SIPRI de las armas convencionales mayores entregadas en 2000–2025; el TIV entregado de cada acuerdo se reparte en partes iguales entre sus años de entrega, los actores no estatales se asignan al país donde actúan y los arcos suman los cinco años hasta el seleccionado, como hace SIPRI. Los TIV miden volumen, no precio. Industria: ingresos por armas y servicios militares del Top 100 de SIPRI por país sede. Gasto militar: SIPRI vía Banco Mundial (sección «Guerra y armas»).'
 fuentes:
-  texto: 'Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial, renta de los recursos naturales; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI, registro de transferencias y Top 100; SIPRI y UCDP vía Banco Mundial; rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT).'
+  texto: 'Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial, renta de los recursos naturales; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI, registro de transferencias y Top 100; SIPRI y UCDP vía Banco Mundial; rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT).'
 flujos:
   icio_titulo: Transferencias de valor entre países, {anio}
   icio_parrafo: Cuando un país cambia mercancías con otro a igual valor de cambio, cada dólar que entrega puede contener más o menos horas de trabajo que cada dólar que recibe. Los arcos muestran los mayores de esos traspasos de tiempo de trabajo entre pares de países (en total, {total} mil millones de horas entre todos los pares de la tabla).
@@ -184,7 +185,7 @@ recorrido:
     texto: De 2000 a 2025, el proletariado productivo pasó de unos 970 a unos 1.440 millones de personas y la masa de plustrabajo creció cerca de 46 %. Observe cómo se desplaza hacia Asia.
 mina:
   titulo: La mina planetaria, {anio}
-  parrafo: 'Martín Arboleda (2020) llama «mina planetaria» al sistema de extracción del capitalismo tardío: zonas de extracción dispersas por el planeta, unidas por cadenas logísticas a los centros de procesamiento y acumulación. Los arcos muestran los mayores flujos de carbón, petróleo y gas, minerales metálicos, otra minería y metales básicos entre pares de países ({total} mil millones de dólares entre los países de la tabla); los cuadrados, las horas trabajadas en la minería; el color, la renta de los recursos naturales.'
+  parrafo: 'Martín Arboleda (2020) llama «mina planetaria» al sistema de extracción del capitalismo tardío: zonas de extracción dispersas por el planeta, unidas por cadenas logísticas a los centros de procesamiento y acumulación. Los arcos muestran los mayores flujos de carbón, petróleo y gas, minerales metálicos, otra minería y metales básicos entre pares de países ({total} mil millones de dólares entre los países de la tabla); los cuadrados, las horas trabajadas en la minería; las etiquetas, los mayores productores de cada mineral clave y su parte de la producción mundial (World Mining Data); el color, la renta de los recursos naturales.'
   grupo_carbon: carbón
   grupo_petroleo_gas: petróleo y gas
   grupo_minerales_metalicos: minerales metálicos
@@ -192,6 +193,7 @@ mina:
   grupo_servicios_mineros: servicios mineros
   grupo_metales_basicos: metales básicos
   zonas: mayores zonas de extracción por horas trabajadas en la minería (personas ocupadas, base TiM)
-  nota: 'Tablas ICIO de la OCDE (96 economías; las demás están agrupadas en regiones y no tienen flujos propios: Guinea, Ghana, Malí, Irak, Irán, Venezuela) y Banco Mundial (renta de los recursos naturales, hasta 2021). Las horas de la minería incluyen a los trabajadores por cuenta propia.'
+  nota: 'Tablas ICIO de la OCDE (96 economías; las demás están agrupadas en regiones y no tienen flujos propios), World Mining Data 2026 (producción física de 65 minerales en 168 países, 2020–2024; Guinea, Ghana, Malí, Irak, Irán y Venezuela incluidos) y Banco Mundial (renta de los recursos naturales, hasta 2021). Las horas de la minería incluyen a los trabajadores por cuenta propia. Los minerales no se suman entre sí: sin precios comunes, la comparación es mineral por mineral.'
+  minerales: ¿dónde se extrae cada mineral? Tres mayores productores, {anio} (World Mining Data)
 armas:
   tiv: millones de TIV

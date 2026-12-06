@@ -655,6 +655,9 @@ content:
           - name: flujos_ia
             label: "flujos ia"
             type: string
+          - name: flujos_armas
+            label: "flujos armas"
+            type: string
           - name: flujos_cocaina
             label: "flujos cocaina"
             type: string
@@ -799,7 +802,7 @@ content:
             type: text
           - name: leyenda_guerra
             label: "leyenda guerra"
-            type: string
+            type: text
           - name: renta
             label: "renta"
             type: string
@@ -809,6 +812,15 @@ content:
           - name: leyenda_mina
             label: "leyenda mina"
             type: text
+          - name: leyenda_industria
+            label: "leyenda industria"
+            type: string
+          - name: leyenda_armas
+            label: "leyenda armas"
+            type: text
+          - name: minerales
+            label: "minerales"
+            type: string
       - name: criminal
         label: "Rama criminal"
         type: object
@@ -912,15 +924,27 @@ content:
           - name: gasto_horas
             label: "gasto horas"
             type: string
-          - name: conflictos
-            label: "conflictos"
-            type: string
-          - name: exportadores
-            label: "exportadores"
-            type: text
           - name: nota
             label: "nota"
             type: text
+          - name: violencia
+            label: "violencia"
+            type: string
+          - name: tipo_1
+            label: "tipo 1"
+            type: string
+          - name: tipo_2
+            label: "tipo 2"
+            type: string
+          - name: tipo_3
+            label: "tipo 3"
+            type: string
+          - name: industria
+            label: "industria"
+            type: string
+          - name: empresas
+            label: "empresas"
+            type: string
       - name: recorrido
         label: "Recorrido guiado"
         type: object
@@ -988,6 +1012,16 @@ content:
           - name: nota
             label: "nota"
             type: text
+          - name: minerales
+            label: "minerales"
+            type: string
+      - name: armas
+        label: "Armas (unidades)"
+        type: object
+        fields:
+          - name: tiv
+            label: "tiv"
+            type: string
 
   - name: globo_en
     label: "English: Globe tab (texts)"

@@ -75,6 +75,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 **The planetary mine and the gold and cocaine routes (Globe tab)**
 
 - Arboleda, M. (2020). *Planetary Mine: Territories of Extraction under Late Capitalism*. London: Verso.
+- Reichl, C. and Schatz, M. (2026). *World Mining Data 2026*. Vienna: Austrian Federal Ministry of Finance (ch. 6.4: production of mineral raw materials by country and mineral, 2020–2024).
 - World Bank. *World Development Indicators*: total natural resource rents and mineral, oil, gas and coal rents (% of GDP; NY.GDP.TOTL.RT.ZS, NY.GDP.MINR.RT.ZS, NY.GDP.PETR.RT.ZS, NY.GDP.NGAS.RT.ZS, NY.GDP.COAL.RT.ZS).
 
 - UNODC (2023). *Global Report on Cocaine 2023: Local dynamics, global challenges*. Vienna: UNODC.

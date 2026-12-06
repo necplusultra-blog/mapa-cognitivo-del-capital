@@ -264,6 +264,21 @@
     });
     return R;
   }
+  // World Mining Data: etiqueta sobre los mayores productores de cada mineral clave (parte de la producción mundial)
+  function etiquetasMinerales() {
+    if (S.flujos !== 'mineria' || !D.wmd) return [];
+    var W = D.wmd, cuenta = {}, R = [];
+    W.orden.forEach(function (h) {
+      (W.clave[h] || []).forEach(function (x, k) {
+        if (k > 1 || x[1] < 12 || (k === 1 && x[1] < 20)) return;
+        var P = D.paises[x[0]]; if (!P || !P.centro) return;
+        var n = cuenta[x[0]] = (cuenta[x[0]] || 0) + 1;
+        if (n > 4) return;
+        R.push({ lat: P.centro[0], lng: P.centro[1], tipo: 'mineral', abr: W.nombres[h][2], nombre: W.nombres[h][LANG === 'es' ? 0 : 1], cuota: x[1], orden: n - 1, iso: x[0] });
+      });
+    });
+    return R;
+  }
   function sedesIA() {
     if (S.flujos !== 'ia' || !D.ia) return [];
     return D.ia.empresas.filter(function (e) { return e.lat != null; }).map(function (e) { return { lat: e.lat, lng: e.lng, tipo: 'sede', nombre: e.empresa }; });
@@ -282,9 +297,12 @@
     G.polygonCapColor(function (f) { var iso = f.properties.iso; return atenuado(iso) ? 'rgba(30, 34, 42, .55)' : colorPais(iso); })
      .polygonAltitude(function (f) { return f.properties.iso === S.sel ? 0.012 : f.properties.iso === S.hover ? 0.009 : 0.004; })
      .polygonStrokeColor(function (f) { return f.properties.iso === S.sel ? C.ocre : 'rgba(232, 228, 216, .16)'; });
-    G.arcsData(arcos());
+    // cada flujo se dibuja dos veces: una línea base completa y tenue (la ruta entera, siempre visible) y un trazo
+    // luminoso que la recorre en el sentido del flujo
+    var A = arcos();
+    G.arcsData(A.map(function (a) { return Object.assign({}, a, { capa: 'base' }); }).concat(A));
     G.pointsData(puntosGuerra());
-    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion()));
+    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales()));
     setTimeout(leyenda, 60);
     if (todo !== false) { panel(); chispa(); }
   }
@@ -294,19 +312,32 @@
     var el = $('globo');
     G = Globe({ rendererConfig: { antialias: true, alpha: true, preserveDrawingBuffer: true } })(el)
       .backgroundColor('rgba(0,0,0,0)')
-      .showAtmosphere(true).atmosphereColor(C.agua).atmosphereAltitude(0.13)
+      .showAtmosphere(true).atmosphereColor('#7fb8c9').atmosphereAltitude(0.16)
       .showGraticules(true)
       .polygonsData(FEAT).polygonSideColor(function () { return 'rgba(0,0,0,0)'; }).polygonsTransitionDuration(250)
       .polygonLabel(function () { return ''; })
       .hexBinPointLat('lat').hexBinPointLng('lng').hexBinPointWeight('w')
       .hexBinResolution(3).hexMargin(0.18).hexBinMerge(true).hexTransitionDuration(0)
       .hexAltitude(function (d) { var a = d.sumWeight * escalaHex; if (d.sumWeight > maxHex) maxHex = d.sumWeight; return a; })
-      .hexTopColor(function (d) { return colHex(d.sumWeight * escalaHex); })
+      .hexTopColor(function (d) { var c = d3.color(colHex(d.sumWeight * escalaHex)); c.opacity = Math.min(1, 0.55 + 6 * d.sumWeight * escalaHex); return c.formatRgb(); })
       .hexSideColor(function (d) { var c = d3.color(colHex(d.sumWeight * escalaHex)).darker(1.1); c.opacity = 0.92; return c.formatRgb(); })
-      .arcColor(colorArco)
-      .arcStroke(function (d) { return d.modo === 'cocaina' || d.modo === 'oro' ? 0.25 + 1.1 * Math.sqrt(d.s) : d.modo === 'mineria' ? 0.1 + 1.2 * Math.sqrt(d.s) : 0.08 + 0.95 * Math.sqrt(d.s); })
-      .arcAltitudeAutoScale(0.26).arcDashLength(0.28).arcDashGap(0.72).arcDashInitialGap(function () { return Math.random(); })
-      .arcDashAnimateTime(function (d) { return 2600 + 1800 * (1 - d.s); }).arcsTransitionDuration(0)
+      .arcColor(function (d) {
+        var c = colorArco(d);
+        if (d.capa !== 'base') return c;
+        return c.map(function (x) { var k = d3.color(x); k.opacity = 0.10 + 0.22 * Math.sqrt(d.s); return k.formatRgb(); });
+      })
+      .arcStroke(function (d) {
+        var w = d.modo === 'cocaina' || d.modo === 'oro' ? 0.25 + 1.1 * Math.sqrt(d.s) : d.modo === 'mineria' ? 0.1 + 1.2 * Math.sqrt(d.s) : 0.08 + 0.95 * Math.sqrt(d.s);
+        return d.capa === 'base' ? w * 0.7 : w;
+      })
+      // altura según la distancia del gran círculo: los arcos largos (Asia–América) suben lo bastante para no
+      // hundirse tras el horizonte
+      .arcAltitude(function (d) { var g = d3.geoDistance([d.startLng, d.startLat], [d.endLng, d.endLat]); return Math.min(0.5, 0.04 + 0.26 * g); })
+      .arcCurveResolution(96)
+      .arcDashLength(function (d) { return d.capa === 'base' ? 1 : 0.16; })
+      .arcDashGap(function (d) { return d.capa === 'base' ? 0 : 0.84; })
+      .arcDashInitialGap(function (d) { return d.capa === 'base' ? 0 : Math.random(); })
+      .arcDashAnimateTime(function (d) { return d.capa === 'base' ? 0 : 2400 + 2200 * (1 - d.s); }).arcsTransitionDuration(0)
       .arcLabel(etiquetaArco)
       .htmlElement(function (d) {
         var e = document.createElement('div');
@@ -316,6 +347,10 @@
         if (d.tipo === 'guerra') {
           e.className = 'marca-guerra'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
           e.title = nom(d.iso) + ': ' + fmt(d.v, 0); return e;
+        }
+        if (d.tipo === 'mineral') {
+          e.className = 'marca-mineral'; e.innerHTML = '<b>' + esc(d.abr) + '</b> ' + fmt(d.cuota, 0) + ' %';
+          e.style.marginTop = (14 + d.orden * 17) + 'px'; e.title = d.nombre + ': ' + fmt(d.cuota, 1) + ' %'; return e;
         }
         if (d.tipo === 'mina') {
           e.className = 'marca-mina'; e.style.width = e.style.height = d.px.toFixed(0) + 'px'; return e;
@@ -403,6 +438,7 @@
       var rn = serieCercana(P.renta, j, 5), hm = serieCercana(P.horas_min, j, 3);
       if (rn != null) h += fila(T('panel.renta'), fmt(rn, 1) + ' %');
       if (hm != null) h += fila(T('panel.horas_min'), fmt(hm, 0) + ' M h');
+      if (P.minerales && D.wmd) h += fila(T('panel.minerales'), P.minerales.slice(0, 3).map(function (m) { return D.wmd.nombres[m[0]][LANG === 'es' ? 0 : 1] + ' ' + fmt(m[1], 0) + ' %'; }).join(', '));
     }
     if (S.guerra || S.color === 'gasto') {
       var g = serieCercana(P.gasto_pct, j), yg = GG ? anioGG('muertes_paises', S.anio) : null, m = yg != null ? (GG.muertes_paises[String(yg)] || {})[iso] : null;
@@ -482,10 +518,15 @@
       reproduciendo = setInterval(function () { if (S.anio >= a1) { parar(); return; } fijarAnio(S.anio + 1); }, 900);
     };
     function parar() { clearInterval(reproduciendo); reproduciendo = null; var b = $('btn-play'); b.textContent = '▶'; b.setAttribute('aria-label', T('mandos.reproducir')); }
-    $('anio-grande').textContent = S.anio;
+    $('anio-grande').textContent = S.anio; progreso();
+  }
+  function progreso() {
+    var r = $('rango'); if (!r) return;
+    var p = (S.anio - D.anios[0]) / (D.anios[D.anios.length - 1] - D.anios[0]) * 100;
+    r.style.setProperty('--p', p.toFixed(1) + '%');
   }
   function fijarAnio(y) {
-    S.anio = y; $('rango').value = y; $('anio-grande').textContent = y;
+    S.anio = y; $('rango').value = y; $('anio-grande').textContent = y; progreso();
     actualizarCapas(); tip();
   }
   function chispa() {
@@ -501,6 +542,24 @@
   }
 
   // ------------------------------------------------------------------ panel
+  // las cifras del panel cuentan desde su valor anterior hasta el nuevo (0,6 s), sin cambiar lo que dicen
+  var previas = {};
+  function animarCifras(raiz) {
+    raiz.querySelectorAll('.cifra .v').forEach(function (el, k) {
+      var nodo = el.firstChild; if (!nodo || nodo.nodeType !== 3) return;
+      var txt = nodo.textContent, clave = (el.parentNode.querySelector('.l') || {}).textContent || k;
+      var num = parseFloat(LANG === 'es' ? txt.replace(/\./g, '').replace(',', '.') : txt.replace(/,/g, ''));
+      var dec = (txt.split(LANG === 'es' ? ',' : '.')[1] || '').length, antes = previas[clave];
+      previas[clave] = num;
+      if (!isFinite(num) || antes == null || antes === num || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var t0 = performance.now();
+      (function paso(t) {
+        var p = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - p, 3);
+        nodo.textContent = (txt.charAt(0) === '+' && num > 0 ? '+' : '') + fmt(antes + (num - antes) * e, dec);
+        if (p < 1) requestAnimationFrame(paso); else nodo.textContent = txt;
+      })(t0);
+    });
+  }
   function cifra(v, unidad, etiqueta, clase) {
     return '<div class="cifra' + (clase ? ' ' + clase : '') + '"><div class="v">' + v + (unidad ? '<small>' + esc(unidad) + '</small>' : '') + '</div><div class="l">' + esc(etiqueta) + '</div></div>';
   }
@@ -520,6 +579,7 @@
         + cifra(fmt(P.e[j], 2), '', T('panel.e')) + cifra(fmt(parte, 1), '%', T('panel.parte'))
         + cifra(fmt(val(P, 'minutos', S.anio), 0), 'min', T('panel.minutos')) + cifra(fmt(val(P, 'densidad', S.anio), 1), '', T('panel.densidad'))
         + transferencia('icio', S.sel) + transferencia('comercio', S.sel) + '</div>';
+      if (P.minerales && P.minerales.length && D.wmd) h += '<p class="medicion">' + esc(T('panel.minerales')) + ' (' + D.wmd.anio + '): ' + P.minerales.map(function (m) { return esc(D.wmd.nombres[m[0]][LANG === 'es' ? 0 : 1]) + ' ' + fmt(m[1], 1) + ' %' + (m[2] <= 3 ? ' (' + m[2] + '.º)' : ''); }).join(', ') + '</p>';
       h += '<h3>' + esc(T('panel.serie')) + '</h3><div class="serie" id="serie"></div>';
       h += '<button class="boton" id="btn-mundo">' + esc(T('panel.volver_mundo')) + '</button>';
     } else {
@@ -540,12 +600,13 @@
     h += '<p class="fuente">' + esc(T('panel.ayuda')) + '<br>' + esc(T('panel.nota_datos', { fecha: META.actualizado || '' })) + '</p>';
     var A = $('panel'), st = A.scrollTop; A.innerHTML = h; A.scrollTop = st;
     if ($('btn-mundo')) $('btn-mundo').onclick = function () { seleccionar(null); G.pointOfView({ altitude: VISTA.altitude }, 900); };
-    A.querySelectorAll('.ranking li[data-iso]').forEach(function (li) { li.onclick = function () { seleccionar(li.getAttribute('data-iso'), true); }; });
+    A.querySelectorAll('.ranking li[data-iso], .minerales a[data-iso]').forEach(function (li) { li.onclick = function () { seleccionar(li.getAttribute('data-iso'), true); }; });
     A.querySelectorAll('.lineas-crimen li').forEach(function (li) {
       li.onclick = function () { var l = li.getAttribute('data-linea'); S.linea = S.linea === l ? null : l; actualizarCapas(); };
     });
     if (P) serie(P);
     leyenda();
+    animarCifras(A);
   }
   function seccionFlujos() {
     var h = '', m = S.flujos;
@@ -578,7 +639,18 @@
       Z.sort(function (a, b) { return b[1] - a[1]; });
       h += '<p class="fuente">' + esc(T('mina.zonas')) + '</p><ol class="ranking">';
       Z.slice(0, 8).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + '</span><span class="val">' + fmt(x[1], 0) + ' M h</span><span class="barra-r"><span style="width:' + (x[1] / Z[0][1] * 100).toFixed(1) + '%;background:#d0783f"></span></span></li>'; });
-      h += '</ol><p class="fuente">' + T('mina.nota') + '</p>';
+      h += '</ol>';
+      if (D.wmd) {
+        var W = D.wmd;
+        h += '<p class="fuente">' + esc(T('mina.minerales', { anio: W.anio })) + '</p><ul class="minerales">';
+        W.orden.forEach(function (k) {
+          var L3 = (W.clave[k] || []).slice(0, 3); if (!L3.length) return;
+          h += '<li><span class="mn"><b>' + esc(W.nombres[k][2]) + '</b> ' + esc(W.nombres[k][LANG === 'es' ? 0 : 1]) + '</span><span class="pr">' +
+            L3.map(function (x) { return '<a data-iso="' + x[0] + '">' + esc(D.paises[x[0]] ? nom(x[0]) : x[0]) + '</a> ' + fmt(x[1], 0) + ' %'; }).join(' · ') + '</span></li>';
+        });
+        h += '</ul>';
+      }
+      h += '<p class="fuente">' + T('mina.nota') + '</p>';
     } else if (m === 'ia' && D.ia) {
       h += '<h3>' + esc(T('flujos.ia_titulo')) + '</h3><p class="muted">' + T('flujos.ia_parrafo', { mu: fmt(D.ia.mu_mundial, 1) }) + '</p><ol class="ranking">';
       var E = D.ia.empresas.slice().sort(function (a, b) { return b.ganancia_musd - a.ganancia_musd; }), mx2 = E.length ? E[0].ganancia_musd : 1;
@@ -746,11 +818,16 @@
     S.anio = D.anios[D.anios.length - 1];
     var bj = $('bajada'); if (bj) bj.textContent = T('cabecera.bajada', { n: D.n_paises, desde: D.anios[0], hasta: S.anio });
     $('estado').textContent = '';
+    var cg = $('cargador'); if (cg) { cg.classList.add('fuera'); setTimeout(function () { cg.remove(); }, 900); }
     construirEscalas(); estimarEscalaHex();
     montar(); mandos(); tiempo(); actualizarCapas();
     window.GLOBO = { globo: G, estado: S, datos: D };   // para depurar desde la consola
   }
-  $('estado').textContent = LANG === 'es' ? 'Cargando el globo…' : 'Loading the globe…';
+  (function () {
+    var cg = document.createElement('div'); cg.id = 'cargador'; cg.className = 'cargador';
+    cg.innerHTML = '<div class="anillo"></div><div class="txt">' + (LANG === 'es' ? 'Cargando la representación planetaria' : 'Loading the planetary representation') + '</div>';
+    $('lamina').appendChild(cg);
+  })();
   Promise.all([
     fetch(BASE + 'data/globo.json').then(function (r) { return r.json(); }),
     fetch(BASE + 'vendor/paises-50m.json').then(function (r) { return r.json(); }),

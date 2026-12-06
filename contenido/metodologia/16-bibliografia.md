@@ -75,6 +75,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 **La mina planetaria y las rutas del oro y de la cocaína (pestaña Globo)**
 
 - Arboleda, M. (2020). *Planetary Mine: Territories of Extraction under Late Capitalism*. Londres: Verso.
+- Reichl, C. y Schatz, M. (2026). *World Mining Data 2026*. Viena: Ministerio Federal de Finanzas de Austria (cap. 6.4: producción de materias primas minerales por país y mineral, 2020–2024).
 - Banco Mundial. *World Development Indicators*: renta total de los recursos naturales y renta de los minerales, el petróleo, el gas y el carbón (% del PIB; NY.GDP.TOTL.RT.ZS, NY.GDP.MINR.RT.ZS, NY.GDP.PETR.RT.ZS, NY.GDP.NGAS.RT.ZS, NY.GDP.COAL.RT.ZS).
 
 - UNODC (2023). *Global Report on Cocaine 2023: Local dynamics, global challenges*. Viena: UNODC.

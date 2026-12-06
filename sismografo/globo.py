@@ -33,6 +33,8 @@ cada región, según el PIB de los países. Supone márgenes iguales en todas la
 Rutas de la cocaína y del oro: tramos documentados por UNODC, Swissaid, GI-TOC y otras fuentes, con su volumen cuando
 la fuente lo da (toneladas) o cualitativo (alto, bajo). Son esquemáticos.
 
+Producción minera: World Mining Data 2026 (mineria.py): parte mundial de cada mineral por país y mayores productores.
+
 Guerra y armas: muertes en combate (UCDP), gasto militar y comercio de armas (SIPRI), vía Banco Mundial (guerra.py).
 """
 import gettext
@@ -230,6 +232,26 @@ def flujos_mineros(validos, max_por_anio=240):
         out[str(int(y))] = [[r.de, r.a, r.grupo, round(float(r.exportaciones_musd) / 1e3, 3), round(float(r.horas_mill), 1)]
                             for r in g.head(max_por_anio).itertuples()]
     return dict(anios=sorted(int(a) for a in out), flujos=out, total=tot)
+
+
+def produccion_minera(paises):
+    """World Mining Data: lo que se extrae en cada país (parte mundial de cada mineral) y los mayores productores de los
+    minerales clave, del último año."""
+    from sismografo.mineria import MINERALES, CLAVE
+    fn = os.path.join(RAIZ, 'resultados', 'mineria_produccion_wmd.csv')
+    if not os.path.exists(fn): return None
+    W = pd.read_csv(fn)
+    y = int(W.anio.max()); W = W[W.anio == y]
+    nombres = {h: list(v[:3]) for h, v in MINERALES.items()}
+    for iso, g in W.groupby('pais'):
+        if iso not in paises: continue
+        g = g[(g.cuota_mundial >= 2) | (g.lugar <= 3)].sort_values('cuota_mundial', ascending=False).head(6)
+        paises[iso]['minerales'] = [[h, round(float(c), 1), int(l)] for h, c, l in zip(g.hoja, g.cuota_mundial, g.lugar)]
+    clave = {}
+    for h in CLAVE:
+        g = W[W.hoja == h].sort_values('lugar').head(5)
+        if len(g): clave[h] = [[p, round(float(c), 1)] for p, c in zip(g.pais, g.cuota_mundial)]
+    return dict(anio=y, nombres=nombres, clave=clave, orden=CLAVE)
 
 
 def mineria(paises, anios):
@@ -471,6 +493,7 @@ def construir(dir_res=None, dir_site=None):
     rut = rutas(paises)
     gue = guerra(paises, anios)
     mineria(paises, anios)
+    wmd = produccion_minera(paises)
     mi = flujos_mineros(validos)
     if mi: flujos['mineria'] = mi
 
@@ -500,7 +523,7 @@ def construir(dir_res=None, dir_site=None):
                mundo=dict(obreros=[_r(v, 1) for v in tot.obreros], plus=[_r(v / 1e3, 1) for v in tot.plus],
                           plus_neto=[_r(v / 1e3, 1) for v in tot.plus_neto], horas=[_r(v / 1e3, 1) for v in tot.horas],
                           pob=[_r(v, 1) for v in pob_mundo.values]),
-               flujos=flujos, criminal=crim, criminal_totales=crim_tot, ia=ia_, rutas=rut, guerra=gue)
+               flujos=flujos, criminal=crim, criminal_totales=crim_tot, ia=ia_, rutas=rut, guerra=gue, wmd=wmd)
     os.makedirs(os.path.join(dir_site, 'data'), exist_ok=True)
     with open(os.path.join(dir_site, 'data', 'globo.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))

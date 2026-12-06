@@ -1,7 +1,7 @@
 {
   "title": "Mapa cognitivo del capital: tasa y masa de ganancia y de plusvalor (EE.UU. y mundo)",
   "upload_type": "software",
-  "description": "Mapa cognitivo del capitalismo contemporáneo (en el sentido de Jameson, 1988): observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor de EE.UU. y del mundo, organizado como un espacio de especificaciones teóricamente explícitas, con detección endógena de quiebres, masa mundial de plustrabajo en horas, contratendencias, transformación de valores en precios y fuerzas productivas. Incluye el código, los datos derivados (CC BY 4.0) y el sitio en español e inglés británico: https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/. Trabajo realizado en el marco de la tesis doctoral de Pablo Ignacio Jiménez Cea, «Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe» (Doctorado en Sociología, ICSyH «Alfonso Vélez Pliego», BUAP), dirigida por el Dr. Alfonso García Vela.",
+  "description": "Mapa cognitivo del capitalismo contemporáneo (en el sentido de Jameson, 1988): observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor de EE.UU. y del mundo, organizado como un espacio de especificaciones teóricamente explícitas, con detección endógena de quiebres, masa mundial de plustrabajo en horas, contratendencias, transformación de valores en precios, fuerzas productivas, rama criminal, guerra e industria de armas, y una representación planetaria (pestaña Globo) con la ubicación del proletariado productivo, las transferencias bilaterales de valor (ICIO), la mina planetaria, la apropiación por las corporaciones de la IA, las rutas de la cocaína y del oro, la violencia organizada (UCDP GED) y las transferencias de armas (SIPRI). Incluye el código, los datos derivados (CC BY 4.0) y el sitio en español e inglés británico: https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/. Trabajo realizado en el marco de la tesis doctoral de Pablo Ignacio Jiménez Cea, «Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe» (Doctorado en Sociología, ICSyH «Alfonso Vélez Pliego», BUAP), dirigida por el Dr. Alfonso García Vela.",
   "creators": [
     {
       "name": "Jiménez Cea, Pablo Ignacio",
@@ -21,9 +21,14 @@
     "rate of profit",
     "surplus value",
     "cognitive mapping",
-    "Marx"
+    "Marx",
+    "transferencia de valor",
+    "mina planetaria",
+    "industria de armas",
+    "unequal exchange",
+    "planetary mine"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "notes": "Beca de la Secretaría de Ciencia, Humanidades, Tecnología e Innovación (SECIHTI), México, número 4052073.",
   "related_identifiers": [
     {
