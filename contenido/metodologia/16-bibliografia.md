@@ -175,13 +175,15 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 
 **Antagonismo de clase (portada §10f, Lectura §08b y pestaña Globo)**
 
+- ACLED (2026). *Aggregated Data*: eventos de manifestación y violencia política por semana y región administrativa de primer nivel, seis archivos regionales hasta la semana del 28 de noviembre de 2026 [descargados el 11 de diciembre de 2026]. Armed Conflict Location & Event Data. https://acleddata.com/
 - Carnegie Endowment for International Peace (2026). *Global Protest Tracker* [hoja de cálculo pública, actualizada en octubre de 2026; descargada el 10 de diciembre de 2026]. Washington, D.C.: Carnegie Endowment. https://carnegieendowment.org/features/global-protest-tracker
 - Clover, J. (2016). *Riot. Strike. Riot: The New Era of Uprisings*. Londres: Verso.
 - Freedom House (2026). *China Dissent Monitor*, boletines 11 (octubre–diciembre de 2025) y 13 (julio–septiembre de 2026). Washington, D.C.: Freedom House. https://chinadissent.net/
 - Jiménez Cea, P. I. (2026). *Revuelta, capital y praxis social*. Puebla.
-- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*.
+- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*. Ciudad de México: Siglo XXI.
 - OACNUDH (2025). *Human Rights Violations and Abuses related to the Protests of July and August 2024 in Bangladesh*. Ginebra: Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos.
 - OIT. *Industrial Relations Data (IRdata)*: días no trabajados por huelgas y cierres patronales, trabajadores involucrados y número de huelgas (STR_DAYS_ECO_RT_A, STR_DAYS_ECO_NB_A, STR_WORK_ECO_NB_A, STR_TSTR_ECO_NB_A), ILOSTAT.
+- Raleigh, C., Kishi, R. y Linke, A. (2023). Political instability patterns are obscured by conflict dataset scope conditions, sources, and coding choices. *Humanities and Social Sciences Communications*, 10, 74. https://doi.org/10.1057/s41599-023-01559-4
 - Silver, B. J. (2003). *Forces of Labor: Workers' Movements and Globalization since 1870*. Cambridge: Cambridge University Press.
 - UNAMI y OACNUDH (2020). *Human Rights Violations and Abuses in the Context of Demonstrations in Iraq, October 2019 to April 2020*. Bagdad: Misión de Asistencia de las Naciones Unidas para el Iraq.
 - Las demás fuentes de cada episodio (defensorías del pueblo, Amnistía Internacional, Iran Human Rights, Indepaz y Temblores, centrales sindicales, prensa) están en la columna «fuente» de la descarga `antagonismo_episodios.csv` y en `datos_cache/antagonismo/complementos.csv`.

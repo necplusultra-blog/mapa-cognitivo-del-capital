@@ -6,6 +6,8 @@
   - capa «Antagonismo de clase» en el globo, con colores por días de huelga y por episodios de clase, y paso 12 del recorrido;
   - sección 10f de la página principal, sección 08b de la Lectura y familia «antagonismo de clase» en el Mapa (con su paso del recorrido y su glosario);
   - descargas `antagonismo_episodios.csv`, `antagonismo_paises.csv`, `antagonismo_serie.csv`, `antagonismo_trayectorias.csv` y `antagonismo_huelgas_oit.csv`.
+- **ACLED en la capa de antagonismo** (11 de diciembre de 2026): protestas y manifestaciones violentas por país y año desde 2018 (datos agregados de ACLED hasta el 28 nov. 2026), color «Protestas por millón de habitantes» y quince focos subnacionales por año en el globo, párrafo y nota en la sección 10f, tres series nuevas en el Mapa y el glosario, descarga `antagonismo_acled_paises_2018_2025.csv`. El repositorio guarda sólo agregados derivados (`datos_cache/acled/`, reconstruibles con `herramientas/acled.py`), porque los términos de ACLED no permiten republicar sus datos.
+- Referencia completa de Marx (2025) y nota sobre la copia pública de la hoja de Carnegie en el repositorio.
 
 ## v1.2.0 (5 de diciembre de 2026)
 

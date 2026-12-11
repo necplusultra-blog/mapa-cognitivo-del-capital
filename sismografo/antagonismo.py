@@ -41,6 +41,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARNEGIE = os.path.join(RAIZ, 'datos_cache', 'carnegie', 'global_protest_tracker_2026-12-10.csv')
 COMPLEMENTOS = os.path.join(RAIZ, 'datos_cache', 'antagonismo', 'complementos.csv')
 ILO = os.path.join(RAIZ, 'datos_cache', 'ilo')
+ACLED = os.path.join(RAIZ, 'datos_cache', 'acled')    # agregados derivados (herramientas/acled.py)
 DESDE = 2018
 FECHA_CORTE = (2026, 10)          # última actualización de la hoja de Carnegie (octubre de 2026)
 
@@ -209,6 +210,14 @@ def huelgas():
     return H[H.anio >= 2010].sort_values(['iso3', 'anio'])
 
 
+def acled():
+    """Agregados anuales de ACLED por país (protestas, manifestaciones violentas, muertes) y focos subnacionales."""
+    fp, ff = os.path.join(ACLED, 'acled_pais_anio.csv'), os.path.join(ACLED, 'acled_focos.csv')
+    if not os.path.exists(fp):
+        return None, None
+    return pd.read_csv(fp), pd.read_csv(ff)
+
+
 def tasa_ganancia_pwt():
     """Tasa de ganancia bruta de la PWT 11.0 por país, (1 − labsh) · cgdpo / cn, como en sismografo/mundo.py."""
     fn = os.path.join(RAIZ, 'datos_cache', 'pwt110.dta')
@@ -273,7 +282,7 @@ def cruce(E, H, R):
 def construir(dir_res=None, dir_site=None):
     dir_res = dir_res or os.path.join(RAIZ, 'resultados')
     dir_site = dir_site or os.path.join(RAIZ, 'site')
-    E = episodios(); H = huelgas(); R = tasa_ganancia_pwt()
+    E = episodios(); H = huelgas(); R = tasa_ganancia_pwt(); AP, AF = acled()
     cols = ['iso3', 'Country', 'nombre_es', 'nombre_en', 'anio', 'mes', 'fin', 'meses', 'pico', 'muertos', 'huelga_general', 'grande',
             'largo', 'represion', 'fuerte', 'excluido', 'contenido', 'clase', 'economico', 'violento', 'covid', 'resultado', 'ciudad',
             'lat', 'lon', 'ubicacion', 'fuente', 'url']
@@ -291,6 +300,12 @@ def construir(dir_res=None, dir_site=None):
         serie.append(dict(anio=y, episodios=int(len(f)), episodios_clase=int(f.clase.sum()), episodios_otros=int((~f.clase).sum()),
                           huelgas_generales=int(f.huelga_general.sum()), paises_revuelta=int(f.iso3.nunique()),
                           muertos_represion=float(f.muertos.sum()) if f.muertos.notna().any() else 0.0))
+    if AP is not None:
+        for d in serie:
+            a = AP[AP.anio == d['anio']]
+            d['protestas_acled'] = round(float(a.protesta.sum()) / 1e3, 2)
+            d['manif_violentas_acled'] = round(float(a.violenta.sum()) / 1e3, 2)
+            d['muertes_manif_acled'] = float((a.muertes_fuerza_excesiva + a.muertes_manif_violentas).sum())
     S = pd.DataFrame(serie)
     # mediana de las trayectorias (episodios de clase) y del contraste mundial en los mismos años
     T = pd.DataFrame(tray, columns=['iso3', 'anio'] + [f'r{k}' for k in range(-5, 1)] + [f'm{k}' for k in range(-5, 1)])
@@ -325,8 +340,31 @@ def construir(dir_res=None, dir_site=None):
     china = dict(iso='CHN', ciudad='Shenzhen', lat=22.543, lng=114.058, eventos={'2024': 3704, '2025': 5343},
                  obreros_q4_2025=54, laborales_q3_2026=45.2, construccion=52.8, provincia='Guangdong', provincia_pct=16,
                  fuente='China Dissent Monitor (Freedom House), boletines 11 y 13', url='https://freedomhouse.org/report/china-dissent-monitor/2025/issue-11-october-december-2025')
+    ac = None
+    if AP is not None:
+        ac = dict(paises={iso: {str(int(r.anio)): [int(r.protesta), int(r.violenta), int(r.muertes_fuerza_excesiva + r.muertes_manif_violentas)]
+                                for r in g.itertuples()} for iso, g in AP.groupby('iso3')},
+                  focos=[dict(iso=r.iso3, n=r.admin1, a=int(r.anio), ev=int(r.eventos), lat=float(r.lat), lng=float(r.lon)) for r in AF.itertuples()],
+                  ultimo=int(AP.anio.max()))
+        # parte de las protestas y manifestaciones violentas (2018–2025) en los países con episodios de clase
+        cl = set(F[F.clase].iso3)
+        a = AP[AP.anio <= 2025]; tot = (a.protesta + a.violenta)
+        ac['parte_clase_pct'] = round(float(tot[a.iso3.isin(cl)].sum() / tot.sum() * 100), 1)
+        ac['paises_clase'] = len(cl)
+        ac['total_2018_2025'] = int(tot.sum())
+        try:   # población de esos países en 2018 (PWT, vía el globo), como término de comparación
+            with open(os.path.join(dir_site, 'data', 'globo.json'), encoding='utf-8') as fg:
+                gl = json.load(fg)
+            j = gl['anios'].index(2018)
+            pob = {k: v['pob'][j] for k, v in gl['paises'].items() if v['pob'][j]}
+            ac['pob_clase_pct'] = round(sum(v for k, v in pob.items() if k in cl) / sum(pob.values()) * 100, 1)
+        except (OSError, ValueError, KeyError):
+            ac['pob_clase_pct'] = None
+        ac['muertes_2018_2025'] = int((a.muertes_fuerza_excesiva + a.muertes_manif_violentas).sum())
+        a.groupby('iso3')[['protesta', 'violenta', 'turba', 'muertes_fuerza_excesiva', 'muertes_manif_violentas']].sum().reset_index() \
+            .to_csv(os.path.join(dir_res, 'antagonismo_acled_paises_2018_2025.csv'), index=False)
     out = dict(desde=DESDE, corte='%d-%02d' % FECHA_CORTE, episodios=epis, serie=serie, tray_mediana=tray_med, grupos=grupos, parte=parte,
-               paises=X.replace({np.nan: None}).to_dict(orient='records'), trayectorias=tray, huelgas=hu, china=china,
+               paises=X.replace({np.nan: None}).to_dict(orient='records'), trayectorias=tray, huelgas=hu, china=china, acled=ac,
                resumen=dict(fuertes=int(len(F)), clase=int(F.clase.sum()), paises=int(F.iso3.nunique()),
                             huelgas_generales=int(F.huelga_general.sum()), muertos=n(F.muertos.sum(), 0),
                             excluidos=int((E.excluido & (E.grande | E.largo | E.huelga_general | E.represion)).sum()),

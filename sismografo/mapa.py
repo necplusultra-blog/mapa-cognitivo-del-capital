@@ -136,7 +136,7 @@ FAM_EN = {'masa y tasa de plusvalor': 'mass and rate of surplus value', 'seis le
           'corporaciones de la IA': 'AI corporations', 'masa mundial': 'world mass', 'rama criminal': 'criminal branch',
           'antagonismo de clase': 'class antagonism'}
 # series del antagonismo de clase (sismografo/antagonismo.py, 10 dic. 2026)
-SERIES_ANTAGONISMO = ['episodios', 'episodios_clase', 'episodios_otros', 'huelgas_generales', 'paises_revuelta', 'muertos_represion']
+SERIES_ANTAGONISMO = ['episodios', 'episodios_clase', 'episodios_otros', 'huelgas_generales', 'paises_revuelta', 'muertos_represion', 'protestas_acled', 'manif_violentas_acled', 'muertes_manif_acled']
 
 
 def _serie_antagonismo():

@@ -175,13 +175,15 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 
 **Class antagonism (home page §10f, Reading §08b and Globe tab)**
 
+- ACLED (2026). *Aggregated Data*: demonstration and political violence events by week and first-level administrative region, six regional files up to the week of 28 November 2026 [downloaded on 11 December 2026]. Armed Conflict Location & Event Data. https://acleddata.com/
 - Carnegie Endowment for International Peace (2026). *Global Protest Tracker* [public spreadsheet, updated in October 2026; downloaded on 10 December 2026]. Washington, D.C.: Carnegie Endowment. https://carnegieendowment.org/features/global-protest-tracker
 - Clover, J. (2016). *Riot. Strike. Riot: The New Era of Uprisings*. London: Verso.
 - Freedom House (2026). *China Dissent Monitor*, issues 11 (October–December 2025) and 13 (July–September 2026). Washington, D.C.: Freedom House. https://chinadissent.net/
 - ILO. *Industrial Relations Data (IRdata)*: days not worked due to strikes and lockouts, workers involved and number of strikes (STR_DAYS_ECO_RT_A, STR_DAYS_ECO_NB_A, STR_WORK_ECO_NB_A, STR_TSTR_ECO_NB_A), ILOSTAT.
 - Jiménez Cea, P. I. (2026). *Revuelta, capital y praxis social*. Puebla.
-- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*.
+- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*. Mexico City: Siglo XXI.
 - OHCHR (2025). *Human Rights Violations and Abuses related to the Protests of July and August 2024 in Bangladesh*. Geneva: Office of the United Nations High Commissioner for Human Rights.
+- Raleigh, C., Kishi, R. and Linke, A. (2023). Political instability patterns are obscured by conflict dataset scope conditions, sources, and coding choices. *Humanities and Social Sciences Communications*, 10, 74. https://doi.org/10.1057/s41599-023-01559-4
 - Silver, B. J. (2003). *Forces of Labor: Workers' Movements and Globalization since 1870*. Cambridge: Cambridge University Press.
 - UNAMI and OHCHR (2020). *Human Rights Violations and Abuses in the Context of Demonstrations in Iraq, October 2019 to April 2020*. Baghdad: United Nations Assistance Mission for Iraq.
 - The other sources for each episode (ombudsman offices, Amnesty International, Iran Human Rights, Indepaz and Temblores, trade-union centres, the press) are in the «fuente» column of the download `antagonismo_episodios.csv` and in `datos_cache/antagonismo/complementos.csv`.

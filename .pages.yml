@@ -643,6 +643,9 @@ content:
           - name: color_huelgas
             label: "color huelgas"
             type: string
+          - name: color_protestas
+            label: "color protestas (ACLED)"
+            type: string
           - name: color_revueltas
             label: "color revueltas"
             type: string
@@ -835,6 +838,9 @@ content:
             type: text
           - name: leyenda_antag_china
             label: "leyenda antag china"
+            type: text
+          - name: leyenda_antag_foco
+            label: "leyenda antag foco (ACLED)"
             type: text
           - name: minerales
             label: "minerales"
@@ -1115,6 +1121,15 @@ content:
           - name: china_corto
             label: "china corto"
             type: string
+          - name: foco_eventos
+            label: "foco eventos (ACLED)"
+            type: string
+          - name: acled_pais
+            label: "acled país"
+            type: string
+          - name: acled
+            label: "acled (panel)"
+            type: text
           - name: nota
             label: "nota"
             type: text

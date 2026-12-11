@@ -50,6 +50,7 @@
     if (k === 'renta') return serieCercana(P.renta, j, 5);
     if (k === 'muertes') return serieCercana(P.muertes, j);
     if (k === 'huelgas') return huelgasPais(P.iso, anio);
+    if (k === 'protestas') return protestasPais(P, anio);
     if (k === 'revueltas') { if (!datosAntag()) return null; var n = episodiosVisibles().filter(function (e) { return e.iso === P.iso && e.clase; }).length; return n || null; }
     var a = P[k]; return a ? a[j] : null;
   }
@@ -93,6 +94,7 @@
     ESC.gasto = { f: d3.scaleSequential(rampaG).domain([0, 6]).clamp(true), d: [0, 6], dec: 0, suf: ' %' };
     var rampaA = d3.interpolateRgbBasis(['#1f1a1a', '#4d2320', '#93331f', '#ff5a36', '#ffc7a6']);
     ESC.huelgas = { f: d3.scaleSequentialLog(rampaA).domain([1, 300]).clamp(true), d: [1, 300], dec: 0, log: true };
+    ESC.protestas = { f: d3.scaleSequentialLog(rampaA).domain([1, 200]).clamp(true), d: [1, 200], dec: 0, log: true };
     ESC.revueltas = { f: d3.scaleSequential(rampaA).domain([0, 6]).clamp(true), d: [0, 6], dec: 0 };
   }
   function colorPais(iso) {
@@ -306,6 +308,22 @@
     for (var y = anio; y >= anio - 3; y--) { var h = AN.huelgas[iso][String(y)]; if (h && h[0] != null) return h[0]; }
     return null;
   }
+  // protestas y manifestaciones violentas registradas por ACLED en el año, por millón de habitantes
+  function acledPais(iso, anio) {
+    if (!datosAntag() || !AN.acled || !AN.acled.paises[iso] || anio < AN.desde) return null;
+    return AN.acled.paises[iso][String(anio)] || null;
+  }
+  function protestasPais(P, anio) {
+    var a = acledPais(P.iso, anio), j = i(anio), p = j >= 0 ? P.pob[j] : null;
+    return a && p ? (a[0] + a[1]) / p : null;
+  }
+  // focos subnacionales: las quince unidades administrativas con más protestas del año
+  function focosAntag() {
+    if (!AN || !AN.acled) return [];
+    var F = AN.acled.focos.filter(function (f) { return f.a === S.anio; });
+    var mx = d3.max(AN.acled.focos, function (f) { return f.ev; }) || 1;
+    return F.map(function (f) { return { lat: f.lat, lng: f.lng, tipo: 'foco', f: f, iso: f.iso, px: 7 + 13 * Math.sqrt(f.ev / mx) }; });
+  }
   function marcadoresAntag() {
     if (!S.antag || !datosAntag()) return [];
     var ult = S.anio === D.anios[D.anios.length - 1], R = [];
@@ -315,7 +333,7 @@
       R.push({ lat: e.lat, lng: e.lng, tipo: 'revuelta', e: e, iso: e.iso, nueva: e.a === S.anio || (ult && e.a > S.anio), px: 9 + 26 * Math.sqrt(p / 5e6) });
     });
     if (AN.china) R.push({ lat: AN.china.lat, lng: AN.china.lng, tipo: 'china', iso: 'CHN', px: 40 });
-    return R;
+    return focosAntag().concat(R);
   }
   function nomEpisodio(e) { return (LANG === 'es' && e.n_es) ? e.n_es : e.n_en; }
   function etiquetas() {
@@ -402,6 +420,10 @@
           e.title = nomEpisodio(ep) + ' · ' + ep.ciudad + ' · ' + ep.a + (ep.pico >= 1000 ? ' · ' + fmt(ep.pico, 0) : '') + (ep.muertos ? ' · ' + fmt(ep.muertos, 0) + ' ' + T('antagonismo.muertos_corto') : '');
           return e;
         }
+        if (d.tipo === 'foco') {
+          e.className = 'marca-foco'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
+          e.title = d.f.n + ' (' + nom(d.iso) + ') · ' + d.f.a + ' · ' + fmt(d.f.ev, 0) + ' ' + T('antagonismo.foco_eventos'); return e;
+        }
         if (d.tipo === 'china') {
           e.className = 'marca-china'; e.style.width = e.style.height = d.px + 'px'; e.title = T('antagonismo.china_corto'); return e;
         }
@@ -467,7 +489,7 @@
     }
     return null;
   }
-  function nom(iso) { var P = D.paises[iso]; return P ? (LANG === 'es' ? P.es : P.en) : iso; }
+  function nom(iso) { var P = D.paises[iso]; return P ? (LANG === 'es' ? P.es : P.en) : ({ XKX: 'Kosovo', PSE: 'Palestina' }[iso] || iso); }
 
   // ------------------------------------------------------------------ tooltip
   function tip() {
@@ -492,11 +514,12 @@
       if (g != null) h += fila(T('panel.gasto'), fmt(g, 1) + ' %');
       if (m != null) h += fila(T('panel.muertes'), fmt(m, 0));
     }
-    if (S.antag || S.color === 'huelgas' || S.color === 'revueltas') {
+    if (S.antag || S.color === 'huelgas' || S.color === 'revueltas' || S.color === 'protestas') {
       if (datosAntag()) {
         var Ev = episodiosVisibles().filter(function (x) { return x.iso === iso; });
         if (Ev.length) h += fila(T('antagonismo.episodios_pais'), Ev.length + ' (' + Ev.filter(function (x) { return x.clase; }).length + ' ' + T('antagonismo.de_clase') + ')');
         var hd = huelgasPais(iso, S.anio); if (hd != null) h += fila(T('antagonismo.dias_huelga'), fmt(hd, 0));
+        var ac = acledPais(iso, S.anio); if (ac) h += fila(T('antagonismo.acled_pais', { anio: S.anio }), fmt(ac[0], 0) + ' · ' + fmt(ac[1], 0) + (ac[2] ? ' · ' + fmt(ac[2], 0) + ' ' + T('antagonismo.muertos_corto') : ''));
       }
     }
     t.innerHTML = h; t.hidden = false; posTip();
@@ -532,7 +555,7 @@
     }
     var h = '<button class="plegar" id="plegar" aria-expanded="false">' + esc(LANG === 'es' ? 'Capas' : 'Layers') + '</button><fieldset>';
     h += selector('columnas', ['obreros', 'plus', 'plus_neto']);
-    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'huelgas', 'revueltas', 'ninguno']);
+    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
     h += selector('flujos', ['icio', 'mineria', 'ia', 'armas', 'cocaina', 'oro', 'ninguno']);
     h += '<label class="chk"><input type="checkbox" id="chk-crimen"' + (S.criminal ? ' checked' : '') + '> <i class="marca-crimen"></i><span>' + esc(T('mandos.criminal')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-guerra"' + (S.guerra ? ' checked' : '') + '> <i class="marca-guerra-mini"></i><span>' + esc(T('mandos.guerra')) + '</span></label>';
@@ -546,7 +569,7 @@
       r.addEventListener('change', function () {
         S[r.name] = r.value;
         if (r.name === 'columnas') estimarEscalaHex();
-        if (r.value === 'huelgas' || r.value === 'revueltas') datosAntag();
+        if (r.value === 'huelgas' || r.value === 'revueltas' || r.value === 'protestas') datosAntag();
         actualizarCapas();
       });
     });
@@ -784,6 +807,11 @@
       });
       h += '</ul>';
     }
+    if (AN.acled) {
+      var ya = Math.min(S.anio, AN.acled.ultimo), tp = 0, tv = 0, tm = 0;
+      Object.keys(AN.acled.paises).forEach(function (k) { var a = AN.acled.paises[k][String(ya)]; if (a) { tp += a[0]; tv += a[1]; tm += a[2]; } });
+      h += '<p class="fuente">' + T('antagonismo.acled', { anio: ya, p: fmt(tp, 0), v: fmt(tv, 0), m: fmt(tm, 0), parte: fmt(AN.acled.parte_clase_pct, 0), n: AN.acled.paises_clase, pob: fmt(AN.acled.pob_clase_pct, 0) + ' %' }) + '</p>';
+    }
     if (AN.china) h += '<p class="fuente">' + T('antagonismo.china', { e24: fmt(AN.china.eventos['2024'], 0), e25: fmt(AN.china.eventos['2025'], 0), obreros: fmt(AN.china.obreros_q4_2025, 0), constr: fmt(AN.china.construccion, 0) }) + '</p>';
     h += '<p class="fuente">' + T('antagonismo.nota') + '</p>';
     return h;
@@ -853,7 +881,7 @@
     if (S.flujos === 'mineria') h += '<div class="simbolo"><i class="min"></i><span>' + esc(T('panel.leyenda_mina')) + '</span></div>';
     if (S.guerra) h += '<div class="simbolo"><i class="gue-esp"></i><span>' + esc(T('panel.leyenda_guerra')) + '</span></div><div class="simbolo"><i class="ind"></i><span>' + esc(T('panel.leyenda_industria')) + '</span></div>';
     if (S.criminal) h += '<div class="simbolo"><i class="ani"></i><span>' + esc(T('panel.leyenda_criminal')) + '</span></div>';
-    if (S.antag) h += '<div class="simbolo"><i class="rev clase"></i><span>' + esc(T('panel.leyenda_antag_clase')) + '</span></div><div class="simbolo"><i class="rev"></i><span>' + esc(T('panel.leyenda_antag_otros')) + '</span></div><div class="simbolo"><i class="chn"></i><span>' + esc(T('panel.leyenda_antag_china')) + '</span></div>';
+    if (S.antag) h += '<div class="simbolo"><i class="rev clase"></i><span>' + esc(T('panel.leyenda_antag_clase')) + '</span></div><div class="simbolo"><i class="rev"></i><span>' + esc(T('panel.leyenda_antag_otros')) + '</span></div><div class="simbolo"><i class="chn"></i><span>' + esc(T('panel.leyenda_antag_china')) + '</span></div><div class="simbolo"><i class="foc"></i><span>' + esc(T('panel.leyenda_antag_foco')) + '</span></div>';
     el.innerHTML = h;
   }
 

@@ -738,6 +738,7 @@ function drawAntag(A) {
   sc('an-obreros', f0(P.obreros)); sc('an-obreros-m', f0(P.obreros_mundo)); sc('an-masa', f0(P.masa_pct) + PCT);
   if (G.trabajo) { sc('an-e-trab', f2(G.trabajo.e_mediana)); sc('an-renta-trab', f1(G.trabajo.renta_media) + PCT); }
   if (G.subsistencia) { sc('an-e-sub', f2(G.subsistencia.e_mediana)); sc('an-renta-sub', f1(G.subsistencia.renta_media) + PCT); }
+  if (A.acled) { sc('an-acled-total', f0(A.acled.total_2018_2025)); sc('an-acled-parte', f0(A.acled.parte_clase_pct) + PCT); sc('an-acled-n', f0(A.acled.paises_clase)); if (A.acled.pob_clase_pct != null) sc('an-acled-pob', f0(A.acled.pob_clase_pct) + PCT); sc('an-acled-muertes', f0(A.acled.muertes_2018_2025)); }
   const T = A.tray_mediana || [], t0 = T.find((r) => r.k === 0);
   if (t0) { sc('an-tray', f1(100 - t0.revuelta) + PCT); sc('an-tray-m', f1(100 - t0.mundo) + PCT); }
   const lab = ['Con contenido de clase explícito', 'Otros episodios fuertes'];

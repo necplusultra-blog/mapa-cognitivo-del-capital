@@ -13,7 +13,7 @@ menu: References
 - Marx, K. (2017). *Exzerpte, Zeitungsausschnitte und Notizen zur Weltwirtschaftskrise (Krisenhefte). November 1857 bis Februar 1858*. MEGA² IV/14. Berlin: De Gruyter.
 - Marx, K. (2018). *El Capital. Crítica de la economía política*, t. I, vol. 1. *Libro primero: el proceso de producción de capital*. Buenos Aires: Siglo XXI.
 - Marx, K. (2021). *El Capital. Libro III. El proceso global de la producción capitalista*. Mexico City: Siglo XXI.
-- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*.
+- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*. Mexico City: Siglo XXI.
 
 **Framework of the interpretation**
 
