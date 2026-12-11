@@ -34,6 +34,16 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .globo-mandos select:focus-visible { outline: 2px solid var(--ocre); outline-offset: 1px; }
 .globo-mandos .chk { align-items: center; padding-top: 2px; }
 .globo-mandos .fila button { flex: 1; }
+.globo-mandos { max-height: calc(100% - 130px); overflow-y: auto; scrollbar-width: thin; }
+.globo-mandos .grupo { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--borde); padding-top: 6px; }
+.globo-mandos .grupo .tit { font: 500 .64rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gris); margin-bottom: 2px; }
+.globo-mandos .grupo label { padding: 2px 0; font-size: .76rem; }
+.mini-arc { display: inline-block; width: 14px; height: 7px; margin-top: 4px; flex: none; border-top: 1.5px solid; border-radius: 50% 50% 0 0; border-image: linear-gradient(90deg, var(--cede), var(--recibe)) 1; }
+.mini-arc.arc-mineria { border-image: linear-gradient(90deg, rgba(208, 120, 63, .3), #d0783f) 1; }
+.mini-arc.arc-armas { border-image: linear-gradient(90deg, rgba(255, 138, 61, .3), #ff8a3d) 1; }
+.mini-arc.arc-ia { border-image: linear-gradient(90deg, rgba(180, 156, 240, .2), #b49cf0) 1; }
+.mini-arc.arc-cocaina { border-image: linear-gradient(90deg, rgba(242, 239, 230, .3), #f2efe6) 1; }
+.mini-arc.arc-oro { border-image: linear-gradient(90deg, rgba(232, 184, 74, .4), #e8b84a) 1; }
 .marca-crimen { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--crimen); margin-top: 3px; flex: none; }
 
 /* línea de tiempo: abajo, a lo ancho de la esfera */

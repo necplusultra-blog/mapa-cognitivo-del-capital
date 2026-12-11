@@ -619,6 +619,18 @@ content:
           - name: columnas_plus_neto
             label: "columnas plus neto"
             type: string
+          - name: columnas_ninguno
+            label: "columnas ninguno"
+            type: string
+          - name: capas
+            label: "capas"
+            type: string
+          - name: todo
+            label: "mostrar todo"
+            type: string
+          - name: limpiar
+            label: "limpiar"
+            type: string
           - name: color
             label: "color"
             type: string
