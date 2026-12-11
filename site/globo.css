@@ -255,3 +255,6 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .simbolo .ham { height: 10px; width: 10px; border-radius: 50%; background: rgba(176, 56, 76, .55); border: 1px solid #f0a3a0; margin: 2px 2px 0; }
 .simbolo .hbr { height: 10px; width: 10px; border-radius: 50%; border: 2px solid #f0a3a0; margin: 2px 2px 0; }
 @media (prefers-reduced-motion: reduce) { .marca-hambruna { animation: none; } }
+.marca-indigencia { transform: translate(-50%, -50%); border-radius: 50%; background: rgba(138, 90, 166, .42); border: 1px solid rgba(217, 179, 234, .75); pointer-events: auto; cursor: help; }
+.marca-indigencia-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: rgba(138, 90, 166, .6); border: 1px solid #d9b3ea; margin-top: 3px; flex: none; }
+.simbolo .ind-v { height: 10px; width: 10px; border-radius: 50%; background: rgba(138, 90, 166, .55); border: 1px solid #d9b3ea; margin: 2px 2px 0; }

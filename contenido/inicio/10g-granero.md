@@ -28,6 +28,12 @@ En medio de esa abundancia, el hambre. En {{.gr-anio-sub}}, {{.gr-sub}} millones
 Fuentes: FAO, indicadores de seguridad alimentaria (prevalencia y número de personas subalimentadas; escala de experiencia de inseguridad alimentaria, FIES), 2010–2024; FAO, PMA y Red Mundial contra las Crisis Alimentarias, *Global Report on Food Crises 2026*; IHME, *Global Burden of Disease Study 2023*. Cálculo propio.
 {: .fuente }
 
+La abundancia material convive también con la indigencia y con la falta de vivienda. En 2024, unos 822 millones de personas, el 10,1 % de la humanidad, vivían con menos de 3 dólares diarios (en dólares de paridad de poder adquisitivo de 2021), y unos 3.800 millones, el 46 %, con menos de 8,30. En los 39 países de la OCDE y asociados que informan el dato se registran unos 2,6 millones de personas sin hogar, en la calle o en alojamientos de emergencia: 746.000 en EE.UU., 532.000 en Alemania. No existe una cifra mundial de quienes no pueden comprar una vivienda; la aproximación más directa es la carga del costo de la vivienda: en EE.UU., casi la mitad de las personas del 20 % más pobre gasta más del 40 % de su ingreso en hipoteca o alquiler, y en Chile, seis de cada diez. En el globo, la capa «Indigencia y vivienda» y los colores de pobreza, sobrecarga y personas sin hogar muestran estos datos por país.
+{: .llano }
+
+Fuentes: Banco Mundial, Plataforma de Pobreza y Desigualdad (líneas de 3,00, 4,20 y 8,30 dólares diarios, PPA de 2021); OCDE, base de vivienda asequible (HC3.1 y HC1.2, descargadas el 11 de diciembre de 2026) e indicadores analíticos de precios de la vivienda. Las definiciones nacionales de «sin hogar» difieren y las cifras no son comparables entre países.
+{: .fuente }
+
 :::como ¿Cómo se calcula?
 **Calorías producidas.** Se suma la producción de cada producto vegetal primario de los balances alimentarios de la FAO (cereales, raíces y tubérculos, legumbres, oleaginosas, frutas, hortalizas, azúcar, aceite de palma, estimulantes y especias) y se convierte a kilocalorías con las kilocalorías por kilo del mismo producto en el suministro alimentario mundial. Para no contar dos veces, quedan fuera la caña y la remolacha (entra el azúcar en bruto), los aceites salvo el de palma (entran las semillas), los edulcorantes que se hacen con maíz y las bebidas alcohólicas. La cifra incluye lo que se destina a piensos, biocombustibles y otros usos, y lo que se pierde: es la producción, no el consumo. Los alimentos de origen animal no se suman, porque en buena parte se producen con esos mismos piensos.
 
@@ -37,7 +43,7 @@ Fuentes: FAO, indicadores de seguridad alimentaria (prevalencia y número de per
 
 **Hambre.** La subalimentación es una estimación de la FAO a partir del suministro de energía, su distribución y las necesidades mínimas; la inseguridad alimentaria (FIES) se mide con encuestas a la población adulta. Donde la FAO no publica cifras (países pequeños, o en guerra como Sudán y Yemen), no hay círculo en el globo. La hambruna y la catástrofe vienen del sistema CIF/IPC, a través del *Global Report on Food Crises 2026*.
 
-**Muertes.** Las cifras del IHME (Global Burden of Disease 2023) cuentan las muertes cuya causa directa es la desnutrición proteico-calórica u otra deficiencia nutricional; no incluyen las muertes por infecciones en las que la desnutrición fue un factor de riesgo, que son muchas más entre los menores de cinco años. Por ahora sólo hay cifras mundiales y por grandes regiones.
+**Muertes.** Las cifras del IHME (Global Burden of Disease 2023) cuentan las muertes cuya causa directa es la desnutrición proteico-calórica u otra deficiencia nutricional; no incluyen las muertes por infecciones en las que la desnutrición fue un factor de riesgo, que son muchas más entre los menores de cinco años. Hay cifras por país para 160 economías.
 
-**Pendiente.** Las muertes por país, las muertes infantiles atribuibles a la desnutrición como factor de riesgo, la indigencia y la falta de vivienda.
+**Pendiente.** Las muertes por país de 46 economías que faltan en la descarga (entre ellas China, India, Indonesia, Brasil, Pakistán, Bangladés, Etiopía y la RDC) y las muertes infantiles atribuibles a la desnutrición como factor de riesgo.
 :::

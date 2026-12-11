@@ -28,6 +28,11 @@ window.GLOBO_TEXTOS = {
   "color_subalimentacion": "Subalimentación (% de la población, FAO)",
   "color_inseguridad": "Inseguridad alimentaria moderada o grave (%, FAO)",
   "color_agudo": "Hambre aguda (% en fase 3 o más de la CIF, último análisis)",
+  "color_desnutricion": "Muertes por desnutrición proteico-calórica (por 100.000 habitantes, IHME)",
+  "color_pobreza": "Pobreza extrema (% con menos de 3 USD diarios, Banco Mundial)",
+  "color_pobreza830": "Pobreza (% con menos de 8,30 USD diarios, Banco Mundial)",
+  "color_sobrecarga": "Sobrecarga del costo de la vivienda (% que gasta más del 40 % del ingreso, OCDE)",
+  "color_sinhogar": "Personas sin hogar por cada 10.000 habitantes (OCDE)",
   "color_huelgas": "Días no trabajados por huelga por mil trabajadores (OIT)",
   "color_protestas": "Protestas por millón de habitantes (ACLED)",
   "color_revueltas": "Episodios fuertes de revuelta de clase desde 2018",
@@ -45,6 +50,7 @@ window.GLOBO_TEXTOS = {
   "guerra": "Guerra y armas",
   "antagonismo": "Antagonismo de clase",
   "hambre": "Hambre",
+  "vivienda": "Indigencia y vivienda",
   "recorrer": "Recorrer",
   "girar": "Girar",
   "reproducir": "Reproducir",
@@ -102,6 +108,7 @@ window.GLOBO_TEXTOS = {
   "leyenda_granero_nucleo": "círculo verde: núcleo del granero planetario (parte del país en las calorías vegetales producidas en el mundo; desde el 1 %)",
   "leyenda_hambre": "círculo granate: personas subalimentadas en el país (FAO); tamaño según el número",
   "leyenda_hambruna": "círculo pulsante: población en catástrofe (fase 5 de la CIF/IPC) en 2025: hambruna confirmada en partes de Gaza y Sudán",
+  "leyenda_indigencia": "círculo violeta: personas en pobreza extrema (menos de 3 USD diarios, PPA de 2021); tamaño según el número",
   "minerales": "principales minerales (parte de la producción mundial)"
  },
  "criminal": {
@@ -218,6 +225,11 @@ window.GLOBO_TEXTOS = {
     "texto": "Pese a esa abundancia, unos 660 millones de personas pasan hambre crónica y unos 800 millones viven en inseguridad alimentaria grave. El color marca la subalimentación; los círculos, cuántas personas la padecen: India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos pulsantes son la catástrofe (fase 5 de la CIF): hambruna confirmada en Gaza y Sudán en 2025, también en Sudán del Sur, Yemen, Haití y Malí. Las espigas de la guerra caen sobre los mismos lugares. Tampoco los países ricos escapan: en EE.UU., unos 37 millones de personas viven en inseguridad alimentaria."
    },
    {
+    "clave": "indigencia",
+    "titulo": "Indigencia y vivienda",
+    "texto": "En 2024, unos 820 millones de personas vivían con menos de 3 dólares diarios, y casi la mitad de la humanidad, unos 3.800 millones, con menos de 8,30. Los círculos violetas marcan la pobreza extrema: Nigeria, la RDC, Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los centros falta la vivienda: en EE.UU. hay unas 746.000 personas sin hogar, en Alemania unas 532.000; en los países de la OCDE con datos, la vivienda se encareció frente al ingreso desde el año 2000."
+   },
+   {
     "clave": "antagonismo",
     "titulo": "El antagonismo de clase",
     "texto": "La reproducción del capital es también reproducción de la relación de clase y de su antagonismo. Los círculos marcan los epicentros de las revueltas y huelgas generales más fuertes desde 2018; los rojos tuvieron un contenido de clase explícito. Las luchas en el trabajo se concentran en Europa, Argentina, India y Nigeria; las revueltas por los precios de la subsistencia, en economías de tasa de plusvalor alta, como Sudán, Irán, Kazajistán, Sri Lanka o Kenia. Los arcos siguen al valor que esas economías ceden o reciben."
@@ -322,7 +334,29 @@ window.GLOBO_TEXTOS = {
   "ipc_fila": "hambre aguda (CIF, {fecha})",
   "ipc_lista": "Hambre aguda: personas en fase 3 o más de la CIF/IPC, último análisis de cada país (2024 en adelante)",
   "muertes": "Muertes: en {anio}, la desnutrición proteico-calórica mató a unas {pem} personas ({menores} de ellas, menores de cinco años), y otras deficiencias nutricionales, a {otras} más; en 2000 eran {pem2000}. África subsahariana cuenta {africa}; los países de ingresos altos, {ricos}, casi ninguna de menores de cinco años (IHME, GBD 2023).",
+  "muertes_fila": "muertes por desnutrición proteico-calórica (IHME)",
+  "menores5": "menores de 5 años",
   "ricos": "El hambre no es sólo de la periferia: en EE.UU., el 10,7 % de la población (unos 37 millones de personas) vive en inseguridad alimentaria moderada o grave; en México, el 16,5 %; en Chile, el 16 %; en Argentina, el 32 % (FAO, FIES, 2023–2025).",
   "nota": "FAO, El estado de la seguridad alimentaria y la nutrición en el mundo (indicadores de FAOSTAT, prevalencia de la subalimentación y escala FIES); Global Report on Food Crises 2026 (hambre aguda y catástrofe, 2025). Hambre aguda por país: último análisis de la CIF/IPC (Plataforma de Datos Humanitarios de la ONU, CC0); Nigeria y el Sahel se analizan con el Cadre Harmonisé y no aparecen en esa base. Muertes: IHME, Global Burden of Disease Study 2023 (mundo y superregiones)."
+ },
+ "vivienda": {
+  "titulo": "Indigencia y vivienda",
+  "parrafo": "En {anio}, {n300} millones de personas ({p300} % de la humanidad) vivían con menos de 3 dólares diarios (PPA de 2021), y {n830} mil millones ({p830} %), con menos de 8,30. En 2000 los pobres extremos eran {n2000} mil millones: la cifra bajó, sobre todo en China e India, pero se concentra cada vez más en África subsahariana y en los países en guerra.",
+  "c_300": "en pobreza extrema, {anio}",
+  "mil_m": "mil M",
+  "c_830": "con menos de 8,30 USD diarios",
+  "c_sinhogar": "personas sin hogar registradas en {n} países (OCDE)",
+  "c_precio": "precio de la vivienda frente al ingreso desde 2000 (mediana de {n} países de la OCDE)",
+  "mayores": "Mayor número de personas en pobreza extrema (último dato, millones)",
+  "sinhogar_lista": "Personas sin hogar (en la calle o en alojamientos para personas sin hogar), último dato de la OCDE",
+  "millones_300": "millones de personas en pobreza extrema",
+  "pobreza_fila": "pobreza extrema (menos de 3 USD diarios)",
+  "bajo_830": "bajo 8,30 USD",
+  "sinhogar_fila": "personas sin hogar ({anio})",
+  "sobrecarga_fila": "gasta más del 40 % del ingreso en vivienda",
+  "quintil_bajo": "20 % más pobre",
+  "precio_fila": "precio de la vivienda frente al ingreso, 2000–{anio}",
+  "comprar": "¿Cuánta gente no puede comprar una vivienda? No hay una cifra mundial. Las aproximaciones: el precio de la vivienda creció más que el ingreso en la mayoría de los países de la OCDE desde 2000; en Chile y Colombia más de seis de cada diez personas del 20 % más pobre gastan más del 40 % de su ingreso en hipoteca o alquiler, y en EE.UU., casi la mitad.",
+  "nota": "Banco Mundial, Plataforma de Pobreza y Desigualdad (líneas de 3,00, 4,20 y 8,30 USD diarios, PPA de 2021; el último dato de cada país puede ser de años distintos); OCDE, base de vivienda asequible (HC3.1 personas sin hogar, HC1.2 sobrecarga del costo de la vivienda; las definiciones nacionales de «sin hogar» difieren mucho y las cifras no son comparables entre sí) e indicadores analíticos de precios de la vivienda."
  }
 };

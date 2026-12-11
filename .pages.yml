@@ -727,11 +727,29 @@ content:
           - name: color_agudo
             label: "color agudo"
             type: string
+          - name: color_desnutricion
+            label: "color desnutricion"
+            type: string
           - name: flujos_granero
             label: "flujos granero"
             type: string
           - name: hambre
             label: "hambre"
+            type: string
+          - name: color_pobreza
+            label: "color pobreza"
+            type: text
+          - name: color_pobreza830
+            label: "color pobreza830"
+            type: string
+          - name: color_sobrecarga
+            label: "color sobrecarga"
+            type: text
+          - name: color_sinhogar
+            label: "color sinhogar"
+            type: string
+          - name: vivienda
+            label: "vivienda"
             type: string
       - name: panel
         label: "Panel lateral"
@@ -833,6 +851,12 @@ content:
           - name: muertes
             label: "muertes"
             type: string
+          - name: muertes_fila
+            label: "muertes fila"
+            type: string
+          - name: menores5
+            label: "menores 5"
+            type: string
           - name: leyenda_ia
             label: "leyenda ia"
             type: text
@@ -886,6 +910,9 @@ content:
             type: text
           - name: leyenda_hambruna
             label: "leyenda hambruna"
+            type: text
+          - name: leyenda_indigencia
+            label: "leyenda indigencia"
             type: text
       - name: criminal
         label: "Rama criminal"
@@ -1318,6 +1345,70 @@ content:
             type: text
           - name: ricos
             label: "ricos"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
+          - name: muertes_fila
+            label: "muertes fila"
+            type: string
+          - name: menores5
+            label: "menores5"
+            type: string
+      - name: vivienda
+        label: "Indigencia y vivienda"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: c_300
+            label: "c 300"
+            type: string
+          - name: mil_m
+            label: "mil m"
+            type: string
+          - name: c_830
+            label: "c 830"
+            type: string
+          - name: c_sinhogar
+            label: "c sinhogar"
+            type: string
+          - name: c_precio
+            label: "c precio"
+            type: text
+          - name: mayores
+            label: "mayores"
+            type: text
+          - name: sinhogar_lista
+            label: "sinhogar lista"
+            type: text
+          - name: millones_300
+            label: "millones 300"
+            type: string
+          - name: pobreza_fila
+            label: "pobreza fila"
+            type: string
+          - name: bajo_830
+            label: "bajo 830"
+            type: string
+          - name: sinhogar_fila
+            label: "sinhogar fila"
+            type: string
+          - name: sobrecarga_fila
+            label: "sobrecarga fila"
+            type: string
+          - name: quintil_bajo
+            label: "quintil bajo"
+            type: string
+          - name: precio_fila
+            label: "precio fila"
+            type: string
+          - name: comprar
+            label: "comprar"
             type: text
           - name: nota
             label: "nota"

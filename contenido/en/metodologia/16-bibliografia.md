@@ -178,6 +178,9 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - FAO (2026). *FAOSTAT*: food balance sheets (2010–2024), detailed trade matrix and food security indicators [bulk files downloaded on 11 December 2026]. Rome: Food and Agriculture Organization of the United Nations. https://www.fao.org/faostat/
 - FAO, IFAD, WHO, WFP and UNICEF (2025). *The State of Food Security and Nutrition in the World 2025*. Rome: FAO.
 - FAO, WFP and Global Network Against Food Crises (2026). *2026 Global Report on Food Crises*. Rome: FAO and WFP. https://doi.org/10.4060/cd9424en
+- OECD (2026). *Affordable Housing Database*: HC3.1 Population experiencing homelessness and HC1.2 Housing costs over income. Paris: OECD. https://www.oecd.org/en/data/datasets/oecd-affordable-housing-database.html
+- OECD (2026). *Analytical house prices indicators* (house price-to-disposable-income ratio). Paris: OECD.
+- World Bank (2026). *Poverty and Inequality Platform*: indicators SI.POV.DDAY, SI.POV.LMIC and SI.POV.UMIC (2021 PPP), via the World Development Indicators API. Washington, D.C.: World Bank.
 - Global Burden of Disease Collaborative Network (2024). *Global Burden of Disease Study 2023 (GBD 2023) Results*. Seattle: Institute for Health Metrics and Evaluation (IHME). https://vizhub.healthdata.org/gbd-results/
 - IPC (2026). *Global: Acute Food Insecurity Country Data* [latest analysis by country; downloaded on 11 December 2026]. Humanitarian Data Exchange, CC0. https://data.humdata.org/dataset/global-acute-food-insecurity-country-data
 

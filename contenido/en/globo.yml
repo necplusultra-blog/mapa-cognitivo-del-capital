@@ -28,6 +28,11 @@ mandos:
   color_subalimentacion: Undernourishment (% of population, FAO)
   color_inseguridad: Moderate or severe food insecurity (%, FAO)
   color_agudo: Acute hunger (% in IPC Phase 3 or above, latest analysis)
+  color_desnutricion: Deaths from protein-energy malnutrition (per 100,000 inhabitants, IHME)
+  color_pobreza: Extreme poverty (% under 3 USD a day, World Bank)
+  color_pobreza830: Poverty (% under 8.30 USD a day, World Bank)
+  color_sobrecarga: Housing cost overburden (% spending over 40 % of income, OECD)
+  color_sinhogar: Homeless people per 10,000 inhabitants (OECD)
   color_huelgas: Working days lost to strikes per thousand workers (ILO)
   color_protestas: Protests per million inhabitants (ACLED)
   color_revueltas: Strong episodes of class revolt since 2018
@@ -45,6 +50,7 @@ mandos:
   guerra: War and arms
   antagonismo: Class antagonism
   hambre: Hunger
+  vivienda: Destitution and housing
   recorrer: Tour
   girar: Rotate
   reproducir: Play
@@ -101,6 +107,7 @@ panel:
   leyenda_granero_nucleo: 'green circle: core of the planetary granary (the country''s share of the plant calories produced in the world; from 1 %)'
   leyenda_hambre: 'maroon circle: undernourished people in the country (FAO); size by number'
   leyenda_hambruna: 'pulsing circle: population in catastrophe (IPC Phase 5) in 2025: famine confirmed in parts of Gaza and Sudan'
+  leyenda_indigencia: 'violet circle: people in extreme poverty (under 3 USD a day, 2021 PPP); size by number'
   minerales: main minerals (share of world production)
 criminal:
   titulo: Criminal branch (2024, low – high scenario)
@@ -213,6 +220,9 @@ recorrido:
   - clave: hambre
     titulo: Hunger amid abundance
     texto: 'Despite that abundance, some 660 million people suffer chronic hunger and some 800 million live in severe food insecurity. The colour marks undernourishment; the circles, how many suffer it: India, Nigeria, the DRC, Pakistan, Ethiopia. The pulsing circles are catastrophe (IPC Phase 5): famine confirmed in Gaza and Sudan in 2025, also in South Sudan, Yemen, Haiti and Mali. The spikes of war fall on the same places. Rich countries do not escape either: in the US, some 37 million people live in food insecurity.'
+  - clave: indigencia
+    titulo: Destitution and housing
+    texto: 'In 2024, some 820 million people lived on less than 3 dollars a day, and almost half of humanity, some 3.8 billion, on less than 8.30. The violet circles mark extreme poverty: Nigeria, the DRC, Pakistan, Ethiopia, India, Mozambique, Uganda, Kenya. Housing is lacking in the centres too: the US has some 746,000 homeless people, Germany some 532,000; in the OECD countries with data, housing has become more expensive relative to income since 2000.'
   - clave: antagonismo
     titulo: Class antagonism
     texto: 'The reproduction of capital is also the reproduction of the class relation and of its antagonism. The circles mark the epicentres of the strongest revolts and general strikes since 2018; the red ones had an explicit class content. Struggles over labour are concentrated in Europe, Argentina, India and Nigeria; revolts over the prices of subsistence, in economies with a high rate of surplus value, such as Sudan, Iran, Kazakhstan, Sri Lanka or Kenya. The arcs follow the value these economies cede or receive.'
@@ -308,5 +318,26 @@ hambre:
   ipc_fila: 'acute hunger (IPC, {fecha})'
   ipc_lista: 'Acute hunger: people in IPC Phase 3 or above, latest analysis of each country (2024 onwards)'
   muertes: 'Deaths: in {anio}, protein-energy malnutrition killed some {pem} people ({menores} of them under five), and other nutritional deficiencies {otras} more; in 2000 the figure was {pem2000}. Sub-Saharan Africa accounts for {africa}; high-income countries, {ricos}, almost none of them under five (IHME, GBD 2023).'
+  muertes_fila: deaths from protein-energy malnutrition (IHME)
+  menores5: under 5
   ricos: 'Hunger is not only peripheral: in the US, 10.7 % of the population (some 37 million people) lives in moderate or severe food insecurity; in Mexico, 16.5 %; in Chile, 16 %; in Argentina, 32 % (FAO, FIES, 2023–2025).'
   nota: 'FAO, The State of Food Security and Nutrition in the World (FAOSTAT indicators, prevalence of undernourishment and FIES scale); Global Report on Food Crises 2026 (acute hunger and catastrophe, 2025). Acute hunger by country: latest IPC analysis (UN Humanitarian Data Exchange, CC0); Nigeria and the Sahel are analysed with the Cadre Harmonisé and do not appear in that database. Deaths: IHME, Global Burden of Disease Study 2023 (world and super-regions).'
+vivienda:
+  titulo: Destitution and housing
+  parrafo: 'In {anio}, {n300} million people ({p300} % of humanity) lived on less than 3 dollars a day (2021 PPP), and {n830} billion ({p830} %) on less than 8.30. In 2000 the extremely poor numbered {n2000} billion: the figure fell, above all in China and India, but it is increasingly concentrated in sub-Saharan Africa and in countries at war.'
+  c_300: in extreme poverty, {anio}
+  mil_m: bn
+  c_830: on less than 8.30 USD a day
+  c_sinhogar: homeless people recorded in {n} countries (OECD)
+  c_precio: house prices relative to income since 2000 (median of {n} OECD countries)
+  mayores: Largest numbers of people in extreme poverty (latest figure, millions)
+  sinhogar_lista: Homeless people (living rough or in accommodation for the homeless), latest OECD figure
+  millones_300: million people in extreme poverty
+  pobreza_fila: extreme poverty (under 3 USD a day)
+  bajo_830: under 8.30 USD
+  sinhogar_fila: homeless people ({anio})
+  sobrecarga_fila: spends over 40 % of income on housing
+  quintil_bajo: poorest 20 %
+  precio_fila: house prices relative to income, 2000–{anio}
+  comprar: 'How many people cannot buy a home? There is no world figure. The approximations: house prices have grown faster than income in most OECD countries since 2000; in Chile and Colombia more than six in ten people in the poorest 20 % spend over 40 % of their income on mortgage or rent, and in the US almost half.'
+  nota: 'World Bank, Poverty and Inequality Platform (lines of 3.00, 4.20 and 8.30 USD a day, 2021 PPP; the latest figure for each country may be from different years); OECD, Affordable Housing Database (HC3.1 homelessness, HC1.2 housing cost overburden; national definitions of homelessness differ greatly and the figures are not comparable with each other) and analytical house price indicators.'

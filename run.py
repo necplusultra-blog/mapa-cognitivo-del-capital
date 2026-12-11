@@ -4,7 +4,7 @@
     python run.py --sin-descarga  # recalcula con los datos ya descargados
 """
 import argparse, json, os
-from sismografo import antagonismo, armas, granero, globo, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
+from sismografo import antagonismo, armas, granero, vivienda, globo, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
@@ -89,6 +89,10 @@ if __name__ == '__main__':
         granero.construir(descarga=not a.sin_descarga)   # site/data/granero.json (Globo, inicio §10g)
     except Exception as e:  # noqa: BLE001
         print('Granero planetario omitido:', repr(e))
+    try:
+        vivienda.construir(descarga=not a.sin_descarga)   # site/data/vivienda.json: indigencia y vivienda (Globo, inicio §10g)
+    except Exception as e:  # noqa: BLE001
+        print('Indigencia y vivienda omitida:', repr(e))
     import glob, shutil
     desc = os.path.join(RAIZ, 'site', 'descargas'); os.makedirs(desc, exist_ok=True)
     files = sorted(glob.glob(os.path.join(out, '*.csv')))

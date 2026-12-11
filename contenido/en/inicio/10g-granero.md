@@ -28,6 +28,12 @@ Amid that abundance, hunger. In {{.gr-anio-sub}}, {{.gr-sub}} million people suf
 Sources: FAO, food security indicators (prevalence and number of undernourished people; Food Insecurity Experience Scale, FIES), 2010–2024; FAO, WFP and Global Network Against Food Crises, *Global Report on Food Crises 2026*; IHME, *Global Burden of Disease Study 2023*. Own calculation.
 {: .fuente }
 
+Material abundance also coexists with destitution and lack of housing. In 2024, some 822 million people, 10.1% of humanity, lived on less than 3 dollars a day (in 2021 purchasing power parity dollars), and some 3.8 billion, 46%, on less than 8.30. In the 39 OECD and partner countries that report the figure, some 2.6 million homeless people are recorded, living rough or in emergency accommodation: 746,000 in the US, 532,000 in Germany. There is no world figure for those who cannot buy a home; the most direct approximation is the housing cost burden: in the US, almost half of the people in the poorest 20% spend over 40% of their income on mortgage or rent, and in Chile six in ten. On the globe, the "Destitution and housing" layer and the poverty, overburden and homelessness colours show these data by country.
+{: .llano }
+
+Sources: World Bank, Poverty and Inequality Platform (lines of 3.00, 4.20 and 8.30 dollars a day, 2021 PPP); OECD, Affordable Housing Database (HC3.1 and HC1.2, downloaded on 11 December 2026) and analytical house price indicators. National definitions of homelessness differ and the figures are not comparable across countries.
+{: .fuente }
+
 :::como How is it calculated?
 **Calories produced.** The production of each primary plant product in FAO food balance sheets (cereals, roots and tubers, pulses, oilcrops, fruit, vegetables, sugar, palm oil, stimulants and spices) is added up and converted into kilocalories with the kilocalories per kilo of the same product in world food supply. To avoid double counting, sugar cane and beet are left out (raw sugar enters), oils except palm oil (the seeds enter), sweeteners made from maize, and alcoholic beverages. The figure includes what goes to feed, biofuels and other uses, and what is lost: it is production, not consumption. Animal products are not added, because they are largely produced from that same feed.
 
@@ -37,7 +43,7 @@ Sources: FAO, food security indicators (prevalence and number of undernourished 
 
 **Hunger.** Undernourishment is an FAO estimate based on energy supply, its distribution and minimum requirements; food insecurity (FIES) is measured with surveys of the adult population. Where the FAO publishes no figures (small countries, or countries at war such as Sudan and Yemen), there is no circle on the globe. Famine and catastrophe come from the IPC system, through the *Global Report on Food Crises 2026*.
 
-**Deaths.** The IHME figures (Global Burden of Disease 2023) count deaths whose direct cause is protein-energy malnutrition or another nutritional deficiency; they do not include deaths from infections in which malnutrition was a risk factor, which are many more among children under five. For now there are only world and large-region figures.
+**Deaths.** The IHME figures (Global Burden of Disease 2023) count deaths whose direct cause is protein-energy malnutrition or another nutritional deficiency; they do not include deaths from infections in which malnutrition was a risk factor, which are many more among children under five. There are country figures for 160 economies.
 
-**Pending.** Deaths by country, child deaths attributable to malnutrition as a risk factor, destitution and homelessness.
+**Pending.** Deaths by country for 46 economies missing from the download (among them China, India, Indonesia, Brazil, Pakistan, Bangladesh, Ethiopia and the DRC) and child deaths attributable to malnutrition as a risk factor.
 :::

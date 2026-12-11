@@ -149,13 +149,26 @@ def construir(dir_res=None, dir_site=None, descarga=False):
                        otras_todas=serie_m('otras_deficiencias_nutricionales', 'todas'),
                        regiones={r.region: _n(r.valor, 0) for r in reg.itertuples()},
                        fuente='IHME, Global Burden of Disease Study 2023 (GBD Results)')
+    # muertes por país (IHME, GBD 2023): desnutrición proteico-calórica (todas las edades, menores de 5) y otras deficiencias
+    muertes_paises = {}
+    fp = os.path.join(HAMBRE, 'ihme_gbd2023_paises.csv')
+    if os.path.exists(fp):
+        MP = pd.read_csv(fp)
+        MP.to_csv(os.path.join(dir_res, 'hambre_muertes_paises_ihme.csv'), index=False)
+        W = MP.pivot_table(index=['iso3', 'anio'], columns=['causa', 'edad'], values=['muertes', 'tasa_100mil'])
+        for (iso, y), r in W.iterrows():
+            g = lambda m, c, e: _n(r.get((m, c, e), np.nan), 1)
+            muertes_paises.setdefault(iso, {})[str(int(y))] = [g('muertes', 'desnutricion_proteinocalorica', 'todas'), g('muertes', 'desnutricion_proteinocalorica', 'menores_5'),
+                                                               g('muertes', 'otras_deficiencias_nutricionales', 'todas'), g('tasa_100mil', 'desnutricion_proteinocalorica', 'todas')]
+        if muertes is not None:
+            muertes['faltan_paises'] = sorted(set(pd.read_csv(os.path.join(HAMBRE, 'gbd_location_iso3.csv')).iso3) - set(MP.iso3))
     icio = None
     if os.path.exists(ICIO_AL):
         A = pd.read_csv(ICIO_AL)
         yA = int(A.anio.max()); a = A[A.anio == yA]
         icio = dict(anio=yA, por_grupo={g: dict(musd=_n(x.exportaciones_musd.sum(), 0), horas_mill=_n(x.horas_mill.sum(), 0)) for g, x in a.groupby('grupo')})
     out = dict(resumen=resumen, serie=serie, nucleos=nucleos, paises=paises, hambre=hambre, hambre_cols=cols, flujos=flujos,
-               comercio_total=total_com, ipc=ipc, muertes=muertes, comercio_productos=prod_com, agudo=agudo, icio=icio)
+               comercio_total=total_com, ipc=ipc, muertes=muertes, muertes_paises=muertes_paises, comercio_productos=prod_com, agudo=agudo, icio=icio)
     with open(os.path.join(dir_site, 'data', 'granero.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     return out
