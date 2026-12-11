@@ -767,6 +767,30 @@ function drawAntag(A) {
   }
 }
 
+// El granero planetario y el hambre (inicio §10g): sismografo/granero.py → data/granero.json
+function drawGranero(G) {
+  if (!G || !G.resumen || !$('granero')) return;
+  $('granero').hidden = false;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  const R = G.resumen, c = R.cereales, A = G.agudo || {};
+  sc('gr-anio', String(R.anio)); sc('gr-prod', f1(R.produccion_bill_kcal / 1000)); sc('gr-kcal', f0(R.prod_veg_kcal_pc));
+  sc('gr-veces', f1(R.prod_veg_kcal_pc / R.ader)); sc('gr-ader', f0(R.ader)); sc('gr-alimentables', f1(R.alimentables_mill / 1000));
+  sc('gr-pob', f1(R.poblacion_mill / 1000)); sc('gr-sum', f0(R.suministro_kcal_pc));
+  sc('gr-alim', f0(c.alimento / c.prod * 100)); sc('gr-pienso', f0(c.pienso / c.prod * 100)); sc('gr-otros', f0(c.otros / c.prod * 100));
+  sc('gr-anio-sub', String(R.anio_subalimentados)); sc('gr-sub', f0(R.subalimentados)); sc('gr-grave', f0(R.inseg_grave));
+  if (R.inseg_modgrave != null) sc('gr-modgrave', f1(R.inseg_modgrave / 1000));
+  if (A.fase3) { sc('gr-fase3', f0(A.fase3 / 1e6)); sc('gr-fase5', f1(A.fase5_total / 1e6)); }
+  set('gr-kcal-c', f0(R.prod_veg_kcal_pc)); set('gr-veces-c', f1(R.prod_veg_kcal_pc / R.ader)); set('gr-sub-c', f0(R.subalimentados));
+  const lab = ['Calorías vegetales producidas por persona y día', 'Suministro alimentario por persona y día', 'Necesidad media de energía', 'Necesidad mínima de energía'];
+  legend('l-granero', lab, [3, 0, 1, 2]);
+  lineChart('c-granero', G.serie, [{ key: 'prod_veg_kcal_pc', label: lab[0], c: 3 }, { key: 'suministro_kcal_pc', label: lab[1], c: 0 },
+    { key: 'ader_kcal', label: lab[2], c: 1 }, { key: 'mder_kcal', label: lab[3], c: 2 }], { tipfmt: d3.format(',.0f'), aria: 'Calorías producidas, suministradas y necesarias por persona y día, 2010–2024' });
+  const lh = ['Personas subalimentadas (millones)', 'Personas en inseguridad alimentaria grave (millones)'];
+  legend('l-hambre', lh, [3, 1]);
+  lineChart('c-hambre', G.serie.filter((r) => r.subalimentados_mill != null || r.inseg_grave_mill != null), [{ key: 'subalimentados_mill', label: lh[0], c: 3 }, { key: 'inseg_grave_mill', label: lh[1], c: 1 }],
+    { tipfmt: d3.format(',.0f'), aria: 'Personas subalimentadas y en inseguridad alimentaria grave, millones', cortes: true });
+}
+
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;
@@ -919,5 +943,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   get('guerra').then((GU) => { D.GU = GU; drawGuerra(GU); }).catch(() => {});
   get('guerra_globo').then(drawGuerraDetalle).catch(() => {});
   get('antagonismo').then((AN) => { D.AN = AN; drawAntag(AN); }).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); }, 150); });
+  get('granero').then((GR) => { D.GR = GR; drawGranero(GR); }).catch(() => {});
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

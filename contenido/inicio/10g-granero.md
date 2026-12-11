@@ -1,0 +1,41 @@
+---
+seccion: "10g El granero planetario y el hambre"
+id: granero
+menu: Granero planetario y hambre
+oculta: si
+---
+## El granero planetario y el hambre en la abundancia
+
+La mina planetaria tiene su contraparte en el granero planetario: los campos de China, EE.UU., India, Brasil, Indonesia, Rusia y Argentina, de donde sale la mayor parte de lo que come la humanidad, y las cadenas del mercado mundial por las que circula. En {{.gr-anio}}, la producción mundial de alimentos vegetales sumó unos {{.gr-prod}} mil billones de kilocalorías: {{.gr-kcal}} kilocalorías por persona y día, {{.gr-veces}} veces la necesidad media de energía de un ser humano ({{.gr-ader}} kilocalorías). Esa producción alcanzaría para unos {{.gr-alimentables}} mil millones de personas, y en el mundo vivían {{.gr-pob}} mil millones. Lo que llega a las personas como alimento es menos, {{.gr-sum}} kilocalorías por persona y día, porque una parte de los cereales y de la soya se convierte en pienso, en biocombustibles y en mercancías industriales: de cada cien toneladas de cereales, {{.gr-alim}} se comen, {{.gr-pienso}} van a piensos y {{.gr-otros}} a otros usos. El primer gráfico compara lo que se produce, lo que se suministra como alimento y lo que se necesita.
+{: .llano }
+
+[[cifra gr-kcal-c | kilocalorías vegetales producidas por persona y día | FAO, balances alimentarios]]
+[[cifra gr-veces-c | veces la necesidad media de energía | FAO]]
+[[cifra gr-sub-c | millones de personas subalimentadas | FAO]]
+
+[[leyenda l-granero]]
+[[grafico c-granero]]
+
+Fuentes: FAO, balances alimentarios 2010–2024 (FAOSTAT, descargados el 11 de diciembre de 2026); necesidades media y mínima de energía de la FAO (indicadores de *El estado de la seguridad alimentaria y la nutrición en el mundo*). Cálculo propio de las calorías producidas.
+{: .fuente }
+
+En medio de esa abundancia, el hambre. En {{.gr-anio-sub}}, {{.gr-sub}} millones de personas padecían subalimentación crónica: no consumían de manera habitual la energía mínima para una vida sana. {{.gr-grave}} millones vivían en inseguridad alimentaria grave (se habían quedado sin alimentos y, en los casos extremos, pasaron días sin comer) y {{.gr-modgrave}} mil millones en inseguridad moderada o grave. En 2025, {{.gr-fase3}} millones de personas de 47 países y territorios estaban en hambre aguda (fase 3 o más de la Clasificación Integrada de la Seguridad Alimentaria en Fases, CIF/IPC) y {{.gr-fase5}} millones en catástrofe (fase 5): hambruna confirmada en partes de la Franja de Gaza y de Sudán, y poblaciones en catástrofe en Sudán del Sur, Yemen, Haití y Malí. El hambre no se concentra donde falta la comida, sino donde la guerra, el despojo y la falta de dinero impiden comprarla: tampoco los países más ricos escapan. En EE.UU., el 10,7 % de la población, unos 37 millones de personas, vive en inseguridad alimentaria moderada o grave.
+{: .llano }
+
+[[leyenda l-hambre]]
+[[grafico c-hambre]]
+
+Fuentes: FAO, indicadores de seguridad alimentaria (prevalencia y número de personas subalimentadas; escala de experiencia de inseguridad alimentaria, FIES), 2010–2024; FAO, PMA y Red Mundial contra las Crisis Alimentarias, *Global Report on Food Crises 2026*. Cálculo propio.
+{: .fuente }
+
+:::como ¿Cómo se calcula?
+**Calorías producidas.** Se suma la producción de cada producto vegetal primario de los balances alimentarios de la FAO (cereales, raíces y tubérculos, legumbres, oleaginosas, frutas, hortalizas, azúcar, aceite de palma, estimulantes y especias) y se convierte a kilocalorías con las kilocalorías por kilo del mismo producto en el suministro alimentario mundial. Para no contar dos veces, quedan fuera la caña y la remolacha (entra el azúcar en bruto), los aceites salvo el de palma (entran las semillas), los edulcorantes que se hacen con maíz y las bebidas alcohólicas. La cifra incluye lo que se destina a piensos, biocombustibles y otros usos, y lo que se pierde: es la producción, no el consumo. Los alimentos de origen animal no se suman, porque en buena parte se producen con esos mismos piensos.
+
+**Personas que podrían alimentarse.** Calorías producidas ÷ necesidad media de energía de la FAO (unas 2.400 kilocalorías por persona y día, según la edad, el sexo y la actividad de cada población). Es una medida de la abundancia material, no un plan de reparto: la producción real tiene composición, lugares y estaciones.
+
+**Cadenas del alimento.** En el globo, los arcos siguen las importaciones declaradas de nueve alimentos básicos (soya, maíz, trigo, arroz, aceite de palma, cebada, azúcar, sorgo y yuca) en la matriz comercial detallada de FAOSTAT, convertidas a kilocalorías con tablas de composición (aproximación).
+
+**Hambre.** La subalimentación es una estimación de la FAO a partir del suministro de energía, su distribución y las necesidades mínimas; la inseguridad alimentaria (FIES) se mide con encuestas a la población adulta. Donde la FAO no publica cifras (países pequeños, o en guerra como Sudán y Yemen), no hay círculo en el globo. La hambruna y la catástrofe vienen del sistema CIF/IPC, a través del *Global Report on Food Crises 2026*.
+
+**Pendiente.** Las muertes por desnutrición y las muertes de menores de cinco años asociadas a la desnutrición (IHME, Global Burden of Disease 2023) no pueden redistribuirse desde terceros y deben bajarse de la fuente. También quedan para más adelante la indigencia y la falta de vivienda.
+:::

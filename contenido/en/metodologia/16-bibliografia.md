@@ -173,6 +173,12 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Planetary granary and hunger (home page §10g and Globe tab)**
+
+- FAO (2026). *FAOSTAT*: food balance sheets (2010–2024), detailed trade matrix and food security indicators [bulk files downloaded on 11 December 2026]. Rome: Food and Agriculture Organization of the United Nations. https://www.fao.org/faostat/
+- FAO, IFAD, WHO, WFP and UNICEF (2025). *The State of Food Security and Nutrition in the World 2025*. Rome: FAO.
+- FAO, WFP and Global Network Against Food Crises (2026). *2026 Global Report on Food Crises*. Rome: FAO and WFP. https://doi.org/10.4060/cd9424en
+
 **Class antagonism (home page §10f, Reading §08b and Globe tab)**
 
 - ACLED (2026). *Aggregated Data*: demonstration and political violence events by week and first-level administrative region, six regional files up to the week of 28 November 2026 [downloaded on 11 December 2026]. Armed Conflict Location & Event Data. https://acleddata.com/

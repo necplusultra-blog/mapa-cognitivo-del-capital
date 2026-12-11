@@ -242,3 +242,16 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .episodios .punto-rev.clase { border-color: #ff5a36; background: rgba(255, 90, 54, .45); }
 .episodios li { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .marca-revuelta.nueva::after { animation: none; } }
+
+/* granero planetario y hambre (11 dic. 2026) */
+.marca-granero { transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px solid rgba(196, 204, 92, .9); background: rgba(196, 204, 92, .16); pointer-events: auto; cursor: help; }
+.marca-hambre { transform: translate(-50%, -50%); border-radius: 50%; background: rgba(176, 56, 76, .42); border: 1px solid rgba(240, 163, 160, .7); pointer-events: auto; cursor: help; }
+.marca-hambruna { position: relative; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #f0a3a0; box-shadow: 0 0 0 0 rgba(240, 163, 160, .7); animation: hambruna 2.2s ease-out infinite; pointer-events: auto; cursor: help; }
+.marca-hambruna::after { content: 'IPC 5'; position: absolute; left: 50%; top: 100%; transform: translate(-50%, 3px); font: 600 9px/1 "IBM Plex Sans Condensed", sans-serif; letter-spacing: .08em; color: #f0a3a0; text-shadow: 0 0 3px #0a0d12; white-space: nowrap; }
+@keyframes hambruna { 0% { box-shadow: 0 0 0 0 rgba(240, 163, 160, .7); } 100% { box-shadow: 0 0 0 14px rgba(240, 163, 160, 0); } }
+.marca-hambre-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: rgba(176, 56, 76, .6); border: 1px solid #f0a3a0; margin-top: 3px; flex: none; }
+.mini-arc.arc-granero, .simbolo .arc-granero { border-image: linear-gradient(90deg, rgba(196, 204, 92, .25), #e2de78) 1; }
+.simbolo .gra { height: 10px; width: 10px; border-radius: 50%; border: 1.5px solid #c4cc5c; background: rgba(196, 204, 92, .16); margin: 2px 2px 0; }
+.simbolo .ham { height: 10px; width: 10px; border-radius: 50%; background: rgba(176, 56, 76, .55); border: 1px solid #f0a3a0; margin: 2px 2px 0; }
+.simbolo .hbr { height: 10px; width: 10px; border-radius: 50%; border: 2px solid #f0a3a0; margin: 2px 2px 0; }
+@media (prefers-reduced-motion: reduce) { .marca-hambruna { animation: none; } }

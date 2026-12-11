@@ -1,0 +1,10 @@
+tipo,iso3,territorio_es,territorio_en,personas,anio,lat,lon,lugar,fuente,url
+fase5,PSE,Franja de Gaza,Gaza Strip,640700,2025,31.50,34.47,Ciudad de Gaza,"GRFC 2026, fig. 2.4 y texto (hambruna confirmada en la gobernación de Gaza, agosto de 2025)",https://www.fsinplatform.org/report/global-report-food-crises-2026/
+fase5,SDN,Sudán,Sudan,637200,2025,13.63,25.35,El Fasher,"GRFC 2026, fig. 2.4 y texto (hambruna confirmada en partes de Sudán, 2025)",https://www.fsinplatform.org/report/global-report-food-crises-2026/
+fase5,SSD,Sudán del Sur,South Sudan,83500,2025,,,,"GRFC 2026, fig. 2.4",https://www.fsinplatform.org/report/global-report-food-crises-2026/
+fase5,YEM,Yemen,Yemen,41200,2025,,,,"GRFC 2026, fig. 2.4",https://www.fsinplatform.org/report/global-report-food-crises-2026/
+fase5,HTI,Haití,Haiti,8400,2025,,,,"GRFC 2026, fig. 2.4",https://www.fsinplatform.org/report/global-report-food-crises-2026/
+fase5,MLI,Malí,Mali,2600,2025,,,,"GRFC 2026, fig. 2.4",https://www.fsinplatform.org/report/global-report-food-crises-2026/
+total_fase3,WLD,47 países y territorios,47 countries and territories,266000000,2025,,,,"GRFC 2026 (22,9 % de la población analizada)",https://www.fsinplatform.org/report/global-report-food-crises-2026/
+total_fase4,WLD,32 países y territorios,32 countries and territories,39000000,2025,,,,GRFC 2026,https://www.fsinplatform.org/report/global-report-food-crises-2026/
+total_fase5,WLD,6 países y territorios,6 countries and territories,1400000,2025,,,,GRFC 2026,https://www.fsinplatform.org/report/global-report-food-crises-2026/

@@ -148,6 +148,11 @@ window.TRAD_EN = {
   'Equivalente en horas del gasto militar, como parte de la masa mundial de plustrabajo (%)': 'Military expenditure in hours, as a share of the world mass of surplus labour (%)',
   'Gasto militar ÷ μ̄, % de la masa bruta': 'Military expenditure ÷ μ̄, % of the gross mass', 'Gasto militar en horas como parte de la masa de plustrabajo': 'Military expenditure in hours as a share of the mass of surplus labour',
   // Antagonismo de clase (§10f)
+  'Calorías vegetales producidas por persona y día': 'Plant calories produced per person per day', 'Suministro alimentario por persona y día': 'Food supply per person per day',
+  'Necesidad media de energía': 'Average energy requirement', 'Necesidad mínima de energía': 'Minimum energy requirement',
+  'Personas subalimentadas (millones)': 'Undernourished people (millions)', 'Personas en inseguridad alimentaria grave (millones)': 'People in severe food insecurity (millions)',
+  'Calorías producidas, suministradas y necesarias por persona y día, 2010–2024': 'Calories produced, supplied and needed per person per day, 2010–2024',
+  'Personas subalimentadas y en inseguridad alimentaria grave, millones': 'Undernourished people and people in severe food insecurity, millions',
   'Con contenido de clase explícito': 'With an explicit class content', 'Otros episodios fuertes': 'Other strong episodes',
   '▲ Huelga general nacional': '▲ National general strike', 'Huelgas generales': 'General strikes', 'Países': 'Countries',
   '* 2026: hasta la última actualización de Carnegie (octubre).': '* 2026: up to Carnegie\'s latest update (October).',

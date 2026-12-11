@@ -173,6 +173,12 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco de la Reserva de India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [base de datos, versión de julio de 2024, 1980-81 a 2022-23]. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. y Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Granero planetario y hambre (portada §10g y pestaña Globo)**
+
+- FAO (2026). *FAOSTAT*: balances alimentarios (2010–2024), matriz comercial detallada y indicadores de seguridad alimentaria [archivos masivos descargados el 11 de diciembre de 2026]. Roma: Organización de las Naciones Unidas para la Alimentación y la Agricultura. https://www.fao.org/faostat/
+- FAO, FIDA, OMS, PMA y UNICEF (2025). *El estado de la seguridad alimentaria y la nutrición en el mundo 2025*. Roma: FAO.
+- FAO, PMA y Red Mundial contra las Crisis Alimentarias (2026). *2026 Global Report on Food Crises*. Roma: FAO y PMA. https://doi.org/10.4060/cd9424en
+
 **Antagonismo de clase (portada §10f, Lectura §08b y pestaña Globo)**
 
 - ACLED (2026). *Aggregated Data*: eventos de manifestación y violencia política por semana y región administrativa de primer nivel, seis archivos regionales hasta la semana del 28 de noviembre de 2026 [descargados el 11 de diciembre de 2026]. Armed Conflict Location & Event Data. https://acleddata.com/

@@ -715,6 +715,21 @@ content:
           - name: encuadre
             label: "encuadre"
             type: string
+          - name: color_kcal
+            label: "color kcal"
+            type: string
+          - name: color_subalimentacion
+            label: "color subalimentacion"
+            type: string
+          - name: color_inseguridad
+            label: "color inseguridad"
+            type: string
+          - name: flujos_granero
+            label: "flujos granero"
+            type: string
+          - name: hambre
+            label: "hambre"
+            type: string
       - name: panel
         label: "Panel lateral"
         type: object
@@ -857,6 +872,18 @@ content:
           - name: minerales
             label: "minerales"
             type: string
+          - name: leyenda_granero
+            label: "leyenda granero"
+            type: text
+          - name: leyenda_granero_nucleo
+            label: "leyenda granero nucleo"
+            type: text
+          - name: leyenda_hambre
+            label: "leyenda hambre"
+            type: text
+          - name: leyenda_hambruna
+            label: "leyenda hambruna"
+            type: text
       - name: criminal
         label: "Rama criminal"
         type: object
@@ -1152,6 +1179,137 @@ content:
           - name: tiv
             label: "tiv"
             type: string
+      - name: granero
+        label: "Granero planetario"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: mil_bill_kcal
+            label: "mil bill kcal"
+            type: string
+          - name: produccion
+            label: "produccion"
+            type: string
+          - name: por_persona
+            label: "por persona"
+            type: string
+          - name: suministro
+            label: "suministro"
+            type: string
+          - name: necesidad
+            label: "necesidad"
+            type: string
+          - name: cereales
+            label: "cereales"
+            type: text
+          - name: nucleos
+            label: "nucleos"
+            type: text
+          - name: flujos
+            label: "flujos"
+            type: text
+          - name: bill_kcal
+            label: "bill kcal"
+            type: string
+          - name: de_calorias
+            label: "de calorias"
+            type: string
+          - name: kcal_pc
+            label: "kcal pc"
+            type: string
+          - name: parte
+            label: "parte"
+            type: string
+          - name: saldo
+            label: "saldo"
+            type: string
+          - name: icio
+            label: "icio"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
+          - name: prod_soya
+            label: "prod soya"
+            type: string
+          - name: prod_maiz
+            label: "prod maiz"
+            type: string
+          - name: prod_trigo
+            label: "prod trigo"
+            type: string
+          - name: prod_arroz
+            label: "prod arroz"
+            type: string
+          - name: prod_palma
+            label: "prod palma"
+            type: string
+          - name: prod_cebada
+            label: "prod cebada"
+            type: string
+          - name: prod_azucar
+            label: "prod azucar"
+            type: string
+          - name: prod_sorgo
+            label: "prod sorgo"
+            type: string
+          - name: prod_yuca
+            label: "prod yuca"
+            type: string
+      - name: hambre
+        label: "Hambre"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: c_sub
+            label: "c sub"
+            type: string
+          - name: c_grave
+            label: "c grave"
+            type: string
+          - name: c_fase3
+            label: "c fase3"
+            type: string
+          - name: c_fase5
+            label: "c fase5"
+            type: string
+          - name: fase5_lista
+            label: "fase5 lista"
+            type: text
+          - name: mayores
+            label: "mayores"
+            type: string
+          - name: millones_sub
+            label: "millones sub"
+            type: string
+          - name: personas
+            label: "personas"
+            type: string
+          - name: subalimentacion
+            label: "subalimentacion"
+            type: string
+          - name: inseguridad
+            label: "inseguridad"
+            type: string
+          - name: grave
+            label: "grave"
+            type: string
+          - name: ricos
+            label: "ricos"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
 
   - name: globo_en
     label: "English: Globe tab (texts)"

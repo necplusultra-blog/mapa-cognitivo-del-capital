@@ -24,6 +24,9 @@ mandos:
   color_icio: Value transfer (prices of production)
   color_renta: Natural resource rents (% of GDP)
   color_gasto: Military expenditure (% of GDP)
+  color_kcal: Plant calories produced per inhabitant per day (FAO)
+  color_subalimentacion: Undernourishment (% of population, FAO)
+  color_inseguridad: Moderate or severe food insecurity (%, FAO)
   color_huelgas: Working days lost to strikes per thousand workers (ILO)
   color_protestas: Protests per million inhabitants (ACLED)
   color_revueltas: Strong episodes of class revolt since 2018
@@ -31,6 +34,7 @@ mandos:
   flujos: Value flows
   flujos_icio: Value transfers between countries (ICIO)
   flujos_mineria: The planetary mine (mining and metals)
+  flujos_granero: The planetary granary (staple foods)
   flujos_ia: Appropriation by AI corporations
   flujos_armas: Arms transfers (SIPRI)
   flujos_cocaina: Cocaine routes
@@ -39,6 +43,7 @@ mandos:
   criminal: Criminal branch
   guerra: War and arms
   antagonismo: Class antagonism
+  hambre: Hunger
   recorrer: Tour
   girar: Rotate
   reproducir: Play
@@ -91,6 +96,10 @@ panel:
   leyenda_antag_foco: 'light diamond: one of the fifteen regions with most protests that year according to ACLED (size by number of events)'
   leyenda_antag_china: 'dashed ring: China, dispersed labour protests recorded by the China Dissent Monitor (not episodes in the register)'
   leyenda_armas: 'arc: major conventional arms delivered by the supplier to the recipient in the five years to the selected one (SIPRI TIV)'
+  leyenda_granero: 'arc: kilocalories of staple foods (soybeans, maize, wheat, rice, palm oil, barley, sugar, sorghum, cassava) that one country imports from another'
+  leyenda_granero_nucleo: 'green circle: core of the planetary granary (the country''s share of the plant calories produced in the world; from 1 %)'
+  leyenda_hambre: 'maroon circle: undernourished people in the country (FAO); size by number'
+  leyenda_hambruna: 'pulsing circle: population in catastrophe (IPC Phase 5) in 2025: famine confirmed in parts of Gaza and Sudan'
   minerales: main minerals (share of world production)
 criminal:
   titulo: Criminal branch (2024, low – high scenario)
@@ -129,9 +138,11 @@ como:
     **War and arms.** Organised violence: UCDP Georeferenced Event Dataset 26.1, deaths (''best'') of each event summed in 0.5° cells by year and type (state-based conflict, non-state conflict, one-sided violence against civilians). Arms transfers: SIPRI register of major conventional arms delivered in 2000–2025; each deal''s delivered TIV is shared equally among its delivery years, non-state actors are assigned to the country where they operate, and the arcs add up the five years to the selected one, as SIPRI does. TIVs measure volume, not price. Industry: arms and military services revenues of the SIPRI Top 100 by home country. Military expenditure: SIPRI via World Bank («War and arms» section).
 
 
-    **Class antagonism.** Strong episodes of revolt from 2018 to October 2026: those in Carnegie''s Global Protest Tracker that meet at least one of four criteria (a peak of 100,000 people or more, three months or more, a national general strike, or repression with ten or more deaths), plus the general strikes that Carnegie does not record; general strikes, epicentres and deaths verified one by one with their source. Explicit class content: a general strike, or a trigger in labour or in the price of the means of subsistence. Each circle is drawn at the episode''s epicentre and accumulates from 2018 to the selected year. Working days lost to strikes: ILO, IRdata (some 40 economies since 2018). Protests and violent demonstrations per million inhabitants, and the fifteen regions with most events each year: ACLED, aggregated data (Europe, the Americas and East Asia covered from 2018, Oceania from 2020). China: China Dissent Monitor (Freedom House), aggregate figures only. «Class antagonism» section of the home page.'
+    **Class antagonism.** Strong episodes of revolt from 2018 to October 2026: those in Carnegie''s Global Protest Tracker that meet at least one of four criteria (a peak of 100,000 people or more, three months or more, a national general strike, or repression with ten or more deaths), plus the general strikes that Carnegie does not record; general strikes, epicentres and deaths verified one by one with their source. Explicit class content: a general strike, or a trigger in labour or in the price of the means of subsistence. Each circle is drawn at the episode''s epicentre and accumulates from 2018 to the selected year. Working days lost to strikes: ILO, IRdata (some 40 economies since 2018). Protests and violent demonstrations per million inhabitants, and the fifteen regions with most events each year: ACLED, aggregated data (Europe, the Americas and East Asia covered from 2018, Oceania from 2020). China: China Dissent Monitor (Freedom House), aggregate figures only. «Class antagonism» section of the home page.
+
+    **Planetary granary and hunger.** Plant calories produced: production of each primary plant product in FAO food balance sheets (2010–2024) times the kilocalories per kilo of the same product in world food supply, without counting sugar or oils twice (except palm oil); it includes what goes to feed, biofuels and losses. Arcs: reported imports of nine staple foods in the FAOSTAT detailed trade matrix, converted to kilocalories with food composition tables (an approximation); the 140 largest pairs of the year. Hunger: FAO prevalence and number of undernourished people and food insecurity (FIES scale); catastrophe (IPC Phase 5) from the Global Report on Food Crises 2026.'
 fuentes:
-  texto: 'Sources: the project''s central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; World Bank, natural resource rents; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI transfer register and Top 100; SIPRI and UCDP via the World Bank; Carnegie Endowment, Global Protest Tracker (2026); ILO, IRdata; ACLED (Raleigh, Kishi and Linke 2023); China Dissent Monitor (Freedom House); criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT).'
+  texto: 'Sources: the project''s central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; World Bank, natural resource rents; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI transfer register and Top 100; SIPRI and UCDP via the World Bank; FAOSTAT (food balance sheets, detailed trade matrix, food security); Global Report on Food Crises 2026; Carnegie Endowment, Global Protest Tracker (2026); ILO, IRdata; ACLED (Raleigh, Kishi and Linke 2023); China Dissent Monitor (Freedom House); criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT).'
 flujos:
   icio_titulo: Value transfers between countries, {anio}
   icio_parrafo: When one country exchanges commodities with another at equal exchange value, each dollar it hands over may contain more or fewer hours of labour than each dollar it receives. The arcs show the largest of these transfers of labour time between pairs of countries (in total, {total} bn hours across all pairs in the table).
@@ -195,6 +206,12 @@ recorrido:
   - clave: guerra
     titulo: War and arms
     texto: 'Spikes mark where people died from organised violence in 2025: Ukraine, Sudan, Gaza, eastern DRC, the Sahel. Arcs show who arms whom (2021–2025): the United States arms Saudi Arabia, Ukraine and Japan; Russia, India; China, Pakistan. World military expenditure is equivalent to about 8% of the world mass of surplus labour.'
+  - clave: granero
+    titulo: The planetary granary
+    texto: 'In 2024 humanity produced some 5,000 plant kilocalories per person per day: more than twice the average it needs to live (about 2,400), enough for some 17 billion people. The cores of the granary are China, the US, India, Brazil, Indonesia, Russia and Argentina. The arcs follow the calories of trade: soybeans from Brazil and the US to China, maize from the US to Mexico and Japan, palm oil from Indonesia to India, wheat from Russia to Egypt. Almost two in five tonnes of cereals go to feed, not to people.'
+  - clave: hambre
+    titulo: Hunger amid abundance
+    texto: 'Despite that abundance, some 660 million people suffer chronic hunger and some 800 million live in severe food insecurity. The colour marks undernourishment; the circles, how many suffer it: India, Nigeria, the DRC, Pakistan, Ethiopia. The pulsing circles are catastrophe (IPC Phase 5): famine confirmed in Gaza and Sudan in 2025, also in South Sudan, Yemen, Haiti and Mali. The spikes of war fall on the same places. Rich countries do not escape either: in the US, some 37 million people live in food insecurity.'
   - clave: antagonismo
     titulo: Class antagonism
     texto: 'The reproduction of capital is also the reproduction of the class relation and of its antagonism. The circles mark the epicentres of the strongest revolts and general strikes since 2018; the red ones had an explicit class content. Struggles over labour are concentrated in Europe, Argentina, India and Nigeria; revolts over the prices of subsistence, in economies with a high rate of surplus value, such as Sudan, Iran, Kazakhstan, Sri Lanka or Kenya. The arcs follow the value these economies cede or receive.'
@@ -246,3 +263,46 @@ antagonismo:
   nota: 'Carnegie Endowment, Global Protest Tracker (downloaded on 10 Dec. 2026); general strikes, epicentres and deaths verified one by one with their source (download antagonismo_episodios.csv); ILO, IRdata; ACLED (weekly aggregates by administrative region up to 28 Nov. 2026; only derived annual totals are published). A protest database depends on what the press reports: where repression prevents visible protest, the absence of circles is not the absence of antagonism.'
 armas:
   tiv: million TIV
+granero:
+  titulo: The planetary granary
+  parrafo: 'In {anio}, humanity produced some {kcal} plant kilocalories per person per day, {veces} times the average energy requirement ({ader} kcal): enough for some {alimentables} billion people, in a world of {pob} billion. Food is not lacking: it is produced as commodities.'
+  mil_bill_kcal: quadrillion kcal
+  produccion: plant calories produced in {anio}
+  por_persona: produced per person per day
+  suministro: available as food, per person per day
+  necesidad: average energy requirement per person per day
+  cereales: 'Of {prod} million tonnes of cereals, {alim} % goes to human food, {pienso} % to feed, {otros} % to other uses (biofuels, industry) and {perd} % is lost.'
+  nucleos: Cores of the planetary granary (share of the plant calories produced in the world)
+  flujos: 'Largest staple-food flows, {anio} (trillion kcal; total staple trade: {total} trillion kcal)'
+  bill_kcal: trillion kcal
+  de_calorias: of the world's plant calories
+  kcal_pc: plant calories produced per inhabitant per day
+  parte: share of the world's plant calories
+  saldo: cereal trade balance
+  icio: 'Trade in agriculture, fishing and food in {anio} carries some {horas} billion hours of wage labour (OECD ICIO tables).'
+  nota: 'FAOSTAT: food balance sheets 2010–2024, detailed trade matrix (reported imports) and food security. Calories produced add up primary plant products without counting sugar or oils twice; they include what goes to feed, biofuels and losses.'
+  prod_soya: soybeans
+  prod_maiz: maize
+  prod_trigo: wheat
+  prod_arroz: rice
+  prod_palma: palm oil
+  prod_cebada: barley
+  prod_azucar: sugar
+  prod_sorgo: sorghum
+  prod_yuca: cassava
+hambre:
+  titulo: Hunger amid abundance
+  parrafo: 'In {anio}, {sub} million people suffered chronic undernourishment and {grave} million lived in severe food insecurity; {modgrave} billion in moderate or severe food insecurity. At the same time, humanity produced {veces} times the calories it needs.'
+  c_sub: undernourished people
+  c_grave: in severe food insecurity
+  c_fase3: in acute hunger (IPC Phase 3 or above), {anio}
+  c_fase5: in catastrophe (Phase 5), {anio}
+  fase5_lista: 'Population in catastrophe (IPC/CH Phase 5), {anio}: famine confirmed in parts of Gaza and Sudan'
+  mayores: Largest numbers of undernourished people ({anio})
+  millones_sub: million undernourished people
+  personas: people
+  subalimentacion: undernourishment
+  inseguridad: moderate or severe food insecurity
+  grave: severe food insecurity
+  ricos: 'Hunger is not only peripheral: in the US, 10.7 % of the population (some 37 million people) lives in moderate or severe food insecurity; in Mexico, 16.5 %; in Chile, 16 %; in Argentina, 32 % (FAO, FIES, 2023–2025).'
+  nota: 'FAO, The State of Food Security and Nutrition in the World (FAOSTAT indicators, prevalence of undernourishment and FIES scale); Global Report on Food Crises 2026 (acute hunger and catastrophe, 2025). Deaths from malnutrition (IHME, GBD 2023) are pending: third parties may not redistribute these data, which must be downloaded from the source.'
