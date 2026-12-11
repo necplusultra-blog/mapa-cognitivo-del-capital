@@ -122,13 +122,40 @@ def construir(dir_res=None, dir_site=None, descarga=False):
                    comercio_bill_kcal=_n(M.dropna(subset=['comercio_basicos_kcal_bill']).comercio_basicos_kcal_bill.iloc[-1], 0),
                    anio_comercio=int(M.dropna(subset=['comercio_basicos_kcal_bill']).anio.iloc[-1]))
     # horas de trabajo en el comercio de alimentos (ICIO), si el workflow ya las calculó
+    # hambre aguda por país: último análisis de la CIF/IPC (Plataforma de Datos Humanitarios, CC0)
+    ipc = {}
+    fi = os.path.join(HAMBRE, 'ipc_nacional_ultimo.csv')
+    if os.path.exists(fi):
+        I = pd.read_csv(fi)
+        I = I[I['Population analyzed current'].notna()]
+        I['fecha'] = pd.to_datetime(I['Date of analysis'], format='%b %Y', errors='coerce')
+        for x in I.itertuples():
+            ipc[x.Country] = dict(fecha=x.fecha.strftime('%Y-%m') if pd.notna(x.fecha) else None, analizada=_n(getattr(x, '_6') / 1e6, 2),
+                                  f3=_n(x._7 / 1e6, 2), pct3=_n(x._8 * 100, 0), f4=_n(x._15 / 1e6, 2), f5=_n(x._17, 0))
+        I.to_csv(os.path.join(dir_res, 'hambre_ipc_ultimo.csv'), index=False)
+    # muertes por deficiencias nutricionales (IHME, GBD 2023): mundo y superregiones
+    muertes = None
+    fm = os.path.join(HAMBRE, 'ihme_gbd2023_deficiencias_nutricionales.csv')
+    if os.path.exists(fm):
+        Mu = pd.read_csv(fm)
+        Mu.to_csv(os.path.join(dir_res, 'hambre_muertes_ihme.csv'), index=False)
+        n = Mu[Mu.metrica == 'numero']
+        def serie_m(causa, edad, region='WLD'):
+            x = n[(n.causa == causa) & (n.edad == edad) & (n.region == region)].sort_values('anio')
+            return {str(int(a)): _n(v, 0) for a, v in zip(x.anio, x.valor)}
+        yM = int(n.anio.max())
+        reg = n[(n.anio == yM) & (n.causa == 'desnutricion_proteinocalorica') & (n.edad == 'todas') & ~n.region.isin(['WLD']) & ~n.region.str.startswith('isd')]
+        muertes = dict(anio=yM, pem_todas=serie_m('desnutricion_proteinocalorica', 'todas'), pem_menores5=serie_m('desnutricion_proteinocalorica', 'menores_5'),
+                       otras_todas=serie_m('otras_deficiencias_nutricionales', 'todas'),
+                       regiones={r.region: _n(r.valor, 0) for r in reg.itertuples()},
+                       fuente='IHME, Global Burden of Disease Study 2023 (GBD Results)')
     icio = None
     if os.path.exists(ICIO_AL):
         A = pd.read_csv(ICIO_AL)
         yA = int(A.anio.max()); a = A[A.anio == yA]
         icio = dict(anio=yA, por_grupo={g: dict(musd=_n(x.exportaciones_musd.sum(), 0), horas_mill=_n(x.horas_mill.sum(), 0)) for g, x in a.groupby('grupo')})
     out = dict(resumen=resumen, serie=serie, nucleos=nucleos, paises=paises, hambre=hambre, hambre_cols=cols, flujos=flujos,
-               comercio_total=total_com, comercio_productos=prod_com, agudo=agudo, icio=icio)
+               comercio_total=total_com, ipc=ipc, muertes=muertes, comercio_productos=prod_com, agudo=agudo, icio=icio)
     with open(os.path.join(dir_site, 'data', 'granero.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     return out

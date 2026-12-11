@@ -178,6 +178,8 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - FAO (2026). *FAOSTAT*: balances alimentarios (2010–2024), matriz comercial detallada y indicadores de seguridad alimentaria [archivos masivos descargados el 11 de diciembre de 2026]. Roma: Organización de las Naciones Unidas para la Alimentación y la Agricultura. https://www.fao.org/faostat/
 - FAO, FIDA, OMS, PMA y UNICEF (2025). *El estado de la seguridad alimentaria y la nutrición en el mundo 2025*. Roma: FAO.
 - FAO, PMA y Red Mundial contra las Crisis Alimentarias (2026). *2026 Global Report on Food Crises*. Roma: FAO y PMA. https://doi.org/10.4060/cd9424en
+- Global Burden of Disease Collaborative Network (2024). *Global Burden of Disease Study 2023 (GBD 2023) Results*. Seattle: Institute for Health Metrics and Evaluation (IHME). https://vizhub.healthdata.org/gbd-results/
+- IPC (2026). *Global: Acute Food Insecurity Country Data* [último análisis por país; descargado el 11 de diciembre de 2026]. Humanitarian Data Exchange, CC0. https://data.humdata.org/dataset/global-acute-food-insecurity-country-data
 
 **Antagonismo de clase (portada §10f, Lectura §08b y pestaña Globo)**
 

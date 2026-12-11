@@ -27,6 +27,7 @@ window.GLOBO_TEXTOS = {
   "color_kcal": "Plant calories produced per inhabitant per day (FAO)",
   "color_subalimentacion": "Undernourishment (% of population, FAO)",
   "color_inseguridad": "Moderate or severe food insecurity (%, FAO)",
+  "color_agudo": "Acute hunger (% in IPC Phase 3 or above, latest analysis)",
   "color_huelgas": "Working days lost to strikes per thousand workers (ILO)",
   "color_protestas": "Protests per million inhabitants (ACLED)",
   "color_revueltas": "Strong episodes of class revolt since 2018",
@@ -318,7 +319,10 @@ window.GLOBO_TEXTOS = {
   "subalimentacion": "undernourishment",
   "inseguridad": "moderate or severe food insecurity",
   "grave": "severe food insecurity",
+  "ipc_fila": "acute hunger (IPC, {fecha})",
+  "ipc_lista": "Acute hunger: people in IPC Phase 3 or above, latest analysis of each country (2024 onwards)",
+  "muertes": "Deaths: in {anio}, protein-energy malnutrition killed some {pem} people ({menores} of them under five), and other nutritional deficiencies {otras} more; in 2000 the figure was {pem2000}. Sub-Saharan Africa accounts for {africa}; high-income countries, {ricos}, almost none of them under five (IHME, GBD 2023).",
   "ricos": "Hunger is not only peripheral: in the US, 10.7 % of the population (some 37 million people) lives in moderate or severe food insecurity; in Mexico, 16.5 %; in Chile, 16 %; in Argentina, 32 % (FAO, FIES, 2023–2025).",
-  "nota": "FAO, The State of Food Security and Nutrition in the World (FAOSTAT indicators, prevalence of undernourishment and FIES scale); Global Report on Food Crises 2026 (acute hunger and catastrophe, 2025). Deaths from malnutrition (IHME, GBD 2023) are pending: third parties may not redistribute these data, which must be downloaded from the source."
+  "nota": "FAO, The State of Food Security and Nutrition in the World (FAOSTAT indicators, prevalence of undernourishment and FIES scale); Global Report on Food Crises 2026 (acute hunger and catastrophe, 2025). Acute hunger by country: latest IPC analysis (UN Humanitarian Data Exchange, CC0); Nigeria and the Sahel are analysed with the Cadre Harmonisé and do not appear in that database. Deaths: IHME, Global Burden of Disease Study 2023 (world and super-regions)."
  }
 };

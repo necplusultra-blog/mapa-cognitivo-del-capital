@@ -724,6 +724,9 @@ content:
           - name: color_inseguridad
             label: "color inseguridad"
             type: string
+          - name: color_agudo
+            label: "color agudo"
+            type: string
           - name: flujos_granero
             label: "flujos granero"
             type: string
@@ -1304,6 +1307,15 @@ content:
           - name: grave
             label: "grave"
             type: string
+          - name: ipc_fila
+            label: "ipc fila"
+            type: string
+          - name: ipc_lista
+            label: "ipc lista"
+            type: text
+          - name: muertes
+            label: "muertes"
+            type: text
           - name: ricos
             label: "ricos"
             type: text

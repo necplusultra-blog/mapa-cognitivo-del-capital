@@ -19,13 +19,13 @@ The planetary mine has its counterpart in the planetary granary: the fields of C
 Sources: FAO, food balance sheets 2010–2024 (FAOSTAT, downloaded on 11 December 2026); FAO average and minimum dietary energy requirements (indicators of *The State of Food Security and Nutrition in the World*). Own calculation of calories produced.
 {: .fuente }
 
-Amid that abundance, hunger. In {{.gr-anio-sub}}, {{.gr-sub}} million people suffered chronic undernourishment: they did not habitually consume the minimum energy for a healthy life. {{.gr-grave}} million lived in severe food insecurity (they had run out of food and, at the extreme, gone days without eating) and {{.gr-modgrave}} billion in moderate or severe food insecurity. In 2025, {{.gr-fase3}} million people in 47 countries and territories were in acute hunger (Phase 3 or above of the Integrated Food Security Phase Classification, IPC) and {{.gr-fase5}} million in catastrophe (Phase 5): famine confirmed in parts of the Gaza Strip and Sudan, and populations in catastrophe in South Sudan, Yemen, Haiti and Mali. Hunger is not concentrated where food is lacking, but where war, dispossession and lack of money prevent people from buying it: not even the richest countries escape. In the US, 10.7% of the population, some 37 million people, live in moderate or severe food insecurity.
+Amid that abundance, hunger. In {{.gr-anio-sub}}, {{.gr-sub}} million people suffered chronic undernourishment: they did not habitually consume the minimum energy for a healthy life. {{.gr-grave}} million lived in severe food insecurity (they had run out of food and, at the extreme, gone days without eating) and {{.gr-modgrave}} billion in moderate or severe food insecurity. In 2025, {{.gr-fase3}} million people in 47 countries and territories were in acute hunger (Phase 3 or above of the Integrated Food Security Phase Classification, IPC) and {{.gr-fase5}} million in catastrophe (Phase 5): famine confirmed in parts of the Gaza Strip and Sudan, and populations in catastrophe in South Sudan, Yemen, Haiti and Mali. Hunger is not concentrated where food is lacking, but where war, dispossession and lack of money prevent people from buying it: not even the richest countries escape. In the US, 10.7% of the population, some 37 million people, live in moderate or severe food insecurity. And hunger kills: in {{.gr-m-anio}}, protein-energy malnutrition caused some {{.gr-m-pem}} deaths, {{.gr-m-5}} of them of children under five, and other nutritional deficiencies {{.gr-m-otras}} more.
 {: .llano }
 
 [[leyenda l-hambre]]
 [[grafico c-hambre]]
 
-Sources: FAO, food security indicators (prevalence and number of undernourished people; Food Insecurity Experience Scale, FIES), 2010–2024; FAO, WFP and Global Network Against Food Crises, *Global Report on Food Crises 2026*. Own calculation.
+Sources: FAO, food security indicators (prevalence and number of undernourished people; Food Insecurity Experience Scale, FIES), 2010–2024; FAO, WFP and Global Network Against Food Crises, *Global Report on Food Crises 2026*; IHME, *Global Burden of Disease Study 2023*. Own calculation.
 {: .fuente }
 
 :::como How is it calculated?
@@ -37,5 +37,7 @@ Sources: FAO, food security indicators (prevalence and number of undernourished 
 
 **Hunger.** Undernourishment is an FAO estimate based on energy supply, its distribution and minimum requirements; food insecurity (FIES) is measured with surveys of the adult population. Where the FAO publishes no figures (small countries, or countries at war such as Sudan and Yemen), there is no circle on the globe. Famine and catastrophe come from the IPC system, through the *Global Report on Food Crises 2026*.
 
-**Pending.** Deaths from malnutrition and deaths of children under five associated with malnutrition (IHME, Global Burden of Disease 2023) cannot be redistributed by third parties and must be downloaded from the source. Destitution and homelessness are also left for later.
+**Deaths.** The IHME figures (Global Burden of Disease 2023) count deaths whose direct cause is protein-energy malnutrition or another nutritional deficiency; they do not include deaths from infections in which malnutrition was a risk factor, which are many more among children under five. For now there are only world and large-region figures.
+
+**Pending.** Deaths by country, child deaths attributable to malnutrition as a risk factor, destitution and homelessness.
 :::

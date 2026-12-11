@@ -780,6 +780,7 @@ function drawGranero(G) {
   sc('gr-anio-sub', String(R.anio_subalimentados)); sc('gr-sub', f0(R.subalimentados)); sc('gr-grave', f0(R.inseg_grave));
   if (R.inseg_modgrave != null) sc('gr-modgrave', f1(R.inseg_modgrave / 1000));
   if (A.fase3) { sc('gr-fase3', f0(A.fase3 / 1e6)); sc('gr-fase5', f1(A.fase5_total / 1e6)); }
+  if (G.muertes) { const Mu = G.muertes, y = String(Mu.anio); sc('gr-m-anio', y); sc('gr-m-pem', f0(Mu.pem_todas[y])); sc('gr-m-5', f0(Mu.pem_menores5[y])); sc('gr-m-otras', f0(Mu.otras_todas[y])); }
   set('gr-kcal-c', f0(R.prod_veg_kcal_pc)); set('gr-veces-c', f1(R.prod_veg_kcal_pc / R.ader)); set('gr-sub-c', f0(R.subalimentados));
   const lab = ['Calorías vegetales producidas por persona y día', 'Suministro alimentario por persona y día', 'Necesidad media de energía', 'Necesidad mínima de energía'];
   legend('l-granero', lab, [3, 0, 1, 2]);

@@ -56,6 +56,7 @@
     if (k === 'huelgas') return huelgasPais(P.iso, anio);
     if (k === 'protestas') return protestasPais(P, anio);
     if (k === 'kcal') { var g = granPais(P.iso, anio); return g ? g[0] : null; }
+    if (k === 'agudo') { var ip = datosGranero() && GR.ipc ? GR.ipc[P.iso] : null; return ip && ip.pct3 != null ? ip.pct3 : null; }
     if (k === 'subalimentacion' || k === 'inseguridad') { var hh = hambrePais(P.iso, anio); return hh ? hh[k === 'subalimentacion' ? 0 : 4] : null; }
     if (k === 'revueltas') { if (!datosAntag()) return null; var n = episodiosVisibles().filter(function (e) { return e.iso === P.iso && e.clase; }).length; return n || null; }
     var a = P[k]; return a ? a[j] : null;
@@ -105,6 +106,7 @@
     var rampaH = d3.interpolateRgbBasis(['#1c1a1a', '#3a2228', '#6e2b3a', '#b0384c', '#f0a3a0']);
     ESC.kcal = { f: d3.scaleSequentialLog(rampaK).domain([1000, 20000]).clamp(true), d: [1000, 20000], dec: 0, log: true };
     ESC.subalimentacion = { f: d3.scaleSequential(rampaH).domain([0, 40]).clamp(true), d: [0, 40], dec: 0, suf: ' %' };
+    ESC.agudo = { f: d3.scaleSequential(rampaH).domain([0, 60]).clamp(true), d: [0, 60], dec: 0, suf: ' %' };
     ESC.inseguridad = { f: d3.scaleSequential(rampaH).domain([0, 80]).clamp(true), d: [0, 80], dec: 0, suf: ' %' };
     ESC.revueltas = { f: d3.scaleSequential(rampaA).domain([0, 6]).clamp(true), d: [0, 6], dec: 0 };
   }
@@ -322,7 +324,7 @@
   function datosGranero() {
     if (GR || cargandoGR) return GR;
     cargandoGR = true;
-    fetch(BASE + 'data/granero.json').then(function (r) { return r.json(); }).then(function (j) { GR = j; actualizarCapas(); }).catch(function () { GR = { paises: {}, hambre: {}, flujos: {} }; });
+    fetch(BASE + 'data/granero.json').then(function (r) { return r.json(); }).then(function (j) { GR = j; }).catch(function (e) { if (window.console) console.error(e); GR = { paises: {}, hambre: {}, flujos: {}, resumen: {} }; }).then(function () { actualizarCapas(); });
     return null;
   }
   function cercano(o, anio, atras) { if (!o) return null; for (var y = anio; y >= anio - (atras || 3); y--) if (o[String(y)]) return o[String(y)]; return null; }
@@ -591,7 +593,9 @@
       var gp = granPais(iso, S.anio);
       if (gp) { h += fila(T('granero.kcal_pc'), fmt(gp[0], 0)); if (gp[2] != null) h += fila(T('granero.parte'), fmt(gp[2], 1) + ' %'); if (gp[3] != null) h += fila(T('granero.saldo'), (gp[3] > 0 ? '+' : '') + fmt(gp[3], 1) + ' Mt'); }
     }
-    if (S.hambre || S.color === 'subalimentacion' || S.color === 'inseguridad') {
+    if (S.hambre || S.color === 'subalimentacion' || S.color === 'inseguridad' || S.color === 'agudo') {
+      var ipc = GR && GR.ipc ? GR.ipc[iso] : null;
+      if (ipc && ipc.f3 != null) h += fila(T('hambre.ipc_fila', { fecha: ipc.fecha }), fmt(ipc.f3, 1) + ' M (' + fmt(ipc.pct3, 0) + ' %)' + (ipc.f5 ? ' · IPC 5: ' + fmt(ipc.f5, 0) : ''));
       var hp = hambrePais(iso, S.anio);
       if (hp) {
         if (hp[0] != null) h += fila(T('hambre.subalimentacion'), fmt(hp[0], 1) + ' %' + (hp[1] != null ? ' · ' + fmt(hp[1], 1) + ' M' : ''));
@@ -640,7 +644,7 @@
     }
     var h = '<button class="plegar" id="plegar" aria-expanded="false">' + esc(LANG === 'es' ? 'Capas' : 'Layers') + '</button><fieldset>';
     h += selector('columnas', ['obreros', 'plus', 'plus_neto', 'ninguno']);
-    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'kcal', 'subalimentacion', 'inseguridad', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
+    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'kcal', 'subalimentacion', 'inseguridad', 'agudo', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
     h += '<div class="grupo"><span class="tit">' + esc(T('mandos.flujos')) + '</span>';
     FLUJOS.forEach(function (m) { h += '<label class="chk"><input type="checkbox" data-flujo="' + m + '"' + (fl(m) ? ' checked' : '') + '> <i class="mini-arc arc-' + m + '"></i><span>' + esc(T('mandos.flujos_' + m)) + '</span></label>'; });
     h += '</div><div class="grupo"><span class="tit">' + esc(T('mandos.capas')) + '</span>';
@@ -659,7 +663,7 @@
         S[r.name] = r.value;
         if (r.name === 'columnas') estimarEscalaHex();
         if (r.value === 'huelgas' || r.value === 'revueltas' || r.value === 'protestas') datosAntag();
-        if (r.value === 'kcal' || r.value === 'subalimentacion' || r.value === 'inseguridad') datosGranero();
+        if (r.value === 'kcal' || r.value === 'subalimentacion' || r.value === 'inseguridad' || r.value === 'agudo') datosGranero();
         actualizarCapas();
       });
     });
@@ -776,7 +780,7 @@
     h += seccionFlujos();
     if (S.guerra) h += seccionGuerra();
     if (S.antag) h += seccionAntag();
-    if (S.hambre || S.color === 'subalimentacion' || S.color === 'inseguridad') h += seccionHambre();
+    if (S.hambre || S.color === 'subalimentacion' || S.color === 'inseguridad' || S.color === 'agudo') h += seccionHambre();
     if (S.criminal) h += crimen();
     h += '<h3>' + esc(T('lectura.titulo')) + '</h3><p>' + T('lectura.parrafo') + '</p>';
     h += '<details><summary>' + esc(T('como.titulo')) + '</summary>' + T('como.texto') + '</details>';
@@ -893,7 +897,15 @@
     L.sort(function (a, b) { return b[1] - a[1]; });
     h += '<p class="fuente">' + esc(T('hambre.mayores', { anio: S.anio })) + '</p><ol class="ranking">';
     L.slice(0, 10).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + ' <span class="muted">(' + fmt(x[2], 0) + ' %)</span></span><span class="val">' + fmt(x[1], 1) + ' M</span><span class="barra-r"><span style="width:' + (x[1] / L[0][1] * 100).toFixed(1) + '%;background:#6e2b3a"></span></span></li>'; });
-    h += '</ol><p class="fuente">' + T('hambre.ricos') + '</p><p class="fuente">' + T('hambre.nota') + '</p>';
+    h += '</ol>';
+    if (GR.ipc) {
+      var Lp = Object.keys(GR.ipc).map(function (k) { return [k, GR.ipc[k]]; }).filter(function (x) { return x[1].f3 && x[1].fecha >= '2024'; }).sort(function (a, b) { return b[1].f3 - a[1].f3; });
+      h += '<p class="fuente">' + esc(T('hambre.ipc_lista')) + '</p><ol class="ranking">';
+      Lp.slice(0, 10).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + ' <span class="muted">(' + fmt(x[1].pct3, 0) + ' %, ' + x[1].fecha + ')</span></span><span class="val">' + fmt(x[1].f3, 1) + ' M</span><span class="barra-r"><span style="width:' + (x[1].f3 / Lp[0][1].f3 * 100).toFixed(1) + '%;background:#b0384c"></span></span></li>'; });
+      h += '</ol>';
+    }
+    if (GR.muertes) { var Mu = GR.muertes, ym = String(Mu.anio); h += '<p class="fuente">' + T('hambre.muertes', { anio: Mu.anio, pem: fmt(Mu.pem_todas[ym], 0), menores: fmt(Mu.pem_menores5[ym], 0), otras: fmt(Mu.otras_todas[ym], 0), pem2000: fmt(Mu.pem_todas['2000'], 0), ricos: fmt(Mu.regiones.ingresos_altos, 0), africa: fmt(Mu.regiones.africa_subsahariana, 0) }) + '</p>'; }
+    h += '<p class="fuente">' + T('hambre.ricos') + '</p><p class="fuente">' + T('hambre.nota') + '</p>';
     return h;
   }
   function seccionGuerra() {

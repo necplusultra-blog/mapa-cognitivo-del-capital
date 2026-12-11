@@ -27,6 +27,7 @@ window.GLOBO_TEXTOS = {
   "color_kcal": "Calorías vegetales producidas por habitante y día (FAO)",
   "color_subalimentacion": "Subalimentación (% de la población, FAO)",
   "color_inseguridad": "Inseguridad alimentaria moderada o grave (%, FAO)",
+  "color_agudo": "Hambre aguda (% en fase 3 o más de la CIF, último análisis)",
   "color_huelgas": "Días no trabajados por huelga por mil trabajadores (OIT)",
   "color_protestas": "Protestas por millón de habitantes (ACLED)",
   "color_revueltas": "Episodios fuertes de revuelta de clase desde 2018",
@@ -318,7 +319,10 @@ window.GLOBO_TEXTOS = {
   "subalimentacion": "subalimentación",
   "inseguridad": "inseguridad alimentaria moderada o grave",
   "grave": "inseguridad alimentaria grave",
+  "ipc_fila": "hambre aguda (CIF, {fecha})",
+  "ipc_lista": "Hambre aguda: personas en fase 3 o más de la CIF/IPC, último análisis de cada país (2024 en adelante)",
+  "muertes": "Muertes: en {anio}, la desnutrición proteico-calórica mató a unas {pem} personas ({menores} de ellas, menores de cinco años), y otras deficiencias nutricionales, a {otras} más; en 2000 eran {pem2000}. África subsahariana cuenta {africa}; los países de ingresos altos, {ricos}, casi ninguna de menores de cinco años (IHME, GBD 2023).",
   "ricos": "El hambre no es sólo de la periferia: en EE.UU., el 10,7 % de la población (unos 37 millones de personas) vive en inseguridad alimentaria moderada o grave; en México, el 16,5 %; en Chile, el 16 %; en Argentina, el 32 % (FAO, FIES, 2023–2025).",
-  "nota": "FAO, El estado de la seguridad alimentaria y la nutrición en el mundo (indicadores de FAOSTAT, prevalencia de la subalimentación y escala FIES); Global Report on Food Crises 2026 (hambre aguda y catástrofe, 2025). Las muertes por desnutrición (IHME, GBD 2023) quedan pendientes: sus datos no pueden redistribuirse por terceros y deben bajarse de la fuente."
+  "nota": "FAO, El estado de la seguridad alimentaria y la nutrición en el mundo (indicadores de FAOSTAT, prevalencia de la subalimentación y escala FIES); Global Report on Food Crises 2026 (hambre aguda y catástrofe, 2025). Hambre aguda por país: último análisis de la CIF/IPC (Plataforma de Datos Humanitarios de la ONU, CC0); Nigeria y el Sahel se analizan con el Cadre Harmonisé y no aparecen en esa base. Muertes: IHME, Global Burden of Disease Study 2023 (mundo y superregiones)."
  }
 };

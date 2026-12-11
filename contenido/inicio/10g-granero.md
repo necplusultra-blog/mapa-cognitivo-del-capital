@@ -19,13 +19,13 @@ La mina planetaria tiene su contraparte en el granero planetario: los campos de 
 Fuentes: FAO, balances alimentarios 2010–2024 (FAOSTAT, descargados el 11 de diciembre de 2026); necesidades media y mínima de energía de la FAO (indicadores de *El estado de la seguridad alimentaria y la nutrición en el mundo*). Cálculo propio de las calorías producidas.
 {: .fuente }
 
-En medio de esa abundancia, el hambre. En {{.gr-anio-sub}}, {{.gr-sub}} millones de personas padecían subalimentación crónica: no consumían de manera habitual la energía mínima para una vida sana. {{.gr-grave}} millones vivían en inseguridad alimentaria grave (se habían quedado sin alimentos y, en los casos extremos, pasaron días sin comer) y {{.gr-modgrave}} mil millones en inseguridad moderada o grave. En 2025, {{.gr-fase3}} millones de personas de 47 países y territorios estaban en hambre aguda (fase 3 o más de la Clasificación Integrada de la Seguridad Alimentaria en Fases, CIF/IPC) y {{.gr-fase5}} millones en catástrofe (fase 5): hambruna confirmada en partes de la Franja de Gaza y de Sudán, y poblaciones en catástrofe en Sudán del Sur, Yemen, Haití y Malí. El hambre no se concentra donde falta la comida, sino donde la guerra, el despojo y la falta de dinero impiden comprarla: tampoco los países más ricos escapan. En EE.UU., el 10,7 % de la población, unos 37 millones de personas, vive en inseguridad alimentaria moderada o grave.
+En medio de esa abundancia, el hambre. En {{.gr-anio-sub}}, {{.gr-sub}} millones de personas padecían subalimentación crónica: no consumían de manera habitual la energía mínima para una vida sana. {{.gr-grave}} millones vivían en inseguridad alimentaria grave (se habían quedado sin alimentos y, en los casos extremos, pasaron días sin comer) y {{.gr-modgrave}} mil millones en inseguridad moderada o grave. En 2025, {{.gr-fase3}} millones de personas de 47 países y territorios estaban en hambre aguda (fase 3 o más de la Clasificación Integrada de la Seguridad Alimentaria en Fases, CIF/IPC) y {{.gr-fase5}} millones en catástrofe (fase 5): hambruna confirmada en partes de la Franja de Gaza y de Sudán, y poblaciones en catástrofe en Sudán del Sur, Yemen, Haití y Malí. El hambre no se concentra donde falta la comida, sino donde la guerra, el despojo y la falta de dinero impiden comprarla: tampoco los países más ricos escapan. En EE.UU., el 10,7 % de la población, unos 37 millones de personas, vive en inseguridad alimentaria moderada o grave. Y el hambre mata: en {{.gr-m-anio}}, la desnutrición proteico-calórica causó unas {{.gr-m-pem}} muertes, {{.gr-m-5}} de ellas de niñas y niños menores de cinco años, y otras deficiencias nutricionales, {{.gr-m-otras}} más.
 {: .llano }
 
 [[leyenda l-hambre]]
 [[grafico c-hambre]]
 
-Fuentes: FAO, indicadores de seguridad alimentaria (prevalencia y número de personas subalimentadas; escala de experiencia de inseguridad alimentaria, FIES), 2010–2024; FAO, PMA y Red Mundial contra las Crisis Alimentarias, *Global Report on Food Crises 2026*. Cálculo propio.
+Fuentes: FAO, indicadores de seguridad alimentaria (prevalencia y número de personas subalimentadas; escala de experiencia de inseguridad alimentaria, FIES), 2010–2024; FAO, PMA y Red Mundial contra las Crisis Alimentarias, *Global Report on Food Crises 2026*; IHME, *Global Burden of Disease Study 2023*. Cálculo propio.
 {: .fuente }
 
 :::como ¿Cómo se calcula?
@@ -37,5 +37,7 @@ Fuentes: FAO, indicadores de seguridad alimentaria (prevalencia y número de per
 
 **Hambre.** La subalimentación es una estimación de la FAO a partir del suministro de energía, su distribución y las necesidades mínimas; la inseguridad alimentaria (FIES) se mide con encuestas a la población adulta. Donde la FAO no publica cifras (países pequeños, o en guerra como Sudán y Yemen), no hay círculo en el globo. La hambruna y la catástrofe vienen del sistema CIF/IPC, a través del *Global Report on Food Crises 2026*.
 
-**Pendiente.** Las muertes por desnutrición y las muertes de menores de cinco años asociadas a la desnutrición (IHME, Global Burden of Disease 2023) no pueden redistribuirse desde terceros y deben bajarse de la fuente. También quedan para más adelante la indigencia y la falta de vivienda.
+**Muertes.** Las cifras del IHME (Global Burden of Disease 2023) cuentan las muertes cuya causa directa es la desnutrición proteico-calórica u otra deficiencia nutricional; no incluyen las muertes por infecciones en las que la desnutrición fue un factor de riesgo, que son muchas más entre los menores de cinco años. Por ahora sólo hay cifras mundiales y por grandes regiones.
+
+**Pendiente.** Las muertes por país, las muertes infantiles atribuibles a la desnutrición como factor de riesgo, la indigencia y la falta de vivienda.
 :::
