@@ -640,6 +640,12 @@ content:
           - name: color_gasto
             label: "color gasto"
             type: string
+          - name: color_huelgas
+            label: "color huelgas"
+            type: string
+          - name: color_revueltas
+            label: "color revueltas"
+            type: string
           - name: color_ninguno
             label: "color ninguno"
             type: string
@@ -672,6 +678,9 @@ content:
             type: string
           - name: guerra
             label: "guerra"
+            type: string
+          - name: antagonismo
+            label: "antagonismo"
             type: string
           - name: recorrer
             label: "recorrer"
@@ -817,6 +826,15 @@ content:
             type: string
           - name: leyenda_armas
             label: "leyenda armas"
+            type: text
+          - name: leyenda_antag_clase
+            label: "leyenda antag clase"
+            type: text
+          - name: leyenda_antag_otros
+            label: "leyenda antag otros"
+            type: text
+          - name: leyenda_antag_china
+            label: "leyenda antag china"
             type: text
           - name: minerales
             label: "minerales"
@@ -1015,6 +1033,91 @@ content:
           - name: minerales
             label: "minerales"
             type: string
+      - name: antagonismo
+        label: "Antagonismo de clase"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: episodios
+            label: "episodios"
+            type: string
+          - name: clase
+            label: "clase"
+            type: string
+          - name: hg
+            label: "hg"
+            type: string
+          - name: muertos
+            label: "muertos"
+            type: string
+          - name: muertos_corto
+            label: "muertos corto"
+            type: string
+          - name: personas
+            label: "personas"
+            type: string
+          - name: episodios_pais
+            label: "episodios pais"
+            type: string
+          - name: de_clase
+            label: "de clase"
+            type: string
+          - name: dias_huelga
+            label: "dias huelga"
+            type: string
+          - name: lista_pais
+            label: "lista pais"
+            type: string
+          - name: lista_anio
+            label: "lista anio"
+            type: string
+          - name: sin_episodios
+            label: "sin episodios"
+            type: string
+          - name: crit_p
+            label: "crit p"
+            type: string
+          - name: crit_d
+            label: "crit d"
+            type: string
+          - name: crit_h
+            label: "crit h"
+            type: string
+          - name: crit_r
+            label: "crit r"
+            type: string
+          - name: cont_trabajo
+            label: "cont trabajo"
+            type: string
+          - name: cont_subsistencia
+            label: "cont subsistencia"
+            type: string
+          - name: cont_politica
+            label: "cont politica"
+            type: string
+          - name: cont_agraria
+            label: "cont agraria"
+            type: string
+          - name: cont_ecologica
+            label: "cont ecologica"
+            type: string
+          - name: cont_corporativa
+            label: "cont corporativa"
+            type: string
+          - name: china
+            label: "china"
+            type: text
+          - name: china_corto
+            label: "china corto"
+            type: string
+          - name: nota
+            label: "nota"
+            type: text
       - name: armas
         label: "Armas (unidades)"
         type: object

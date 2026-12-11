@@ -133,7 +133,17 @@ FAM_EN = {'masa y tasa de plusvalor': 'mass and rate of surplus value', 'seis le
           'series de los autores, rehechas': "the authors' series, reconstructed", 'estimación trimestral': 'quarterly estimate',
           'fuerzas productivas': 'productive forces', 'EE.UU. en horas de trabajo': 'the United States in hours of labour',
           'masa mundial en horas': 'world mass in hours', 'contratendencias': 'countertendencies', 'valores y precios': 'values and prices',
-          'corporaciones de la IA': 'AI corporations', 'masa mundial': 'world mass', 'rama criminal': 'criminal branch'}
+          'corporaciones de la IA': 'AI corporations', 'masa mundial': 'world mass', 'rama criminal': 'criminal branch',
+          'antagonismo de clase': 'class antagonism'}
+# series del antagonismo de clase (sismografo/antagonismo.py, 10 dic. 2026)
+SERIES_ANTAGONISMO = ['episodios', 'episodios_clase', 'episodios_otros', 'huelgas_generales', 'paises_revuelta', 'muertos_represion']
+
+
+def _serie_antagonismo():
+    try:
+        return _json('antagonismo.json').get('serie')
+    except (OSError, ValueError):
+        return None
 # series de la rama criminal que se publican como familia del mapa (5 dic. 2026)
 SERIES_CRIMINAL = ['masa_mundial_mill_h', 'masa_con_rama_mill_h', 'masa_con_todo_mill_h', 'rama_mill_h', 'rama_pct_masa', 'total_mill_h', 'pct_masa_mundial', 'drogas_mill_h', 'cocaina_mill_h', 'opiaceos_mill_h', 'cannabis_mill_h',
                    'meta_asia_mill_h', 'mineria_mill_h', 'oro_latam_mill_h', 'oro_africa_mill_h', 'extraccion_mill_h', 'sexual_mill_h',
@@ -163,6 +173,7 @@ def construir(destino=None):
         (4, 'index.html#ia', 'corporaciones de la IA', _columnas(_json('ia_empresas.json')) + _columnas(_json('ia_agregado.json'))),
         (4, 'index.html#mundo', 'masa mundial', _columnas(_json('mundo_masa.json'))),
         (4, 'index.html#narco', 'rama criminal', [c for c in SERIES_CRIMINAL if c in _columnas(_json('mundo_horas_paises.json').get('criminal_serie'))]),
+        (4, 'index.html#antagonismo', 'antagonismo de clase', [c for c in SERIES_ANTAGONISMO if c in _columnas(_serie_antagonismo())]),
     ]
     salida = {
         'meta': {k: meta.get(k) for k in ('actualizado', 'commit', 'eeuu_fin', 'eeuu_n', 'eeuu_n_intra', 'mundo_fin', 'mundo_n', 'mundo_nbal', 'empalmes')},

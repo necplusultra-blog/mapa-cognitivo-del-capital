@@ -172,3 +172,16 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Timmer, M. P., Dietzenbacher, E., Los, B., Stehrer, R. and de Vries, G. J. (2015). An illustrated user guide to the World Input–Output Database: The case of global automotive production. *Review of International Economics*, 23(3), 575–605.
 - Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
+
+**Class antagonism (home page §10f, Reading §08b and Globe tab)**
+
+- Carnegie Endowment for International Peace (2026). *Global Protest Tracker* [public spreadsheet, updated in October 2026; downloaded on 10 December 2026]. Washington, D.C.: Carnegie Endowment. https://carnegieendowment.org/features/global-protest-tracker
+- Clover, J. (2016). *Riot. Strike. Riot: The New Era of Uprisings*. London: Verso.
+- Freedom House (2026). *China Dissent Monitor*, issues 11 (October–December 2025) and 13 (July–September 2026). Washington, D.C.: Freedom House. https://chinadissent.net/
+- ILO. *Industrial Relations Data (IRdata)*: days not worked due to strikes and lockouts, workers involved and number of strikes (STR_DAYS_ECO_RT_A, STR_DAYS_ECO_NB_A, STR_WORK_ECO_NB_A, STR_TSTR_ECO_NB_A), ILOSTAT.
+- Jiménez Cea, P. I. (2026). *Revuelta, capital y praxis social*. Puebla.
+- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*.
+- OHCHR (2025). *Human Rights Violations and Abuses related to the Protests of July and August 2024 in Bangladesh*. Geneva: Office of the United Nations High Commissioner for Human Rights.
+- Silver, B. J. (2003). *Forces of Labor: Workers' Movements and Globalization since 1870*. Cambridge: Cambridge University Press.
+- UNAMI and OHCHR (2020). *Human Rights Violations and Abuses in the Context of Demonstrations in Iraq, October 2019 to April 2020*. Baghdad: United Nations Assistance Mission for Iraq.
+- The other sources for each episode (ombudsman offices, Amnesty International, Iran Human Rights, Indepaz and Temblores, trade-union centres, the press) are in the «fuente» column of the download `antagonismo_episodios.csv` and in `datos_cache/antagonismo/complementos.csv`.

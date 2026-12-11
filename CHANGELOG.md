@@ -1,5 +1,12 @@
 # Cambios
 
+## Sin publicar
+
+- **Antagonismo de clase** (10 de diciembre de 2026): registro de los episodios fuertes de revuelta de 2018 a octubre de 2026 (Carnegie Global Protest Tracker y complementos verificados uno por uno: huelgas generales, epicentros, muertos por la represión), huelgas de la OIT (IRdata) y anotación de China (China Dissent Monitor); cruce con la tasa de plusvalor, las transferencias de valor, la renta de los recursos y la tasa de ganancia de la PWT (`sismografo/antagonismo.py`):
+  - capa «Antagonismo de clase» en el globo, con colores por días de huelga y por episodios de clase, y paso 12 del recorrido;
+  - sección 10f de la página principal, sección 08b de la Lectura y familia «antagonismo de clase» en el Mapa (con su paso del recorrido y su glosario);
+  - descargas `antagonismo_episodios.csv`, `antagonismo_paises.csv`, `antagonismo_serie.csv`, `antagonismo_trayectorias.csv` y `antagonismo_huelgas_oit.csv`.
+
 ## v1.2.0 (5 de diciembre de 2026)
 
 - **181 economías** en la estimación central de la masa mundial de plustrabajo: medición agregada de África subsahariana, Asia central, Oriente Medio y del resto del mundo con la OIT, calibrada en las 35 economías de TiM; India con India KLEMS.

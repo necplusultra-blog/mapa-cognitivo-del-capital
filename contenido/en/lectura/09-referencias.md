@@ -13,10 +13,12 @@ menu: References
 - Marx, K. (2017). *Exzerpte, Zeitungsausschnitte und Notizen zur Weltwirtschaftskrise (Krisenhefte). November 1857 bis Februar 1858*. MEGA² IV/14. Berlin: De Gruyter.
 - Marx, K. (2018). *El Capital. Crítica de la economía política*, t. I, vol. 1. *Libro primero: el proceso de producción de capital*. Buenos Aires: Siglo XXI.
 - Marx, K. (2021). *El Capital. Libro III. El proceso global de la producción capitalista*. Mexico City: Siglo XXI.
+- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*.
 
 **Framework of the interpretation**
 
 - Jiménez Cea, P. I. (2026). The immanent dialectic of capital: Falling rate of profit and the crisis of late capitalism. *Capital & Class*. Advance online publication. <https://doi.org/10.1177/03098168261503922>
+- Jiménez Cea, P. I. (2026). *Revuelta, capital y praxis social*. Puebla.
 - Jiménez Cea, P. I. (in progress). *Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe*. Doctoral thesis in Sociology, ICSyH ‘Alfonso Vélez Pliego’, BUAP.
 
 **Readings in the debate**
@@ -25,6 +27,7 @@ menu: References
 - BLS (2018). Electronically mediated work: new questions in the Contingent Worker Supplement. *Monthly Labor Review*, September. Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/opub/mlr/2018/article/electronically-mediated-work-new-questions-in-the-contingent-worker-supplement.htm
 - Carchedi, G. and Roberts, M. (Eds.). (2018). *World in Crisis: A Global Analysis of Marx's Law of Profitability*. Chicago: Haymarket Books.
 - Carchedi, G. and Roberts, M. (2022). *Capitalism in the 21st Century: Through the Prism of Value*. London: Pluto Press.
+- Clover, J. (2016). *Riot. Strike. Riot: The New Era of Uprisings*. London: Verso.
 - Duménil, G. and Lévy, D. (2002). The profit rate: Where and how much did it fall? Did it recover? (USA 1948–2000). *Review of Radical Political Economics*, 34(4), 437–461.
 - Duménil, G. and Lévy, D. (2004). *Capital Resurgent: Roots of the Neoliberal Revolution*. Cambridge (MA): Harvard University Press.
 - Duménil, G. and Lévy, D. (2011). *The Crisis of Neoliberalism*. Cambridge (MA): Harvard University Press.
@@ -43,6 +46,7 @@ menu: References
 - Roberts, M. (2018, 2 November). The US rate of profit in 2017. *The Next Recession* (blog). https://thenextrecession.wordpress.com/2018/11/02/the-us-rate-of-profit-in-2017/
 - Shaikh, A. (2016). *Capitalism: Competition, Conflict, Crises*. New York: Oxford University Press.
 - Shaikh, A. and Tonak, E. A. (1994). *Measuring the Wealth of Nations: The Political Economy of National Accounts*. Cambridge: Cambridge University Press.
+- Silver, B. J. (2003). *Forces of Labor: Workers' Movements and Globalization since 1870*. Cambridge: Cambridge University Press.
 - Simonsohn, U., Simmons, J. P. and Nelson, L. D. (2020). Specification curve analysis. *Nature Human Behaviour*, 4(11), 1208–1214. https://doi.org/10.1038/s41562-020-0912-z
 - Steegen, S., Tuerlinckx, F., Gelman, A. and Vanpaemel, W. (2016). Increasing transparency through a multiverse analysis. *Perspectives on Psychological Science*, 11(5), 702–712.
 

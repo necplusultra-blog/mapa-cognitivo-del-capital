@@ -15,7 +15,7 @@
   var TX = window.GLOBO_TEXTOS || {};
   var B = document.body, BASE = B.getAttribute('data-base') || '', LANG = B.getAttribute('data-lang') || 'es';
   var C = { ocre: '#d6c39a', agua: '#8cc0bd', cede: '#e2673f', recibe: '#7ea6d8', crimen: '#ff4d5e', tinta: '#e8e4d8', gris: '#9b978b',
-    ia: '#b49cf0', coca: '#f2efe6', oro: '#e8b84a', guerra: '#ff8a3d' };
+    ia: '#b49cf0', coca: '#f2efe6', oro: '#e8b84a', guerra: '#ff8a3d', revuelta: '#ff5a36' };
   // la mina planetaria: un color por grupo de la minería (ICIO)
   var CMIN = { carbon: '#9a9a9a', petroleo_gas: '#3fa39b', minerales_metalicos: '#d0783f', otra_mineria: '#c9b48c', metales_basicos: '#9fb6d0' };
 
@@ -35,8 +35,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
 
-  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false;
-  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: 'icio', criminal: false, guerra: false, sel: null, linea: null, girar: true, hover: null, paso: null };
+  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false, AN = null, cargandoAN = false;
+  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: 'icio', criminal: false, guerra: false, antag: false, sel: null, linea: null, girar: true, hover: null, paso: null };
   var maxHex = 0, escalaHex = 1, reproduciendo = null, VISTA = { lat: 22, lng: 78, altitude: window.innerWidth <= 900 ? 3.3 : 2.6 };
 
   // ------------------------------------------------------------------ magnitudes por país y año
@@ -49,6 +49,8 @@
     if (k === 'gasto') return serieCercana(P.gasto_pct, j);
     if (k === 'renta') return serieCercana(P.renta, j, 5);
     if (k === 'muertes') return serieCercana(P.muertes, j);
+    if (k === 'huelgas') return huelgasPais(P.iso, anio);
+    if (k === 'revueltas') { if (!datosAntag()) return null; var n = episodiosVisibles().filter(function (e) { return e.iso === P.iso && e.clase; }).length; return n || null; }
     var a = P[k]; return a ? a[j] : null;
   }
   // último valor disponible hasta el año (las series de guerra terminan antes que la estimación central)
@@ -89,13 +91,16 @@
     var rampaR = d3.interpolateRgbBasis(['#1c1a17', '#3d2a1c', '#7a4524', '#d0783f', '#f3c99a']);
     ESC.renta = { f: d3.scaleSequential(rampaR).domain([0, 30]).clamp(true), d: [0, 30], dec: 0, suf: ' %' };
     ESC.gasto = { f: d3.scaleSequential(rampaG).domain([0, 6]).clamp(true), d: [0, 6], dec: 0, suf: ' %' };
+    var rampaA = d3.interpolateRgbBasis(['#1f1a1a', '#4d2320', '#93331f', '#ff5a36', '#ffc7a6']);
+    ESC.huelgas = { f: d3.scaleSequentialLog(rampaA).domain([1, 300]).clamp(true), d: [1, 300], dec: 0, log: true };
+    ESC.revueltas = { f: d3.scaleSequential(rampaA).domain([0, 6]).clamp(true), d: [0, 6], dec: 0 };
   }
   function colorPais(iso) {
     var P = D.paises[iso];
     if (S.color === 'ninguno' || !P) return 'rgba(36, 42, 52, .78)';
     var x = val(P, S.color, S.anio);
     if (x == null) return 'rgba(36, 42, 52, .78)';
-    var c = d3.color(ESC[S.color].f(x)); c.opacity = 0.88; return c.formatRgb();
+    var c = d3.color(ESC[S.color].f(ESC[S.color].log ? Math.max(x, ESC[S.color].d[0]) : x)); c.opacity = 0.88; return c.formatRgb();
   }
   function atenuado(iso) {
     if (S.linea) { var L = D.criminal.filter(function (l) { return l.linea === S.linea; })[0]; return L && L.paises.indexOf(iso) < 0; }
@@ -283,6 +288,36 @@
     if (S.flujos !== 'ia' || !D.ia) return [];
     return D.ia.empresas.filter(function (e) { return e.lat != null; }).map(function (e) { return { lat: e.lat, lng: e.lng, tipo: 'sede', nombre: e.empresa }; });
   }
+  // ---- antagonismo de clase (sismografo/antagonismo.py → data/antagonismo.json; se carga al pedirlo)
+  function datosAntag() {
+    if (AN || cargandoAN) return AN;
+    cargandoAN = true;
+    fetch(BASE + 'data/antagonismo.json').then(function (r) { return r.json(); }).then(function (j) { AN = j; actualizarCapas(); }).catch(function () { AN = { episodios: [], huelgas: {} }; });
+    return null;
+  }
+  // episodios visibles: los que empezaron entre 2018 y el año elegido (en el último año, todos, hasta el corte de Carnegie)
+  function episodiosVisibles() {
+    if (!AN) return [];
+    var ult = S.anio === D.anios[D.anios.length - 1];
+    return AN.episodios.filter(function (e) { return e.a <= S.anio || ult; });
+  }
+  function huelgasPais(iso, anio) {
+    if (!datosAntag() || !AN.huelgas || !AN.huelgas[iso]) return null;
+    for (var y = anio; y >= anio - 3; y--) { var h = AN.huelgas[iso][String(y)]; if (h && h[0] != null) return h[0]; }
+    return null;
+  }
+  function marcadoresAntag() {
+    if (!S.antag || !datosAntag()) return [];
+    var ult = S.anio === D.anios[D.anios.length - 1], R = [];
+    episodiosVisibles().forEach(function (e) {
+      if (e.lat == null) return;
+      var p = e.pico ? Math.min(e.pico, 5e6) : (e.muertos ? 2e5 : 1e5);
+      R.push({ lat: e.lat, lng: e.lng, tipo: 'revuelta', e: e, iso: e.iso, nueva: e.a === S.anio || (ult && e.a > S.anio), px: 9 + 26 * Math.sqrt(p / 5e6) });
+    });
+    if (AN.china) R.push({ lat: AN.china.lat, lng: AN.china.lng, tipo: 'china', iso: 'CHN', px: 40 });
+    return R;
+  }
+  function nomEpisodio(e) { return (LANG === 'es' && e.n_es) ? e.n_es : e.n_en; }
   function etiquetas() {
     var k = S.columnas, j = i(S.anio);
     var L = Object.keys(D.paises).filter(function (iso) { return D.paises[iso].centro && D.paises[iso][k][j] != null; })
@@ -302,7 +337,7 @@
     var A = arcos();
     G.arcsData(A.map(function (a) { return Object.assign({}, a, { capa: 'base' }); }).concat(A));
     G.pointsData(puntosGuerra());
-    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales()));
+    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales(), marcadoresAntag()));
     setTimeout(leyenda, 60);
     if (todo !== false) { panel(); chispa(); }
   }
@@ -357,6 +392,18 @@
         }
         if (d.tipo === 'sede') {
           e.className = 'marca-sede'; e.textContent = d.nombre; return e;
+        }
+        if (d.tipo === 'revuelta') {
+          // epicentro de revuelta: los de contenido de clase en rojo vivo; los del año elegido, pulsantes
+          var ep = d.e;
+          e.className = 'marca-revuelta' + (ep.clase ? ' clase' : '') + (ep.hg ? ' hg' : '') + (d.nueva ? ' nueva' : '');
+          e.style.width = e.style.height = d.px.toFixed(0) + 'px';
+          if (d.nueva) e.style.animationDelay = (-Math.random() * 2.2).toFixed(2) + 's';
+          e.title = nomEpisodio(ep) + ' · ' + ep.ciudad + ' · ' + ep.a + (ep.pico >= 1000 ? ' · ' + fmt(ep.pico, 0) : '') + (ep.muertos ? ' · ' + fmt(ep.muertos, 0) + ' ' + T('antagonismo.muertos_corto') : '');
+          return e;
+        }
+        if (d.tipo === 'china') {
+          e.className = 'marca-china'; e.style.width = e.style.height = d.px + 'px'; e.title = T('antagonismo.china_corto'); return e;
         }
         if (d.tipo === 'crimen') {
           // anillo pulsante de la rama criminal (HTML, para que el trazo tenga grosor legible a cualquier distancia)
@@ -445,6 +492,13 @@
       if (g != null) h += fila(T('panel.gasto'), fmt(g, 1) + ' %');
       if (m != null) h += fila(T('panel.muertes'), fmt(m, 0));
     }
+    if (S.antag || S.color === 'huelgas' || S.color === 'revueltas') {
+      if (datosAntag()) {
+        var Ev = episodiosVisibles().filter(function (x) { return x.iso === iso; });
+        if (Ev.length) h += fila(T('antagonismo.episodios_pais'), Ev.length + ' (' + Ev.filter(function (x) { return x.clase; }).length + ' ' + T('antagonismo.de_clase') + ')');
+        var hd = huelgasPais(iso, S.anio); if (hd != null) h += fila(T('antagonismo.dias_huelga'), fmt(hd, 0));
+      }
+    }
     t.innerHTML = h; t.hidden = false; posTip();
     function fila(k, v) { return '<div><span class="k">' + esc(k) + ':</span> <span class="n">' + v + '</span></div>'; }
   }
@@ -478,10 +532,11 @@
     }
     var h = '<button class="plegar" id="plegar" aria-expanded="false">' + esc(LANG === 'es' ? 'Capas' : 'Layers') + '</button><fieldset>';
     h += selector('columnas', ['obreros', 'plus', 'plus_neto']);
-    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'ninguno']);
+    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'huelgas', 'revueltas', 'ninguno']);
     h += selector('flujos', ['icio', 'mineria', 'ia', 'armas', 'cocaina', 'oro', 'ninguno']);
     h += '<label class="chk"><input type="checkbox" id="chk-crimen"' + (S.criminal ? ' checked' : '') + '> <i class="marca-crimen"></i><span>' + esc(T('mandos.criminal')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-guerra"' + (S.guerra ? ' checked' : '') + '> <i class="marca-guerra-mini"></i><span>' + esc(T('mandos.guerra')) + '</span></label>';
+    h += '<label class="chk"><input type="checkbox" id="chk-antag"' + (S.antag ? ' checked' : '') + '> <i class="marca-rev-mini"></i><span>' + esc(T('mandos.antagonismo')) + '</span></label>';
     h += '<button class="btn-recorrer" id="btn-recorrer">' + esc(T('mandos.recorrer')) + '</button>';
     h += '<div class="fila"><button id="btn-girar"></button><button id="btn-encuadre">' + esc(T('mandos.encuadre')) + '</button></div></fieldset>';
     M.innerHTML = h;
@@ -491,11 +546,13 @@
       r.addEventListener('change', function () {
         S[r.name] = r.value;
         if (r.name === 'columnas') estimarEscalaHex();
+        if (r.value === 'huelgas' || r.value === 'revueltas') datosAntag();
         actualizarCapas();
       });
     });
     $('chk-crimen').addEventListener('change', function () { S.criminal = this.checked; if (!S.criminal) S.linea = null; actualizarCapas(); });
     $('chk-guerra').addEventListener('change', function () { S.guerra = this.checked; actualizarCapas(); });
+    $('chk-antag').addEventListener('change', function () { S.antag = this.checked; actualizarCapas(); });
     $('btn-recorrer').onclick = function () { recorrido(0); };
     $('btn-girar').onclick = function () { S.girar = !S.girar; G.controls().autoRotate = S.girar; botones(); };
     $('btn-encuadre').onclick = function () { S.sel = null; G.pointOfView(VISTA, 900); actualizarCapas(); };
@@ -593,6 +650,7 @@
     h += '<h3>' + esc(T('panel.leyenda')) + '</h3><div id="leyenda"></div>';
     h += seccionFlujos();
     if (S.guerra) h += seccionGuerra();
+    if (S.antag) h += seccionAntag();
     if (S.criminal) h += crimen();
     h += '<h3>' + esc(T('lectura.titulo')) + '</h3><p>' + T('lectura.parrafo') + '</p>';
     h += '<details><summary>' + esc(T('como.titulo')) + '</summary>' + T('como.texto') + '</details>';
@@ -600,7 +658,7 @@
     h += '<p class="fuente">' + esc(T('panel.ayuda')) + '<br>' + esc(T('panel.nota_datos', { fecha: META.actualizado || '' })) + '</p>';
     var A = $('panel'), st = A.scrollTop; A.innerHTML = h; A.scrollTop = st;
     if ($('btn-mundo')) $('btn-mundo').onclick = function () { seleccionar(null); G.pointOfView({ altitude: VISTA.altitude }, 900); };
-    A.querySelectorAll('.ranking li[data-iso], .minerales a[data-iso]').forEach(function (li) { li.onclick = function () { seleccionar(li.getAttribute('data-iso'), true); }; });
+    A.querySelectorAll('.ranking li[data-iso], .minerales a[data-iso], .episodios li[data-iso]').forEach(function (li) { li.onclick = function () { seleccionar(li.getAttribute('data-iso'), true); }; });
     A.querySelectorAll('.lineas-crimen li').forEach(function (li) {
       li.onclick = function () { var l = li.getAttribute('data-linea'); S.linea = S.linea === l ? null : l; actualizarCapas(); };
     });
@@ -701,6 +759,35 @@
     h += '<p class="fuente">' + T('guerra.nota') + '</p>';
     return h;
   }
+  function seccionAntag() {
+    var h = '<h3>' + esc(T('antagonismo.titulo')) + '</h3>';
+    if (!datosAntag()) return h + '<p class="fuente">…</p>';
+    var V = episodiosVisibles(), ult = S.anio === D.anios[D.anios.length - 1], hasta = ult ? AN.corte.slice(0, 4) : S.anio;
+    var nc = V.filter(function (e) { return e.clase; }).length, nh = V.filter(function (e) { return e.hg; }).length, nm = d3.sum(V, function (e) { return e.muertos || 0; });
+    h += '<p class="muted">' + T('antagonismo.parrafo', { desde: AN.desde, hasta: hasta }) + '</p>';
+    h += '<div class="cifras">' + cifra(fmt(V.length, 0), '', T('antagonismo.episodios', { desde: AN.desde, hasta: hasta })) + cifra(fmt(nc, 0), '', T('antagonismo.clase'))
+      + cifra(fmt(nh, 0), '', T('antagonismo.hg')) + cifra(fmt(nm, 0), '', T('antagonismo.muertos')) + '</div>';
+    var L = S.sel ? V.filter(function (e) { return e.iso === S.sel; }) : V.filter(function (e) { return ult ? e.a >= S.anio - 1 : e.a === S.anio; });
+    L = L.slice().sort(function (a, b) { return (b.a * 12 + b.m) - (a.a * 12 + a.m); });
+    h += '<p class="fuente">' + esc(S.sel ? T('antagonismo.lista_pais', { pais: nom(S.sel) }) : T('antagonismo.lista_anio', { anio: ult ? (S.anio - 1) + '–' + AN.corte.slice(0, 4) : S.anio })) + '</p>';
+    if (!L.length) h += '<p class="fuente">' + esc(T('antagonismo.sin_episodios')) + '</p>';
+    else {
+      h += '<ul class="lineas-crimen episodios">';
+      L.slice(0, 14).forEach(function (e) {
+        var cr = [];
+        if (e.crit.indexOf('p') >= 0) cr.push(T('antagonismo.crit_p')); if (e.crit.indexOf('d') >= 0) cr.push(T('antagonismo.crit_d'));
+        if (e.crit.indexOf('h') >= 0) cr.push(T('antagonismo.crit_h')); if (e.crit.indexOf('r') >= 0) cr.push(T('antagonismo.crit_r'));
+        h += '<li data-iso="' + e.iso + '"><div class="nom"><i class="punto-rev' + (e.clase ? ' clase' : '') + '"></i>' + esc(nomEpisodio(e)) + '</div>' +
+          '<div class="sub">' + esc(nom(e.iso)) + ' · ' + esc(e.ciudad || '') + ' · ' + e.m + '/' + e.a + ' · ' + esc(T('antagonismo.cont_' + e.cont)) +
+          (e.pico >= 1000 ? ' · ' + fmt(e.pico, 0) + ' ' + esc(T('antagonismo.personas')) : '') + (e.muertos ? ' · ' + fmt(e.muertos, 0) + ' ' + esc(T('antagonismo.muertos_corto')) : '') +
+          '<br>' + esc(cr.join(' · ')) + '</div></li>';
+      });
+      h += '</ul>';
+    }
+    if (AN.china) h += '<p class="fuente">' + T('antagonismo.china', { e24: fmt(AN.china.eventos['2024'], 0), e25: fmt(AN.china.eventos['2025'], 0), obreros: fmt(AN.china.obreros_q4_2025, 0), constr: fmt(AN.china.construccion, 0) }) + '</p>';
+    h += '<p class="fuente">' + T('antagonismo.nota') + '</p>';
+    return h;
+  }
   function ranking() {
     var j = i(S.anio), L = Object.keys(D.paises).filter(function (iso) { return D.paises[iso].plus[j] != null; })
       .sort(function (a, b) { return D.paises[b].plus[j] - D.paises[a].plus[j]; }).slice(0, 10);
@@ -753,8 +840,8 @@
     h += '<div class="simbolo"><i class="col"></i><span>' + esc(T('panel.leyenda_columna', { capa: T('mandos.columnas_' + S.columnas).toLowerCase(), max: uni })) + '</span></div>';
     if (S.color !== 'ninguno') {
       var E = ESC[S.color], n = 7, stops = [];
-      for (var k = 0; k <= n; k++) { var t = E.d[0] + (E.d[1] - E.d[0]) * k / n; stops.push(E.f(t)); }
-      var ticks = E.div ? ['−50 %', '0', '+50 %'] : [fmt(E.d[0], E.dec), fmt((E.d[0] + E.d[1]) / 2, E.dec), fmt(E.d[1], E.dec) + (E.suf ? ' %' : '')];
+      for (var k = 0; k <= n; k++) { var t = E.log ? E.d[0] * Math.pow(E.d[1] / E.d[0], k / n) : E.d[0] + (E.d[1] - E.d[0]) * k / n; stops.push(E.f(t)); }
+      var ticks = E.div ? ['−50 %', '0', '+50 %'] : E.log ? [fmt(E.d[0], 0), fmt(Math.sqrt(E.d[0] * E.d[1]), 0), fmt(E.d[1], 0) + '+'] : [fmt(E.d[0], E.dec), fmt((E.d[0] + E.d[1]) / 2, E.dec), fmt(E.d[1], E.dec) + (E.suf ? ' %' : '')];
       h += '<div class="escala"><div class="l" style="font-size:.74rem;color:var(--gris);margin-bottom:4px">' + esc(T('mandos.color_' + S.color)) + '</div><div class="rampa" style="background:linear-gradient(90deg,' + stops.join(',') + ')"></div><div class="ticks"><span>' + ticks.join('</span><span>') + '</span></div></div>';
     }
     if (S.flujos === 'icio') {
@@ -766,6 +853,7 @@
     if (S.flujos === 'mineria') h += '<div class="simbolo"><i class="min"></i><span>' + esc(T('panel.leyenda_mina')) + '</span></div>';
     if (S.guerra) h += '<div class="simbolo"><i class="gue-esp"></i><span>' + esc(T('panel.leyenda_guerra')) + '</span></div><div class="simbolo"><i class="ind"></i><span>' + esc(T('panel.leyenda_industria')) + '</span></div>';
     if (S.criminal) h += '<div class="simbolo"><i class="ani"></i><span>' + esc(T('panel.leyenda_criminal')) + '</span></div>';
+    if (S.antag) h += '<div class="simbolo"><i class="rev clase"></i><span>' + esc(T('panel.leyenda_antag_clase')) + '</span></div><div class="simbolo"><i class="rev"></i><span>' + esc(T('panel.leyenda_antag_otros')) + '</span></div><div class="simbolo"><i class="chn"></i><span>' + esc(T('panel.leyenda_antag_china')) + '</span></div>';
     el.innerHTML = h;
   }
 
@@ -782,6 +870,7 @@
     cocaina:     { vista: { lat: 10, lng: -45, altitude: 2.3 }, columnas: 'obreros', color: 'ninguno', flujos: 'cocaina', criminal: true, guerra: false },
     oro:         { vista: { lat: 12, lng: 25, altitude: 2.2 }, columnas: 'obreros', color: 'ninguno', flujos: 'oro', criminal: true, guerra: false },
     guerra:      { vista: { lat: 30, lng: 30, altitude: 2.3 }, columnas: 'obreros', color: 'gasto', flujos: 'armas', criminal: false, guerra: true },
+    antagonismo: { vista: { lat: 12, lng: 15, altitude: 2.7 }, columnas: 'obreros', color: 'e', flujos: 'icio', criminal: false, guerra: false, antag: true },
     tiempo:      { vista: { lat: 22, lng: 78, altitude: 2.6 }, columnas: 'plus', color: 'e', flujos: 'icio', criminal: false, guerra: false, reproducir: true }
   };
   function pasos() {
@@ -793,7 +882,7 @@
     if (n == null || n < 0 || n >= P.length) { g.hidden = true; S.paso = null; return; }
     S.paso = n;
     var p = P[n], c = CONF[p.clave];
-    S.columnas = c.columnas; S.color = c.color; S.flujos = c.flujos; S.criminal = c.criminal; S.guerra = c.guerra; S.linea = null; S.sel = null;
+    S.columnas = c.columnas; S.color = c.color; S.flujos = c.flujos; S.criminal = c.criminal; S.guerra = c.guerra; S.antag = !!c.antag; S.linea = null; S.sel = null;
     estimarEscalaHex();
     if (S.girar) { S.girar = false; G.controls().autoRotate = false; botones(); }
     G.pointOfView(c.vista, 1600);

@@ -147,6 +147,14 @@ window.TRAD_EN = {
   'Gasto militar mundial (mil millones de USD corrientes)': 'World military expenditure (current US$ bn)', 'Gasto militar mundial, 2000 en adelante': 'World military expenditure, 2000 onwards',
   'Equivalente en horas del gasto militar, como parte de la masa mundial de plustrabajo (%)': 'Military expenditure in hours, as a share of the world mass of surplus labour (%)',
   'Gasto militar ÷ μ̄, % de la masa bruta': 'Military expenditure ÷ μ̄, % of the gross mass', 'Gasto militar en horas como parte de la masa de plustrabajo': 'Military expenditure in hours as a share of the mass of surplus labour',
+  // Antagonismo de clase (§10f)
+  'Con contenido de clase explícito': 'With an explicit class content', 'Otros episodios fuertes': 'Other strong episodes',
+  '▲ Huelga general nacional': '▲ National general strike', 'Huelgas generales': 'General strikes', 'Países': 'Countries',
+  '* 2026: hasta la última actualización de Carnegie (octubre).': '* 2026: up to Carnegie\'s latest update (October).',
+  'Países con un episodio de clase (mediana)': 'Countries with a class episode (median)', 'Todos los países, mismos años (mediana)': 'All countries, same years (median)',
+  'Episodios fuertes de revuelta por año, 2018–2026': 'Strong episodes of revolt by year, 2018–2026',
+  'Los 20 países con más episodios de clase, de {n}; la lista completa está en la descarga antagonismo_paises.csv.': 'The 20 countries with the most class episodes, out of {n}; the full list is in the download antagonismo_paises.csv.',
+  'Tasa de ganancia en los cinco años previos a las revueltas': 'Rate of profit in the five years before the revolts',
 };
 // Unidades y expresiones dentro de cadenas compuestas (se reemplazan donde aparezcan)
 window.TRAD_EN_UNIDADES = [

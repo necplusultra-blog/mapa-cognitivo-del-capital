@@ -701,6 +701,71 @@ function drawGuerraDetalle(GG) {
     sc('gu-ged-total', f0(t)); sc('gu-ged-1', f0(m['1'] || 0)); sc('gu-ged-2', f0(m['2'] || 0)); sc('gu-ged-3', f0(m['3'] || 0)); }
 }
 
+// Antagonismo de clase (inicio §10f): episodios fuertes de revuelta por año y cruce con la reproducción mundial
+function barrasApiladas(id, rows, series, o = {}) {
+  const el = $(id); if (!el) return; el.replaceChildren();
+  const W = el.clientWidth || 640, H = o.height || 240, mt = 14, mb = 24, ml = 34, mr = 8;
+  const x = d3.scaleBand().domain(rows.map((r) => r.anio)).range([ml, W - mr]).padding(0.22);
+  const tot = (r) => series.reduce((a, s) => a + (r[s.key] || 0), 0);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, tot) * 1.12]).nice().range([H - mb, mt]);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', tr(o.aria || ''));
+  const gy = svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5)); gy.selectAll('.tick line').attr('x2', W - ml - mr);
+  svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickFormat((a) => (o.ultimo && a === o.ultimo.anio ? a + '*' : a)));
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  rows.forEach((r) => {
+    let acc = 0;
+    series.forEach((s, j) => { const v = r[s.key] || 0; if (!v) return;
+      svg.append('rect').attr('x', x(r.anio)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', y(acc) - y(acc + v)).style('fill', C[(s.c ?? j) % C.length]); acc += v; });
+    if (o.marca && r[o.marca]) svg.append('text').attr('x', x(r.anio) + x.bandwidth() / 2).attr('y', y(acc) - 4).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--tinta)').text('▲'.repeat(Math.min(r[o.marca], 5)));
+    svg.append('rect').attr('x', x(r.anio)).attr('width', x.bandwidth()).attr('y', mt).attr('height', H - mb - mt).style('fill', 'transparent')
+      .on('pointermove', () => { tip.style('display', null).text(''); tip.append('div').text(r.anio).style('font-weight', 600);
+        series.forEach((s) => tip.append('div').text(`${tr(s.label)}: ${r[s.key] || 0}`)); (o.extra ? o.extra(r) : []).forEach((t) => tip.append('div').text(tr(t)));
+        tip.style('left', Math.min(x(r.anio) + 10, W - 230) + 'px').style('top', '6px'); })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+}
+function drawAntag(A) {
+  if (!A || !A.serie || !$('antagonismo')) return;
+  $('antagonismo').hidden = false;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  const R = A.resumen, P = A.parte || {}, G = A.grupos || {}, EN = LANG === 'en';
+  const MES = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const [ya, ma] = A.corte.split('-').map(Number);
+  sc('an-desde', String(A.desde)); sc('an-corte', EN ? `${MES[ma - 1]} ${ya}` : `${MES[ma - 1]} de ${ya}`);
+  sc('an-fuertes', f0(R.fuertes)); sc('an-paises', f0(R.paises)); sc('an-clase', f0(R.clase)); sc('an-excl', f0(R.excluidos));
+  set('an-fuertes-c', f0(R.fuertes)); set('an-clase-c', f0(R.clase)); set('an-hg-c', f0(R.huelgas_generales));
+  sc('an-obreros', f0(P.obreros)); sc('an-obreros-m', f0(P.obreros_mundo)); sc('an-masa', f0(P.masa_pct) + PCT);
+  if (G.trabajo) { sc('an-e-trab', f2(G.trabajo.e_mediana)); sc('an-renta-trab', f1(G.trabajo.renta_media) + PCT); }
+  if (G.subsistencia) { sc('an-e-sub', f2(G.subsistencia.e_mediana)); sc('an-renta-sub', f1(G.subsistencia.renta_media) + PCT); }
+  const T = A.tray_mediana || [], t0 = T.find((r) => r.k === 0);
+  if (t0) { sc('an-tray', f1(100 - t0.revuelta) + PCT); sc('an-tray-m', f1(100 - t0.mundo) + PCT); }
+  const lab = ['Con contenido de clase explícito', 'Otros episodios fuertes'];
+  legend('l-antag', [...lab, '▲ Huelga general nacional'], [3, 1, 3]);
+  barrasApiladas('c-antag', A.serie, [{ key: 'episodios_clase', label: lab[0], c: 3 }, { key: 'episodios_otros', label: lab[1], c: 1 }],
+    { marca: 'huelgas_generales', ultimo: A.serie[A.serie.length - 1], aria: 'Episodios fuertes de revuelta por año, 2018–2026',
+      extra: (r) => [`${tr('Huelgas generales')}: ${r.huelgas_generales}`, `${tr('Países')}: ${r.paises_revuelta}`] });
+  const el = $('c-antag');
+  if (el && !$('c-antag-nota')) { const p = document.createElement('p'); p.id = 'c-antag-nota'; p.className = 'llano-mini';
+    p.textContent = tr('* 2026: hasta la última actualización de Carnegie (octubre).'); el.after(p); }
+  legend('l-antag-tray', ['Países con un episodio de clase (mediana)', 'Todos los países, mismos años (mediana)'], [3, 0]);
+  lineChart('c-antag-tray', T.map((r) => ({ anio: r.k, rv: r.revuelta, mu: r.mundo })), [{ key: 'rv', label: 'Países con un episodio de clase (mediana)', c: 3 }, { key: 'mu', label: 'Todos los países, mismos años (mediana)', c: 0 }],
+    { ref: 100, height: 220, yfmt: d3.format('.0f'), tipfmt: d3.format('.1f'), xlab: (v) => (v === 0 ? 't' : 't' + (v < 0 ? '−' : '+') + Math.abs(v)), aria: 'Tasa de ganancia en los cinco años previos a las revueltas' });
+  const tb = $('t-antag');
+  if (tb) {
+    tb.replaceChildren();
+    const L = (A.paises || []).filter((p) => p.episodios_clase > 0).sort((a, b) => b.episodios_clase - a.episodios_clase || b.episodios - a.episodios || (b.muertos || 0) - (a.muertos || 0));
+    const sg = (v, d) => (v == null ? '—' : (v > 0 ? '+' : '') + d3.format(`.${d}f`)(v));
+    L.slice(0, 20).forEach((p) => { const tr_ = document.createElement('tr');
+      [EN ? p.en : p.es, `${p.episodios} (${p.episodios_clase})`, p.huelgas_generales ? String(p.huelgas_generales) : '—', p.muertos ? f0(p.muertos) : '—',
+        p.e_2018 == null ? '—' : f2(p.e_2018), p.transferencia_pct_2018 == null ? '—' : sg(p.transferencia_pct_2018, 1) + PCT, sg(p.var_tasa_2013_2018, 1)]
+        .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); }); tb.append(tr_); });
+    const tabla = tb.closest('table');
+    if (tabla && !$('t-antag-nota')) { const n = document.createElement('p'); n.id = 't-antag-nota'; n.className = 'llano-mini';
+      n.textContent = tr(`Los 20 países con más episodios de clase, de ${L.length}; la lista completa está en la descarga antagonismo_paises.csv.`); tabla.after(n); }
+  }
+}
+
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;
@@ -852,5 +917,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   if (meta.ia) Promise.all([get('ia_agregado'), get('ia_empresas')]).then(([A, E]) => { D.iaA = A; D.iaE = E; drawIA(A, E); });
   get('guerra').then((GU) => { D.GU = GU; drawGuerra(GU); }).catch(() => {});
   get('guerra_globo').then(drawGuerraDetalle).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); }, 150); });
+  get('antagonismo').then((AN) => { D.AN = AN; drawAntag(AN); }).catch(() => {});
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

@@ -7,7 +7,7 @@ cabecera:
   saltar: Skip to the panel
   antetitulo: Interactive figure · Planetary representation
   titulo: The world's surplus labour on the sphere
-  bajada: Productive proletariat, mass of surplus labour, value transfers, the planetary mine, appropriation, criminal routes and war in {n} economies, {desde}–{hasta}. Drag to turn the globe; hover over or click a country to read it in the panel; press Tour for a guided visit.
+  bajada: Productive proletariat, mass of surplus labour, value transfers, the planetary mine, appropriation, criminal routes, war and class struggle in {n} economies, {desde}–{hasta}. Drag to turn the globe; hover over or click a country to read it in the panel; press Tour for a guided visit.
 mandos:
   columnas: Columns
   columnas_obreros: Productive proletariat
@@ -20,6 +20,8 @@ mandos:
   color_icio: Value transfer (prices of production)
   color_renta: Natural resource rents (% of GDP)
   color_gasto: Military expenditure (% of GDP)
+  color_huelgas: Working days lost to strikes per thousand workers (ILO)
+  color_revueltas: Strong episodes of class revolt since 2018
   color_ninguno: No colour
   flujos: Value flows
   flujos_icio: Value transfers between countries (ICIO)
@@ -31,6 +33,7 @@ mandos:
   flujos_ninguno: No flows
   criminal: Criminal branch
   guerra: War and arms
+  antagonismo: Class antagonism
   recorrer: Tour
   girar: Rotate
   reproducir: Play
@@ -78,6 +81,9 @@ panel:
   horas_min: hours worked in mining
   leyenda_mina: 'square: extraction zone, by hours worked in mining; label: largest producer of a key mineral and its world share; arc: mining or basic-metals exports, coloured by group'
   leyenda_industria: 'grey square: home country of SIPRI Top 100 companies, by their arms revenues'
+  leyenda_antag_clase: 'red circle: epicentre of a strong episode of revolt with an explicit class content (general strike, wages, pensions or the price of the means of subsistence); double ring: general strike; size by peak participation; pulses if it began in the selected year'
+  leyenda_antag_otros: 'light circle: epicentre of another strong episode of revolt (political, democratic, against repression)'
+  leyenda_antag_china: 'dashed ring: China, dispersed labour protests recorded by the China Dissent Monitor (not episodes in the register)'
   leyenda_armas: 'arc: major conventional arms delivered by the supplier to the recipient in the five years to the selected one (SIPRI TIV)'
   minerales: main minerals (share of world production)
 criminal:
@@ -114,9 +120,12 @@ como:
     **Criminal branch.** Low and high 2024 scenarios from «Narco-capital and the criminal branch»; producing countries are those declared by the sources of each line.
 
 
-    **War and arms.** Organised violence: UCDP Georeferenced Event Dataset 26.1, deaths (''best'') of each event summed in 0.5° cells by year and type (state-based conflict, non-state conflict, one-sided violence against civilians). Arms transfers: SIPRI register of major conventional arms delivered in 2000–2025; each deal''s delivered TIV is shared equally among its delivery years, non-state actors are assigned to the country where they operate, and the arcs add up the five years to the selected one, as SIPRI does. TIVs measure volume, not price. Industry: arms and military services revenues of the SIPRI Top 100 by home country. Military expenditure: SIPRI via World Bank («War and arms» section).'
+    **War and arms.** Organised violence: UCDP Georeferenced Event Dataset 26.1, deaths (''best'') of each event summed in 0.5° cells by year and type (state-based conflict, non-state conflict, one-sided violence against civilians). Arms transfers: SIPRI register of major conventional arms delivered in 2000–2025; each deal''s delivered TIV is shared equally among its delivery years, non-state actors are assigned to the country where they operate, and the arcs add up the five years to the selected one, as SIPRI does. TIVs measure volume, not price. Industry: arms and military services revenues of the SIPRI Top 100 by home country. Military expenditure: SIPRI via World Bank («War and arms» section).
+
+
+    **Class antagonism.** Strong episodes of revolt from 2018 to October 2026: those in Carnegie''s Global Protest Tracker that meet at least one of four criteria (a peak of 100,000 people or more, three months or more, a national general strike, or repression with ten or more deaths), plus the general strikes that Carnegie does not record; general strikes, epicentres and deaths verified one by one with their source. Explicit class content: a general strike, or a trigger in labour or in the price of the means of subsistence. Each circle is drawn at the episode''s epicentre and accumulates from 2018 to the selected year. Working days lost to strikes: ILO, IRdata (some 40 economies since 2018). China: China Dissent Monitor (Freedom House), aggregate figures only. «Class antagonism» section of the home page.'
 fuentes:
-  texto: 'Sources: the project''s central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; World Bank, natural resource rents; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI transfer register and Top 100; SIPRI and UCDP via the World Bank; criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT).'
+  texto: 'Sources: the project''s central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; World Bank, natural resource rents; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI transfer register and Top 100; SIPRI and UCDP via the World Bank; Carnegie Endowment, Global Protest Tracker (2026); ILO, IRdata; China Dissent Monitor (Freedom House); criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; globe: globe.gl and three.js (MIT).'
 flujos:
   icio_titulo: Value transfers between countries, {anio}
   icio_parrafo: When one country exchanges commodities with another at equal exchange value, each dollar it hands over may contain more or fewer hours of labour than each dollar it receives. The arcs show the largest of these transfers of labour time between pairs of countries (in total, {total} bn hours across all pairs in the table).
@@ -180,6 +189,9 @@ recorrido:
   - clave: guerra
     titulo: War and arms
     texto: 'Spikes mark where people died from organised violence in 2025: Ukraine, Sudan, Gaza, eastern DRC, the Sahel. Arcs show who arms whom (2021–2025): the United States arms Saudi Arabia, Ukraine and Japan; Russia, India; China, Pakistan. World military expenditure is equivalent to about 8% of the world mass of surplus labour.'
+  - clave: antagonismo
+    titulo: Class antagonism
+    texto: 'The reproduction of capital is also the reproduction of the class relation and of its antagonism. The circles mark the epicentres of the strongest revolts and general strikes since 2018; the red ones had an explicit class content. Struggles over labour are concentrated in Europe, Argentina, India and Nigeria; revolts over the prices of subsistence, in economies with a high rate of surplus value, such as Sudan, Iran, Kazakhstan, Sri Lanka or Kenya. The arcs follow the value these economies cede or receive.'
   - clave: tiempo
     titulo: Twenty-five years
     texto: From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 46%. Watch it shift towards Asia.
@@ -195,5 +207,33 @@ mina:
   zonas: largest extraction zones by hours worked in mining (persons employed, TiM basis)
   nota: 'OECD ICIO tables (96 economies; the rest are grouped in regions and have no flows of their own), World Mining Data 2026 (physical production of 65 minerals in 168 countries, 2020–2024; Guinea, Ghana, Mali, Iraq, Iran and Venezuela included) and World Bank (natural resource rents, to 2021). Mining hours include the self-employed. Minerals are not added together: without common prices, the comparison is mineral by mineral.'
   minerales: where is each mineral extracted? Three largest producers, {anio} (World Mining Data)
+antagonismo:
+  titulo: Class antagonism
+  parrafo: 'Strong episodes of revolt from {desde} to {hasta}: a peak of 100,000 people or more, three months or more, a national general strike, or repression with ten or more deaths. Those with an explicit class content (general strike, wages, pensions, the price of the means of subsistence) are shown in red. See the «Class antagonism» section of the home page.'
+  episodios: strong episodes, {desde}–{hasta}
+  clase: with an explicit class content
+  hg: national general strikes
+  muertos: recorded deaths from repression
+  muertos_corto: deaths
+  personas: people at the peak
+  episodios_pais: strong episodes since 2018
+  de_clase: class
+  dias_huelga: working days lost to strikes per thousand workers (ILO)
+  lista_pais: 'episodes in {pais}'
+  lista_anio: 'episodes that began in {anio}'
+  sin_episodios: No strong episode recorded.
+  crit_p: peak of 100,000 or more
+  crit_d: three months or more
+  crit_h: general strike
+  crit_r: repression with ten or more deaths
+  cont_trabajo: labour
+  cont_subsistencia: subsistence
+  cont_politica: political
+  cont_agraria: agrarian
+  cont_ecologica: environmental
+  cont_corporativa: corporate
+  china: 'China hardly appears in protest databases or in the ILO strike statistics. The China Dissent Monitor (Freedom House) counted {e24} protests in 2024 and {e25} in 2025; in the last quarter of 2025, {obreros}% were led by workers, and {constr}% of workers'' protests take place on construction sites, mostly over unpaid wages. They are not episodes in the register: they are the trace of a dispersed antagonism.'
+  china_corto: 'China: dispersed labour protests (China Dissent Monitor)'
+  nota: 'Carnegie Endowment, Global Protest Tracker (downloaded on 10 Dec. 2026); general strikes, epicentres and deaths verified one by one with their source (download antagonismo_episodios.csv); ILO, IRdata. A protest database depends on what the press reports: where repression prevents visible protest, the absence of circles is not the absence of antagonism.'
 armas:
   tiv: million TIV

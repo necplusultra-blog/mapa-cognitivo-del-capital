@@ -172,3 +172,16 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Timmer, M. P., Dietzenbacher, E., Los, B., Stehrer, R. y de Vries, G. J. (2015). An illustrated user guide to the World Input–Output Database: The case of global automotive production. *Review of International Economics*, 23(3), 575–605.
 - Banco de la Reserva de India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [base de datos, versión de julio de 2024, 1980-81 a 2022-23]. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. y Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
+
+**Antagonismo de clase (portada §10f, Lectura §08b y pestaña Globo)**
+
+- Carnegie Endowment for International Peace (2026). *Global Protest Tracker* [hoja de cálculo pública, actualizada en octubre de 2026; descargada el 10 de diciembre de 2026]. Washington, D.C.: Carnegie Endowment. https://carnegieendowment.org/features/global-protest-tracker
+- Clover, J. (2016). *Riot. Strike. Riot: The New Era of Uprisings*. Londres: Verso.
+- Freedom House (2026). *China Dissent Monitor*, boletines 11 (octubre–diciembre de 2025) y 13 (julio–septiembre de 2026). Washington, D.C.: Freedom House. https://chinadissent.net/
+- Jiménez Cea, P. I. (2026). *Revuelta, capital y praxis social*. Puebla.
+- Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*.
+- OACNUDH (2025). *Human Rights Violations and Abuses related to the Protests of July and August 2024 in Bangladesh*. Ginebra: Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos.
+- OIT. *Industrial Relations Data (IRdata)*: días no trabajados por huelgas y cierres patronales, trabajadores involucrados y número de huelgas (STR_DAYS_ECO_RT_A, STR_DAYS_ECO_NB_A, STR_WORK_ECO_NB_A, STR_TSTR_ECO_NB_A), ILOSTAT.
+- Silver, B. J. (2003). *Forces of Labor: Workers' Movements and Globalization since 1870*. Cambridge: Cambridge University Press.
+- UNAMI y OACNUDH (2020). *Human Rights Violations and Abuses in the Context of Demonstrations in Iraq, October 2019 to April 2020*. Bagdad: Misión de Asistencia de las Naciones Unidas para el Iraq.
+- Las demás fuentes de cada episodio (defensorías del pueblo, Amnistía Internacional, Iran Human Rights, Indepaz y Temblores, centrales sindicales, prensa) están en la columna «fuente» de la descarga `antagonismo_episodios.csv` y en `datos_cache/antagonismo/complementos.csv`.

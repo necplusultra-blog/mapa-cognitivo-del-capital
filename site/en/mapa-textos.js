@@ -151,6 +151,11 @@ window.MAPA_TEXTOS = {
     "texto": "The world series in <strong>B</strong> and <strong>C</strong> are measured with the official statistics and ILO modelled estimates of 181 economies, practically all those in the world. The branch of production that legality declares criminal (drugs, illegal mining, logging and fishing, forced sexual exploitation) and forced labour produce, separately, between 2% and 4% more surplus labour: of the order of the whole growth of the net world mass since 2018. They do not enter the central estimate, but they are a constitutive part of contemporary capitalism; the home page measures them in 'Narco-capital and the criminal branch'."
    },
    {
+    "clave": "antagonismo",
+    "titulo": "05 · Class antagonism",
+    "texto": "The reproduction of capital is the reproduction of the capital relation and, therefore, of class antagonism. This family hangs from the <strong>immanent limits</strong>: it counts, year by year, the strongest revolts and general strikes since 2018 and those with an explicit class content. Subsistence episodes break out where the rate of surplus value is highest; general strikes, in the old industrial economies, in India and in Nigeria. The globe places them at their epicentres, alongside the flows of value; the home page cross-tabulates them with the rate of profit in «Class antagonism»."
+   },
+   {
     "clave": "registro",
     "titulo": "D · Spread and breaks",
     "texto": "Below, the US calculations over time: bands of the 10th–90th and 25th–75th percentiles (100 = each calculation’s period average), the median and, in red bars, how many calculations record a structural break each year."
