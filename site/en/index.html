@@ -6,7 +6,7 @@
 <title>Cognitive Map of Capital — rate and mass of profit and surplus value</title>
 <meta name="description" content="A public, reproducible observatory of the rate and mass of profit and surplus value, in money and in labour time: the United States and the world, as a space of theoretically explicit specifications.">
 <link rel="alternate" hreflang="es" href="../">
-<link rel="stylesheet" href="../style.css?v=ddc52062612112111">
+<link rel="stylesheet" href="../style.css?v=d20f5032612112149">
 <script src="../vendor/d3.min.js"></script>
 </head>
 <body>
@@ -51,6 +51,7 @@
 <li><a href="#guerra">War and arms</a></li>
 <li><a href="#antagonismo">Class antagonism</a></li>
 <li><a href="#granero">Planetary granary and hunger</a></li>
+<li><a href="#riqueza">Billionaires and monopolies</a></li>
 <li><a href="#ia">AI corporations</a></li>
 <li><a href="#transformacion">Values and prices</a></li>
 <li><a href="#supuestos">What counts as surplus value</a></li>
@@ -1187,6 +1188,25 @@
 <p><strong>Pending.</strong> Deaths by country for 46 economies missing from the download (among them China, India, Indonesia, Brazil, Pakistan, Bangladesh, Ethiopia and the DRC) and child deaths attributable to malnutrition as a risk factor.</p>
 </details>
 </section>
+<section id="riqueza" class="seccion" hidden>
+<h2 id="billionaires-monopolies-and-the-concentration-of-wealth">Billionaires, monopolies and the concentration of wealth</h2>
+<p class="llano">In <span class="rq-anio">—</span>, <span class="rq-n">—</span> people owned fortunes of more than a billion dollars, adding up to <span class="rq-f">—</span> trillion dollars. In 2000 there were <span class="rq-n2000">—</span>, with <span class="rq-f2000">—</span> trillion. That wealth is not a hoard: it is, above all, fictitious capital, shares and other titles that confer a right to appropriate part of a surplus value not yet produced. That is why it can be measured in labour time. Divided by the average value of an hour of labour in the world (<span class="rq-mu">—</span> dollars), billionaire wealth equals <span class="rq-horas">—</span> billion hours: <span class="rq-pct">—</span> of all the surplus labour humanity produces in a year. It is not surplus labour produced, but a claim on what is to come. The chart follows that fortune and the stock-market value of the world's ten largest corporations, which rose from <span class="rq-t2000">—</span> to <span class="rq-t">—</span> trillion dollars.</p>
+<div class="cifras"><div class="cifra"><div class="valor" id="rq-n-c">—</div><div class="etiqueta">billionaires in 2026</div><div class="nota">Forbes, via Wikipedia</div></div><div class="cifra"><div class="valor" id="rq-f-c">—</div><div class="etiqueta">trillion dollars of wealth</div><div class="nota">Forbes</div></div><div class="cifra"><div class="valor" id="rq-pct-c">—</div><div class="etiqueta">of the annual mass of surplus labour, in hours</div><div class="nota">own calculation</div></div></div>
+
+<div class="legend" id="l-riqueza"></div>
+<figure class="placa"><div class="chart" id="c-riqueza"></div></figure>
+
+<p class="fuente">Sources: Forbes, <em>The World's Billionaires</em> (2000–2026), and the ten largest corporations by market capitalisation, via Wikipedia; average value of an hour of labour (μ̄) and gross mass of surplus labour from the map's central estimate. Own calculation.</p>
+<p class="llano">Concentration is not limited to the top. According to the World Inequality Database, in <span class="rq-wid-anio">—</span> the richest 1% of the world's adults held <span class="rq-r1">—</span> of net wealth, the richest 10% <span class="rq-r10">—</span>, and the poorest half of humanity <span class="rq-r50">—</span>. In income, the richest 10% receive <span class="rq-i10">—</span> and the poorest 50% <span class="rq-i50">—</span>. The world's 50 largest corporations, 26 headquartered in the US and 12 in China (11 of the 50 are state-owned), sold <span class="rq-ing">—</span> trillion dollars in their latest fiscal year. On the globe, the "Billionaires and monopolies" layer shows where billionaires live and where the largest corporations are headquartered, and the colours for the wealth of the richest 1% and of the poorest half show concentration by country.</p>
+<p class="fuente">Sources: World Inequality Database (CC BY 4.0), personal net wealth and pre-tax income, adults, equal split within couples; Fortune Global 500 2026, via Wikipedia.</p>
+<details class="como">
+<summary>How is it calculated?</summary>
+<p><strong>Billionaires.</strong> Number and total wealth from Forbes' annual list (March or April of each year), as recorded by Wikipedia; the ten largest fortunes of 2026 and the number of billionaires by country.</p>
+<p><strong>In labour time.</strong> Wealth ÷ μ̄, the average value of an hour of labour in the world (GDP at current prices ÷ hours worked, weighted by each economy's hours; the same μ̄ that converts military spending and the criminal branch into hours), and then ÷ the gross mass of surplus labour of the year in the central estimate. For 2026 the 2025 μ̄ and mass are used. It measures the claim to appropriation that these titles represent, not the labour contained in them: the value of shares is a capitalisation of expected profits, and it can rise or collapse without any change in the surplus labour produced.</p>
+<p><strong>Monopolies.</strong> The 50 largest corporations by revenue (Fortune Global 500 2026) and the ten largest by market capitalisation at the end of each year (third quarter for 2026). The total capitalisation of the world's listed companies comes from the World Bank.</p>
+<p><strong>Concentration.</strong> World Inequality Database: each group's share of the personal net wealth and pre-tax income of adults. Wealth figures combine surveys, tax records, national accounts and rich lists; in many countries they are estimates with wide margins.</p>
+</details>
+</section>
 <section id="ia" class="seccion" hidden>
 <h2 id="the-artificial-intelligence-corporations">The artificial intelligence corporations</h2>
 <p>Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom and AMD, according to their financial statements filed with the SEC. In <span id="ia-fin">—</span> they appropriated <span id="ia-pct-corp">—</span> of US corporate profits and around <span id="ia-pct-mundo">—</span> of the world mass of gross profit; their investment is equivalent to <span id="ia-pct-inv">—</span> of US private non-residential investment.</p>
@@ -1384,11 +1404,11 @@
 <p>Doctoral research by Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, approved for his candidacy in the Doctoral Programme in Sociology (ICSyH-BUAP), to be completed in August 2029, carried out with a scholarship from SECIHTI (Mexico’s Secretariat of Science, Humanities, Technology and Innovation), number 4052073. Thanks to the Mexican working class, which makes this scholarship possible. Theoretical framework: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>How to cite: Jiménez Cea (2026), <em>Cognitive Map of Capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Open-source code (MIT) and derived data (CC BY 4.0) on <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="downloads.html">Downloads</a>. <a href="methodology.html">Methodology</a>. <a href="glossary.html">Glossary</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Edit the texts</a>.</p>
 </footer>
-<script src="i18n.js?v=ddc52062612112111"></script>
-<script src="../app.js?v=ddc52062612112111"></script>
-<script src="../explorador.js?v=ddc52062612112111" defer></script>
+<script src="i18n.js?v=d20f5032612112149"></script>
+<script src="../app.js?v=d20f5032612112149"></script>
+<script src="../explorador.js?v=d20f5032612112149" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=ddc52062612112111" defer></script>
-<script src="../mapa-cognitivo.js?v=ddc52062612112111" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=d20f5032612112149" defer></script>
+<script src="../mapa-cognitivo.js?v=d20f5032612112149" data-modo="fondo" defer></script>
 </body>
 </html>

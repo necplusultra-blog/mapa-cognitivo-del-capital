@@ -6,7 +6,7 @@
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
 <meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=ddc52062612112111">
+<link rel="stylesheet" href="style.css?v=d20f5032612112149">
 <script src="vendor/d3.min.js"></script>
 </head>
 <body>
@@ -51,6 +51,7 @@
 <li><a href="#guerra">Guerra y armas</a></li>
 <li><a href="#antagonismo">Antagonismo de clase</a></li>
 <li><a href="#granero">Granero planetario y hambre</a></li>
+<li><a href="#riqueza">Billonarios y monopolios</a></li>
 <li><a href="#ia">Corporaciones de la IA</a></li>
 <li><a href="#transformacion">Valores y precios</a></li>
 <li><a href="#supuestos">Qué cuenta como plusvalor</a></li>
@@ -1187,6 +1188,25 @@
 <p><strong>Pendiente.</strong> Las muertes por país de 46 economías que faltan en la descarga (entre ellas China, India, Indonesia, Brasil, Pakistán, Bangladés, Etiopía y la RDC) y las muertes infantiles atribuibles a la desnutrición como factor de riesgo.</p>
 </details>
 </section>
+<section id="riqueza" class="seccion" hidden>
+<h2 id="billonarios-monopolios-y-concentracion-de-la-riqueza">Billonarios, monopolios y concentración de la riqueza</h2>
+<p class="llano">En <span class="rq-anio">—</span>, <span class="rq-n">—</span> personas poseían fortunas de más de mil millones de dólares, y juntas sumaban <span class="rq-f">—</span> billones de dólares. En 2000 eran <span class="rq-n2000">—</span> y tenían <span class="rq-f2000">—</span> billones. Esa riqueza no es un tesoro guardado: es, sobre todo, capital ficticio, acciones y otros títulos que dan derecho a apropiarse de una parte del plusvalor que todavía no se ha producido. Por eso puede medirse en tiempo de trabajo. Dividida entre el valor medio de una hora de trabajo en el mundo (<span class="rq-mu">—</span> dólares), la fortuna de los billonarios equivale a <span class="rq-horas">—</span> mil millones de horas: el <span class="rq-pct">—</span> de todo el plustrabajo que la humanidad produce en un año. No es plustrabajo producido, sino un derecho sobre el que vendrá. El gráfico sigue esa fortuna y el valor en bolsa de las diez mayores corporaciones del mundo, que pasó de <span class="rq-t2000">—</span> a <span class="rq-t">—</span> billones de dólares.</p>
+<div class="cifras"><div class="cifra"><div class="valor" id="rq-n-c">—</div><div class="etiqueta">billonarios en 2026</div><div class="nota">Forbes, vía Wikipedia</div></div><div class="cifra"><div class="valor" id="rq-f-c">—</div><div class="etiqueta">billones de dólares de fortuna</div><div class="nota">Forbes</div></div><div class="cifra"><div class="valor" id="rq-pct-c">—</div><div class="etiqueta">de la masa anual de plustrabajo, en horas</div><div class="nota">cálculo propio</div></div></div>
+
+<div class="legend" id="l-riqueza"></div>
+<figure class="placa"><div class="chart" id="c-riqueza"></div></figure>
+
+<p class="fuente">Fuentes: Forbes, <em>The World's Billionaires</em> (2000–2026), y diez mayores corporaciones por capitalización bursátil, vía Wikipedia; valor medio de la hora de trabajo (μ̄) y masa bruta de plustrabajo de la estimación central del mapa. Cálculo propio.</p>
+<p class="llano">La concentración no se limita a la cúspide. Según la World Inequality Database, en <span class="rq-wid-anio">—</span> el 1 % más rico de los adultos del mundo tenía el <span class="rq-r1">—</span> de la riqueza neta, el 10 % más rico el <span class="rq-r10">—</span>, y la mitad más pobre de la humanidad, el <span class="rq-r50">—</span>. En el ingreso, el 10 % más rico recibe el <span class="rq-i10">—</span> y el 50 % más pobre, el <span class="rq-i50">—</span>. Las 50 mayores corporaciones del mundo, 26 de ellas con sede en EE.UU. y 12 en China (11 de las 50 son estatales), vendieron <span class="rq-ing">—</span> billones de dólares en su último año fiscal. En el globo, la capa «Billonarios y monopolios» muestra dónde viven los billonarios y dónde tienen su sede las mayores corporaciones, y los colores de la riqueza del 1 % más rico y de la mitad más pobre muestran la concentración por país.</p>
+<p class="fuente">Fuentes: World Inequality Database (CC BY 4.0), riqueza neta personal e ingreso antes de impuestos, adultos, reparto igual dentro de la pareja; Fortune Global 500 2026, vía Wikipedia.</p>
+<details class="como">
+<summary>¿Cómo se calcula?</summary>
+<p><strong>Billonarios.</strong> Número y fortuna total de la lista anual de Forbes (marzo o abril de cada año), tal como la recoge Wikipedia; diez mayores fortunas de 2026 y número de billonarios por país.</p>
+<p><strong>En tiempo de trabajo.</strong> Fortuna ÷ μ̄, el valor medio de una hora de trabajo en el mundo (PIB a precios corrientes ÷ horas trabajadas, ponderado por las horas de cada economía; el mismo μ̄ que convierte en horas el gasto militar y la rama criminal), y luego ÷ la masa bruta de plustrabajo del año de la estimación central. Para 2026 se usan el μ̄ y la masa de 2025. Es una medida del derecho de apropiación que representan esos títulos, no del trabajo contenido en ellos: el valor de las acciones es capitalización de ganancias esperadas, y puede subir o desplomarse sin que cambie el plustrabajo producido.</p>
+<p><strong>Monopolios.</strong> Las 50 mayores corporaciones por ingresos (Fortune Global 500 2026) y las diez mayores por capitalización bursátil al final de cada año (al tercer trimestre en 2026). La capitalización total de las empresas cotizadas del mundo viene del Banco Mundial.</p>
+<p><strong>Concentración.</strong> World Inequality Database: participación de cada grupo en la riqueza neta personal y en el ingreso antes de impuestos de los adultos. Las cifras de riqueza combinan encuestas, registros tributarios, cuentas nacionales y listas de grandes fortunas; en muchos países son estimaciones con márgenes amplios.</p>
+</details>
+</section>
 <section id="ia" class="seccion" hidden>
 <h2 id="las-corporaciones-de-la-inteligencia-artificial">Las corporaciones de la inteligencia artificial</h2>
 <p>Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD, según sus estados financieros ante la SEC. En <span id="ia-fin">—</span> se apropiaron del <span id="ia-pct-corp">—</span> de las ganancias corporativas de EE.UU. y de alrededor del <span id="ia-pct-mundo">—</span> de la masa mundial de ganancia bruta; su inversión equivale al <span id="ia-pct-inv">—</span> de la inversión privada no residencial de EE.UU.</p>
@@ -1384,10 +1404,10 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=ddc52062612112111"></script>
-<script src="explorador.js?v=ddc52062612112111" defer></script>
+<script src="app.js?v=d20f5032612112149"></script>
+<script src="explorador.js?v=d20f5032612112149" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=ddc52062612112111" defer></script>
-<script src="mapa-cognitivo.js?v=ddc52062612112111" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=d20f5032612112149" defer></script>
+<script src="mapa-cognitivo.js?v=d20f5032612112149" data-modo="fondo" defer></script>
 </body>
 </html>
