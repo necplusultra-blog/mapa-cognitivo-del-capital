@@ -258,3 +258,8 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .marca-indigencia { transform: translate(-50%, -50%); border-radius: 50%; background: rgba(138, 90, 166, .42); border: 1px solid rgba(217, 179, 234, .75); pointer-events: auto; cursor: help; }
 .marca-indigencia-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: rgba(138, 90, 166, .6); border: 1px solid #d9b3ea; margin-top: 3px; flex: none; }
 .simbolo .ind-v { height: 10px; width: 10px; border-radius: 50%; background: rgba(138, 90, 166, .55); border: 1px solid #d9b3ea; margin: 2px 2px 0; }
+.marca-billonarios { transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px solid rgba(242, 217, 138, .95); background: rgba(242, 217, 138, .14); pointer-events: auto; cursor: help; }
+.marca-monopolio { transform: translate(-50%, -50%); background: rgba(159, 182, 208, .22); border: 1.5px solid rgba(159, 182, 208, .95); pointer-events: auto; cursor: help; }
+.marca-billonarios-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #f2d98a; background: rgba(242, 217, 138, .2); margin-top: 3px; flex: none; }
+.simbolo .bil { height: 10px; width: 10px; border-radius: 50%; border: 1.5px solid #f2d98a; background: rgba(242, 217, 138, .14); margin: 2px 2px 0; }
+.simbolo .mon { height: 9px; width: 9px; border: 1.5px solid #9fb6d0; background: rgba(159, 182, 208, .22); margin: 2px 2px 0; }

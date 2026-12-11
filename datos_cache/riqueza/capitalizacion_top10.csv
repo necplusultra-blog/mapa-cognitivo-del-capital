@@ -1,0 +1,271 @@
+anio,rango,empresa,capitalizacion_mmusd,trimestre
+2026,1,"Nvidia",5514,T3
+2026,2,"Apple",4860,T3
+2026,3,"Alphabet",4167,T3
+2026,4,"Microsoft",3808,T3
+2026,5,"Amazon",2687,T3
+2026,6,"TSMC",2366,T3
+2026,7,"SpaceX",1987,T3
+2026,8,"Meta",1847,T3
+2026,9,"Broadcom",1676,T3
+2026,10,"Tesla",1401,T3
+2025,1,"Nvidia",4638,T4
+2025,2,"Apple",4057,T4
+2025,3,"Alphabet",3802,T4
+2025,4,"Microsoft",3625,T4
+2025,5,"Amazon",2485,T4
+2025,6,"Meta",1671,T4
+2025,7,"Broadcom",1669,T4
+2025,8,"Tesla",1580,T4
+2025,9,"TSMC",1570,T4
+2025,10,"Berkshire Hathaway",1074,T4
+2024,1,"Apple",3785,T4
+2024,2,"Nvidia",3289,T4
+2024,3,"Microsoft",3134,T4
+2024,4,"Alphabet",2331,T4
+2024,5,"Amazon",2307,T4
+2024,6,"Meta",1478,T4
+2024,7,"Tesla",1296,T4
+2024,8,"Broadcom",1087,T4
+2024,9,"TSMC",1024,T4
+2024,10,"Berkshire Hathaway",978.89,T4
+2023,1,"Apple",2994,T4
+2023,2,"Microsoft",2795,T4
+2023,3,"Alphabet",1764,T4
+2023,4,"Amazon",1570,T4
+2023,5,"Nvidia",1223,T4
+2023,6,"Meta",909,T4
+2023,7,"Tesla",789.93,T4
+2023,8,"Berkshire Hathaway",783.55,T4
+2023,9,"Eli Lilly",553.37,T4
+2023,10,"TSMC",539.39,T4
+2022,1,"Apple",2066,T4
+2022,2,"Microsoft",1787,T4
+2022,3,"Alphabet",1145,T4
+2022,4,"Amazon",856.94,T4
+2022,5,"Berkshire Hathaway",681.77,T4
+2022,6,"UnitedHealth",495.37,T4
+2022,7,"Johnson & Johnson",461.84,T4
+2022,8,"ExxonMobil",454.24,T4
+2022,9,"Visa",439.95,T4
+2022,10,"Tencent",405.09,T4
+2021,1,"Apple",2913,T4
+2021,2,"Microsoft",2525,T4
+2021,3,"Alphabet",1922,T4
+2021,4,"Amazon",1691,T4
+2021,5,"Tesla",1061,T4
+2021,6,"Meta",935.64,T4
+2021,7,"Nvidia",732.92,T4
+2021,8,"Berkshire Hathaway",668.63,T4
+2021,9,"TSMC",623.93,T4
+2021,10,"Tencent",559.9,T4
+2020,1,"Apple",2254,T4
+2020,2,"Microsoft",1682,T4
+2020,3,"Amazon",1634,T4
+2020,4,"Alphabet",1185,T4
+2020,5,"Facebook",776.59,T4
+2020,6,"Tencent",683.47,T4
+2020,7,"Tesla",668.08,T4
+2020,8,"Alibaba Group",628.65,T4
+2020,9,"TSMC",565.28,T4
+2020,10,"Berkshire Hathaway",544.78,T4
+2019,1,"Apple",1305,T4
+2019,2,"Microsoft",1203,T4
+2019,3,"Alphabet",922.13,T4
+2019,4,"Amazon",916.15,T4
+2019,5,"Facebook",585.32,T4
+2019,6,"Alibaba Group",569.01,T4
+2019,7,"Berkshire Hathaway",553.53,T4
+2019,8,"Tencent",461.37,T4
+2019,9,"JPMorgan Chase",437.23,T4
+2019,10,"Visa",416.79,T4
+2018,1,"Microsoft",780.52,T4
+2018,2,"Apple",748.68,T4
+2018,3,"Amazon",735.9,T4
+2018,4,"Alphabet",728.36,T4
+2018,5,"Berkshire Hathaway",499.59,T4
+2018,6,"Facebook",375.89,T4
+2018,7,"Tencent",375.11,T4
+2018,8,"Alibaba Group",355.13,T4
+2018,9,"Johnson & Johnson",346.11,T4
+2018,10,"JPMorgan Chase",324.66,T4
+2017,1,"Apple",868.88,T4
+2017,2,"Alphabet",727.04,T4
+2017,3,"Microsoft",659.91,T4
+2017,4,"Amazon",563.54,T4
+2017,5,"Facebook",512.76,T4
+2017,6,"Tencent",493.34,T4
+2017,7,"Berkshire Hathaway",489.49,T4
+2017,8,"Alibaba Group",440.712,T4
+2017,9,"Johnson & Johnson",375.36,T4
+2017,10,"JPMorgan Chase",371.05,T4
+2016,1,"Apple",617.588,T4
+2016,2,"Alphabet",531.97,T4
+2016,3,"Microsoft",483.16,T4
+2016,4,"Berkshire Hathaway",404.39,T4
+2016,5,"ExxonMobil",374.28,T4
+2016,6,"Amazon",356.313,T4
+2016,7,"Johnson & Johnson",313.432,T4
+2016,8,"JPMorgan Chase",308.768,T4
+2016,9,"General Electric",279.546,T4
+2016,10,"Wells Fargo",276.779,T4
+2015,1,"Apple",598.344,T4
+2015,2,"Alphabet",534.09,T4
+2015,3,"Microsoft",439.68,T4
+2015,4,"Berkshire Hathaway",323.75,T4
+2015,5,"ExxonMobil",325.167,T4
+2015,6,"Amazon",323.009,T4
+2015,7,"General Electric",313.892,T4
+2015,8,"Johnson & Johnson",287.153,T4
+2015,9,"Wells Fargo",281.77,T4
+2015,10,"JPMorgan Chase",245.126,T4
+2014,1,"Apple",647.361,T4
+2014,2,"ExxonMobil",391.482,T4
+2014,3,"Microsoft",382.88,T4
+2014,4,"Berkshire Hathaway",370.653,T4
+2014,5,"Google",329.769,T4
+2014,6,"PetroChina",305.536,T4
+2014,7,"Johnson & Johnson",292.703,T4
+2014,8,"Wells Fargo",284.386,T4
+2014,9,"Walmart",276.807,T4
+2014,10,"ICBC",271.146,T4
+2013,1,"Apple",504.771,T4
+2013,2,"ExxonMobil",442.143,T4
+2013,3,"Microsoft",312.297,T4
+2013,4,"Google",310.079,T4
+2013,5,"Berkshire Hathaway",292.396,T4
+2013,6,"General Electric",283.59,T4
+2013,7,"Johnson & Johnson",258.415,T4
+2013,8,"Walmart",254.623,T4
+2013,9,"Hoffmann-La Roche",241.368,T4
+2013,10,"Chevron Corporation",240.223,T4
+2012,1,"Apple",500.611,T4
+2012,2,"ExxonMobil",394.611,T4
+2012,3,"PetroChina",264.833,T4
+2012,4,"BHP Billiton",247.409,T4
+2012,5,"ICBC",236.458,T4
+2012,6,"China Mobile",234.04,T4
+2012,7,"Walmart",228.245,T4
+2012,8,"Samsung Electronics",227.582,T4
+2012,9,"Microsoft",224.801,T4
+2012,10,"Royal Dutch Shell",222.67,T4
+2011,1,"ExxonMobil",406.272,T4
+2011,2,"Apple",376.411,T4
+2011,3,"PetroChina",276.845,T4
+2011,4,"Royal Dutch Shell",236.677,T4
+2011,5,"ICBC",228.168,T4
+2011,6,"Microsoft",218.38,T4
+2011,7,"IBM",216.724,T4
+2011,8,"Chevron Corporation",211.894,T4
+2011,9,"Walmart",204.66,T4
+2011,10,"China Mobile",196.148,T4
+2010,1,"ExxonMobil",368.712,T4
+2010,2,"PetroChina",303.274,T4
+2010,3,"Apple",295.886,T4
+2010,4,"BHP Billiton",243.54,T4
+2010,5,"Microsoft",238.785,T4
+2010,6,"ICBC",233.369,T4
+2010,7,"Petrobras",229.067,T4
+2010,8,"China Construction Bank",222.245,T4
+2010,9,"Royal Dutch Shell",208.594,T4
+2010,10,"Nestlé",203.534,T4
+2009,1,"PetroChina",353.14,T4
+2009,2,"ExxonMobil",323.717,T4
+2009,3,"Microsoft",270.635,T4
+2009,4,"ICBC",268.956,T4
+2009,5,"Walmart",203.654,T4
+2009,6,"China Construction Bank",201.436,T4
+2009,7,"BHP Billiton",201.248,T4
+2009,8,"HSBC",199.255,T4
+2009,9,"Petrobras",199.108,T4
+2009,10,"Apple",189.802,T4
+2008,1,"ExxonMobil",406.067,T4
+2008,2,"PetroChina",259.836,T4
+2008,3,"Walmart",219.898,T4
+2008,4,"China Mobile",201.291,T4
+2008,5,"Procter & Gamble",184.576,T4
+2008,6,"ICBC",173.93,T4
+2008,7,"Microsoft",172.929,T4
+2008,8,"AT&T",167.95,T4
+2008,9,"Johnson & Johnson",166.002,T4
+2008,10,"General Electric",161.278,T4
+2007,1,"PetroChina",723.952,T4
+2007,2,"ExxonMobil",511.887,T4
+2007,3,"General Electric",374.637,T4
+2007,4,"China Mobile",354.12,T4
+2007,5,"ICBC",338.989,T4
+2007,6,"Microsoft",333.054,T4
+2007,7,"Gazprom",329.591,T4
+2007,8,"Royal Dutch Shell",269.544,T4
+2007,9,"AT&T",252.051,T4
+2007,10,"Sinopec",249.645,T4
+2006,1,"ExxonMobil",446.943,T4
+2006,2,"General Electric",383.564,T4
+2006,3,"Microsoft",293.537,T4
+2006,4,"Citigroup",273.691,T4
+2006,5,"Gazprom",271.482,T4
+2006,6,"ICBC",254.592,T4
+2006,7,"Toyota",241.161,T4
+2006,8,"Bank of America",239.758,T4
+2006,9,"Royal Dutch Shell",225.781,T4
+2006,10,"BP",218.643,T4
+2005,1,"General Electric",382.233,anual
+2005,2,"ExxonMobil",380.567,anual
+2005,3,"Microsoft",262.975,anual
+2005,4,"Citigroup",234.437,anual
+2005,5,"BP",221.365,anual
+2005,6,"Walmart",212.209,anual
+2005,7,"Royal Dutch Shell",210.63,anual
+2005,8,"Johnson & Johnson",199.711,anual
+2005,9,"Pfizer",195.945,anual
+2005,10,"Bank of America",178.765,anual
+2004,1,"General Electric",299.336,anual
+2004,2,"Microsoft",271.911,anual
+2004,3,"ExxonMobil",263.94,anual
+2004,4,"Pfizer",261.616,anual
+2004,5,"Citigroup",259.191,anual
+2004,6,"Walmart",258.888,anual
+2004,7,"American International Group",183.696,anual
+2004,8,"Intel Corporation",179.996,anual
+2004,9,"BP",174.648,anual
+2004,10,"HSBC",163.574,anual
+2003,1,"Microsoft",264.003,anual
+2003,2,"General Electric",259.647,anual
+2003,3,"ExxonMobil",241.037,anual
+2003,4,"Walmart",234.399,anual
+2003,5,"Pfizer",195.948,anual
+2003,6,"Citigroup",183.887,anual
+2003,7,"Johnson & Johnson",170.417,anual
+2003,8,"Royal Dutch Shell",149.034,anual
+2003,9,"BP",144.381,anual
+2003,10,"IBM",139.272,anual
+2002,1,"General Electric",372.089,anual
+2002,2,"Microsoft",326.639,anual
+2002,3,"ExxonMobil",299.82,anual
+2002,4,"Walmart",273.22,anual
+2002,5,"Citigroup",255.299,anual
+2002,6,"Pfizer",249.021,anual
+2002,7,"Intel Corporation",203.838,anual
+2002,8,"BP",200.794,anual
+2002,9,"Johnson & Johnson",197.912,anual
+2002,10,"Royal Dutch Shell",189.913,anual
+2001,1,"General Electric",477.406,anual
+2001,2,"Cisco Systems",304.699,anual
+2001,3,"ExxonMobil",286.367,anual
+2001,4,"Pfizer",263.996,anual
+2001,5,"Microsoft",258.436,anual
+2001,6,"Walmart",250.955,anual
+2001,7,"Citigroup",250.143,anual
+2001,8,"Vodafone",227.175,anual
+2001,9,"Intel",227.048,anual
+2001,10,"Royal Dutch Shell",206.34,anual
+2000,1,"Microsoft",586.197,anual
+2000,2,"General Electric",474.956,anual
+2000,3,"NTT Docomo",366.204,anual
+2000,4,"Cisco Systems",348.965,anual
+2000,5,"Wal-Mart",286.153,anual
+2000,6,"Intel",277.096,anual
+2000,7,"Nippon Telegraph & Telephone",274.905,anual
+2000,8,"ExxonMobil",265.894,anual
+2000,9,"Lucent",237.668,anual
+2000,10,"Deutsche Telekom",209.628,anual

@@ -173,6 +173,14 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Billionaires, monopolies and the concentration of wealth (home page §10h and Globe tab)**
+
+- Forbes (2000–2026). *The World's Billionaires*, via Wikipedia, "The World's Billionaires" and "List of countries by number of billionaires" (accessed on 11 December 2026).
+- Fortune (2026). *Fortune Global 500*, via Wikipedia, "List of largest companies by revenue" (accessed on 11 December 2026).
+- Wikipedia (2026). "List of public corporations by market capitalization" (accessed on 11 December 2026).
+- World Bank (2026). Market capitalization of listed domestic companies (CM.MKT.LCAP.CD). Washington, D.C.: World Bank.
+- World Inequality Database (2026). Full data archive (updated on 2 December 2026), CC BY 4.0. https://wid.world/
+
 **Planetary granary and hunger (home page §10g and Globe tab)**
 
 - FAO (2026). *FAOSTAT*: food balance sheets (2010–2024), detailed trade matrix and food security indicators [bulk files downloaded on 11 December 2026]. Rome: Food and Agriculture Organization of the United Nations. https://www.fao.org/faostat/

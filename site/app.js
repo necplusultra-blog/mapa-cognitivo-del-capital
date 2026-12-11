@@ -792,6 +792,24 @@ function drawGranero(G) {
     { tipfmt: d3.format(',.0f'), aria: 'Personas subalimentadas y en inseguridad alimentaria grave, millones', cortes: true });
 }
 
+// Billonarios, monopolios y concentración de la riqueza (inicio §10h): sismografo/riqueza.py → data/riqueza.json
+function drawRiqueza(Q) {
+  if (!Q || !Q.resumen || !$('riqueza')) return;
+  $('riqueza').hidden = false;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  const R = Q.resumen;
+  sc('rq-anio', String(R.anio)); sc('rq-n', f0(R.billonarios)); sc('rq-f', f1(R.fortuna_bill)); sc('rq-n2000', f0(R.billonarios_2000)); sc('rq-f2000', f1(R.fortuna_2000));
+  sc('rq-mu', f1(R.mu)); sc('rq-horas', f0(R.fortuna_mmh)); sc('rq-pct', f0(R.fortuna_pct_masa) + PCT); sc('rq-t', f1(R.top10_bill)); sc('rq-t2000', f1(R.top10_2000));
+  sc('rq-wid-anio', String(R.wid_anio)); sc('rq-r1', f1(R.wid_riq1) + PCT); sc('rq-r10', f1(R.wid_riq10) + PCT); sc('rq-r50', f1(R.wid_riq50) + PCT);
+  sc('rq-i10', f0(R.wid_ing10) + PCT); sc('rq-i50', f1(R.wid_ing50) + PCT); sc('rq-ing', f1(R.fortune50_ingresos / 1000));
+  set('rq-n-c', f0(R.billonarios)); set('rq-f-c', f1(R.fortuna_bill)); set('rq-pct-c', f0(R.fortuna_pct_masa) + PCT);
+  const lab = ['Fortuna de los billonarios (billones de USD)', 'Valor en bolsa de las diez mayores corporaciones (billones de USD)'];
+  legend('l-riqueza', lab, [3, 1]);
+  lineChart('c-riqueza', Q.serie, [{ key: 'fortuna_bill', label: lab[0], c: 3 }, { key: 'top10_bill', label: lab[1], c: 1 }],
+    { tipfmt: d3.format(',.1f'), yfmt: d3.format(',.0f'), aria: 'Fortuna de los billonarios y valor de las diez mayores corporaciones, 2000–2026',
+      tipExtra: (r) => [['Fortuna de los billonarios, % de la masa anual de plustrabajo', r.fortuna_pct_masa]] });
+}
+
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;
@@ -945,5 +963,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   get('guerra_globo').then(drawGuerraDetalle).catch(() => {});
   get('antagonismo').then((AN) => { D.AN = AN; drawAntag(AN); }).catch(() => {});
   get('granero').then((GR) => { D.GR = GR; drawGranero(GR); }).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); }, 150); });
+  get('riqueza').then((RQ) => { D.RQ = RQ; drawRiqueza(RQ); }).catch(() => {});
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

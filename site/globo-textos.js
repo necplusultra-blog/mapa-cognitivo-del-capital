@@ -33,6 +33,9 @@ window.GLOBO_TEXTOS = {
   "color_pobreza830": "Pobreza (% con menos de 8,30 USD diarios, Banco Mundial)",
   "color_sobrecarga": "Sobrecarga del costo de la vivienda (% que gasta más del 40 % del ingreso, OCDE)",
   "color_sinhogar": "Personas sin hogar por cada 10.000 habitantes (OCDE)",
+  "color_riq1": "Riqueza del 1 % más rico (% de la riqueza del país, WID)",
+  "color_riq50": "Riqueza del 50 % más pobre (% de la riqueza del país, WID)",
+  "color_ing10": "Ingreso del 10 % más rico (% del ingreso del país, WID)",
   "color_huelgas": "Días no trabajados por huelga por mil trabajadores (OIT)",
   "color_protestas": "Protestas por millón de habitantes (ACLED)",
   "color_revueltas": "Episodios fuertes de revuelta de clase desde 2018",
@@ -51,6 +54,7 @@ window.GLOBO_TEXTOS = {
   "antagonismo": "Antagonismo de clase",
   "hambre": "Hambre",
   "vivienda": "Indigencia y vivienda",
+  "riqueza": "Billonarios y monopolios",
   "recorrer": "Recorrer",
   "girar": "Girar",
   "reproducir": "Reproducir",
@@ -109,6 +113,8 @@ window.GLOBO_TEXTOS = {
   "leyenda_hambre": "círculo granate: personas subalimentadas en el país (FAO); tamaño según el número",
   "leyenda_hambruna": "círculo pulsante: población en catástrofe (fase 5 de la CIF/IPC) en 2025: hambruna confirmada en partes de Gaza y Sudán",
   "leyenda_indigencia": "círculo violeta: personas en pobreza extrema (menos de 3 USD diarios, PPA de 2021); tamaño según el número",
+  "leyenda_billonarios": "círculo dorado: billonarios en el país (Forbes, 2026); tamaño según el número",
+  "leyenda_monopolio": "cuadrado azul: sede de alguna de las 50 mayores corporaciones del mundo por ingresos (Fortune Global 500, 2026)",
   "minerales": "principales minerales (parte de la producción mundial)"
  },
  "criminal": {
@@ -228,6 +234,11 @@ window.GLOBO_TEXTOS = {
     "clave": "indigencia",
     "titulo": "Indigencia y vivienda",
     "texto": "En 2024, unos 820 millones de personas vivían con menos de 3 dólares diarios, y casi la mitad de la humanidad, unos 3.800 millones, con menos de 8,30. Los círculos violetas marcan la pobreza extrema: Nigeria, la RDC, Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los centros falta la vivienda: en EE.UU. hay unas 746.000 personas sin hogar, en Alemania unas 532.000; en los países de la OCDE con datos, la vivienda se encareció frente al ingreso desde el año 2000."
+   },
+   {
+    "clave": "riqueza",
+    "titulo": "Billonarios y monopolios",
+    "texto": "En 2026, 3.428 billonarios poseían 20,1 billones de dólares, frente a 470 y menos de un billón en 2000. Es capital ficticio: un título sobre plusvalor futuro. Medido en tiempo de trabajo, equivale a más de la mitad de todo el plustrabajo que la humanidad produce en un año. El 1 % más rico del mundo tiene el 42 % de la riqueza; el 50 % más pobre, menos del 1 %. Los círculos dorados marcan dónde viven los billonarios; los cuadrados, las sedes de las 50 mayores corporaciones; los arcos, la ganancia que las corporaciones de la IA se apropian en todo el mundo."
    },
    {
     "clave": "antagonismo",
@@ -358,5 +369,26 @@ window.GLOBO_TEXTOS = {
   "precio_fila": "precio de la vivienda frente al ingreso, 2000–{anio}",
   "comprar": "¿Cuánta gente no puede comprar una vivienda? No hay una cifra mundial. Las aproximaciones: el precio de la vivienda creció más que el ingreso en la mayoría de los países de la OCDE desde 2000; en Chile y Colombia más de seis de cada diez personas del 20 % más pobre gastan más del 40 % de su ingreso en hipoteca o alquiler, y en EE.UU., casi la mitad.",
   "nota": "Banco Mundial, Plataforma de Pobreza y Desigualdad (líneas de 3,00, 4,20 y 8,30 USD diarios, PPA de 2021; el último dato de cada país puede ser de años distintos); OCDE, base de vivienda asequible (HC3.1 personas sin hogar, HC1.2 sobrecarga del costo de la vivienda; las definiciones nacionales de «sin hogar» difieren mucho y las cifras no son comparables entre sí) e indicadores analíticos de precios de la vivienda."
+ },
+ "riqueza": {
+  "titulo": "Billonarios, monopolios y concentración de la riqueza",
+  "parrafo": "En {anio}, {n} billonarios poseían {f} billones de dólares; en 2000 eran {n2000} y tenían {f2000} billones. Esa fortuna es sobre todo capital ficticio: acciones y otros títulos que dan derecho a apropiarse de plusvalor futuro. Dividida entre el valor medio de una hora de trabajo en el mundo ({mu} dólares en {amu}), equivale a {horas} mil millones de horas: el {pct} % de todo el plustrabajo que la humanidad produce en un año. No es plustrabajo producido, sino un derecho sobre el que vendrá.",
+  "billonarios": "billonarios",
+  "de_las_50": "de las 50 mayores corporaciones",
+  "bill_usd": "billones USD",
+  "c_billonarios": "billonarios, {anio}",
+  "c_fortuna": "fortuna de los billonarios",
+  "c_pct_masa": "de la masa anual de plustrabajo, en horas",
+  "c_wid": "de la riqueza mundial en manos del 1 % más rico ({anio})",
+  "wid_texto": "Concentración (WID, {anio}): el 1 % más rico de los adultos del mundo tiene el {r1} % de la riqueza neta, el 10 % más rico el {r10} %, y el 50 % más pobre el {r50} %. En el ingreso, el 10 % más rico recibe el {i10} % y el 50 % más pobre, el {i50} %.",
+  "personas": "Las diez mayores fortunas, {anio} (miles de millones de USD)",
+  "por_pais": "Billonarios por país, {anio}",
+  "monopolios": "Las 50 mayores corporaciones del mundo vendieron {ing} billones de dólares en su último año fiscal, ganaron {gan} mil millones y emplean a {emp} millones de personas; {usa} tienen sede en EE.UU. y {chn} en China; {est} de las 50 son estatales. Las diez mayores por ingresos (miles de millones de USD):",
+  "capitalizacion": "Las diez mayores corporaciones por valor en bolsa valían {t} billones de dólares en {anio}, frente a {t2000} billones en 2000: el equivalente de {pct} % de la masa anual de plustrabajo. Todas las empresas cotizadas del mundo valían {cm} billones en {acm}: unos {pcm} años de plustrabajo de la humanidad.",
+  "fila_riq": "riqueza del 1 % más rico ({anio})",
+  "base50": "50 % más pobre",
+  "billonarios_fila": "billonarios (Forbes, 2026)",
+  "fortune_fila": "corporaciones entre las 50 mayores (ingresos)",
+  "nota": "World Inequality Database (CC BY 4.0; riqueza neta personal y ingreso antes de impuestos, adultos, reparto igual dentro de la pareja); Forbes, The World's Billionaires, y Fortune Global 500, vía Wikipedia; Banco Mundial (capitalización de las empresas cotizadas); valor medio de la hora de trabajo y masa de plustrabajo: estimación central del mapa."
  }
 };

@@ -173,6 +173,14 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco de la Reserva de India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [base de datos, versión de julio de 2024, 1980-81 a 2022-23]. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. y Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Billonarios, monopolios y concentración de la riqueza (portada §10h y pestaña Globo)**
+
+- Banco Mundial (2026). Capitalización de mercado de las empresas cotizadas (CM.MKT.LCAP.CD). Washington, D.C.: Banco Mundial.
+- Fortune (2026). *Fortune Global 500*, vía Wikipedia, «List of largest companies by revenue» (consultada el 11 de diciembre de 2026).
+- Forbes (2000–2026). *The World's Billionaires*, vía Wikipedia, «The World's Billionaires» y «List of countries by number of billionaires» (consultadas el 11 de diciembre de 2026).
+- Wikipedia (2026). «List of public corporations by market capitalization» (consultada el 11 de diciembre de 2026).
+- World Inequality Database (2026). Archivo completo de datos (actualizado el 2 de diciembre de 2026), CC BY 4.0. https://wid.world/
+
 **Granero planetario y hambre (portada §10g y pestaña Globo)**
 
 - FAO (2026). *FAOSTAT*: balances alimentarios (2010–2024), matriz comercial detallada y indicadores de seguridad alimentaria [archivos masivos descargados el 11 de diciembre de 2026]. Roma: Organización de las Naciones Unidas para la Alimentación y la Agricultura. https://www.fao.org/faostat/

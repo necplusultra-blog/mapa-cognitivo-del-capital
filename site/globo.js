@@ -35,8 +35,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
 
-  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false, AN = null, cargandoAN = false, GR = null, cargandoGR = false, VI = null, cargandoVI = false;
-  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: false, hambre: false, vivienda: false, sel: null, linea: null, girar: true, hover: null, paso: null };
+  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false, AN = null, cargandoAN = false, GR = null, cargandoGR = false, VI = null, cargandoVI = false, RQ = null, cargandoRQ = false;
+  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: false, hambre: false, vivienda: false, riqueza: false, sel: null, linea: null, girar: true, hover: null, paso: null };
   var maxHex = 0, escalaHex = 1, reproduciendo = null, VISTA = { lat: 22, lng: 78, altitude: window.innerWidth <= 900 ? 3.3 : 2.6 };
 
   // flujos activos: varios a la vez (desde el 11 dic. 2026 las capas se combinan libremente)
@@ -56,6 +56,7 @@
     if (k === 'huelgas') return huelgasPais(P.iso, anio);
     if (k === 'protestas') return protestasPais(P, anio);
     if (k === 'kcal') { var g = granPais(P.iso, anio); return g ? g[0] : null; }
+    if (k === 'riq1' || k === 'riq50' || k === 'ing10') { var wq = datosRiqueza() && RQ.wid[P.iso] ? RQ.wid[P.iso] : null; return wq ? wq[k] : null; }
     if (k === 'pobreza' || k === 'pobreza830') { var pv = viPais(P.iso, anio); return pv ? pv[k === 'pobreza' ? 0 : 2] : null; }
     if (k === 'sobrecarga') { return datosVivienda() && VI.sobrecarga[P.iso] ? VI.sobrecarga[P.iso][0] : null; }
     if (k === 'sinhogar') { return datosVivienda() && VI.sin_hogar[P.iso] && VI.sin_hogar[P.iso].pct != null ? VI.sin_hogar[P.iso].pct * 100 : null; }
@@ -111,6 +112,10 @@
     ESC.kcal = { f: d3.scaleSequentialLog(rampaK).domain([1000, 20000]).clamp(true), d: [1000, 20000], dec: 0, log: true };
     ESC.subalimentacion = { f: d3.scaleSequential(rampaH).domain([0, 40]).clamp(true), d: [0, 40], dec: 0, suf: ' %' };
     var rampaV = d3.interpolateRgbBasis(['#1b1c20', '#2d2a3d', '#4f3d6b', '#8a5aa6', '#d9b3ea']);
+    var rampaR2 = d3.interpolateRgbBasis(['#1c1b17', '#3b3320', '#6f5a26', '#b8933a', '#f2d98a']);
+    ESC.riq1 = { f: d3.scaleSequential(rampaR2).domain([15, 55]).clamp(true), d: [15, 55], dec: 0, suf: ' %' };
+    ESC.riq50 = { f: d3.scaleSequential(rampaR2).domain([8, -1]).clamp(true), d: [8, -1], dec: 0, suf: ' %' };
+    ESC.ing10 = { f: d3.scaleSequential(rampaR2).domain([25, 70]).clamp(true), d: [25, 70], dec: 0, suf: ' %' };
     ESC.pobreza = { f: d3.scaleSequential(rampaV).domain([0, 60]).clamp(true), d: [0, 60], dec: 0, suf: ' %' };
     ESC.pobreza830 = { f: d3.scaleSequential(rampaV).domain([0, 100]).clamp(true), d: [0, 100], dec: 0, suf: ' %' };
     ESC.sobrecarga = { f: d3.scaleSequential(rampaV).domain([0, 25]).clamp(true), d: [0, 25], dec: 0, suf: ' %' };
@@ -364,6 +369,27 @@
     return R;
   }
   // ---- indigencia y vivienda (sismografo/vivienda.py → data/vivienda.json)
+  // ---- billonarios, monopolios y concentración de la riqueza (sismografo/riqueza.py → data/riqueza.json)
+  function datosRiqueza() {
+    if (RQ || cargandoRQ) return RQ;
+    cargandoRQ = true;
+    fetch(BASE + 'data/riqueza.json').then(function (r) { return r.json(); }).then(function (j) { RQ = j; }).catch(function (e) { if (window.console) console.error(e); RQ = { wid: {}, billonarios: {}, monopolios: { paises: {}, lista: [], cap_ultimo: [] }, resumen: {}, serie: [], top10_personas: [] }; }).then(function () { actualizarCapas(); });
+    return null;
+  }
+  function marcadoresRiqueza() {
+    if (!S.riqueza || !datosRiqueza()) return [];
+    var R = [];
+    Object.keys(RQ.billonarios).forEach(function (iso) {
+      var b = RQ.billonarios[iso], P = D.paises[iso] || null, c = P && P.centro ? P.centro : null;
+      if (!c) return;
+      R.push({ lat: c[0] + 1.2, lng: c[1] - 1.2, tipo: 'billonarios', iso: iso, v: b[0], px: 6 + 3.2 * Math.sqrt(b[0]) });
+    });
+    Object.keys(RQ.monopolios.paises).forEach(function (iso) {
+      var m = RQ.monopolios.paises[iso], P = D.paises[iso] || null; if (!P || !P.centro) return;
+      R.push({ lat: P.centro[0] - 1.6, lng: P.centro[1] + 2.2, tipo: 'monopolio', iso: iso, m: m, px: 7 + 3.5 * Math.sqrt(m.n) });
+    });
+    return R;
+  }
   function datosVivienda() {
     if (VI || cargandoVI) return VI;
     cargandoVI = true;
@@ -444,7 +470,7 @@
     var A = arcos();
     G.arcsData(A.map(function (a) { return Object.assign({}, a, { capa: 'base' }); }).concat(A));
     G.pointsData(puntosGuerra());
-    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales(), marcadoresAntag(), nucleosGranero(), marcadoresHambre(), marcadoresVivienda()));
+    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales(), marcadoresAntag(), nucleosGranero(), marcadoresHambre(), marcadoresVivienda(), marcadoresRiqueza()));
     setTimeout(leyenda, 60);
     if (todo !== false) { panel(); chispa(); }
   }
@@ -516,6 +542,14 @@
         if (d.tipo === 'hambre') {
           e.className = 'marca-hambre'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
           e.title = nom(d.iso) + ': ' + fmt(d.v, 1) + ' ' + T('hambre.millones_sub'); return e;
+        }
+        if (d.tipo === 'billonarios') {
+          e.className = 'marca-billonarios'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
+          e.title = nom(d.iso) + ': ' + fmt(d.v, 0) + ' ' + T('riqueza.billonarios'); return e;
+        }
+        if (d.tipo === 'monopolio') {
+          e.className = 'marca-monopolio'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
+          e.title = nom(d.iso) + ': ' + d.m.n + ' ' + T('riqueza.de_las_50') + ' · ' + fmt(d.m.ingresos, 0) + ' ' + T('panel.mil_millones_usd'); return e;
         }
         if (d.tipo === 'indigencia') {
           e.className = 'marca-indigencia'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
@@ -636,6 +670,13 @@
         if (hp[2] != null) h += fila(T('hambre.grave'), fmt(hp[2], 1) + ' %');
       }
     }
+    if (S.riqueza || ['riq1', 'riq50', 'ing10'].indexOf(S.color) >= 0) {
+      if (datosRiqueza()) {
+        var wq = RQ.wid[iso]; if (wq && wq.riq1 != null) h += fila(T('riqueza.fila_riq', { anio: wq.anio }), fmt(wq.riq1, 0) + ' % · ' + T('riqueza.base50') + ' ' + fmt(wq.riq50, 1) + ' %');
+        if (RQ.billonarios[iso]) h += fila(T('riqueza.billonarios_fila'), RQ.billonarios[iso][0] + ' (2025: ' + RQ.billonarios[iso][1] + ')');
+        if (RQ.monopolios.paises[iso]) h += fila(T('riqueza.fortune_fila'), RQ.monopolios.paises[iso].n + ' · ' + fmt(RQ.monopolios.paises[iso].ingresos, 0) + ' ' + T('panel.mil_millones_usd'));
+      }
+    }
     if (S.vivienda || ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'].indexOf(S.color) >= 0) {
       var pv = viPais(iso, S.anio);
       if (pv) h += fila(T('vivienda.pobreza_fila'), fmt(pv[0], 1) + ' %' + (pv[3] != null ? ' (' + fmt(pv[3], 1) + ' M)' : '') + ' · ' + T('vivienda.bajo_830') + ' ' + fmt(pv[2], 0) + ' %');
@@ -684,7 +725,7 @@
     }
     var h = '<button class="plegar" id="plegar" aria-expanded="false">' + esc(LANG === 'es' ? 'Capas' : 'Layers') + '</button><fieldset>';
     h += selector('columnas', ['obreros', 'plus', 'plus_neto', 'ninguno']);
-    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion', 'pobreza', 'pobreza830', 'sobrecarga', 'sinhogar', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
+    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion', 'pobreza', 'pobreza830', 'sobrecarga', 'sinhogar', 'riq1', 'riq50', 'ing10', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
     h += '<div class="grupo"><span class="tit">' + esc(T('mandos.flujos')) + '</span>';
     FLUJOS.forEach(function (m) { h += '<label class="chk"><input type="checkbox" data-flujo="' + m + '"' + (fl(m) ? ' checked' : '') + '> <i class="mini-arc arc-' + m + '"></i><span>' + esc(T('mandos.flujos_' + m)) + '</span></label>'; });
     h += '</div><div class="grupo"><span class="tit">' + esc(T('mandos.capas')) + '</span>';
@@ -693,6 +734,7 @@
     h += '<label class="chk"><input type="checkbox" id="chk-antag"' + (S.antag ? ' checked' : '') + '> <i class="marca-rev-mini"></i><span>' + esc(T('mandos.antagonismo')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-hambre"' + (S.hambre ? ' checked' : '') + '> <i class="marca-hambre-mini"></i><span>' + esc(T('mandos.hambre')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-vivienda"' + (S.vivienda ? ' checked' : '') + '> <i class="marca-indigencia-mini"></i><span>' + esc(T('mandos.vivienda')) + '</span></label>';
+    h += '<label class="chk"><input type="checkbox" id="chk-riqueza"' + (S.riqueza ? ' checked' : '') + '> <i class="marca-billonarios-mini"></i><span>' + esc(T('mandos.riqueza')) + '</span></label>';
     h += '</div><div class="fila"><button id="btn-todo">' + esc(T('mandos.todo')) + '</button><button id="btn-limpiar">' + esc(T('mandos.limpiar')) + '</button></div>';
     h += '<button class="btn-recorrer" id="btn-recorrer">' + esc(T('mandos.recorrer')) + '</button>';
     h += '<div class="fila"><button id="btn-girar"></button><button id="btn-encuadre">' + esc(T('mandos.encuadre')) + '</button></div></fieldset>';
@@ -706,6 +748,7 @@
         if (r.value === 'huelgas' || r.value === 'revueltas' || r.value === 'protestas') datosAntag();
         if (r.value === 'kcal' || r.value === 'subalimentacion' || r.value === 'inseguridad' || r.value === 'agudo' || r.value === 'desnutricion') datosGranero();
         if (['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'].indexOf(r.value) >= 0) datosVivienda();
+        if (['riq1', 'riq50', 'ing10'].indexOf(r.value) >= 0) datosRiqueza();
         actualizarCapas();
       });
     });
@@ -718,11 +761,12 @@
         actualizarCapas();
       });
     });
-    $('btn-todo').onclick = function () { S.flujos = FLUJOS.slice(); S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = true; datosVivienda(); if (S.columnas === 'ninguno') S.columnas = 'obreros'; datosGuerra(); datosAntag(); datosGranero(); estimarEscalaHex(); mandos(); actualizarCapas(); };
-    $('btn-limpiar').onclick = function () { S.flujos = []; S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = false; S.columnas = 'ninguno'; S.color = 'ninguno'; S.linea = null; mandos(); actualizarCapas(); };
+    $('btn-todo').onclick = function () { S.flujos = FLUJOS.slice(); S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = true; datosVivienda(); datosRiqueza(); if (S.columnas === 'ninguno') S.columnas = 'obreros'; datosGuerra(); datosAntag(); datosGranero(); estimarEscalaHex(); mandos(); actualizarCapas(); };
+    $('btn-limpiar').onclick = function () { S.flujos = []; S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = false; S.columnas = 'ninguno'; S.color = 'ninguno'; S.linea = null; mandos(); actualizarCapas(); };
     $('chk-crimen').addEventListener('change', function () { S.criminal = this.checked; if (!S.criminal) S.linea = null; actualizarCapas(); });
     $('chk-guerra').addEventListener('change', function () { S.guerra = this.checked; actualizarCapas(); });
     $('chk-antag').addEventListener('change', function () { S.antag = this.checked; actualizarCapas(); });
+    $('chk-riqueza').addEventListener('change', function () { S.riqueza = this.checked; if (S.riqueza) datosRiqueza(); actualizarCapas(); });
     $('chk-vivienda').addEventListener('change', function () { S.vivienda = this.checked; if (S.vivienda) datosVivienda(); actualizarCapas(); });
     $('chk-hambre').addEventListener('change', function () { S.hambre = this.checked; if (S.hambre) datosGranero(); actualizarCapas(); });
     $('btn-recorrer').onclick = function () { recorrido(0); };
@@ -824,6 +868,7 @@
     if (S.guerra) h += seccionGuerra();
     if (S.antag) h += seccionAntag();
     if (S.hambre || S.color === 'subalimentacion' || S.color === 'inseguridad' || S.color === 'agudo' || S.color === 'desnutricion') h += seccionHambre();
+    if (S.riqueza || ['riq1', 'riq50', 'ing10'].indexOf(S.color) >= 0) h += seccionRiqueza();
     if (S.vivienda || ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'].indexOf(S.color) >= 0) h += seccionVivienda();
     if (S.criminal) h += crimen();
     h += '<h3>' + esc(T('lectura.titulo')) + '</h3><p>' + T('lectura.parrafo') + '</p>';
@@ -950,6 +995,30 @@
     }
     if (GR.muertes) { var Mu = GR.muertes, ym = String(Mu.anio); h += '<p class="fuente">' + T('hambre.muertes', { anio: Mu.anio, pem: fmt(Mu.pem_todas[ym], 0), menores: fmt(Mu.pem_menores5[ym], 0), otras: fmt(Mu.otras_todas[ym], 0), pem2000: fmt(Mu.pem_todas['2000'], 0), ricos: fmt(Mu.regiones.ingresos_altos, 0), africa: fmt(Mu.regiones.africa_subsahariana, 0) }) + '</p>'; }
     h += '<p class="fuente">' + T('hambre.ricos') + '</p><p class="fuente">' + T('hambre.nota') + '</p>';
+    return h;
+  }
+  function seccionRiqueza() {
+    var h = '<h3>' + esc(T('riqueza.titulo')) + '</h3>';
+    if (!datosRiqueza()) return h + '<p class="fuente">…</p>';
+    var R = RQ.resumen;
+    h += '<p class="muted">' + T('riqueza.parrafo', { anio: R.anio, n: fmt(R.billonarios, 0), f: fmt(R.fortuna_bill, 1), n2000: fmt(R.billonarios_2000, 0), f2000: fmt(R.fortuna_2000, 1), horas: fmt(R.fortuna_mmh, 0), pct: fmt(R.fortuna_pct_masa, 0), mu: fmt(R.mu, 1), amu: R.anio_mu }) + '</p>';
+    h += '<div class="cifras">' + cifra(fmt(R.billonarios, 0), '', T('riqueza.c_billonarios', { anio: R.anio })) + cifra(fmt(R.fortuna_bill, 1), T('riqueza.bill_usd'), T('riqueza.c_fortuna'))
+      + cifra(fmt(R.fortuna_pct_masa, 0), '%', T('riqueza.c_pct_masa')) + cifra(fmt(R.wid_riq1, 0), '%', T('riqueza.c_wid', { anio: R.wid_anio })) + '</div>';
+    h += '<p class="fuente">' + T('riqueza.wid_texto', { anio: R.wid_anio, r1: fmt(R.wid_riq1, 1), r10: fmt(R.wid_riq10, 1), r50: fmt(R.wid_riq50, 1), i10: fmt(R.wid_ing10, 0), i50: fmt(R.wid_ing50, 1) }) + '</p>';
+    h += '<p class="fuente">' + esc(T('riqueza.personas', { anio: R.anio })) + '</p><ol class="ranking">';
+    var P = RQ.top10_personas, mx = P.length ? P[0].fortuna_mmusd : 1;
+    P.forEach(function (x, k) { h += '<li><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(x.nombre) + ' <span class="muted">(' + esc(x.fuente_riqueza) + ')</span></span><span class="val">' + fmt(x.fortuna_mmusd, 0) + '</span><span class="barra-r"><span style="width:' + (x.fortuna_mmusd / mx * 100).toFixed(1) + '%;background:#f2d98a"></span></span></li>'; });
+    h += '</ol><p class="fuente">' + esc(T('panel.mil_millones_usd')) + '</p>';
+    var B = Object.keys(RQ.billonarios).map(function (k) { return [k, RQ.billonarios[k][0]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    h += '<p class="fuente">' + esc(T('riqueza.por_pais', { anio: R.anio })) + '</p><ol class="ranking">';
+    B.slice(0, 8).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + '</span><span class="val">' + fmt(x[1], 0) + '</span><span class="barra-r"><span style="width:' + (x[1] / B[0][1] * 100).toFixed(1) + '%;background:#b8933a"></span></span></li>'; });
+    h += '</ol>';
+    h += '<p class="fuente">' + T('riqueza.monopolios', { ing: fmt(R.fortune50_ingresos / 1e3, 1), gan: fmt(R.fortune50_ganancia, 0), emp: fmt(R.fortune50_empleados / 1e6, 1), usa: R.fortune50_usa, chn: R.fortune50_chn, est: R.fortune50_estatales }) + '</p><ol class="ranking">';
+    var Lm = RQ.monopolios.lista.slice(0, 10), mm = Lm.length ? Lm[0].ingresos_mmusd : 1;
+    Lm.forEach(function (x, k) { h += '<li data-iso="' + x.pais + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(x.empresa) + ' <span class="muted">(' + esc(nom(x.pais)) + ')</span></span><span class="val">' + fmt(x.ingresos_mmusd, 0) + '</span><span class="barra-r"><span style="width:' + (x.ingresos_mmusd / mm * 100).toFixed(1) + '%;background:#9fb6d0"></span></span></li>'; });
+    h += '</ol>';
+    h += '<p class="fuente">' + T('riqueza.capitalizacion', { anio: RQ.monopolios.cap_anio, t: fmt(R.top10_bill, 1), t2000: fmt(R.top10_2000, 1), pct: fmt(R.top10_pct_masa, 0), cm: fmt(R.cap_mundial_bill, 0), acm: R.anio_cap_mundial, pcm: fmt(R.cap_mundial_pct_masa / 100, 1) }) + '</p>';
+    h += '<p class="fuente">' + T('riqueza.nota') + '</p>';
     return h;
   }
   function seccionVivienda() {
@@ -1102,6 +1171,7 @@
       if (m === 'mineria') h += '<div class="simbolo"><i class="min"></i><span>' + esc(T('panel.leyenda_mina')) + '</span></div>';
     });
     if (fl('granero')) h += '<div class="simbolo"><i class="gra"></i><span>' + esc(T('panel.leyenda_granero_nucleo')) + '</span></div>';
+    if (S.riqueza) h += '<div class="simbolo"><i class="bil"></i><span>' + esc(T('panel.leyenda_billonarios')) + '</span></div><div class="simbolo"><i class="mon"></i><span>' + esc(T('panel.leyenda_monopolio')) + '</span></div>';
     if (S.vivienda) h += '<div class="simbolo"><i class="ind-v"></i><span>' + esc(T('panel.leyenda_indigencia')) + '</span></div>';
     if (S.hambre) h += '<div class="simbolo"><i class="ham"></i><span>' + esc(T('panel.leyenda_hambre')) + '</span></div><div class="simbolo"><i class="hbr"></i><span>' + esc(T('panel.leyenda_hambruna')) + '</span></div>';
     if (S.guerra) h += '<div class="simbolo"><i class="gue-esp"></i><span>' + esc(T('panel.leyenda_guerra')) + '</span></div><div class="simbolo"><i class="ind"></i><span>' + esc(T('panel.leyenda_industria')) + '</span></div>';
@@ -1124,6 +1194,7 @@
     oro:         { vista: { lat: 12, lng: 25, altitude: 2.2 }, columnas: 'obreros', color: 'ninguno', flujos: ['oro'], criminal: true, guerra: false },
     guerra:      { vista: { lat: 30, lng: 30, altitude: 2.3 }, columnas: 'obreros', color: 'gasto', flujos: ['armas'], criminal: false, guerra: true },
     granero:     { vista: { lat: 15, lng: -40, altitude: 2.6 }, columnas: 'ninguno', color: 'kcal', flujos: ['granero'], criminal: false, guerra: false },
+    riqueza:     { vista: { lat: 35, lng: -30, altitude: 2.7 }, columnas: 'ninguno', color: 'riq1', flujos: ['ia'], criminal: false, guerra: false, riqueza: true },
     indigencia:  { vista: { lat: 15, lng: 40, altitude: 2.6 }, columnas: 'ninguno', color: 'pobreza830', flujos: [], criminal: false, guerra: false, vivienda: true },
     hambre:      { vista: { lat: 10, lng: 30, altitude: 2.5 }, columnas: 'ninguno', color: 'subalimentacion', flujos: ['granero'], criminal: false, guerra: true, hambre: true },
     antagonismo: { vista: { lat: 12, lng: 15, altitude: 2.7 }, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: true },
@@ -1138,7 +1209,7 @@
     if (n == null || n < 0 || n >= P.length) { g.hidden = true; S.paso = null; return; }
     S.paso = n;
     var p = P[n], c = CONF[p.clave];
-    S.columnas = c.columnas; S.color = c.color; S.flujos = c.flujos.slice(); S.criminal = c.criminal; S.guerra = c.guerra; S.antag = !!c.antag; S.hambre = !!c.hambre; S.vivienda = !!c.vivienda; if (S.vivienda || S.color === 'pobreza830') datosVivienda(); if (S.hambre || fl('granero') || S.color === 'kcal' || S.color === 'subalimentacion') datosGranero(); S.linea = null; S.sel = null;
+    S.columnas = c.columnas; S.color = c.color; S.flujos = c.flujos.slice(); S.criminal = c.criminal; S.guerra = c.guerra; S.antag = !!c.antag; S.hambre = !!c.hambre; S.vivienda = !!c.vivienda; S.riqueza = !!c.riqueza; if (S.riqueza || S.color === 'riq1') datosRiqueza(); if (S.vivienda || S.color === 'pobreza830') datosVivienda(); if (S.hambre || fl('granero') || S.color === 'kcal' || S.color === 'subalimentacion') datosGranero(); S.linea = null; S.sel = null;
     estimarEscalaHex();
     if (S.girar) { S.girar = false; G.controls().autoRotate = false; botones(); }
     G.pointOfView(c.vista, 1600);

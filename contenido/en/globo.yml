@@ -33,6 +33,9 @@ mandos:
   color_pobreza830: Poverty (% under 8.30 USD a day, World Bank)
   color_sobrecarga: Housing cost overburden (% spending over 40 % of income, OECD)
   color_sinhogar: Homeless people per 10,000 inhabitants (OECD)
+  color_riq1: Wealth of the richest 1 % (% of the country's wealth, WID)
+  color_riq50: Wealth of the poorest 50 % (% of the country's wealth, WID)
+  color_ing10: Income of the richest 10 % (% of the country's income, WID)
   color_huelgas: Working days lost to strikes per thousand workers (ILO)
   color_protestas: Protests per million inhabitants (ACLED)
   color_revueltas: Strong episodes of class revolt since 2018
@@ -51,6 +54,7 @@ mandos:
   antagonismo: Class antagonism
   hambre: Hunger
   vivienda: Destitution and housing
+  riqueza: Billionaires and monopolies
   recorrer: Tour
   girar: Rotate
   reproducir: Play
@@ -108,6 +112,8 @@ panel:
   leyenda_hambre: 'maroon circle: undernourished people in the country (FAO); size by number'
   leyenda_hambruna: 'pulsing circle: population in catastrophe (IPC Phase 5) in 2025: famine confirmed in parts of Gaza and Sudan'
   leyenda_indigencia: 'violet circle: people in extreme poverty (under 3 USD a day, 2021 PPP); size by number'
+  leyenda_billonarios: 'gold circle: billionaires in the country (Forbes, 2026); size by number'
+  leyenda_monopolio: 'blue square: headquarters of one of the world''s 50 largest corporations by revenue (Fortune Global 500, 2026)'
   minerales: main minerals (share of world production)
 criminal:
   titulo: Criminal branch (2024, low – high scenario)
@@ -223,6 +229,9 @@ recorrido:
   - clave: indigencia
     titulo: Destitution and housing
     texto: 'In 2024, some 820 million people lived on less than 3 dollars a day, and almost half of humanity, some 3.8 billion, on less than 8.30. The violet circles mark extreme poverty: Nigeria, the DRC, Pakistan, Ethiopia, India, Mozambique, Uganda, Kenya. Housing is lacking in the centres too: the US has some 746,000 homeless people, Germany some 532,000; in the OECD countries with data, housing has become more expensive relative to income since 2000.'
+  - clave: riqueza
+    titulo: Billionaires and monopolies
+    texto: 'In 2026, 3,428 billionaires owned 20.1 trillion dollars, compared with 470 and less than one trillion in 2000. It is fictitious capital: a title to future surplus value. Measured in labour time, it equals more than half of all the surplus labour humanity produces in a year. The richest 1 % of the world holds 42 % of the wealth; the poorest 50 %, less than 1 %. The gold circles mark where billionaires live; the squares, the headquarters of the 50 largest corporations; the arcs, the profit that AI corporations appropriate across the world.'
   - clave: antagonismo
     titulo: Class antagonism
     texto: 'The reproduction of capital is also the reproduction of the class relation and of its antagonism. The circles mark the epicentres of the strongest revolts and general strikes since 2018; the red ones had an explicit class content. Struggles over labour are concentrated in Europe, Argentina, India and Nigeria; revolts over the prices of subsistence, in economies with a high rate of surplus value, such as Sudan, Iran, Kazakhstan, Sri Lanka or Kenya. The arcs follow the value these economies cede or receive.'
@@ -341,3 +350,23 @@ vivienda:
   precio_fila: house prices relative to income, 2000–{anio}
   comprar: 'How many people cannot buy a home? There is no world figure. The approximations: house prices have grown faster than income in most OECD countries since 2000; in Chile and Colombia more than six in ten people in the poorest 20 % spend over 40 % of their income on mortgage or rent, and in the US almost half.'
   nota: 'World Bank, Poverty and Inequality Platform (lines of 3.00, 4.20 and 8.30 USD a day, 2021 PPP; the latest figure for each country may be from different years); OECD, Affordable Housing Database (HC3.1 homelessness, HC1.2 housing cost overburden; national definitions of homelessness differ greatly and the figures are not comparable with each other) and analytical house price indicators.'
+riqueza:
+  titulo: Billionaires, monopolies and the concentration of wealth
+  parrafo: 'In {anio}, {n} billionaires owned {f} trillion dollars; in 2000 there were {n2000}, with {f2000} trillion. That fortune is mostly fictitious capital: shares and other titles that confer a right to appropriate future surplus value. Divided by the average value of an hour of labour in the world ({mu} dollars in {amu}), it equals {horas} billion hours: {pct} % of all the surplus labour humanity produces in a year. It is not surplus labour produced, but a claim on what is to come.'
+  billonarios: billionaires
+  de_las_50: of the 50 largest corporations
+  bill_usd: USD trillion
+  c_billonarios: billionaires, {anio}
+  c_fortuna: billionaire wealth
+  c_pct_masa: of the annual mass of surplus labour, in hours
+  c_wid: of world wealth held by the richest 1 % ({anio})
+  wid_texto: 'Concentration (WID, {anio}): the richest 1 % of the world''s adults hold {r1} % of net wealth, the richest 10 % {r10} %, and the poorest 50 % {r50} %. In income, the richest 10 % receive {i10} % and the poorest 50 % {i50} %.'
+  personas: The ten largest fortunes, {anio} (USD billion)
+  por_pais: Billionaires by country, {anio}
+  monopolios: 'The world''s 50 largest corporations sold {ing} trillion dollars in their latest fiscal year, earned {gan} billion in profit and employ {emp} million people; {usa} are headquartered in the US and {chn} in China; {est} of the 50 are state-owned. The ten largest by revenue (USD billion):'
+  capitalizacion: 'The ten largest corporations by stock-market value were worth {t} trillion dollars in {anio}, compared with {t2000} trillion in 2000: the equivalent of {pct} % of the annual mass of surplus labour. All the listed companies in the world were worth {cm} trillion in {acm}: some {pcm} years of humanity''s surplus labour.'
+  fila_riq: 'wealth of the richest 1 % ({anio})'
+  base50: poorest 50 %
+  billonarios_fila: billionaires (Forbes, 2026)
+  fortune_fila: corporations among the 50 largest (revenue)
+  nota: 'World Inequality Database (CC BY 4.0; personal net wealth and pre-tax income, adults, equal split within couples); Forbes, The World''s Billionaires, and Fortune Global 500, via Wikipedia; World Bank (market capitalisation of listed companies); average value of an hour of labour and mass of surplus labour: the map''s central estimate.'

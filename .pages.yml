@@ -751,6 +751,18 @@ content:
           - name: vivienda
             label: "vivienda"
             type: string
+          - name: color_riq1
+            label: "color riq1"
+            type: string
+          - name: color_riq50
+            label: "color riq50"
+            type: string
+          - name: color_ing10
+            label: "color ing10"
+            type: string
+          - name: riqueza
+            label: "riqueza"
+            type: string
       - name: panel
         label: "Panel lateral"
         type: object
@@ -913,6 +925,12 @@ content:
             type: text
           - name: leyenda_indigencia
             label: "leyenda indigencia"
+            type: text
+          - name: leyenda_billonarios
+            label: "leyenda billonarios"
+            type: text
+          - name: leyenda_monopolio
+            label: "leyenda monopolio"
             type: text
       - name: criminal
         label: "Rama criminal"
@@ -1410,6 +1428,67 @@ content:
           - name: comprar
             label: "comprar"
             type: text
+          - name: nota
+            label: "nota"
+            type: text
+      - name: riqueza
+        label: "Billonarios y monopolios"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: billonarios
+            label: "billonarios"
+            type: string
+          - name: de_las_50
+            label: "de las 50"
+            type: string
+          - name: bill_usd
+            label: "bill usd"
+            type: string
+          - name: c_billonarios
+            label: "c billonarios"
+            type: string
+          - name: c_fortuna
+            label: "c fortuna"
+            type: string
+          - name: c_pct_masa
+            label: "c pct masa"
+            type: string
+          - name: c_wid
+            label: "c wid"
+            type: string
+          - name: wid_texto
+            label: "wid texto"
+            type: text
+          - name: personas
+            label: "personas"
+            type: string
+          - name: por_pais
+            label: "por pais"
+            type: string
+          - name: monopolios
+            label: "monopolios"
+            type: text
+          - name: capitalizacion
+            label: "capitalizacion"
+            type: text
+          - name: fila_riq
+            label: "fila riq"
+            type: string
+          - name: base50
+            label: "base50"
+            type: string
+          - name: billonarios_fila
+            label: "billonarios fila"
+            type: string
+          - name: fortune_fila
+            label: "fortune fila"
+            type: string
           - name: nota
             label: "nota"
             type: text
