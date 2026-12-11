@@ -6,7 +6,7 @@
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
 <meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=7b5ba732612111826">
+<link rel="stylesheet" href="style.css?v=0f5bd192612111935">
 <script src="vendor/d3.min.js"></script>
 </head>
 <body>
@@ -50,6 +50,7 @@
 <li><a href="#narco">Narco-capital y rama criminal</a></li>
 <li><a href="#guerra">Guerra y armas</a></li>
 <li><a href="#antagonismo">Antagonismo de clase</a></li>
+<li><a href="#granero">Granero planetario y hambre</a></li>
 <li><a href="#ia">Corporaciones de la IA</a></li>
 <li><a href="#transformacion">Valores y precios</a></li>
 <li><a href="#supuestos">Qué cuenta como plusvalor</a></li>
@@ -1160,6 +1161,29 @@
 </details>
 <p>En el globo, la capa «Antagonismo de clase» sitúa cada episodio en su epicentro, distingue los de contenido de clase y permite colorear los países por los días no trabajados por huelga (OIT) o por las protestas por millón de habitantes (ACLED). Así se ven juntos los flujos del valor, la mina planetaria, la guerra y la lucha de clases.</p>
 </section>
+<section id="granero" class="seccion" hidden>
+<h2 id="el-granero-planetario-y-el-hambre-en-la-abundancia">El granero planetario y el hambre en la abundancia</h2>
+<p class="llano">La mina planetaria tiene su contraparte en el granero planetario: los campos de China, EE.UU., India, Brasil, Indonesia, Rusia y Argentina, de donde sale la mayor parte de lo que come la humanidad, y las cadenas del mercado mundial por las que circula. En <span class="gr-anio">—</span>, la producción mundial de alimentos vegetales sumó unos <span class="gr-prod">—</span> mil billones de kilocalorías: <span class="gr-kcal">—</span> kilocalorías por persona y día, <span class="gr-veces">—</span> veces la necesidad media de energía de un ser humano (<span class="gr-ader">—</span> kilocalorías). Esa producción alcanzaría para unos <span class="gr-alimentables">—</span> mil millones de personas, y en el mundo vivían <span class="gr-pob">—</span> mil millones. Lo que llega a las personas como alimento es menos, <span class="gr-sum">—</span> kilocalorías por persona y día, porque una parte de los cereales y de la soya se convierte en pienso, en biocombustibles y en mercancías industriales: de cada cien toneladas de cereales, <span class="gr-alim">—</span> se comen, <span class="gr-pienso">—</span> van a piensos y <span class="gr-otros">—</span> a otros usos. El primer gráfico compara lo que se produce, lo que se suministra como alimento y lo que se necesita.</p>
+<div class="cifras"><div class="cifra"><div class="valor" id="gr-kcal-c">—</div><div class="etiqueta">kilocalorías vegetales producidas por persona y día</div><div class="nota">FAO, balances alimentarios</div></div><div class="cifra"><div class="valor" id="gr-veces-c">—</div><div class="etiqueta">veces la necesidad media de energía</div><div class="nota">FAO</div></div><div class="cifra"><div class="valor" id="gr-sub-c">—</div><div class="etiqueta">millones de personas subalimentadas</div><div class="nota">FAO</div></div></div>
+
+<div class="legend" id="l-granero"></div>
+<figure class="placa"><div class="chart" id="c-granero"></div></figure>
+
+<p class="fuente">Fuentes: FAO, balances alimentarios 2010–2024 (FAOSTAT, descargados el 11 de diciembre de 2026); necesidades media y mínima de energía de la FAO (indicadores de <em>El estado de la seguridad alimentaria y la nutrición en el mundo</em>). Cálculo propio de las calorías producidas.</p>
+<p class="llano">En medio de esa abundancia, el hambre. En <span class="gr-anio-sub">—</span>, <span class="gr-sub">—</span> millones de personas padecían subalimentación crónica: no consumían de manera habitual la energía mínima para una vida sana. <span class="gr-grave">—</span> millones vivían en inseguridad alimentaria grave (se habían quedado sin alimentos y, en los casos extremos, pasaron días sin comer) y <span class="gr-modgrave">—</span> mil millones en inseguridad moderada o grave. En 2025, <span class="gr-fase3">—</span> millones de personas de 47 países y territorios estaban en hambre aguda (fase 3 o más de la Clasificación Integrada de la Seguridad Alimentaria en Fases, CIF/IPC) y <span class="gr-fase5">—</span> millones en catástrofe (fase 5): hambruna confirmada en partes de la Franja de Gaza y de Sudán, y poblaciones en catástrofe en Sudán del Sur, Yemen, Haití y Malí. El hambre no se concentra donde falta la comida, sino donde la guerra, el despojo y la falta de dinero impiden comprarla: tampoco los países más ricos escapan. En EE.UU., el 10,7 % de la población, unos 37 millones de personas, vive en inseguridad alimentaria moderada o grave.</p>
+<div class="legend" id="l-hambre"></div>
+<figure class="placa"><div class="chart" id="c-hambre"></div></figure>
+
+<p class="fuente">Fuentes: FAO, indicadores de seguridad alimentaria (prevalencia y número de personas subalimentadas; escala de experiencia de inseguridad alimentaria, FIES), 2010–2024; FAO, PMA y Red Mundial contra las Crisis Alimentarias, <em>Global Report on Food Crises 2026</em>. Cálculo propio.</p>
+<details class="como">
+<summary>¿Cómo se calcula?</summary>
+<p><strong>Calorías producidas.</strong> Se suma la producción de cada producto vegetal primario de los balances alimentarios de la FAO (cereales, raíces y tubérculos, legumbres, oleaginosas, frutas, hortalizas, azúcar, aceite de palma, estimulantes y especias) y se convierte a kilocalorías con las kilocalorías por kilo del mismo producto en el suministro alimentario mundial. Para no contar dos veces, quedan fuera la caña y la remolacha (entra el azúcar en bruto), los aceites salvo el de palma (entran las semillas), los edulcorantes que se hacen con maíz y las bebidas alcohólicas. La cifra incluye lo que se destina a piensos, biocombustibles y otros usos, y lo que se pierde: es la producción, no el consumo. Los alimentos de origen animal no se suman, porque en buena parte se producen con esos mismos piensos.</p>
+<p><strong>Personas que podrían alimentarse.</strong> Calorías producidas ÷ necesidad media de energía de la FAO (unas 2.400 kilocalorías por persona y día, según la edad, el sexo y la actividad de cada población). Es una medida de la abundancia material, no un plan de reparto: la producción real tiene composición, lugares y estaciones.</p>
+<p><strong>Cadenas del alimento.</strong> En el globo, los arcos siguen las importaciones declaradas de nueve alimentos básicos (soya, maíz, trigo, arroz, aceite de palma, cebada, azúcar, sorgo y yuca) en la matriz comercial detallada de FAOSTAT, convertidas a kilocalorías con tablas de composición (aproximación).</p>
+<p><strong>Hambre.</strong> La subalimentación es una estimación de la FAO a partir del suministro de energía, su distribución y las necesidades mínimas; la inseguridad alimentaria (FIES) se mide con encuestas a la población adulta. Donde la FAO no publica cifras (países pequeños, o en guerra como Sudán y Yemen), no hay círculo en el globo. La hambruna y la catástrofe vienen del sistema CIF/IPC, a través del <em>Global Report on Food Crises 2026</em>.</p>
+<p><strong>Pendiente.</strong> Las muertes por desnutrición y las muertes de menores de cinco años asociadas a la desnutrición (IHME, Global Burden of Disease 2023) no pueden redistribuirse desde terceros y deben bajarse de la fuente. También quedan para más adelante la indigencia y la falta de vivienda.</p>
+</details>
+</section>
 <section id="ia" class="seccion" hidden>
 <h2 id="las-corporaciones-de-la-inteligencia-artificial">Las corporaciones de la inteligencia artificial</h2>
 <p>Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD, según sus estados financieros ante la SEC. En <span id="ia-fin">—</span> se apropiaron del <span id="ia-pct-corp">—</span> de las ganancias corporativas de EE.UU. y de alrededor del <span id="ia-pct-mundo">—</span> de la masa mundial de ganancia bruta; su inversión equivale al <span id="ia-pct-inv">—</span> de la inversión privada no residencial de EE.UU.</p>
@@ -1357,10 +1381,10 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=7b5ba732612111826"></script>
-<script src="explorador.js?v=7b5ba732612111826" defer></script>
+<script src="app.js?v=0f5bd192612111935"></script>
+<script src="explorador.js?v=0f5bd192612111935" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=7b5ba732612111826" defer></script>
-<script src="mapa-cognitivo.js?v=7b5ba732612111826" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=0f5bd192612111935" defer></script>
+<script src="mapa-cognitivo.js?v=0f5bd192612111935" data-modo="fondo" defer></script>
 </body>
 </html>
