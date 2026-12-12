@@ -6,7 +6,7 @@
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
 <meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=a61218f2612120729">
+<link rel="stylesheet" href="style.css?v=ef997b52612122013">
 <script src="vendor/d3.min.js"></script>
 </head>
 <body>
@@ -53,6 +53,7 @@
 <li><a href="#granero">Granero planetario y hambre</a></li>
 <li><a href="#riqueza">Billonarios y monopolios</a></li>
 <li><a href="#salud-mental">Salud mental y suicidio</a></li>
+<li><a href="#mujeres">Explotación de las mujeres</a></li>
 <li><a href="#ia">Corporaciones de la IA</a></li>
 <li><a href="#transformacion">Valores y precios</a></li>
 <li><a href="#supuestos">Qué cuenta como plusvalor</a></li>
@@ -1228,6 +1229,28 @@
 <p><strong>Lo que falta.</strong> La depresión y la ansiedad (prevalencia por país, IHME, <em>Global Burden of Disease 2023</em>) se añadirán cuando estén los datos.</p>
 </details>
 </section>
+<section id="mujeres" class="seccion" hidden>
+<h2 id="explotacion-de-las-mujeres">Explotación de las mujeres</h2>
+<p class="llano">El capital necesita que la fuerza de trabajo se reproduzca cada día y de generación en generación, y esa reproducción la hacen sobre todo mujeres, en gran parte sin pago. En los <span class="mj-n">—</span> países con encuesta de uso del tiempo, la mediana es de <span class="mj-hm">—</span> horas diarias de trabajo doméstico y de cuidados no pagado para las mujeres y <span class="mj-hh">—</span> para los hombres. Según la OIT, en el mundo son unos 16.400 millones de horas al día, el 76 % a cargo de mujeres: unos <span class="mj-oit">—</span> mil millones de horas al año para ellas, <span class="mj-veces">—</span> veces la masa mundial de plustrabajo asalariado productivo que mide este mapa. El gráfico muestra las horas diarias de mujeres y hombres en las dieciséis economías con más mujeres entre las que tienen encuesta.</p>
+<div class="cifras"><div class="cifra"><div class="valor" id="mj-cuidados-c">—</div><div class="etiqueta">mil millones de horas diarias de cuidados no pagados, tres cuartos a cargo de mujeres</div><div class="nota">OIT</div></div><div class="cifra"><div class="valor" id="mj-sexual-c">—</div><div class="etiqueta">millones de mujeres y niñas en explotación sexual forzada (2021)</div><div class="nota">OIT</div></div><div class="cifra"><div class="valor" id="mj-fem-c">—</div><div class="etiqueta">mil mujeres y niñas asesinadas por su pareja o un familiar en 2025</div><div class="nota">UNODC y ONU Mujeres</div></div></div>
+
+<div class="legend" id="l-mujeres"></div>
+<figure class="placa"><div class="chart" id="c-mujeres"></div></figure>
+
+<p class="fuente">Fuentes: Naciones Unidas, base de los indicadores de los ODS, indicador 5.4.1 (proporción del día dedicada al trabajo doméstico y de cuidados no remunerado, población de 15 años o más; último año disponible de cada país); OIT (2018), <em>Care work and care jobs for the future of decent work</em>.</p>
+<p class="llano">No hay una sola manera de entender la relación entre patriarcado y capitalismo, y las cifras se leen distinto según la perspectiva. Para <strong>Roswitha Scholz</strong>, la forma valor se constituye disociando de sí lo que no puede representarse como valor (la reproducción, el cuidado, la sensualidad) y atribuyéndolo a las mujeres: medir esas horas con la vara del tiempo de trabajo ya las somete a la lógica que las disocia, y su magnitud muestra lo que el valor necesita y a la vez niega. Para <strong>Silvia Federici</strong>, la acumulación originaria fue también una guerra contra las mujeres, y el salario del obrero manda sobre el trabajo no pagado del hogar: esas horas son trabajo que el capital se apropia gratis. Para <strong>Leopoldina Fortunati</strong>, el trabajo doméstico produce valor al producir la mercancía fuerza de trabajo, aunque aparezca como no-valor, y la prostitución pertenece al mismo proceso de reproducción. Las tres lecturas no coinciden: Scholz critica que se extienda la categoría de valor a lo que el valor disocia.</p>
+<p class="llano">La sexualidad está constituida socialmente por las relaciones de producción capitalistas y será mercancía mientras exista este modo de producción. La explotación sexual forzada y la trata son parte del capital criminal: según la OIT, en 2021 había 6,3 millones de personas en explotación sexual comercial forzada, 4,9 millones de ellas mujeres y niñas, que dejan unos 173 mil millones de dólares de ganancias al año, casi tres cuartos de las del trabajo forzado. La industria sexual y la pornografía son ramas capitalistas que producen y se apropian de plusvalor: OnlyFans procesó <span class="mj-of-f">—</span> mil millones de dólares de pagos en 2025 y retuvo <span class="mj-of-i">—</span> mil millones con <span class="mj-of-e">—</span> empleados. El trabajo sexual se distingue de la trata, sin perder de vista que también está mediado por la explotación general; el régimen legal de cada país decide cuánto se criminaliza a quienes venden, no si la sexualidad deja de ser mercancía.</p>
+<p class="llano">En 2025 fueron asesinadas unas 78.000 mujeres y niñas, 47.000 de ellas por su pareja o un familiar: cinco por hora. En el globo, la capa «Explotación de las mujeres» marca las doce tasas más altas de homicidio de mujeres, y los colores muestran las horas de cuidados no pagados, su desigualdad entre mujeres y hombres, las víctimas de trata detectadas, el homicidio de mujeres, la violencia de pareja y el régimen legal de la prostitución.</p>
+<p class="fuente">Fuentes: OIT, Walk Free y OIM (2022), <em>Global Estimates of Modern Slavery</em>; OIT (2024), <em>Profits and Poverty</em>; cuentas anuales de Fenix International (dueña de OnlyFans) según la prensa; UNODC y ONU Mujeres (2026), <em>Femicides in 2025</em>; Scholz (2019); Federici (2010); Fortunati (2019).</p>
+<details class="como">
+<summary>¿Cómo se calcula?</summary>
+<p><strong>Cuidados no pagados.</strong> Proporción del día que las personas de 15 años o más dedican al trabajo doméstico y de cuidados no remunerado (indicador 5.4.1 de los ODS, encuestas de uso del tiempo), multiplicada por 24 horas. Se usa el último año disponible de cada país, que va de 2006 a 2026: las encuestas son escasas y de fechas distintas. Las horas anuales de las mujeres de esos países son horas diarias × mujeres de 15 años o más (Banco Mundial) × 365. La cifra mundial es la de la OIT (2018): 16.400 millones de horas diarias en 64 países con dos tercios de la población en edad de trabajar, el 76,2 % a cargo de mujeres. La masa de plustrabajo es la de la estimación central del mapa para el último año. La comparación sólo pone magnitudes lado a lado.</p>
+<p><strong>Trata.</strong> Víctimas detectadas por las autoridades (UNODC, indicador 16.2.2), no víctimas totales. Las partes de mujeres y de explotación sexual se calculan con los países y años que desglosan esos datos (2018–2022).</p>
+<p><strong>Homicidio de mujeres y violencia de pareja.</strong> Tasa de víctimas mujeres de homicidio intencional por 100.000 mujeres (UNODC, 16.1.1) y proporción de mujeres de 15 a 49 años que sufrieron violencia física o sexual de su pareja en los últimos doce meses (OMS, 5.2.1, estimaciones de 2023). El feminicidio mundial es la estimación de UNODC y ONU Mujeres.</p>
+<p><strong>Prostitución.</strong> El régimen legal de cada país se lee del mapa «Prostitution laws of the world» de Wikimedia Commons (revisión del 29 de septiembre de 2025), con correcciones anotadas: Tailandia como prohibición, Australia como «varía según la región». Es una clasificación gruesa y puede tener errores; no hay una base oficial comparable.</p>
+<p><strong>Plataformas.</strong> Cifras de las cuentas anuales de Fenix International en el registro mercantil británico, según la prensa (años fiscales al 30 de noviembre). Aylo, dueña de Pornhub, no publica cuentas.</p>
+</details>
+</section>
 <section id="ia" class="seccion" hidden>
 <h2 id="las-corporaciones-de-la-inteligencia-artificial">Las corporaciones de la inteligencia artificial</h2>
 <p>Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD, según sus estados financieros ante la SEC. En <span id="ia-fin">—</span> se apropiaron del <span id="ia-pct-corp">—</span> de las ganancias corporativas de EE.UU. y de alrededor del <span id="ia-pct-mundo">—</span> de la masa mundial de ganancia bruta; su inversión equivale al <span id="ia-pct-inv">—</span> de la inversión privada no residencial de EE.UU.</p>
@@ -1425,10 +1448,10 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=a61218f2612120729"></script>
-<script src="explorador.js?v=a61218f2612120729" defer></script>
+<script src="app.js?v=ef997b52612122013"></script>
+<script src="explorador.js?v=ef997b52612122013" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=a61218f2612120729" defer></script>
-<script src="mapa-cognitivo.js?v=a61218f2612120729" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=ef997b52612122013" defer></script>
+<script src="mapa-cognitivo.js?v=ef997b52612122013" data-modo="fondo" defer></script>
 </body>
 </html>
