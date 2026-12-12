@@ -173,6 +173,12 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Mental health and suicide (home page §10i and Globe tab)**
+
+- World Health Organization (2024). *Global Health Estimates 2021: Deaths by Cause, Age, Sex, by Country and by Region, 2000–2021*. Geneva: WHO. Suicide rates (SH.STA.SUIC.P5, SH.STA.SUIC.MA.P5, SH.STA.SUIC.FE.P5) via the World Bank's World Development Indicators API.
+- ILO (2026). *ILOSTAT*: employment by sex and actual weekly hours worked (EMP_TEMP_SEX_HOW_NB_A). Geneva: International Labour Organization. https://ilostat.ilo.org/
+- Pega, F., Náfrádi, B., Momen, N. C. et al. (2021). Global, regional, and national burdens of ischemic heart disease and stroke attributable to exposure to long working hours for 194 countries, 2000–2016: A systematic analysis from the WHO/ILO Joint Estimates of the Work-related Burden of Disease and Injury. *Environment International*, 154, 106595. https://doi.org/10.1016/j.envint.2021.106595
+
 **Billionaires, monopolies and the concentration of wealth (home page §10h and Globe tab)**
 
 - Forbes (2000–2026). *The World's Billionaires*, via Wikipedia, "The World's Billionaires" and "List of countries by number of billionaires" (accessed on 11 December 2026).

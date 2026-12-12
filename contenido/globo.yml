@@ -36,6 +36,10 @@ mandos:
   color_riq1: Riqueza del 1 % más rico (% de la riqueza del país, WID)
   color_riq50: Riqueza del 50 % más pobre (% de la riqueza del país, WID)
   color_ing10: Ingreso del 10 % más rico (% del ingreso del país, WID)
+  color_suicidio: 'Suicidio (muertes por 100.000 habitantes, OMS)'
+  color_suicidio_h: 'Suicidio de hombres (por 100.000, OMS)'
+  color_suicidio_m: 'Suicidio de mujeres (por 100.000, OMS)'
+  color_jornadas49: 'Jornadas largas (% de ocupados que trabaja 49 horas o más por semana, OIT)'
   color_huelgas: Días no trabajados por huelga por mil trabajadores (OIT)
   color_protestas: Protestas por millón de habitantes (ACLED)
   color_revueltas: Episodios fuertes de revuelta de clase desde 2018
@@ -55,6 +59,7 @@ mandos:
   hambre: Hambre
   vivienda: Indigencia y vivienda
   riqueza: Billonarios y monopolios
+  salud: 'Salud mental y suicidio'
   recorrer: Recorrer
   girar: Girar
   reproducir: Reproducir
@@ -112,6 +117,7 @@ panel:
   leyenda_hambre: 'círculo granate: personas subalimentadas en el país (FAO); tamaño según el número'
   leyenda_hambruna: 'círculo pulsante: población en catástrofe (fase 5 de la CIF/IPC) en 2025: hambruna confirmada en partes de Gaza y Sudán'
   leyenda_indigencia: 'círculo violeta: personas en pobreza extrema (menos de 3 USD diarios, PPA de 2021); tamaño según el número'
+  leyenda_suicidio: 'anillo azul: las doce tasas de suicidio más altas (último dato de la OMS); tamaño según la tasa'
   leyenda_billonarios: 'círculo dorado: billonarios en el país (Forbes, 2026); tamaño según el número'
   leyenda_monopolio: 'cuadrado azul: sede de alguna de las 50 mayores corporaciones del mundo por ingresos (Fortune Global 500, 2026)'
   minerales: principales minerales (parte de la producción mundial)
@@ -232,6 +238,9 @@ recorrido:
   - clave: riqueza
     titulo: Billonarios y monopolios
     texto: 'En 2026, 3.428 billonarios poseían 20,1 billones de dólares, frente a 470 y menos de un billón en 2000. Es capital ficticio: un título sobre plusvalor futuro. Medido en tiempo de trabajo, equivale a más de la mitad de todo el plustrabajo que la humanidad produce en un año. El 1 % más rico del mundo tiene el 42 % de la riqueza; el 50 % más pobre, menos del 1 %. Los círculos dorados marcan dónde viven los billonarios; los cuadrados, las sedes de las 50 mayores corporaciones; los arcos, la ganancia que las corporaciones de la IA se apropian en todo el mundo.'
+  - clave: salud
+    titulo: 'Salud mental y suicidio'
+    texto: 'En 2021 se suicidaron unas 723.000 personas en el mundo: 9,1 por cada 100.000 habitantes, y los hombres el doble que las mujeres. La llamada enfermedad mental tiene una constitución social: la explotación no explica todo el fenómeno, pero sin ella no se entiende nada. El mapa no muestra «más explotación, más suicidio» país por país. Las tasas más altas están en el sur de África, en Corea del Sur, en Guyana, Surinam y Uruguay y en las sociedades postsoviéticas de la restauración capitalista. Las jornadas de 55 horas o más causaron unas 745.000 muertes en 2016.'
   - clave: antagonismo
     titulo: El antagonismo de clase
     texto: 'La reproducción del capital es también reproducción de la relación de clase y de su antagonismo. Los círculos marcan los epicentros de las revueltas y huelgas generales más fuertes desde 2018; los rojos tuvieron un contenido de clase explícito. Las luchas en el trabajo se concentran en Europa, Argentina, India y Nigeria; las revueltas por los precios de la subsistencia, en economías de tasa de plusvalor alta, como Sudán, Irán, Kazajistán, Sri Lanka o Kenia. Los arcos siguen al valor que esas economías ceden o reciben.'
@@ -350,6 +359,23 @@ vivienda:
   precio_fila: precio de la vivienda frente al ingreso, 2000–{anio}
   comprar: '¿Cuánta gente no puede comprar una vivienda? No hay una cifra mundial. Las aproximaciones: el precio de la vivienda creció más que el ingreso en la mayoría de los países de la OCDE desde 2000; en Chile y Colombia más de seis de cada diez personas del 20 % más pobre gastan más del 40 % de su ingreso en hipoteca o alquiler, y en EE.UU., casi la mitad.'
   nota: 'Banco Mundial, Plataforma de Pobreza y Desigualdad (líneas de 3,00, 4,20 y 8,30 USD diarios, PPA de 2021; el último dato de cada país puede ser de años distintos); OCDE, base de vivienda asequible (HC3.1 personas sin hogar, HC1.2 sobrecarga del costo de la vivienda; las definiciones nacionales de «sin hogar» difieren mucho y las cifras no son comparables entre sí) e indicadores analíticos de precios de la vivienda.'
+salud:
+  titulo: 'Salud mental y suicidio'
+  parrafo: 'Hay una constitución social de la llamada enfermedad mental. La explotación no explica todo el fenómeno, pero sin ella no se entiende nada: el trabajo y el desempleo, la deuda, la competencia, el aislamiento y la inseguridad de la subsistencia son formas en que la relación de capital atraviesa la vida psíquica. El mapa muestra dónde se manifiesta el sufrimiento en su forma más extrema; no mide cuánto de él produce el capital en cada país.'
+  mil: 'mil'
+  c_muertes: 'muertes por suicidio, {anio}'
+  c_tasa: 'por 100.000 habitantes (en 2000: {t2000})'
+  c_razon: 'tasa de los hombres frente a la de las mujeres'
+  c_largas: 'muertes por jornadas de 55 h o más, 2016 (OMS y OIT)'
+  mayores: 'Tasas de suicidio más altas (por 100.000; entre paréntesis, hombres / mujeres; último dato)'
+  por_100mil: 'suicidios por 100.000 habitantes'
+  suicidio_fila: 'suicidio por 100.000'
+  hombres: 'hombres'
+  mujeres: 'mujeres'
+  jornadas_fila: 'trabaja 49 h o más por semana ({anio})'
+  cruce: 'El cruce no da lo que se esperaría. En {anio}, entre {n} países, la tasa de suicidio es más baja donde la tasa de plusvalor estimada es más alta: mediana de {b} por 100.000 en el tercio de países con la <i>e</i> más baja, {m} en el tercio medio y {a} en el más alto (ρ de Spearman = {rho}). Lo mismo con las jornadas largas: {jb} en el tercio con menos jornadas de 49 horas o más, {ja} en el tercio con más (ρ = {rhoj}). La explotación no se traduce en suicidio país por país. Su huella aparece en procesos históricos: el derrumbe postsoviético y la restauración capitalista (Lituania, Rusia, Ucrania), la modernización comprimida de Corea del Sur, los suicidios de campesinos endeudados en la India. Parte de la diferencia es de registro: donde no hay estadísticas vitales completas la OMS estima las tasas con modelos, y donde el suicidio es delito o tabú se declara menos.'
+  jornadas: 'Jornadas largas: en los {n} países con datos de la OIT (último año disponible), unos {mill} millones de ocupados trabajan 49 horas o más por semana; las proporciones más altas están en Asia del Sur, el norte de África y Oriente Medio. Según la OMS y la OIT, en 2016 unos {exp} millones de personas trabajaban 55 horas o más, y esas jornadas causaron unas {m} mil muertes por ictus y cardiopatía isquémica.'
+  nota: 'OMS, Global Health Estimates 2021, vía Banco Mundial (SH.STA.SUIC.P5 y series por sexo; tasa bruta por 100.000); OIT, ILOSTAT (ocupados por horas efectivamente trabajadas, EMP_TEMP_SEX_HOW_NB_A); Pega et al. (2021), estimaciones conjuntas OMS/OIT, <i>Environment International</i> 154: 106595; tasa de plusvalor: estimación central del mapa. La depresión y la ansiedad (IHME) se añadirán cuando estén los datos.'
 riqueza:
   titulo: Billonarios, monopolios y concentración de la riqueza
   parrafo: 'En {anio}, {n} billonarios poseían {f} billones de dólares; en 2000 eran {n2000} y tenían {f2000} billones. Esa fortuna es sobre todo capital ficticio: acciones y otros títulos que dan derecho a apropiarse de plusvalor futuro. Dividida entre el valor medio de una hora de trabajo en el mundo ({mu} dólares en {amu}), equivale a {horas} mil millones de horas: el {pct} % de todo el plustrabajo que la humanidad produce en un año. No es plustrabajo producido, sino un derecho sobre el que vendrá.'

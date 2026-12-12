@@ -155,6 +155,7 @@ window.TRAD_EN = {
   'Personas subalimentadas y en inseguridad alimentaria grave, millones': 'Undernourished people and people in severe food insecurity, millions',
   'Fortuna de los billonarios (billones de USD)': 'Billionaire wealth (USD trillion)', 'Valor en bolsa de las diez mayores corporaciones (billones de USD)': 'Stock-market value of the ten largest corporations (USD trillion)',
   'Fortuna de los billonarios, % de la masa anual de plustrabajo': 'Billionaire wealth, % of the annual mass of surplus labour',
+  'Hombres': 'Men', 'Mujeres': 'Women', 'Tasa mundial de suicidio por 100.000 habitantes, total, hombres y mujeres, 2000–2021': 'World suicide rate per 100,000 inhabitants, total, men and women, 2000–2021',
   'Fortuna de los billonarios y valor de las diez mayores corporaciones, 2000–2026': 'Billionaire wealth and value of the ten largest corporations, 2000–2026',
   'Con contenido de clase explícito': 'With an explicit class content', 'Otros episodios fuertes': 'Other strong episodes',
   '▲ Huelga general nacional': '▲ National general strike', 'Huelgas generales': 'General strikes', 'Países': 'Countries',

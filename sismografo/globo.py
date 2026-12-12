@@ -67,7 +67,7 @@ NOMBRES = {
     'GBR': ('Reino Unido', 'United Kingdom'), 'USA': ('Estados Unidos', 'United States'), 'HKG': ('Hong Kong', 'Hong Kong'),
     'MAC': ('Macao', 'Macao'), 'CAF': ('Rep. Centroafricana', 'Central African Rep.'), 'DOM': ('Rep. Dominicana', 'Dominican Rep.'),
     'BIH': ('Bosnia y Herzegovina', 'Bosnia and Herzegovina'), 'ARE': ('Emiratos Árabes Unidos', 'United Arab Emirates'),
-    'NLD': ('Países Bajos', 'Netherlands'), 'KGZ': ('Kirguistán', 'Kyrgyzstan'), 'STP': ('Santo Tomé y Príncipe', 'São Tomé and Príncipe'),
+    'NLD': ('Países Bajos', 'Netherlands'), 'KGZ': ('Kirguistán', 'Kyrgyzstan'), 'STP': ('Santo Tomé y Príncipe', 'São Tomé and Príncipe'), 'SUR': ('Surinam', 'Suriname'),
 }
 
 

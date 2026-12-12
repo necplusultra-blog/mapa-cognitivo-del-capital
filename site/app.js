@@ -810,6 +810,23 @@ function drawRiqueza(Q) {
       tipExtra: (r) => [['Fortuna de los billonarios, % de la masa anual de plustrabajo', r.fortuna_pct_masa]] });
 }
 
+function drawSalud(M) {
+  if (!M || !M.resumen || !$('salud-mental')) return;
+  $('salud-mental').hidden = false;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  const R = M.resumen, C = M.cruce;
+  sc('sm-anio', String(R.anio)); sc('sm-muertes', f0(R.muertes / 1e3)); sc('sm-tasa', f1(R.tasa)); sc('sm-tasa2000', f1(R.tasa_2000));
+  sc('sm-h', f1(R.hombres)); sc('sm-m', f1(R.mujeres)); sc('sm-razon', f1(R.hombres / R.mujeres));
+  sc('sm-j-n', String(R.jornadas_paises)); sc('sm-j-mill', f0(R.jornadas_mill));
+  if (C && C.por_e) { sc('sm-c-anio', String(C.anio)); sc('sm-c-n', String(C.n)); sc('sm-c-b', f1(C.por_e.bajo.mediana_suicidio)); sc('sm-c-m', f1(C.por_e.medio.mediana_suicidio)); sc('sm-c-a', f1(C.por_e.alto.mediana_suicidio));
+    sc('sm-c-jb', f1(C.por_jornadas.bajo.mediana_suicidio)); sc('sm-c-ja', f1(C.por_jornadas.alto.mediana_suicidio)); }
+  set('sm-muertes-c', f0(R.muertes / 1e3)); set('sm-tasa-c', f1(R.tasa)); set('sm-largas-c', f0(R.largas_muertes_2016 / 1e3));
+  const lab = ['Hombres', 'Total', 'Mujeres'];
+  legend('l-salud', lab, [3, 0, 1]);
+  lineChart('c-salud', M.serie, [{ key: 'hombres', label: lab[0], c: 3 }, { key: 'total', label: lab[1], c: 0 }, { key: 'mujeres', label: lab[2], c: 1 }],
+    { tipfmt: d3.format(',.1f'), yfmt: d3.format(',.0f'), aria: 'Tasa mundial de suicidio por 100.000 habitantes, total, hombres y mujeres, 2000–2021' });
+}
+
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;
@@ -964,5 +981,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   get('antagonismo').then((AN) => { D.AN = AN; drawAntag(AN); }).catch(() => {});
   get('granero').then((GR) => { D.GR = GR; drawGranero(GR); }).catch(() => {});
   get('riqueza').then((RQ) => { D.RQ = RQ; drawRiqueza(RQ); }).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); }, 150); });
+  get('salud_mental').then((SMd) => { D.SM = SMd; drawSalud(SMd); }).catch(() => {});
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

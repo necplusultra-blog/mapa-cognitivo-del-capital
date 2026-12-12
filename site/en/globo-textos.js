@@ -36,6 +36,10 @@ window.GLOBO_TEXTOS = {
   "color_riq1": "Wealth of the richest 1 % (% of the country's wealth, WID)",
   "color_riq50": "Wealth of the poorest 50 % (% of the country's wealth, WID)",
   "color_ing10": "Income of the richest 10 % (% of the country's income, WID)",
+  "color_suicidio": "Suicide (deaths per 100,000 inhabitants, WHO)",
+  "color_suicidio_h": "Male suicide (per 100,000, WHO)",
+  "color_suicidio_m": "Female suicide (per 100,000, WHO)",
+  "color_jornadas49": "Long hours (% of the employed working 49 hours or more a week, ILO)",
   "color_huelgas": "Working days lost to strikes per thousand workers (ILO)",
   "color_protestas": "Protests per million inhabitants (ACLED)",
   "color_revueltas": "Strong episodes of class revolt since 2018",
@@ -55,6 +59,7 @@ window.GLOBO_TEXTOS = {
   "hambre": "Hunger",
   "vivienda": "Destitution and housing",
   "riqueza": "Billionaires and monopolies",
+  "salud": "Mental health and suicide",
   "recorrer": "Tour",
   "girar": "Rotate",
   "reproducir": "Play",
@@ -113,6 +118,7 @@ window.GLOBO_TEXTOS = {
   "leyenda_hambre": "maroon circle: undernourished people in the country (FAO); size by number",
   "leyenda_hambruna": "pulsing circle: population in catastrophe (IPC Phase 5) in 2025: famine confirmed in parts of Gaza and Sudan",
   "leyenda_indigencia": "violet circle: people in extreme poverty (under 3 USD a day, 2021 PPP); size by number",
+  "leyenda_suicidio": "blue ring: the twelve highest suicide rates (latest WHO figure); size by rate",
   "leyenda_billonarios": "gold circle: billionaires in the country (Forbes, 2026); size by number",
   "leyenda_monopolio": "blue square: headquarters of one of the world's 50 largest corporations by revenue (Fortune Global 500, 2026)",
   "minerales": "main minerals (share of world production)"
@@ -239,6 +245,11 @@ window.GLOBO_TEXTOS = {
     "clave": "riqueza",
     "titulo": "Billionaires and monopolies",
     "texto": "In 2026, 3,428 billionaires owned 20.1 trillion dollars, compared with 470 and less than one trillion in 2000. It is fictitious capital: a title to future surplus value. Measured in labour time, it equals more than half of all the surplus labour humanity produces in a year. The richest 1 % of the world holds 42 % of the wealth; the poorest 50 %, less than 1 %. The gold circles mark where billionaires live; the squares, the headquarters of the 50 largest corporations; the arcs, the profit that AI corporations appropriate across the world."
+   },
+   {
+    "clave": "salud",
+    "titulo": "Mental health and suicide",
+    "texto": "In 2021 some 723,000 people in the world died by suicide: 9.1 per 100,000 inhabitants, men twice as often as women. So-called mental illness has a social constitution: exploitation does not explain the whole phenomenon, but without it nothing can be understood. The map does not show \"more exploitation, more suicide\" country by country. The highest rates are in southern Africa, South Korea, Guyana and Suriname, and in the post-Soviet societies of capitalist restoration. Working weeks of 55 hours or more caused some 745,000 deaths in 2016."
    },
    {
     "clave": "antagonismo",
@@ -369,6 +380,24 @@ window.GLOBO_TEXTOS = {
   "precio_fila": "house prices relative to income, 2000–{anio}",
   "comprar": "How many people cannot buy a home? There is no world figure. The approximations: house prices have grown faster than income in most OECD countries since 2000; in Chile and Colombia more than six in ten people in the poorest 20 % spend over 40 % of their income on mortgage or rent, and in the US almost half.",
   "nota": "World Bank, Poverty and Inequality Platform (lines of 3.00, 4.20 and 8.30 USD a day, 2021 PPP; the latest figure for each country may be from different years); OECD, Affordable Housing Database (HC3.1 homelessness, HC1.2 housing cost overburden; national definitions of homelessness differ greatly and the figures are not comparable with each other) and analytical house price indicators."
+ },
+ "salud": {
+  "titulo": "Mental health and suicide",
+  "parrafo": "So-called mental illness has a social constitution. Exploitation does not explain the whole phenomenon, but without it nothing can be understood: work and unemployment, debt, competition, isolation and insecure subsistence are ways in which the capital relation runs through psychic life. The map shows where suffering appears in its most extreme form; it does not measure how much of it capital produces in each country.",
+  "mil": "thousand",
+  "c_muertes": "deaths by suicide, {anio}",
+  "c_tasa": "per 100,000 inhabitants (2000: {t2000})",
+  "c_razon": "male rate relative to the female rate",
+  "c_largas": "deaths from working 55 h or more, 2016 (WHO and ILO)",
+  "mayores": "Highest suicide rates (per 100,000; in brackets, men / women; latest figure)",
+  "por_100mil": "suicides per 100,000 inhabitants",
+  "suicidio_fila": "suicide per 100,000",
+  "hombres": "men",
+  "mujeres": "women",
+  "jornadas_fila": "works 49 h or more a week ({anio})",
+  "cruce": "The cross-check does not give what one might expect. In {anio}, across {n} countries, the suicide rate is lower where the estimated rate of surplus value is higher: a median of {b} per 100,000 in the third of countries with the lowest <i>e</i>, {m} in the middle third and {a} in the highest (Spearman's ρ = {rho}). The same holds for long hours: {jb} in the third with the fewest 49-hour-plus weeks, {ja} in the third with the most (ρ = {rhoj}). Exploitation does not translate into suicide country by country. Its mark appears in historical processes: the post-Soviet collapse and capitalist restoration (Lithuania, Russia, Ukraine), South Korea's compressed modernisation, the suicides of indebted peasants in India. Part of the difference is a matter of recording: where there are no complete vital statistics the WHO models the rates, and where suicide is a crime or a taboo it is under-reported.",
+  "jornadas": "Long hours: in the {n} countries with ILO data (latest year available), some {mill} million employed people work 49 hours or more a week; the highest shares are in South Asia, North Africa and the Middle East. According to the WHO and the ILO, in 2016 some {exp} million people worked 55 hours or more, and those hours caused some {m} thousand deaths from stroke and ischaemic heart disease.",
+  "nota": "WHO, Global Health Estimates 2021, via the World Bank (SH.STA.SUIC.P5 and series by sex; crude rate per 100,000); ILO, ILOSTAT (employment by actual weekly hours worked, EMP_TEMP_SEX_HOW_NB_A); Pega et al. (2021), joint WHO/ILO estimates, <i>Environment International</i> 154: 106595; rate of surplus value: the map's central estimate. Depression and anxiety (IHME) will be added when the data are available."
  },
  "riqueza": {
   "titulo": "Billionaires, monopolies and the concentration of wealth",

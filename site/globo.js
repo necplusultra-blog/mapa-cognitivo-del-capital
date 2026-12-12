@@ -35,8 +35,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
 
-  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false, AN = null, cargandoAN = false, GR = null, cargandoGR = false, VI = null, cargandoVI = false, RQ = null, cargandoRQ = false;
-  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: false, hambre: false, vivienda: false, riqueza: false, sel: null, linea: null, girar: true, hover: null, paso: null };
+  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false, AN = null, cargandoAN = false, GR = null, cargandoGR = false, VI = null, cargandoVI = false, RQ = null, cargandoRQ = false, SM = null, cargandoSM = false;
+  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: false, hambre: false, vivienda: false, riqueza: false, salud: false, sel: null, linea: null, girar: true, hover: null, paso: null };
   var maxHex = 0, escalaHex = 1, reproduciendo = null, VISTA = { lat: 22, lng: 78, altitude: window.innerWidth <= 900 ? 3.3 : 2.6 };
 
   // flujos activos: varios a la vez (desde el 11 dic. 2026 las capas se combinan libremente)
@@ -58,6 +58,8 @@
     if (k === 'kcal') { var g = granPais(P.iso, anio); return g ? g[0] : null; }
     if (k === 'riq1' || k === 'riq50' || k === 'ing10') { var wq = datosRiqueza() && RQ.wid[P.iso] ? RQ.wid[P.iso] : null; return wq ? wq[k] : null; }
     if (k === 'pobreza' || k === 'pobreza830') { var pv = viPais(P.iso, anio); return pv ? pv[k === 'pobreza' ? 0 : 2] : null; }
+    if (k === 'suicidio' || k === 'suicidio_h' || k === 'suicidio_m') { var sm = smPais(P.iso, anio); return sm ? sm[{ suicidio: 0, suicidio_h: 1, suicidio_m: 2 }[k]] : null; }
+    if (k === 'jornadas49') { return datosSalud() && SM.jornadas[P.iso] ? SM.jornadas[P.iso].pct : null; }
     if (k === 'sobrecarga') { return datosVivienda() && VI.sobrecarga[P.iso] ? VI.sobrecarga[P.iso][0] : null; }
     if (k === 'sinhogar') { return datosVivienda() && VI.sin_hogar[P.iso] && VI.sin_hogar[P.iso].pct != null ? VI.sin_hogar[P.iso].pct * 100 : null; }
     if (k === 'desnutricion') { var mp = datosGranero() && GR.muertes_paises ? cercano(GR.muertes_paises[P.iso], Math.min(anio, 2023), 3) : null; return mp && mp[3] != null ? mp[3] : null; }
@@ -123,6 +125,11 @@
     ESC.desnutricion = { f: d3.scaleSequentialLog(rampaH).domain([0.1, 50]).clamp(true), d: [0.1, 50], dec: 1, log: true };
     ESC.agudo = { f: d3.scaleSequential(rampaH).domain([0, 60]).clamp(true), d: [0, 60], dec: 0, suf: ' %' };
     ESC.inseguridad = { f: d3.scaleSequential(rampaH).domain([0, 80]).clamp(true), d: [0, 80], dec: 0, suf: ' %' };
+    var rampaS = d3.interpolateRgbBasis(['#1a1c20', '#23303d', '#2f4a63', '#5b82a6', '#bcd6ea']);
+    ESC.suicidio = { f: d3.scaleSequential(rampaS).domain([0, 25]).clamp(true), d: [0, 25], dec: 0 };
+    ESC.suicidio_h = { f: d3.scaleSequential(rampaS).domain([0, 40]).clamp(true), d: [0, 40], dec: 0 };
+    ESC.suicidio_m = { f: d3.scaleSequential(rampaS).domain([0, 15]).clamp(true), d: [0, 15], dec: 0 };
+    ESC.jornadas49 = { f: d3.scaleSequential(rampaS).domain([0, 45]).clamp(true), d: [0, 45], dec: 0, suf: ' %' };
     ESC.revueltas = { f: d3.scaleSequential(rampaA).domain([0, 6]).clamp(true), d: [0, 6], dec: 0 };
   }
   function colorPais(iso) {
@@ -368,6 +375,22 @@
     });
     return R;
   }
+  // ---- salud mental, suicidio y jornadas largas (sismografo/salud_mental.py → data/salud_mental.json)
+  function datosSalud() {
+    if (SM || cargandoSM) return SM;
+    cargandoSM = true;
+    fetch(BASE + 'data/salud_mental.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; }).catch(function (e) { if (window.console) console.error(e); SM = { paises: {}, jornadas: {}, resumen: {}, serie: [], cruce: null }; }).then(function () { actualizarCapas(); });
+    return null;
+  }
+  // la serie de la OMS llega hasta 2021: se usa el último año disponible (hasta seis años atrás)
+  function smPais(iso, anio) { return datosSalud() ? cercano(SM.paises[iso], anio, 6) : null; }
+  function marcadoresSalud() {
+    if (!S.salud || !datosSalud()) return [];
+    var L = [];
+    Object.keys(SM.paises).forEach(function (iso) { var v = smPais(iso, S.anio), P = D.paises[iso]; if (v && v[0] != null && P && P.centro) L.push({ iso: iso, v: v[0], P: P }); });
+    L.sort(function (a, b) { return b.v - a.v; });
+    return L.slice(0, 12).map(function (x) { return { lat: x.P.centro[0] - 1.0, lng: x.P.centro[1] - 1.8, tipo: 'suicidio', iso: x.iso, v: x.v, px: 8 + x.v * 0.6 }; });
+  }
   // ---- indigencia y vivienda (sismografo/vivienda.py → data/vivienda.json)
   // ---- billonarios, monopolios y concentración de la riqueza (sismografo/riqueza.py → data/riqueza.json)
   function datosRiqueza() {
@@ -470,7 +493,7 @@
     var A = arcos();
     G.arcsData(A.map(function (a) { return Object.assign({}, a, { capa: 'base' }); }).concat(A));
     G.pointsData(puntosGuerra());
-    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales(), marcadoresAntag(), nucleosGranero(), marcadoresHambre(), marcadoresVivienda(), marcadoresRiqueza()));
+    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales(), marcadoresAntag(), nucleosGranero(), marcadoresHambre(), marcadoresVivienda(), marcadoresRiqueza(), marcadoresSalud()));
     setTimeout(leyenda, 60);
     if (todo !== false) { panel(); chispa(); }
   }
@@ -550,6 +573,10 @@
         if (d.tipo === 'monopolio') {
           e.className = 'marca-monopolio'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
           e.title = nom(d.iso) + ': ' + d.m.n + ' ' + T('riqueza.de_las_50') + ' · ' + fmt(d.m.ingresos, 0) + ' ' + T('panel.mil_millones_usd'); return e;
+        }
+        if (d.tipo === 'suicidio') {
+          e.className = 'marca-suicidio'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
+          e.title = nom(d.iso) + ': ' + fmt(d.v, 1) + ' ' + T('salud.por_100mil'); return e;
         }
         if (d.tipo === 'indigencia') {
           e.className = 'marca-indigencia'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
@@ -684,6 +711,11 @@
       if (VI && VI.sobrecarga[iso] && VI.sobrecarga[iso][0] != null) h += fila(T('vivienda.sobrecarga_fila'), fmt(VI.sobrecarga[iso][0], 0) + ' %' + (VI.sobrecarga[iso][2] != null ? ' · ' + T('vivienda.quintil_bajo') + ' ' + fmt(VI.sobrecarga[iso][2], 0) + ' %' : ''));
       if (VI && VI.precio[iso] && VI.precio[iso].v2000) h += fila(T('vivienda.precio_fila', { anio: VI.precio[iso].ultimo }), (VI.precio[iso].valor / VI.precio[iso].v2000 * 100 - 100 > 0 ? '+' : '') + fmt(VI.precio[iso].valor / VI.precio[iso].v2000 * 100 - 100, 0) + ' %');
     }
+    if (S.salud || ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'].indexOf(S.color) >= 0) {
+      var smp = smPais(iso, S.anio);
+      if (smp && smp[0] != null) h += fila(T('salud.suicidio_fila'), fmt(smp[0], 1) + ' · ' + T('salud.hombres') + ' ' + fmt(smp[1], 1) + ' · ' + T('salud.mujeres') + ' ' + fmt(smp[2], 1));
+      if (SM && SM.jornadas[iso]) h += fila(T('salud.jornadas_fila', { anio: SM.jornadas[iso].anio }), fmt(SM.jornadas[iso].pct, 0) + ' %' + (SM.jornadas[iso].mill != null ? ' (' + fmt(SM.jornadas[iso].mill, 1) + ' M)' : ''));
+    }
     if (S.antag || S.color === 'huelgas' || S.color === 'revueltas' || S.color === 'protestas') {
       if (datosAntag()) {
         var Ev = episodiosVisibles().filter(function (x) { return x.iso === iso; });
@@ -725,7 +757,7 @@
     }
     var h = '<button class="plegar" id="plegar" aria-expanded="false">' + esc(LANG === 'es' ? 'Capas' : 'Layers') + '</button><fieldset>';
     h += selector('columnas', ['obreros', 'plus', 'plus_neto', 'ninguno']);
-    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion', 'pobreza', 'pobreza830', 'sobrecarga', 'sinhogar', 'riq1', 'riq50', 'ing10', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
+    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion', 'pobreza', 'pobreza830', 'sobrecarga', 'sinhogar', 'riq1', 'riq50', 'ing10', 'suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
     h += '<div class="grupo"><span class="tit">' + esc(T('mandos.flujos')) + '</span>';
     FLUJOS.forEach(function (m) { h += '<label class="chk"><input type="checkbox" data-flujo="' + m + '"' + (fl(m) ? ' checked' : '') + '> <i class="mini-arc arc-' + m + '"></i><span>' + esc(T('mandos.flujos_' + m)) + '</span></label>'; });
     h += '</div><div class="grupo"><span class="tit">' + esc(T('mandos.capas')) + '</span>';
@@ -735,6 +767,7 @@
     h += '<label class="chk"><input type="checkbox" id="chk-hambre"' + (S.hambre ? ' checked' : '') + '> <i class="marca-hambre-mini"></i><span>' + esc(T('mandos.hambre')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-vivienda"' + (S.vivienda ? ' checked' : '') + '> <i class="marca-indigencia-mini"></i><span>' + esc(T('mandos.vivienda')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-riqueza"' + (S.riqueza ? ' checked' : '') + '> <i class="marca-billonarios-mini"></i><span>' + esc(T('mandos.riqueza')) + '</span></label>';
+    h += '<label class="chk"><input type="checkbox" id="chk-salud"' + (S.salud ? ' checked' : '') + '> <i class="marca-suicidio-mini"></i><span>' + esc(T('mandos.salud')) + '</span></label>';
     h += '</div><div class="fila"><button id="btn-todo">' + esc(T('mandos.todo')) + '</button><button id="btn-limpiar">' + esc(T('mandos.limpiar')) + '</button></div>';
     h += '<button class="btn-recorrer" id="btn-recorrer">' + esc(T('mandos.recorrer')) + '</button>';
     h += '<div class="fila"><button id="btn-girar"></button><button id="btn-encuadre">' + esc(T('mandos.encuadre')) + '</button></div></fieldset>';
@@ -749,6 +782,7 @@
         if (r.value === 'kcal' || r.value === 'subalimentacion' || r.value === 'inseguridad' || r.value === 'agudo' || r.value === 'desnutricion') datosGranero();
         if (['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'].indexOf(r.value) >= 0) datosVivienda();
         if (['riq1', 'riq50', 'ing10'].indexOf(r.value) >= 0) datosRiqueza();
+        if (['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'].indexOf(r.value) >= 0) datosSalud();
         actualizarCapas();
       });
     });
@@ -761,12 +795,13 @@
         actualizarCapas();
       });
     });
-    $('btn-todo').onclick = function () { S.flujos = FLUJOS.slice(); S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = true; datosVivienda(); datosRiqueza(); if (S.columnas === 'ninguno') S.columnas = 'obreros'; datosGuerra(); datosAntag(); datosGranero(); estimarEscalaHex(); mandos(); actualizarCapas(); };
-    $('btn-limpiar').onclick = function () { S.flujos = []; S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = false; S.columnas = 'ninguno'; S.color = 'ninguno'; S.linea = null; mandos(); actualizarCapas(); };
+    $('btn-todo').onclick = function () { S.flujos = FLUJOS.slice(); S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = S.salud = true; datosVivienda(); datosRiqueza(); datosSalud(); if (S.columnas === 'ninguno') S.columnas = 'obreros'; datosGuerra(); datosAntag(); datosGranero(); estimarEscalaHex(); mandos(); actualizarCapas(); };
+    $('btn-limpiar').onclick = function () { S.flujos = []; S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = S.salud = false; S.columnas = 'ninguno'; S.color = 'ninguno'; S.linea = null; mandos(); actualizarCapas(); };
     $('chk-crimen').addEventListener('change', function () { S.criminal = this.checked; if (!S.criminal) S.linea = null; actualizarCapas(); });
     $('chk-guerra').addEventListener('change', function () { S.guerra = this.checked; actualizarCapas(); });
     $('chk-antag').addEventListener('change', function () { S.antag = this.checked; actualizarCapas(); });
     $('chk-riqueza').addEventListener('change', function () { S.riqueza = this.checked; if (S.riqueza) datosRiqueza(); actualizarCapas(); });
+    $('chk-salud').addEventListener('change', function () { S.salud = this.checked; if (S.salud) datosSalud(); actualizarCapas(); });
     $('chk-vivienda').addEventListener('change', function () { S.vivienda = this.checked; if (S.vivienda) datosVivienda(); actualizarCapas(); });
     $('chk-hambre').addEventListener('change', function () { S.hambre = this.checked; if (S.hambre) datosGranero(); actualizarCapas(); });
     $('btn-recorrer').onclick = function () { recorrido(0); };
@@ -870,6 +905,7 @@
     if (S.hambre || S.color === 'subalimentacion' || S.color === 'inseguridad' || S.color === 'agudo' || S.color === 'desnutricion') h += seccionHambre();
     if (S.riqueza || ['riq1', 'riq50', 'ing10'].indexOf(S.color) >= 0) h += seccionRiqueza();
     if (S.vivienda || ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'].indexOf(S.color) >= 0) h += seccionVivienda();
+    if (S.salud || ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'].indexOf(S.color) >= 0) h += seccionSalud();
     if (S.criminal) h += crimen();
     h += '<h3>' + esc(T('lectura.titulo')) + '</h3><p>' + T('lectura.parrafo') + '</p>';
     h += '<details><summary>' + esc(T('como.titulo')) + '</summary>' + T('como.texto') + '</details>';
@@ -1039,6 +1075,24 @@
     h += '</ol><p class="fuente">' + T('vivienda.comprar') + '</p><p class="fuente">' + T('vivienda.nota') + '</p>';
     return h;
   }
+  function seccionSalud() {
+    var h = '<h3>' + esc(T('salud.titulo')) + '</h3>';
+    if (!datosSalud()) return h + '<p class="fuente">…</p>';
+    var R = SM.resumen;
+    h += '<p class="muted">' + T('salud.parrafo') + '</p>';
+    h += '<div class="cifras">' + cifra(fmt(R.muertes / 1e3, 0), T('salud.mil'), T('salud.c_muertes', { anio: R.anio })) + cifra(fmt(R.tasa, 1), '', T('salud.c_tasa', { t2000: fmt(R.tasa_2000, 1) }))
+      + cifra(fmt(R.hombres / R.mujeres, 1), '×', T('salud.c_razon')) + cifra(fmt(R.largas_muertes_2016 / 1e3, 0), T('salud.mil'), T('salud.c_largas')) + '</div>';
+    var L = []; Object.keys(SM.paises).forEach(function (iso) { var v = smPais(iso, S.anio); if (v && v[0] != null && D.paises[iso]) L.push([iso, v[0], v[1], v[2]]); });
+    L.sort(function (a, b) { return b[1] - a[1]; });
+    h += '<p class="fuente">' + esc(T('salud.mayores')) + '</p><ol class="ranking">';
+    L.slice(0, 10).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + ' <span class="muted">(' + fmt(x[2], 0) + ' / ' + fmt(x[3], 0) + ')</span></span><span class="val">' + fmt(x[1], 1) + '</span><span class="barra-r"><span style="width:' + (x[1] / L[0][1] * 100).toFixed(1) + '%;background:#5b82a6"></span></span></li>'; });
+    h += '</ol>';
+    var C = SM.cruce;
+    if (C && C.por_e) h += '<p class="fuente">' + T('salud.cruce', { anio: C.anio, n: C.n, b: fmt(C.por_e.bajo.mediana_suicidio, 1), m: fmt(C.por_e.medio.mediana_suicidio, 1), a: fmt(C.por_e.alto.mediana_suicidio, 1), rho: fmt(C.rho_e, 2), jb: fmt(C.por_jornadas.bajo.mediana_suicidio, 1), ja: fmt(C.por_jornadas.alto.mediana_suicidio, 1), rhoj: fmt(C.rho_jornadas, 2) }) + '</p>';
+    h += '<p class="fuente">' + T('salud.jornadas', { m: fmt(R.largas_muertes_2016 / 1e3, 0), exp: fmt(R.largas_expuestos_2016_mill, 0), n: R.jornadas_paises, mill: fmt(R.jornadas_mill, 0) }) + '</p>';
+    h += '<p class="fuente">' + T('salud.nota') + '</p>';
+    return h;
+  }
   function seccionGuerra() {
     var G2 = D.guerra || {}, h = '<h3>' + esc(T('guerra.titulo')) + '</h3><p class="muted">' + T('guerra.parrafo') + '</p>';
     var mw = (G2.mundo || []).filter(function (r) { return r.anio <= S.anio; }).pop();
@@ -1172,6 +1226,7 @@
     });
     if (fl('granero')) h += '<div class="simbolo"><i class="gra"></i><span>' + esc(T('panel.leyenda_granero_nucleo')) + '</span></div>';
     if (S.riqueza) h += '<div class="simbolo"><i class="bil"></i><span>' + esc(T('panel.leyenda_billonarios')) + '</span></div><div class="simbolo"><i class="mon"></i><span>' + esc(T('panel.leyenda_monopolio')) + '</span></div>';
+    if (S.salud) h += '<div class="simbolo"><i class="sui"></i><span>' + esc(T('panel.leyenda_suicidio')) + '</span></div>';
     if (S.vivienda) h += '<div class="simbolo"><i class="ind-v"></i><span>' + esc(T('panel.leyenda_indigencia')) + '</span></div>';
     if (S.hambre) h += '<div class="simbolo"><i class="ham"></i><span>' + esc(T('panel.leyenda_hambre')) + '</span></div><div class="simbolo"><i class="hbr"></i><span>' + esc(T('panel.leyenda_hambruna')) + '</span></div>';
     if (S.guerra) h += '<div class="simbolo"><i class="gue-esp"></i><span>' + esc(T('panel.leyenda_guerra')) + '</span></div><div class="simbolo"><i class="ind"></i><span>' + esc(T('panel.leyenda_industria')) + '</span></div>';
@@ -1197,6 +1252,7 @@
     riqueza:     { vista: { lat: 35, lng: -30, altitude: 2.7 }, columnas: 'ninguno', color: 'riq1', flujos: ['ia'], criminal: false, guerra: false, riqueza: true },
     indigencia:  { vista: { lat: 15, lng: 40, altitude: 2.6 }, columnas: 'ninguno', color: 'pobreza830', flujos: [], criminal: false, guerra: false, vivienda: true },
     hambre:      { vista: { lat: 10, lng: 30, altitude: 2.5 }, columnas: 'ninguno', color: 'subalimentacion', flujos: ['granero'], criminal: false, guerra: true, hambre: true },
+    salud:       { vista: { lat: 40, lng: 60, altitude: 2.6 }, columnas: 'ninguno', color: 'suicidio', flujos: [], criminal: false, guerra: false, salud: true },
     antagonismo: { vista: { lat: 12, lng: 15, altitude: 2.7 }, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: true },
     tiempo:      { vista: { lat: 22, lng: 78, altitude: 2.6 }, columnas: 'plus', color: 'e', flujos: ['icio'], criminal: false, guerra: false, reproducir: true }
   };
@@ -1209,7 +1265,7 @@
     if (n == null || n < 0 || n >= P.length) { g.hidden = true; S.paso = null; return; }
     S.paso = n;
     var p = P[n], c = CONF[p.clave];
-    S.columnas = c.columnas; S.color = c.color; S.flujos = c.flujos.slice(); S.criminal = c.criminal; S.guerra = c.guerra; S.antag = !!c.antag; S.hambre = !!c.hambre; S.vivienda = !!c.vivienda; S.riqueza = !!c.riqueza; if (S.riqueza || S.color === 'riq1') datosRiqueza(); if (S.vivienda || S.color === 'pobreza830') datosVivienda(); if (S.hambre || fl('granero') || S.color === 'kcal' || S.color === 'subalimentacion') datosGranero(); S.linea = null; S.sel = null;
+    S.columnas = c.columnas; S.color = c.color; S.flujos = c.flujos.slice(); S.criminal = c.criminal; S.guerra = c.guerra; S.antag = !!c.antag; S.hambre = !!c.hambre; S.vivienda = !!c.vivienda; S.riqueza = !!c.riqueza; S.salud = !!c.salud; if (S.salud || S.color === 'suicidio') datosSalud(); if (S.riqueza || S.color === 'riq1') datosRiqueza(); if (S.vivienda || S.color === 'pobreza830') datosVivienda(); if (S.hambre || fl('granero') || S.color === 'kcal' || S.color === 'subalimentacion') datosGranero(); S.linea = null; S.sel = null;
     estimarEscalaHex();
     if (S.girar) { S.girar = false; G.controls().autoRotate = false; botones(); }
     G.pointOfView(c.vista, 1600);

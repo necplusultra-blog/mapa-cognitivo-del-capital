@@ -263,3 +263,7 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .marca-billonarios-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #f2d98a; background: rgba(242, 217, 138, .2); margin-top: 3px; flex: none; }
 .simbolo .bil { height: 10px; width: 10px; border-radius: 50%; border: 1.5px solid #f2d98a; background: rgba(242, 217, 138, .14); margin: 2px 2px 0; }
 .simbolo .mon { height: 9px; width: 9px; border: 1.5px solid #9fb6d0; background: rgba(159, 182, 208, .22); margin: 2px 2px 0; }
+/* salud mental y suicidio: anillo azul gris, sin relleno (las doce tasas más altas del año) */
+.marca-suicidio { transform: translate(-50%, -50%); border-radius: 50%; background: rgba(91, 130, 166, .12); border: 1.5px solid rgba(188, 214, 234, .8); pointer-events: auto; cursor: help; }
+.marca-suicidio-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #bcd6ea; margin-top: 3px; flex: none; }
+.simbolo .sui { height: 10px; width: 10px; border-radius: 50%; border: 1.5px solid #bcd6ea; margin: 2px 2px 0; }

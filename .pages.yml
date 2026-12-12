@@ -760,8 +760,23 @@ content:
           - name: color_ing10
             label: "color ing10"
             type: string
+          - name: color_suicidio
+            label: "color suicidio"
+            type: string
+          - name: color_suicidio_h
+            label: "color suicidio h"
+            type: string
+          - name: color_suicidio_m
+            label: "color suicidio m"
+            type: string
+          - name: color_jornadas49
+            label: "color jornadas49"
+            type: text
           - name: riqueza
             label: "riqueza"
+            type: string
+          - name: salud
+            label: "salud"
             type: string
       - name: panel
         label: "Panel lateral"
@@ -925,6 +940,9 @@ content:
             type: text
           - name: leyenda_indigencia
             label: "leyenda indigencia"
+            type: text
+          - name: leyenda_suicidio
+            label: "leyenda suicidio"
             type: text
           - name: leyenda_billonarios
             label: "leyenda billonarios"
@@ -1427,6 +1445,58 @@ content:
             type: string
           - name: comprar
             label: "comprar"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
+      - name: salud
+        label: "Salud mental y suicidio"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: mil
+            label: "mil"
+            type: string
+          - name: c_muertes
+            label: "c muertes"
+            type: string
+          - name: c_tasa
+            label: "c tasa"
+            type: string
+          - name: c_razon
+            label: "c razon"
+            type: string
+          - name: c_largas
+            label: "c largas"
+            type: string
+          - name: mayores
+            label: "mayores"
+            type: text
+          - name: por_100mil
+            label: "por 100mil"
+            type: string
+          - name: suicidio_fila
+            label: "suicidio fila"
+            type: string
+          - name: hombres
+            label: "hombres"
+            type: string
+          - name: mujeres
+            label: "mujeres"
+            type: string
+          - name: jornadas_fila
+            label: "jornadas fila"
+            type: string
+          - name: cruce
+            label: "cruce"
+            type: text
+          - name: jornadas
+            label: "jornadas"
             type: text
           - name: nota
             label: "nota"
