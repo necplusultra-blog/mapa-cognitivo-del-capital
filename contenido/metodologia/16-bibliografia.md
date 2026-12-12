@@ -173,6 +173,21 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco de la Reserva de India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [base de datos, versión de julio de 2024, 1980-81 a 2022-23]. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. y Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Explotación de las mujeres (portada §10j y pestaña Globo)**
+
+- Federici, S. (2010). *Calibán y la bruja. Mujeres, cuerpo y acumulación primitiva*. Madrid: Traficantes de Sueños. (Original: *Caliban and the Witch*, Nueva York: Autonomedia, 2004.)
+- Federici, S. (2018). *El patriarcado del salario. Críticas feministas al marxismo*. Madrid: Traficantes de Sueños.
+- Fortunati, L. (2019). *El arcano de la reproducción. Amas de casa, prostitutas, obreros y capital*. Madrid: Traficantes de Sueños. (Original: *L'arcano della riproduzione*, Venecia: Marsilio, 1981.)
+- Scholz, R. (2019). *El patriarcado productor de mercancías y otros textos*. Santiago: Quimera y Pensamiento & Batalla.
+- Scholz, R. (2018). El valor es el hombre. Tesis sobre socialización del valor y relación de género (trad. C. Navarro Ruiz). *Sociología Histórica*, 9, 866–905. (Original: «Der Wert ist der Mann», *Krisis*, 12, 1992.)
+- OIT, Walk Free y OIM (2022). *Global Estimates of Modern Slavery: Forced Labour and Forced Marriage*. Ginebra: OIT.
+- OIT (2024). *Profits and Poverty: The Economics of Forced Labour* (2.ª ed.). Ginebra: OIT.
+- OIT (2018). *Care Work and Care Jobs for the Future of Decent Work*. Ginebra: OIT.
+- UNODC y ONU Mujeres (2026). *Femicides in 2025: Global Estimates of Intimate Partner/Family Member Femicides*. Viena y Nueva York: Naciones Unidas.
+- Naciones Unidas (2026). *Global SDG Indicators Database*, indicadores 5.2.1, 5.4.1, 16.1.1 y 16.2.2 (API UNSDG). https://unstats.un.org/sdgs/dataportal
+- Wikimedia Commons (2025). *Prostitution laws of the world2.svg* (revisión del 29 de septiembre de 2025). https://commons.wikimedia.org/wiki/File:Prostitution_laws_of_the_world2.svg
+- Fenix International Ltd (2024–2026). Cuentas anuales, años fiscales 2023–2025 (Companies House, Reino Unido), citadas según Fortune, Variety, Euronews y el Financial Times.
+
 **Salud mental y suicidio (portada §10i y pestaña Globo)**
 
 - Organización Mundial de la Salud (2024). *Global Health Estimates 2021: Deaths by Cause, Age, Sex, by Country and by Region, 2000–2021*. Ginebra: OMS. Tasas de suicidio (SH.STA.SUIC.P5, SH.STA.SUIC.MA.P5, SH.STA.SUIC.FE.P5) vía la API de indicadores del desarrollo mundial del Banco Mundial.

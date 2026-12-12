@@ -772,11 +772,32 @@ content:
           - name: color_jornadas49
             label: "color jornadas49"
             type: text
+          - name: color_cuidados_m
+            label: "color cuidados m"
+            type: text
+          - name: color_cuidados_razon
+            label: "color cuidados razon"
+            type: string
+          - name: color_trata
+            label: "color trata"
+            type: text
+          - name: color_homicidio_m
+            label: "color homicidio m"
+            type: string
+          - name: color_violencia_pareja
+            label: "color violencia pareja"
+            type: text
+          - name: color_prostitucion
+            label: "color prostitucion"
+            type: string
           - name: riqueza
             label: "riqueza"
             type: string
           - name: salud
             label: "salud"
+            type: string
+          - name: mujeres
+            label: "mujeres"
             type: string
       - name: panel
         label: "Panel lateral"
@@ -943,6 +964,9 @@ content:
             type: text
           - name: leyenda_suicidio
             label: "leyenda suicidio"
+            type: text
+          - name: leyenda_feminicidio
+            label: "leyenda feminicidio"
             type: text
           - name: leyenda_billonarios
             label: "leyenda billonarios"
@@ -1449,6 +1473,124 @@ content:
           - name: nota
             label: "nota"
             type: text
+      - name: mujeres
+        label: "Explotación de las mujeres"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: mill
+            label: "mill"
+            type: string
+          - name: mil
+            label: "mil"
+            type: string
+          - name: mm_h_dia
+            label: "mm h dia"
+            type: string
+          - name: mm_usd
+            label: "mm usd"
+            type: string
+          - name: c_cuidados
+            label: "c cuidados"
+            type: text
+          - name: c_sexual
+            label: "c sexual"
+            type: text
+          - name: c_feminicidios
+            label: "c feminicidios"
+            type: text
+          - name: c_onlyfans
+            label: "c onlyfans"
+            type: text
+          - name: h_perspectivas
+            label: "h perspectivas"
+            type: string
+          - name: h_tiempo
+            label: "h tiempo"
+            type: string
+          - name: h_sexual
+            label: "h sexual"
+            type: string
+          - name: h_violencia
+            label: "h violencia"
+            type: string
+          - name: scholz
+            label: "scholz"
+            type: text
+          - name: federici
+            label: "federici"
+            type: text
+          - name: fortunati
+            label: "fortunati"
+            type: text
+          - name: tiempo
+            label: "tiempo"
+            type: text
+          - name: sexual_p
+            label: "sexual p"
+            type: text
+          - name: prostitucion_p
+            label: "prostitucion p"
+            type: text
+          - name: plataformas_p
+            label: "plataformas p"
+            type: text
+          - name: violencia_p
+            label: "violencia p"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
+          - name: por_100mil
+            label: "por 100mil"
+            type: string
+          - name: fila_cuidados
+            label: "fila cuidados"
+            type: string
+          - name: hombres
+            label: "hombres"
+            type: string
+          - name: fila_trata
+            label: "fila trata"
+            type: string
+          - name: mujeres_ninas
+            label: "mujeres ninas"
+            type: string
+          - name: sexual
+            label: "sexual"
+            type: string
+          - name: fila_homicidio
+            label: "fila homicidio"
+            type: string
+          - name: fila_violencia
+            label: "fila violencia"
+            type: string
+          - name: fila_prostitucion
+            label: "fila prostitucion"
+            type: string
+          - name: reg_legalizacion
+            label: "reg legalizacion"
+            type: string
+          - name: reg_despenalizacion
+            label: "reg despenalizacion"
+            type: string
+          - name: reg_abolicionismo
+            label: "reg abolicionismo"
+            type: string
+          - name: reg_neoabolicionismo
+            label: "reg neoabolicionismo"
+            type: string
+          - name: reg_prohibicionismo
+            label: "reg prohibicionismo"
+            type: string
+          - name: reg_variable
+            label: "reg variable"
+            type: string
       - name: salud
         label: "Salud mental y suicidio"
         type: object

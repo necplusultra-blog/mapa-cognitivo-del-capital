@@ -267,3 +267,7 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .marca-suicidio { transform: translate(-50%, -50%); border-radius: 50%; background: rgba(91, 130, 166, .12); border: 1.5px solid rgba(188, 214, 234, .8); pointer-events: auto; cursor: help; }
 .marca-suicidio-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #bcd6ea; margin-top: 3px; flex: none; }
 .simbolo .sui { height: 10px; width: 10px; border-radius: 50%; border: 1.5px solid #bcd6ea; margin: 2px 2px 0; }
+/* explotación de las mujeres: anillo rosa doble en las doce tasas más altas de homicidio de mujeres (desde 2015) */
+.marca-feminicidio { transform: translate(-50%, -50%); border-radius: 50%; background: rgba(176, 81, 123, .14); border: 1.5px solid rgba(240, 166, 196, .85); box-shadow: 0 0 0 2px rgba(240, 166, 196, .25); pointer-events: auto; cursor: help; }
+.marca-feminicidio-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #f0a6c4; margin-top: 3px; flex: none; }
+.simbolo .fem { height: 10px; width: 10px; border-radius: 50%; border: 1.5px solid #f0a6c4; box-shadow: 0 0 0 2px rgba(240,166,196,.25); margin: 2px 2px 0; }

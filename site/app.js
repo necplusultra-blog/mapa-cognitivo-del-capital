@@ -810,6 +810,31 @@ function drawRiqueza(Q) {
       tipExtra: (r) => [['Fortuna de los billonarios, % de la masa anual de plustrabajo', r.fortuna_pct_masa]] });
 }
 
+function drawMujeres(M) {
+  if (!M || !M.resumen || !$('mujeres')) return;
+  $('mujeres').hidden = false;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  const R = M.resumen, EN = LANG === 'en', O = (M.plataformas || []).filter((p) => p.anio_fiscal === 2025)[0];
+  sc('mj-n', String(R.cuidados_paises)); sc('mj-hm', f1(R.cuidados_h_m_mediana)); sc('mj-hh', f1(R.cuidados_h_h_mediana));
+  sc('mj-oit', f0(R.cuidados_oit_mm_h_mujeres_anio)); sc('mj-veces', f1(R.cuidados_oit_veces_masa));
+  if (O) { sc('mj-of-f', f1(O.pagos_fans_mmusd / 1e3)); sc('mj-of-i', d3.format(',.2f')(O.ingresos_mmusd / 1e3)); sc('mj-of-e', String(O.empleados)); }
+  set('mj-cuidados-c', f1(R.cuidados_horas_dia_mm)); set('mj-sexual-c', f1(R.explotacion_sexual_mujeres_ninas_mill)); set('mj-fem-c', f0(R.feminicidios_pareja_familia_2025 / 1e3));
+  const lab = [tr('Mujeres'), tr('Hombres')];
+  legend('l-mujeres', lab, [3, 1]);
+  const el = $('c-mujeres'); if (!el) return; el.replaceChildren();
+  const rows = M.cuidados_top || [], W = el.clientWidth || 640, fila = 22, mt = 6, mb = 24, ml = Math.min(130, W * 0.3), mr = 40, H = mt + mb + rows.length * fila;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.mujeres) * 1.08]).nice().range([ml, W - mr]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.iso3)).range([mt, H - mb]).padding(0.18);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', tr('Horas diarias de trabajo doméstico y de cuidados no pagado, mujeres y hombres de 15 años o más'));
+  const gx = svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => v + ' h')); gx.selectAll('.tick line').attr('y2', -(H - mb - mt)).style('opacity', 0.15);
+  const nm = (r) => (EN ? r.en : r.es) + ' (' + r.anio + ')';
+  svg.selectAll('text.nom').data(rows).join('text').attr('class', 'eje').attr('x', ml - 6).attr('y', (r) => y(r.iso3) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text(nm);
+  const h2 = y.bandwidth() / 2;
+  svg.selectAll('rect.m').data(rows).join('rect').attr('x', ml).attr('y', (r) => y(r.iso3)).attr('height', h2).attr('width', (r) => x(r.mujeres) - ml).style('fill', C[3]);
+  svg.selectAll('rect.h').data(rows).join('rect').attr('x', ml).attr('y', (r) => y(r.iso3) + h2).attr('height', h2).attr('width', (r) => x(r.hombres) - ml).style('fill', C[1]);
+  svg.selectAll('text.v').data(rows).join('text').attr('class', 'eje').attr('x', (r) => x(r.mujeres) + 4).attr('y', (r) => y(r.iso3) + h2 - 1).text((r) => f1(r.mujeres));
+}
+
 function drawSalud(M) {
   if (!M || !M.resumen || !$('salud-mental')) return;
   $('salud-mental').hidden = false;
@@ -982,5 +1007,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   get('granero').then((GR) => { D.GR = GR; drawGranero(GR); }).catch(() => {});
   get('riqueza').then((RQ) => { D.RQ = RQ; drawRiqueza(RQ); }).catch(() => {});
   get('salud_mental').then((SMd) => { D.SM = SMd; drawSalud(SMd); }).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); }, 150); });
+  get('mujeres').then((MJd) => { D.MJ = MJd; drawMujeres(MJd); }).catch(() => {});
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });
