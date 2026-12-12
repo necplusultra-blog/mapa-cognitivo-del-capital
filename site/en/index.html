@@ -6,7 +6,7 @@
 <title>Cognitive Map of Capital — rate and mass of profit and surplus value</title>
 <meta name="description" content="A public, reproducible observatory of the rate and mass of profit and surplus value, in money and in labour time: the United States and the world, as a space of theoretically explicit specifications.">
 <link rel="alternate" hreflang="es" href="../">
-<link rel="stylesheet" href="../style.css?v=d20f5032612112149">
+<link rel="stylesheet" href="../style.css?v=a61218f2612120729">
 <script src="../vendor/d3.min.js"></script>
 </head>
 <body>
@@ -52,6 +52,7 @@
 <li><a href="#antagonismo">Class antagonism</a></li>
 <li><a href="#granero">Planetary granary and hunger</a></li>
 <li><a href="#riqueza">Billionaires and monopolies</a></li>
+<li><a href="#salud-mental">Mental health and suicide</a></li>
 <li><a href="#ia">AI corporations</a></li>
 <li><a href="#transformacion">Values and prices</a></li>
 <li><a href="#supuestos">What counts as surplus value</a></li>
@@ -1207,6 +1208,26 @@
 <p><strong>Concentration.</strong> World Inequality Database: each group's share of the personal net wealth and pre-tax income of adults. Wealth figures combine surveys, tax records, national accounts and rich lists; in many countries they are estimates with wide margins.</p>
 </details>
 </section>
+<section id="salud-mental" class="seccion" hidden>
+<h2 id="mental-health-and-suicide">Mental health and suicide</h2>
+<p class="llano">So-called mental illness has a social constitution. Exploitation does not explain the whole phenomenon, but without it nothing can be understood: work and the lack of work, debt, competition, isolation and insecure subsistence are ways in which the capital relation runs through psychic life. Suicide is the most extreme and best-recorded expression of that suffering. In <span class="sm-anio">—</span> some <span class="sm-muertes">—</span> thousand people in the world died by suicide: <span class="sm-tasa">—</span> per 100,000 inhabitants, compared with <span class="sm-tasa2000">—</span> in 2000. The male rate (<span class="sm-h">—</span>) is <span class="sm-razon">—</span> times the female rate (<span class="sm-m">—</span>). The chart follows the three rates.</p>
+<div class="cifras"><div class="cifra"><div class="valor" id="sm-muertes-c">—</div><div class="etiqueta">thousand deaths by suicide in 2021</div><div class="nota">WHO</div></div><div class="cifra"><div class="valor" id="sm-tasa-c">—</div><div class="etiqueta">suicides per 100,000 inhabitants</div><div class="nota">WHO</div></div><div class="cifra"><div class="valor" id="sm-largas-c">—</div><div class="etiqueta">thousand deaths from working 55 h or more, 2016</div><div class="nota">WHO and ILO</div></div></div>
+
+<div class="legend" id="l-salud"></div>
+<figure class="placa"><div class="chart" id="c-salud"></div></figure>
+
+<p class="fuente">Sources: World Health Organization, <em>Global Health Estimates 2021</em>, via the World Bank (SH.STA.SUIC.P5 and series by sex, crude rate per 100,000 inhabitants).</p>
+<p class="llano">The cross-check with exploitation does not give what one might expect. In <span class="sm-c-anio">—</span>, across <span class="sm-c-n">—</span> countries, the suicide rate is lower where the estimated rate of surplus value is higher: the median is <span class="sm-c-b">—</span> per 100,000 in the third of countries with the lowest rate of surplus value, <span class="sm-c-m">—</span> in the middle third and <span class="sm-c-a">—</span> in the highest third. Long hours show the same pattern: <span class="sm-c-jb">—</span> in the third of countries where the fewest people work 49 hours or more a week, <span class="sm-c-ja">—</span> where the most do. Exploitation does not translate into suicide country by country. Its mark appears in historical processes: the post-Soviet collapse and capitalist restoration in Lithuania, Russia or Ukraine, South Korea's compressed modernisation, the suicides of indebted peasants in India. Part of the difference is a matter of recording: where there are no complete vital statistics, the WHO models the rates, and where suicide is a crime or a taboo it is under-reported.</p>
+<p class="llano">Long hours kill in other ways. According to the joint WHO/ILO estimates, in 2016 some 488 million people worked 55 hours or more a week, and those hours caused some 745,000 deaths from stroke and ischaemic heart disease. In the <span class="sm-j-n">—</span> countries with ILO data, some <span class="sm-j-mill">—</span> million employed people now work 49 hours or more a week. On the globe, the "Mental health and suicide" layer marks the twelve highest suicide rates, and the colours show total, male and female suicide and the share of long hours.</p>
+<p class="fuente">Sources: WHO; ILO, ILOSTAT (employment by actual weekly hours worked, EMP_TEMP_SEX_HOW_NB_A); Pega et al. (2021), <em>Environment International</em> 154: 106595; rate of surplus value from the map's central estimate. Own calculation.</p>
+<details class="como">
+<summary>How is it calculated?</summary>
+<p><strong>Suicide.</strong> Crude suicide mortality rate per 100,000 inhabitants, total and by sex, from the WHO <em>Global Health Estimates</em> (2000–2021). In countries with good civil registration the WHO starts from registered deaths; elsewhere it models them. World deaths are the world rate times World Bank population. On the globe the latest figure up to six years before the chosen year is used.</p>
+<p><strong>Long hours.</strong> Share of the employed working 49 hours or more a week (actual hours worked, ILO labour force surveys), latest year available for each country since 2010.</p>
+<p><strong>The cross-check.</strong> For 2019 (before the pandemic), countries are split into three equal groups by their estimated rate of surplus value (or by the share of long hours), and the median suicide rate of each group is compared. Spearman's rank correlation is also computed. It is not a causal model: it controls neither for recording quality nor for any other variable, and only shows how the figures are distributed.</p>
+<p><strong>What is missing.</strong> Depression and anxiety (prevalence by country, IHME, <em>Global Burden of Disease 2023</em>) will be added when the data are available.</p>
+</details>
+</section>
 <section id="ia" class="seccion" hidden>
 <h2 id="the-artificial-intelligence-corporations">The artificial intelligence corporations</h2>
 <p>Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom and AMD, according to their financial statements filed with the SEC. In <span id="ia-fin">—</span> they appropriated <span id="ia-pct-corp">—</span> of US corporate profits and around <span id="ia-pct-mundo">—</span> of the world mass of gross profit; their investment is equivalent to <span id="ia-pct-inv">—</span> of US private non-residential investment.</p>
@@ -1404,11 +1425,11 @@
 <p>Doctoral research by Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, approved for his candidacy in the Doctoral Programme in Sociology (ICSyH-BUAP), to be completed in August 2029, carried out with a scholarship from SECIHTI (Mexico’s Secretariat of Science, Humanities, Technology and Innovation), number 4052073. Thanks to the Mexican working class, which makes this scholarship possible. Theoretical framework: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>How to cite: Jiménez Cea (2026), <em>Cognitive Map of Capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Open-source code (MIT) and derived data (CC BY 4.0) on <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="downloads.html">Downloads</a>. <a href="methodology.html">Methodology</a>. <a href="glossary.html">Glossary</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Edit the texts</a>.</p>
 </footer>
-<script src="i18n.js?v=d20f5032612112149"></script>
-<script src="../app.js?v=d20f5032612112149"></script>
-<script src="../explorador.js?v=d20f5032612112149" defer></script>
+<script src="i18n.js?v=a61218f2612120729"></script>
+<script src="../app.js?v=a61218f2612120729"></script>
+<script src="../explorador.js?v=a61218f2612120729" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="mapa-textos.js?v=d20f5032612112149" defer></script>
-<script src="../mapa-cognitivo.js?v=d20f5032612112149" data-modo="fondo" defer></script>
+<script src="mapa-textos.js?v=a61218f2612120729" defer></script>
+<script src="../mapa-cognitivo.js?v=a61218f2612120729" data-modo="fondo" defer></script>
 </body>
 </html>

@@ -249,7 +249,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "salud",
     "titulo": "Mental health and suicide",
-    "texto": "In 2021 some 723,000 people in the world died by suicide: 9.1 per 100,000 inhabitants, men twice as often as women. So-called mental illness has a social constitution: exploitation does not explain the whole phenomenon, but without it nothing can be understood. The map does not show \"more exploitation, more suicide\" country by country. The highest rates are in southern Africa, South Korea, Guyana and Suriname, and in the post-Soviet societies of capitalist restoration. Working weeks of 55 hours or more caused some 745,000 deaths in 2016."
+    "texto": "In 2021 some 723,000 people in the world died by suicide: 9.1 per 100,000 inhabitants, men twice as often as women. So-called mental illness has a social constitution: exploitation does not explain the whole phenomenon, but without it nothing can be understood. The map does not show \"more exploitation, more suicide\" country by country. The highest rates are in southern Africa, South Korea, Guyana, Suriname and Uruguay, and in the post-Soviet societies of capitalist restoration. Working weeks of 55 hours or more caused some 745,000 deaths in 2016."
    },
    {
     "clave": "antagonismo",
