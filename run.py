@@ -4,7 +4,7 @@
     python run.py --sin-descarga  # recalcula con los datos ya descargados
 """
 import argparse, json, os
-from sismografo import antagonismo, armas, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
+from sismografo import antagonismo, armas, china, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
@@ -113,6 +113,10 @@ if __name__ == '__main__':
         reaccion.construir()   # site/data/reaccion.json: redes, gobiernos, V-Dem, refugiados, fronteras, oligarcas (Globo, inicio §10l)
     except Exception as e:  # noqa: BLE001
         print('Nuevas formas de reacción omitidas:', repr(e))
+    try:
+        china.construir(descarga=not a.sin_descarga)   # site/data/china.json: proletarización, plusvalor, deuda, protesta (CDM), mercado mundial (inicio §10m)
+    except Exception as e:  # noqa: BLE001
+        print('China omitida:', repr(e))
     import glob, shutil
     desc = os.path.join(RAIZ, 'site', 'descargas'); os.makedirs(desc, exist_ok=True)
     files = sorted(glob.glob(os.path.join(out, '*.csv')))

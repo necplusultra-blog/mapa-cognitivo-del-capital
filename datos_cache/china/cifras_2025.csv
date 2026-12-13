@@ -1,0 +1,33 @@
+clave,valor,unidad,anio,fuente,url
+migrantes_fuera,180.06,millones,2025,ONE: 2025年农民工监测调查报告,https://www.chinanews.com.cn/cj/2026/04-30/10613526.shtml
+migrantes_ciudad,130.92,millones (residen en ciudades sin hukou urbano),2025,ONE: 2025年农民工监测调查报告,https://www.chinanews.com.cn/cj/2026/04-30/10613526.shtml
+migrantes_mayores50,32.0,% de los migrantes,2025,ONE: 2025年农民工监测调查报告,https://www.stats.gov.cn/sj/zxfb/202604/t20260430_1963472.html
+migrantes_ingreso_alza,2.3,% nominal,2025,ONE: 2025年农民工监测调查报告,https://paper.people.com.cn/rmrbhwb/pc/content/202605/04/content_30154739.html
+construccion_2021,55.58,millones de migrantes en la construcción,2021,ONE (vía Caixin/Huxiu),https://m.huxiu.com/article/4855565.html
+construccion_2025,41.56,millones de migrantes en la construcción,2025,ONE (vía Caixin/Huxiu),https://m.huxiu.com/article/4855565.html
+salario_construccion,5880,yuan mensuales,2025,ONE: 2025年农民工监测调查报告,https://www.chinanews.com.cn/cj/2026/04-30/10613526.shtml
+salario_manufactura,5126,yuan mensuales,2025,ONE: 2025年农民工监测调查报告,https://www.chinanews.com.cn/cj/2026/04-30/10613526.shtml
+urbanizacion_residente,67.0,% de la población,2024,ONE,https://paper.people.com.cn/zgcsb/pc/content/202501/27/content_30054047.html
+urbanizacion_hukou,48.3,% de la población,2023,ONE (vía Diario del Pueblo),https://paper.people.com.cn/zgcsb/pc/content/202501/27/content_30054047.html
+horas_semana_2023,49.0,horas semanales (asalariados de empresas),2023,ONE,https://cj.sina.com.cn/articles/view/2660807713/9e98b42102701nxom
+horas_semana_2024,49.0,horas semanales (asalariados de empresas),2024,ONE,https://cj.sina.com.cn/articles/view/2660807713/9e98b42102701nxom
+horas_semana_2025,48.6,horas semanales (asalariados de empresas),2025,ONE,https://www.eeo.com.cn/2026/0122/781993.shtml
+horas_legales,44,horas semanales (límite legal),2025,Ley del Trabajo (vía Economic Observer),https://www.eeo.com.cn/2026/0122/781993.shtml
+salario_no_privado,129441,yuan anuales,2025,ONE: salarios urbanos 2025,https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202605/t20260515_1963707.html
+salario_privado,71590,yuan anuales,2025,ONE: salarios urbanos 2025,https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202605/t20260515_1963707.html
+salario_produccion,80739,yuan anuales (producción y afines; empresas grandes),2025,ONE: salarios urbanos 2025,https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202605/t20260515_1963707.html
+salario_directivos,210016,yuan anuales (mandos medios y superiores; empresas grandes),2025,ONE: salarios urbanos 2025,https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202605/t20260515_1963707.html
+inmobiliaria_inversion,8278.8,miles de millones de yuan,2025,ONE: inversión inmobiliaria 2025,https://www.stats.gov.cn/english/PressRelease/202601/t20260120_1962353.html
+inmobiliaria_inversion_var,-17.2,% anual,2025,ONE: inversión inmobiliaria 2025,https://www.stats.gov.cn/english/PressRelease/202601/t20260120_1962353.html
+inmobiliaria_inicios_var,-20.4,% anual (superficie iniciada),2025,ONE,https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962324.html
+inmobiliaria_ventas_var,-12.6,% anual (ventas de vivienda nueva en yuan),2025,ONE,https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962324.html
+inmobiliaria_stock,766.32,millones de m² sin vender,2025,ONE,https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962324.html
+privado_top100_2010,8,% de la capitalización de las 100 mayores cotizadas,2010,Huang y Véron (2022),https://www.piie.com/publications/working-papers/private-sector-advances-china-evolving-ownership-structures-largest
+privado_top100_2021,55.4,% (máximo de mediados de 2021),2021,PIIE,https://www.piie.com/research/piie-charts/2025/chinas-private-sector-gained-ground-again-among-countrys-top-corporations
+privado_top100_2024,33.5,% (mínimo de mediados de 2024),2024,PIIE,https://www.piie.com/research/piie-charts/2026/chinas-private-sector-rebound-continued-2025-fueled-new-economy
+privado_top100_2026,41,% (mediados de 2026),2026,PIIE,https://www.piie.com/research/piie-charts/2026/chinas-private-sector-keeps-expanding-2026-while-more-tech-manufacturers
+franja_2025,213.5,miles de millones de USD (contratos de construcción e inversiones),2025,Nedopil (2026),https://blogs.griffith.edu.au/asiainsights/china-belt-and-road-initiative-bri-investment-report-2025-2/
+franja_acumulado,1399,miles de millones de USD desde 2013,2025,Nedopil (2026),https://blogs.griffith.edu.au/asiainsights/china-belt-and-road-initiative-bri-investment-report-2025-2/
+franja_energia,43,% de 2025,2025,Nedopil (2026),https://blogs.griffith.edu.au/asiainsights/china-belt-and-road-initiative-bri-investment-report-2025-2/
+franja_mineria,32.6,miles de millones de USD en metales y minería,2025,Nedopil (2026),https://blogs.griffith.edu.au/asiainsights/china-belt-and-road-initiative-bri-investment-report-2025-2/
+franja_africa,61.2,miles de millones de USD en África,2025,Nedopil (2026),https://blogs.griffith.edu.au/asiainsights/china-belt-and-road-initiative-bri-investment-report-2025-2/

@@ -173,6 +173,22 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**China: accelerated capitalist modernisation (home page §10m)**
+
+- Chuang (2019). Sorghum and Steel: The Socialist Developmental Regime and the Forging of China. *Chuang*, 1. https://chuangcn.org/journal/one/sorghum-and-steel/
+- Chuang (2020). Measuring profitability. https://chuangcn.org/2020/06/measuring-profitability/
+- Freedom House (2026). *China Dissent Monitor*, downloadable database. https://chinadissent.net
+- Hart-Landsberg, M. and Burkett, P. (2005). *China and Socialism: Market Reforms and Class Struggle*. New York: Monthly Review Press.
+- Huang, T. and Véron, N. (2022). *The Private Sector Advances in China: The Evolving Ownership Structures of the Largest Companies in the Xi Jinping Era*. Working Paper 22-3. Washington: Peterson Institute for International Economics; and *China's State vs. Private Company Tracker* (half-yearly updates to 2026).
+- Kurz, R. (1991). *Der Kollaps der Modernisierung. Vom Zusammenbruch des Kasernensozialismus zur Krise der Weltökonomie*. Frankfurt am Main: Eichborn.
+- Li, M. (2017). Profit, Accumulation, and Crisis: Long-Term Movement of the Profit Rate in China, Japan, and the United States. *The Chinese Economy*, 50(6), 381–404.
+- Mbaye, S., Moreno Badia, M. and Chae, K. (2018). *Global Debt Database: Methodology and Sources*. IMF Working Paper 18/111. Washington: International Monetary Fund; *Global Debt Database* (2025 update).
+- Nedopil, C. (2026). *China Belt and Road Initiative (BRI) Investment Report 2025*. Brisbane: Griffith Asia Institute and Green Finance & Development Center. https://doi.org/10.25904/1912/5857
+- National Bureau of Statistics of China (2009–2026). *Migrant Worker Monitoring Survey Report* (农民工监测调查报告), 2008–2025; urban average wages 2025; real-estate investment 2025. Beijing: NBS.
+- Pun, N. (2005). *Made in China: Women Factory Workers in a Global Workplace*. Durham: Duke University Press.
+- Qi, H. (2017). Dynamics of the Rate of Surplus Value and the "New Normal" of the Chinese Economy. *Research in Political Economy*, 32, 105–129.
+- Roberts, M. (2023). IIPPE 2023 Part Two – China, profitability and financialisation. *The Next Recession* (blog).
+
 **New forms of reaction (home page §10l and Globe tab)**
 
 - Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J. et al. (2026). *V-Dem Dataset v16*. Varieties of Democracy (V-Dem) Project; via Our World in Data (liberal democracy index, freedom of expression, political regime).

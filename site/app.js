@@ -704,7 +704,7 @@ function drawGuerraDetalle(GG) {
 // Antagonismo de clase (inicio §10f): episodios fuertes de revuelta por año y cruce con la reproducción mundial
 function barrasApiladas(id, rows, series, o = {}) {
   const el = $(id); if (!el) return; el.replaceChildren();
-  const W = el.clientWidth || 640, H = o.height || 240, mt = 14, mb = 24, ml = 34, mr = 8;
+  const W = el.clientWidth || 640, H = o.height || 240, mt = 14, mb = 24, ml = o.ml || 34, mr = 8;
   const x = d3.scaleBand().domain(rows.map((r) => r.anio)).range([ml, W - mr]).padding(0.22);
   const tot = (r) => series.reduce((a, s) => a + (r[s.key] || 0), 0);
   const y = d3.scaleLinear().domain([0, d3.max(rows, tot) * 1.12]).nice().range([H - mb, mt]);
@@ -882,6 +882,50 @@ function drawSalud(M) {
     { tipfmt: d3.format(',.1f'), yfmt: d3.format(',.0f'), aria: 'Tasa mundial de suicidio por 100.000 habitantes, total, hombres y mujeres, 2000–2021' });
 }
 
+// China: la modernización capitalista acelerada (inicio §10m): sismografo/china.py → data/china.json
+function drawChina(M) {
+  if (!M || !M.resumen || !$('china')) return;
+  $('china').hidden = false;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  const R = M.resumen, K = M.cifras || {}, D = M.cdm || {}, EN = LANG === 'en';
+  const MES = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const fecha = (s) => { const [y, m] = s.split('-').map(Number); return EN ? `${MES[m - 1]} ${y}` : `${MES[m - 1]} de ${y}`; };
+  sc('cn-anio', String(R.anio)); sc('cn-obreros', f0(R.obreros)); sc('cn-p-obreros', f1(R.parte_obreros)); sc('cn-masa', f0(R.masa)); sc('cn-p-masa', f1(R.parte_masa));
+  sc('cn-migr', f0(R.migrantes)); sc('cn-migr08', f0(R.migrantes_2008)); if (K.migrantes_ciudad) sc('cn-ciudad', f0(K.migrantes_ciudad.valor));
+  sc('cn-ingreso', f0(R.ingreso)); sc('cn-masa00', f0(R.masa_2000)); sc('cn-emax', f2(R.e_max)); sc('cn-emax-a', String(R.e_max_anio)); sc('cn-e', f2(R.e)); sc('cn-e00', f2(R.e_2000));
+  sc('cn-tasa00', f1(R.tasa_2000)); sc('cn-tasa', f1(R.tasa_ult)); sc('cn-tasa-a', String(R.tasa_anio));
+  sc('cn-dp08', f0(R.deuda_privada_2008)); sc('cn-dp', f0(R.deuda_privada)); sc('cn-d-a', String(R.deuda_anio)); sc('cn-dh08', f0(R.deuda_hogares_2008)); sc('cn-dh', f0(R.deuda_hogares));
+  sc('cn-dg08', f0(R.deuda_gobierno_2008)); sc('cn-dg', f0(R.deuda_gobierno));
+  sc('cn-icio', f1(-R.icio_mm_h)); sc('cn-icio-a', String(R.icio_anio)); sc('cn-icio-p', f1(-R.icio_pct)); sc('cn-icio00', f0(-R.icio_2000)); sc('cn-icio-p00', f1(-R.icio_pct_2000));
+  if (D.total) { sc('cn-cdm', f0(D.total)); sc('cn-cdm-desde', fecha(D.desde)); sc('cn-cdm-hasta', fecha(D.hasta)); sc('cn-cdm-viv', f0(D.partes.vivienda)); sc('cn-cdm-trab', f0(D.partes.trabajo));
+    sc('cn-cdm-const', f0(D.trabajo_construccion_pct)); sc('cn-cdm-huelgas', f0(D.huelgas)); sc('cn-cdm-rep', f0(D.detenciones_o_violencia)); }
+  set('cn-migr-c', f0(R.migrantes)); set('cn-masa-c', f1(R.parte_masa) + PCT); if (K.horas_semana_2025) set('cn-horas-c', f1(K.horas_semana_2025.valor));
+  const S = M.serie;
+  const l1 = [tr('Proletarios productivos (estimación central)'), tr('Trabajadores migrantes (ONE)')];
+  legend('l-china-trabajo', l1, [3, 1]);
+  lineChart('c-china-trabajo', S, [{ key: 'obreros', label: l1[0], c: 3 }, { key: 'migrantes', label: l1[1], c: 1 }],
+    { tipfmt: (v) => f0(v) + ' M', yfmt: d3.format(',.0f'), aria: tr('Proletarios productivos y trabajadores migrantes en China, millones, 2000–2025') });
+  const l2 = [tr('Masa de plustrabajo'), tr('Proletarios productivos'), tr('Tasa de plusvalor'), tr('Tasa de ganancia (PWT)')];
+  legend('l-china-indices', l2, [3, 0, 1, 2]);
+  lineChart('c-china-indices', S, [{ key: 'i_masa', label: l2[0], c: 3 }, { key: 'i_obreros', label: l2[1], c: 0 }, { key: 'i_e', label: l2[2], c: 1 }, { key: 'i_tasa', label: l2[3], c: 2 }],
+    { ref: 100, tipfmt: d3.format('.1f'), yfmt: d3.format('.0f'), aria: tr('China: masa de plustrabajo, proletarios productivos, tasa de plusvalor y tasa de ganancia, índice 2000 = 100') });
+  const l3 = [tr('Empresas no financieras'), tr('Hogares'), tr('Gobierno general')];
+  legend('l-china-deuda', l3, [3, 1, 0]);
+  lineChart('c-china-deuda', M.deuda, [{ key: 'empresas', label: l3[0], c: 3 }, { key: 'hogares', label: l3[1], c: 1 }, { key: 'gobierno', label: l3[2], c: 0 }],
+    { tipfmt: (v) => f1(v) + PCT, yfmt: (v) => v + PCT, aria: tr('Deuda de China por sector, % del PIB, 2000–2024') });
+  if (D.por_anio) {
+    const l4 = [tr('Trabajo'), tr('Vivienda y propiedad'), tr('Tierra'), tr('Libertades'), tr('Otros')];
+    legend('l-china-cdm', l4, [3, 1, 2, 0, 4]);
+    const rows = D.por_anio.map((r) => ({ ...r, resto: r.otros + r.finanzas + r.covid }));
+    barrasApiladas('c-china-cdm', rows, [{ key: 'trabajo', label: l4[0], c: 3 }, { key: 'vivienda', label: l4[1], c: 1 }, { key: 'tierra', label: l4[2], c: 2 }, { key: 'libertades', label: l4[3], c: 0 }, { key: 'resto', label: l4[4], c: 4 }],
+      { ml: 44, ultimo: rows[rows.length - 1], aria: tr('Protestas en China por tipo, base descargable del China Dissent Monitor'), extra: (r) => [`${tr('Huelgas')}: ${r.huelgas}`] });
+    const el = $('c-china-cdm');
+    if (el && !$('c-china-cdm-nota')) { const p = document.createElement('p'); p.id = 'c-china-cdm-nota'; p.className = 'llano-mini';
+      p.textContent = tr('2022 desde mayo; * 2025 hasta julio (fin de la base descargable).'); el.after(p); }
+  }
+}
+
 function drawAMP(M) {
   if (!M || !M.serie || !M.serie.length) return;
   $('amp-bloque').hidden = false;
@@ -1040,5 +1084,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   get('mujeres').then((MJd) => { D.MJ = MJd; drawMujeres(MJd); }).catch(() => {});
   get('imperialismo').then((IMd) => { D.IM = IMd; drawImperialismo(IMd); }).catch(() => {});
   get('reaccion').then((RXd) => { D.RX = RXd; drawReaccion(RXd); }).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); if (D.IM) drawImperialismo(D.IM); if (D.RX) drawReaccion(D.RX); }, 150); });
+  get('china').then((CNd) => { D.CN = CNd; drawChina(CNd); }).catch(() => {});
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); if (D.IM) drawImperialismo(D.IM); if (D.RX) drawReaccion(D.RX); if (D.CN) drawChina(D.CN); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });
