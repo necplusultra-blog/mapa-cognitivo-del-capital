@@ -173,6 +173,22 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco de la Reserva de India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [base de datos, versión de julio de 2024, 1980-81 a 2022-23]. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. y Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Nuevas formas de reacción (portada §10l y pestaña Globo)**
+
+- Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J. et al. (2026). *V-Dem Dataset v16*. Varieties of Democracy (V-Dem) Project; vía Our World in Data (índice de democracia liberal, libertad de expresión, régimen político).
+- Lührmann, A., Tannenberg, M. y Lindberg, S. I. (2018). Regimes of the World (RoW): Opening New Avenues for the Comparative Study of Political Regimes. *Politics and Governance*, 6(1), 60–77. https://doi.org/10.17645/pag.v6i1.1214
+- Mudde, C. (2019). *The Far Right Today*. Cambridge: Polity.
+- Scholz, R. (2020). *Capital y patriarcado. La escisión del valor*. Santiago de Chile y Logroño: Mimesis y Pepitas de Calabaza.
+- Seymour, R. (2024). *Disaster Nationalism: The Downfall of Liberal Civilization*. Londres: Verso.
+- Toscano, A. (2025). *Fascismo tardío. Raza, capitalismo y las políticas de la crisis*. Madrid: Akal.
+- Traverso, E. (2018). *Las nuevas caras de la derecha*. Buenos Aires: Siglo XXI.
+- ACNUR (2026). Población refugiada por país de origen y de asilo, vía Our World in Data.
+- OIM (2026). *Missing Migrants Project. 2025 Annual Global Report*. Ginebra: Organización Internacional para las Migraciones.
+- DHS/ICE (2026). Deportaciones y detenciones, años fiscales 2024–2026 (según CBS News y otras fuentes de prensa).
+- Palantir Technologies (2026). *Fourth Quarter and Fiscal Year 2025 Results*. Business Wire, 2 de febrero de 2026.
+- AFSC (2026). *Palantir Technologies Inc.* Investigate (American Friends Service Committee).
+- Wikipedia (2026). «Patriots.eu», «Patriots for Europe», «European Conservatives and Reformists Party», «Europe of Sovereign Nations Party», «Madrid Forum» y «Border barrier», consultadas el 12 de diciembre de 2026.
+
 **Imperialismo y contienda geopolítica (portada §10k y pestaña Globo)**
 
 - Amin, S. (1973). *L'échange inégal et la loi de la valeur*. París: Anthropos.

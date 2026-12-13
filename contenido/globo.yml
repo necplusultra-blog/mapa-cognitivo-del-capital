@@ -51,6 +51,12 @@ mandos:
   color_efectivos: 'Efectivos militares en activo (IISS; escala log)'
   color_nuclear: 'Ojivas nucleares (SIPRI, 2026; escala log)'
   color_bloques: 'Bloques: OTAN, BRICS, OCS'
+  color_reaccion_pos: 'Nuevas formas de reacción: posición en el gobierno (dic. 2026)'
+  color_reaccion_esc: 'Escaños de los partidos de las redes de la nueva reacción (% de la cámara baja)'
+  color_democracia_d: 'Cambio del índice de democracia liberal, 2015–2025 (V-Dem)'
+  color_regimen: 'Régimen político, 2025 (V-Dem)'
+  color_refugiados_origen: 'Refugiados por país de origen (por mil habitantes; escala log)'
+  color_refugiados_asilo: 'Refugiados acogidos (por mil habitantes; escala log)'
   color_huelgas: Días no trabajados por huelga por mil trabajadores (OIT)
   color_protestas: Protestas por millón de habitantes (ACLED)
   color_revueltas: Episodios fuertes de revuelta de clase desde 2018
@@ -62,6 +68,8 @@ mandos:
   flujos_ia: Apropiación por las corporaciones de la IA
   flujos_armas: Transferencias de armas (SIPRI)
   flujos_bases: 'Bases militares en el extranjero'
+  flujos_redes: 'Redes de la nueva reacción'
+  flujos_muros: 'Muros y vallas fronterizas'
   flujos_cocaina: Rutas de la cocaína
   flujos_oro: Rutas del oro ilegal
   flujos_ninguno: Sin flujos
@@ -74,6 +82,7 @@ mandos:
   salud: 'Salud mental y suicidio'
   mujeres: 'Explotación de las mujeres'
   imperialismo: 'Imperialismo y contienda geopolítica'
+  reaccion: 'Nuevas formas de reacción'
   recorrer: Recorrer
   girar: Girar
   reproducir: Reproducir
@@ -135,6 +144,9 @@ panel:
   leyenda_feminicidio: 'anillo rosa: las doce tasas más altas de homicidio de mujeres (dato de 2015 en adelante)'
   leyenda_territorio: 'rombo: territorio donde el control conecta la cadena de valor (azul), la mina planetaria (ocre) o el genocidio (rojo)'
   leyenda_bases: 'arco: del país que despliega la base al país anfitrión; azul EE.UU., rojo Rusia, ámbar China, lila Reino Unido, verde Francia, rosa Turquía'
+  leyenda_redes: 'arco: de la sede o anfitrión de la red al país donde tiene partidos, firmantes o gobiernos aliados'
+  leyenda_muros: 'arco: del país que construye el muro o la valla al país vecino'
+  leyenda_reaccion: 'triángulo: países donde las redes de la nueva reacción encabezan el gobierno (rojo), lo integran (naranja) o lo sostienen en el parlamento (amarillo)'
   leyenda_billonarios: 'círculo dorado: billonarios en el país (Forbes, 2026); tamaño según el número'
   leyenda_monopolio: 'cuadrado azul: sede de alguna de las 50 mayores corporaciones del mundo por ingresos (Fortune Global 500, 2026)'
   minerales: principales minerales (parte de la producción mundial)
@@ -260,10 +272,16 @@ recorrido:
     texto: 'En 2021 se suicidaron unas 723.000 personas en el mundo: 9,1 por cada 100.000 habitantes, y los hombres el doble que las mujeres. La llamada enfermedad mental tiene una constitución social: la explotación no explica todo el fenómeno, pero sin ella no se entiende nada. El mapa no muestra «más explotación, más suicidio» país por país. Las tasas más altas están en el sur de África, en Corea del Sur, en Guyana, Surinam y Uruguay y en las sociedades postsoviéticas de la restauración capitalista. Las jornadas de 55 horas o más causaron unas 745.000 muertes en 2016.'
   - clave: mujeres
     titulo: 'Explotación de las mujeres'
-    texto: 'El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, sin pago: unos 16.400 millones de horas diarias, tres cuartos a cargo de ellas. La sexualidad está constituida por las relaciones de producción capitalistas: la explotación sexual forzada es parte del capital criminal, y la industria sexual y la pornografía son ramas que producen y se apropian de plusvalor. En 2025, 47.000 mujeres y niñas fueron asesinadas por su pareja o un familiar. El panel lee los datos desde tres perspectivas: Scholz, Federici y Fortunati.'
+    texto: 'El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, sin pago: unos 16.400 millones de horas diarias, tres cuartos a cargo de ellas. La sexualidad está constituida por las relaciones de producción capitalistas: la explotación sexual forzada es parte del capital criminal, y la industria sexual y la pornografía son ramas que producen o se apropian de plusvalor. En 2025, 47.000 mujeres y niñas fueron asesinadas por su pareja o un familiar. El panel lee los datos desde tres perspectivas: Scholz, Federici y Fortunati.'
   - clave: imperialismo
     titulo: 'Imperialismo y contienda geopolítica'
     texto: 'En 2024 las economías de ingreso bajo y medio pagaron en neto unos 586 mil millones de dólares de ingreso primario, y en 2025, 1,4 billones de servicio de la deuda externa. Nueve Estados tienen 12.187 ojivas nucleares. Las guerras en Irán, Ucrania, Gaza, Sudán y el Congo se libran donde el control del territorio conecta las cadenas de valor, la mina planetaria y el genocidio. El panel lee los datos desde Lenin y Luxemburgo, el intercambio desigual, Harvey, Kurz y la tesis de la que forma parte este mapa.'
+  - clave: reaccion
+    titulo: 'Nuevas formas de reacción'
+    texto: 'Partidos de las redes de la nueva reacción —Patriotas por Europa, ECR, ESN, el Foro de Madrid, la CPAC y el Escudo de las Américas— encabezan el gobierno en siete países, entre ellos EE.UU., Italia y Argentina. En 2025 vivía bajo regímenes autocráticos el 74 % de la población mundial, frente a la mitad en 2005. El panel muestra el debate sobre su naturaleza, las redes, los oligarcas tecnológicos y el régimen de fronteras.'
+  - clave: reaccion_imperialismo
+    titulo: 'Reacción e imperialismo'
+    texto: 'Las redes de la nueva reacción (arcos de colores), las bases militares en el extranjero y los muros fronterizos (arcos blancos), sobre el cambio de la democracia liberal desde 2015. Las redes se anudan en EE.UU. y en Europa occidental; los partidos de estas redes pesan más en las economías que reciben tiempo de trabajo en el comercio que en las que lo ceden; donde gobiernan, el gasto militar subió más desde 2015; y casi nueve de cada diez refugiados huyen de los países donde se libran las guerras en curso.'
   - clave: antagonismo
     titulo: El antagonismo de clase
     texto: 'La reproducción del capital es también reproducción de la relación de clase y de su antagonismo. Los círculos marcan los epicentros de las revueltas y huelgas generales más fuertes desde 2018; los rojos tuvieron un contenido de clase explícito. Las luchas en el trabajo se concentran en Europa, Argentina, India y Nigeria; las revueltas por los precios de la subsistencia, en economías de tasa de plusvalor alta, como Sudán, Irán, Kazajistán, Sri Lanka o Kenia. Los arcos siguen al valor que esas economías ceden o reciben.'
@@ -382,6 +400,68 @@ vivienda:
   precio_fila: precio de la vivienda frente al ingreso, 2000–{anio}
   comprar: '¿Cuánta gente no puede comprar una vivienda? No hay una cifra mundial. Las aproximaciones: el precio de la vivienda creció más que el ingreso en la mayoría de los países de la OCDE desde 2000; en Chile y Colombia más de seis de cada diez personas del 20 % más pobre gastan más del 40 % de su ingreso en hipoteca o alquiler, y en EE.UU., casi la mitad.'
   nota: 'Banco Mundial, Plataforma de Pobreza y Desigualdad (líneas de 3,00, 4,20 y 8,30 USD diarios, PPA de 2021; el último dato de cada país puede ser de años distintos); OCDE, base de vivienda asequible (HC3.1 personas sin hogar, HC1.2 sobrecarga del costo de la vivienda; las definiciones nacionales de «sin hogar» difieren mucho y las cifras no son comparables entre sí) e indicadores analíticos de precios de la vivienda.'
+reaccion:
+  titulo: 'Nuevas formas de reacción'
+  parrafo: 'El mapa reúne bajo el nombre de «nuevas formas de reacción» a los partidos, movimientos y gobiernos que participan en las redes internacionales documentadas de la nueva derecha: Patriotas por Europa, los Conservadores y Reformistas Europeos (ECR) con sus socios mundiales, Europa de las Naciones Soberanas (ESN), el Foro de Madrid, la CPAC con sus ediciones internacionales y el Escudo de las Américas. El criterio no es una clasificación propia: es la red que ellos mismos forman. El panel muestra su fuerza electoral, sus gobiernos, sus vínculos con los oligarcas tecnológicos, el régimen de fronteras y su relación con el imperialismo.'
+  mil: 'mil'
+  c_encabeza: 'países donde estas redes encabezan el gobierno (dic. 2026): {l}'
+  c_autocracia: 'de la población mundial vivía bajo regímenes autocráticos en 2025 ({a} % en 2005; V-Dem)'
+  c_migrantes: 'migrantes muertos o desaparecidos en las rutas en 2025 (OIM); más de {t} mil desde 2014'
+  c_deport: 'mil deportaciones del ICE en el año fiscal 2026, récord ({a} mil en 2024)'
+  h_debate: 'Un debate abierto sobre su naturaleza'
+  debate: 'No hay acuerdo sobre cómo nombrar el fenómeno ni sobre su especificidad histórica. Se habla de neofascismo; de «posfascismo» (Traverso), para subrayar las raíces fascistas de algunas fuerzas sin identificarlas con el fascismo de entreguerras; de «fascismo tardío» (Toscano), de «nacionalismo de desastre» (Seymour); en la ciencia política, de «derecha radical populista» (Mudde), la categoría que usan la mayoría de las bases de datos. El mapa usa «nuevas formas de reacción» como nombre amplio y deja abierta esa discusión. El criterio de las redes deja fuera fuerzas que la literatura también discute —el BJP de Modi, el gobierno de Erdoğan, el régimen de Putin—; los colores de V-Dem muestran la autocratización también allí.'
+  h_redes: 'Las redes'
+  red_patriotas: 'Patriotas por Europa'
+  red_ecr: 'Conservadores y Reformistas Europeos (ECR)'
+  red_esn: 'Europa de las Naciones Soberanas (ESN)'
+  red_foro_madrid: 'Foro de Madrid'
+  red_cpac: 'CPAC'
+  red_escudo: 'Escudo de las Américas'
+  redtxt_patriotas: 'partido y grupo del Parlamento Europeo fundados por Orbán en 2024; desde febrero de 2025, el Likud de Netanyahu es miembro observador.'
+  redtxt_ecr: 'partido europeo de Meloni; sus socios mundiales incluyen al Partido Republicano de EE.UU. y al Likud.'
+  redtxt_esn: 'partido y grupo del Parlamento Europeo encabezados por la AfD.'
+  redtxt_foro_madrid: 'red impulsada por Vox; la Carta de Madrid (2020) la firman, entre otros, Milei, Kast, Eduardo Bolsonaro, Keiko Fujimori, Meloni y Abascal.'
+  redtxt_cpac: 'la conferencia de la derecha estadounidense, con ediciones en Japón (desde 2017), Australia, Brasil y Corea del Sur (2019), Hungría, México e Israel (2022), Argentina (2024) y Polonia (2025).'
+  redtxt_escudo: 'alianza de seguridad de gobiernos de la región convocada por Trump en Doral (7 de marzo de 2026), dos meses después de la captura de Maduro.'
+  redes_nota: '{n} partidos de {p} países tienen escaños o presencia en estas redes; en total, {t} países participan en alguna. Escaños en la cámara baja según las tablas de miembros de cada red en Wikipedia (12 de diciembre de 2026); posición en el gobierno verificada en prensa.'
+  h_gobiernos: 'Dónde gobiernan'
+  gobiernos_nota: 'Porcentaje de escaños de la cámara baja que suman los partidos de las redes. Encabezan el gobierno: Trump (EE.UU.), Meloni (Italia), Babiš (Chequia), Milei (Argentina), Kast (Chile, desde marzo de 2026), Fujimori (Perú, desde julio de 2026) y Bukele (El Salvador). En Colombia gobierna desde agosto de 2026 De la Espriella, con el apoyo de Trump; en Hungría, Orbán pasó a la oposición en 2026; en Israel, el Likud pasó a la oposición en diciembre de 2026.'
+  pos_encabeza: 'encabeza el gobierno'
+  pos_gobierno: 'en el gobierno'
+  pos_apoyo: 'apoyo parlamentario'
+  pos_oposicion: 'oposición'
+  pos_escudo: 'Estado aliado (Escudo de las Américas)'
+  pos_extraparlamentario: 'sin escaños'
+  pos_sin_dato: 'sin dato de su posición'
+  h_oligarcas: 'Oligarcas tecnológicos'
+  oligarcas_nota: 'Palantir, fundada por Peter Thiel y dirigida por Alex Karp, reúne en una sola empresa el capital de la inteligencia artificial y la violencia de Estado: seguimiento de migrantes para el ICE, identificación de blancos para el Pentágono y la OTAN, y una alianza con el Ministerio de Defensa de Israel durante la guerra en Gaza. Thiel financió el ascenso de J. D. Vance; Musk fue el mayor donante de la elección de 2024 y apoyó a la AfD.'
+  h_lecturas: 'Cuatro lecturas'
+  l_toscano: '<b>Toscano y Seymour.</b> Para Toscano (<i>Fascismo tardío</i>), el fascismo es una posibilidad recurrente del capitalismo racial, y su forma tardía ya no moviliza masas para expandirse: defiende privilegios nacionales, raciales y de propiedad en un capitalismo estancado, y trae de vuelta a las metrópolis la violencia que el colonialismo ejerció fuera. Para Seymour (<i>Nacionalismo de desastre</i>), la nueva derecha se alimenta de fantasías de catástrofe y conspiración que brotan de la descomposición de la civilización liberal. Leídos así, los muros, las deportaciones y la retórica del «reemplazo» son la administración nacionalista de una crisis que no se resuelve.'
+  l_kurz: '<b>Kurz y Scholz.</b> Para Kurz, el racismo, el antisemitismo y el nacionalismo son ideologías de crisis: el sujeto de la competencia, amenazado por la desustancialización del trabajo, se vuelve contra quienes declara sobrantes. Scholz añade que la crisis embrutece al patriarcado («asilvestramiento»): la masculinidad amenazada se rearma contra las mujeres y contra el «género». Leídos así, la nueva reacción es la forma política de la competencia de aniquilación en el colapso de la modernización.'
+  l_traverso: '<b>Traverso.</b> El «posfascismo» (<i>Las nuevas caras de la derecha</i>) es un fenómeno de transición: algunas fuerzas tienen raíces fascistas, pero actúan dentro de las instituciones democráticas, sin milicias de masas ni proyecto de Estado totalitario, y la islamofobia ocupa el lugar que tuvo el antisemitismo. Leídos así, los datos muestran un fenómeno heterogéneo y todavía abierto, que puede estabilizarse en democracias autoritarias o desembocar en algo nuevo.'
+  l_propia: '<b>La lectura de la tesis.</b> La tesis no busca una definición más del fascismo contemporáneo: pregunta qué necesidades objetivas impone la articulación actual de las contratendencias y en qué medida las nuevas formas de reacción son la expresión y la administración política de esas necesidades. Donde el capital reconstituye sus límites en un estadio más alto de productividad y de destructividad, esas necesidades son la gestión de poblaciones sobrantes (muros, deportaciones, cárceles), el control de la mina planetaria y de las cadenas de valor (el Escudo de las Américas, Venezuela), el rearme como campo de acumulación y la fusión del capital tecnológico con la violencia de Estado, que encarna Palantir: un capitalismo posneoliberal, ultratecnológico y neomalthusiano de crisis. Estos grupos se amalgaman con determinados Estados nacionales en la competencia capitalista mundial: Estados Unidos e Israel, con sus aliados, son los baluartes estatales de la nueva reacción en Occidente, como muestra la red (el Partido Republicano y el Likud entre los socios de ECR y de los Patriotas, la CPAC en Israel). Frente a la revuelta, todas las fracciones del orden tienden a unirse en un partido del orden. <span class="muted">(Resumen preparado a partir de la tesis y de <i>Revuelta, capital y praxis social</i>; pendiente de revisión de Pablo.)</span>'
+  h_imperialismo: 'Reacción e imperialismo'
+  imperialismo: 'De las {rn} economías que reciben tiempo de trabajo en el comercio (ICIO, 2024), {re} tienen partidos de estas redes con al menos el 5 % de los escaños y {rg} los tienen en el gobierno; de las {cn} que lo ceden, {ce} y {cg}. En los {ng} países donde estas fuerzas encabezan, integran o sostienen el gobierno, la mediana del gasto militar es del {gg} % del PIB en 2025 (resto: {gr} %) y subió {dg} puntos desde 2015 (resto: {dr}); el índice de democracia liberal de V-Dem varió en mediana {lg} entre 2015 y 2025 (resto: {lr}) y el de libertad de expresión, {eg} (resto: {er}). En la OTAN, la cumbre de La Haya (2025) fijó la meta del 5 % del PIB para 2035. De los {rt} millones de refugiados que registra ACNUR en {ra}, el {rp} % huye de los países donde se libran las guerras en curso; la reacción en los países de destino hace de esa población el blanco de su política. Son magnitudes lado a lado, no relaciones causales: la posición en el gobierno es la de diciembre de 2026 y los casos son pocos.'
+  h_fronteras: 'Régimen de fronteras'
+  fronteras: 'La lista de Wikipedia registra {m} muros y vallas fronterizas con unos {km} mil kilómetros (los más largos: China–Vietnam y Myanmar, India–Bangladés, Pakistán–Afganistán, México–EE.UU.). La OIM documentó {d25} migrantes muertos o desaparecidos en 2025 ({d24} en 2024, el récord) y {ac} desde 2014, un mínimo del número real. El ICE deportó a {ice} personas en el año fiscal 2026 ({ice24} en 2024) y llegó a tener más de {det} detenidas.'
+  top_origen: 'Refugiados por país de origen, {a} (ACNUR; sin los refugiados palestinos bajo mandato del OOPS/UNRWA)'
+  en_guerra: 'guerra en curso'
+  h_autocracia: 'Autocratización'
+  autocracia: 'En {a}, según V-Dem, el {ac} % de la población mundial vivía en autocracias cerradas, el {ae} % en autocracias electorales, el {de} % en democracias electorales y el {dl} % en democracias liberales; en 2005, las autocracias reunían al {au5} % y las democracias liberales al {dl5} %.'
+  nota: 'Fuentes: Wikipedia (miembros de Patriots.eu, ECR Party, ESN Party, Foro de Madrid; fichas de partidos; «Border barrier»), 12 de diciembre de 2026; prensa para los gobiernos y las redes (VOA, CBS, CS Monitor, AP); V-Dem v16 y ACNUR, vía Our World in Data; OIM, Missing Migrants Project; DHS/ICE; Palantir (resultados de 2025), FEC y prensa para los oligarcas. Cada dato con su fuente en datos_cache/reaccion/.'
+  arco_muro: 'construido por {a}'
+  fila_redes: 'redes de la nueva reacción'
+  fila_partidos: 'partidos (escaños)'
+  fila_ldi: 'democracia liberal (V-Dem, 2025)'
+  desde_2015: 'desde 2015'
+  fila_regimen: 'régimen (V-Dem, 2025)'
+  reg_autocracia_cerrada: 'autocracia cerrada'
+  reg_autocracia_electoral: 'autocracia electoral'
+  reg_democracia_electoral: 'democracia electoral'
+  reg_democracia_liberal: 'democracia liberal'
+  fila_ref_origen: 'refugiados originarios'
+  fila_ref_asilo: 'refugiados acogidos'
+  por_mil: 'por mil hab.'
 imperialismo:
   titulo: 'Imperialismo y contienda geopolítica'
   parrafo: 'El imperialismo es la forma política y militar que adopta la reproducción mundial del capital: transferencias de valor, deuda, bases, bloques, armas, guerras y control de los territorios donde se cruzan la mina planetaria, las cadenas de valor y la destrucción de poblaciones. El panel muestra esas magnitudes y cómo se leen desde varias teorías, incluida la de la tesis de la que forma parte este mapa.'
@@ -444,7 +524,7 @@ imperialismo:
   fila_guerras: 'guerras en curso'
 mujeres:
   titulo: 'Explotación de las mujeres'
-  parrafo: 'No hay una sola manera de entender la relación entre patriarcado y capitalismo. El panel muestra cómo se leen los datos desde tres perspectivas. Lo común: el capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, en gran parte sin pago. La sexualidad está constituida socialmente por las relaciones de producción capitalistas y será mercancía mientras exista este modo de producción. La explotación sexual forzada y la trata son parte del capital criminal; la industria sexual y la pornografía, ramas capitalistas que producen y se apropian de plusvalor. El trabajo sexual se distingue de la trata, sin perder de vista que también está mediado por la explotación general de la sociedad capitalista. El mapa evita la carga moral que termina por criminalizar aún más a las trabajadoras sexuales.'
+  parrafo: 'No hay una sola manera de entender la relación entre patriarcado y capitalismo. El panel muestra cómo se leen los datos desde tres perspectivas. Lo común: el capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, en gran parte sin pago. La sexualidad está constituida socialmente por las relaciones de producción capitalistas y será mercancía mientras exista este modo de producción. La explotación sexual forzada y la trata son parte del capital criminal; la industria sexual y la pornografía, ramas capitalistas que producen o se apropian de plusvalor. El trabajo sexual se distingue de la trata, sin perder de vista que también está mediado por la explotación general de la sociedad capitalista. El mapa evita la carga moral que termina por criminalizar aún más a las trabajadoras sexuales.'
   mill: 'millones'
   mil: 'mil'
   mm_h_dia: 'mil millones de h al día'
@@ -463,7 +543,7 @@ mujeres:
   tiempo: 'En los {n} países con encuesta de uso del tiempo (el {cob} % de las mujeres de 15 años o más del mundo), la mediana es de {hm} horas diarias de trabajo doméstico y de cuidados no pagado para las mujeres y {hh} para los hombres ({r} veces más). Sumadas, las mujeres de esos países trabajan así unos {mm} mil millones de horas al año. Con la estimación mundial de la OIT (16.400 millones de horas diarias, con datos de mediados de la década de 2010, el 76,2 % a cargo de mujeres) son unos {oit} mil millones de horas al año: {v} veces la masa mundial de plustrabajo asalariado productivo ({masa} mil millones de horas). La comparación sólo pone las magnitudes lado a lado; qué significa depende de la perspectiva. La pobreza de tiempo es su resultado: {fuera} millones de mujeres en edad de trabajar quedan fuera de la fuerza de trabajo por el trabajo de cuidados, frente a {fh} millones de hombres (OIT, 2018).'
   sexual_p: 'Según la OIT, en 2021 había 6,3 millones de personas en explotación sexual comercial forzada, 4,9 millones de ellas mujeres y niñas. Generan unos {g} mil millones de dólares de ganancias ilegales al año, de los {gt} mil millones del trabajo forzado: con menos de un cuarto de las víctimas, la explotación sexual da casi tres cuartos de las ganancias. Es parte del capital criminal, y la rama criminal del mapa ya la cuenta. Víctimas de trata detectadas entre 2018 y 2022 (UNODC): {v} en {n} países; el {pm} % mujeres y niñas; el {ps} % con fines de explotación sexual, y de ellas el {psm} % mujeres y niñas. Lo detectado depende de la policía y los tribunales de cada país: no mide la trata, sino lo que el Estado ve de ella.'
   prostitucion_p: 'Régimen legal de la prostitución: prohibición en {p} países; abolicionismo (vender es legal, organizar no) en {a}; neoabolicionismo o «modelo nórdico» (se castiga a quien paga) en {n}; legalización regulada en {l}; despenalización en {d}. La forma legal decide cuánto se criminaliza a quienes venden, no si la sexualidad deja de ser mercancía. El trabajo sexual se distingue de la trata, pero también está mediado por la explotación general: la necesidad de vender algo para vivir.'
-  plataformas_p: 'OnlyFans (Fenix International) procesó {f} mil millones de dólares de pagos de fans en su año fiscal 2025: quienes crean contenido recibieron {c} mil millones y la empresa retuvo {i} mil millones (el 20 %), con {g} millones de ganancia antes de impuestos, {dv} millones de dividendos para su dueño y {e} empleados. De {ca} millones de cuentas creadoras, {act} millones tuvieron ingresos en el año. Pornhub y las demás marcas de Aylo (del fondo Ethical Capital Partners) no publican cuentas. Con muy pocos asalariados, la plataforma se apropia de una parte del ingreso de trabajadoras y trabajadores formalmente por cuenta propia; cómo se clasifica ese ingreso (salario a destajo, renta o ganancia comercial) es una decisión teórica pendiente.'
+  plataformas_p: 'OnlyFans (Fenix International) procesó {f} mil millones de dólares de pagos de fans en su año fiscal 2025: quienes crean contenido recibieron {c} mil millones y la empresa retuvo {i} mil millones (el 20 %), con {g} millones de ganancia antes de impuestos, {dv} millones de dividendos para su dueño y {e} empleados. De {ca} millones de cuentas creadoras, {act} millones tuvieron ingresos en el año. Pornhub y las demás marcas de Aylo (del fondo Ethical Capital Partners) no publican cuentas. Con muy pocos asalariados, lo que retiene la plataforma es una renta sobre ingresos ajenos: no es ganancia comercial ni salario a destajo. Quienes crean contenido son formalmente cuentapropistas y el contenido digital se vende a un precio de monopolio; los pagos salen de ingreso gastado, del salario de quienes consumen (lo que Marx llama explotación secundaria, El capital, tomo III, cap. XXXVI) y de plusvalor redistribuido. La excepción son las agencias que emplean «chatters» asalariados: ahí sí hay una parte de plusvalor producido.'
   violencia_p: 'En 2025 fueron asesinadas intencionalmente unas {t} mujeres y niñas; {p} (el 60 %) por su pareja o un familiar, cinco por hora. La tasa de esos feminicidios es de {af} por 100.000 mujeres en África, {am} en América y {eu} en Europa (UNODC y ONU Mujeres, 2026). La mediana de mujeres de 15 a 49 años que sufrieron violencia física o sexual de su pareja en el último año es del {vm} % en {vn} países (OMS, 2023). El color «homicidio de mujeres» muestra todos los homicidios intencionales de mujeres, no sólo los feminicidios.'
   nota: 'Fuentes: ONU, base de los indicadores de los ODS (5.4.1 uso del tiempo; 16.2.2 trata, UNODC; 16.1.1 homicidio por sexo, UNODC; 5.2.1 violencia de pareja, OMS); OIT, Walk Free y OIM (2022); OIT (2018 y 2024); UNODC y ONU Mujeres (2026); cuentas de Fenix International (Companies House) según la prensa; régimen legal: mapa de Wikimedia Commons (rev. 29 sep. 2025), con correcciones anotadas en el repositorio.'
   por_100mil: 'homicidios de mujeres por 100.000 mujeres'

@@ -1,0 +1,48 @@
+construye,frontera_con,km,nombre,fuente
+USA,MEX,1749,Muro México–Estados Unidos,https://en.wikipedia.org/wiki/Border_barrier
+ISR,PSE,708,Muro de Cisjordania,https://en.wikipedia.org/wiki/Border_barrier
+ISR,EGY,245,Barrera Israel–Egipto,https://en.wikipedia.org/wiki/Border_barrier
+ISR,LBN,11,Barrera Israel–Líbano,https://en.wikipedia.org/wiki/Border_barrier
+ESP,MAR,19,Vallas de Ceuta y Melilla,https://en.wikipedia.org/wiki/Border_barrier
+HUN,SRB,175,Valla Hungría–Serbia,https://en.wikipedia.org/wiki/Border_barrier
+HUN,HRV,41,Valla Hungría–Croacia,https://en.wikipedia.org/wiki/Border_barrier
+GRC,TUR,200,Valla del Evros,https://en.wikipedia.org/wiki/Border_barrier
+BGR,TUR,30,Valla Bulgaria–Turquía,https://en.wikipedia.org/wiki/Border_barrier
+POL,BLR,186,Barrera Polonia–Bielorrusia,https://en.wikipedia.org/wiki/Border_barrier
+LTU,BLR,502,Barrera Lituania–Bielorrusia,https://en.wikipedia.org/wiki/Border_barrier
+FIN,RUS,200,Barrera Finlandia–Rusia,https://en.wikipedia.org/wiki/Border_barrier
+EST,RUS,110,Barrera Estonia–Rusia,https://en.wikipedia.org/wiki/Border_barrier
+LVA,RUS,90,Valla Letonia–Rusia,https://en.wikipedia.org/wiki/Border_barrier
+SVN,HRV,220,Barrera Eslovenia–Croacia,https://en.wikipedia.org/wiki/Border_barrier
+AUT,SVN,4,Barrera austriaca,https://en.wikipedia.org/wiki/Border_barrier
+GBR,FRA,1,Barrera de Calais,https://en.wikipedia.org/wiki/Border_barrier
+DNK,DEU,70,Valla Dinamarca–Alemania,https://en.wikipedia.org/wiki/Border_barrier
+MKD,GRC,30,Barrera Macedonia del Norte–Grecia,https://en.wikipedia.org/wiki/Border_barrier
+SRB,MKD,240,Barrera Serbia–Macedonia del Norte,https://en.wikipedia.org/wiki/Border_barrier
+TUR,SYR,764,Muro Turquía–Siria,https://en.wikipedia.org/wiki/Border_barrier
+TUR,IRN,170,Muro Turquía–Irán,https://en.wikipedia.org/wiki/Border_barrier
+IND,BGD,3268,Barrera India–Bangladés,https://en.wikipedia.org/wiki/Border_barrier
+IND,PAK,550,Barrera India–Pakistán,https://en.wikipedia.org/wiki/Border_barrier
+IND,MMR,1624,Barrera India–Myanmar,https://en.wikipedia.org/wiki/Border_barrier
+PAK,AFG,2670,Barrera Pakistán–Afganistán,https://en.wikipedia.org/wiki/Border_barrier
+IRN,AFG,100,Barrera Irán–Afganistán,https://en.wikipedia.org/wiki/Border_barrier
+SAU,IRQ,900,Barrera Arabia Saudita–Irak,https://en.wikipedia.org/wiki/Border_barrier
+SAU,YEM,75,Barrera Arabia Saudita–Yemen,https://en.wikipedia.org/wiki/Border_barrier
+CHN,PRK,1416,Valla China–Corea del Norte,https://en.wikipedia.org/wiki/Border_barrier
+CHN,VNM,3468,Muro China–Vietnam y Myanmar,https://en.wikipedia.org/wiki/Border_barrier
+EGY,PSE,3,Barrera Egipto–Gaza,https://en.wikipedia.org/wiki/Border_barrier
+ZAF,ZWE,225,Frontera Sudáfrica–Zimbabue,https://en.wikipedia.org/wiki/Border_barrier
+BWA,ZWE,500,Valla Botsuana–Zimbabue,https://en.wikipedia.org/wiki/Border_barrier
+DOM,HTI,,Valla dominicano-haitiana,https://en.wikipedia.org/wiki/Border_barrier
+MAR,DZA,150,Barrera Marruecos–Argelia,https://en.wikipedia.org/wiki/Border_barrier
+KWT,IRQ,193,Barrera Kuwait–Irak,https://en.wikipedia.org/wiki/Border_barrier
+TKM,UZB,1700,Barrera Turkmenistán–Uzbekistán,https://en.wikipedia.org/wiki/Border_barrier
+UZB,KGZ,870,Barrera Uzbekistán–Kirguistán,https://en.wikipedia.org/wiki/Border_barrier
+OMN,YEM,288,Barrera Omán–Yemen,https://en.wikipedia.org/wiki/Border_barrier
+ARE,OMN,410,Barrera Emiratos–Omán,https://en.wikipedia.org/wiki/Border_barrier
+JOR,SYR,100,Barrera Jordania–Siria,https://en.wikipedia.org/wiki/Border_barrier
+TUN,LBY,200,Barrera Túnez–Libia,https://en.wikipedia.org/wiki/Border_barrier
+MMR,BGD,271,Valla Myanmar–Bangladés,https://en.wikipedia.org/wiki/Border_barrier
+THA,MYS,650,Barrera Tailandia–Malasia,https://en.wikipedia.org/wiki/Border_barrier
+KEN,SOM,13,Barrera Kenia–Somalia,https://en.wikipedia.org/wiki/Border_barrier
+CHL,BOL,,Zanja Chile–Bolivia,https://en.wikipedia.org/wiki/Border_barrier

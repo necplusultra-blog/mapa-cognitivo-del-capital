@@ -6,7 +6,7 @@ cuidados no pagados y feminicidios; pobreza de tiempo de las mujeres en todo lo 
 Marco (Pablo): hay distintas perspectivas sobre la relación entre patriarcado y capitalismo; las más importantes,
 para él, son las de Roswitha Scholz, Silvia Federici y Leopoldina Fortunati, y el sitio explica cómo se leen los
 datos desde cada una. La explotación sexual forzada y la trata son parte del capital criminal; la explotación
-sexual y la pornografía son ramas capitalistas que producen y se apropian de plusvalor. Sin la carga moral del
+sexual y la pornografía son ramas capitalistas que producen o se apropian de plusvalor. Sin la carga moral del
 abolicionismo que criminaliza a las trabajadoras sexuales: la sexualidad está constituida socialmente por las
 relaciones de producción capitalistas y será mercancía mientras exista ese modo de producción; el trabajo sexual
 se distingue de la trata, sin perder de vista que también está mediado por la explotación general.

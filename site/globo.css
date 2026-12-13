@@ -293,3 +293,14 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .tabla-mini { width: 100%; border-collapse: collapse; font-size: .74rem; margin: .3rem 0; }
 .tabla-mini th, .tabla-mini td { padding: 3px 4px; border-bottom: 1px solid rgba(255,255,255,.07); text-align: right; }
 .tabla-mini th:first-child, .tabla-mini td:first-child { text-align: left; color: #b9b4a6; }
+
+/* nuevas formas de reacción: gobiernos, redes y muros */
+.marca-reaccion { transform: translate(-6px, -6px); display: flex; align-items: center; gap: 5px; pointer-events: auto; cursor: help; white-space: nowrap; }
+.marca-reaccion i { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid #d94a3a; flex: none; filter: drop-shadow(0 0 2px #000); }
+.marca-reaccion.pos-gobierno i { border-top-color: #e8833a; }
+.marca-reaccion.pos-apoyo i { border-top-color: #e8c04a; }
+.marca-reaccion span { font-size: .66rem; letter-spacing: .04em; color: #f1d6cf; text-shadow: 0 0 3px #000, 0 0 6px #000; }
+.marca-reaccion-mini, .simbolo .rxm { display: inline-block; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid #d94a3a; background: none !important; margin: 3px 1px 0; flex: none; }
+.red-pt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.mini-arc.arc-redes, .simbolo .arc-redes { border-image: linear-gradient(90deg, #4f7bd6, #9a6ad9, #e0a030, #e05a5a) 1; }
+.mini-arc.arc-muros, .simbolo .arc-muros { border-image: linear-gradient(90deg, #8c8c96, #ebebf5) 1; }

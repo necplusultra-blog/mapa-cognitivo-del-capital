@@ -682,6 +682,12 @@ content:
           - name: flujos_bases
             label: "flujos bases"
             type: string
+          - name: flujos_redes
+            label: "flujos redes"
+            type: string
+          - name: flujos_muros
+            label: "flujos muros"
+            type: string
           - name: flujos_cocaina
             label: "flujos cocaina"
             type: string
@@ -808,6 +814,24 @@ content:
           - name: color_bloques
             label: "color bloques"
             type: string
+          - name: color_reaccion_pos
+            label: "color reaccion pos"
+            type: text
+          - name: color_reaccion_esc
+            label: "color reaccion esc"
+            type: text
+          - name: color_democracia_d
+            label: "color democracia d"
+            type: string
+          - name: color_regimen
+            label: "color regimen"
+            type: string
+          - name: color_refugiados_origen
+            label: "color refugiados origen"
+            type: text
+          - name: color_refugiados_asilo
+            label: "color refugiados asilo"
+            type: string
           - name: riqueza
             label: "riqueza"
             type: string
@@ -819,6 +843,9 @@ content:
             type: string
           - name: imperialismo
             label: "imperialismo"
+            type: string
+          - name: reaccion
+            label: "reaccion"
             type: string
       - name: panel
         label: "Panel lateral"
@@ -994,6 +1021,15 @@ content:
             type: text
           - name: leyenda_bases
             label: "leyenda bases"
+            type: text
+          - name: leyenda_redes
+            label: "leyenda redes"
+            type: text
+          - name: leyenda_muros
+            label: "leyenda muros"
+            type: text
+          - name: leyenda_reaccion
+            label: "leyenda reaccion"
             type: text
           - name: leyenda_billonarios
             label: "leyenda billonarios"
@@ -1500,6 +1536,193 @@ content:
           - name: nota
             label: "nota"
             type: text
+      - name: reaccion
+        label: "Nuevas formas de reacción"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: mil
+            label: "mil"
+            type: string
+          - name: c_encabeza
+            label: "c encabeza"
+            type: text
+          - name: c_autocracia
+            label: "c autocracia"
+            type: text
+          - name: c_migrantes
+            label: "c migrantes"
+            type: text
+          - name: c_deport
+            label: "c deport"
+            type: text
+          - name: h_debate
+            label: "h debate"
+            type: string
+          - name: debate
+            label: "debate"
+            type: text
+          - name: h_redes
+            label: "h redes"
+            type: string
+          - name: red_patriotas
+            label: "red patriotas"
+            type: string
+          - name: red_ecr
+            label: "red ecr"
+            type: string
+          - name: red_esn
+            label: "red esn"
+            type: string
+          - name: red_foro_madrid
+            label: "red foro madrid"
+            type: string
+          - name: red_cpac
+            label: "red cpac"
+            type: string
+          - name: red_escudo
+            label: "red escudo"
+            type: string
+          - name: redtxt_patriotas
+            label: "redtxt patriotas"
+            type: text
+          - name: redtxt_ecr
+            label: "redtxt ecr"
+            type: text
+          - name: redtxt_esn
+            label: "redtxt esn"
+            type: text
+          - name: redtxt_foro_madrid
+            label: "redtxt foro madrid"
+            type: text
+          - name: redtxt_cpac
+            label: "redtxt cpac"
+            type: text
+          - name: redtxt_escudo
+            label: "redtxt escudo"
+            type: text
+          - name: redes_nota
+            label: "redes nota"
+            type: text
+          - name: h_gobiernos
+            label: "h gobiernos"
+            type: string
+          - name: gobiernos_nota
+            label: "gobiernos nota"
+            type: text
+          - name: pos_encabeza
+            label: "pos encabeza"
+            type: string
+          - name: pos_gobierno
+            label: "pos gobierno"
+            type: string
+          - name: pos_apoyo
+            label: "pos apoyo"
+            type: string
+          - name: pos_oposicion
+            label: "pos oposicion"
+            type: string
+          - name: pos_escudo
+            label: "pos escudo"
+            type: string
+          - name: pos_extraparlamentario
+            label: "pos extraparlamentario"
+            type: string
+          - name: pos_sin_dato
+            label: "pos sin dato"
+            type: string
+          - name: h_oligarcas
+            label: "h oligarcas"
+            type: string
+          - name: oligarcas_nota
+            label: "oligarcas nota"
+            type: text
+          - name: h_lecturas
+            label: "h lecturas"
+            type: string
+          - name: l_toscano
+            label: "l toscano"
+            type: text
+          - name: l_kurz
+            label: "l kurz"
+            type: text
+          - name: l_traverso
+            label: "l traverso"
+            type: text
+          - name: l_propia
+            label: "l propia"
+            type: text
+          - name: h_imperialismo
+            label: "h imperialismo"
+            type: string
+          - name: imperialismo
+            label: "imperialismo"
+            type: text
+          - name: h_fronteras
+            label: "h fronteras"
+            type: string
+          - name: fronteras
+            label: "fronteras"
+            type: text
+          - name: top_origen
+            label: "top origen"
+            type: text
+          - name: en_guerra
+            label: "en guerra"
+            type: string
+          - name: h_autocracia
+            label: "h autocracia"
+            type: string
+          - name: autocracia
+            label: "autocracia"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
+          - name: arco_muro
+            label: "arco muro"
+            type: string
+          - name: fila_redes
+            label: "fila redes"
+            type: string
+          - name: fila_partidos
+            label: "fila partidos"
+            type: string
+          - name: fila_ldi
+            label: "fila ldi"
+            type: string
+          - name: desde_2015
+            label: "desde 2015"
+            type: string
+          - name: fila_regimen
+            label: "fila regimen"
+            type: string
+          - name: reg_autocracia_cerrada
+            label: "reg autocracia cerrada"
+            type: string
+          - name: reg_autocracia_electoral
+            label: "reg autocracia electoral"
+            type: string
+          - name: reg_democracia_electoral
+            label: "reg democracia electoral"
+            type: string
+          - name: reg_democracia_liberal
+            label: "reg democracia liberal"
+            type: string
+          - name: fila_ref_origen
+            label: "fila ref origen"
+            type: string
+          - name: fila_ref_asilo
+            label: "fila ref asilo"
+            type: string
+          - name: por_mil
+            label: "por mil"
+            type: string
       - name: imperialismo
         label: "Imperialismo y contienda geopolítica"
         type: object

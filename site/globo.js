@@ -35,16 +35,19 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
 
-  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false, AN = null, cargandoAN = false, GR = null, cargandoGR = false, VI = null, cargandoVI = false, RQ = null, cargandoRQ = false, SM = null, cargandoSM = false, MJ = null, cargandoMJ = false, IM = null, cargandoIM = false;
+  var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false, AN = null, cargandoAN = false, GR = null, cargandoGR = false, VI = null, cargandoVI = false, RQ = null, cargandoRQ = false, SM = null, cargandoSM = false, MJ = null, cargandoMJ = false, IM = null, cargandoIM = false, RX = null, cargandoRX = false;
+  var POSICIONES = ['encabeza', 'gobierno', 'apoyo', 'oposicion', 'escudo'];
+  var REGIMENES_V = ['autocracia_cerrada', 'autocracia_electoral', 'democracia_electoral', 'democracia_liberal'];
+  var COL_RED = { patriotas: '#4f7bd6', ecr: '#56b4d3', esn: '#9a6ad9', foro_madrid: '#e0a030', cpac: '#e05a5a', escudo: '#f08a3c' };
   var BLOQUES = ['otan', 'brics', 'brics_socio', 'ocs', 'brics_ocs'];
   var COL_DESP = { USA: '#6fa8ff', RUS: '#ff6b6b', CHN: '#ffb347', GBR: '#c9c9ff', FRA: '#9ad1c8', TUR: '#e08fd0' };
   var REGIMENES = ['legalizacion', 'despenalizacion', 'abolicionismo', 'neoabolicionismo', 'prohibicionismo', 'variable'];
-  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: false, hambre: false, vivienda: false, riqueza: false, salud: false, mujeres: false, imperialismo: false, sel: null, linea: null, girar: true, hover: null, paso: null };
+  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: false, hambre: false, vivienda: false, riqueza: false, salud: false, mujeres: false, imperialismo: false, reaccion: false, sel: null, linea: null, girar: true, hover: null, paso: null };
   var maxHex = 0, escalaHex = 1, reproduciendo = null, VISTA = { lat: 22, lng: 78, altitude: window.innerWidth <= 900 ? 3.3 : 2.6 };
 
   // flujos activos: varios a la vez (desde el 11 dic. 2026 las capas se combinan libremente)
   function fl(m) { return S.flujos.indexOf(m) >= 0; }
-  var FLUJOS = ['icio', 'mineria', 'granero', 'ia', 'armas', 'bases', 'cocaina', 'oro'];
+  var FLUJOS = ['icio', 'mineria', 'granero', 'ia', 'armas', 'bases', 'redes', 'muros', 'cocaina', 'oro'];
 
   // ------------------------------------------------------------------ magnitudes por país y año
   function i(anio) { return D.anios.indexOf(anio); }
@@ -61,6 +64,15 @@
     if (k === 'kcal') { var g = granPais(P.iso, anio); return g ? g[0] : null; }
     if (k === 'riq1' || k === 'riq50' || k === 'ing10') { var wq = datosRiqueza() && RQ.wid[P.iso] ? RQ.wid[P.iso] : null; return wq ? wq[k] : null; }
     if (k === 'pobreza' || k === 'pobreza830') { var pv = viPais(P.iso, anio); return pv ? pv[k === 'pobreza' ? 0 : 2] : null; }
+    if (['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'].indexOf(k) >= 0) {
+      var rq = datosReaccion() ? RX.paises[P.iso] : null; if (!rq) return null;
+      if (k === 'reaccion_pos') { var ix = POSICIONES.indexOf(rq.posicion); return ix >= 0 ? ix : null; }
+      if (k === 'reaccion_esc') return rq.esc_pct != null && rq.esc_pct > 0 ? rq.esc_pct : null;
+      if (k === 'democracia_d') return rq.ldi_d != null ? rq.ldi_d : null;
+      if (k === 'regimen') return rq.regimen != null ? rq.regimen : null;
+      if (k === 'refugiados_origen') return rq.ref_origen_mil > 0 ? rq.ref_origen_mil : null;
+      if (k === 'refugiados_asilo') return rq.ref_asilo_mil > 0 ? rq.ref_asilo_mil : null;
+    }
     if (['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques'].indexOf(k) >= 0) {
       var ip = datosImperialismo() ? IM.paises[P.iso] : null; if (!ip) return null;
       if (k === 'renta_primaria') return ip.renta ? ip.renta[2] : null;
@@ -156,6 +168,14 @@
     ESC.efectivos = { f: d3.scaleSequentialLog(rampaI).domain([1e3, 2e6]).clamp(true), d: [1e3, 2e6], dec: 0, log: true };
     ESC.nuclear = { f: d3.scaleSequentialLog(d3.interpolateRgbBasis(['#3a2a14', '#8a5a1c', '#e0a030', '#fff0b0'])).domain([50, 6000]).clamp(true), d: [50, 6000], dec: 0, log: true };
     var COL_BLOQ = ['#5b8fd9', '#d9a441', '#8a7a4a', '#c45c5c', '#e07b39'];
+    var COL_POS = ['#d94a3a', '#e8833a', '#e8c04a', '#6b7088', '#9a6ab0'];
+    ESC.reaccion_pos = { cat: true, cats: POSICIONES, pref: 'reaccion.pos_', f: function (i) { return COL_POS[Math.round(i)] || '#555'; }, d: [0, 4], dec: 0 };
+    ESC.reaccion_esc = { f: d3.scaleSequential(d3.interpolateRgbBasis(['#2b2226', '#6a2f30', '#b8463a', '#f08a5a', '#ffd0a8'])).domain([0, 40]).clamp(true), d: [0, 40], dec: 0, suf: ' %' };
+    ESC.democracia_d = { f: d3.scaleDiverging(d3.interpolateRgbBasis(['#d9573f', '#2a2c33', '#6a9ad8'])).domain([-0.3, 0, 0.3]).clamp(true), d: [-0.3, 0.3], dec: 2, div: true, divtick: ['−0,30', '0', '+0,30'] };
+    var COL_REG = ['#8a2a2a', '#c8743a', '#7a9ac0', '#3f6fc0'];
+    ESC.regimen = { cat: true, cats: REGIMENES_V, pref: 'reaccion.reg_', f: function (i) { return COL_REG[Math.round(i)] || '#555'; }, d: [0, 3], dec: 0 };
+    ESC.refugiados_origen = { f: d3.scaleSequentialLog(d3.interpolateRgbBasis(['#1e2230', '#3a4766', '#7385b3', '#c7d2f0'])).domain([0.1, 300]).clamp(true), d: [0.1, 300], dec: 1, log: true, ldec: 1 };
+    ESC.refugiados_asilo = { f: d3.scaleSequentialLog(d3.interpolateRgbBasis(['#1e2a26', '#2f5a4c', '#5fa58a', '#c4f0dc'])).domain([0.1, 300]).clamp(true), d: [0.1, 300], dec: 1, log: true, ldec: 1 };
     ESC.bloques = { cat: true, cats: BLOQUES, pref: 'imperialismo.bloque_', f: function (i) { return COL_BLOQ[Math.round(i)] || '#555'; }, d: [0, 4], dec: 0 };
     var rampaM = d3.interpolateRgbBasis(['#1c1a1e', '#3a2533', '#6b3150', '#b0517b', '#f0a6c4']);
     ESC.cuidados_m = { f: d3.scaleSequential(rampaM).domain([0, 7]).clamp(true), d: [0, 7], dec: 0 };
@@ -264,6 +284,20 @@
       A.sort(function (a, b) { return b.v - a.v; });
       if (S.sel) A = A.filter(function (a) { return a.de === S.sel || a.a === S.sel; });
       A = A.slice(0, S.sel ? 50 : 130);
+    } else if (m === 'redes') {
+      if (!datosReaccion()) return [];
+      RX.arcos.forEach(function (a) {
+        var P = D.paises[a[1]], Q = D.paises[a[2]]; if (!P || !Q || !P.centro || !Q.centro) return;
+        A.push({ modo: 'redes', startLat: P.centro[0], startLng: P.centro[1], endLat: Q.centro[0], endLng: Q.centro[1], v: 1, red: a[0], de: a[1], a: a[2] });
+      });
+      if (S.sel) A = A.filter(function (a) { return a.de === S.sel || a.a === S.sel; });
+    } else if (m === 'muros') {
+      if (!datosReaccion()) return [];
+      RX.muros.forEach(function (w) {
+        var P = D.paises[w[0]], Q = D.paises[w[1]]; if (!P || !Q || !P.centro || !Q.centro) return;
+        A.push({ modo: 'muros', startLat: P.centro[0], startLng: P.centro[1], endLat: Q.centro[0], endLng: Q.centro[1], v: 1, de: w[0], a: w[1], km: w[2], nombre: w[3] });
+      });
+      if (S.sel) A = A.filter(function (a) { return a.de === S.sel || a.a === S.sel; });
     } else if (m === 'bases') {
       if (!datosImperialismo()) return [];
       IM.bases.forEach(function (b) {
@@ -284,6 +318,8 @@
   function colorArco(d) {
     if (d.modo === 'ia') return ['rgba(180, 156, 240, .15)', 'rgba(180, 156, 240, .95)'];
     if (d.modo === 'armas') return ['rgba(255, 138, 61, .25)', 'rgba(255, 138, 61, 1)'];
+    if (d.modo === 'redes') { var cr = d3.color(COL_RED[d.red] || '#aaaaaa'); return [cr.copy({ opacity: 0.2 }).formatRgb(), cr.copy({ opacity: 0.95 }).formatRgb()]; }
+    if (d.modo === 'muros') return ['rgba(200, 200, 210, .25)', 'rgba(235, 235, 245, .95)'];
     if (d.modo === 'bases') { var cb = d3.color(COL_DESP[d.de] || '#aaaaaa'); return [cb.copy({ opacity: 0.2 }).formatRgb(), cb.copy({ opacity: 0.95 }).formatRgb()]; }
     if (d.modo === 'granero') return ['rgba(196, 204, 92, .22)', 'rgba(226, 222, 120, .95)'];
     if (d.modo === 'mineria') { var c = d3.color(CMIN[d.grupo] || C.ocre); var c0 = c.copy({ opacity: 0.25 }), c1 = c.copy({ opacity: 0.95 }); return [c0.formatRgb(), c1.formatRgb()]; }
@@ -295,6 +331,8 @@
     var h;
     if (d.modo === 'icio') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + '<br><span class="n">' + fmt(d.v, 2) + ' ' + T('panel.mil_millones_h') + '</span>';
     else if (d.modo === 'armas') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + '<br><span class="n">' + fmt(d.v, 0) + ' ' + T('armas.tiv') + ' · ' + d.y0 + '–' + d.y1 + '</span>';
+    else if (d.modo === 'redes') h = esc(nomR(d.de)) + ' → ' + esc(nomR(d.a)) + '<br><span class="n">' + esc(T('reaccion.red_' + d.red)) + '</span>';
+    else if (d.modo === 'muros') h = esc(d.nombre) + '<br><span class="n">' + esc(T('reaccion.arco_muro', { a: nomR(d.de) })) + (d.km ? ' · ' + fmt(d.km, 0) + ' km' : '') + '</span>';
     else if (d.modo === 'bases') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + '<br><span class="n">' + esc(T('imperialismo.arco_base')) + '</span>';
     else if (d.modo === 'granero') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + ' · ' + esc(T('granero.prod_' + d.prod)) + '<br><span class="n">' + fmt(d.v, 1) + ' ' + T('granero.bill_kcal') + '</span>';
     else if (d.modo === 'mineria') h = esc(nom(d.de)) + ' → ' + esc(nom(d.a)) + ' · ' + esc(T('mina.grupo_' + d.grupo)) + '<br><span class="n">' + fmt(d.v, 2) + ' ' + T('panel.mil_millones_usd') + ' · ' + fmt(d.h, 0) + ' M h</span>';
@@ -433,6 +471,24 @@
     if (br && oc) return 4; if (br) return 1; if (oc) return 3; if (b.indexOf('BRICS*') >= 0) return 2;
     return null;
   }
+  // ---- nuevas formas de reacción (sismografo/reaccion.py → data/reaccion.json)
+  function datosReaccion() {
+    if (RX || cargandoRX) return RX;
+    cargandoRX = true;
+    fetch(BASE + 'data/reaccion.json').then(function (r) { return r.json(); }).then(function (j) { RX = j; }).catch(function (e) { if (window.console) console.error(e); RX = { paises: {}, resumen: { encabeza: [] }, cruces: {}, arcos: [], regimenes: [], top_origen: [], muros: [], oligarcas: [], teatros: [] }; }).then(function () { actualizarCapas(); });
+    return null;
+  }
+  function nomR(iso) { var n = nom(iso); if (n !== iso) return n; var q = RX && RX.paises[iso]; return q ? (LANG === 'es' ? q.es : q.en) : iso; }
+  function marcadoresReaccion() {
+    if (!S.reaccion || !datosReaccion()) return [];
+    var M = [];
+    Object.keys(RX.paises).forEach(function (k) {
+      var q = RX.paises[k], P = D.paises[k];
+      if (!P || !P.centro || ['encabeza', 'gobierno', 'apoyo'].indexOf(q.posicion) < 0) return;
+      M.push({ lat: P.centro[0], lng: P.centro[1], tipo: 'reaccion', iso: k, q: q });
+    });
+    return M;
+  }
   function marcadoresImperialismo() {
     if (!S.imperialismo || !datosImperialismo()) return [];
     return IM.territorios.map(function (t) { return { lat: t.lat, lng: t.lng, tipo: 'territorio', t: t }; });
@@ -569,7 +625,7 @@
     var A = arcos();
     G.arcsData(A.map(function (a) { return Object.assign({}, a, { capa: 'base' }); }).concat(A));
     G.pointsData(puntosGuerra());
-    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales(), marcadoresAntag(), nucleosGranero(), marcadoresHambre(), marcadoresVivienda(), marcadoresRiqueza(), marcadoresSalud(), marcadoresMujeres(), marcadoresImperialismo()));
+    G.htmlElementsData(etiquetas().concat(anillos(), marcadoresGuerra(), sedesIA(), zonasExtraccion(), etiquetasMinerales(), marcadoresAntag(), nucleosGranero(), marcadoresHambre(), marcadoresVivienda(), marcadoresRiqueza(), marcadoresSalud(), marcadoresMujeres(), marcadoresImperialismo(), marcadoresReaccion()));
     setTimeout(leyenda, 60);
     if (todo !== false) { panel(); chispa(); }
   }
@@ -649,6 +705,11 @@
         if (d.tipo === 'monopolio') {
           e.className = 'marca-monopolio'; e.style.width = e.style.height = d.px.toFixed(0) + 'px';
           e.title = nom(d.iso) + ': ' + d.m.n + ' ' + T('riqueza.de_las_50') + ' · ' + fmt(d.m.ingresos, 0) + ' ' + T('panel.mil_millones_usd'); return e;
+        }
+        if (d.tipo === 'reaccion') {
+          e.className = 'marca-reaccion pos-' + d.q.posicion;
+          e.innerHTML = '<i></i>';
+          e.title = nomR(d.iso) + ' · ' + T('reaccion.pos_' + d.q.posicion) + ((d.q.partidos || []).length ? ': ' + d.q.partidos.map(function (x) { return x[0]; }).join(', ') : ''); return e;
         }
         if (d.tipo === 'territorio') {
           var tt = d.t, ej = tt.ejes[0];
@@ -797,6 +858,15 @@
       if (VI && VI.sobrecarga[iso] && VI.sobrecarga[iso][0] != null) h += fila(T('vivienda.sobrecarga_fila'), fmt(VI.sobrecarga[iso][0], 0) + ' %' + (VI.sobrecarga[iso][2] != null ? ' · ' + T('vivienda.quintil_bajo') + ' ' + fmt(VI.sobrecarga[iso][2], 0) + ' %' : ''));
       if (VI && VI.precio[iso] && VI.precio[iso].v2000) h += fila(T('vivienda.precio_fila', { anio: VI.precio[iso].ultimo }), (VI.precio[iso].valor / VI.precio[iso].v2000 * 100 - 100 > 0 ? '+' : '') + fmt(VI.precio[iso].valor / VI.precio[iso].v2000 * 100 - 100, 0) + ' %');
     }
+    if ((S.reaccion || fl('redes') || ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'].indexOf(S.color) >= 0) && RX && RX.paises[iso]) {
+      var rq = RX.paises[iso];
+      if (rq.redes && rq.redes.length) h += fila(T('reaccion.fila_redes'), rq.redes.map(function (r) { return T('reaccion.red_' + r); }).join(', '));
+      if (rq.partidos && rq.partidos.length) h += fila(T('reaccion.fila_partidos'), rq.partidos.map(function (x) { return esc(x[0]) + ' ' + x[1] + '/' + x[2] + ' (' + esc(T('reaccion.pos_' + x[3])) + ')'; }).join('; '));
+      if (rq.ldi != null) h += fila(T('reaccion.fila_ldi'), fmt(rq.ldi, 2) + (rq.ldi_d != null ? ' (' + (rq.ldi_d > 0 ? '+' : '') + fmt(rq.ldi_d, 2) + ' ' + T('reaccion.desde_2015') + ')' : ''));
+      if (rq.regimen != null) h += fila(T('reaccion.fila_regimen'), T('reaccion.reg_' + REGIMENES_V[rq.regimen]));
+      if (rq.ref_origen) h += fila(T('reaccion.fila_ref_origen'), fmt(rq.ref_origen, 0) + (rq.ref_origen_mil != null ? ' (' + fmt(rq.ref_origen_mil, 1) + ' ' + T('reaccion.por_mil') + ')' : ''));
+      if (rq.ref_asilo) h += fila(T('reaccion.fila_ref_asilo'), fmt(rq.ref_asilo, 0) + (rq.ref_asilo_mil != null ? ' (' + fmt(rq.ref_asilo_mil, 1) + ' ' + T('reaccion.por_mil') + ')' : ''));
+    }
     if ((S.imperialismo || fl('bases') || ['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques'].indexOf(S.color) >= 0) && IM && IM.paises[iso]) {
       var ip = IM.paises[iso];
       if (ip.renta) h += fila(T('imperialismo.fila_renta', { anio: ip.renta[0] }), fmt(ip.renta[1], 1) + ' ' + T('panel.mil_millones_usd') + (ip.renta[2] != null ? ' (' + fmt(ip.renta[2], 1) + ' % ' + T('imperialismo.del_pib') + ')' : ''));
@@ -862,7 +932,7 @@
     }
     var h = '<button class="plegar" id="plegar" aria-expanded="false">' + esc(LANG === 'es' ? 'Capas' : 'Layers') + '</button><fieldset>';
     h += selector('columnas', ['obreros', 'plus', 'plus_neto', 'ninguno']);
-    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion', 'pobreza', 'pobreza830', 'sobrecarga', 'sinhogar', 'riq1', 'riq50', 'ing10', 'suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49', 'cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion', 'renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
+    h += selector('color', ['e', 'densidad', 'minutos', 'icio', 'renta', 'gasto', 'kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion', 'pobreza', 'pobreza830', 'sobrecarga', 'sinhogar', 'riq1', 'riq50', 'ing10', 'suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49', 'cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion', 'renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo', 'huelgas', 'protestas', 'revueltas', 'ninguno']);
     h += '<div class="grupo"><span class="tit">' + esc(T('mandos.flujos')) + '</span>';
     FLUJOS.forEach(function (m) { h += '<label class="chk"><input type="checkbox" data-flujo="' + m + '"' + (fl(m) ? ' checked' : '') + '> <i class="mini-arc arc-' + m + '"></i><span>' + esc(T('mandos.flujos_' + m)) + '</span></label>'; });
     h += '</div><div class="grupo"><span class="tit">' + esc(T('mandos.capas')) + '</span>';
@@ -875,6 +945,7 @@
     h += '<label class="chk"><input type="checkbox" id="chk-salud"' + (S.salud ? ' checked' : '') + '> <i class="marca-suicidio-mini"></i><span>' + esc(T('mandos.salud')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-mujeres"' + (S.mujeres ? ' checked' : '') + '> <i class="marca-feminicidio-mini"></i><span>' + esc(T('mandos.mujeres')) + '</span></label>';
     h += '<label class="chk"><input type="checkbox" id="chk-imperialismo"' + (S.imperialismo ? ' checked' : '') + '> <i class="marca-territorio-mini"></i><span>' + esc(T('mandos.imperialismo')) + '</span></label>';
+    h += '<label class="chk"><input type="checkbox" id="chk-reaccion"' + (S.reaccion ? ' checked' : '') + '> <i class="marca-reaccion-mini"></i><span>' + esc(T('mandos.reaccion')) + '</span></label>';
     h += '</div><div class="fila"><button id="btn-todo">' + esc(T('mandos.todo')) + '</button><button id="btn-limpiar">' + esc(T('mandos.limpiar')) + '</button></div>';
     h += '<button class="btn-recorrer" id="btn-recorrer">' + esc(T('mandos.recorrer')) + '</button>';
     h += '<div class="fila"><button id="btn-girar"></button><button id="btn-encuadre">' + esc(T('mandos.encuadre')) + '</button></div></fieldset>';
@@ -892,6 +963,7 @@
         if (['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'].indexOf(r.value) >= 0) datosSalud();
         if (['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'].indexOf(r.value) >= 0) datosMujeres();
         if (['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques'].indexOf(r.value) >= 0) datosImperialismo();
+        if (['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'].indexOf(r.value) >= 0) datosReaccion();
         actualizarCapas();
       });
     });
@@ -902,15 +974,17 @@
         if (m === 'armas' && c.checked) datosGuerra();
         if (m === 'granero' && c.checked) datosGranero();
         if (m === 'bases' && c.checked) datosImperialismo();
+        if ((m === 'redes' || m === 'muros') && c.checked) datosReaccion();
         actualizarCapas();
       });
     });
-    $('btn-todo').onclick = function () { S.flujos = FLUJOS.slice(); S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = S.salud = S.mujeres = S.imperialismo = true; datosVivienda(); datosRiqueza(); datosSalud(); datosMujeres(); datosImperialismo(); if (S.columnas === 'ninguno') S.columnas = 'obreros'; datosGuerra(); datosAntag(); datosGranero(); estimarEscalaHex(); mandos(); actualizarCapas(); };
-    $('btn-limpiar').onclick = function () { S.flujos = []; S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = S.salud = S.mujeres = S.imperialismo = false; S.columnas = 'ninguno'; S.color = 'ninguno'; S.linea = null; mandos(); actualizarCapas(); };
+    $('btn-todo').onclick = function () { S.flujos = FLUJOS.slice(); S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = S.salud = S.mujeres = S.imperialismo = S.reaccion = true; datosVivienda(); datosRiqueza(); datosSalud(); datosMujeres(); datosImperialismo(); datosReaccion(); if (S.columnas === 'ninguno') S.columnas = 'obreros'; datosGuerra(); datosAntag(); datosGranero(); estimarEscalaHex(); mandos(); actualizarCapas(); };
+    $('btn-limpiar').onclick = function () { S.flujos = []; S.criminal = S.guerra = S.antag = S.hambre = S.vivienda = S.riqueza = S.salud = S.mujeres = S.imperialismo = S.reaccion = false; S.columnas = 'ninguno'; S.color = 'ninguno'; S.linea = null; mandos(); actualizarCapas(); };
     $('chk-crimen').addEventListener('change', function () { S.criminal = this.checked; if (!S.criminal) S.linea = null; actualizarCapas(); });
     $('chk-guerra').addEventListener('change', function () { S.guerra = this.checked; actualizarCapas(); });
     $('chk-antag').addEventListener('change', function () { S.antag = this.checked; actualizarCapas(); });
     $('chk-riqueza').addEventListener('change', function () { S.riqueza = this.checked; if (S.riqueza) datosRiqueza(); actualizarCapas(); });
+    $('chk-reaccion').addEventListener('change', function () { S.reaccion = this.checked; if (S.reaccion) datosReaccion(); actualizarCapas(); });
     $('chk-imperialismo').addEventListener('change', function () { S.imperialismo = this.checked; if (S.imperialismo) datosImperialismo(); actualizarCapas(); });
     $('chk-mujeres').addEventListener('change', function () { S.mujeres = this.checked; if (S.mujeres) datosMujeres(); actualizarCapas(); });
     $('chk-salud').addEventListener('change', function () { S.salud = this.checked; if (S.salud) datosSalud(); actualizarCapas(); });
@@ -1017,6 +1091,7 @@
     if (S.hambre || S.color === 'subalimentacion' || S.color === 'inseguridad' || S.color === 'agudo' || S.color === 'desnutricion') h += seccionHambre();
     if (S.riqueza || ['riq1', 'riq50', 'ing10'].indexOf(S.color) >= 0) h += seccionRiqueza();
     if (S.vivienda || ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'].indexOf(S.color) >= 0) h += seccionVivienda();
+    if (S.reaccion || fl('redes') || fl('muros') || ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'].indexOf(S.color) >= 0) h += seccionReaccion();
     if (S.imperialismo || fl('bases') || ['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques'].indexOf(S.color) >= 0) h += seccionImperialismo();
     if (S.mujeres || ['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'].indexOf(S.color) >= 0) h += seccionMujeres();
     if (S.salud || ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'].indexOf(S.color) >= 0) h += seccionSalud();
@@ -1187,6 +1262,47 @@
     h += '<p class="fuente">' + esc(T('vivienda.sinhogar_lista')) + '</p><ol class="ranking">';
     Sh.slice(0, 8).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + ' <span class="muted">(' + esc(x[1].anio || '') + ')</span></span><span class="val">' + fmt(x[1].personas, 0) + '</span><span class="barra-r"><span style="width:' + (x[1].personas / Sh[0][1].personas * 100).toFixed(1) + '%;background:#d9b3ea"></span></span></li>'; });
     h += '</ol><p class="fuente">' + T('vivienda.comprar') + '</p><p class="fuente">' + T('vivienda.nota') + '</p>';
+    return h;
+  }
+  function seccionReaccion() {
+    var h = '<h3>' + esc(T('reaccion.titulo')) + '</h3>';
+    if (!datosReaccion()) return h + '<p class="fuente">…</p>';
+    var R = RX.resumen, C = RX.cruces, es = LANG === 'es';
+    h += '<p class="muted">' + T('reaccion.parrafo') + '</p>';
+    h += '<div class="cifras">' + cifra(R.encabeza.length, '', T('reaccion.c_encabeza', { l: R.encabeza.map(nomR).join(', ') }))
+      + cifra(fmt(R.autocracia_pct, 0) + ' %', '', T('reaccion.c_autocracia', { a: fmt(R.autocracia_pct_2005, 0) }))
+      + cifra(fmt(R.muertes_migrantes_2025, 0), '', T('reaccion.c_migrantes', { t: fmt(R.muertes_migrantes_acum / 1e3, 0) }))
+      + cifra(fmt(R.deportaciones_ice_2026 / 1e3, 0), T('reaccion.mil'), T('reaccion.c_deport', { a: fmt(R.deportaciones_ice_2024 / 1e3, 0) })) + '</div>';
+    h += '<h4>' + esc(T('reaccion.h_debate')) + '</h4><p class="fuente">' + T('reaccion.debate') + '</p>';
+    h += '<h4>' + esc(T('reaccion.h_redes')) + '</h4><ul class="lista-territorios">';
+    ['patriotas', 'ecr', 'esn', 'foro_madrid', 'cpac', 'escudo'].forEach(function (r) {
+      var ps = RX.arcos.filter(function (a) { return a[0] === r; }).map(function (a) { return nomR(a[2]); });
+      h += '<li><b><i class="red-pt" style="background:' + COL_RED[r] + '"></i>' + esc(T('reaccion.red_' + r)) + '</b> ' + esc(T('reaccion.redtxt_' + r)) + ' <span class="k">' + esc(ps.join(', ')) + '</span></li>';
+    });
+    h += '</ul><p class="fuente">' + T('reaccion.redes_nota', { n: R.n_partidos, p: R.n_paises_partidos, t: R.n_paises_red }) + '</p>';
+    var gob = Object.keys(RX.paises).filter(function (k) { return ['encabeza', 'gobierno', 'apoyo'].indexOf(RX.paises[k].posicion) >= 0; })
+      .sort(function (a, b) { return ({ encabeza: 0, gobierno: 1, apoyo: 2 })[RX.paises[a].posicion] - ({ encabeza: 0, gobierno: 1, apoyo: 2 })[RX.paises[b].posicion]; });
+    h += '<h4>' + esc(T('reaccion.h_gobiernos')) + '</h4><ol class="ranking">';
+    gob.forEach(function (k, i) {
+      var q = RX.paises[k], pt = (q.partidos || []).filter(function (x) { return ['encabeza', 'gobierno', 'apoyo'].indexOf(x[3]) >= 0; }).map(function (x) { return x[0]; }).join(', ');
+      h += '<li data-iso="' + k + '"><span class="pos">' + (i + 1) + '</span><span class="nom">' + esc(nomR(k)) + ' <span class="muted">(' + esc(T('reaccion.pos_' + q.posicion)) + (pt ? ': ' + esc(pt) : '') + ')</span></span><span class="val">' + (q.esc_pct != null ? fmt(q.esc_pct, 0) + ' %' : '') + '</span><span class="barra-r"><span style="width:' + Math.min(100, q.esc_pct || 0).toFixed(1) + '%;background:' + ESC.reaccion_pos.f(POSICIONES.indexOf(q.posicion)) + '"></span></span></li>';
+    });
+    h += '</ol><p class="fuente">' + T('reaccion.gobiernos_nota') + '</p>';
+    h += '<h4>' + esc(T('reaccion.h_oligarcas')) + '</h4><ul class="lista-territorios">';
+    RX.oligarcas.forEach(function (o) { h += '<li><b>' + esc(o[0]) + '</b> <span class="muted">(' + esc(o[1]) + ', ' + o[4] + ')</span><br>' + esc(es ? o[5] : o[6]) + ' <span class="k">' + esc(o[7].replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</span></li>'; });
+    h += '</ul><p class="fuente">' + T('reaccion.oligarcas_nota') + '</p>';
+    h += '<h4>' + esc(T('reaccion.h_lecturas')) + '</h4>';
+    ['toscano', 'kurz', 'traverso', 'propia'].forEach(function (k) { h += '<p class="fuente">' + T('reaccion.l_' + k) + '</p>'; });
+    h += '<h4>' + esc(T('reaccion.h_imperialismo')) + '</h4><p class="fuente">' + T('reaccion.imperialismo', { rn: C.recib_n, re: C.recib_esc5, rg: C.recib_gob, cn: C.ceden_n, ce: C.ceden_esc5, cg: C.ceden_gob,
+      gg: fmt(C.gasto_gob, 1), gr: fmt(C.gasto_resto, 1), dg: fmt(C.gasto_d_gob, 2), dr: fmt(C.gasto_d_resto, 2), lg: fmt(C.ldi_d_gob, 2), lr: fmt(C.ldi_d_resto, 2), eg: fmt(C.expr_d_gob, 2), er: fmt(C.expr_d_resto, 2), ng: C.n_gob,
+      rt: fmt(R.refugiados / 1e6, 1), ra: R.refugiados_anio, rp: fmt(R.refugiados_teatros_pct, 0) }) + '</p>';
+    h += '<h4>' + esc(T('reaccion.h_fronteras')) + '</h4><p class="fuente">' + T('reaccion.fronteras', { m: R.muros, km: fmt(R.muros_km / 1e3, 1), d25: fmt(R.muertes_migrantes_2025, 0), d24: fmt(R.muertes_migrantes_2024, 0), ac: fmt(R.muertes_migrantes_acum, 0), ice: fmt(R.deportaciones_ice_2026, 0), ice24: fmt(R.deportaciones_ice_2024, 0), det: fmt(R.detenidos_ice, 0) }) + '</p>';
+    h += '<p class="fuente">' + esc(T('reaccion.top_origen', { a: R.refugiados_anio })) + '</p><ol class="ranking">';
+    RX.top_origen.slice(0, 8).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nomR(x[0])) + (RX.teatros.indexOf(x[0]) >= 0 ? ' <span class="muted">· ' + esc(T('reaccion.en_guerra')) + '</span>' : '') + '</span><span class="val">' + fmt(x[1] / 1e6, 2) + ' M</span><span class="barra-r"><span style="width:' + (x[1] / RX.top_origen[0][1] * 100).toFixed(1) + '%;background:#9aa7c7"></span></span></li>'; });
+    h += '</ol>';
+    var u = RX.regimenes[RX.regimenes.length - 1], v = RX.regimenes.filter(function (r) { return r.anio === 2005; })[0];
+    h += '<h4>' + esc(T('reaccion.h_autocracia')) + '</h4><p class="fuente">' + T('reaccion.autocracia', { a: u.anio, ac: fmt(u.autocracia_cerrada, 0), ae: fmt(u.autocracia_electoral, 0), de: fmt(u.democracia_electoral, 0), dl: fmt(u.democracia_liberal, 0), dl5: fmt(v.democracia_liberal, 0), au5: fmt(v.autocracia_cerrada + v.autocracia_electoral, 0) }) + '</p>';
+    h += '<p class="fuente">' + T('reaccion.nota') + '</p>';
     return h;
   }
   function seccionImperialismo() {
@@ -1404,6 +1520,8 @@
     });
     if (fl('granero')) h += '<div class="simbolo"><i class="gra"></i><span>' + esc(T('panel.leyenda_granero_nucleo')) + '</span></div>';
     if (S.riqueza) h += '<div class="simbolo"><i class="bil"></i><span>' + esc(T('panel.leyenda_billonarios')) + '</span></div><div class="simbolo"><i class="mon"></i><span>' + esc(T('panel.leyenda_monopolio')) + '</span></div>';
+    if (S.reaccion) h += '<div class="simbolo"><i class="rxm"></i><span>' + esc(T('panel.leyenda_reaccion')) + '</span></div>';
+    if (fl('redes')) ['patriotas', 'ecr', 'esn', 'foro_madrid', 'cpac', 'escudo'].forEach(function (r) { h += '<div class="simbolo"><i style="background:' + COL_RED[r] + ';height:3px;border-radius:2px"></i><span>' + esc(T('reaccion.red_' + r)) + '</span></div>'; });
     if (S.imperialismo) h += '<div class="simbolo"><i class="ter"></i><span>' + esc(T('panel.leyenda_territorio')) + '</span></div>';
     if (S.mujeres) h += '<div class="simbolo"><i class="fem"></i><span>' + esc(T('panel.leyenda_feminicidio')) + '</span></div>';
     if (S.salud) h += '<div class="simbolo"><i class="sui"></i><span>' + esc(T('panel.leyenda_suicidio')) + '</span></div>';
@@ -1432,6 +1550,8 @@
     riqueza:     { vista: { lat: 35, lng: -30, altitude: 2.7 }, columnas: 'ninguno', color: 'riq1', flujos: ['ia'], criminal: false, guerra: false, riqueza: true },
     indigencia:  { vista: { lat: 15, lng: 40, altitude: 2.6 }, columnas: 'ninguno', color: 'pobreza830', flujos: [], criminal: false, guerra: false, vivienda: true },
     hambre:      { vista: { lat: 10, lng: 30, altitude: 2.5 }, columnas: 'ninguno', color: 'subalimentacion', flujos: ['granero'], criminal: false, guerra: true, hambre: true },
+    reaccion: { vista: { lat: 30, lng: -30, altitude: 2.4 }, columnas: 'ninguno', color: 'reaccion_pos', flujos: ['redes'], criminal: false, guerra: false, reaccion: true },
+    reaccion_imperialismo: { vista: { lat: 28, lng: 0, altitude: 2.6 }, columnas: 'ninguno', color: 'democracia_d', flujos: ['redes', 'bases', 'muros'], criminal: false, guerra: false, reaccion: true, imperialismo: true },
     imperialismo: { vista: { lat: 25, lng: 40, altitude: 2.5 }, columnas: 'ninguno', color: 'bloques', flujos: ['bases'], criminal: false, guerra: false, imperialismo: true },
     mujeres:     { vista: { lat: 10, lng: -20, altitude: 2.6 }, columnas: 'ninguno', color: 'cuidados_m', flujos: [], criminal: false, guerra: false, mujeres: true },
     salud:       { vista: { lat: 40, lng: 60, altitude: 2.6 }, columnas: 'ninguno', color: 'suicidio', flujos: [], criminal: false, guerra: false, salud: true },
@@ -1447,7 +1567,7 @@
     if (n == null || n < 0 || n >= P.length) { g.hidden = true; S.paso = null; return; }
     S.paso = n;
     var p = P[n], c = CONF[p.clave];
-    S.columnas = c.columnas; S.color = c.color; S.flujos = c.flujos.slice(); S.criminal = c.criminal; S.guerra = c.guerra; S.antag = !!c.antag; S.hambre = !!c.hambre; S.vivienda = !!c.vivienda; S.riqueza = !!c.riqueza; S.salud = !!c.salud; S.mujeres = !!c.mujeres; S.imperialismo = !!c.imperialismo; if (S.imperialismo || fl('bases')) datosImperialismo(); if (S.mujeres || S.color === 'cuidados_m') datosMujeres(); if (S.salud || S.color === 'suicidio') datosSalud(); if (S.riqueza || S.color === 'riq1') datosRiqueza(); if (S.vivienda || S.color === 'pobreza830') datosVivienda(); if (S.hambre || fl('granero') || S.color === 'kcal' || S.color === 'subalimentacion') datosGranero(); S.linea = null; S.sel = null;
+    S.columnas = c.columnas; S.color = c.color; S.flujos = c.flujos.slice(); S.criminal = c.criminal; S.guerra = c.guerra; S.antag = !!c.antag; S.hambre = !!c.hambre; S.vivienda = !!c.vivienda; S.riqueza = !!c.riqueza; S.salud = !!c.salud; S.mujeres = !!c.mujeres; S.imperialismo = !!c.imperialismo; S.reaccion = !!c.reaccion; if (S.reaccion || fl('redes') || fl('muros') || S.color === 'reaccion_pos' || S.color === 'democracia_d') datosReaccion(); if (S.imperialismo || fl('bases')) datosImperialismo(); if (S.mujeres || S.color === 'cuidados_m') datosMujeres(); if (S.salud || S.color === 'suicidio') datosSalud(); if (S.riqueza || S.color === 'riq1') datosRiqueza(); if (S.vivienda || S.color === 'pobreza830') datosVivienda(); if (S.hambre || fl('granero') || S.color === 'kcal' || S.color === 'subalimentacion') datosGranero(); S.linea = null; S.sel = null;
     estimarEscalaHex();
     if (S.girar) { S.girar = false; G.controls().autoRotate = false; botones(); }
     G.pointOfView(c.vista, 1600);

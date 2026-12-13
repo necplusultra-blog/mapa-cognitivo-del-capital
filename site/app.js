@@ -824,6 +824,22 @@ function drawImperialismo(M) {
     { tipfmt: (v) => d3.format(',.1f')(v) + PCT, yfmt: (v) => v + PCT, aria: tr('Parte de EE.UU. y de China en el PIB mundial (PPA) y en la manufactura mundial, 2000–2025') });
 }
 
+function drawReaccion(M) {
+  if (!M || !M.resumen || !$('reaccion')) return;
+  $('reaccion').hidden = false;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  const R = M.resumen, nm = (i) => (M.paises[i] ? (LANG === 'en' ? M.paises[i].en : M.paises[i].es) : i);
+  sc('rx-ne', String(R.encabeza.length)); sc('rx-lista', R.encabeza.map(nm).join(', '));
+  sc('rx-muros', String(R.muros)); sc('rx-mig', f0(R.muertes_migrantes_2025)); sc('rx-dep', f0(R.deportaciones_ice_2026));
+  sc('rx-ref', f1(R.refugiados / 1e6)); sc('rx-refp', f0(R.refugiados_teatros_pct));
+  set('rx-ne-c', String(R.encabeza.length)); set('rx-au-c', f0(R.autocracia_pct) + PCT); set('rx-dep-c', f0(R.deportaciones_ice_2026 / 1e3));
+  const rows = M.regimenes.map((r) => ({ anio: r.anio, autocracia: r.autocracia_cerrada + r.autocracia_electoral, cerrada: r.autocracia_cerrada, liberal: r.democracia_liberal, electoral: r.democracia_electoral }));
+  const lab = [tr('Autocracias (cerradas y electorales)'), tr('Autocracias cerradas'), tr('Democracias electorales'), tr('Democracias liberales')];
+  legend('l-reaccion', lab, [3, 2, 0, 1]);
+  lineChart('c-reaccion', rows, [{ key: 'autocracia', label: lab[0], c: 3 }, { key: 'cerrada', label: lab[1], c: 2 }, { key: 'electoral', label: lab[2], c: 0 }, { key: 'liberal', label: lab[3], c: 1 }],
+    { tipfmt: (v) => d3.format(',.1f')(v) + PCT, yfmt: (v) => v + PCT, aria: tr('Parte de la población mundial por régimen político según V-Dem, 1990–2025') });
+}
+
 function drawMujeres(M) {
   if (!M || !M.resumen || !$('mujeres')) return;
   $('mujeres').hidden = false;
@@ -1023,5 +1039,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   get('salud_mental').then((SMd) => { D.SM = SMd; drawSalud(SMd); }).catch(() => {});
   get('mujeres').then((MJd) => { D.MJ = MJd; drawMujeres(MJd); }).catch(() => {});
   get('imperialismo').then((IMd) => { D.IM = IMd; drawImperialismo(IMd); }).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); if (D.IM) drawImperialismo(D.IM); }, 150); });
+  get('reaccion').then((RXd) => { D.RX = RXd; drawReaccion(RXd); }).catch(() => {});
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); if (D.IM) drawImperialismo(D.IM); if (D.RX) drawReaccion(D.RX); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });
