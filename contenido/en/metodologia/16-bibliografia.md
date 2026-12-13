@@ -173,6 +173,27 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Imperialism and geopolitical rivalry (home page §10k and Globe tab)**
+
+- Amin, S. (1973). *L'échange inégal et la loi de la valeur*. Paris: Anthropos.
+- Emmanuel, A. (1969). *L'échange inégal. Essai sur les antagonismes dans les rapports économiques internationaux*. Paris: Maspero.
+- Harvey, D. (2003). *The New Imperialism*. Oxford: Oxford University Press.
+- Hickel, J., Hanbury Lemos, M. and Barbour, F. (2024). Unequal exchange of labour in the world economy. *Nature Communications*, 15, 6298. https://doi.org/10.1038/s41467-024-49687-y
+- Hung, H. (2022). *Clash of Empires: From "Chimerica" to the "New Cold War"*. Cambridge: Cambridge University Press.
+- Kurz, R. (2003). *Weltordnungskrieg. Das Ende der Souveränität und die Wandlungen des Imperialismus im Zeitalter der Globalisierung*. Bad Honnef: Horlemann.
+- Lenin, V. I. (1916). *Imperialism, the Highest Stage of Capitalism*.
+- Li, M. (2008). *The Rise of China and the Demise of the Capitalist World Economy*. New York: Monthly Review Press.
+- Luxemburg, R. (1913). *The Accumulation of Capital*.
+- Tricontinental: Institute for Social Research (2024). *Hyper-Imperialism: A Dangerous Decadent New Stage*. Studies on Contemporary Dilemmas, 4.
+- Vine, D., Deppen, P. and Bolger, L. (2021). *Drawdown: Improving U.S. and Global Security Through Military Base Closures Abroad*. Quincy Institute for Responsible Statecraft.
+- Kristensen, H. M. and Korda, M. (2026). World nuclear forces. In *SIPRI Yearbook 2026: Armaments, Disarmament and International Security*, ch. 8. Oxford: Oxford University Press / SIPRI.
+- IISS (2025). *The Military Balance 2025*. London: International Institute for Strategic Studies (via Wikipedia, "List of countries by number of military and paramilitary personnel").
+- Independent International Commission of Inquiry on the Occupied Palestinian Territory, including East Jerusalem, and Israel (2025 and 2026). Reports to the UN Human Rights Council and General Assembly.
+- Group of Experts on the Democratic Republic of the Congo (2026). Final report (S/2026/466). UN Security Council.
+- Chatham House (2025). *Gold and war in Sudan*. London: Royal Institute of International Affairs.
+- World Bank (2026). *World Development Indicators* and *International Debt Statistics* (BN.GSR.FCTY.CD, DT.TDS.DECT.CD, NV.IND.MANF.CD, NY.GDP.MKTP.PP.CD, IP.PAT.RESD).
+- Wikipedia (2026). "List of ongoing armed conflicts" and "List of countries with overseas military bases", accessed 12 December 2026.
+
 **Exploitation of women (home page §10j and Globe tab)**
 
 - Federici, S. (2004). *Caliban and the Witch: Women, the Body and Primitive Accumulation*. New York: Autonomedia. (Spanish edition: Madrid: Traficantes de Sueños, 2010.)

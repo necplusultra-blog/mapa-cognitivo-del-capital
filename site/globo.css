@@ -271,3 +271,25 @@ body.pagina-globo { --cede: #e2673f; --recibe: #7ea6d8; --crimen: #ff4d5e; --fon
 .marca-feminicidio { transform: translate(-50%, -50%); border-radius: 50%; background: rgba(176, 81, 123, .14); border: 1.5px solid rgba(240, 166, 196, .85); box-shadow: 0 0 0 2px rgba(240, 166, 196, .25); pointer-events: auto; cursor: help; }
 .marca-feminicidio-mini { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #f0a6c4; margin-top: 3px; flex: none; }
 .simbolo .fem { height: 10px; width: 10px; border-radius: 50%; border: 1.5px solid #f0a6c4; box-shadow: 0 0 0 2px rgba(240,166,196,.25); margin: 2px 2px 0; }
+/* imperialismo: territorios donde el control conecta cadena de valor, mina planetaria y genocidio */
+.marca-territorio { transform: translate(-6px, -6px); display: flex; align-items: center; gap: 5px; pointer-events: auto; cursor: help; white-space: nowrap; }
+.marca-territorio i { width: 10px; height: 10px; transform: rotate(45deg); border: 1.5px solid #e8e2d0; background: rgba(20, 20, 24, .7); flex: none; }
+.marca-territorio span { font-size: .66rem; letter-spacing: .04em; color: #e8e2d0; text-shadow: 0 0 3px #000, 0 0 6px #000; }
+.marca-territorio.eje-genocidio i { border-color: #ff5a5a; background: rgba(255, 90, 90, .35); }
+.marca-territorio.eje-mina i { border-color: #e0a030; background: rgba(224, 160, 48, .3); }
+.marca-territorio.eje-cadena i { border-color: #5bc0d9; background: rgba(91, 192, 217, .3); }
+.marca-territorio-mini { display: inline-block; width: 8px; height: 8px; transform: rotate(45deg); border: 1.5px solid #e8e2d0; margin: 3px 2px 0; flex: none; }
+.simbolo .ter { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid #e8e2d0; margin: 3px 3px 0; }
+.mini-arc.arc-bases { border-image: linear-gradient(90deg, #6fa8ff, #ff6b6b, #ffb347) 1; }
+.simbolo .arc-bases { border-image: linear-gradient(90deg, #6fa8ff, #ff6b6b, #ffb347) 1; }
+.lista-territorios { list-style: none; padding: 0; margin: .3rem 0 .6rem; font-size: .76rem; line-height: 1.45; color: var(--gris, #b9b4a6); }
+.lista-territorios li { margin-bottom: .55rem; }
+.lista-territorios b { color: #e8e2d0; font-weight: 500; }
+.lista-territorios .k { color: #8a867a; font-size: .7rem; }
+.ejes i { font-style: normal; font-size: .64rem; padding: 0 5px; margin-left: 4px; border-radius: 8px; border: 1px solid #555; }
+.ejes i.eje-genocidio { border-color: #ff5a5a; color: #ff8a8a; }
+.ejes i.eje-mina { border-color: #e0a030; color: #e9c070; }
+.ejes i.eje-cadena { border-color: #5bc0d9; color: #8fd6e8; }
+.tabla-mini { width: 100%; border-collapse: collapse; font-size: .74rem; margin: .3rem 0; }
+.tabla-mini th, .tabla-mini td { padding: 3px 4px; border-bottom: 1px solid rgba(255,255,255,.07); text-align: right; }
+.tabla-mini th:first-child, .tabla-mini td:first-child { text-align: left; color: #b9b4a6; }

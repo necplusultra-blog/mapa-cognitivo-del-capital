@@ -810,6 +810,20 @@ function drawRiqueza(Q) {
       tipExtra: (r) => [['Fortuna de los billonarios, % de la masa anual de plustrabajo', r.fortuna_pct_masa]] });
 }
 
+function drawImperialismo(M) {
+  if (!M || !M.resumen || !$('imperialismo')) return;
+  $('imperialismo').hidden = false;
+  const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
+  const R = M.resumen;
+  sc('im-ra', String(R.drenaje_anio)); sc('im-r', f0(-R.renta_primaria_neta_mmusd)); sc('im-rh', f0(R.renta_primaria_mm_h));
+  sc('im-da', String(R.deuda_anio)); sc('im-d', f0(R.servicio_deuda_mmusd)); sc('im-nuc', f0(R.nuclear_total));
+  set('im-r-c', f0(-R.renta_primaria_neta_mmusd)); set('im-nuc-c', f0(R.nuclear_total)); set('im-g-c', f0(R.muertes_guerras_2026 / 1e3));
+  const lab = [tr('EE.UU., PIB (PPA)'), tr('China, PIB (PPA)'), tr('EE.UU., manufactura'), tr('China, manufactura')];
+  legend('l-imperialismo', lab, [1, 3, 0, 2]);
+  lineChart('c-imperialismo', M.rivalidad, [{ key: 'eeuu_pib_ppa', label: lab[0], c: 1 }, { key: 'china_pib_ppa', label: lab[1], c: 3 }, { key: 'eeuu_manufactura', label: lab[2], c: 0 }, { key: 'china_manufactura', label: lab[3], c: 2 }],
+    { tipfmt: (v) => d3.format(',.1f')(v) + PCT, yfmt: (v) => v + PCT, aria: tr('Parte de EE.UU. y de China en el PIB mundial (PPA) y en la manufactura mundial, 2000–2025') });
+}
+
 function drawMujeres(M) {
   if (!M || !M.resumen || !$('mujeres')) return;
   $('mujeres').hidden = false;
@@ -1008,5 +1022,6 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   get('riqueza').then((RQ) => { D.RQ = RQ; drawRiqueza(RQ); }).catch(() => {});
   get('salud_mental').then((SMd) => { D.SM = SMd; drawSalud(SMd); }).catch(() => {});
   get('mujeres').then((MJd) => { D.MJ = MJd; drawMujeres(MJd); }).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); }, 150); });
+  get('imperialismo').then((IMd) => { D.IM = IMd; drawImperialismo(IMd); }).catch(() => {});
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); if (D.IM) drawImperialismo(D.IM); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

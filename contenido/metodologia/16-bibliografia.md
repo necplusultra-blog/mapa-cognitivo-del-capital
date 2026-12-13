@@ -173,6 +173,27 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco de la Reserva de India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [base de datos, versión de julio de 2024, 1980-81 a 2022-23]. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. y Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
+**Imperialismo y contienda geopolítica (portada §10k y pestaña Globo)**
+
+- Amin, S. (1973). *L'échange inégal et la loi de la valeur*. París: Anthropos.
+- Emmanuel, A. (1969). *L'échange inégal. Essai sur les antagonismes dans les rapports économiques internationaux*. París: Maspero.
+- Harvey, D. (2003). *The New Imperialism*. Oxford: Oxford University Press.
+- Hickel, J., Hanbury Lemos, M. y Barbour, F. (2024). Unequal exchange of labour in the world economy. *Nature Communications*, 15, 6298. https://doi.org/10.1038/s41467-024-49687-y
+- Hung, H. (2022). *Clash of Empires: From "Chimerica" to the "New Cold War"*. Cambridge: Cambridge University Press.
+- Kurz, R. (2003). *Weltordnungskrieg. Das Ende der Souveränität und die Wandlungen des Imperialismus im Zeitalter der Globalisierung*. Bad Honnef: Horlemann.
+- Lenin, V. I. (1916). *El imperialismo, fase superior del capitalismo*.
+- Li, M. (2008). *The Rise of China and the Demise of the Capitalist World Economy*. Nueva York: Monthly Review Press.
+- Luxemburgo, R. (1913). *La acumulación del capital*.
+- Tricontinental: Instituto de Investigación Social (2024). *Hiperimperialismo: una nueva etapa decadente y peligrosa*. Estudios sobre dilemas contemporáneos, 4.
+- Vine, D., Deppen, P. y Bolger, L. (2021). *Drawdown: Improving U.S. and Global Security Through Military Base Closures Abroad*. Quincy Institute for Responsible Statecraft.
+- Kristensen, H. M. y Korda, M. (2026). World nuclear forces. En *SIPRI Yearbook 2026: Armaments, Disarmament and International Security*, cap. 8. Oxford: Oxford University Press / SIPRI.
+- IISS (2025). *The Military Balance 2025*. Londres: International Institute for Strategic Studies (vía Wikipedia, «List of countries by number of military and paramilitary personnel»).
+- Comisión Internacional Independiente de Investigación sobre el Territorio Palestino Ocupado, incluida Jerusalén Oriental, e Israel (2025 y 2026). Informes al Consejo de Derechos Humanos y a la Asamblea General de la ONU.
+- Grupo de Expertos sobre la República Democrática del Congo (2026). Informe final (S/2026/466). Consejo de Seguridad de la ONU.
+- Chatham House (2025). *Gold and war in Sudan*. Londres: Royal Institute of International Affairs.
+- Banco Mundial (2026). *World Development Indicators* e *International Debt Statistics* (BN.GSR.FCTY.CD, DT.TDS.DECT.CD, NV.IND.MANF.CD, NY.GDP.MKTP.PP.CD, IP.PAT.RESD).
+- Wikipedia (2026). «List of ongoing armed conflicts» y «List of countries with overseas military bases», consultadas el 12 de diciembre de 2026.
+
 **Explotación de las mujeres (portada §10j y pestaña Globo)**
 
 - Federici, S. (2010). *Calibán y la bruja. Mujeres, cuerpo y acumulación primitiva*. Madrid: Traficantes de Sueños. (Original: *Caliban and the Witch*, Nueva York: Autonomedia, 2004.)

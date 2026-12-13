@@ -679,6 +679,9 @@ content:
           - name: flujos_armas
             label: "flujos armas"
             type: string
+          - name: flujos_bases
+            label: "flujos bases"
+            type: string
           - name: flujos_cocaina
             label: "flujos cocaina"
             type: string
@@ -790,6 +793,21 @@ content:
           - name: color_prostitucion
             label: "color prostitucion"
             type: string
+          - name: color_renta_primaria
+            label: "color renta primaria"
+            type: string
+          - name: color_servicio_deuda
+            label: "color servicio deuda"
+            type: string
+          - name: color_efectivos
+            label: "color efectivos"
+            type: string
+          - name: color_nuclear
+            label: "color nuclear"
+            type: string
+          - name: color_bloques
+            label: "color bloques"
+            type: string
           - name: riqueza
             label: "riqueza"
             type: string
@@ -798,6 +816,9 @@ content:
             type: string
           - name: mujeres
             label: "mujeres"
+            type: string
+          - name: imperialismo
+            label: "imperialismo"
             type: string
       - name: panel
         label: "Panel lateral"
@@ -967,6 +988,12 @@ content:
             type: text
           - name: leyenda_feminicidio
             label: "leyenda feminicidio"
+            type: text
+          - name: leyenda_territorio
+            label: "leyenda territorio"
+            type: text
+          - name: leyenda_bases
+            label: "leyenda bases"
             type: text
           - name: leyenda_billonarios
             label: "leyenda billonarios"
@@ -1473,6 +1500,187 @@ content:
           - name: nota
             label: "nota"
             type: text
+      - name: imperialismo
+        label: "Imperialismo y contienda geopolítica"
+        type: object
+        fields:
+          - name: titulo
+            label: "titulo"
+            type: string
+          - name: parrafo
+            label: "parrafo"
+            type: text
+          - name: mm_usd
+            label: "mm usd"
+            type: string
+          - name: mil
+            label: "mil"
+            type: string
+          - name: c_renta
+            label: "c renta"
+            type: text
+          - name: c_deuda
+            label: "c deuda"
+            type: text
+          - name: c_nuclear
+            label: "c nuclear"
+            type: string
+          - name: c_guerras
+            label: "c guerras"
+            type: text
+          - name: h_lecturas
+            label: "h lecturas"
+            type: string
+          - name: l_lenin
+            label: "l lenin"
+            type: text
+          - name: l_intercambio
+            label: "l intercambio"
+            type: text
+          - name: l_harvey
+            label: "l harvey"
+            type: text
+          - name: l_kurz
+            label: "l kurz"
+            type: text
+          - name: l_propia
+            label: "l propia"
+            type: text
+          - name: h_china
+            label: "h china"
+            type: string
+          - name: china
+            label: "china"
+            type: text
+          - name: h_rivalidad
+            label: "h rivalidad"
+            type: string
+          - name: r_pib
+            label: "r pib"
+            type: string
+          - name: r_manuf
+            label: "r manuf"
+            type: string
+          - name: r_export
+            label: "r export"
+            type: string
+          - name: r_patentes
+            label: "r patentes"
+            type: string
+          - name: r_gasto
+            label: "r gasto"
+            type: string
+          - name: r_ojivas
+            label: "r ojivas"
+            type: string
+          - name: r_bases
+            label: "r bases"
+            type: string
+          - name: r_renta
+            label: "r renta"
+            type: string
+          - name: rivalidad_nota
+            label: "rivalidad nota"
+            type: text
+          - name: h_drenaje
+            label: "h drenaje"
+            type: string
+          - name: drenaje
+            label: "drenaje"
+            type: text
+          - name: h_territorios
+            label: "h territorios"
+            type: string
+          - name: eje_genocidio
+            label: "eje genocidio"
+            type: string
+          - name: eje_mina
+            label: "eje mina"
+            type: string
+          - name: eje_cadena
+            label: "eje cadena"
+            type: string
+          - name: eje_guerra
+            label: "eje guerra"
+            type: string
+          - name: eje_bases
+            label: "eje bases"
+            type: string
+          - name: h_nuclear
+            label: "h nuclear"
+            type: text
+          - name: desplegadas
+            label: "desplegadas"
+            type: string
+          - name: nuclear_nota
+            label: "nuclear nota"
+            type: text
+          - name: h_programas
+            label: "h programas"
+            type: string
+          - name: h_guerras
+            label: "h guerras"
+            type: string
+          - name: guerras_nota
+            label: "guerras nota"
+            type: text
+          - name: nota
+            label: "nota"
+            type: text
+          - name: arco_base
+            label: "arco base"
+            type: string
+          - name: fila_renta
+            label: "fila renta"
+            type: string
+          - name: del_pib
+            label: "del pib"
+            type: string
+          - name: fila_deuda
+            label: "fila deuda"
+            type: string
+          - name: de_export
+            label: "de export"
+            type: string
+          - name: fila_efectivos
+            label: "fila efectivos"
+            type: string
+          - name: total
+            label: "total"
+            type: string
+          - name: fila_nuclear
+            label: "fila nuclear"
+            type: string
+          - name: fila_bloques
+            label: "fila bloques"
+            type: string
+          - name: bloque_otan
+            label: "bloque otan"
+            type: string
+          - name: bloque_brics
+            label: "bloque brics"
+            type: string
+          - name: bloque_brics_socio
+            label: "bloque brics socio"
+            type: string
+          - name: bloque_ocs
+            label: "bloque ocs"
+            type: string
+          - name: bloque_brics_ocs
+            label: "bloque brics ocs"
+            type: string
+          - name: fila_bases_fuera
+            label: "fila bases fuera"
+            type: string
+          - name: paises
+            label: "paises"
+            type: string
+          - name: fila_bases_ajenas
+            label: "fila bases ajenas"
+            type: string
+          - name: fila_guerras
+            label: "fila guerras"
+            type: string
       - name: mujeres
         label: "Explotación de las mujeres"
         type: object

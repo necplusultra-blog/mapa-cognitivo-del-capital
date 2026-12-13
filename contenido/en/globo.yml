@@ -46,6 +46,11 @@ mandos:
   color_homicidio_m: 'Homicide of women (per 100,000 women, UNODC)'
   color_violencia_pareja: 'Intimate partner violence in the last year (% of women aged 15–49, WHO)'
   color_prostitucion: 'Legal regime of prostitution (Wikimedia Commons)'
+  color_renta_primaria: 'Net primary income (% of GDP; negative = leaves the country)'
+  color_servicio_deuda: 'External debt service (% of exports)'
+  color_efectivos: 'Active military personnel (IISS; log scale)'
+  color_nuclear: 'Nuclear warheads (SIPRI, 2026; log scale)'
+  color_bloques: 'Blocs: NATO, BRICS, SCO'
   color_huelgas: Working days lost to strikes per thousand workers (ILO)
   color_protestas: Protests per million inhabitants (ACLED)
   color_revueltas: Strong episodes of class revolt since 2018
@@ -56,6 +61,7 @@ mandos:
   flujos_granero: The planetary granary (staple foods)
   flujos_ia: Appropriation by AI corporations
   flujos_armas: Arms transfers (SIPRI)
+  flujos_bases: 'Military bases abroad'
   flujos_cocaina: Cocaine routes
   flujos_oro: Illegal gold routes
   flujos_ninguno: No flows
@@ -67,6 +73,7 @@ mandos:
   riqueza: Billionaires and monopolies
   salud: 'Mental health and suicide'
   mujeres: 'Exploitation of women'
+  imperialismo: 'Imperialism and geopolitical rivalry'
   recorrer: Tour
   girar: Rotate
   reproducir: Play
@@ -126,6 +133,8 @@ panel:
   leyenda_indigencia: 'violet circle: people in extreme poverty (under 3 USD a day, 2021 PPP); size by number'
   leyenda_suicidio: 'blue ring: the twelve highest suicide rates (latest WHO figure); size by rate'
   leyenda_feminicidio: 'pink ring: the twelve highest homicide rates of women (figures from 2015 on)'
+  leyenda_territorio: 'diamond: territory where control connects the value chain (blue), the planetary mine (ochre) or genocide (red)'
+  leyenda_bases: 'arc: from the country deploying the base to the host country; blue US, red Russia, amber China, lilac UK, green France, pink Türkiye'
   leyenda_billonarios: 'gold circle: billionaires in the country (Forbes, 2026); size by number'
   leyenda_monopolio: 'blue square: headquarters of one of the world''s 50 largest corporations by revenue (Fortune Global 500, 2026)'
   minerales: main minerals (share of world production)
@@ -252,6 +261,9 @@ recorrido:
   - clave: mujeres
     titulo: 'Exploitation of women'
     texto: 'Capital needs labour-power to be reproduced, and that reproduction is done mostly by women, unpaid: some 16.4 billion hours a day, three quarters of them by women. Sexuality is constituted by capitalist relations of production: forced sexual exploitation is part of criminal capital, and the sex industry and pornography are branches that produce and appropriate surplus value. In 2025, 47,000 women and girls were killed by a partner or family member. The panel reads the data from three perspectives: Scholz, Federici and Fortunati.'
+  - clave: imperialismo
+    titulo: 'Imperialism and geopolitical rivalry'
+    texto: 'In 2024 low- and middle-income economies paid out some 586 billion dollars in net primary income, and in 2025 1.4 trillion in external debt service. Nine states hold 12,187 nuclear warheads. The wars in Iran, Ukraine, Gaza, Sudan and the Congo are fought where control of territory connects value chains, the planetary mine and genocide. The panel reads the data through Lenin and Luxemburg, unequal exchange, Harvey, Kurz and the thesis this map is part of.'
   - clave: antagonismo
     titulo: Class antagonism
     texto: 'The reproduction of capital is also the reproduction of the class relation and of its antagonism. The circles mark the epicentres of the strongest revolts and general strikes since 2018; the red ones had an explicit class content. Struggles over labour are concentrated in Europe, Argentina, India and Nigeria; revolts over the prices of subsistence, in economies with a high rate of surplus value, such as Sudan, Iran, Kazakhstan, Sri Lanka or Kenya. The arcs follow the value these economies cede or receive.'
@@ -370,6 +382,66 @@ vivienda:
   precio_fila: house prices relative to income, 2000–{anio}
   comprar: 'How many people cannot buy a home? There is no world figure. The approximations: house prices have grown faster than income in most OECD countries since 2000; in Chile and Colombia more than six in ten people in the poorest 20 % spend over 40 % of their income on mortgage or rent, and in the US almost half.'
   nota: 'World Bank, Poverty and Inequality Platform (lines of 3.00, 4.20 and 8.30 USD a day, 2021 PPP; the latest figure for each country may be from different years); OECD, Affordable Housing Database (HC3.1 homelessness, HC1.2 housing cost overburden; national definitions of homelessness differ greatly and the figures are not comparable with each other) and analytical house price indicators.'
+imperialismo:
+  titulo: 'Imperialism and geopolitical rivalry'
+  parrafo: 'Imperialism is the political and military form taken by the world reproduction of capital: transfers of value, debt, bases, blocs, arms, wars and control of the territories where the planetary mine, value chains and the destruction of populations intersect. The panel shows those magnitudes and how they read from several theories, including that of the thesis this map is part of.'
+  mm_usd: 'billion USD'
+  mil: 'thousand'
+  c_renta: 'billion USD of net primary income leaving low- and middle-income economies ({anio}); {h} billion hours of surplus labour'
+  c_deuda: 'billion USD of external debt service by those economies ({anio}); {h} billion hours'
+  c_nuclear: 'nuclear warheads in January 2026, {d} deployed (SIPRI)'
+  c_guerras: 'thousand combat deaths in 2026, in {m} major and {n} minor wars'
+  h_lecturas: 'Five readings'
+  l_lenin: '<b>Lenin and Luxemburg.</b> For Lenin (1916), imperialism is the capitalism of monopolies and finance capital: export of capital, division of the world among the great groups and powers, and war between them for a new division. For Luxemburg (1913), accumulation needs to absorb non-capitalist milieus, and militarism is both an instrument of that expansion and a field of accumulation. Read this way, the income leaving the South, the bases and the blocs are the division of the world, and arms spending is a branch of accumulation.'
+  l_intercambio: '<b>Unequal exchange.</b> Emmanuel (1969) and Amin (1973) explain the transfer of value by wage differences: an hour of labour in the South exchanges for a fraction of an hour in the North. Hickel, Hanbury Lemos and Barbour (2024) calculate that in 2021 the North net-appropriated 826 billion hours of labour from the South, worth 16.9 trillion euros at Northern wages. This map''s ICIO transfers measure something related but narrower: the productive labour time that passes from one country to another in trade (388 billion hours between pairs in 2024).'
+  l_harvey: '<b>Harvey.</b> The "new imperialism" (2003) combines a territorial logic of power, that of the state, with a capitalist logic, that of accumulation, and displaces crises of overaccumulation in space and time (the "spatio-temporal fix") and through accumulation by dispossession. Read this way, Greenland, Venezuela or Rubaya are points where the territorial logic secures resources and routes for the logic of capital.'
+  l_kurz: '<b>Kurz.</b> In <i>Weltordnungskrieg</i> (2003), imperialism in the epoch of crisis no longer conquers territories to expand valorisation: it administers decomposition. The US acts as the "ideal total imperialist" policing the world order of value, and "wars of world order" are waged against zones capital can no longer integrate. Read this way, the wars and blockades on the map are the competition of a crisis neo-imperialism on a decomposing base.'
+  l_propia: '<b>The thesis''s reading.</b> Against Kurz''s collapsism, the thesis holds that capital does not break down: it reconstitutes its immanent limits, straining them ever further, at a higher stage of productivity and destructiveness. Those limits assert themselves on the countertendencies in three ways: the asymptotic approach to necessary labour, the reposition of the barrier on an enlarged scale, and the transfer or anticipation of surplus value not yet produced. Contemporary imperialism articulates all three: superexploitation in the value chains of the South; the expansion of the planetary mine to new territories; and debt, fictitious capital and unequal exchange, which shift surplus value from some countries to others or anticipate it. In this movement the reconstitution of the conditions of accumulation becomes ever harder to tell apart from catastrophe: the permanent state of war emerges from the social relations that found the totality of capital, and Gaza is the paradigm of a political economy of genocide, the planned destruction of surplus populations with industry''s most advanced means. From Kurz it keeps the idea of a crisis neo-imperialism, not that of an inevitable collapse. <span class="muted">(Summary prepared from the thesis; pending Pablo''s review.)</span>'
+  h_china: 'China in the rivalry'
+  china: 'The debate is open. For some, China is already a rising imperialist power challenging US hegemony (for example, Hung, 2022). For others, it remains an economy that cedes value on the world market, and the rivalry does not make it imperialist (for example, Li, 2008; Tricontinental, 2024). The map''s data feed both readings: China cedes labour time in trade (ICIO: −78 billion hours in 2024) and pays out net primary income, yet it has most of the world''s manufacturing and patents, the fastest-growing nuclear arsenal and bases abroad. What is clear is that capitalist relations of production prevail in China and, therefore, the relation of exploitation between capital and living labour predominates; its specific characteristics will be the object of later research.'
+  h_rivalidad: 'US–China rivalry: share of the world total'
+  r_pib: 'GDP (purchasing power parity)'
+  r_manuf: 'manufacturing'
+  r_export: 'exports'
+  r_patentes: 'resident patents'
+  r_gasto: 'military spending'
+  r_ojivas: 'nuclear warheads (2026)'
+  r_bases: 'countries hosting its bases'
+  r_renta: 'net primary income (bn USD, 2025)'
+  rivalidad_nota: 'Each country''s share of the world total: GDP at purchasing power parity, manufacturing value added in current dollars, exports of goods and services, patent applications by residents and military spending (World Bank; SIPRI). In brackets, the latest year with data for both. US net primary income is also negative in 2024 and 2025.'
+  h_drenaje: 'Drain from the South'
+  drenaje: 'In {ra}, the {rn} low- and middle-income economies with data paid out a net {r} billion dollars in primary income (profits on foreign investment, interest and wages paid abroad, minus what they received): some {rh} billion hours of surplus labour at the world average hour. In {da}, {dn} of those economies paid {d} billion dollars in external debt service, some {dh} billion hours; debt service includes repayment of loans received, so not all of it is a net transfer. For comparison: the world mass of productive waged surplus labour is {masa} billion hours, and Hickel et al. (2024) put net appropriation through unequal exchange in 2021 at {hk} billion hours.'
+  h_territorios: 'Territories: value chain, planetary mine and genocide'
+  eje_genocidio: 'genocide'
+  eje_mina: 'planetary mine'
+  eje_cadena: 'value chain'
+  eje_guerra: 'war'
+  eje_bases: 'bases'
+  h_nuclear: 'Nuclear arsenals, January 2026: {t} warheads, {a} in military stockpiles, {d} deployed'
+  desplegadas: 'deployed'
+  nuclear_nota: 'Hover over each country to see its delivery systems (missiles, submarines, aircraft). The US and Russia hold about 83 % of usable warheads; China''s arsenal is the fastest-growing. Source: SIPRI Yearbook 2026, ch. 8 (Kristensen and Korda).'
+  h_programas: 'Weapons programmes under development'
+  h_guerras: 'Ongoing wars: combat deaths in 2026'
+  guerras_nota: 'Major wars (10,000 or more deaths in the current or previous year) and minor wars (1,000 to 9,999), with the countries where they take place and documented external state participation (North Korea in Ukraine; the US in the war on Iran). Military personnel worldwide: {e} million active and {t} million including reserves and paramilitaries (IISS). Bases abroad: the Wikipedia list records US bases in {bl} countries; Vine et al. (2021) count some {bv} in at least {bp}.'
+  nota: 'Sources: World Bank (net primary income, external debt service, manufacturing, exports, GDP PPP, patents); SIPRI Yearbook 2026; IISS, The Military Balance (via Wikipedia); Wikipedia, "List of ongoing armed conflicts" and "List of countries with overseas military bases" (12 December 2026); blocs as of December 2026; territories and programmes with the source of each figure. Hours use the world average hour of the map''s central estimate.'
+  arco_base: 'permanent base or military presence'
+  fila_renta: 'net primary income ({anio})'
+  del_pib: 'of GDP'
+  fila_deuda: 'external debt service ({anio})'
+  de_export: 'of exports'
+  fila_efectivos: 'active military personnel'
+  total: 'total'
+  fila_nuclear: 'nuclear warheads (2026)'
+  fila_bloques: 'blocs'
+  bloque_otan: 'NATO'
+  bloque_brics: 'BRICS'
+  bloque_brics_socio: 'BRICS partner'
+  bloque_ocs: 'Shanghai Cooperation Organisation'
+  bloque_brics_ocs: 'BRICS and SCO'
+  fila_bases_fuera: 'has bases in'
+  paises: 'countries'
+  fila_bases_ajenas: 'foreign bases of'
+  fila_guerras: 'ongoing wars'
 mujeres:
   titulo: 'Exploitation of women'
   parrafo: 'There is no single way of understanding the relation between patriarchy and capitalism. The panel shows how the data read from three perspectives. What they share: capital needs labour-power to be reproduced, and that reproduction is done mostly by women, largely unpaid. Sexuality is socially constituted by capitalist relations of production and will remain a commodity as long as this mode of production exists. Forced sexual exploitation and trafficking are part of criminal capital; the sex industry and pornography are capitalist branches that produce and appropriate surplus value. Sex work is distinguished from trafficking, without losing sight of the fact that it too is mediated by the general exploitation of capitalist society. The map avoids the moral charge that ends up criminalising sex workers even further.'
