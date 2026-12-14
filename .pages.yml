@@ -857,6 +857,9 @@ content:
           - name: antetitulo_mundo
             label: "antetitulo mundo"
             type: string
+          - name: antetitulo_capas
+            label: "antetitulo capas"
+            type: string
           - name: antetitulo_pais
             label: "antetitulo pais"
             type: string

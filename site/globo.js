@@ -1066,6 +1066,31 @@
     var et = T('panel.transferencia_' + fuente) + ' (' + T('panel.' + cls) + (ya !== S.anio ? ', ' + ya : '') + ')';
     return cifra('<span class="' + cls + '">' + (f[0] > 0 ? '+' : '') + fmt(f[0], 1) + '</span>', T('panel.mil_millones_h'), et + ' · ' + (f[1] > 0 ? '+' : '') + fmt(f[1], 1) + ' %', 'ancha');
   }
+  // ---- capas temáticas del panel
+  var FLUJOS_BASE = ['icio'];   // la primera capa: el resumen del mundo y sus transferencias ICIO
+  var previasCapas = [], ordenCapas = [], capaArriba = null;
+  function enColor(L) { return L.indexOf(S.color) >= 0; }
+  function capasActivas() {
+    var a = [];
+    S.flujos.forEach(function (m) { if (FLUJOS_BASE.indexOf(m) < 0 && ['bases', 'redes', 'muros', 'granero'].indexOf(m) < 0) a.push('flujo:' + m); });
+    if (fl('granero') || S.color === 'kcal') a.push('granero');
+    if (S.guerra) a.push('guerra');
+    if (S.antag || enColor(['huelgas', 'protestas', 'revueltas'])) a.push('antag');
+    if (S.hambre || enColor(['subalimentacion', 'inseguridad', 'agudo', 'desnutricion'])) a.push('hambre');
+    if (S.vivienda || enColor(['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'])) a.push('vivienda');
+    if (S.riqueza || enColor(['riq1', 'riq50', 'ing10'])) a.push('riqueza');
+    if (S.salud || enColor(['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'])) a.push('salud');
+    if (S.mujeres || enColor(['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'])) a.push('mujeres');
+    if (S.imperialismo || fl('bases') || enColor(['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'sanciones'])) a.push('imperialismo');
+    if (S.reaccion || fl('redes') || fl('muros') || enColor(['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'])) a.push('reaccion');
+    if (S.criminal) a.push('criminal');
+    return a;
+  }
+  function seccionCapa(k) {
+    if (k.indexOf('flujo:') === 0) return seccionFlujo(k.slice(6));
+    return ({ granero: seccionGranero, guerra: seccionGuerra, antag: seccionAntag, hambre: seccionHambre, vivienda: seccionVivienda, riqueza: seccionRiqueza,
+      salud: seccionSalud, mujeres: seccionMujeres, imperialismo: seccionImperialismo, reaccion: seccionReaccion, criminal: crimen })[k]();
+  }
   function panel() {
     var h = '', j = i(S.anio), P = S.sel ? D.paises[S.sel] : null;
     if (P) {
@@ -1079,31 +1104,41 @@
       if (P.minerales && P.minerales.length && D.wmd) h += '<p class="medicion">' + esc(T('panel.minerales')) + ' (' + D.wmd.anio + '): ' + P.minerales.map(function (m) { return esc(D.wmd.nombres[m[0]][LANG === 'es' ? 0 : 1]) + ' ' + fmt(m[1], 1) + ' %' + (m[2] <= 3 ? ' (' + m[2] + '.º)' : ''); }).join(', ') + '</p>';
       h += '<h3>' + esc(T('panel.serie')) + '</h3><div class="serie" id="serie"></div>';
       h += '<button class="boton" id="btn-mundo">' + esc(T('panel.volver_mundo')) + '</button>';
-    } else {
-      var pob = mundo('pob', S.anio), pl = mundo('plus', S.anio), ob = mundo('obreros', S.anio);
-      h += '<div class="kicker">' + esc(T('panel.antetitulo_mundo', { anio: S.anio })) + '</div><h2>' + esc(D.n_paises) + (LANG === 'es' ? ' economías' : ' economies') + '</h2>';
-      h += '<div class="cifras">' + cifra(fmt(ob, 0), T('panel.millones'), T('panel.obreros')) + cifra(fmt(pl, 0), T('panel.mil_millones_h'), T('panel.plus'))
-        + cifra(fmt(eMundo(S.anio), 2), '', T('panel.e')) + cifra(fmt(mundo('plus_neto', S.anio), 0), T('panel.mil_millones_h'), T('panel.plus_neto'))
-        + cifra(fmt(pl * 1e3 / pob / 365 * 60, 0), 'min', T('panel.minutos')) + cifra(fmt(ob / pob * 100, 1), '', T('panel.densidad')) + '</div>';
-      h += '<h3>' + esc(T('panel.mayores')) + '</h3>' + ranking();
     }
+    // Capas temáticas activas, la última activada primero. Sin ninguna, el panel muestra la primera capa: el mundo
+    // (proletariado productivo, masa de plustrabajo y transferencias ICIO). Con alguna, muestra el análisis y los
+    // datos de cada capa, y el resumen del mundo queda plegado al final (pedido de Pablo, 13 dic. 2026).
+    var activas = capasActivas();
+    activas.forEach(function (k) { if (previasCapas.indexOf(k) < 0) ordenCapas = [k].concat(ordenCapas.filter(function (x) { return x !== k; })); });
+    previasCapas = activas.map(function (c) { return c; });
+    activas.sort(function (a, b) { var ia = ordenCapas.indexOf(a), ib = ordenCapas.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+    var resumenMundo = '';
+    if (!P) {
+      var pob = mundo('pob', S.anio), pl = mundo('plus', S.anio), ob = mundo('obreros', S.anio);
+      resumenMundo = '<div class="cifras">' + cifra(fmt(ob, 0), T('panel.millones'), T('panel.obreros')) + cifra(fmt(pl, 0), T('panel.mil_millones_h'), T('panel.plus'))
+        + cifra(fmt(eMundo(S.anio), 2), '', T('panel.e')) + cifra(fmt(mundo('plus_neto', S.anio), 0), T('panel.mil_millones_h'), T('panel.plus_neto'))
+        + cifra(fmt(pl * 1e3 / pob / 365 * 60, 0), 'min', T('panel.minutos')) + cifra(fmt(ob / pob * 100, 1), '', T('panel.densidad')) + '</div>'
+        + '<h3>' + esc(T('panel.mayores')) + '</h3>' + ranking();
+      var titMundo = esc(D.n_paises) + (LANG === 'es' ? ' economías' : ' economies');
+      if (!activas.length) {
+        h += '<div class="kicker">' + esc(T('panel.antetitulo_mundo', { anio: S.anio })) + '</div><h2>' + titMundo + '</h2>' + resumenMundo;
+        resumenMundo = '';
+      } else {
+        h += '<div class="kicker">' + esc(T('panel.antetitulo_capas', { anio: S.anio })) + '</div>';
+        resumenMundo = '<details class="resumen-mundo"><summary>' + esc(T('panel.antetitulo_mundo', { anio: S.anio })) + ' · ' + titMundo + '</summary>' + resumenMundo + '</details>';
+      }
+    }
+    activas.forEach(function (k) { h += seccionCapa(k); });
     h += '<h3>' + esc(T('panel.leyenda')) + '</h3><div id="leyenda"></div>';
-    h += seccionFlujos();
-    if (S.guerra) h += seccionGuerra();
-    if (S.antag) h += seccionAntag();
-    if (S.hambre || S.color === 'subalimentacion' || S.color === 'inseguridad' || S.color === 'agudo' || S.color === 'desnutricion') h += seccionHambre();
-    if (S.riqueza || ['riq1', 'riq50', 'ing10'].indexOf(S.color) >= 0) h += seccionRiqueza();
-    if (S.vivienda || ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'].indexOf(S.color) >= 0) h += seccionVivienda();
-    if (S.reaccion || fl('redes') || fl('muros') || ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'].indexOf(S.color) >= 0) h += seccionReaccion();
-    if (S.imperialismo || fl('bases') || ['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'sanciones'].indexOf(S.color) >= 0) h += seccionImperialismo();
-    if (S.mujeres || ['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'].indexOf(S.color) >= 0) h += seccionMujeres();
-    if (S.salud || ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'].indexOf(S.color) >= 0) h += seccionSalud();
-    if (S.criminal) h += crimen();
+    S.flujos.forEach(function (m) { if (FLUJOS_BASE.indexOf(m) >= 0) h += seccionFlujo(m); });
+    h += resumenMundo;
     h += '<h3>' + esc(T('lectura.titulo')) + '</h3><p>' + T('lectura.parrafo') + '</p>';
     h += '<details><summary>' + esc(T('como.titulo')) + '</summary>' + T('como.texto') + '</details>';
     h += '<p class="fuente">' + T('fuentes.texto') + '</p>';
     h += '<p class="fuente">' + esc(T('panel.ayuda')) + '<br>' + esc(T('panel.nota_datos', { fecha: META.actualizado || '' })) + '</p>';
-    var A = $('panel'), st = A.scrollTop; A.innerHTML = h; A.scrollTop = st;
+    // si cambia la capa que encabeza el panel, se vuelve arriba para que se lea su análisis
+    var arriba = (P ? 'pais:' + S.sel : '') + (activas[0] || 'mundo'), A = $('panel'), st = arriba === capaArriba ? A.scrollTop : 0; capaArriba = arriba;
+    A.innerHTML = h; A.scrollTop = st;
     if ($('btn-mundo')) $('btn-mundo').onclick = function () { seleccionar(null); G.pointOfView({ altitude: VISTA.altitude }, 900); };
     A.querySelectorAll('.ranking li[data-iso], .minerales a[data-iso], .episodios li[data-iso]').forEach(function (li) { li.onclick = function () { seleccionar(li.getAttribute('data-iso'), true); }; });
     A.querySelectorAll('.lineas-crimen li').forEach(function (li) {

@@ -93,6 +93,7 @@ window.GLOBO_TEXTOS = {
  },
  "panel": {
   "antetitulo_mundo": "the world in {anio}",
+  "antetitulo_capas": "active layers · {anio}",
   "antetitulo_pais": "selected economy · {anio}",
   "obreros": "productive proletarians",
   "plus": "mass of surplus labour",

@@ -92,6 +92,7 @@ mandos:
   encuadre: Encuadre
 panel:
   antetitulo_mundo: el mundo en {anio}
+  antetitulo_capas: 'capas activas · {anio}'
   antetitulo_pais: economía seleccionada · {anio}
   obreros: proletarios productivos
   plus: masa de plustrabajo
