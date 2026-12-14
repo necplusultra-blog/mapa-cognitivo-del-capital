@@ -78,7 +78,22 @@ def _nombres():
     except Exception:  # noqa: BLE001
         es = lambda s: s  # noqa: E731
 
+    # Nombres fijados por Pablo en Pages CMS (contenido/globo.yml y en/globo.yml, grupo «nombres_paises»):
+    # p. ej., ISR = «Palestina ocupada por el Estado de Israel» (14 dic. 2026). Valen para todo el sitio.
+    import os, yaml
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cms = {}
+    for lengua, ruta in (('es', ('contenido', 'globo.yml')), ('en', ('contenido', 'en', 'globo.yml'))):
+        try:
+            with open(os.path.join(raiz, *ruta), encoding='utf-8') as fh:
+                cms[lengua] = (yaml.safe_load(fh) or {}).get('nombres_paises') or {}
+        except OSError:
+            cms[lengua] = {}
+
     def f(iso):
+        if cms['es'].get(iso) or cms['en'].get(iso):
+            base = NOMBRES.get(iso) or (iso, iso)
+            return (cms['es'].get(iso) or base[0], cms['en'].get(iso) or base[1])
         if iso in NOMBRES: return NOMBRES[iso]
         p = pycountry.countries.get(alpha_3=iso)
         if p is None: return (iso, iso)

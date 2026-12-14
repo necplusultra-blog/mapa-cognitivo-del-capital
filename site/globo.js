@@ -805,7 +805,7 @@
     }
     return null;
   }
-  function nom(iso) { var P = D.paises[iso]; return P ? (LANG === 'es' ? P.es : P.en) : ({ XKX: 'Kosovo', PSE: 'Palestina' }[iso] || iso); }
+  function nom(iso) { var c = (TX.nombres_paises || {})[iso]; if (c) return c; var P = D.paises[iso]; return P ? (LANG === 'es' ? P.es : P.en) : ({ XKX: 'Kosovo', PSE: LANG === 'es' ? 'Palestina' : 'Palestine' }[iso] || iso); }
 
   // ------------------------------------------------------------------ tooltip
   function tip() {

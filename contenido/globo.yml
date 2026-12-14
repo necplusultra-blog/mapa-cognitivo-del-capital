@@ -611,3 +611,6 @@ riqueza:
   billonarios_fila: billonarios (Forbes, 2026)
   fortune_fila: corporaciones entre las 50 mayores (ingresos)
   nota: 'World Inequality Database (CC BY 4.0; riqueza neta personal y ingreso antes de impuestos, adultos, reparto igual dentro de la pareja); Forbes, The World''s Billionaires, y Fortune Global 500, vía Wikipedia; Banco Mundial (capitalización de las empresas cotizadas); valor medio de la hora de trabajo y masa de plustrabajo: estimación central del mapa.'
+
+nombres_paises:
+  ISR: 'Palestina ocupada por el Estado de Israel'

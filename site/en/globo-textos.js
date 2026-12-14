@@ -645,5 +645,8 @@ window.GLOBO_TEXTOS = {
   "billonarios_fila": "billionaires (Forbes, 2026)",
   "fortune_fila": "corporations among the 50 largest (revenue)",
   "nota": "World Inequality Database (CC BY 4.0; personal net wealth and pre-tax income, adults, equal split within couples); Forbes, The World's Billionaires, and Fortune Global 500, via Wikipedia; World Bank (market capitalisation of listed companies); average value of an hour of labour and mass of surplus labour: the map's central estimate."
+ },
+ "nombres_paises": {
+  "ISR": "Palestine occupied by the State of Israel"
  }
 };

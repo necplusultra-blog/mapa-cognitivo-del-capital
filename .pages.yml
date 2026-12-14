@@ -2175,6 +2175,14 @@ content:
             label: "nota"
             type: text
 
+      - name: nombres_paises
+        label: "Nombres de países (reemplazan al nombre oficial en todo el sitio)"
+        type: object
+        fields:
+          - name: ISR
+            label: "Israel (código ISR)"
+            type: string
+            description: "Nombre con que aparece el territorio de Israel en el globo, las fichas, las tablas y las descargas."
   - name: globo_en
     label: "English: Globe tab (texts)"
     type: file
