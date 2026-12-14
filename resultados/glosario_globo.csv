@@ -1,0 +1,54 @@
+capa,codigo,tipo,nombre,nombre_en
+Explotación y masa de plustrabajo,color_e,color,Tasa de plusvalor,Rate of surplus value
+Explotación y masa de plustrabajo,color_densidad,color,Proletarios productivos por cada 100 habitantes,Productive proletarians per 100 inhabitants
+Explotación y masa de plustrabajo,color_minutos,color,Minutos diarios de plustrabajo por habitante,Daily minutes of surplus labour per inhabitant
+Transferencias de valor y mina planetaria,color_icio,color,Transferencia de valor (precios de producción),Value transfer (prices of production)
+Transferencias de valor y mina planetaria,color_renta,color,Renta de los recursos naturales (% del PIB),Natural resource rents (% of GDP)
+Transferencias de valor y mina planetaria,flujos_icio,flujo,Transferencias de valor entre países (ICIO),Value transfers between countries (ICIO)
+Transferencias de valor y mina planetaria,flujos_mineria,flujo,La mina planetaria (minería y metales),The planetary mine (mining and metals)
+Transferencias de valor y mina planetaria,flujos_ia,flujo,Apropiación por las corporaciones de la IA,Appropriation by AI corporations
+"Guerra, armas y rama criminal",color_gasto,color,Gasto militar (% del PIB),Military expenditure (% of GDP)
+"Guerra, armas y rama criminal",flujos_armas,flujo,Transferencias de armas (SIPRI),Arms transfers (SIPRI)
+"Guerra, armas y rama criminal",flujos_cocaina,flujo,Rutas de la cocaína,Cocaine routes
+"Guerra, armas y rama criminal",flujos_oro,flujo,Rutas del oro ilegal,Illegal gold routes
+Antagonismo de clase,color_huelgas,color,Días no trabajados por huelga por mil trabajadores (OIT),Working days lost to strikes per thousand workers (ILO)
+Antagonismo de clase,color_protestas,color,Protestas por millón de habitantes (ACLED),Protests per million inhabitants (ACLED)
+Antagonismo de clase,color_revueltas,color,Episodios fuertes de revuelta de clase desde 2018,Strong episodes of class revolt since 2018
+Granero planetario y hambre,color_kcal,color,Calorías vegetales producidas por habitante y día (FAO),Plant calories produced per inhabitant per day (FAO)
+Granero planetario y hambre,color_subalimentacion,color,"Subalimentación (% de la población, FAO)","Undernourishment (% of population, FAO)"
+Granero planetario y hambre,color_inseguridad,color,"Inseguridad alimentaria moderada o grave (%, FAO)","Moderate or severe food insecurity (%, FAO)"
+Granero planetario y hambre,color_agudo,color,"Hambre aguda (% en fase 3 o más de la CIF, último análisis)","Acute hunger (% in IPC Phase 3 or above, latest analysis)"
+Granero planetario y hambre,color_desnutricion,color,"Muertes por desnutrición proteico-calórica (por 100.000 habitantes, IHME)","Deaths from protein-energy malnutrition (per 100,000 inhabitants, IHME)"
+Granero planetario y hambre,flujos_granero,flujo,El granero planetario (alimentos básicos),The planetary granary (staple foods)
+Indigencia y vivienda,color_pobreza,color,"Pobreza extrema (% con menos de 3 USD diarios, Banco Mundial)","Extreme poverty (% under 3 USD a day, World Bank)"
+Indigencia y vivienda,color_pobreza830,color,"Pobreza (% con menos de 8,30 USD diarios, Banco Mundial)","Poverty (% under 8.30 USD a day, World Bank)"
+Indigencia y vivienda,color_sobrecarga,color,"Sobrecarga del costo de la vivienda (% que gasta más del 40 % del ingreso, OCDE)","Housing cost overburden (% spending over 40% of income, OECD)"
+Indigencia y vivienda,color_sinhogar,color,Personas sin hogar por cada 10.000 habitantes (OCDE),"Homeless people per 10,000 inhabitants (OECD)"
+Billonarios y concentración de la riqueza,color_riq1,color,"Riqueza del 1 % más rico (% de la riqueza del país, WID)","Wealth of the richest 1% (% of the country's wealth, WID)"
+Billonarios y concentración de la riqueza,color_riq50,color,"Riqueza del 50 % más pobre (% de la riqueza del país, WID)","Wealth of the poorest 50% (% of the country's wealth, WID)"
+Billonarios y concentración de la riqueza,color_ing10,color,"Ingreso del 10 % más rico (% del ingreso del país, WID)","Income of the richest 10% (% of the country's income, WID)"
+Salud mental y suicidio,color_suicidio,color,"Suicidio (muertes por 100.000 habitantes, OMS)","Suicide (deaths per 100,000 inhabitants, WHO)"
+Salud mental y suicidio,color_suicidio_h,color,"Suicidio de hombres (por 100.000, OMS)","Male suicide (per 100,000, WHO)"
+Salud mental y suicidio,color_suicidio_m,color,"Suicidio de mujeres (por 100.000, OMS)","Female suicide (per 100,000, WHO)"
+Salud mental y suicidio,color_jornadas49,color,"Jornadas largas (% de ocupados que trabaja 49 horas o más por semana, OIT)","Long hours (% of the employed working 49 hours or more a week, ILO)"
+Explotación de las mujeres,color_cuidados_m,color,"Cuidados no pagados de las mujeres (horas por día, ODS 5.4.1)","Women's unpaid care work (hours per day, SDG 5.4.1)"
+Explotación de las mujeres,color_cuidados_razon,color,Cuidados no pagados: mujeres frente a hombres (veces),Unpaid care work: women relative to men (times)
+Explotación de las mujeres,color_trata,color,Víctimas de trata detectadas por 100.000 habitantes (UNODC; escala log),"Detected trafficking victims per 100,000 inhabitants (UNODC; log scale)"
+Explotación de las mujeres,color_homicidio_m,color,"Homicidio de mujeres (por 100.000 mujeres, UNODC)","Homicide of women (per 100,000 women, UNODC)"
+Explotación de las mujeres,color_violencia_pareja,color,"Violencia de pareja en el último año (% de mujeres de 15 a 49 años, OMS)","Intimate partner violence in the last year (% of women aged 15–49, WHO)"
+Explotación de las mujeres,color_prostitucion,color,Régimen legal de la prostitución (Wikimedia Commons),Legal regime of prostitution (Wikimedia Commons)
+Imperialismo y contienda geopolítica,color_renta_primaria,color,Ingreso primario neto (% del PIB; negativo = sale del país),Net primary income (% of GDP; negative = leaves the country)
+Imperialismo y contienda geopolítica,color_servicio_deuda,color,Servicio de la deuda externa (% de las exportaciones),External debt service (% of exports)
+Imperialismo y contienda geopolítica,color_efectivos,color,Efectivos militares en activo (IISS; escala log),Active military personnel (IISS; log scale)
+Imperialismo y contienda geopolítica,color_nuclear,color,"Ojivas nucleares (SIPRI, 2026; escala log)","Nuclear warheads (SIPRI, 2026; log scale)"
+Imperialismo y contienda geopolítica,color_bloques,color,"Bloques: OTAN, BRICS, OCS","Blocs: NATO, BRICS, SCO"
+Imperialismo y contienda geopolítica,color_sanciones,color,"Sanciones recibidas (designaciones en listas de EE.UU., la UE y sus aliados; escala log)","Sanctions received (designations on lists of the US, the EU and their allies; log scale)"
+Imperialismo y contienda geopolítica,flujos_bases,flujo,Bases militares en el extranjero,Military bases abroad
+Nuevas formas de reacción,color_reaccion_pos,color,Nuevas formas de reacción: posición en el gobierno (dic. 2026),New forms of reaction: position in government (Dec. 2026)
+Nuevas formas de reacción,color_reaccion_esc,color,Escaños de los partidos de las redes de la nueva reacción (% de la cámara baja),Seats of the parties in the new reaction’s networks (% of lower house)
+Nuevas formas de reacción,color_democracia_d,color,"Cambio del índice de democracia liberal, 2015–2025 (V-Dem)","Change in the liberal democracy index, 2015–2025 (V-Dem)"
+Nuevas formas de reacción,color_regimen,color,"Régimen político, 2025 (V-Dem)","Political regime, 2025 (V-Dem)"
+Nuevas formas de reacción,color_refugiados_origen,color,Refugiados por país de origen (por mil habitantes; escala log),Refugees by country of origin (per thousand inhabitants; log scale)
+Nuevas formas de reacción,color_refugiados_asilo,color,Refugiados acogidos (por mil habitantes; escala log),Refugees hosted (per thousand inhabitants; log scale)
+Nuevas formas de reacción,flujos_redes,flujo,Redes de la nueva reacción,Networks of the new reaction
+Nuevas formas de reacción,flujos_muros,flujo,Muros y vallas fronterizas,Border walls and fences
