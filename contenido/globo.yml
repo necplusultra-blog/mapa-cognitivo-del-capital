@@ -1,13 +1,19 @@
-# Textos de la pestaña Globo (globo.html). Se editan en Pages CMS («Pestaña Globo») o aquí.
-# {anio}, {n}, {fecha}… se reemplazan por cifras: no los borres. En los textos largos vale Markdown (**negrita**, `código`).
-# En el recorrido, la «clave» de cada paso decide capas y cámara: no la cambies (claves: inicio, campo, plusvalor, minutos, transferencia, mina, ia, cocaina, oro, guerra, granero, hambre, indigencia, riqueza, antagonismo, tiempo).
 cabecera:
   titulo_pestana: Globo — Mapa cognitivo del capital
-  descripcion: 'Representación planetaria de los datos del proyecto: dónde está el proletariado productivo, cuánto plustrabajo rinde cada economía y hacia dónde se transfiere el valor en el mercado mundial, en 181 economías, de 2000 a 2025.'
+  descripcion: >-
+    Representación planetaria de los datos del proyecto: dónde está el
+    proletariado productivo, cuánto plustrabajo rinde cada economía y hacia
+    dónde se transfiere el valor en el mercado mundial, en 181 economías, de
+    2000 a 2025.
   saltar: Ir al panel
   antetitulo: Figura interactiva · Representación planetaria
   titulo: El plustrabajo del mundo sobre la esfera
-  bajada: Proletariado productivo, masa de plustrabajo, transferencias de valor, la mina planetaria, apropiación, rutas criminales, guerra y lucha de clases en {n} economías, {desde}–{hasta}. Arrastre para girar el globo; pase el cursor o pinche un país para leerlo en el panel; pulse Recorrer para una visita guiada.
+  bajada: >-
+    Proletariado productivo, masa de plustrabajo, transferencias de valor, la
+    mina planetaria, apropiación, rutas criminales, guerra y lucha de clases en
+    {n} economías, {desde}–{hasta}. Arrastre para girar el globo; pase el cursor
+    o pinche un país para leerlo en el panel; pulse Recorrer para una visita
+    guiada.
 mandos:
   columnas: Columnas
   columnas_obreros: Proletariado productivo
@@ -24,40 +30,6 @@ mandos:
   color_icio: Transferencia de valor (precios de producción)
   color_renta: Renta de los recursos naturales (% del PIB)
   color_gasto: Gasto militar (% del PIB)
-  color_kcal: Calorías vegetales producidas por habitante y día (FAO)
-  color_subalimentacion: Subalimentación (% de la población, FAO)
-  color_inseguridad: Inseguridad alimentaria moderada o grave (%, FAO)
-  color_agudo: Hambre aguda (% en fase 3 o más de la CIF, último análisis)
-  color_desnutricion: Muertes por desnutrición proteico-calórica (por 100.000 habitantes, IHME)
-  color_pobreza: Pobreza extrema (% con menos de 3 USD diarios, Banco Mundial)
-  color_pobreza830: Pobreza (% con menos de 8,30 USD diarios, Banco Mundial)
-  color_sobrecarga: Sobrecarga del costo de la vivienda (% que gasta más del 40 % del ingreso, OCDE)
-  color_sinhogar: Personas sin hogar por cada 10.000 habitantes (OCDE)
-  color_riq1: Riqueza del 1 % más rico (% de la riqueza del país, WID)
-  color_riq50: Riqueza del 50 % más pobre (% de la riqueza del país, WID)
-  color_ing10: Ingreso del 10 % más rico (% del ingreso del país, WID)
-  color_suicidio: 'Suicidio (muertes por 100.000 habitantes, OMS)'
-  color_suicidio_h: 'Suicidio de hombres (por 100.000, OMS)'
-  color_suicidio_m: 'Suicidio de mujeres (por 100.000, OMS)'
-  color_jornadas49: 'Jornadas largas (% de ocupados que trabaja 49 horas o más por semana, OIT)'
-  color_cuidados_m: 'Cuidados no pagados de las mujeres (horas por día, ODS 5.4.1)'
-  color_cuidados_razon: 'Cuidados no pagados: mujeres frente a hombres (veces)'
-  color_trata: 'Víctimas de trata detectadas por 100.000 habitantes (UNODC; escala log)'
-  color_homicidio_m: 'Homicidio de mujeres (por 100.000 mujeres, UNODC)'
-  color_violencia_pareja: 'Violencia de pareja en el último año (% de mujeres de 15 a 49 años, OMS)'
-  color_prostitucion: 'Régimen legal de la prostitución (Wikimedia Commons)'
-  color_renta_primaria: 'Ingreso primario neto (% del PIB; negativo = sale del país)'
-  color_servicio_deuda: 'Servicio de la deuda externa (% de las exportaciones)'
-  color_efectivos: 'Efectivos militares en activo (IISS; escala log)'
-  color_nuclear: 'Ojivas nucleares (SIPRI, 2026; escala log)'
-  color_bloques: 'Bloques: OTAN, BRICS, OCS'
-  color_sanciones: 'Sanciones recibidas (designaciones en listas de EE.UU., la UE y sus aliados; escala log)'
-  color_reaccion_pos: 'Nuevas formas de reacción: posición en el gobierno (dic. 2026)'
-  color_reaccion_esc: 'Escaños de los partidos de las redes de la nueva reacción (% de la cámara baja)'
-  color_democracia_d: 'Cambio del índice de democracia liberal, 2015–2025 (V-Dem)'
-  color_regimen: 'Régimen político, 2025 (V-Dem)'
-  color_refugiados_origen: 'Refugiados por país de origen (por mil habitantes; escala log)'
-  color_refugiados_asilo: 'Refugiados acogidos (por mil habitantes; escala log)'
   color_huelgas: Días no trabajados por huelga por mil trabajadores (OIT)
   color_protestas: Protestas por millón de habitantes (ACLED)
   color_revueltas: Episodios fuertes de revuelta de clase desde 2018
@@ -65,34 +37,74 @@ mandos:
   flujos: Flujos de valor
   flujos_icio: Transferencias de valor entre países (ICIO)
   flujos_mineria: La mina planetaria (minería y metales)
-  flujos_granero: El granero planetario (alimentos básicos)
   flujos_ia: Apropiación por las corporaciones de la IA
   flujos_armas: Transferencias de armas (SIPRI)
-  flujos_bases: 'Bases militares en el extranjero'
-  flujos_redes: 'Redes de la nueva reacción'
-  flujos_muros: 'Muros y vallas fronterizas'
+  flujos_bases: Bases militares en el extranjero
+  flujos_redes: Redes de la nueva reacción
+  flujos_muros: Muros y vallas fronterizas
   flujos_cocaina: Rutas de la cocaína
   flujos_oro: Rutas del oro ilegal
   flujos_ninguno: Sin flujos
   criminal: Rama criminal
   guerra: Guerra y armas
   antagonismo: Antagonismo de clase
-  hambre: Hambre
-  vivienda: Indigencia y vivienda
-  riqueza: Billonarios y monopolios
-  salud: 'Salud mental y suicidio'
-  mujeres: 'Explotación de las mujeres'
-  imperialismo: 'Imperialismo y contienda geopolítica'
-  reaccion: 'Nuevas formas de reacción'
   recorrer: Recorrer
   girar: Girar
   reproducir: Reproducir
   pausar: Pausar
   anio: Año
   encuadre: Encuadre
+  color_kcal: Calorías vegetales producidas por habitante y día (FAO)
+  color_subalimentacion: Subalimentación (% de la población, FAO)
+  color_inseguridad: Inseguridad alimentaria moderada o grave (%, FAO)
+  color_agudo: Hambre aguda (% en fase 3 o más de la CIF, último análisis)
+  color_desnutricion: Muertes por desnutrición proteico-calórica (por 100.000 habitantes, IHME)
+  flujos_granero: El granero planetario (alimentos básicos)
+  hambre: Hambre
+  color_pobreza: Pobreza extrema (% con menos de 3 USD diarios, Banco Mundial)
+  color_pobreza830: Pobreza (% con menos de 8,30 USD diarios, Banco Mundial)
+  color_sobrecarga: >-
+    Sobrecarga del costo de la vivienda (% que gasta más del 40 % del ingreso,
+    OCDE)
+  color_sinhogar: Personas sin hogar por cada 10.000 habitantes (OCDE)
+  vivienda: Indigencia y vivienda
+  color_riq1: Riqueza del 1 % más rico (% de la riqueza del país, WID)
+  color_riq50: Riqueza del 50 % más pobre (% de la riqueza del país, WID)
+  color_ing10: Ingreso del 10 % más rico (% del ingreso del país, WID)
+  color_suicidio: Suicidio (muertes por 100.000 habitantes, OMS)
+  color_suicidio_h: Suicidio de hombres (por 100.000, OMS)
+  color_suicidio_m: Suicidio de mujeres (por 100.000, OMS)
+  color_jornadas49: Jornadas largas (% de ocupados que trabaja 49 horas o más por semana, OIT)
+  color_cuidados_m: Cuidados no pagados de las mujeres (horas por día, ODS 5.4.1)
+  color_cuidados_razon: "Cuidados no pagados: mujeres frente a hombres (veces)"
+  color_trata: Víctimas de trata detectadas por 100.000 habitantes (UNODC; escala log)
+  color_homicidio_m: Homicidio de mujeres (por 100.000 mujeres, UNODC)
+  color_violencia_pareja: Violencia de pareja en el último año (% de mujeres de 15 a 49 años, OMS)
+  color_prostitucion: Régimen legal de la prostitución (Wikimedia Commons)
+  color_renta_primaria: Ingreso primario neto (% del PIB; negativo = sale del país)
+  color_servicio_deuda: Servicio de la deuda externa (% de las exportaciones)
+  color_efectivos: Efectivos militares en activo (IISS; escala log)
+  color_nuclear: Ojivas nucleares (SIPRI, 2026; escala log)
+  color_bloques: "Bloques: OTAN, BRICS, OCS"
+  color_sanciones: >-
+    Sanciones recibidas (designaciones en listas de EE.UU., la UE y sus aliados;
+    escala log)
+  color_reaccion_pos: "Nuevas formas de reacción: posición en el gobierno (dic. 2026)"
+  color_reaccion_esc: >-
+    Escaños de los partidos de las redes de la nueva reacción (% de la cámara
+    baja)
+  color_democracia_d: Cambio del índice de democracia liberal, 2015–2025 (V-Dem)
+  color_regimen: Régimen político, 2025 (V-Dem)
+  color_refugiados_origen: Refugiados por país de origen (por mil habitantes; escala log)
+  color_refugiados_asilo: Refugiados acogidos (por mil habitantes; escala log)
+  riqueza: Billonarios y monopolios
+  salud: Salud mental y suicidio
+  mujeres: Explotación de las mujeres
+  imperialismo: Imperialismo y contienda geopolítica
+  reaccion: Nuevas formas de reacción
 panel:
   antetitulo_mundo: el mundo en {anio}
-  antetitulo_capas: 'capas activas · {anio}'
+  antetitulo_capas: capas activas · {anio}
   antetitulo_pais: economía seleccionada · {anio}
   obreros: proletarios productivos
   plus: masa de plustrabajo
@@ -115,110 +127,317 @@ panel:
   serie: trayectoria 2000–2025
   mayores: las diez mayores masas de plustrabajo
   leyenda: leyenda
-  leyenda_columna: 'columna: {capa} de las ciudades de esa celda (la más alta, {max})'
-  leyenda_flujo: 'arco: tiempo de trabajo que pasa del país que cede (rojo) al que recibe (azul) en el comercio entre ambos; el trazo móvil indica el sentido'
-  leyenda_criminal: 'anillo: país productor de una línea de la rama criminal'
+  leyenda_columna: "columna: {capa} de las ciudades de esa celda (la más alta, {max})"
+  leyenda_flujo: >-
+    arco: tiempo de trabajo que pasa del país que cede (rojo) al que recibe
+    (azul) en el comercio entre ambos; el trazo móvil indica el sentido
+  leyenda_criminal: "anillo: país productor de una línea de la rama criminal"
   flujos_anio: flujos de {anio}, último año con datos
-  ayuda: 'arrastrar: girar · rueda o pellizco: acercar · clic en un país: fijarlo · Esc: volver al mundo'
-  nota_datos: 'Datos: {fecha}. Todo lo dibujado sale de los datos publicados en el sitio.'
+  ayuda: >-
+    arrastrar: girar · rueda o pellizco: acercar · clic en un país: fijarlo ·
+    Esc: volver al mundo
+  nota_datos: "Datos: {fecha}. Todo lo dibujado sale de los datos publicados en el sitio."
   mil_millones_usd: mil M USD
   gasto: gasto militar (% del PIB)
   muertes: muertes en combate (UCDP)
-  leyenda_ia: 'arco: ganancia de una corporación de la IA que se origina en las ventas a ese país, hacia su sede'
-  leyenda_cocaina: 'arco: tramo de una ruta de la cocaína; grosor según el volumen que indica la fuente'
-  leyenda_oro: 'arco: tramo de una ruta del oro ilegal o no declarado; grosor según las toneladas documentadas o el volumen que indica la fuente'
-  leyenda_guerra: 'espiga: muertes por violencia organizada en una celda de 0,5° (UCDP GED); naranja, conflicto con participación estatal; amarillo, conflicto no estatal; rojo, violencia unilateral contra civiles'
+  leyenda_ia: >-
+    arco: ganancia de una corporación de la IA que se origina en las ventas a
+    ese país, hacia su sede
+  leyenda_cocaina: >-
+    arco: tramo de una ruta de la cocaína; grosor según el volumen que indica la
+    fuente
+  leyenda_oro: >-
+    arco: tramo de una ruta del oro ilegal o no declarado; grosor según las
+    toneladas documentadas o el volumen que indica la fuente
+  leyenda_guerra: >-
+    espiga: muertes por violencia organizada en una celda de 0,5° (UCDP GED);
+    naranja, conflicto con participación estatal; amarillo, conflicto no
+    estatal; rojo, violencia unilateral contra civiles
   renta: renta de los recursos naturales (% del PIB)
   horas_min: horas trabajadas en la minería
-  leyenda_mina: 'cuadrado: zona de extracción, según las horas trabajadas en la minería; etiqueta: mayor productor de un mineral clave y su parte mundial; arco: exportaciones mineras o de metales básicos, con el color de su grupo'
-  leyenda_industria: 'cuadrado gris: país sede de empresas del Top 100 de SIPRI, según sus ingresos por armas'
-  leyenda_antag_clase: 'círculo rojo: epicentro de un episodio fuerte de revuelta con contenido de clase explícito (huelga general, salarios, pensiones o precio de los medios de subsistencia); doble anillo: huelga general; tamaño según el pico de participantes; pulsa si empezó en el año elegido'
-  leyenda_antag_otros: 'círculo claro: epicentro de otro episodio fuerte de revuelta (político, democrático, contra la represión)'
-  leyenda_antag_foco: 'rombo claro: una de las quince regiones con más protestas del año según ACLED (tamaño según el número de eventos)'
-  leyenda_antag_china: 'anillo discontinuo: China, protestas laborales dispersas registradas por el China Dissent Monitor (no son episodios del registro)'
-  leyenda_armas: 'arco: armas convencionales mayores entregadas por el país proveedor al receptor en los cinco años hasta el seleccionado (TIV de SIPRI)'
-  leyenda_granero: 'arco: kilocalorías de los alimentos básicos (soya, maíz, trigo, arroz, aceite de palma, cebada, azúcar, sorgo, yuca) que un país importa de otro'
-  leyenda_granero_nucleo: 'círculo verde: núcleo del granero planetario (parte del país en las calorías vegetales producidas en el mundo; desde el 1 %)'
-  leyenda_hambre: 'círculo granate: personas subalimentadas en el país (FAO); tamaño según el número'
-  leyenda_hambruna: 'círculo pulsante: población en catástrofe (fase 5 de la CIF/IPC) en 2025: hambruna confirmada en partes de Gaza y Sudán'
-  leyenda_indigencia: 'círculo violeta: personas en pobreza extrema (menos de 3 USD diarios, PPA de 2021); tamaño según el número'
-  leyenda_suicidio: 'anillo azul: las doce tasas de suicidio más altas (último dato de la OMS); tamaño según la tasa'
-  leyenda_feminicidio: 'anillo rosa: las doce tasas más altas de homicidio de mujeres (dato de 2015 en adelante)'
-  leyenda_territorio: 'rombo: territorio donde el control conecta la cadena de valor (azul), la mina planetaria (ocre) o el genocidio (rojo)'
-  leyenda_bases: 'arco: del país que despliega la base al país anfitrión; azul EE.UU., rojo Rusia, ámbar China, lila Reino Unido, verde Francia, rosa Turquía'
-  leyenda_redes: 'arco: de la sede o anfitrión de la red al país donde tiene partidos, firmantes o gobiernos aliados'
-  leyenda_muros: 'arco: del país que construye el muro o la valla al país vecino'
-  leyenda_reaccion: 'triángulo: países donde las redes de la nueva reacción encabezan el gobierno (rojo), lo integran (naranja) o lo sostienen en el parlamento (amarillo)'
-  leyenda_billonarios: 'círculo dorado: billonarios en el país (Forbes, 2026); tamaño según el número'
-  leyenda_monopolio: 'cuadrado azul: sede de alguna de las 50 mayores corporaciones del mundo por ingresos (Fortune Global 500, 2026)'
+  leyenda_mina: >-
+    cuadrado: zona de extracción, según las horas trabajadas en la minería;
+    etiqueta: mayor productor de un mineral clave y su parte mundial; arco:
+    exportaciones mineras o de metales básicos, con el color de su grupo
+  leyenda_industria: >-
+    cuadrado gris: país sede de empresas del Top 100 de SIPRI, según sus
+    ingresos por armas
+  leyenda_armas: >-
+    arco: armas convencionales mayores entregadas por el país proveedor al
+    receptor en los cinco años hasta el seleccionado (TIV de SIPRI)
+  leyenda_antag_clase: >-
+    círculo rojo: epicentro de un episodio fuerte de revuelta con contenido de
+    clase explícito (huelga general, salarios, pensiones o precio de los medios
+    de subsistencia); doble anillo: huelga general; tamaño según el pico de
+    participantes; pulsa si empezó en el año elegido
+  leyenda_antag_otros: >-
+    círculo claro: epicentro de otro episodio fuerte de revuelta (político,
+    democrático, contra la represión)
+  leyenda_antag_china: >-
+    anillo discontinuo: China, protestas laborales dispersas registradas por el
+    China Dissent Monitor (no son episodios del registro)
+  leyenda_antag_foco: >-
+    rombo claro: una de las quince regiones con más protestas del año según
+    ACLED (tamaño según el número de eventos)
   minerales: principales minerales (parte de la producción mundial)
+  leyenda_granero: >-
+    arco: kilocalorías de los alimentos básicos (soya, maíz, trigo, arroz,
+    aceite de palma, cebada, azúcar, sorgo, yuca) que un país importa de otro
+  leyenda_granero_nucleo: >-
+    círculo verde: núcleo del granero planetario (parte del país en las calorías
+    vegetales producidas en el mundo; desde el 1 %)
+  leyenda_hambre: >-
+    círculo granate: personas subalimentadas en el país (FAO); tamaño según el
+    número
+  leyenda_hambruna: >-
+    círculo pulsante: población en catástrofe (fase 5 de la CIF/IPC) en 2025:
+    hambruna confirmada en partes de Gaza y Sudán
+  leyenda_indigencia: >-
+    círculo violeta: personas en pobreza extrema (menos de 3 USD diarios, PPA de
+    2021); tamaño según el número
+  leyenda_suicidio: >-
+    anillo azul: las doce tasas de suicidio más altas (último dato de la OMS);
+    tamaño según la tasa
+  leyenda_feminicidio: >-
+    anillo rosa: las doce tasas más altas de homicidio de mujeres (dato de 2015
+    en adelante)
+  leyenda_territorio: >-
+    rombo: territorio donde el control conecta la cadena de valor (azul), la
+    mina planetaria (ocre) o el genocidio (rojo)
+  leyenda_bases: >-
+    arco: del país que despliega la base al país anfitrión; azul EE.UU., rojo
+    Rusia, ámbar China, lila Reino Unido, verde Francia, rosa Turquía
+  leyenda_redes: >-
+    arco: de la sede o anfitrión de la red al país donde tiene partidos,
+    firmantes o gobiernos aliados
+  leyenda_muros: "arco: del país que construye el muro o la valla al país vecino"
+  leyenda_reaccion: >-
+    triángulo: países donde las redes de la nueva reacción encabezan el gobierno
+    (rojo), lo integran (naranja) o lo sostienen en el parlamento (amarillo)
+  leyenda_billonarios: >-
+    círculo dorado: billonarios en el país (Forbes, 2026); tamaño según el
+    número
+  leyenda_monopolio: >-
+    cuadrado azul: sede de alguna de las 50 mayores corporaciones del mundo por
+    ingresos (Fortune Global 500, 2026)
 criminal:
   titulo: Rama criminal (2024, escenario bajo – alto)
-  parrafo: Las líneas de la rama criminal no entran en la estimación central. Los anillos señalan los países productores que declaran las fuentes de cada línea; el trabajo forzado y la explotación sexual comercial forzada no tienen ubicación en las fuentes y sólo aparecen en esta lista.
+  parrafo: >-
+    Las líneas de la rama criminal no entran en la estimación central. Los
+    anillos señalan los países productores que declaran las fuentes de cada
+    línea; el trabajo forzado y la explotación sexual comercial forzada no
+    tienen ubicación en las fuentes y sólo aparecen en esta lista.
   sin_lugar: sin ubicación en las fuentes
-  total: 'Rama criminal: {bajo}–{alto} % de la masa mundial; con el trabajo forzado en ramas legales, {tbajo}–{talto} %.'
+  total: >-
+    Rama criminal: {bajo}–{alto} % de la masa mundial; con el trabajo forzado en
+    ramas legales, {tbajo}–{talto} %.
 lectura:
   titulo: Cómo leer el globo
-  parrafo: 'Fredric Jameson llamó **mapa cognitivo** a la representación que permite a un sujeto situarse en una totalidad social que excede su experiencia. El globo pone los resultados del sitio sobre la superficie del planeta: las **columnas** muestran dónde se concentra el proletariado productivo (o la masa de plustrabajo que rinde), el **color** de los países una relación (la tasa de plusvalor, el peso del proletariado productivo en la población, el plustrabajo por habitante o la transferencia de valor) y los **arcos** la redistribución del valor en el mercado mundial. Lo que se ve es manifestación fenoménica, no demostración categorial.'
+  parrafo: >-
+    Fredric Jameson llamó **mapa cognitivo** a la representación que permite a
+    un sujeto situarse en una totalidad social que excede su experiencia. El
+    globo pone los resultados del sitio sobre la superficie del planeta: las
+    **columnas** muestran dónde se concentra el proletariado productivo (o la
+    masa de plustrabajo que rinde), el **color** de los países una relación (la
+    tasa de plusvalor, el peso del proletariado productivo en la población, el
+    plustrabajo por habitante o la transferencia de valor) y los **arcos** la
+    redistribución del valor en el mercado mundial. Lo que se ve es
+    manifestación fenoménica, no demostración categorial.
 como:
   titulo: ¿Cómo se calcula?
-  texto: '**Economías y cifras.** Las 181 economías y todas sus cifras son las de la estimación central de la masa mundial de plustrabajo (sección «Masa mundial en horas» de la página principal y «Escala mundial» de la metodología): proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y neta de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor nuevos.
+  texto: >-
+    **Economías y cifras.** Las 181 economías y todas sus cifras son las de la
+    estimación central de la masa mundial de plustrabajo (sección «Masa mundial
+    en horas» de la página principal y «Escala mundial» de la metodología):
+    proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y
+    neta de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor
+    nuevos.
 
 
-    **Ubicación dentro de cada país.** Las estadísticas dan el número de proletarios productivos de cada país, no su lugar de trabajo. El total se divide en una parte agrícola y otra no agrícola: en los 42 países de WIOD, con la parte de la agricultura en los asalariados de sus ramas productivas, la misma base de la estimación central (en China la central no cuenta asalariados agrícolas); en los demás, con la parte de la agricultura en los asalariados de las ramas mercantiles según las encuestas de la OIT. La parte no agrícola se reparte entre las ciudades de más de 15 mil habitantes (hasta 120 por país) y la agrícola entre las localidades de 1.000 a 15.000 habitantes (hasta 150 por país), siempre según su población (GeoNames). Las localidades indican el poblamiento rural, no los campos de cultivo; las columnas agrupan los puntos en celdas hexagonales.
+    **Ubicación dentro de cada país.** Las estadísticas dan el número de
+    proletarios productivos de cada país, no su lugar de trabajo. El total se
+    divide en una parte agrícola y otra no agrícola: en los 42 países de WIOD,
+    con la parte de la agricultura en los asalariados de sus ramas productivas,
+    la misma base de la estimación central (en China la central no cuenta
+    asalariados agrícolas); en los demás, con la parte de la agricultura en los
+    asalariados de las ramas mercantiles según las encuestas de la OIT. La parte
+    no agrícola se reparte entre las ciudades de más de 15 mil habitantes (hasta
+    120 por país) y la agrícola entre las localidades de 1.000 a 15.000
+    habitantes (hasta 150 por país), siempre según su población (GeoNames). Las
+    localidades indican el poblamiento rural, no los campos de cultivo; las
+    columnas agrupan los puntos en celdas hexagonales.
 
 
-    **Por habitante.** Población de las Penn World Table 11.0; 2024 y 2025 prolongan el crecimiento medio de 2018–2023. Doce economías pequeñas sin población en la PWT quedan sin cifras por habitante. Minutos diarios = masa de plustrabajo ÷ población ÷ 365 × 60.
+    **Por habitante.** Población de las Penn World Table 11.0; 2024 y 2025
+    prolongan el crecimiento medio de 2018–2023. Doce economías pequeñas sin
+    población en la PWT quedan sin cifras por habitante. Minutos diarios = masa
+    de plustrabajo ÷ población ÷ 365 × 60.
 
 
-    **Transferencias de valor entre países (ICIO).** Con las tablas mundiales de insumo-producto de la OCDE (sección «Valores y precios»), para cada par de economías se calcula el comercio en los dos sentidos (sólo la parte capitalista de la rama que exporta) y las horas de trabajo directo e indirecto que contiene. Si un dólar de lo que el país B vende al país A contiene más horas que un dólar de lo que A vende a B, en el intercambio a igual valor A recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), con V la media del comercio en los dos sentidos. Se dibujan los 140 mayores traspasos del año (2000–2024). La suma por país no coincide exactamente con la transferencia por país de «Valores y precios», que compara el conjunto de sus exportaciones con el de sus importaciones.
+    **Transferencias de valor entre países (ICIO).** Con las tablas mundiales de
+    insumo-producto de la OCDE (sección «Valores y precios»), para cada par de
+    economías se calcula el comercio en los dos sentidos (sólo la parte
+    capitalista de la rama que exporta) y las horas de trabajo directo e
+    indirecto que contiene. Si un dólar de lo que el país B vende al país A
+    contiene más horas que un dólar de lo que A vende a B, en el intercambio a
+    igual valor A recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> −
+    h<sub>AB</sub>), con V la media del comercio en los dos sentidos. Se dibujan
+    los 140 mayores traspasos del año (2000–2024). La suma por país no coincide
+    exactamente con la transferencia por país de «Valores y precios», que
+    compara el conjunto de sus exportaciones con el de sus importaciones.
 
 
-    **La mina planetaria.** Comercio de las ramas de la minería (carbón, petróleo y gas, minerales metálicos, otra minería) y de los metales básicos entre cada par de economías, con las tablas ICIO de la OCDE; se dibujan los 180 mayores flujos del año en dólares, y cada arco indica también las horas de trabajo directo e indirecto que contiene. Los cuadrados miden las horas trabajadas en la minería de cada economía de ICIO; el color «Renta de los recursos naturales», la estimación del Banco Mundial (hasta 2021). Las etiquetas y la ficha de cada país dan la parte de la producción mundial de cada mineral según World Mining Data 2026 (Ministerio Federal de Finanzas de Austria; 65 minerales, 168 países, 2020–2024); como sus unidades físicas no son comparables, no se suman minerales distintos. Sigue a Arboleda (2020).
+    **La mina planetaria.** Comercio de las ramas de la minería (carbón,
+    petróleo y gas, minerales metálicos, otra minería) y de los metales básicos
+    entre cada par de economías, con las tablas ICIO de la OCDE; se dibujan los
+    180 mayores flujos del año en dólares, y cada arco indica también las horas
+    de trabajo directo e indirecto que contiene. Los cuadrados miden las horas
+    trabajadas en la minería de cada economía de ICIO; el color «Renta de los
+    recursos naturales», la estimación del Banco Mundial (hasta 2021). Las
+    etiquetas y la ficha de cada país dan la parte de la producción mundial de
+    cada mineral según World Mining Data 2026 (Ministerio Federal de Finanzas de
+    Austria; 65 minerales, 168 países, 2020–2024); como sus unidades físicas no
+    son comparables, no se suman minerales distintos. Sigue a Arboleda (2020).
 
 
-    **Apropiación por las corporaciones de la IA.** Ganancia operativa del último ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD (sección «Corporaciones de la IA»), repartida por región según los ingresos que cada una declara en su informe 10-K y, dentro de cada región, según el PIB de los países. Supone el mismo margen en todas las regiones. Las ventas registradas por lugar de facturación (Nvidia, Broadcom) atribuyen a Taiwán o Singapur ventas a ensambladores que trabajan para clientes de otros países. En horas: ganancia ÷ μ̄, la expresión monetaria media del tiempo de trabajo.
+    **Apropiación por las corporaciones de la IA.** Ganancia operativa del
+    último ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle,
+    Broadcom y AMD (sección «Corporaciones de la IA»), repartida por región
+    según los ingresos que cada una declara en su informe 10-K y, dentro de cada
+    región, según el PIB de los países. Supone el mismo margen en todas las
+    regiones. Las ventas registradas por lugar de facturación (Nvidia, Broadcom)
+    atribuyen a Taiwán o Singapur ventas a ensambladores que trabajan para
+    clientes de otros países. En horas: ganancia ÷ μ̄, la expresión monetaria
+    media del tiempo de trabajo.
 
 
-    **Rutas de la cocaína y del oro.** Tramos esquemáticos documentados por UNODC (cocaína, según incautaciones de 2018–2021), Swissaid (oro africano, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA y Pardo-Herrera (2022). El grosor sigue las toneladas cuando la fuente las da; si no, sólo distingue volumen alto, bajo o flujo documentado.
+    **Rutas de la cocaína y del oro.** Tramos esquemáticos documentados por
+    UNODC (cocaína, según incautaciones de 2018–2021), Swissaid (oro africano,
+    2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA y Pardo-Herrera
+    (2022). El grosor sigue las toneladas cuando la fuente las da; si no, sólo
+    distingue volumen alto, bajo o flujo documentado.
 
 
-    **Rama criminal.** Escenarios bajo y alto de 2024 de la sección «Narco-capital y rama criminal»; los países productores son los que declaran las fuentes de cada línea.
+    **Rama criminal.** Escenarios bajo y alto de 2024 de la sección
+    «Narco-capital y rama criminal»; los países productores son los que declaran
+    las fuentes de cada línea.
 
 
-    **Guerra y armas.** Violencia organizada: UCDP Georeferenced Event Dataset 26.1, muertes («best») de cada evento sumadas en celdas de 0,5° por año y tipo (conflicto estatal, no estatal, violencia unilateral contra civiles). Transferencias de armas: registro de SIPRI de las armas convencionales mayores entregadas en 2000–2025; el TIV entregado de cada acuerdo se reparte en partes iguales entre sus años de entrega, los actores no estatales se asignan al país donde actúan y los arcos suman los cinco años hasta el seleccionado, como hace SIPRI. Los TIV miden volumen, no precio. Industria: ingresos por armas y servicios militares del Top 100 de SIPRI por país sede. Gasto militar: SIPRI vía Banco Mundial (sección «Guerra y armas»).
+    **Guerra y armas.** Violencia organizada: UCDP Georeferenced Event Dataset
+    26.1, muertes («best») de cada evento sumadas en celdas de 0,5° por año y
+    tipo (conflicto estatal, no estatal, violencia unilateral contra civiles).
+    Transferencias de armas: registro de SIPRI de las armas convencionales
+    mayores entregadas en 2000–2025; el TIV entregado de cada acuerdo se reparte
+    en partes iguales entre sus años de entrega, los actores no estatales se
+    asignan al país donde actúan y los arcos suman los cinco años hasta el
+    seleccionado, como hace SIPRI. Los TIV miden volumen, no precio. Industria:
+    ingresos por armas y servicios militares del Top 100 de SIPRI por país sede.
+    Gasto militar: SIPRI vía Banco Mundial (sección «Guerra y armas»).
 
 
-    **Antagonismo de clase.** Episodios fuertes de revuelta de 2018 a octubre de 2026: los del Global Protest Tracker de Carnegie que cumplen al menos uno de cuatro criterios (pico de 100.000 personas o más, tres meses o más, huelga general nacional o represión con diez muertos o más), más las huelgas generales que Carnegie no registra; huelgas generales, epicentros y muertos verificados uno por uno con su fuente. Contenido de clase explícito: huelga general, o detonante en el trabajo o en el precio de los medios de subsistencia. Cada círculo se dibuja en el epicentro del episodio y se acumula desde 2018 hasta el año elegido. Días no trabajados por huelga: OIT, IRdata (unas 40 economías desde 2018). Protestas y manifestaciones violentas por millón de habitantes, y las quince regiones con más eventos de cada año: ACLED, datos agregados (Asia, África, Oriente Medio y América Latina desde 2018; Europa y EE.UU. desde 2020; Canadá y Oceanía desde 2021). China: China Dissent Monitor (Freedom House), sólo cifras agregadas. Sección «Antagonismo de clase» de la página principal.
+    **Antagonismo de clase.** Episodios fuertes de revuelta de 2018 a octubre de
+    2026: los del Global Protest Tracker de Carnegie que cumplen al menos uno de
+    cuatro criterios (pico de 100.000 personas o más, tres meses o más, huelga
+    general nacional o represión con diez muertos o más), más las huelgas
+    generales que Carnegie no registra; huelgas generales, epicentros y muertos
+    verificados uno por uno con su fuente. Contenido de clase explícito: huelga
+    general, o detonante en el trabajo o en el precio de los medios de
+    subsistencia. Cada círculo se dibuja en el epicentro del episodio y se
+    acumula desde 2018 hasta el año elegido. Días no trabajados por huelga: OIT,
+    IRdata (unas 40 economías desde 2018). Protestas y manifestaciones violentas
+    por millón de habitantes, y las quince regiones con más eventos de cada año:
+    ACLED, datos agregados (Asia, África, Oriente Medio y América Latina desde
+    2018; Europa y EE.UU. desde 2020; Canadá y Oceanía desde 2021). China: China
+    Dissent Monitor (Freedom House), sólo cifras agregadas. Sección «Antagonismo
+    de clase» de la página principal.
 
-    **Granero planetario y hambre.** Calorías vegetales producidas: producción de cada producto vegetal primario de los balances alimentarios de la FAO (2010–2024) por las kilocalorías por kilo del mismo producto en el suministro mundial, sin contar dos veces el azúcar ni los aceites (salvo el de palma); incluye lo que va a piensos, biocombustibles y pérdidas. Arcos: importaciones declaradas de nueve alimentos básicos en la matriz comercial de FAOSTAT, convertidas a kilocalorías con tablas de composición (aproximación); los 140 mayores pares del año. Hambre: prevalencia y número de personas subalimentadas e inseguridad alimentaria (escala FIES) de la FAO; catástrofe (fase 5 de la CIF/IPC) del Global Report on Food Crises 2026.'
+    **Granero planetario y hambre.** Calorías vegetales producidas: producción
+    de cada producto vegetal primario de los balances alimentarios de la FAO
+    (2010–2024) por las kilocalorías por kilo del mismo producto en el
+    suministro mundial, sin contar dos veces el azúcar ni los aceites (salvo el
+    de palma); incluye lo que va a piensos, biocombustibles y pérdidas. Arcos:
+    importaciones declaradas de nueve alimentos básicos en la matriz comercial
+    de FAOSTAT, convertidas a kilocalorías con tablas de composición
+    (aproximación); los 140 mayores pares del año. Hambre: prevalencia y número
+    de personas subalimentadas e inseguridad alimentaria (escala FIES) de la
+    FAO; catástrofe (fase 5 de la CIF/IPC) del Global Report on Food Crises
+    2026.
 fuentes:
-  texto: 'Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial, renta de los recursos naturales; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI, registro de transferencias y Top 100; SIPRI y UCDP vía Banco Mundial; FAOSTAT (balances alimentarios, matriz comercial detallada, seguridad alimentaria); Global Report on Food Crises 2026; Carnegie Endowment, Global Protest Tracker (2026); OIT, IRdata; ACLED (Raleigh, Kishi y Linke, 2023); China Dissent Monitor (Freedom House); rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT).'
+  texto: >-
+    Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0;
+    véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026);
+    OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial,
+    renta de los recursos naturales; World Mining Data 2026; Arboleda (2020);
+    UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition
+    (2025); UCDP GED 26.1; SIPRI, registro de transferencias y Top 100; SIPRI y
+    UCDP vía Banco Mundial; FAOSTAT (balances alimentarios, matriz comercial
+    detallada, seguridad alimentaria); Global Report on Food Crises 2026;
+    Carnegie Endowment, Global Protest Tracker (2026); OIT, IRdata; ACLED
+    (Raleigh, Kishi y Linke, 2023); China Dissent Monitor (Freedom House); rama
+    criminal: véase «Narco-capital y rama criminal»; población: Penn World Table
+    11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth
+    (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT).
 flujos:
   icio_titulo: Transferencias de valor entre países, {anio}
-  icio_parrafo: Cuando un país cambia mercancías con otro a igual valor de cambio, cada dólar que entrega puede contener más o menos horas de trabajo que cada dólar que recibe. Los arcos muestran los mayores de esos traspasos de tiempo de trabajo entre pares de países (en total, {total} mil millones de horas entre todos los pares de la tabla).
+  icio_parrafo: >-
+    Cuando un país cambia mercancías con otro a igual valor de cambio, cada
+    dólar que entrega puede contener más o menos horas de trabajo que cada dólar
+    que recibe. Los arcos muestran los mayores de esos traspasos de tiempo de
+    trabajo entre pares de países (en total, {total} mil millones de horas entre
+    todos los pares de la tabla).
   ia_titulo: Apropiación por las corporaciones de la IA
-  ia_parrafo: 'Las ganancias de las corporaciones de la IA son plusvalor apropiado, no producido en sus oficinas. Los arcos reparten la ganancia operativa de cada empresa según el país de sus ventas (lo que declara en su informe anual) y la llevan a su sede. En horas: ganancia ÷ μ̄ = {mu} USD por hora.'
-  ia_total: 'Ganancia operativa del grupo: {total} mil millones de USD, el {fuera} % originado fuera de EE.UU.; equivale a {horas} mil millones de horas de plustrabajo mundial. Los arcos desde EE.UU. no se dibujan.'
+  ia_parrafo: >-
+    Las ganancias de las corporaciones de la IA son plusvalor apropiado, no
+    producido en sus oficinas. Los arcos reparten la ganancia operativa de cada
+    empresa según el país de sus ventas (lo que declara en su informe anual) y
+    la llevan a su sede. En horas: ganancia ÷ μ̄ = {mu} USD por hora.
+  ia_total: >-
+    Ganancia operativa del grupo: {total} mil millones de USD, el {fuera} %
+    originado fuera de EE.UU.; equivale a {horas} mil millones de horas de
+    plustrabajo mundial. Los arcos desde EE.UU. no se dibujan.
 rutas:
   volumen_alto: volumen alto
   volumen_bajo: volumen bajo
   volumen_documentado: flujo documentado
   cocaina_titulo: Rutas de la cocaína
-  cocaina_parrafo: 'Tramos principales del tráfico de cocaína según las incautaciones (UNODC). La cocaína sale de los Andes por el Pacífico, Ecuador y Brasil hacia EE.UU. y, cada vez más, hacia los puertos del mar del Norte, con desvíos por el Caribe y por África occidental. El grosor distingue sólo volumen alto y bajo: la fuente no da toneladas por ruta.'
+  cocaina_parrafo: >-
+    Tramos principales del tráfico de cocaína según las incautaciones (UNODC).
+    La cocaína sale de los Andes por el Pacífico, Ecuador y Brasil hacia EE.UU.
+    y, cada vez más, hacia los puertos del mar del Norte, con desvíos por el
+    Caribe y por África occidental. El grosor distingue sólo volumen alto y
+    bajo: la fuente no da toneladas por ruta.
   oro_titulo: Rutas del oro ilegal y no declarado
-  oro_parrafo: El oro de la minería artesanal ilegal o no declarada de África llega sobre todo a Dubái, donde adquiere existencia legal, y de ahí a Suiza y a la India; Uganda y Ruanda reexportan oro de la RDC, y el de Sudán sale también por Egipto, Chad y Libia. El oro ilegal de América del Sur va a la India, a los Emiratos y a EE.UU. Donde la fuente da toneladas, el grosor las sigue.
+  oro_parrafo: >-
+    El oro de la minería artesanal ilegal o no declarada de África llega sobre
+    todo a Dubái, donde adquiere existencia legal, y de ahí a Suiza y a la
+    India; Uganda y Ruanda reexportan oro de la RDC, y el de Sudán sale también
+    por Egipto, Chad y Libia. El oro ilegal de América del Sur va a la India, a
+    los Emiratos y a EE.UU. Donde la fuente da toneladas, el grosor las sigue.
 guerra:
   titulo: Guerra y armas
-  parrafo: 'Las espigas sitúan, celda por celda, las muertes por violencia organizada; los cuadrados grises, los países sede de la industria de armas; los arcos de «Transferencias de armas», quién arma a quién. La industria de armas produce plusvalor como cualquier otra y, por medio de los presupuestos militares, se apropia de una parte del plusvalor que los Estados captan de la masa mundial: de ahí la necesidad de un estado de guerra permanente. Véase la sección «Guerra y armas» de la página principal.'
+  parrafo: >-
+    Las espigas sitúan, celda por celda, las muertes por violencia organizada;
+    los cuadrados grises, los países sede de la industria de armas; los arcos de
+    «Transferencias de armas», quién arma a quién. La industria de armas produce
+    plusvalor como cualquier otra y, por medio de los presupuestos militares, se
+    apropia de una parte del plusvalor que los Estados captan de la masa
+    mundial: de ahí la necesidad de un estado de guerra permanente. Véase la
+    sección «Guerra y armas» de la página principal.
   gasto_mundial: gasto militar mundial, {anio}
   gasto_horas: de la masa mundial de plustrabajo ({horas} mil M h a μ̄)
-  nota: UCDP GED 26.1 (eventos georreferenciados de violencia organizada letal, 2000–2025); SIPRI, registro de transferencias 2000–2025 (el TIV de cada acuerdo se reparte en partes iguales entre sus años de entrega) y Top 100 2002–2024. «Trans-European» agrupa a Airbus y MBDA. Las muertes de Gaza figuran bajo Israel, como en UCDP.
+  nota: >-
+    UCDP GED 26.1 (eventos georreferenciados de violencia organizada letal,
+    2000–2025); SIPRI, registro de transferencias 2000–2025 (el TIV de cada
+    acuerdo se reparte en partes iguales entre sus años de entrega) y Top 100
+    2002–2024. «Trans-European» agrupa a Airbus y MBDA. Las muertes de Gaza
+    figuran bajo Israel, como en UCDP.
   violencia: muertes por violencia organizada, {anio} (UCDP GED)
   tipo_1: estatal
   tipo_2: no estatal
   tipo_3: unilateral contra civiles
-  industria: 'ingresos por armas del Top 100 de SIPRI por país sede, {anio}: {total} mil millones de USD'
+  industria: >-
+    ingresos por armas del Top 100 de SIPRI por país sede, {anio}: {total} mil
+    millones de USD
   empresas: mayores empresas, {anio}, mil millones de USD
 recorrido:
   paso: Recorrido · paso {n} de {total}
@@ -227,84 +446,233 @@ recorrido:
   terminar: Terminar
   salir: Salir
   pasos:
-  - clave: inicio
-    titulo: El proletariado productivo del mundo
-    texto: 'Cada columna suma a los proletarios productivos de una zona: los asalariados cuyo trabajo produce plusvalor. Seis de cada diez viven en Asia; China e India concentran casi la mitad de la masa mundial de plustrabajo.'
-  - clave: campo
-    titulo: También en el campo
-    texto: Los asalariados agrícolas aparecen en el campo y no en las ciudades. En India, según la base de la estimación central, unos cuatro de cada diez proletarios productivos trabajan en la agricultura. El color muestra cuántos proletarios productivos hay por cada 100 habitantes.
-  - clave: plusvalor
-    titulo: La tasa de plusvalor
-    texto: 'El color muestra cuántas horas de plustrabajo rinde cada hora de trabajo necesario. Las columnas pasan a medir la masa de plustrabajo: el tiempo que el capital se apropia sin equivalente.'
-  - clave: minutos
-    titulo: El plustrabajo por habitante
-    texto: Dividido entre toda la población, el plustrabajo mundial equivale a unos 41 minutos diarios por habitante del planeta. El color muestra cuánto corresponde a cada país.
-  - clave: transferencia
-    titulo: El valor cambia de manos en el comercio
-    texto: 'Los arcos siguen el tiempo de trabajo que pasa de un país a otro cuando cambian mercancías a igual valor: de India hacia EE.UU., China y el Golfo; de China hacia EE.UU., Japón, Corea y Europa; de Vietnam, México y Marruecos hacia sus principales compradores. El color muestra qué parte de sus horas cede o recibe cada economía.'
-  - clave: mina
-    titulo: La mina planetaria
-    texto: 'Los flujos de extracción van de la periferia a los centros: petróleo y gas del Golfo, Rusia y Noruega; minerales metálicos de Australia, Brasil, Chile, Perú y la República Democrática del Congo hacia China, Japón, Corea y Europa. El color muestra la renta de los recursos naturales; los cuadrados, dónde se trabaja en la minería.'
-  - clave: ia
-    titulo: La apropiación por las corporaciones de la IA
-    texto: 'Las corporaciones de la IA no producen el plusvalor que ganan: lo apropian a escala mundial. Los arcos llevan a sus sedes la parte de su ganancia que viene de las ventas en cada país.'
-  - clave: cocaina
-    titulo: 'La rama criminal: la cocaína'
-    texto: Los anillos marcan a los países productores de las líneas de la rama criminal; los arcos, las rutas de la cocaína desde los Andes hacia EE.UU. y Europa, según las incautaciones registradas por UNODC.
-  - clave: oro
-    titulo: 'La rama criminal: el oro'
-    texto: El oro de la minería artesanal ilegal o no declarada de África y América del Sur llega a Dubái, Suiza, la India y EE.UU. En 2024, los Emiratos importaron unas 453 toneladas de oro africano no declarado por los países productores (Swissaid).
-  - clave: guerra
-    titulo: Guerra y armas
-    texto: 'Las espigas marcan dónde murieron personas por violencia organizada en 2025: Ucrania, Sudán, Gaza, el este de la RDC, el Sahel. Los arcos muestran quién arma a quién (2021–2025): EE.UU. a Arabia Saudita, Ucrania y Japón; Rusia a India; China a Pakistán. El gasto militar mundial equivale a cerca del 8 % de la masa mundial de plustrabajo.'
-  - clave: granero
-    titulo: El granero planetario
-    texto: 'En 2024 la humanidad produjo unas 5.000 kilocalorías vegetales por persona y día: más del doble de lo que necesita en promedio para vivir (unas 2.400), lo suficiente para unos 17.000 millones de personas. Los núcleos del granero son China, EE.UU., India, Brasil, Indonesia, Rusia y Argentina. Los arcos siguen las calorías del comercio: la soya de Brasil y EE.UU. hacia China, el maíz de EE.UU. hacia México y Japón, el aceite de palma de Indonesia hacia India, el trigo de Rusia hacia Egipto. Casi dos de cada cinco toneladas de cereales van a piensos, no a personas.'
-  - clave: hambre
-    titulo: El hambre en la abundancia
-    texto: 'Pese a esa abundancia, unos 660 millones de personas pasan hambre crónica y unos 800 millones viven en inseguridad alimentaria grave. El color marca la subalimentación; los círculos, cuántas personas la padecen: India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos pulsantes son la catástrofe (fase 5 de la CIF): hambruna confirmada en Gaza y Sudán en 2025, también en Sudán del Sur, Yemen, Haití y Malí. Las espigas de la guerra caen sobre los mismos lugares. Tampoco los países ricos escapan: en EE.UU., unos 37 millones de personas viven en inseguridad alimentaria.'
-  - clave: indigencia
-    titulo: Indigencia y vivienda
-    texto: 'En 2024, unos 820 millones de personas vivían con menos de 3 dólares diarios, y casi la mitad de la humanidad, unos 3.800 millones, con menos de 8,30. Los círculos violetas marcan la pobreza extrema: Nigeria, la RDC, Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los centros falta la vivienda: en EE.UU. hay unas 746.000 personas sin hogar, en Alemania unas 532.000; en los países de la OCDE con datos, la vivienda se encareció frente al ingreso desde el año 2000.'
-  - clave: riqueza
-    titulo: Billonarios y monopolios
-    texto: 'En 2026, 3.428 billonarios poseían 20,1 billones de dólares, frente a 470 y menos de un billón en 2000. Es capital ficticio: un título sobre plusvalor futuro. Medido en tiempo de trabajo, equivale a más de la mitad de todo el plustrabajo que la humanidad produce en un año. El 1 % más rico del mundo tiene el 42 % de la riqueza; el 50 % más pobre, menos del 1 %. Los círculos dorados marcan dónde viven los billonarios; los cuadrados, las sedes de las 50 mayores corporaciones; los arcos, la ganancia que las corporaciones de la IA se apropian en todo el mundo.'
-  - clave: salud
-    titulo: 'Salud mental y suicidio'
-    texto: 'En 2021 se suicidaron unas 723.000 personas en el mundo: 9,1 por cada 100.000 habitantes, y los hombres el doble que las mujeres. La llamada enfermedad mental tiene una constitución social: la explotación no explica todo el fenómeno, pero sin ella no se entiende nada. El mapa no muestra «más explotación, más suicidio» país por país. Las tasas más altas están en el sur de África, en Corea del Sur, en Guyana, Surinam y Uruguay y en las sociedades postsoviéticas de la restauración capitalista. Las jornadas de 55 horas o más causaron unas 745.000 muertes en 2016.'
-  - clave: mujeres
-    titulo: 'Explotación de las mujeres'
-    texto: 'El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, sin pago: unos 16.400 millones de horas diarias, tres cuartos a cargo de ellas. La sexualidad está constituida por las relaciones de producción capitalistas: la explotación sexual forzada es parte del capital criminal, y la industria sexual y la pornografía son ramas que producen o se apropian de plusvalor. En 2025, 47.000 mujeres y niñas fueron asesinadas por su pareja o un familiar. El panel lee los datos desde tres perspectivas: Scholz, Federici y Fortunati.'
-  - clave: imperialismo
-    titulo: 'Imperialismo y contienda geopolítica'
-    texto: 'En 2024 las economías de ingreso bajo y medio pagaron en neto unos 586 mil millones de dólares de ingreso primario, y en 2025, 1,4 billones de servicio de la deuda externa. Nueve Estados tienen 12.187 ojivas nucleares. Las guerras en Irán, Ucrania, Gaza, Sudán y el Congo se libran donde el control del territorio conecta las cadenas de valor, la mina planetaria y el genocidio. El panel lee los datos desde Lenin y Luxemburgo, el intercambio desigual, Harvey, Kurz y la tesis de la que forma parte este mapa.'
-  - clave: reaccion
-    titulo: 'Nuevas formas de reacción'
-    texto: 'Partidos de las redes de la nueva reacción —Patriotas por Europa, ECR, ESN, el Foro de Madrid, la CPAC y el Escudo de las Américas— encabezan el gobierno en siete países, entre ellos EE.UU., Italia y Argentina. En 2025 vivía bajo regímenes autocráticos el 74 % de la población mundial, frente a la mitad en 2005. El panel muestra el debate sobre su naturaleza, las redes, los oligarcas tecnológicos y el régimen de fronteras.'
-  - clave: reaccion_imperialismo
-    titulo: 'Reacción e imperialismo'
-    texto: 'Las redes de la nueva reacción (arcos de colores), las bases militares en el extranjero y los muros fronterizos (arcos blancos), sobre el cambio de la democracia liberal desde 2015. Las redes se anudan en EE.UU. y en Europa occidental; los partidos de estas redes pesan más en las economías que reciben tiempo de trabajo en el comercio que en las que lo ceden; donde gobiernan, el gasto militar subió más desde 2015; y casi nueve de cada diez refugiados huyen de los países donde se libran las guerras en curso.'
-  - clave: antagonismo
-    titulo: El antagonismo de clase
-    texto: 'La reproducción del capital es también reproducción de la relación de clase y de su antagonismo. Los círculos marcan los epicentros de las revueltas y huelgas generales más fuertes desde 2018; los rojos tuvieron un contenido de clase explícito. Las luchas en el trabajo se concentran en Europa, Argentina, India y Nigeria; las revueltas por los precios de la subsistencia, en economías de tasa de plusvalor alta, como Sudán, Irán, Kazajistán, Sri Lanka o Kenia. Los arcos siguen al valor que esas economías ceden o reciben.'
-  - clave: tiempo
-    titulo: Veinticinco años
-    texto: De 2000 a 2025, el proletariado productivo pasó de unos 970 a unos 1.440 millones de personas y la masa de plustrabajo creció cerca de 46 %. Observe cómo se desplaza hacia Asia.
+    - clave: inicio
+      titulo: El proletariado productivo del mundo
+      texto: >-
+        Cada columna suma a los proletarios productivos de una zona: los
+        asalariados cuyo trabajo produce plusvalor. Seis de cada diez viven en
+        Asia; China e India concentran casi la mitad de la masa mundial de
+        plustrabajo.
+    - clave: campo
+      titulo: También en el campo
+      texto: >-
+        Los asalariados agrícolas aparecen en el campo y no en las ciudades. En
+        India, según la base de la estimación central, unos cuatro de cada diez
+        proletarios productivos trabajan en la agricultura. El color muestra
+        cuántos proletarios productivos hay por cada 100 habitantes.
+    - clave: plusvalor
+      titulo: La tasa de plusvalor
+      texto: >-
+        El color muestra cuántas horas de plustrabajo rinde cada hora de trabajo
+        necesario. Las columnas pasan a medir la masa de plustrabajo: el tiempo
+        que el capital se apropia sin equivalente.
+    - clave: minutos
+      titulo: El plustrabajo por habitante
+      texto: >-
+        Dividido entre toda la población, el plustrabajo mundial equivale a unos
+        41 minutos diarios por habitante del planeta. El color muestra cuánto
+        corresponde a cada país.
+    - clave: transferencia
+      titulo: El valor cambia de manos en el comercio
+      texto: >-
+        Los arcos siguen el tiempo de trabajo que pasa de un país a otro cuando
+        cambian mercancías a igual valor: de India hacia EE.UU., China y el
+        Golfo; de China hacia EE.UU., Japón, Corea y Europa; de Vietnam, México
+        y Marruecos hacia sus principales compradores. El color muestra qué
+        parte de sus horas cede o recibe cada economía.
+    - clave: mina
+      titulo: La mina planetaria
+      texto: >-
+        Los flujos de extracción van de la periferia a los centros: petróleo y
+        gas del Golfo, Rusia y Noruega; minerales metálicos de Australia,
+        Brasil, Chile, Perú y la República Democrática del Congo hacia China,
+        Japón, Corea y Europa. El color muestra la renta de los recursos
+        naturales; los cuadrados, dónde se trabaja en la minería.
+    - clave: ia
+      titulo: La apropiación por las corporaciones de la IA
+      texto: >-
+        Las corporaciones de la IA no producen el plusvalor que ganan: lo
+        apropian a escala mundial. Los arcos llevan a sus sedes la parte de su
+        ganancia que viene de las ventas en cada país.
+    - clave: cocaina
+      titulo: "La rama criminal: la cocaína"
+      texto: >-
+        Los anillos marcan a los países productores de las líneas de la rama
+        criminal; los arcos, las rutas de la cocaína desde los Andes hacia
+        EE.UU. y Europa, según las incautaciones registradas por UNODC.
+    - clave: oro
+      titulo: "La rama criminal: el oro"
+      texto: >-
+        El oro de la minería artesanal ilegal o no declarada de África y América
+        del Sur llega a Dubái, Suiza, la India y EE.UU. En 2024, los Emiratos
+        importaron unas 453 toneladas de oro africano no declarado por los
+        países productores (Swissaid).
+    - clave: guerra
+      titulo: Guerra y armas
+      texto: >-
+        Las espigas marcan dónde murieron personas por violencia organizada en
+        2025: Ucrania, Sudán, Gaza, el este de la RDC, el Sahel. Los arcos
+        muestran quién arma a quién (2021–2025): EE.UU. a Arabia Saudita,
+        Ucrania y Japón; Rusia a India; China a Pakistán. El gasto militar
+        mundial equivale a cerca del 8 % de la masa mundial de plustrabajo.
+    - clave: granero
+      titulo: El granero planetario
+      texto: >-
+        En 2024 la humanidad produjo unas 5.000 kilocalorías vegetales por
+        persona y día: más del doble de lo que necesita en promedio para vivir
+        (unas 2.400), lo suficiente para unos 17.000 millones de personas. Los
+        núcleos del granero son China, EE.UU., India, Brasil, Indonesia, Rusia y
+        Argentina. Los arcos siguen las calorías del comercio: la soya de Brasil
+        y EE.UU. hacia China, el maíz de EE.UU. hacia México y Japón, el aceite
+        de palma de Indonesia hacia India, el trigo de Rusia hacia Egipto. Casi
+        dos de cada cinco toneladas de cereales van a piensos, no a personas.
+    - clave: hambre
+      titulo: El hambre en la abundancia
+      texto: >-
+        Pese a esa abundancia, unos 660 millones de personas pasan hambre
+        crónica y unos 800 millones viven en inseguridad alimentaria grave. El
+        color marca la subalimentación; los círculos, cuántas personas la
+        padecen: India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos
+        pulsantes son la catástrofe (fase 5 de la CIF): hambruna confirmada en
+        Gaza y Sudán en 2025, también en Sudán del Sur, Yemen, Haití y Malí. Las
+        espigas de la guerra caen sobre los mismos lugares. Tampoco los países
+        ricos escapan: en EE.UU., unos 37 millones de personas viven en
+        inseguridad alimentaria.
+    - clave: indigencia
+      titulo: Indigencia y vivienda
+      texto: >-
+        En 2024, unos 820 millones de personas vivían con menos de 3 dólares
+        diarios, y casi la mitad de la humanidad, unos 3.800 millones, con menos
+        de 8,30. Los círculos violetas marcan la pobreza extrema: Nigeria, la
+        RDC, Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los
+        centros falta la vivienda: en EE.UU. hay unas 746.000 personas sin
+        hogar, en Alemania unas 532.000; en los países de la OCDE con datos, la
+        vivienda se encareció frente al ingreso desde el año 2000.
+    - clave: riqueza
+      titulo: Billonarios y monopolios
+      texto: >-
+        En 2026, 3.428 billonarios poseían 20,1 billones de dólares, frente a
+        470 y menos de un billón en 2000. Es capital ficticio: un título sobre
+        plusvalor futuro. Medido en tiempo de trabajo, equivale a más de la
+        mitad de todo el plustrabajo que la humanidad produce en un año. El 1 %
+        más rico del mundo tiene el 42 % de la riqueza; el 50 % más pobre, menos
+        del 1 %. Los círculos dorados marcan dónde viven los billonarios; los
+        cuadrados, las sedes de las 50 mayores corporaciones; los arcos, la
+        ganancia que las corporaciones de la IA se apropian en todo el mundo.
+    - clave: salud
+      titulo: Salud mental y suicidio
+      texto: >-
+        En 2021 se suicidaron unas 723.000 personas en el mundo: 9,1 por cada
+        100.000 habitantes, y los hombres el doble que las mujeres. La llamada
+        enfermedad mental tiene una constitución social: la explotación no
+        explica todo el fenómeno, pero sin ella no se entiende nada. El mapa no
+        muestra «más explotación, más suicidio» país por país. Las tasas más
+        altas están en el sur de África, en Corea del Sur, en Guyana, Surinam y
+        Uruguay y en las sociedades postsoviéticas de la restauración
+        capitalista. Las jornadas de 55 horas o más causaron unas 745.000
+        muertes en 2016.
+    - clave: mujeres
+      titulo: Explotación de las mujeres
+      texto: >-
+        El capital necesita que la fuerza de trabajo se reproduzca, y esa
+        reproducción la hacen sobre todo mujeres, sin pago: unos 16.400 millones
+        de horas diarias, tres cuartos a cargo de ellas. La sexualidad está
+        constituida por las relaciones de producción capitalistas: la
+        explotación sexual forzada es parte del capital criminal, y la industria
+        sexual y la pornografía son ramas que producen o se apropian de
+        plusvalor. En 2025, 47.000 mujeres y niñas fueron asesinadas por su
+        pareja o un familiar. El panel lee los datos desde tres perspectivas:
+        Scholz, Federici y Fortunati.
+    - clave: imperialismo
+      titulo: Imperialismo y contienda geopolítica
+      texto: >-
+        En 2024 las economías de ingreso bajo y medio pagaron en neto unos 586
+        mil millones de dólares de ingreso primario, y en 2025, 1,4 billones de
+        servicio de la deuda externa. Nueve Estados tienen 12.187 ojivas
+        nucleares. Las guerras en Irán, Ucrania, Gaza, Sudán y el Congo se
+        libran donde el control del territorio conecta las cadenas de valor, la
+        mina planetaria y el genocidio. El panel lee los datos desde Lenin y
+        Luxemburgo, el intercambio desigual, Harvey, Kurz y la tesis de la que
+        forma parte este mapa.
+    - clave: reaccion
+      titulo: Nuevas formas de reacción
+      texto: >-
+        Partidos de las redes de la nueva reacción —Patriotas por Europa, ECR,
+        ESN, el Foro de Madrid, la CPAC y el Escudo de las Américas— encabezan
+        el gobierno en siete países, entre ellos EE.UU., Italia y Argentina. En
+        2025 vivía bajo regímenes autocráticos el 74 % de la población mundial,
+        frente a la mitad en 2005. El panel muestra el debate sobre su
+        naturaleza, las redes, los oligarcas tecnológicos y el régimen de
+        fronteras.
+    - clave: reaccion_imperialismo
+      titulo: Reacción e imperialismo
+      texto: >-
+        Las redes de la nueva reacción (arcos de colores), las bases militares
+        en el extranjero y los muros fronterizos (arcos blancos), sobre el
+        cambio de la democracia liberal desde 2015. Las redes se anudan en
+        EE.UU. y en Europa occidental; los partidos de estas redes pesan más en
+        las economías que reciben tiempo de trabajo en el comercio que en las
+        que lo ceden. Donde gobiernan, el gasto militar subió más desde 2015,
+        mientras que casi nueve de cada diez personas refugiadas huyen de los
+        países donde se libran las guerras en curso del capitalismo
+        contemporáneo.
+    - clave: antagonismo
+      titulo: El antagonismo de clase
+      texto: >-
+        La reproducción del capital es también reproducción de la relación de
+        clase y de su antagonismo. Los círculos marcan los epicentros de las
+        revueltas y huelgas generales más fuertes desde 2018; los rojos tuvieron
+        un contenido de clase explícito. Las luchas en el trabajo se concentran
+        en Europa, Argentina, India y Nigeria; las revueltas por los precios de
+        la subsistencia, en economías de tasa de plusvalor alta, como Sudán,
+        Irán, Kazajistán, Sri Lanka o Kenia. Los arcos siguen al valor que esas
+        economías ceden o reciben.
+    - clave: tiempo
+      titulo: Veinticinco años
+      texto: >-
+        De 2000 a 2025, el proletariado productivo pasó de unos 970 a unos 1.440
+        millones de personas y la masa de plustrabajo creció cerca de 46 %.
+        Observe cómo se desplaza hacia Asia.
 mina:
   titulo: La mina planetaria, {anio}
-  parrafo: 'Martín Arboleda (2020) llama «mina planetaria» al sistema de extracción del capitalismo tardío: zonas de extracción dispersas por el planeta, unidas por cadenas logísticas a los centros de procesamiento y acumulación. Los arcos muestran los mayores flujos de carbón, petróleo y gas, minerales metálicos, otra minería y metales básicos entre pares de países ({total} mil millones de dólares entre los países de la tabla); los cuadrados, las horas trabajadas en la minería; las etiquetas, los mayores productores de cada mineral clave y su parte de la producción mundial (World Mining Data); el color, la renta de los recursos naturales.'
+  parrafo: >-
+    Martín Arboleda (2020) llama «mina planetaria» al sistema de extracción del
+    capitalismo tardío: zonas de extracción dispersas por el planeta, unidas por
+    cadenas logísticas a los centros de procesamiento y acumulación. Los arcos
+    muestran los mayores flujos de carbón, petróleo y gas, minerales metálicos,
+    otra minería y metales básicos entre pares de países ({total} mil millones
+    de dólares entre los países de la tabla); los cuadrados, las horas
+    trabajadas en la minería; las etiquetas, los mayores productores de cada
+    mineral clave y su parte de la producción mundial (World Mining Data); el
+    color, la renta de los recursos naturales.
   grupo_carbon: carbón
   grupo_petroleo_gas: petróleo y gas
   grupo_minerales_metalicos: minerales metálicos
   grupo_otra_mineria: otra minería
   grupo_servicios_mineros: servicios mineros
   grupo_metales_basicos: metales básicos
-  zonas: mayores zonas de extracción por horas trabajadas en la minería (personas ocupadas, base TiM)
-  nota: 'Tablas ICIO de la OCDE (96 economías; las demás están agrupadas en regiones y no tienen flujos propios), World Mining Data 2026 (producción física de 65 minerales en 168 países, 2020–2024; Guinea, Ghana, Malí, Irak, Irán y Venezuela incluidos) y Banco Mundial (renta de los recursos naturales, hasta 2021). Las horas de la minería incluyen a los trabajadores por cuenta propia. Los minerales no se suman entre sí: sin precios comunes, la comparación es mineral por mineral.'
-  minerales: ¿dónde se extrae cada mineral? Tres mayores productores, {anio} (World Mining Data)
+  zonas: >-
+    mayores zonas de extracción por horas trabajadas en la minería (personas
+    ocupadas, base TiM)
+  nota: >-
+    Tablas ICIO de la OCDE (96 economías; las demás están agrupadas en regiones
+    y no tienen flujos propios), World Mining Data 2026 (producción física de 65
+    minerales en 168 países, 2020–2024; Guinea, Ghana, Malí, Irak, Irán y
+    Venezuela incluidos) y Banco Mundial (renta de los recursos naturales, hasta
+    2021). Las horas de la minería incluyen a los trabajadores por cuenta
+    propia. Los minerales no se suman entre sí: sin precios comunes, la
+    comparación es mineral por mineral.
+  minerales: >-
+    ¿dónde se extrae cada mineral? Tres mayores productores, {anio} (World
+    Mining Data)
 antagonismo:
   titulo: Antagonismo de clase
-  parrafo: 'Episodios fuertes de revuelta de {desde} a {hasta}: pico de 100.000 personas o más, tres meses o más, huelga general nacional o represión con diez muertos o más. Los de contenido de clase explícito (huelga general, salarios, pensiones, precio de los medios de subsistencia) van en rojo. Véase la sección «Antagonismo de clase» de la página principal.'
+  parrafo: >-
+    Episodios fuertes de revuelta de {desde} a {hasta}: pico de 100.000 personas
+    o más, tres meses o más, huelga general nacional o represión con diez
+    muertos o más. Los de contenido de clase explícito (huelga general,
+    salarios, pensiones, precio de los medios de subsistencia) van en rojo.
+    Véase la sección «Antagonismo de clase» de la página principal.
   episodios: episodios fuertes, {desde}–{hasta}
   clase: con contenido de clase explícito
   hg: huelgas generales nacionales
@@ -314,8 +682,8 @@ antagonismo:
   episodios_pais: episodios fuertes desde 2018
   de_clase: de clase
   dias_huelga: días no trabajados por huelga por mil trabajadores (OIT)
-  lista_pais: 'episodios de {pais}'
-  lista_anio: 'episodios que empezaron en {anio}'
+  lista_pais: episodios de {pais}
+  lista_anio: episodios que empezaron en {anio}
   sin_episodios: Ningún episodio fuerte registrado.
   crit_p: pico de 100.000 o más
   crit_d: tres meses o más
@@ -327,32 +695,69 @@ antagonismo:
   cont_agraria: agrario
   cont_ecologica: ecologista
   cont_corporativa: corporativo
-  china: 'China casi no aparece en las bases de protestas ni en las estadísticas de huelgas de la OIT. El China Dissent Monitor (Freedom House) contó {e24} protestas en 2024 y {e25} en 2025; en el último trimestre de 2025, el {obreros} % las encabezaron obreros, y el {constr} % de las protestas obreras ocurre en obras de construcción, sobre todo por salarios impagos. No son episodios del registro: son la huella de un antagonismo disperso.'
+  china: >-
+    China casi no aparece en las bases de protestas ni en las estadísticas de
+    huelgas de la OIT. El China Dissent Monitor (Freedom House) contó {e24}
+    protestas en 2024 y {e25} en 2025; en el último trimestre de 2025, el
+    {obreros} % las encabezaron obreros, y el {constr} % de las protestas
+    obreras ocurre en obras de construcción, sobre todo por salarios impagos. No
+    son episodios del registro: son la huella de un antagonismo disperso.
+  china_corto: "China: protestas laborales dispersas (China Dissent Monitor)"
   foco_eventos: protestas y manifestaciones violentas (ACLED)
-  acled_pais: 'ACLED {anio}: protestas · manifestaciones violentas'
-  acled: 'ACLED registró en {anio} {p} protestas y {v} manifestaciones violentas en el mundo, con {m} muertes (fuerza excesiva contra manifestantes y manifestaciones violentas). Entre 2018 y 2025, el {parte} % de esos eventos ocurrió en los {n} países con episodios fuertes de contenido de clase, donde vive el {pob} de la población. Los rombos marcan las quince regiones con más eventos del año.'
-  china_corto: 'China: protestas laborales dispersas (China Dissent Monitor)'
-  nota: 'Carnegie Endowment, Global Protest Tracker (descargado el 10 dic. 2026); huelgas generales, epicentros y muertos verificados uno por uno con su fuente (descarga antagonismo_episodios.csv); OIT, IRdata; ACLED (agregados semanales por región administrativa hasta el 28 nov. 2026; sólo se publican totales anuales derivados). Una base de protestas depende de lo que informa la prensa: donde la represión impide la protesta visible, la ausencia de círculos no es ausencia de antagonismo.'
+  acled_pais: "ACLED {anio}: protestas · manifestaciones violentas"
+  acled: >-
+    ACLED registró en {anio} {p} protestas y {v} manifestaciones violentas en el
+    mundo, con {m} muertes (fuerza excesiva contra manifestantes y
+    manifestaciones violentas). Entre 2018 y 2025, el {parte} % de esos eventos
+    ocurrió en los {n} países con episodios fuertes de contenido de clase, donde
+    vive el {pob} de la población. Los rombos marcan las quince regiones con más
+    eventos del año.
+  nota: >-
+    Carnegie Endowment, Global Protest Tracker (descargado el 10 dic. 2026);
+    huelgas generales, epicentros y muertos verificados uno por uno con su
+    fuente (descarga antagonismo_episodios.csv); OIT, IRdata; ACLED (agregados
+    semanales por región administrativa hasta el 28 nov. 2026; sólo se publican
+    totales anuales derivados). Una base de protestas depende de lo que informa
+    la prensa: donde la represión impide la protesta visible, la ausencia de
+    círculos no es ausencia de antagonismo.
 armas:
   tiv: millones de TIV
 granero:
   titulo: El granero planetario
-  parrafo: 'En {anio}, la humanidad produjo unas {kcal} kilocalorías vegetales por persona y día, {veces} veces la necesidad media de energía ({ader} kcal): alcanzarían para unos {alimentables} mil millones de personas, en un mundo de {pob} mil millones. Los alimentos no faltan: se producen como mercancías.'
+  parrafo: >-
+    En {anio}, la humanidad produjo unas {kcal} kilocalorías vegetales por
+    persona y día, {veces} veces la necesidad media de energía ({ader} kcal):
+    alcanzarían para unos {alimentables} mil millones de personas, en un mundo
+    de {pob} mil millones. Los alimentos no faltan: se producen como mercancías.
   mil_bill_kcal: mil billones de kcal
   produccion: calorías vegetales producidas en {anio}
   por_persona: producidas por persona y día
   suministro: disponibles como alimento, por persona y día
   necesidad: necesidad media de energía por persona y día
-  cereales: 'De {prod} millones de toneladas de cereales, el {alim} % se destina a alimento humano, el {pienso} % a piensos, el {otros} % a otros usos (biocombustibles, industria) y el {perd} % se pierde.'
-  nucleos: Núcleos del granero planetario (parte de las calorías vegetales producidas en el mundo)
-  flujos: 'Mayores flujos de alimentos básicos, {anio} (billones de kcal; total del comercio de básicos: {total} billones de kcal)'
+  cereales: >-
+    De {prod} millones de toneladas de cereales, el {alim} % se destina a
+    alimento humano, el {pienso} % a piensos, el {otros} % a otros usos
+    (biocombustibles, industria) y el {perd} % se pierde.
+  nucleos: >-
+    Núcleos del granero planetario (parte de las calorías vegetales producidas
+    en el mundo)
+  flujos: >-
+    Mayores flujos de alimentos básicos, {anio} (billones de kcal; total del
+    comercio de básicos: {total} billones de kcal)
   bill_kcal: billones de kcal
   de_calorias: de las calorías vegetales del mundo
   kcal_pc: calorías vegetales producidas por habitante y día
   parte: parte de las calorías vegetales del mundo
   saldo: saldo comercial de cereales
-  icio: 'En el comercio de agricultura, pesca y alimentos de {anio} viajan unos {horas} mil millones de horas de trabajo asalariado (tablas ICIO de la OCDE).'
-  nota: 'FAOSTAT: balances alimentarios 2010–2024, matriz comercial detallada (importaciones declaradas) y seguridad alimentaria. Las calorías producidas suman los productos vegetales primarios, sin contar dos veces el azúcar ni los aceites; incluyen lo que va a piensos, biocombustibles y pérdidas.'
+  icio: >-
+    En el comercio de agricultura, pesca y alimentos de {anio} viajan unos
+    {horas} mil millones de horas de trabajo asalariado (tablas ICIO de la
+    OCDE).
+  nota: >-
+    FAOSTAT: balances alimentarios 2010–2024, matriz comercial detallada
+    (importaciones declaradas) y seguridad alimentaria. Las calorías producidas
+    suman los productos vegetales primarios, sin contar dos veces el azúcar ni
+    los aceites; incluyen lo que va a piensos, biocombustibles y pérdidas.
   prod_soya: soya
   prod_maiz: maíz
   prod_trigo: trigo
@@ -364,35 +769,68 @@ granero:
   prod_yuca: yuca
 hambre:
   titulo: El hambre en la abundancia
-  parrafo: 'En {anio}, {sub} millones de personas padecían subalimentación crónica y {grave} millones vivían en inseguridad alimentaria grave; {modgrave} mil millones, en inseguridad moderada o grave. Al mismo tiempo, la humanidad producía {veces} veces las calorías que necesita.'
+  parrafo: >-
+    En {anio}, {sub} millones de personas padecían subalimentación crónica y
+    {grave} millones vivían en inseguridad alimentaria grave; {modgrave} mil
+    millones, en inseguridad moderada o grave. Al mismo tiempo, la humanidad
+    producía {veces} veces las calorías que necesita.
   c_sub: personas subalimentadas
   c_grave: en inseguridad alimentaria grave
   c_fase3: en hambre aguda (fase 3 o más de la CIF), {anio}
   c_fase5: en catástrofe (fase 5), {anio}
-  fase5_lista: 'Población en catástrofe (fase 5 de la CIF/IPC), {anio}: hambruna confirmada en partes de Gaza y Sudán'
+  fase5_lista: >-
+    Población en catástrofe (fase 5 de la CIF/IPC), {anio}: hambruna confirmada
+    en partes de Gaza y Sudán
   mayores: Mayor número de personas subalimentadas ({anio})
   millones_sub: millones de personas subalimentadas
   personas: personas
   subalimentacion: subalimentación
   inseguridad: inseguridad alimentaria moderada o grave
   grave: inseguridad alimentaria grave
-  ipc_fila: 'hambre aguda (CIF, {fecha})'
-  ipc_lista: 'Hambre aguda: personas en fase 3 o más de la CIF/IPC, último análisis de cada país (2024 en adelante)'
-  muertes: 'Muertes: en {anio}, la desnutrición proteico-calórica mató a unas {pem} personas ({menores} de ellas, menores de cinco años), y otras deficiencias nutricionales, a {otras} más; en 2000 eran {pem2000}. África subsahariana cuenta {africa}; los países de ingresos altos, {ricos}, casi ninguna de menores de cinco años (IHME, GBD 2023).'
+  ipc_fila: hambre aguda (CIF, {fecha})
+  ipc_lista: >-
+    Hambre aguda: personas en fase 3 o más de la CIF/IPC, último análisis de
+    cada país (2024 en adelante)
+  muertes: >-
+    Muertes: en {anio}, la desnutrición proteico-calórica mató a unas {pem}
+    personas ({menores} de ellas, menores de cinco años), y otras deficiencias
+    nutricionales, a {otras} más; en 2000 eran {pem2000}. África subsahariana
+    cuenta {africa}; los países de ingresos altos, {ricos}, casi ninguna de
+    menores de cinco años (IHME, GBD 2023).
+  ricos: >-
+    El hambre no es sólo de la periferia: en EE.UU., el 10,7 % de la población
+    (unos 37 millones de personas) vive en inseguridad alimentaria moderada o
+    grave; en México, el 16,5 %; en Chile, el 16 %; en Argentina, el 32 % (FAO,
+    FIES, 2023–2025).
+  nota: >-
+    FAO, El estado de la seguridad alimentaria y la nutrición en el mundo
+    (indicadores de FAOSTAT, prevalencia de la subalimentación y escala FIES);
+    Global Report on Food Crises 2026 (hambre aguda y catástrofe, 2025). Hambre
+    aguda por país: último análisis de la CIF/IPC (Plataforma de Datos
+    Humanitarios de la ONU, CC0); Nigeria y el Sahel se analizan con el Cadre
+    Harmonisé y no aparecen en esa base. Muertes: IHME, Global Burden of Disease
+    Study 2023 (mundo y superregiones).
   muertes_fila: muertes por desnutrición proteico-calórica (IHME)
   menores5: menores de 5 años
-  ricos: 'El hambre no es sólo de la periferia: en EE.UU., el 10,7 % de la población (unos 37 millones de personas) vive en inseguridad alimentaria moderada o grave; en México, el 16,5 %; en Chile, el 16 %; en Argentina, el 32 % (FAO, FIES, 2023–2025).'
-  nota: 'FAO, El estado de la seguridad alimentaria y la nutrición en el mundo (indicadores de FAOSTAT, prevalencia de la subalimentación y escala FIES); Global Report on Food Crises 2026 (hambre aguda y catástrofe, 2025). Hambre aguda por país: último análisis de la CIF/IPC (Plataforma de Datos Humanitarios de la ONU, CC0); Nigeria y el Sahel se analizan con el Cadre Harmonisé y no aparecen en esa base. Muertes: IHME, Global Burden of Disease Study 2023 (mundo y superregiones).'
 vivienda:
   titulo: Indigencia y vivienda
-  parrafo: 'En {anio}, {n300} millones de personas ({p300} % de la humanidad) vivían con menos de 3 dólares diarios (PPA de 2021), y {n830} mil millones ({p830} %), con menos de 8,30. En 2000 los pobres extremos eran {n2000} mil millones: la cifra bajó, sobre todo en China e India, pero se concentra cada vez más en África subsahariana y en los países en guerra.'
+  parrafo: >-
+    En {anio}, {n300} millones de personas ({p300} % de la humanidad) vivían con
+    menos de 3 dólares diarios (PPA de 2021), y {n830} mil millones ({p830} %),
+    con menos de 8,30. En 2000 los pobres extremos eran {n2000} mil millones: la
+    cifra bajó, sobre todo en China e India, pero se concentra cada vez más en
+    África subsahariana y en los países en guerra.
   c_300: en pobreza extrema, {anio}
   mil_m: mil M
   c_830: con menos de 8,30 USD diarios
   c_sinhogar: personas sin hogar registradas en {n} países (OCDE)
-  c_precio: precio de la vivienda frente al ingreso desde 2000 (mediana de {n} países de la OCDE)
+  c_precio: >-
+    precio de la vivienda frente al ingreso desde 2000 (mediana de {n} países de
+    la OCDE)
   mayores: Mayor número de personas en pobreza extrema (último dato, millones)
-  sinhogar_lista: Personas sin hogar (en la calle o en alojamientos para personas sin hogar), último dato de la OCDE
+  sinhogar_lista: >-
+    Personas sin hogar (en la calle o en alojamientos para personas sin hogar),
+    último dato de la OCDE
   millones_300: millones de personas en pobreza extrema
   pobreza_fila: pobreza extrema (menos de 3 USD diarios)
   bajo_830: bajo 8,30 USD
@@ -400,200 +838,608 @@ vivienda:
   sobrecarga_fila: gasta más del 40 % del ingreso en vivienda
   quintil_bajo: 20 % más pobre
   precio_fila: precio de la vivienda frente al ingreso, 2000–{anio}
-  comprar: '¿Cuánta gente no puede comprar una vivienda? No hay una cifra mundial. Las aproximaciones: el precio de la vivienda creció más que el ingreso en la mayoría de los países de la OCDE desde 2000; en Chile y Colombia más de seis de cada diez personas del 20 % más pobre gastan más del 40 % de su ingreso en hipoteca o alquiler, y en EE.UU., casi la mitad.'
-  nota: 'Banco Mundial, Plataforma de Pobreza y Desigualdad (líneas de 3,00, 4,20 y 8,30 USD diarios, PPA de 2021; el último dato de cada país puede ser de años distintos); OCDE, base de vivienda asequible (HC3.1 personas sin hogar, HC1.2 sobrecarga del costo de la vivienda; las definiciones nacionales de «sin hogar» difieren mucho y las cifras no son comparables entre sí) e indicadores analíticos de precios de la vivienda.'
+  comprar: >-
+    ¿Cuánta gente no puede comprar una vivienda? No hay una cifra mundial. Las
+    aproximaciones: el precio de la vivienda creció más que el ingreso en la
+    mayoría de los países de la OCDE desde 2000; en Chile y Colombia más de seis
+    de cada diez personas del 20 % más pobre gastan más del 40 % de su ingreso
+    en hipoteca o alquiler, y en EE.UU., casi la mitad.
+  nota: >-
+    Banco Mundial, Plataforma de Pobreza y Desigualdad (líneas de 3,00, 4,20 y
+    8,30 USD diarios, PPA de 2021; el último dato de cada país puede ser de años
+    distintos); OCDE, base de vivienda asequible (HC3.1 personas sin hogar,
+    HC1.2 sobrecarga del costo de la vivienda; las definiciones nacionales de
+    «sin hogar» difieren mucho y las cifras no son comparables entre sí) e
+    indicadores analíticos de precios de la vivienda.
 reaccion:
-  titulo: 'Nuevas formas de reacción'
-  parrafo: 'El mapa reúne bajo el nombre de «nuevas formas de reacción» a los partidos, movimientos y gobiernos que participan en las redes internacionales documentadas de la nueva derecha: Patriotas por Europa, los Conservadores y Reformistas Europeos (ECR) con sus socios mundiales, Europa de las Naciones Soberanas (ESN), el Foro de Madrid, la CPAC con sus ediciones internacionales y el Escudo de las Américas. El criterio no es una clasificación propia: es la red que ellos mismos forman. El panel muestra su fuerza electoral, sus gobiernos, sus vínculos con los oligarcas tecnológicos, el régimen de fronteras y su relación con el imperialismo.'
-  mil: 'mil'
-  c_encabeza: 'países donde estas redes encabezan el gobierno (dic. 2026): {l}'
-  c_autocracia: 'de la población mundial vivía bajo regímenes autocráticos en 2025 ({a} % en 2005; V-Dem)'
-  c_migrantes: 'migrantes muertos o desaparecidos en las rutas en 2025 (OIM); más de {t} mil desde 2014'
-  c_deport: 'mil deportaciones del ICE en el año fiscal 2026, récord ({a} mil en 2024)'
-  h_debate: 'Un debate abierto sobre su naturaleza'
-  debate: 'No hay acuerdo sobre cómo nombrar el fenómeno ni sobre su especificidad histórica. Se habla de neofascismo; de «posfascismo» (Traverso), para subrayar las raíces fascistas de algunas fuerzas sin identificarlas con el fascismo de entreguerras; de «fascismo tardío» (Toscano), de «nacionalismo de desastre» (Seymour); en la ciencia política, de «derecha radical populista» (Mudde), la categoría que usan la mayoría de las bases de datos. El mapa usa «nuevas formas de reacción» como nombre amplio y deja abierta esa discusión. El criterio de las redes deja fuera fuerzas que la literatura también discute —el BJP de Modi, el gobierno de Erdoğan, el régimen de Putin—; los colores de V-Dem muestran la autocratización también allí.'
-  h_redes: 'Las redes'
-  red_patriotas: 'Patriotas por Europa'
-  red_ecr: 'Conservadores y Reformistas Europeos (ECR)'
-  red_esn: 'Europa de las Naciones Soberanas (ESN)'
-  red_foro_madrid: 'Foro de Madrid'
-  red_cpac: 'CPAC'
-  red_escudo: 'Escudo de las Américas'
-  redtxt_patriotas: 'partido y grupo del Parlamento Europeo fundados por Orbán en 2024; desde febrero de 2025, el Likud de Netanyahu es miembro observador.'
-  redtxt_ecr: 'partido europeo de Meloni; sus socios mundiales incluyen al Partido Republicano de EE.UU. y al Likud.'
-  redtxt_esn: 'partido y grupo del Parlamento Europeo encabezados por la AfD.'
-  redtxt_foro_madrid: 'red impulsada por Vox; la Carta de Madrid (2020) la firman, entre otros, Milei, Kast, Eduardo Bolsonaro, Keiko Fujimori, Meloni y Abascal.'
-  redtxt_cpac: 'la conferencia de la derecha estadounidense, con ediciones en Japón (desde 2017), Australia, Brasil y Corea del Sur (2019), Hungría, México e Israel (2022), Argentina (2024) y Polonia (2025).'
-  redtxt_escudo: 'alianza de seguridad de gobiernos de la región convocada por Trump en Doral (7 de marzo de 2026), dos meses después de la captura de Maduro.'
-  redes_nota: '{n} partidos de {p} países tienen escaños o presencia en estas redes; en total, {t} países participan en alguna. Escaños en la cámara baja según las tablas de miembros de cada red en Wikipedia (12 de diciembre de 2026); posición en el gobierno verificada en prensa.'
-  h_gobiernos: 'Dónde gobiernan'
-  gobiernos_nota: 'Porcentaje de escaños de la cámara baja que suman los partidos de las redes. Encabezan el gobierno: Trump (EE.UU.), Meloni (Italia), Babiš (Chequia), Milei (Argentina), Kast (Chile, desde marzo de 2026), Fujimori (Perú, desde julio de 2026) y Bukele (El Salvador). En Colombia gobierna desde agosto de 2026 De la Espriella, con el apoyo de Trump; en Hungría, Orbán pasó a la oposición en 2026; en Israel, el Likud pasó a la oposición en diciembre de 2026.'
-  pos_encabeza: 'encabeza el gobierno'
-  pos_gobierno: 'en el gobierno'
-  pos_apoyo: 'apoyo parlamentario'
-  pos_oposicion: 'oposición'
-  pos_escudo: 'Estado aliado (Escudo de las Américas)'
-  pos_extraparlamentario: 'sin escaños'
-  pos_sin_dato: 'sin dato de su posición'
-  h_oligarcas: 'Oligarcas tecnológicos'
-  oligarcas_nota: 'Palantir, fundada por Peter Thiel y dirigida por Alex Karp, reúne en una sola empresa el capital de la inteligencia artificial y la violencia de Estado: seguimiento de migrantes para el ICE, identificación de blancos para el Pentágono y la OTAN, y una alianza con el Ministerio de Defensa de Israel durante la guerra en Gaza. Thiel financió el ascenso de J. D. Vance; Musk fue el mayor donante de la elección de 2024 y apoyó a la AfD.'
-  h_lecturas: 'Cuatro lecturas'
-  l_toscano: '<b>Toscano y Seymour.</b> Para Toscano (<i>Fascismo tardío</i>), el fascismo es una posibilidad recurrente del capitalismo racial, y su forma tardía ya no moviliza masas para expandirse: defiende privilegios nacionales, raciales y de propiedad en un capitalismo estancado, y trae de vuelta a las metrópolis la violencia que el colonialismo ejerció fuera. Para Seymour (<i>Nacionalismo de desastre</i>), la nueva derecha se alimenta de fantasías de catástrofe y conspiración que brotan de la descomposición de la civilización liberal. Leídos así, los muros, las deportaciones y la retórica del «reemplazo» son la administración nacionalista de una crisis que no se resuelve.'
-  l_kurz: '<b>Kurz y Scholz.</b> Para Kurz, el racismo, el antisemitismo y el nacionalismo son ideologías de crisis: el sujeto de la competencia, amenazado por la desustancialización del trabajo, se vuelve contra quienes declara sobrantes. Scholz añade que la crisis embrutece al patriarcado («asilvestramiento»): la masculinidad amenazada se rearma contra las mujeres y contra el «género». Leídos así, la nueva reacción es la forma política de la competencia de aniquilación en el colapso de la modernización.'
-  l_traverso: '<b>Traverso.</b> El «posfascismo» (<i>Las nuevas caras de la derecha</i>) es un fenómeno de transición: algunas fuerzas tienen raíces fascistas, pero actúan dentro de las instituciones democráticas, sin milicias de masas ni proyecto de Estado totalitario, y la islamofobia ocupa el lugar que tuvo el antisemitismo. Leídos así, los datos muestran un fenómeno heterogéneo y todavía abierto, que puede estabilizarse en democracias autoritarias o desembocar en algo nuevo.'
-  l_propia: '<b>La lectura de la tesis.</b> La tesis no busca una definición más del fascismo contemporáneo: pregunta qué necesidades objetivas impone la articulación actual de las contratendencias y en qué medida las nuevas formas de reacción son la expresión y la administración política de esas necesidades. Donde el capital reconstituye sus límites en un estadio más alto de productividad y de destructividad, esas necesidades son la gestión de poblaciones sobrantes (muros, deportaciones, cárceles), el control de la mina planetaria y de las cadenas de valor (el Escudo de las Américas, Venezuela), el rearme como campo de acumulación y la fusión del capital tecnológico con la violencia de Estado, que encarna Palantir: un capitalismo posneoliberal, ultratecnológico y neomalthusiano de crisis. Estos grupos se amalgaman con determinados Estados nacionales en la competencia capitalista mundial: Estados Unidos e Israel, con sus aliados, son los baluartes estatales de la nueva reacción en Occidente, como muestra la red (el Partido Republicano y el Likud entre los socios de ECR y de los Patriotas, la CPAC en Israel). Frente a la revuelta, todas las fracciones del orden tienden a unirse en un partido del orden. <span class="muted">(Resumen preparado a partir de la tesis y de <i>Revuelta, capital y praxis social</i>; pendiente de revisión de Pablo.)</span>'
-  h_imperialismo: 'Reacción e imperialismo'
-  imperialismo: 'De las {rn} economías que reciben tiempo de trabajo en el comercio (ICIO, 2024), {re} tienen partidos de estas redes con al menos el 5 % de los escaños y {rg} los tienen en el gobierno; de las {cn} que lo ceden, {ce} y {cg}. En los {ng} países donde estas fuerzas encabezan, integran o sostienen el gobierno, la mediana del gasto militar es del {gg} % del PIB en 2025 (resto: {gr} %) y subió {dg} puntos desde 2015 (resto: {dr}); el índice de democracia liberal de V-Dem varió en mediana {lg} entre 2015 y 2025 (resto: {lr}) y el de libertad de expresión, {eg} (resto: {er}). En la OTAN, la cumbre de La Haya (2025) fijó la meta del 5 % del PIB para 2035. De los {rt} millones de refugiados que registra ACNUR en {ra}, el {rp} % huye de los países donde se libran las guerras en curso; la reacción en los países de destino hace de esa población el blanco de su política. Son magnitudes lado a lado, no relaciones causales: la posición en el gobierno es la de diciembre de 2026 y los casos son pocos.'
-  h_fronteras: 'Régimen de fronteras'
-  fronteras: 'La lista de Wikipedia registra {m} muros y vallas fronterizas con unos {km} mil kilómetros (los más largos: China–Vietnam y Myanmar, India–Bangladés, Pakistán–Afganistán, México–EE.UU.). La OIM documentó {d25} migrantes muertos o desaparecidos en 2025 ({d24} en 2024, el récord) y {ac} desde 2014, un mínimo del número real. El ICE deportó a {ice} personas en el año fiscal 2026 ({ice24} en 2024) y llegó a tener más de {det} detenidas.'
-  top_origen: 'Refugiados por país de origen, {a} (ACNUR; sin los refugiados palestinos bajo mandato del OOPS/UNRWA)'
-  en_guerra: 'guerra en curso'
-  h_autocracia: 'Autocratización'
-  autocracia: 'En {a}, según V-Dem, el {ac} % de la población mundial vivía en autocracias cerradas, el {ae} % en autocracias electorales, el {de} % en democracias electorales y el {dl} % en democracias liberales; en 2005, las autocracias reunían al {au5} % y las democracias liberales al {dl5} %.'
-  nota: 'Fuentes: Wikipedia (miembros de Patriots.eu, ECR Party, ESN Party, Foro de Madrid; fichas de partidos; «Border barrier»), 12 de diciembre de 2026; prensa para los gobiernos y las redes (VOA, CBS, CS Monitor, AP); V-Dem v16 y ACNUR, vía Our World in Data; OIM, Missing Migrants Project; DHS/ICE; Palantir (resultados de 2025), FEC y prensa para los oligarcas. Cada dato con su fuente en datos_cache/reaccion/.'
-  arco_muro: 'construido por {a}'
-  fila_redes: 'redes de la nueva reacción'
-  fila_partidos: 'partidos (escaños)'
-  fila_ldi: 'democracia liberal (V-Dem, 2025)'
-  desde_2015: 'desde 2015'
-  fila_regimen: 'régimen (V-Dem, 2025)'
-  reg_autocracia_cerrada: 'autocracia cerrada'
-  reg_autocracia_electoral: 'autocracia electoral'
-  reg_democracia_electoral: 'democracia electoral'
-  reg_democracia_liberal: 'democracia liberal'
-  fila_ref_origen: 'refugiados originarios'
-  fila_ref_asilo: 'refugiados acogidos'
-  por_mil: 'por mil hab.'
+  titulo: Nuevas formas de reacción
+  parrafo: >-
+    El mapa reúne bajo el nombre de «nuevas formas de reacción» a los partidos,
+    movimientos y gobiernos que participan en las redes internacionales
+    documentadas de la nueva derecha: Patriotas por Europa, los Conservadores y
+    Reformistas Europeos (ECR) con sus socios mundiales, Europa de las Naciones
+    Soberanas (ESN), el Foro de Madrid, la CPAC con sus ediciones
+    internacionales y el Escudo de las Américas. El criterio no es una
+    clasificación propia que me haya invetado, más bien aquí doy cuenta de la
+    red internacional que las mismas nuevas formas de reacción forman,
+    fortalecen y articulan a escala mundial. El panel muestra su fuerza
+    electoral, sus gobiernos, sus vínculos con los oligarcas tecnológicos, el
+    régimen de fronteras y su relación con el imperialismo.
+  mil: mil
+  c_encabeza: "países donde estas redes encabezan el gobierno (dic. 2026): {l}"
+  c_autocracia: >-
+    de la población mundial vivía bajo regímenes autocráticos en 2025 ({a} % en
+    2005; V-Dem)
+  c_migrantes: >-
+    migrantes muertos o desaparecidos en las rutas en 2025 (OIM); más de {t} mil
+    desde 2014
+  c_deport: mil deportaciones del ICE en el año fiscal 2026, récord ({a} mil en 2024)
+  h_debate: Un debate abierto sobre su naturaleza
+  debate: >-
+    No hay acuerdo sobre cómo nombrar el fenómeno ni sobre su especificidad
+    histórica. Se habla de neofascismo; de «posfascismo» (Traverso), para
+    subrayar las raíces fascistas de algunas fuerzas sin identificarlas con el
+    fascismo de entreguerras; de «fascismo tardío» (Toscano), de «nacionalismo
+    de desastre» (Seymour); en la ciencia política, de «derecha radical
+    populista» (Mudde), la categoría que usan la mayoría de las bases de datos.
+    El mapa usa «nuevas formas de reacción» como nombre amplio y deja abierta
+    esa discusión. El criterio de las redes deja fuera fuerzas que la literatura
+    también discute —el BJP de Modi, el gobierno de Erdoğan, el régimen de
+    Putin—; los colores de V-Dem muestran la autocratización también allí.
+  h_redes: Las redes
+  red_patriotas: Patriotas por Europa
+  red_ecr: Conservadores y Reformistas Europeos (ECR)
+  red_esn: Europa de las Naciones Soberanas (ESN)
+  red_foro_madrid: Foro de Madrid
+  red_cpac: CPAC
+  red_escudo: Escudo de las Américas
+  redtxt_patriotas: >-
+    partido y grupo del Parlamento Europeo fundados por Orbán en 2024; desde
+    febrero de 2025, el Likud de Netanyahu es miembro observador.
+  redtxt_ecr: >-
+    partido europeo de Meloni; sus socios mundiales incluyen al Partido
+    Republicano de EE.UU. y al Likud.
+  redtxt_esn: partido y grupo del Parlamento Europeo encabezados por la AfD.
+  redtxt_foro_madrid: >-
+    red impulsada por Vox; la Carta de Madrid (2020) la firman, entre otros,
+    Milei, Kast, Eduardo Bolsonaro, Keiko Fujimori, Meloni y Abascal.
+  redtxt_cpac: >-
+    la conferencia de la derecha estadounidense, con ediciones en Japón (desde
+    2017), Australia, Brasil y Corea del Sur (2019), Hungría, México e Israel
+    (2022), Argentina (2024) y Polonia (2025).
+  redtxt_escudo: >-
+    alianza de seguridad de gobiernos de la región convocada por Trump en Doral
+    (7 de marzo de 2026), dos meses después de la captura de Maduro.
+  redes_nota: >-
+    {n} partidos de {p} países tienen escaños o presencia en estas redes; en
+    total, {t} países participan en alguna. Escaños en la cámara baja según las
+    tablas de miembros de cada red en Wikipedia (12 de diciembre de 2026);
+    posición en el gobierno verificada en prensa.
+  h_gobiernos: Dónde gobiernan
+  gobiernos_nota: >-
+    Porcentaje de escaños de la cámara baja que suman los partidos de las redes.
+    Encabezan el gobierno: Trump (EE.UU.), Meloni (Italia), Babiš (Chequia),
+    Milei (Argentina), Kast (Chile, desde marzo de 2026), Fujimori (Perú, desde
+    julio de 2026) y Bukele (El Salvador). En Colombia gobierna desde agosto de
+    2026 De la Espriella, con el apoyo de Trump; en Hungría, Orbán pasó a la
+    oposición en 2026; en Israel, el Likud pasó a la oposición en diciembre de
+    2026.
+  pos_encabeza: encabeza el gobierno
+  pos_gobierno: en el gobierno
+  pos_apoyo: apoyo parlamentario
+  pos_oposicion: oposición
+  pos_escudo: Estado aliado (Escudo de las Américas)
+  pos_extraparlamentario: sin escaños
+  pos_sin_dato: sin dato de su posición
+  h_oligarcas: Oligarcas tecnológicos
+  oligarcas_nota: >-
+    Palantir, fundada por Peter Thiel y dirigida por Alex Karp, reúne en una
+    sola empresa el capital de la inteligencia artificial y la violencia de
+    Estado: seguimiento de migrantes para el ICE, identificación de blancos para
+    el Pentágono y la OTAN, y una alianza con el Ministerio de Defensa de Israel
+    durante la guerra en Gaza. Thiel financió el ascenso de J. D. Vance; Musk
+    fue el mayor donante de la elección de 2024 y apoyó a la AfD.
+  h_lecturas: Cuatro lecturas
+  l_toscano: >-
+    <b>Toscano y Seymour.</b> Para Toscano (<i>Fascismo tardío</i>), el fascismo
+    es una posibilidad recurrente del capitalismo racial, y su forma tardía ya
+    no moviliza masas para expandirse: defiende privilegios nacionales, raciales
+    y de propiedad en un capitalismo estancado, y trae de vuelta a las
+    metrópolis la violencia que el colonialismo ejerció fuera. Para Seymour
+    (<i>Nacionalismo de desastre</i>), la nueva derecha se alimenta de fantasías
+    de catástrofe y conspiración que brotan de la descomposición de la
+    civilización liberal. Leídos así, los muros, las deportaciones y la retórica
+    del «reemplazo» son la administración nacionalista de una crisis que no se
+    resuelve.
+  l_kurz: >-
+    <b>Kurz y Scholz.</b> Para Kurz, el racismo, el antisemitismo y el
+    nacionalismo son ideologías de crisis: el sujeto de la competencia,
+    amenazado por la desustancialización del trabajo, se vuelve contra quienes
+    declara sobrantes. Scholz añade que la crisis embrutece al patriarcado
+    («asilvestramiento»): la masculinidad amenazada se rearma contra las mujeres
+    y contra el «género». Leídos así, la nueva reacción es la forma política de
+    la competencia de aniquilación en el colapso de la modernización.
+  l_traverso: >-
+    <b>Traverso.</b> El «posfascismo» (<i>Las nuevas caras de la derecha</i>) es
+    un fenómeno de transición: algunas fuerzas tienen raíces fascistas, pero
+    actúan dentro de las instituciones democráticas, sin milicias de masas ni
+    proyecto de Estado totalitario, y la islamofobia ocupa el lugar que tuvo el
+    antisemitismo. Leídos así, los datos muestran un fenómeno heterogéneo y
+    todavía abierto, que puede estabilizarse en democracias autoritarias o
+    desembocar en algo nuevo.
+  l_propia: >-
+    <b>La lectura de la tesis.</b> La tesis no busca una definición más del
+    fascismo contemporáneo: pregunta qué necesidades objetivas impone la
+    articulación actual de las contratendencias y en qué medida las nuevas
+    formas de reacción son la expresión y la administración política de esas
+    necesidades. Donde el capital reconstituye sus límites en un estadio más
+    alto de productividad y de destructividad, esas necesidades son la gestión
+    de poblaciones sobrantes (muros, deportaciones, cárceles), el control de la
+    mina planetaria y de las cadenas de valor (el Escudo de las Américas,
+    Venezuela), el rearme como campo de acumulación y la fusión del capital
+    tecnológico con la violencia de Estado, que encarna Palantir: un capitalismo
+    posneoliberal, ultratecnológico y neomalthusiano de crisis. Estos grupos se
+    amalgaman con determinados Estados nacionales en la competencia capitalista
+    mundial: Estados Unidos e Israel, con sus aliados, son los baluartes
+    estatales de la nueva reacción en Occidente, como muestra la red (el Partido
+    Republicano y el Likud entre los socios de ECR y de los Patriotas, la CPAC
+    en Israel). Frente a la revuelta, todas las fracciones del orden tienden a
+    unirse en un partido del orden. <span class="muted">(Resumen preparado a
+    partir de la tesis y de <i>Revuelta, capital y praxis social</i>; pendiente
+    de revisión de Pablo.)</span>
+  h_imperialismo: Reacción e imperialismo
+  imperialismo: >-
+    De las {rn} economías que reciben tiempo de trabajo en el comercio (ICIO,
+    2024), {re} tienen partidos de estas redes con al menos el 5 % de los
+    escaños y {rg} los tienen en el gobierno; de las {cn} que lo ceden, {ce} y
+    {cg}. En los {ng} países donde estas fuerzas encabezan, integran o sostienen
+    el gobierno, la mediana del gasto militar es del {gg} % del PIB en 2025
+    (resto: {gr} %) y subió {dg} puntos desde 2015 (resto: {dr}); el índice de
+    democracia liberal de V-Dem varió en mediana {lg} entre 2015 y 2025 (resto:
+    {lr}) y el de libertad de expresión, {eg} (resto: {er}). En la OTAN, la
+    cumbre de La Haya (2025) fijó la meta del 5 % del PIB para 2035. De los {rt}
+    millones de refugiados que registra ACNUR en {ra}, el {rp} % huye de los
+    países donde se libran las guerras en curso; la reacción en los países de
+    destino hace de esa población el blanco de su política. Son magnitudes lado
+    a lado, no relaciones causales: la posición en el gobierno es la de
+    diciembre de 2026 y los casos son pocos.
+  h_fronteras: Régimen de fronteras
+  fronteras: >-
+    La lista de Wikipedia registra {m} muros y vallas fronterizas con unos {km}
+    mil kilómetros (los más largos: China–Vietnam y Myanmar, India–Bangladés,
+    Pakistán–Afganistán, México–EE.UU.). La OIM documentó {d25} migrantes
+    muertos o desaparecidos en 2025 ({d24} en 2024, el récord) y {ac} desde
+    2014, un mínimo del número real. El ICE deportó a {ice} personas en el año
+    fiscal 2026 ({ice24} en 2024) y llegó a tener más de {det} detenidas.
+  top_origen: >-
+    Refugiados por país de origen, {a} (ACNUR; sin los refugiados palestinos
+    bajo mandato del OOPS/UNRWA)
+  en_guerra: guerra en curso
+  h_autocracia: Autocratización
+  autocracia: >-
+    En {a}, según V-Dem, el {ac} % de la población mundial vivía en autocracias
+    cerradas, el {ae} % en autocracias electorales, el {de} % en democracias
+    electorales y el {dl} % en democracias liberales; en 2005, las autocracias
+    reunían al {au5} % y las democracias liberales al {dl5} %.
+  nota: >-
+    Fuentes: Wikipedia (miembros de Patriots.eu, ECR Party, ESN Party, Foro de
+    Madrid; fichas de partidos; «Border barrier»), 12 de diciembre de 2026;
+    prensa para los gobiernos y las redes (VOA, CBS, CS Monitor, AP); V-Dem v16
+    y ACNUR, vía Our World in Data; OIM, Missing Migrants Project; DHS/ICE;
+    Palantir (resultados de 2025), FEC y prensa para los oligarcas. Cada dato
+    con su fuente en datos_cache/reaccion/.
+  arco_muro: construido por {a}
+  fila_redes: redes de la nueva reacción
+  fila_partidos: partidos (escaños)
+  fila_ldi: democracia liberal (V-Dem, 2025)
+  desde_2015: desde 2015
+  fila_regimen: régimen (V-Dem, 2025)
+  reg_autocracia_cerrada: autocracia cerrada
+  reg_autocracia_electoral: autocracia electoral
+  reg_democracia_electoral: democracia electoral
+  reg_democracia_liberal: democracia liberal
+  fila_ref_origen: refugiados originarios
+  fila_ref_asilo: refugiados acogidos
+  por_mil: por mil hab.
 imperialismo:
-  titulo: 'Imperialismo y contienda geopolítica'
-  parrafo: 'El imperialismo es la forma política y militar que adopta la reproducción mundial del capital: transferencias de valor, deuda, bases, bloques, armas, guerras y control de los territorios donde se cruzan la mina planetaria, las cadenas de valor y la destrucción de poblaciones. El panel muestra esas magnitudes y cómo se leen desde varias teorías, incluida la de la tesis de la que forma parte este mapa.'
-  mm_usd: 'mil millones USD'
-  mil: 'mil'
-  c_renta: 'mil millones USD de ingreso primario neto que salen de las economías de ingreso bajo y medio ({anio}); {h} mil millones de horas de plustrabajo'
-  c_deuda: 'mil millones USD de servicio de la deuda externa de esas economías ({anio}); {h} mil millones de horas'
-  c_nuclear: 'ojivas nucleares en enero de 2026, {d} desplegadas (SIPRI)'
-  c_guerras: 'mil muertos en combate en 2026, en {m} guerras mayores y {n} menores'
-  h_lecturas: 'Cinco lecturas'
-  l_lenin: '<b>Lenin y Luxemburgo.</b> Para Lenin (1916), el imperialismo es el capitalismo de los monopolios y del capital financiero: exportación de capital, reparto del mundo entre los grandes grupos y las potencias, y guerra entre ellas por un nuevo reparto. Para Luxemburgo (1913), la acumulación necesita absorber medios no capitalistas, y el militarismo es a la vez instrumento de esa expansión y campo de acumulación. Leídos así, la renta que sale del Sur, las bases y los bloques son el reparto del mundo, y el gasto en armas, una rama de la acumulación.'
-  l_intercambio: '<b>Intercambio desigual.</b> Emmanuel (1969) y Amin (1973) explican la transferencia de valor por la diferencia de salarios: la hora de trabajo del Sur se cambia por una fracción de la del Norte. Hickel, Hanbury Lemos y Barbour (2024) calculan que en 2021 el Norte se apropió en neto de 826 mil millones de horas de trabajo del Sur, equivalentes a 16,9 billones de euros a salarios del Norte. Las transferencias ICIO de este mapa miden algo emparentado pero más estrecho: el tiempo de trabajo productivo que pasa de un país a otro en el comercio (388 mil millones de horas entre pares en 2024).'
-  l_harvey: '<b>Harvey.</b> El «nuevo imperialismo» (2003) combina una lógica territorial del poder, la del Estado, con una lógica capitalista, la de la acumulación, y desplaza las crisis de sobreacumulación en el espacio y en el tiempo («ajuste espacio-temporal») y mediante la acumulación por desposesión. Leídos así, Groenlandia, Venezuela o Rubaya son puntos donde la lógica territorial asegura recursos y rutas a la lógica del capital.'
-  l_kurz: '<b>Kurz.</b> En <i>Weltordnungskrieg</i> (2003), el imperialismo de la época de la crisis ya no conquista territorios para expandir la valorización: administra la descomposición. EE.UU. actúa como «imperialista ideal total» que vigila el orden mundial del valor, y las «guerras de ordenamiento mundial» se libran contra zonas que el capital ya no puede integrar. Leídos así, las guerras y los bloqueos del mapa son la competencia de un neoimperialismo de crisis sobre una base que se descompone.'
-  l_propia: '<b>La lectura de la tesis.</b> Contra el colapsismo de Kurz, la tesis sostiene que el capital no se derrumba: reconstituye sus límites inmanentes, tensándolos cada vez más, en un estadio más alto de productividad y de destructividad. Esos límites se hacen valer sobre las contratendencias de tres modos: la aproximación asintótica al trabajo necesario, la reposición de la barrera en escala ampliada y la transferencia o anticipación de plusvalor todavía no producido. El imperialismo contemporáneo articula los tres: la superexplotación en las cadenas de valor del Sur; la expansión de la mina planetaria a nuevos territorios; y la deuda, el capital ficticio y el intercambio desigual, que trasladan plusvalor de unos países a otros o lo adelantan. En ese movimiento se vuelve cada vez más indistinguible la reconstitución de las condiciones de la acumulación de la catástrofe: el estado de guerra permanente emerge de las relaciones sociales que fundan la totalidad del capital, y Gaza es el paradigma de una economía política del genocidio, la destrucción planificada de poblaciones sobrantes con los medios más avanzados de la industria. De Kurz se conserva la idea de un neoimperialismo de crisis, no la de un derrumbe inevitable. <span class="muted">(Resumen preparado a partir de la tesis; pendiente de revisión de Pablo.)</span>'
-  h_china: 'China en la contienda'
-  china: 'El debate está abierto. Para unos, China ya es una potencia imperialista en ascenso que disputa la hegemonía de EE.UU. (por ejemplo, Hung, 2022). Para otros, sigue siendo una economía que cede valor en el mercado mundial, y la rivalidad no la vuelve imperialista (por ejemplo, Li, 2008; Tricontinental, 2024). Los datos del mapa alimentan las dos lecturas: China cede tiempo de trabajo en el comercio (ICIO: −78 mil millones de horas en 2024) y paga en neto ingreso primario, pero tiene la mayor parte de las patentes del mundo y la mayor parte individual de la manufactura (cerca del 30 %), el arsenal nuclear que más crece y bases en el extranjero. Lo que sí es claro es que en China imperan las relaciones de producción capitalistas y, por lo tanto, predomina la relación de explotación entre el capital y el trabajo vivo; sus características específicas serán objeto de una investigación posterior.'
-  h_rivalidad: 'Rivalidad EE.UU.–China: parte del total mundial'
-  r_pib: 'PIB (paridad de poder adquisitivo)'
-  r_manuf: 'manufactura'
-  r_export: 'exportaciones'
-  r_patentes: 'patentes de residentes'
-  r_gasto: 'gasto militar'
-  r_ojivas: 'ojivas nucleares (2026)'
-  r_bases: 'países con bases suyas'
-  r_renta: 'ingreso primario neto (mil M USD, 2025)'
-  rivalidad_nota: 'Parte de cada país en el total mundial: PIB a paridad de poder adquisitivo, valor agregado manufacturero en dólares corrientes, exportaciones de bienes y servicios, patentes solicitadas por residentes y gasto militar (Banco Mundial; SIPRI). Entre paréntesis, el último año con datos para los dos. El ingreso primario neto de EE.UU. también es negativo en 2024 y 2025.'
-  h_drenaje: 'Drenaje del Sur'
-  drenaje: 'En {ra}, las {rn} economías de ingreso bajo y medio con datos pagaron en neto {r} mil millones de dólares de ingreso primario (utilidades de la inversión extranjera, intereses y salarios pagados fuera, menos lo que recibieron): unos {rh} mil millones de horas de plustrabajo a la hora media mundial. En {da}, {dn} de esas economías pagaron {d} mil millones de dólares de servicio de la deuda externa, unos {dh} mil millones de horas; el servicio incluye la amortización de préstamos recibidos, así que no todo es transferencia neta. Para comparar: la masa mundial de plustrabajo asalariado productivo es de {masa} mil millones de horas, y Hickel et al. (2024) estiman en {hk} mil millones de horas la apropiación neta por intercambio desigual en 2021.'
-  h_territorios: 'Territorios: cadena de valor, mina planetaria y genocidio'
-  eje_genocidio: 'genocidio'
-  eje_mina: 'mina planetaria'
-  eje_cadena: 'cadena de valor'
-  eje_guerra: 'guerra'
-  eje_bases: 'bases'
-  h_nuclear: 'Arsenales nucleares, enero de 2026: {t} ojivas, {a} en arsenales militares, {d} desplegadas'
-  desplegadas: 'desplegadas'
-  nuclear_nota: 'Pase el cursor sobre cada país para ver sus medios de lanzamiento (misiles, submarinos, aviones). EE.UU. y Rusia tienen cerca del 83 % de las ojivas utilizables; el arsenal de China es el que más crece. Fuente: SIPRI Yearbook 2026, cap. 8 (Kristensen y Korda).'
-  h_programas: 'Programas de armamento en desarrollo'
-  h_guerras: 'Guerras en curso: muertos en combate en 2026'
-  guerras_nota: 'Guerras mayores (10.000 muertos o más en el año o en el anterior) y menores (de 1.000 a 9.999), con los países donde ocurren y participaciones estatales externas documentadas (Corea del Norte en Ucrania; EE.UU. en la guerra contra Irán). Efectivos militares en el mundo: {e} millones en activo y {t} millones con reservas y paramilitares (IISS). Bases en el extranjero: la lista de Wikipedia registra bases de EE.UU. en {bl} países; Vine et al. (2021) cuentan unas {bv} en al menos {bp}.'
-  nota: 'Fuentes: Banco Mundial (ingreso primario neto, servicio de la deuda externa, manufactura, exportaciones, PIB PPA, patentes); SIPRI Yearbook 2026; IISS, The Military Balance (vía Wikipedia); Wikipedia, «List of ongoing armed conflicts» y «List of countries with overseas military bases» (12 de diciembre de 2026); bloques a diciembre de 2026; territorios y programas con la fuente de cada dato; sanciones: OpenSanctions (CC BY-NC 4.0, recuentos agregados); reservas por moneda: FMI, COFER. Las horas usan la hora media mundial de la estimación central del mapa.'
-  arco_base: 'base o presencia militar permanente'
-  fila_renta: 'ingreso primario neto ({anio})'
-  del_pib: 'del PIB'
-  fila_deuda: 'servicio de la deuda externa ({anio})'
-  de_export: 'de las exportaciones'
-  fila_efectivos: 'efectivos militares en activo'
-  total: 'total'
-  fila_nuclear: 'ojivas nucleares (2026)'
-  fila_bloques: 'bloques'
-  bloque_otan: 'OTAN'
-  bloque_brics: 'BRICS'
-  bloque_brics_socio: 'socio de los BRICS'
-  bloque_ocs: 'Organización de Cooperación de Shanghái'
-  bloque_brics_ocs: 'BRICS y OCS'
-  fila_sanciones: 'designaciones en listas de sanciones (EE.UU., UE y aliados)'
-  onu: 'ONU'
-  rusia_china: 'Rusia y China'
-  h_cofer: 'Reservas mundiales por moneda (FMI, COFER)'
-  otras_monedas: 'otras'
-  cofer_nota: 'Parte de cada moneda en las reservas oficiales de divisas asignadas de los bancos centrales. El dólar perdió unos trece puntos desde 2000; el euro ganó tres; el yuan, que el FMI registra desde 2016, no llega al 3 %. Fuente: FMI, COFER.'
-  h_sanciones: 'Sanciones'
-  sanciones_txt: 'Las sanciones son una forma de la contienda: congelan activos, prohíben el comercio y cortan del sistema financiero a Estados, empresas y personas. Países con más designaciones en las listas de EE.UU., la Unión Europea y sus aliados ({n} emisores en total, incluidos la ONU, Rusia y China):'
-  emisor: 'emisor'
-  designaciones: 'designaciones'
-  sanciones_nota: 'Una misma persona o empresa cuenta una vez por cada lista que la incluye; el país es el que la lista le atribuye. No se cuentan las listas nacionales de terrorismo. Fuente: OpenSanctions (CC BY-NC 4.0), recuentos agregados al {f}.'
-  fila_bases_fuera: 'tiene bases en'
-  paises: 'países'
-  fila_bases_ajenas: 'bases extranjeras de'
-  fila_guerras: 'guerras en curso'
+  titulo: Imperialismo y contienda geopolítica
+  parrafo: >-
+    El imperialismo es la forma política y militar que adopta la reproducción
+    mundial del capital: transferencias de valor, deuda, bases, bloques, armas,
+    guerras y control de los territorios donde se cruzan la mina planetaria, las
+    cadenas de valor y la destrucción de poblaciones. El panel muestra esas
+    magnitudes y cómo se leen desde varias teorías, incluida la de la tesis de
+    la que forma parte este mapa.
+  mm_usd: mil millones USD
+  mil: mil
+  c_renta: >-
+    mil millones USD de ingreso primario neto que salen de las economías de
+    ingreso bajo y medio ({anio}); {h} mil millones de horas de plustrabajo
+  c_deuda: >-
+    mil millones USD de servicio de la deuda externa de esas economías ({anio});
+    {h} mil millones de horas
+  c_nuclear: ojivas nucleares en enero de 2026, {d} desplegadas (SIPRI)
+  c_guerras: mil muertos en combate en 2026, en {m} guerras mayores y {n} menores
+  h_lecturas: Cinco lecturas
+  l_lenin: >-
+    <b>Lenin y Luxemburgo.</b> Para Lenin (1916), el imperialismo es el
+    capitalismo de los monopolios y del capital financiero: exportación de
+    capital, reparto del mundo entre los grandes grupos y las potencias, y
+    guerra entre ellas por un nuevo reparto. Para Luxemburgo (1913), la
+    acumulación necesita absorber medios no capitalistas, y el militarismo es a
+    la vez instrumento de esa expansión y campo de acumulación. Leídos así, la
+    renta que sale del Sur, las bases y los bloques son el reparto del mundo, y
+    el gasto en armas, una rama de la acumulación.
+  l_intercambio: >-
+    <b>Intercambio desigual.</b> Emmanuel (1969) y Amin (1973) explican la
+    transferencia de valor por la diferencia de salarios: la hora de trabajo del
+    Sur se cambia por una fracción de la del Norte. Hickel, Hanbury Lemos y
+    Barbour (2024) calculan que en 2021 el Norte se apropió en neto de 826 mil
+    millones de horas de trabajo del Sur, equivalentes a 16,9 billones de euros
+    a salarios del Norte. Las transferencias ICIO de este mapa miden algo
+    emparentado pero más estrecho: el tiempo de trabajo productivo que pasa de
+    un país a otro en el comercio (388 mil millones de horas entre pares en
+    2024).
+  l_harvey: >-
+    <b>Harvey.</b> El «nuevo imperialismo» (2003) combina una lógica territorial
+    del poder, la del Estado, con una lógica capitalista, la de la acumulación,
+    y desplaza las crisis de sobreacumulación en el espacio y en el tiempo
+    («ajuste espacio-temporal») y mediante la acumulación por desposesión.
+    Leídos así, Groenlandia, Venezuela o Rubaya son puntos donde la lógica
+    territorial asegura recursos y rutas a la lógica del capital.
+  l_kurz: >-
+    <b>Kurz.</b> En <i>Weltordnungskrieg</i> (2003), el imperialismo de la época
+    de la crisis ya no conquista territorios para expandir la valorización:
+    administra la descomposición. EE.UU. actúa como «imperialista ideal total»
+    que vigila el orden mundial del valor, y las «guerras de ordenamiento
+    mundial» se libran contra zonas que el capital ya no puede integrar. Leídos
+    así, las guerras y los bloqueos del mapa son la competencia de un
+    neoimperialismo de crisis sobre una base que se descompone.
+  l_propia: >-
+    <b>La lectura de la tesis.</b> Contra el colapsismo de Kurz, la tesis
+    sostiene que el capital no se derrumba: reconstituye sus límites inmanentes,
+    tensándolos cada vez más, en un estadio más alto de productividad y de
+    destructividad. Esos límites se hacen valer sobre las contratendencias de
+    tres modos: la aproximación asintótica al trabajo necesario, la reposición
+    de la barrera en escala ampliada y la transferencia o anticipación de
+    plusvalor todavía no producido. El imperialismo contemporáneo articula los
+    tres: la superexplotación en las cadenas de valor del Sur; la expansión de
+    la mina planetaria a nuevos territorios; y la deuda, el capital ficticio y
+    el intercambio desigual, que trasladan plusvalor de unos países a otros o lo
+    adelantan. En ese movimiento se vuelve cada vez más indistinguible la
+    reconstitución de las condiciones de la acumulación de la catástrofe: el
+    estado de guerra permanente emerge de las relaciones sociales que fundan la
+    totalidad del capital, y Gaza es el paradigma de una economía política del
+    genocidio, la destrucción planificada de poblaciones sobrantes con los
+    medios más avanzados de la industria. De Kurz se conserva la idea de un
+    neoimperialismo de crisis, no la de un derrumbe inevitable. <span
+    class="muted">(Resumen preparado a partir de la tesis; pendiente de revisión
+    de Pablo.)</span>
+  h_china: China en la contienda
+  china: >-
+    El debate está abierto. Para unos, China ya es una potencia imperialista en
+    ascenso que disputa la hegemonía de EE.UU. (por ejemplo, Hung, 2022). Para
+    otros, sigue siendo una economía que cede valor en el mercado mundial, y la
+    rivalidad no la vuelve imperialista (por ejemplo, Li, 2008; Tricontinental,
+    2024). Los datos del mapa alimentan las dos lecturas: China cede tiempo de
+    trabajo en el comercio (ICIO: −78 mil millones de horas en 2024) y paga en
+    neto ingreso primario, pero tiene la mayor parte de las patentes del mundo y
+    la mayor parte individual de la manufactura (cerca del 30 %), el arsenal
+    nuclear que más crece y bases en el extranjero. Lo que sí es claro es que en
+    China imperan las relaciones de producción capitalistas y, por lo tanto,
+    predomina la relación de explotación entre el capital y el trabajo vivo; sus
+    características específicas serán objeto de una investigación posterior.
+  h_rivalidad: "Rivalidad EE.UU.–China: parte del total mundial"
+  r_pib: PIB (paridad de poder adquisitivo)
+  r_manuf: manufactura
+  r_export: exportaciones
+  r_patentes: patentes de residentes
+  r_gasto: gasto militar
+  r_ojivas: ojivas nucleares (2026)
+  r_bases: países con bases suyas
+  r_renta: ingreso primario neto (mil M USD, 2025)
+  rivalidad_nota: >-
+    Parte de cada país en el total mundial: PIB a paridad de poder adquisitivo,
+    valor agregado manufacturero en dólares corrientes, exportaciones de bienes
+    y servicios, patentes solicitadas por residentes y gasto militar (Banco
+    Mundial; SIPRI). Entre paréntesis, el último año con datos para los dos. El
+    ingreso primario neto de EE.UU. también es negativo en 2024 y 2025.
+  h_drenaje: Drenaje del Sur
+  drenaje: >-
+    En {ra}, las {rn} economías de ingreso bajo y medio con datos pagaron en
+    neto {r} mil millones de dólares de ingreso primario (utilidades de la
+    inversión extranjera, intereses y salarios pagados fuera, menos lo que
+    recibieron): unos {rh} mil millones de horas de plustrabajo a la hora media
+    mundial. En {da}, {dn} de esas economías pagaron {d} mil millones de dólares
+    de servicio de la deuda externa, unos {dh} mil millones de horas; el
+    servicio incluye la amortización de préstamos recibidos, así que no todo es
+    transferencia neta. Para comparar: la masa mundial de plustrabajo asalariado
+    productivo es de {masa} mil millones de horas, y Hickel et al. (2024)
+    estiman en {hk} mil millones de horas la apropiación neta por intercambio
+    desigual en 2021.
+  h_territorios: "Territorios: cadena de valor, mina planetaria y genocidio"
+  eje_genocidio: genocidio
+  eje_mina: mina planetaria
+  eje_cadena: cadena de valor
+  eje_guerra: guerra
+  eje_bases: bases
+  h_nuclear: >-
+    Arsenales nucleares, enero de 2026: {t} ojivas, {a} en arsenales militares,
+    {d} desplegadas
+  desplegadas: desplegadas
+  nuclear_nota: >-
+    Pase el cursor sobre cada país para ver sus medios de lanzamiento (misiles,
+    submarinos, aviones). EE.UU. y Rusia tienen cerca del 83 % de las ojivas
+    utilizables; el arsenal de China es el que más crece. Fuente: SIPRI Yearbook
+    2026, cap. 8 (Kristensen y Korda).
+  h_programas: Programas de armamento en desarrollo
+  h_guerras: "Guerras en curso: muertos en combate en 2026"
+  guerras_nota: >-
+    Guerras mayores (10.000 muertos o más en el año o en el anterior) y menores
+    (de 1.000 a 9.999), con los países donde ocurren y participaciones estatales
+    externas documentadas (Corea del Norte en Ucrania; EE.UU. en la guerra
+    contra Irán). Efectivos militares en el mundo: {e} millones en activo y {t}
+    millones con reservas y paramilitares (IISS). Bases en el extranjero: la
+    lista de Wikipedia registra bases de EE.UU. en {bl} países; Vine et al.
+    (2021) cuentan unas {bv} en al menos {bp}.
+  nota: >-
+    Fuentes: Banco Mundial (ingreso primario neto, servicio de la deuda externa,
+    manufactura, exportaciones, PIB PPA, patentes); SIPRI Yearbook 2026; IISS,
+    The Military Balance (vía Wikipedia); Wikipedia, «List of ongoing armed
+    conflicts» y «List of countries with overseas military bases» (12 de
+    diciembre de 2026); bloques a diciembre de 2026; territorios y programas con
+    la fuente de cada dato; sanciones: OpenSanctions (CC BY-NC 4.0, recuentos
+    agregados); reservas por moneda: FMI, COFER. Las horas usan la hora media
+    mundial de la estimación central del mapa.
+  arco_base: base o presencia militar permanente
+  fila_renta: ingreso primario neto ({anio})
+  del_pib: del PIB
+  fila_deuda: servicio de la deuda externa ({anio})
+  de_export: de las exportaciones
+  fila_efectivos: efectivos militares en activo
+  total: total
+  fila_nuclear: ojivas nucleares (2026)
+  fila_bloques: bloques
+  bloque_otan: OTAN
+  bloque_brics: BRICS
+  bloque_brics_socio: socio de los BRICS
+  bloque_ocs: Organización de Cooperación de Shanghái
+  bloque_brics_ocs: BRICS y OCS
+  fila_sanciones: designaciones en listas de sanciones (EE.UU., UE y aliados)
+  onu: ONU
+  rusia_china: Rusia y China
+  h_cofer: Reservas mundiales por moneda (FMI, COFER)
+  otras_monedas: otras
+  cofer_nota: >-
+    Parte de cada moneda en las reservas oficiales de divisas asignadas de los
+    bancos centrales. El dólar perdió unos trece puntos desde 2000; el euro ganó
+    tres; el yuan, que el FMI registra desde 2016, no llega al 3 %. Fuente: FMI,
+    COFER.
+  h_sanciones: Sanciones
+  sanciones_txt: >-
+    Las sanciones son una forma de la contienda: congelan activos, prohíben el
+    comercio y cortan del sistema financiero a Estados, empresas y personas.
+    Países con más designaciones en las listas de EE.UU., la Unión Europea y sus
+    aliados ({n} emisores en total, incluidos la ONU, Rusia y China):
+  emisor: emisor
+  designaciones: designaciones
+  sanciones_nota: >-
+    Una misma persona o empresa cuenta una vez por cada lista que la incluye; el
+    país es el que la lista le atribuye. No se cuentan las listas nacionales de
+    terrorismo. Fuente: OpenSanctions (CC BY-NC 4.0), recuentos agregados al
+    {f}.
+  fila_bases_fuera: tiene bases en
+  paises: países
+  fila_bases_ajenas: bases extranjeras de
+  fila_guerras: guerras en curso
 mujeres:
-  titulo: 'Explotación de las mujeres'
-  parrafo: 'No hay una sola manera de entender la relación entre patriarcado y capitalismo. El panel muestra cómo se leen los datos desde tres perspectivas. Lo común: el capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, en gran parte sin pago. La sexualidad está constituida socialmente por las relaciones de producción capitalistas y será mercancía mientras exista este modo de producción. La explotación sexual forzada y la trata son parte del capital criminal; la industria sexual y la pornografía, ramas capitalistas que producen o se apropian de plusvalor. El trabajo sexual se distingue de la trata, sin perder de vista que también está mediado por la explotación general de la sociedad capitalista. El mapa evita la carga moral que termina por criminalizar aún más a las trabajadoras sexuales.'
-  mill: 'millones'
-  mil: 'mil'
-  mm_h_dia: 'mil millones de h al día'
-  mm_usd: 'mil millones USD'
-  c_cuidados: 'horas diarias de cuidados no pagados en el mundo, {p} % a cargo de mujeres (OIT)'
-  c_sexual: 'mujeres y niñas en explotación sexual forzada, de {t} millones (OIT, 2021); {g} mil millones USD de ganancias al año'
-  c_feminicidios: 'mujeres y niñas asesinadas por su pareja o un familiar en 2025, de {t} mil asesinadas'
-  c_onlyfans: 'pagaron los fans de OnlyFans en 2025; la empresa retuvo {i} mil millones, con {e} empleados'
-  h_perspectivas: 'Tres lecturas'
-  h_tiempo: 'Cuidados no pagados y pobreza de tiempo'
-  h_sexual: 'Trata, prostitución y plataformas'
-  h_violencia: 'Feminicidios y violencia'
-  scholz: '<b>Roswitha Scholz.</b> «El valor es el hombre»: la forma valor se constituye disociando de sí lo que no puede representarse como valor (la reproducción, el cuidado, la sensualidad, la emocionalidad) y atribuyéndolo a las mujeres. Lo disociado no es una esfera aparte ni un trabajo que faltaría contar, sino la condición de la socialización por el valor, que sus categorías no captan. Leídas así, las horas de cuidado del mapa no son plusvalor oculto: medirlas en horas ya las somete a la medida del valor, y su magnitud muestra lo que el valor necesita y a la vez niega. La mercantilización de la sexualidad y los feminicidios aparecen como el reverso de esa disociación, que la crisis del capital vuelve más violenta («asilvestramiento del patriarcado»).'
-  federici: '<b>Silvia Federici.</b> La acumulación originaria fue también una guerra contra las mujeres: la caza de brujas, el cercamiento de sus cuerpos y su confinamiento al trabajo doméstico no pagado hicieron de la reproducción el fundamento oculto de la acumulación. El salario del obrero manda también sobre el trabajo no pagado del hogar («patriarcado del salario»). Leídos así, los miles de millones de horas de cuidado son trabajo que el capital se apropia gratis; la deuda, los nuevos cercamientos y las cadenas globales de cuidados lo redistribuyen entre mujeres del Sur y del Norte, y el feminicidio y la trata prolongan la violencia de esa acumulación.'
-  fortunati: '<b>Leopoldina Fortunati.</b> La reproducción de la fuerza de trabajo es producción, aunque aparezca como su contrario: el trabajo doméstico produce valor al producir y reproducir la mercancía fuerza de trabajo, y aparece como no-valor porque su relación con el capital pasa por el salario del obrero. En el mismo proceso sitúa la prostitución, como trabajo de reproducción sexual que el matrimonio no cubre: ama de casa y prostituta son dos figuras de una misma división del trabajo reproductivo. Leídas así, las horas de cuidado y el comercio sexual pertenecen a un mismo ciclo, y la plataforma que retiene el 20 % de cada pago muestra al capital organizando directamente una parte de ese trabajo. Las tres lecturas no coinciden: Scholz critica que se extienda la categoría de valor a lo que el valor disocia; Federici y Fortunati leen en el no pago un plusvalor apropiado.'
-  tiempo: 'En los {n} países con encuesta de uso del tiempo (el {cob} % de las mujeres de 15 años o más del mundo), la mediana es de {hm} horas diarias de trabajo doméstico y de cuidados no pagado para las mujeres y {hh} para los hombres ({r} veces más). Sumadas, las mujeres de esos países trabajan así unos {mm} mil millones de horas al año. Con la estimación mundial de la OIT (16.400 millones de horas diarias, con datos de mediados de la década de 2010, el 76,2 % a cargo de mujeres) son unos {oit} mil millones de horas al año: {v} veces la masa mundial de plustrabajo asalariado productivo ({masa} mil millones de horas). La comparación sólo pone las magnitudes lado a lado; qué significa depende de la perspectiva. La pobreza de tiempo es su resultado: {fuera} millones de mujeres en edad de trabajar quedan fuera de la fuerza de trabajo por el trabajo de cuidados, frente a {fh} millones de hombres (OIT, 2018).'
-  sexual_p: 'Según la OIT, en 2021 había 6,3 millones de personas en explotación sexual comercial forzada, 4,9 millones de ellas mujeres y niñas. Generan unos {g} mil millones de dólares de ganancias ilegales al año, de los {gt} mil millones del trabajo forzado: con menos de un cuarto de las víctimas, la explotación sexual da casi tres cuartos de las ganancias. Es parte del capital criminal, y la rama criminal del mapa ya la cuenta. Víctimas de trata detectadas entre 2018 y 2022 (UNODC): {v} en {n} países; el {pm} % mujeres y niñas; el {ps} % con fines de explotación sexual, y de ellas el {psm} % mujeres y niñas. Lo detectado depende de la policía y los tribunales de cada país: no mide la trata, sino lo que el Estado ve de ella.'
-  prostitucion_p: 'Régimen legal de la prostitución: prohibición en {p} países; abolicionismo (vender es legal, organizar no) en {a}; neoabolicionismo o «modelo nórdico» (se castiga a quien paga) en {n}; legalización regulada en {l}; despenalización en {d}. La forma legal decide cuánto se criminaliza a quienes venden, no si la sexualidad deja de ser mercancía. El trabajo sexual se distingue de la trata, pero también está mediado por la explotación general: la necesidad de vender algo para vivir.'
-  plataformas_p: 'OnlyFans (Fenix International) procesó {f} mil millones de dólares de pagos de fans en su año fiscal 2025: quienes crean contenido recibieron {c} mil millones y la empresa retuvo {i} mil millones (el 20 %), con {g} millones de ganancia antes de impuestos, {dv} millones de dividendos para su dueño y {e} empleados. De {ca} millones de cuentas creadoras, {act} millones tuvieron ingresos en el año. Pornhub y las demás marcas de Aylo (del fondo Ethical Capital Partners) no publican cuentas. Con muy pocos asalariados, lo que retiene la plataforma es una renta sobre ingresos ajenos: no es ganancia comercial ni salario a destajo. Quienes crean contenido son formalmente cuentapropistas y el contenido digital se vende a un precio de monopolio; los pagos salen de ingreso gastado, del salario de quienes consumen (lo que Marx llama explotación secundaria, El capital, tomo III, cap. XXXVI) y de plusvalor redistribuido. La excepción son las agencias que emplean «chatters» asalariados: ahí sí hay una parte de plusvalor producido.'
-  violencia_p: 'En 2025 fueron asesinadas intencionalmente unas {t} mujeres y niñas; {p} (el 60 %) por su pareja o un familiar, cinco por hora. La tasa de esos feminicidios es de {af} por 100.000 mujeres en África, {am} en América y {eu} en Europa (UNODC y ONU Mujeres, 2026). La mediana de mujeres de 15 a 49 años que sufrieron violencia física o sexual de su pareja en el último año es del {vm} % en {vn} países (OMS, 2023). El color «homicidio de mujeres» muestra todos los homicidios intencionales de mujeres, no sólo los feminicidios.'
-  nota: 'Fuentes: ONU, base de los indicadores de los ODS (5.4.1 uso del tiempo; 16.2.2 trata, UNODC; 16.1.1 homicidio por sexo, UNODC; 5.2.1 violencia de pareja, OMS); OIT, Walk Free y OIM (2022); OIT (2018 y 2024); UNODC y ONU Mujeres (2026); cuentas de Fenix International (Companies House) según la prensa; régimen legal: mapa de Wikimedia Commons (rev. 29 sep. 2025), con correcciones anotadas en el repositorio.'
-  por_100mil: 'homicidios de mujeres por 100.000 mujeres'
-  fila_cuidados: 'cuidados no pagados por día ({anio})'
-  hombres: 'hombres'
-  fila_trata: 'víctimas de trata detectadas ({anio})'
-  mujeres_ninas: 'mujeres y niñas'
-  sexual: 'explotación sexual'
-  fila_homicidio: 'homicidio de mujeres por 100.000 ({anio})'
-  fila_violencia: 'violencia de pareja, último año (15–49 años)'
-  fila_prostitucion: 'régimen legal de la prostitución'
-  reg_legalizacion: 'legalización regulada'
-  reg_despenalizacion: 'despenalización'
-  reg_abolicionismo: 'abolicionismo'
-  reg_neoabolicionismo: 'neoabolicionismo («modelo nórdico»)'
-  reg_prohibicionismo: 'prohibición'
-  reg_variable: 'varía según la región'
+  titulo: Explotación de las mujeres
+  parrafo: >-
+    No hay una sola manera de entender la relación entre patriarcado y
+    capitalismo. El panel muestra cómo se leen los datos desde tres
+    perspectivas. Lo común: el capital necesita que la fuerza de trabajo se
+    reproduzca, y esa reproducción la hacen sobre todo mujeres, en gran parte
+    sin pago. La sexualidad está constituida socialmente por las relaciones de
+    producción capitalistas y será mercancía mientras exista este modo de
+    producción. La explotación sexual forzada y la trata son parte del capital
+    criminal; la industria sexual y la pornografía, ramas capitalistas que
+    producen o se apropian de plusvalor. El trabajo sexual se distingue de la
+    trata, sin perder de vista que también está mediado por la explotación
+    general de la sociedad capitalista. El mapa evita la carga moral que termina
+    por criminalizar aún más a las trabajadoras sexuales.
+  mill: millones
+  mil: mil
+  mm_h_dia: mil millones de h al día
+  mm_usd: mil millones USD
+  c_cuidados: >-
+    horas diarias de cuidados no pagados en el mundo, {p} % a cargo de mujeres
+    (OIT)
+  c_sexual: >-
+    mujeres y niñas en explotación sexual forzada, de {t} millones (OIT, 2021);
+    {g} mil millones USD de ganancias al año
+  c_feminicidios: >-
+    mujeres y niñas asesinadas por su pareja o un familiar en 2025, de {t} mil
+    asesinadas
+  c_onlyfans: >-
+    pagaron los fans de OnlyFans en 2025; la empresa retuvo {i} mil millones,
+    con {e} empleados
+  h_perspectivas: Tres lecturas
+  h_tiempo: Cuidados no pagados y pobreza de tiempo
+  h_sexual: Trata, prostitución y plataformas
+  h_violencia: Feminicidios y violencia
+  scholz: >-
+    <b>Roswitha Scholz.</b> «El valor es el hombre»: la forma valor se
+    constituye disociando de sí lo que no puede representarse como valor (la
+    reproducción, el cuidado, la sensualidad, la emocionalidad) y atribuyéndolo
+    a las mujeres. Lo disociado no es una esfera aparte ni un trabajo que
+    faltaría contar, sino la condición de la socialización por el valor, que sus
+    categorías no captan. Leídas así, las horas de cuidado del mapa no son
+    plusvalor oculto: medirlas en horas ya las somete a la medida del valor, y
+    su magnitud muestra lo que el valor necesita y a la vez niega. La
+    mercantilización de la sexualidad y los feminicidios aparecen como el
+    reverso de esa disociación, que la crisis del capital vuelve más violenta
+    («asilvestramiento del patriarcado»).
+  federici: >-
+    <b>Silvia Federici.</b> La acumulación originaria fue también una guerra
+    contra las mujeres: la caza de brujas, el cercamiento de sus cuerpos y su
+    confinamiento al trabajo doméstico no pagado hicieron de la reproducción el
+    fundamento oculto de la acumulación. El salario del obrero manda también
+    sobre el trabajo no pagado del hogar («patriarcado del salario»). Leídos
+    así, los miles de millones de horas de cuidado son trabajo que el capital se
+    apropia gratis; la deuda, los nuevos cercamientos y las cadenas globales de
+    cuidados lo redistribuyen entre mujeres del Sur y del Norte, y el
+    feminicidio y la trata prolongan la violencia de esa acumulación.
+  fortunati: >-
+    <b>Leopoldina Fortunati.</b> La reproducción de la fuerza de trabajo es
+    producción, aunque aparezca como su contrario: el trabajo doméstico produce
+    valor al producir y reproducir la mercancía fuerza de trabajo, y aparece
+    como no-valor porque su relación con el capital pasa por el salario del
+    obrero. En el mismo proceso sitúa la prostitución, como trabajo de
+    reproducción sexual que el matrimonio no cubre: ama de casa y prostituta son
+    dos figuras de una misma división del trabajo reproductivo. Leídas así, las
+    horas de cuidado y el comercio sexual pertenecen a un mismo ciclo, y la
+    plataforma que retiene el 20 % de cada pago muestra al capital organizando
+    directamente una parte de ese trabajo. Las tres lecturas no coinciden:
+    Scholz critica que se extienda la categoría de valor a lo que el valor
+    disocia; Federici y Fortunati leen en el no pago un plusvalor apropiado.
+  tiempo: >-
+    En los {n} países con encuesta de uso del tiempo (el {cob} % de las mujeres
+    de 15 años o más del mundo), la mediana es de {hm} horas diarias de trabajo
+    doméstico y de cuidados no pagado para las mujeres y {hh} para los hombres
+    ({r} veces más). Sumadas, las mujeres de esos países trabajan así unos {mm}
+    mil millones de horas al año. Con la estimación mundial de la OIT (16.400
+    millones de horas diarias, con datos de mediados de la década de 2010, el
+    76,2 % a cargo de mujeres) son unos {oit} mil millones de horas al año: {v}
+    veces la masa mundial de plustrabajo asalariado productivo ({masa} mil
+    millones de horas). La comparación sólo pone las magnitudes lado a lado; qué
+    significa depende de la perspectiva. La pobreza de tiempo es su resultado:
+    {fuera} millones de mujeres en edad de trabajar quedan fuera de la fuerza de
+    trabajo por el trabajo de cuidados, frente a {fh} millones de hombres (OIT,
+    2018).
+  sexual_p: >-
+    Según la OIT, en 2021 había 6,3 millones de personas en explotación sexual
+    comercial forzada, 4,9 millones de ellas mujeres y niñas. Generan unos {g}
+    mil millones de dólares de ganancias ilegales al año, de los {gt} mil
+    millones del trabajo forzado: con menos de un cuarto de las víctimas, la
+    explotación sexual da casi tres cuartos de las ganancias. Es parte del
+    capital criminal, y la rama criminal del mapa ya la cuenta. Víctimas de
+    trata detectadas entre 2018 y 2022 (UNODC): {v} en {n} países; el {pm} %
+    mujeres y niñas; el {ps} % con fines de explotación sexual, y de ellas el
+    {psm} % mujeres y niñas. Lo detectado depende de la policía y los tribunales
+    de cada país: no mide la trata, sino lo que el Estado ve de ella.
+  prostitucion_p: >-
+    Régimen legal de la prostitución: prohibición en {p} países; abolicionismo
+    (vender es legal, organizar no) en {a}; neoabolicionismo o «modelo nórdico»
+    (se castiga a quien paga) en {n}; legalización regulada en {l};
+    despenalización en {d}. La forma legal decide cuánto se criminaliza a
+    quienes venden, no si la sexualidad deja de ser mercancía. El trabajo sexual
+    se distingue de la trata, pero también está mediado por la explotación
+    general: la necesidad de vender algo para vivir.
+  plataformas_p: >-
+    OnlyFans (Fenix International) procesó {f} mil millones de dólares de pagos
+    de fans en su año fiscal 2025: quienes crean contenido recibieron {c} mil
+    millones y la empresa retuvo {i} mil millones (el 20 %), con {g} millones de
+    ganancia antes de impuestos, {dv} millones de dividendos para su dueño y {e}
+    empleados. De {ca} millones de cuentas creadoras, {act} millones tuvieron
+    ingresos en el año. Pornhub y las demás marcas de Aylo (del fondo Ethical
+    Capital Partners) no publican cuentas. Con muy pocos asalariados, lo que
+    retiene la plataforma es una renta sobre ingresos ajenos: no es ganancia
+    comercial ni salario a destajo. Quienes crean contenido son formalmente
+    cuentapropistas y el contenido digital se vende a un precio de monopolio;
+    los pagos salen de ingreso gastado, del salario de quienes consumen (lo que
+    Marx llama explotación secundaria, El capital, tomo III, cap. XXXVI) y de
+    plusvalor redistribuido. La excepción son las agencias que emplean
+    «chatters» asalariados: ahí sí hay una parte de plusvalor producido.
+  violencia_p: >-
+    En 2025 fueron asesinadas intencionalmente unas {t} mujeres y niñas; {p} (el
+    60 %) por su pareja o un familiar, cinco por hora. La tasa de esos
+    feminicidios es de {af} por 100.000 mujeres en África, {am} en América y
+    {eu} en Europa (UNODC y ONU Mujeres, 2026). La mediana de mujeres de 15 a 49
+    años que sufrieron violencia física o sexual de su pareja en el último año
+    es del {vm} % en {vn} países (OMS, 2023). El color «homicidio de mujeres»
+    muestra todos los homicidios intencionales de mujeres, no sólo los
+    feminicidios.
+  nota: >-
+    Fuentes: ONU, base de los indicadores de los ODS (5.4.1 uso del tiempo;
+    16.2.2 trata, UNODC; 16.1.1 homicidio por sexo, UNODC; 5.2.1 violencia de
+    pareja, OMS); OIT, Walk Free y OIM (2022); OIT (2018 y 2024); UNODC y ONU
+    Mujeres (2026); cuentas de Fenix International (Companies House) según la
+    prensa; régimen legal: mapa de Wikimedia Commons (rev. 29 sep. 2025), con
+    correcciones anotadas en el repositorio.
+  por_100mil: homicidios de mujeres por 100.000 mujeres
+  fila_cuidados: cuidados no pagados por día ({anio})
+  hombres: hombres
+  fila_trata: víctimas de trata detectadas ({anio})
+  mujeres_ninas: mujeres y niñas
+  sexual: explotación sexual
+  fila_homicidio: homicidio de mujeres por 100.000 ({anio})
+  fila_violencia: violencia de pareja, último año (15–49 años)
+  fila_prostitucion: régimen legal de la prostitución
+  reg_legalizacion: legalización regulada
+  reg_despenalizacion: despenalización
+  reg_abolicionismo: abolicionismo
+  reg_neoabolicionismo: neoabolicionismo («modelo nórdico»)
+  reg_prohibicionismo: prohibición
+  reg_variable: varía según la región
 salud:
-  titulo: 'Salud mental y suicidio'
-  parrafo: 'Hay una constitución social de la llamada enfermedad mental. La explotación no explica todo el fenómeno, pero sin ella no se entiende nada: el trabajo y el desempleo, la deuda, la competencia, el aislamiento y la inseguridad de la subsistencia son formas en que la relación de capital atraviesa la vida psíquica. El mapa muestra dónde se manifiesta el sufrimiento en su forma más extrema; no mide cuánto de él produce el capital en cada país.'
-  mil: 'mil'
-  c_muertes: 'muertes por suicidio, {anio}'
-  c_tasa: 'por 100.000 habitantes (en 2000: {t2000})'
-  c_razon: 'tasa de los hombres frente a la de las mujeres'
-  c_largas: 'muertes por jornadas de 55 h o más, 2016 (OMS y OIT)'
-  mayores: 'Tasas de suicidio más altas (por 100.000; entre paréntesis, hombres / mujeres; último dato)'
-  por_100mil: 'suicidios por 100.000 habitantes'
-  suicidio_fila: 'suicidio por 100.000'
-  hombres: 'hombres'
-  mujeres: 'mujeres'
-  jornadas_fila: 'trabaja 49 h o más por semana ({anio})'
-  cruce: 'El cruce no da lo que se esperaría. En {anio}, entre {n} países, la tasa de suicidio es más baja donde la tasa de plusvalor estimada es más alta: mediana de {b} por 100.000 en el tercio de países con la <i>e</i> más baja, {m} en el tercio medio y {a} en el más alto (ρ de Spearman = {rho}). Lo mismo con las jornadas largas: {jb} en el tercio con menos jornadas de 49 horas o más, {ja} en el tercio con más (ρ = {rhoj}). La explotación no se traduce en suicidio país por país. Su huella aparece en procesos históricos: el derrumbe postsoviético y la restauración capitalista (Lituania, Rusia, Ucrania), la modernización comprimida de Corea del Sur, los suicidios de campesinos endeudados en la India. Parte de la diferencia es de registro: donde no hay estadísticas vitales completas la OMS estima las tasas con modelos, y donde el suicidio es delito o tabú se declara menos.'
-  jornadas: 'Jornadas largas: en los {n} países con datos de la OIT (último año disponible), unos {mill} millones de ocupados trabajan 49 horas o más por semana; las proporciones más altas están en Asia del Sur, el norte de África y Oriente Medio. Según la OMS y la OIT, en 2016 unos {exp} millones de personas trabajaban 55 horas o más, y esas jornadas causaron unas {m} mil muertes por ictus y cardiopatía isquémica.'
-  nota: 'OMS, Global Health Estimates 2021, vía Banco Mundial (SH.STA.SUIC.P5 y series por sexo; tasa bruta por 100.000); OIT, ILOSTAT (ocupados por horas efectivamente trabajadas, EMP_TEMP_SEX_HOW_NB_A); Pega et al. (2021), estimaciones conjuntas OMS/OIT, <i>Environment International</i> 154: 106595; tasa de plusvalor: estimación central del mapa. La depresión y la ansiedad (IHME) se añadirán cuando estén los datos.'
+  titulo: Salud mental y suicidio
+  parrafo: >-
+    Hay una constitución social de la llamada enfermedad mental. La explotación
+    no explica todo el fenómeno, pero sin ella no se entiende nada: el trabajo y
+    el desempleo, la deuda, la competencia, el aislamiento y la inseguridad de
+    la subsistencia son formas en que la relación de capital atraviesa la vida
+    psíquica. El mapa muestra dónde se manifiesta el sufrimiento en su forma más
+    extrema; no mide cuánto de él produce el capital en cada país.
+  mil: mil
+  c_muertes: muertes por suicidio, {anio}
+  c_tasa: "por 100.000 habitantes (en 2000: {t2000})"
+  c_razon: tasa de los hombres frente a la de las mujeres
+  c_largas: muertes por jornadas de 55 h o más, 2016 (OMS y OIT)
+  mayores: >-
+    Tasas de suicidio más altas (por 100.000; entre paréntesis, hombres /
+    mujeres; último dato)
+  por_100mil: suicidios por 100.000 habitantes
+  suicidio_fila: suicidio por 100.000
+  hombres: hombres
+  mujeres: mujeres
+  jornadas_fila: trabaja 49 h o más por semana ({anio})
+  cruce: >-
+    El cruce no da lo que se esperaría. En {anio}, entre {n} países, la tasa de
+    suicidio es más baja donde la tasa de plusvalor estimada es más alta:
+    mediana de {b} por 100.000 en el tercio de países con la <i>e</i> más baja,
+    {m} en el tercio medio y {a} en el más alto (ρ de Spearman = {rho}). Lo
+    mismo con las jornadas largas: {jb} en el tercio con menos jornadas de 49
+    horas o más, {ja} en el tercio con más (ρ = {rhoj}). La explotación no se
+    traduce en suicidio país por país. Su huella aparece en procesos históricos:
+    el derrumbe postsoviético y la restauración capitalista (Lituania, Rusia,
+    Ucrania), la modernización comprimida de Corea del Sur, los suicidios de
+    campesinos endeudados en la India. Parte de la diferencia es de registro:
+    donde no hay estadísticas vitales completas la OMS estima las tasas con
+    modelos, y donde el suicidio es delito o tabú se declara menos.
+  jornadas: >-
+    Jornadas largas: en los {n} países con datos de la OIT (último año
+    disponible), unos {mill} millones de ocupados trabajan 49 horas o más por
+    semana; las proporciones más altas están en Asia del Sur, el norte de África
+    y Oriente Medio. Según la OMS y la OIT, en 2016 unos {exp} millones de
+    personas trabajaban 55 horas o más, y esas jornadas causaron unas {m} mil
+    muertes por ictus y cardiopatía isquémica.
+  nota: >-
+    OMS, Global Health Estimates 2021, vía Banco Mundial (SH.STA.SUIC.P5 y
+    series por sexo; tasa bruta por 100.000); OIT, ILOSTAT (ocupados por horas
+    efectivamente trabajadas, EMP_TEMP_SEX_HOW_NB_A); Pega et al. (2021),
+    estimaciones conjuntas OMS/OIT, <i>Environment International</i> 154:
+    106595; tasa de plusvalor: estimación central del mapa. La depresión y la
+    ansiedad (IHME) se añadirán cuando estén los datos.
 riqueza:
   titulo: Billonarios, monopolios y concentración de la riqueza
-  parrafo: 'En {anio}, {n} billonarios poseían {f} billones de dólares; en 2000 eran {n2000} y tenían {f2000} billones. Esa fortuna es sobre todo capital ficticio: acciones y otros títulos que dan derecho a apropiarse de plusvalor futuro. Dividida entre el valor medio de una hora de trabajo en el mundo ({mu} dólares en {amu}), equivale a {horas} mil millones de horas: el {pct} % de todo el plustrabajo que la humanidad produce en un año. No es plustrabajo producido, sino un derecho sobre el que vendrá.'
+  parrafo: >-
+    En {anio}, {n} billonarios poseían {f} billones de dólares; en 2000 eran
+    {n2000} y tenían {f2000} billones. Esa fortuna es sobre todo capital
+    ficticio: acciones y otros títulos que dan derecho a apropiarse de plusvalor
+    futuro. Dividida entre el valor medio de una hora de trabajo en el mundo
+    ({mu} dólares en {amu}), equivale a {horas} mil millones de horas: el {pct}
+    % de todo el plustrabajo que la humanidad produce en un año. No es
+    plustrabajo producido, sino un derecho sobre el que vendrá.
   billonarios: billonarios
   de_las_50: de las 50 mayores corporaciones
   bill_usd: billones USD
@@ -601,16 +1447,34 @@ riqueza:
   c_fortuna: fortuna de los billonarios
   c_pct_masa: de la masa anual de plustrabajo, en horas
   c_wid: de la riqueza mundial en manos del 1 % más rico ({anio})
-  wid_texto: 'Concentración (WID, {anio}): el 1 % más rico de los adultos del mundo tiene el {r1} % de la riqueza neta, el 10 % más rico el {r10} %, y el 50 % más pobre el {r50} %. En el ingreso, el 10 % más rico recibe el {i10} % y el 50 % más pobre, el {i50} %.'
+  wid_texto: >-
+    Concentración (WID, {anio}): el 1 % más rico de los adultos del mundo tiene
+    el {r1} % de la riqueza neta, el 10 % más rico el {r10} %, y el 50 % más
+    pobre el {r50} %. En el ingreso, el 10 % más rico recibe el {i10} % y el 50
+    % más pobre, el {i50} %.
   personas: Las diez mayores fortunas, {anio} (miles de millones de USD)
   por_pais: Billonarios por país, {anio}
-  monopolios: 'Las 50 mayores corporaciones del mundo vendieron {ing} billones de dólares en su último año fiscal, ganaron {gan} mil millones y emplean a {emp} millones de personas; {usa} tienen sede en EE.UU. y {chn} en China; {est} de las 50 son estatales. Las diez mayores por ingresos (miles de millones de USD):'
-  capitalizacion: 'Las diez mayores corporaciones por valor en bolsa valían {t} billones de dólares en {anio}, frente a {t2000} billones en 2000: el equivalente de {pct} % de la masa anual de plustrabajo. Todas las empresas cotizadas del mundo valían {cm} billones en {acm}: unos {pcm} años de plustrabajo de la humanidad.'
-  fila_riq: 'riqueza del 1 % más rico ({anio})'
+  monopolios: >-
+    Las 50 mayores corporaciones del mundo vendieron {ing} billones de dólares
+    en su último año fiscal, ganaron {gan} mil millones y emplean a {emp}
+    millones de personas; {usa} tienen sede en EE.UU. y {chn} en China; {est} de
+    las 50 son estatales. Las diez mayores por ingresos (miles de millones de
+    USD):
+  capitalizacion: >-
+    Las diez mayores corporaciones por valor en bolsa valían {t} billones de
+    dólares en {anio}, frente a {t2000} billones en 2000: el equivalente de
+    {pct} % de la masa anual de plustrabajo. Todas las empresas cotizadas del
+    mundo valían {cm} billones en {acm}: unos {pcm} años de plustrabajo de la
+    humanidad.
+  fila_riq: riqueza del 1 % más rico ({anio})
   base50: 50 % más pobre
   billonarios_fila: billonarios (Forbes, 2026)
   fortune_fila: corporaciones entre las 50 mayores (ingresos)
-  nota: 'World Inequality Database (CC BY 4.0; riqueza neta personal y ingreso antes de impuestos, adultos, reparto igual dentro de la pareja); Forbes, The World''s Billionaires, y Fortune Global 500, vía Wikipedia; Banco Mundial (capitalización de las empresas cotizadas); valor medio de la hora de trabajo y masa de plustrabajo: estimación central del mapa.'
-
+  nota: >-
+    World Inequality Database (CC BY 4.0; riqueza neta personal y ingreso antes
+    de impuestos, adultos, reparto igual dentro de la pareja); Forbes, The
+    World's Billionaires, y Fortune Global 500, vía Wikipedia; Banco Mundial
+    (capitalización de las empresas cotizadas); valor medio de la hora de
+    trabajo y masa de plustrabajo: estimación central del mapa.
 nombres_paises:
-  ISR: 'Palestina ocupada por el Estado de Israel'
+  ISR: Palestina ocupada por el Estado de Israel
