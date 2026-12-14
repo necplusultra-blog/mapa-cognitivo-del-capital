@@ -1661,7 +1661,7 @@ content:
             label: "l traverso"
             type: text
           - name: l_propia
-            label: "l propia"
+            label: "Lectura de la tesis (a revisar por Pablo)"
             type: text
           - name: h_imperialismo
             label: "h imperialismo"
@@ -1773,7 +1773,7 @@ content:
             label: "l kurz"
             type: text
           - name: l_propia
-            label: "l propia"
+            label: "Lectura de la tesis (a revisar por Pablo)"
             type: text
           - name: h_china
             label: "h china"
@@ -1990,13 +1990,13 @@ content:
             label: "h violencia"
             type: string
           - name: scholz
-            label: "scholz"
+            label: "Lectura de Roswitha Scholz (a revisar por Pablo)"
             type: text
           - name: federici
-            label: "federici"
+            label: "Lectura de Silvia Federici (a revisar por Pablo)"
             type: text
           - name: fortunati
-            label: "fortunati"
+            label: "Lectura de Leopoldina Fortunati (a revisar por Pablo)"
             type: text
           - name: tiempo
             label: "tiempo"
@@ -2105,7 +2105,7 @@ content:
             label: "jornadas fila"
             type: string
           - name: cruce
-            label: "cruce"
+            label: "Cruce con la explotación (a revisar por Pablo)"
             type: text
           - name: jornadas
             label: "jornadas"
