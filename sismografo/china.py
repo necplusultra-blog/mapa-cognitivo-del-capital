@@ -172,7 +172,7 @@ def construir(dir_res=None, dir_site=None, descarga=False):
     cdm = dict(desde=A.fecha_min.iloc[0], hasta=A.fecha_max.iloc[0], total=int(tot), huelgas=int(A.huelgas.sum()),
                detenciones_o_violencia=int(A.con_detenciones_o_violencia.sum()), partes=partes, por_anio=cdm_anio,
                grupos=[dict(grupo=g, eventos=int(v)) for g, v in grupos.items()],
-               trabajo_construccion_pct=_n(100 * trab.get('construction workers', 0) / trab.sum(), 1),
+               trabajo_construccion_pct=_n(100 * trab.get('construction workers', 0) / A[A.tipo == 'trabajo'].eventos.sum(), 1),   # sobre todos los eventos de trabajo, con o sin grupo
                provincias=[dict(provincia=p, eventos=int(v)) for p, v in prov.head(6).items()],
                guangdong_pct=_n(100 * prov.get('Guangdong', 0) / prov.sum(), 1))
 

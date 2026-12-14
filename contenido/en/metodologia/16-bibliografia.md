@@ -176,7 +176,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 **China: accelerated capitalist modernisation (home page §10m)**
 
 - Chuang (2019). Sorghum and Steel: The Socialist Developmental Regime and the Forging of China. *Chuang*, 1. https://chuangcn.org/journal/one/sorghum-and-steel/
-- Chuang (2020). Measuring profitability. https://chuangcn.org/2020/06/measuring-profitability/
+- Chuang (2020). Measuring the Profitability of Chinese Industry: Data Brief (21 June). https://chuangcn.org/2020/06/measuring-profitability/
 - Freedom House (2026). *China Dissent Monitor*, downloadable database. https://chinadissent.net
 - Hart-Landsberg, M. and Burkett, P. (2005). *China and Socialism: Market Reforms and Class Struggle*. New York: Monthly Review Press.
 - Huang, T. and Véron, N. (2022). *The Private Sector Advances in China: The Evolving Ownership Structures of the Largest Companies in the Xi Jinping Era*. Working Paper 22-3. Washington: Peterson Institute for International Economics; and *China's State vs. Private Company Tracker* (half-yearly updates to 2026).

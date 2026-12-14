@@ -176,7 +176,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 **China: la modernización capitalista acelerada (portada §10m)**
 
 - Chuang (2019). Sorghum and Steel: The Socialist Developmental Regime and the Forging of China. *Chuang*, 1. https://chuangcn.org/journal/one/sorghum-and-steel/
-- Chuang (2020). Measuring profitability. https://chuangcn.org/2020/06/measuring-profitability/
+- Chuang (2020). Measuring the Profitability of Chinese Industry: Data Brief (21 de junio). https://chuangcn.org/2020/06/measuring-profitability/
 - Freedom House (2026). *China Dissent Monitor*, base descargable. https://chinadissent.net
 - Hart-Landsberg, M. y Burkett, P. (2005). *China and Socialism: Market Reforms and Class Struggle*. Nueva York: Monthly Review Press.
 - Huang, T. y Véron, N. (2022). *The Private Sector Advances in China: The Evolving Ownership Structures of the Largest Companies in the Xi Jinping Era*. Working Paper 22-3. Washington: Peterson Institute for International Economics; y *China's State vs. Private Company Tracker* (actualizaciones semestrales hasta 2026).
