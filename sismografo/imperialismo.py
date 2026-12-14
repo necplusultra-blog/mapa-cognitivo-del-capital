@@ -42,6 +42,65 @@ def descargar():
         pd.DataFrame(filas).to_csv(os.path.join(DIR, 'banco_mundial_imperialismo.csv'), index=False, float_format='%.6g')
     except Exception as e:  # noqa: BLE001
         print('Banco Mundial (imperialismo): se usa la copia guardada', repr(e))
+    descargar_opcionales()
+
+
+
+# Listas de sanciones de Estados y de la ONU (OpenSanctions). No se usan las listas de terrorismo nacionales: sólo
+# las de los Estados que sancionan a otros Estados, a sus empresas y a sus funcionarios (13 dic. 2026).
+EMISORES = [  # id de OpenSanctions, emisor (es, en), grupo
+    ('us_ofac_sdn', 'EE.UU. (OFAC, SDN)', 'US (OFAC, SDN)', 'occidente'), ('eu_fsf', 'Unión Europea', 'European Union', 'occidente'),
+    ('gb_fcdo_sanctions', 'Reino Unido', 'United Kingdom', 'occidente'), ('ca_dfatd_sema_sanctions', 'Canadá', 'Canada', 'occidente'),
+    ('au_dfat_sanctions', 'Australia', 'Australia', 'occidente'), ('jp_mof_sanctions', 'Japón', 'Japan', 'occidente'),
+    ('ch_seco_sanctions', 'Suiza', 'Switzerland', 'occidente'), ('ua_nsdc_sanctions', 'Ucrania', 'Ukraine', 'occidente'),
+    ('un_sc_sanctions', 'Consejo de Seguridad de la ONU', 'UN Security Council', 'onu'),
+    ('ru_mfa_sanctions', 'Rusia', 'Russia', 'rusia_china'), ('cn_sanctions', 'China', 'China', 'rusia_china')]
+MONEDAS = {'CI_USD': 'usd', 'CI_EUR': 'eur', 'CI_CNY': 'cny', 'CI_JPY': 'jpy', 'CI_GBP': 'gbp', 'CI_CAD': 'cad', 'CI_AUD': 'aud', 'CI_CHF': 'chf', 'CI_OTHC': 'otras'}
+
+
+def descargar_opcionales():
+    """Sanciones (OpenSanctions) y reservas por moneda (FMI, COFER) → datos_cache/imperialismo/*.json."""
+    import io, urllib.request
+    import pycountry
+    def get(url, accept=None):
+        h = {'User-Agent': 'Mozilla/5.0 mapa-cognitivo-del-capital'}
+        if accept: h['Accept'] = accept
+        with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=120) as r:
+            return r.read()
+    def iso3(a2):
+        a2 = a2.upper()
+        if a2 == 'XK': return 'XKX'
+        c = pycountry.countries.get(alpha_2=a2)
+        return c.alpha_3 if c else None
+    try:
+        em, paises, fecha = [], {}, None
+        for ds, es, en, grupo in EMISORES:
+            idx = json.loads(get('https://data.opensanctions.org/datasets/latest/%s/index.json' % ds))
+            st = json.loads(get(idx['statistics_url']))
+            fecha = max(fecha or '', idx.get('updated_at', '')[:10])
+            em.append(dict(id=ds, es=es, en=en, grupo=grupo, objetivos=int(idx.get('target_count') or st['targets']['total'])))
+            for c in st['targets']['countries']:
+                i = iso3(c['code'])
+                if not i: continue
+                d = paises.setdefault(i, {'occidente': 0, 'onu': 0, 'rusia_china': 0, 'emisores': {}})
+                d[grupo] += int(c['count']); d['emisores'][ds] = int(c['count'])
+        with open(os.path.join(DIR, 'sanciones.json'), 'w', encoding='utf-8') as f:
+            json.dump(dict(fecha=fecha, fuente='OpenSanctions (CC BY-NC 4.0); sólo recuentos agregados', emisores=em, paises=paises), f, ensure_ascii=False, separators=(',', ':'))
+    except Exception as e:  # noqa: BLE001
+        print('OpenSanctions: se usa la copia guardada', repr(e))
+    try:
+        t = get('https://api.imf.org/external/sdmx/2.1/data/IMF.STA,COFER,7.0.1/G001.AFXRA..SHRO_PT.Q', 'application/vnd.sdmx.data+csv;version=1.0.0').decode('utf-8')
+        D = pd.read_csv(io.StringIO(t), usecols=['INDICATOR', 'FXR_CURRENCY', 'TYPE_OF_TRANSFORMATION', 'TIME_PERIOD', 'OBS_VALUE'])
+        D = D[(D.INDICATOR == 'AFXRA') & (D.TYPE_OF_TRANSFORMATION == 'SHRO_PT') & D.FXR_CURRENCY.isin(MONEDAS)]
+        Pv = D.pivot_table(index='TIME_PERIOD', columns='FXR_CURRENCY', values='OBS_VALUE').rename(columns=MONEDAS)
+        anual = Pv[Pv.index.str.endswith('Q4')].copy(); anual.index = anual.index.str[:4].astype(int)
+        ult = Pv.index.max()
+        serie = [dict(anio=int(a), **{k: (None if pd.isna(v) else round(float(v), 2)) for k, v in r.items()}) for a, r in anual.iterrows()]
+        with open(os.path.join(DIR, 'cofer.json'), 'w', encoding='utf-8') as f:
+            json.dump(dict(ultimo=ult, ultimo_valores={k: (None if pd.isna(v) else round(float(v), 2)) for k, v in Pv.loc[ult].items()}, serie=serie,
+                           fuente='FMI, COFER (parte de las reservas asignadas, IV trimestre de cada año)'), f, ensure_ascii=False, separators=(',', ':'))
+    except Exception as e:  # noqa: BLE001
+        print('FMI COFER: se usa la copia guardada', repr(e))
 
 
 def _n(x, d=1):
@@ -203,11 +262,19 @@ def construir(dir_res=None, dir_site=None, descarga=False):
     for k in ['eeuu_renta', 'china_renta']:
         iso = 'USA' if k.startswith('eeuu') else 'CHN'
         resumen[k] = paises.get(iso, {}).get('renta')
+    # sanciones por país (OpenSanctions): objetivos en listas occidentales, de la ONU y de Rusia y China
+    fs = os.path.join(DIR, 'sanciones.json')
+    if os.path.exists(fs):
+        with open(fs, encoding='utf-8') as fh: SA = json.load(fh)
+        for i, d in SA['paises'].items():
+            if d['occidente'] or d['onu'] or d['rusia_china']:
+                paises.setdefault(i, {})['sanciones'] = [d['occidente'], d['onu'], d['rusia_china']]
     # opcionales
     for nombre in ['sanciones', 'onu_alineamiento', 'cofer']:
         f = os.path.join(DIR, nombre + '.json')
         if os.path.exists(f):
             with open(f, encoding='utf-8') as fh: resumen[nombre] = json.load(fh)
+            resumen[nombre].pop('paises', None)   # las sanciones por país ya están en paises[iso]['sanciones']
     os.makedirs(dir_res, exist_ok=True)
     pd.DataFrame(serie_dren).to_csv(os.path.join(dir_res, 'imperialismo_drenaje.csv'), index=False)
     pd.DataFrame(rival).to_csv(os.path.join(dir_res, 'imperialismo_rivalidad_eeuu_china.csv'), index=False)

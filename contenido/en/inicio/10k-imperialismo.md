@@ -37,5 +37,7 @@ Sources: SIPRI Yearbook 2026, ch. 8; IISS, *The Military Balance*; Wikipedia, "L
 
 **Territories and programmes.** Own selection, with the source of each figure. Not exhaustive.
 
-**Pending.** Sanctions, alignments in the UN General Assembly and world reserves by currency, once the sources are available.
+**Sanctions and reserves.** Sanctions: designations of people, firms and bodies on eleven lists of states and of the UN (OpenSanctions; the same person or firm counts once per list; national terrorism lists excluded). Reserves: share of each currency in allocated official foreign-exchange reserves (IMF, COFER). Both in the globe layer.
+
+**Pending.** Alignments in the UN General Assembly (Voeten et al.): the files are on Harvard Dataverse but are served from a domain not yet enabled.
 :::

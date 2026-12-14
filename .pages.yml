@@ -814,6 +814,9 @@ content:
           - name: color_bloques
             label: "color bloques"
             type: string
+          - name: color_sanciones
+            label: "color sanciones"
+            type: string
           - name: color_reaccion_pos
             label: "color reaccion pos"
             type: text
@@ -1891,6 +1894,39 @@ content:
             type: string
           - name: bloque_brics_ocs
             label: "bloque brics ocs"
+            type: string
+          - name: fila_sanciones
+            label: "fila sanciones"
+            type: string
+          - name: onu
+            label: "onu"
+            type: string
+          - name: rusia_china
+            label: "rusia china"
+            type: string
+          - name: h_cofer
+            label: "h cofer"
+            type: string
+          - name: otras_monedas
+            label: "otras monedas"
+            type: string
+          - name: cofer_nota
+            label: "cofer nota"
+            type: string
+          - name: h_sanciones
+            label: "h sanciones"
+            type: string
+          - name: sanciones_txt
+            label: "sanciones txt"
+            type: string
+          - name: emisor
+            label: "emisor"
+            type: string
+          - name: designaciones
+            label: "designaciones"
+            type: string
+          - name: sanciones_nota
+            label: "sanciones nota"
             type: string
           - name: fila_bases_fuera
             label: "fila bases fuera"

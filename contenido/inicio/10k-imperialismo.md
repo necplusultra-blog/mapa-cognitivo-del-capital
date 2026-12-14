@@ -37,5 +37,7 @@ Fuentes: SIPRI Yearbook 2026, cap. 8; IISS, *The Military Balance*; Wikipedia, �
 
 **Territorios y programas.** Selección propia, con la fuente de cada dato. No es exhaustiva.
 
-**Pendiente.** Sanciones, alineamientos en la Asamblea General de la ONU y reservas mundiales por moneda, cuando estén disponibles las fuentes.
+**Sanciones y reservas.** Sanciones: designaciones de personas, empresas y organismos en once listas de Estados y de la ONU (OpenSanctions; una misma persona o empresa cuenta una vez por lista; sin listas nacionales de terrorismo). Reservas: parte de cada moneda en las reservas oficiales de divisas asignadas (FMI, COFER). Ambas en la capa del globo.
+
+**Pendiente.** Alineamientos en la Asamblea General de la ONU (Voeten et al.): los archivos están en Harvard Dataverse, pero se sirven desde un dominio todavía no habilitado.
 :::
