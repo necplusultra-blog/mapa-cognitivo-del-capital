@@ -13,6 +13,7 @@ Atajos disponibles en los textos:
   [[explorador]]             el explorador de especificaciones (explorador.js)
   [[glosario simbolos]]      la tabla de símbolos del glosario (glosario.js, con los datos de site/data/mapa.json)
   [[glosario series]]        el glosario de las series publicadas, por sección, con buscador (glosario.js)
+  [[glosario globo]]         los colores y flujos de la pestaña Globo, por capa (glosario.js)
   [[glosario decisiones]]    las decisiones (bifurcaciones) de los cálculos de EE.UU. y mundiales, con sus opciones
   [[cifra id | etiqueta | nota]] una cifra destacada; varias seguidas forman una fila
   :::como Título             abre un desplegable de explicación (se cierra con una línea ::: )
@@ -69,7 +70,7 @@ def _bloques(texto):
         m = re.match(r'^\[\[grafico ([\w-]+)( corto)?\]\]$', t)
         if m:
             out.append(f'<figure class="placa"><div class="chart{" short" if m.group(2) else ""}" id="{m.group(1)}"></div></figure>'); continue
-        m = re.match(r'^\[\[glosario (simbolos|símbolos|series|decisiones)\]\]$', t)
+        m = re.match(r'^\[\[glosario (simbolos|símbolos|series|decisiones|globo)\]\]$', t)
         if m:
             cual = m.group(1).replace('í', 'i')
             out.append(f'<div class="glosario" id="glosario-{cual}" data-glosario="{cual}"></div>'); continue

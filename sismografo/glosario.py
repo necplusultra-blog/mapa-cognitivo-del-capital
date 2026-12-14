@@ -446,3 +446,34 @@ def entrada(codigo):
                 f'Horas de trabajo netas recibidas (+) o entregadas (−) por {es} en el comercio (miles de millones).',
                 f'Net labour hours received (+) or delivered (−) by {en} in trade (billions).')
     return None
+
+
+# ---- Pestaña Globo: colores de los países y flujos, agrupados por capa (13 dic. 2026). Los rótulos salen de
+# contenido/globo.yml y contenido/en/globo.yml (grupo «mandos»), para que el glosario y el globo no puedan diferir.
+GLOBO_GRUPOS = [
+    ('Explotación y masa de plustrabajo', 'Exploitation and mass of surplus labour', ['e', 'densidad', 'minutos'], []),
+    ('Transferencias de valor y mina planetaria', 'Value transfers and the planetary mine', ['icio', 'renta'], ['icio', 'mineria', 'ia']),
+    ('Guerra, armas y rama criminal', 'War, arms and the criminal branch', ['gasto'], ['armas', 'cocaina', 'oro']),
+    ('Antagonismo de clase', 'Class antagonism', ['huelgas', 'protestas', 'revueltas'], []),
+    ('Granero planetario y hambre', 'Planetary granary and hunger', ['kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion'], ['granero']),
+    ('Indigencia y vivienda', 'Destitution and housing', ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'], []),
+    ('Billonarios y concentración de la riqueza', 'Billionaires and the concentration of wealth', ['riq1', 'riq50', 'ing10'], []),
+    ('Salud mental y suicidio', 'Mental health and suicide', ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'], []),
+    ('Explotación de las mujeres', 'Exploitation of women', ['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'], []),
+    ('Imperialismo y contienda geopolítica', 'Imperialism and geopolitical rivalry', ['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'sanciones'], ['bases']),
+    ('Nuevas formas de reacción', 'New forms of reaction', ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'], ['redes', 'muros']),
+]
+
+
+def globo():
+    """[{n, n_en, s: [[código, tipo, rótulo ES, rótulo EN]]}] para el glosario (pestaña Globo)."""
+    import os, yaml
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    es = yaml.safe_load(open(os.path.join(raiz, 'contenido', 'globo.yml'), encoding='utf-8'))['mandos']
+    en = yaml.safe_load(open(os.path.join(raiz, 'contenido', 'en', 'globo.yml'), encoding='utf-8'))['mandos']
+    out = []
+    for n, n_en, colores, flujos in GLOBO_GRUPOS:
+        filas = [['color_' + c, 'color', es.get('color_' + c, c), en.get('color_' + c, c)] for c in colores]
+        filas += [['flujos_' + f, 'flujo', es.get('flujos_' + f, f), en.get('flujos_' + f, f)] for f in flujos]
+        out.append(dict(n=n, n_en=n_en, s=filas))
+    return out

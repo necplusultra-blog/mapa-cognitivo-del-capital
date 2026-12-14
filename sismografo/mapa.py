@@ -199,11 +199,17 @@ def construir(destino=None):
                       # glosario de cada serie: [nombre, expresión, qué mide] (ES) y lo mismo en inglés
                       'g': [_glosa(c, False) for c in s], 'g_en': [_glosa(c, True) for c in s]} for e, a, n, s in familias if s],
         'simbolos': [[x[0], x[1], x[2], glosario.expresion_en(x[0])] for x in glosario.SIMBOLOS],
+        'globo': glosario.globo(),   # colores y flujos de la pestaña Globo (glosario)
     }
     with open(destino, 'w', encoding='utf-8') as f:
         json.dump(salida, f, ensure_ascii=False, separators=(',', ':'))
     _series_y_tabla(eeuu, os.path.dirname(destino))
     _tabla_glosario(salida['familias'])
+    import csv as _csv
+    with open(os.path.join(RAIZ, 'resultados', 'glosario_globo.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = _csv.writer(f); w.writerow(['capa', 'codigo', 'tipo', 'nombre', 'nombre_en'])
+        for g in salida['globo']:
+            for r in g['s']: w.writerow([g['n']] + r)
     return salida
 
 

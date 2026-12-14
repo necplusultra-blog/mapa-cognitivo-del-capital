@@ -44,6 +44,15 @@
     });
     return h + '<p class="nota"><a href="' + PRE + 'descargas/glosario_series.csv" download>' + L('Glosario de las series (CSV)', 'Glossary of the series (CSV)') + '</a></p>';
   }
+  function globo(D) {
+    var G = D.globo || [];
+    return G.map(function (g) {
+      return '<div class="glosario-familia"><h3>' + esc(EN ? g.n_en : g.n) + '</h3><div class="tablewrap"><table class="tabla-glosario"><thead><tr><th>'
+        + L('Color o flujo', 'Colour or flow') + '</th><th>' + L('Qué muestra y fuente', 'What it shows and source') + '</th><th>' + L('Código', 'Code') + '</th></tr></thead><tbody>'
+        + g.s.map(function (r) { return '<tr data-buscar="' + esc((r[2] + ' ' + r[3] + ' ' + r[0]).toLowerCase()) + '"><td>' + L(r[1] === 'color' ? 'color de los países' : 'flujo (arcos)', r[1] === 'color' ? 'country colour' : 'flow (arcs)')
+          + '</td><td>' + esc(EN ? r[3] : r[2]) + '</td><td><code>' + esc(r[0]) + '</code></td></tr>'; }).join('') + '</tbody></table></div></div>';
+    }).join('') + '<p class="nota"><a href="' + PRE + 'descargas/glosario_globo.csv" download>' + L('Colores y flujos del globo (CSV)', 'Globe colours and flows (CSV)') + '</a></p>';
+  }
   function decisiones(D) {
     var bloque = function (titulo, dims) {
       return '<h3>' + titulo + '</h3><div class="tablewrap"><table class="tabla-glosario"><thead><tr><th>' + L('Decisión', 'Decision') + '</th><th>' + L('Opciones', 'Options')
@@ -67,7 +76,7 @@
   fetch(PRE + 'data/mapa.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (D) {
     cajas.forEach(function (c) {
       var t = c.dataset.glosario;
-      c.innerHTML = t === 'series' ? series(D) : t === 'decisiones' ? decisiones(D) : simbolos(D);
+      c.innerHTML = t === 'series' ? series(D) : t === 'decisiones' ? decisiones(D) : t === 'globo' ? globo(D) : simbolos(D);
     });
     var inp = document.getElementById('glosario-filtro');
     if (inp) inp.addEventListener('input', function () { filtrar(inp.value); });
