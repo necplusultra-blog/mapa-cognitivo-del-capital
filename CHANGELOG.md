@@ -1,6 +1,8 @@
 # Cambios
 
-## Sin publicar
+## v1.3.0 (13 de diciembre de 2026)
+
+Antagonismo de clase, granero planetario y hambre, indigencia y vivienda, billonarios y monopolios, salud mental, explotación de las mujeres, imperialismo, nuevas formas de reacción y China.
 
 - **Antagonismo de clase** (10 de diciembre de 2026): registro de los episodios fuertes de revuelta de 2018 a octubre de 2026 (Carnegie Global Protest Tracker y complementos verificados uno por uno: huelgas generales, epicentros, muertos por la represión), huelgas de la OIT (IRdata) y anotación de China (China Dissent Monitor); cruce con la tasa de plusvalor, las transferencias de valor, la renta de los recursos y la tasa de ganancia de la PWT (`sismografo/antagonismo.py`):
   - capa «Antagonismo de clase» en el globo, con colores por días de huelga y por episodios de clase, y paso 12 del recorrido;
