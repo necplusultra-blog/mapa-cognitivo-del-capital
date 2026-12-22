@@ -17,6 +17,12 @@ Criterios (decisiones de Pablo):
 Unidades: las sumas de dinero se convierten en horas con la expresión monetaria de una hora de trabajo social, μ = PIB en
 dólares corrientes / horas trabajadas (Banco Mundial y PWT): μ̄ mundial (promedio ponderado por las horas productivas,
 como en la ponderación del mercado mundial) o μ del país, para comparar con su masa nacional.
+
+Valor nuevo (decisión de Pablo del 22 dic. 2026): se expresa con μ̄ mundial, porque el valor es una categoría de la totalidad
+social y estas mercancías se producen para el mercado mundial. El cálculo con la μ de los países productores queda como
+contraste, en las columnas terminadas en `_nac`. El capital constante sigue estimándose sobre el valor nuevo a precios de
+los países productores (la composición de WIOD se mide en sus precios), y la tasa de plusvalor documentada, con su μ: el
+salario se gasta allí.
 """
 import functools
 import os
@@ -92,6 +98,15 @@ def capital_constante(sector, paises, valor_nuevo):
     return ic / (1 - ic) * valor_nuevo, ic, usados
 
 
+def _nac(renta, cedido, mub, masa):
+    """Contraste con la productividad de los países productores: renta y valor cedido, en dólares y en horas de μ̄."""
+    r = {}
+    for n, x in (('renta', renta), ('valor_cedido', cedido)):
+        h = x * 1e9 / mub / 1e6
+        r.update({f'{n}_nac_mmusd': x, f'{n}_nac_mill_h': h, f'{n}_nac_pct_masa': h / masa * 100})
+    return r
+
+
 def _mu(dir_datos):
     """μ por país y año: PIB en dólares corrientes / horas trabajadas (como en transformacion.ponderacion_mundial)."""
     from sismografo.intercambio import CACHE
@@ -147,18 +162,20 @@ def escenarios(P, A, dir_datos):
         H = sum(h_prod.values()); S = sum(plus.values())
         m = {n: t[k] for n, t in MENUDEO.items()}
         menudeo = (m['eeuu_cocaina'] + m['eeuu_metanfetamina'] + m['ue_cocaina'] + m['ue_sinteticos']) * m['resto_mundo']  # miles de millones USD
-        # valor producido por el trabajo productivo, en dólares, con la μ de cada país productor
-        valor_prod = sum(h_prod[p] * 1e6 * float(mu.loc[ANIO].get(p, mub)) for p in h_prod) / 1e9
+        # valor producido por el trabajo productivo, en dólares: con μ̄ mundial (central) y con la μ de cada país (contraste)
+        valor_prod = H * 1e6 * mub / 1e9
+        valor_nac = sum(h_prod[p] * 1e6 * float(mu.loc[ANIO].get(p, mub)) for p in h_prod) / 1e9
         # capital constante: cultivo y transformación andinos con la composición de la agricultura; laboratorios
         # mexicanos con la de la química
         cc = sum(capital_constante('C20' if p == 'MEX' else 'A01', (p,), h_prod[p] * 1e6 * float(mu.loc[ANIO].get(p, mub)) / 1e9)[0]
                  for p in h_prod)
-        renta = max(menudeo - cc - valor_prod, 0.0)
+        renta = max(menudeo - cc - valor_prod, 0.0); renta_nac = max(menudeo - cc - valor_nac, 0.0)
         renta_h = renta * 1e9 / mub / 1e6                                             # millones de horas del mercado mundial
         f = dict(escenario=esc, anio=ANIO, horas_productivas_mill=H, plustrabajo_mill_h=S, e_media=S / (H - S) if H > S else np.nan,
                  pct_masa_mundial=S / masa * 100, menudeo_mmusd=menudeo, valor_producido_mmusd=valor_prod, capital_constante_mmusd=cc,
                  renta_mmusd=renta, mu_mundial=mub, renta_mill_h=renta_h, renta_pct_masa=renta_h / masa * 100,
                  productivo_mill_h=S + renta_h, productivo_pct_masa=(S + renta_h) / masa * 100,
+                 valor_producido_nac_mmusd=valor_nac, **_nac(renta_nac, max(cc + valor_nac - menudeo, 0.0), mub, masa),
                  masa_mundial_mill_h=masa)
         for p in ('COL', 'PER', 'BOL', 'MEX'):
             f[f'plustrabajo_{p}'] = plus[p]; f[f'horas_{p}'] = h_prod[p]
@@ -251,9 +268,10 @@ def _mineria(P, A, dir_datos, y, T, NAC, paises_mu, paises_e):
         e = max(e0, e_doc) if k == 0 else max(e0, v['e_alto'], e_doc)
         S = Hw * e / (1 + e)
         S_asal = H * v['parte_asalariada'] * e / (1 + e)                           # variante: sólo asalariados en sentido estricto
-        valor_prod = H * 1e6 * mu_reg / 1e9                                       # valor producido por todo el trabajo, miles de millones USD
-        cc, ic, _ = capital_constante('B', tuple(paises_mu), valor_prod)          # capital constante (mercurio, combustible, máquinas)
-        renta = max(v['valor_regional'] - cc - valor_prod, 0.0)
+        valor_prod = H * 1e6 * mub / 1e9                                          # valor producido por todo el trabajo, miles de millones USD (μ̄)
+        valor_nac = H * 1e6 * mu_reg / 1e9                                        # contraste: con la μ de los países productores
+        cc, ic, _ = capital_constante('B', tuple(paises_mu), valor_nac)          # capital constante (mercurio, combustible, máquinas)
+        renta = max(v['valor_regional'] - cc - valor_prod, 0.0); renta_nac = max(v['valor_regional'] - cc - valor_nac, 0.0)
         renta_h = renta * 1e9 / mub / 1e6
         f = dict(escenario=esc, anio=y, valor_mmusd=v['valor_regional'], horas_mill=H, horas_asalariadas_mill=Hw, e=e,
                  plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, plustrabajo_asalariados_mill_h=S_asal,
@@ -261,6 +279,7 @@ def _mineria(P, A, dir_datos, y, T, NAC, paises_mu, paises_e):
                  valor_producido_mmusd=valor_prod, capital_constante_mmusd=cc, parte_consumo_intermedio=ic,
                  e_documentada=e_doc if np.isfinite(e_doc) else np.nan,
                  renta_mmusd=renta, renta_mill_h=renta_h, renta_pct_masa=renta_h / masa * 100,
+                 valor_producido_nac_mmusd=valor_nac, **_nac(renta_nac, max(cc + valor_nac - v['valor_regional'], 0.0), mub, masa),
                  productivo_pct_masa=(S + renta_h) / masa * 100, masa_mundial_mill_h=masa)
         for p, (yy, lo, hi, _) in NAC.items():
             val = (lo, hi)[k]; mp = mu.loc[yy].get(p, np.nan)

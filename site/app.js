@@ -487,7 +487,7 @@ function drawHM(H, Pz, meta) {
     const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
     set('nc-h-' + k, f0(r.horas_productivas_mill)); set('nc-s-' + k, f0(r.plustrabajo_mill_h)); set('nc-e-' + k, f2(r.e_media));
     set('nc-sp-' + k, f3(r.pct_masa_mundial) + PCT); set('nc-men-' + k, f0(r.menudeo_mmusd)); set('nc-vp-' + k, f1(r.valor_producido_mmusd)); set('nc-cc-' + k, f1(r.capital_constante_mmusd || 0));
-    set('nc-r-' + k, f0(r.renta_mmusd)); set('nc-rh-' + k, f0(r.renta_mill_h)); set('nc-rp-' + k, f2(r.renta_pct_masa) + PCT);
+    set('nc-r-' + k, f0(r.renta_mmusd)); set('nc-rn-' + k, f0(r.renta_nac_mmusd)); set('nc-rh-' + k, f0(r.renta_mill_h)); set('nc-rp-' + k, f2(r.renta_pct_masa) + PCT);
     set('nc-pp-' + k, f2(r.productivo_pct_masa) + PCT);
     set('nc-col-' + k, f0(r.captado_COL_pct_masa) + PCT); set('nc-colp-' + k, f1(r.produccion_COL_pct_masa) + PCT);
     set('nc-mex-' + k, f1(r.captado_MEX_pct_masa) + PCT); set('nc-mexp-' + k, f1(r.produccion_MEX_pct_masa) + PCT);
@@ -500,8 +500,9 @@ function drawHM(H, Pz, meta) {
     set('or-v-' + k, f1(r.valor_mmusd)); set('or-h-' + k, f0(r.horas_mill)); set('or-hw-' + k, f0(r.horas_asalariadas_mill));
     set('or-e-' + k, f2(r.e)); set('or-s-' + k, f0(r.plustrabajo_mill_h)); set('or-sp-' + k, f3(r.pct_masa_mundial) + PCT);
     set('or-vp-' + k, f1(r.valor_producido_mmusd)); set('or-cc-' + k, f1(r.capital_constante_mmusd || 0));
-    set('or-ced-' + k, f1(Math.max((r.capital_constante_mmusd || 0) + r.valor_producido_mmusd - r.valor_mmusd, 0))); set('or-r-' + k, f1(r.renta_mmusd)); set('or-rp-' + k, f3(r.renta_pct_masa) + PCT);
-    set('or-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('or-spa-' + k, f3(r.pct_masa_asalariados) + PCT); set('or-per-' + k, f0(r.oro_PER_pct_masa) + PCT); set('or-col-' + k, f1(r.oro_COL_pct_masa) + PCT);
+    { const ce = Math.max((r.capital_constante_mmusd || 0) + r.valor_producido_mmusd - r.valor_mmusd, 0);
+      set('or-ced-' + k, f1(ce)); set('or-cedp-' + k, f3(ce * 1e9 / r.mu_mundial / 1e6 / r.masa_mundial_mill_h * 100) + PCT); set('or-cedn-' + k, f1(r.valor_cedido_nac_mmusd)); }
+    set('or-spa-' + k, f3(r.pct_masa_asalariados) + PCT); set('or-per-' + k, f0(r.oro_PER_pct_masa) + PCT); set('or-col-' + k, f1(r.oro_COL_pct_masa) + PCT);
     if (k === 'b') { set('or-anio', String(r.anio)); set('or-mu', f1(r.mu_regional)); }
   });
   // minería ilegal de oro en África (inicio §10d)
@@ -510,8 +511,10 @@ function drawHM(H, Pz, meta) {
     const set = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
     set('oa-v-' + k, f1(r.valor_mmusd)); set('oa-h-' + k, f0(r.horas_mill)); set('oa-hw-' + k, f0(r.horas_asalariadas_mill));
     set('oa-e-' + k, f2(r.e)); set('oa-s-' + k, f0(r.plustrabajo_mill_h)); set('oa-sp-' + k, f3(r.pct_masa_mundial) + PCT);
-    set('oa-vp-' + k, f1(r.valor_producido_mmusd)); set('oa-cc-' + k, f1(r.capital_constante_mmusd || 0)); set('oa-r-' + k, f1(r.renta_mmusd)); set('oa-rp-' + k, f3(r.renta_pct_masa) + PCT);
-    set('oa-pp-' + k, f3(r.productivo_pct_masa) + PCT); set('oa-spa-' + k, f3(r.pct_masa_asalariados) + PCT); set('oa-gha-' + k, f1(r.oro_GHA_pct_pib) + PCT);
+    set('oa-vp-' + k, f1(r.valor_producido_mmusd)); set('oa-cc-' + k, f1(r.capital_constante_mmusd || 0)); 
+    { const ce = Math.max((r.capital_constante_mmusd || 0) + r.valor_producido_mmusd - r.valor_mmusd, 0), sc = (c, v) => document.querySelectorAll('.' + c).forEach((e) => { e.textContent = v; });
+      sc('oa-ced-' + k, f1(ce)); sc('oa-cedp-' + k, f3(ce * 1e9 / r.mu_mundial / 1e6 / r.masa_mundial_mill_h * 100) + PCT); sc('oa-rn-' + k, f1(r.renta_nac_mmusd)); }
+    set('oa-spa-' + k, f3(r.pct_masa_asalariados) + PCT); set('oa-gha-' + k, f1(r.oro_GHA_pct_pib) + PCT);
     if (k === 'b') { set('oa-anio', String(r.anio)); set('oa-mu', f2(r.mu_regional)); }
   });
   // la rama criminal completa (inicio §10d): tabla por línea y agregados
@@ -560,7 +563,9 @@ function drawHM(H, Pz, meta) {
           sc('cs-p0' + k, f2c(p(y0, esc)) + PCT); sc('cs-p1' + k, f2c(p(y1, esc)) + PCT);
           sc('cs-g' + k, f1c((t(y1, esc) / t(y0, esc) - 1) * 100) + PCT); });
         const m0 = (SS.find((x) => x.anio === y0) || {}).masa_mundial_mill_h, m1 = (SS.find((x) => x.anio === y1) || {}).masa_mundial_mill_h;
-        const ro = (y) => (SS.find((x) => x.anio === y && x.escenario === 'bajo') || {}).renta_oro_mmusd;
+        const ro = (y) => (SS.find((x) => x.anio === y && x.escenario === 'bajo') || {}).renta_oro_nac_mmusd;
+        const co = (y) => (SS.find((x) => x.anio === y && x.escenario === 'bajo') || {}).valor_cedido_oro_mmusd;
+        sc('cs-co0', f1c(co(y0))); sc('cs-co1', f1c(co(y1)));
         sc('cs-ro0', f1c(ro(y0))); sc('cs-ro1', f1c(ro(y1)));
         const rd = (y, esc, c) => (SS.find((x) => x.anio === y && x.escenario === esc) || {})[c];
         if (rd(y0, 'bajo', 'renta_drogas_mmusd') != null) {
@@ -581,12 +586,15 @@ function drawHM(H, Pz, meta) {
         setc('cr-' + c + '-p' + k, f2c(r.productivo_pct_masa) + PCT); setc('cr-' + c + '-h' + k, f0(r.plustrabajo_mill_h / 1000)); });
     });
     ['sexual', 'forzado_privado'].forEach((lin) => { const r = fila(lin, 'bajo'); setc('cr-' + lin + '-ap', f2c(r.apropiado_pct_masa) + PCT); });
-    // renta por tipo, valor cedido y sensibilidad con las economías de medición agregada (5 dic. 2026, tarde)
+    // renta por tipo y valor cedido: con μ̄ mundial (central) y con la productividad de los países productores (contraste)
+    // y sensibilidad con las economías de medición agregada (5 dic. 2026, tarde)
     ['bajo', 'alto'].forEach((esc) => { const r = fila('total_criminal', esc), k = esc === 'bajo' ? 'b' : 'a';
-      if (r.renta_prohibicion_pct_masa != null) { setc('cr-rp-' + k, f2c(r.renta_prohibicion_pct_masa) + PCT); setc('cr-rt-' + k, f2c(r.renta_tierra_pct_masa) + PCT); }
+      const du = (l) => d3.sum(CR.filter((x) => x.escenario === esc && x.grupo !== 'total' && x.tipo_renta === l), (x) => x.renta_mmusd || 0);
+      setc('cr-cp-' + k, f1(du('prohibicion'))); setc('cr-ct-' + k, f1(du('tierra')));
+      setc('cr-cpn-' + k, f1(r.renta_prohibicion_nac_mmusd)); setc('cr-ctn-' + k, f1(r.renta_tierra_nac_mmusd)); setc('cr-cedn-' + k, f1(r.valor_cedido_nac_mmusd));
       if (r.valor_cedido_mmusd != null) { setc('cr-ced-' + k, f1(r.valor_cedido_mmusd)); setc('cr-cedp-' + k, f3(r.valor_cedido_pct_masa) + PCT); }
       if (r.pct_masa_b != null) setc('cr-sb-' + k, f2c(r.pct_masa_b) + PCT);
-      const m = fila('madera', esc); if (m.valor_mmusd != null) { setc('cr-mad-v-' + k, f1(m.valor_mmusd)); setc('cr-mad-r-' + k, f1(m.renta_mmusd)); }
+      const m = fila('madera', esc); if (m.valor_mmusd != null) { setc('cr-mad-v-' + k, f1(m.valor_mmusd)); setc('cr-mad-r-' + k, f1(m.renta_nac_mmusd)); setc('cr-mad-c-' + k, f1(m.valor_cedido_mmusd)); }
       const d = fila('diamantes', esc); if (d.e != null) setc('cr-dia-e-' + k, f2(d.e)); if (d.e_documentada != null) setc('cr-dia-ed-' + k, f2(d.e_documentada)); });
     { const m = fila('madera', 'bajo'), pz = fila('pesca', 'bajo');
       if (m.precio_m3 != null) setc('cr-mad-p', f0(m.precio_m3));
@@ -632,6 +640,7 @@ function drawCrim(CR) {
     [EN ? 'Forced labour in legal branches' : 'Trabajo forzado en ramas legales', (e) => (fila('total_forzado_legal', e).plustrabajo_mill_h || 0) / 1000, 0],
     [EN ? 'Total surplus labour produced' : 'Total de plustrabajo producido', (e) => (fila('total_todo', e).plustrabajo_mill_h || 0) / 1000, 1],
     [EN ? 'Rent appropriated (not new mass)' : 'Renta apropiada (no es masa nueva)', (e) => (fila('total_criminal', e).renta_mill_h || 0) / 1000, 2],
+    [EN ? 'Value ceded (not new mass)' : 'Valor cedido (no es masa nueva)', (e) => (fila('total_criminal', e).valor_cedido_mill_h || 0) / 1000, 2],
     [(EN ? 'Reference: growth of the net mass, 2018–' : 'Referencia: crecimiento de la masa neta, 2018–') + (CR[0].anio_fin || ''), () => (CR[0].crec_neto_mill_h || 0) / 1000, 3]];
   const rows = [];
   cats.forEach(([lab, f, tipo]) => { if (tipo === 3) rows.push({ lab, esc: '', v: f(), tipo });

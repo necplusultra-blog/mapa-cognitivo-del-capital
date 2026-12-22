@@ -17,7 +17,8 @@ Para cada línea, escenarios bajo y alto:
   plustrabajo producido = horas sometidas × e/(1 + e), con e bajo = mediana de los países productores medidos por
   ramas en la central (o la e mundial si no hay ninguno) y e alto = al menos 4 (salario reducido a la subsistencia);
   si hay un ingreso diario documentado, e = jornada × μ regional / ingreso − 1 cuando es mayor (superexplotación);
-  valor nuevo = horas × μ mediana de los países productores; capital constante = ic/(1 − ic) × valor nuevo (WIOD);
+  valor nuevo = horas × μ̄ mundial (decisión de Pablo del 22 dic. 2026; con la μ mediana de los países productores, como
+  contraste, en las columnas `_nac`); capital constante = ic/(1 − ic) × valor nuevo a precios de esos países (WIOD);
   renta = valor de venta − capital constante − valor nuevo (si es positiva), convertida en horas del mercado mundial
   con μ̄; si es negativa, valor cedido. El trabajo forzado en ramas legales no tiene precio de
   venta propio: se muestra, como referencia, la ganancia ilegal que estima la OIT, convertida con μ̄.
@@ -31,7 +32,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from sismografo.narco import _mu, CENTRAL, RAIZ, capital_constante
+from sismografo.narco import _mu, _nac, CENTRAL, RAIZ, capital_constante
 
 ANIO = 2024
 E_ALTO = 4.0
@@ -173,7 +174,8 @@ def _cedido(r, mub, masa):
     V, vp = getattr(r, 'valor_mmusd', np.nan), getattr(r, 'valor_producido_mmusd', np.nan)
     cc = getattr(r, 'capital_constante_mmusd', 0.0); cc = cc if cc == cc else 0.0
     Ce = max(cc + vp - V, 0.0) if V == V and vp == vp else 0.0
-    return dict(valor_cedido_mmusd=Ce, valor_cedido_mill_h=Ce * 1e9 / mub / 1e6, valor_cedido_pct_masa=Ce * 1e9 / mub / 1e6 / masa * 100)
+    nac = {k: getattr(r, k) for k in getattr(r, '_fields', ()) if '_nac_' in k}
+    return dict(**nac, valor_cedido_mmusd=Ce, valor_cedido_mill_h=Ce * 1e9 / mub / 1e6, valor_cedido_pct_masa=Ce * 1e9 / mub / 1e6 / masa * 100)
 
 
 def escenarios(P, A, dir_datos, previos=None):
@@ -223,13 +225,15 @@ def escenarios(P, A, dir_datos, previos=None):
                 if L.get('parte_ilegal') and pm:
                     V = L['parte_ilegal'][k] * pm[1] * pm[0] / 1e9
                     f.update(precio_m3=pm[0], volumen_mundial_m3=pm[1], parte_ilegal=L['parte_ilegal'][k])
-                vp = H * 1e6 * mu_l / 1e9                      # valor nuevo producido por todo el trabajo
-                cc, ic, paises_ic = capital_constante(L['sector_wiod'], tuple(L['paises']), vp) if L.get('sector_wiod') else (0.0, 0.0, ())
+                vp = H * 1e6 * mub / 1e9                       # valor nuevo producido por todo el trabajo (μ̄ mundial)
+                vpn = H * 1e6 * mu_l / 1e9                     # contraste: con la μ mediana de los países productores
+                cc, ic, paises_ic = capital_constante(L['sector_wiod'], tuple(L['paises']), vpn) if L.get('sector_wiod') else (0.0, 0.0, ())
                 dif = V - cc - vp
-                R = max(dif, 0.0); Rh = R * 1e9 / mub / 1e6
+                R = max(dif, 0.0); Rh = R * 1e9 / mub / 1e6; difn = V - cc - vpn
                 # Valor cedido (decisión de Pablo del 5 dic. 2026): si el valor de las horas trabajadas supera lo que se
                 # obtiene por la mercancía, la diferencia es valor transferido fuera de los productores
                 Ce = max(-dif, 0.0); Ceh = Ce * 1e9 / mub / 1e6
+                f.update(_nac(max(difn, 0.0), max(-difn, 0.0), mub, masa), valor_producido_nac_mmusd=vpn)
                 f.update(valor_mmusd=V, capital_constante_mmusd=cc, parte_consumo_intermedio=ic,
                          paises_consumo_intermedio=' '.join(paises_ic), valor_producido_mmusd=vp,
                          renta_mmusd=R, renta_mill_h=Rh, renta_pct_masa=Rh / masa * 100,
@@ -275,7 +279,14 @@ def escenarios(P, A, dir_datos, previos=None):
             SB = float(Y.plustrabajo_b_mill_h.fillna(Y.plustrabajo_mill_h).sum())
             Ceh = float(Y.valor_cedido_mill_h.fillna(0).sum()) if 'valor_cedido_mill_h' in Y else 0.0
             por_tipo = {f'renta_{t}_mill_h': float(Y[Y.tipo_renta == t].renta_mill_h.fillna(0).sum()) for t in ('prohibicion', 'tierra')}
-            tot.append(dict(linea=clave, grupo='total', nombre=nombre, nombre_en=nombre_en, escenario=esc, anio_datos=ANIO,
+            nac = {}
+            for q in ('renta', 'valor_cedido'):
+                h = float(Y[f'{q}_nac_mill_h'].fillna(0).sum()); nac[f'{q}_nac_mill_h'] = h; nac[f'{q}_nac_pct_masa'] = h / masa * 100
+                nac[f'{q}_nac_mmusd'] = float(Y[f'{q}_nac_mmusd'].fillna(0).sum())
+            for t in ('prohibicion', 'tierra'):
+                nac[f'renta_{t}_nac_mmusd'] = float(Y[Y.tipo_renta == t].renta_nac_mmusd.fillna(0).sum())
+                nac[f'renta_{t}_nac_pct_masa'] = float(Y[Y.tipo_renta == t].renta_nac_mill_h.fillna(0).sum()) / masa * 100
+            tot.append(dict(**nac, linea=clave, grupo='total', nombre=nombre, nombre_en=nombre_en, escenario=esc, anio_datos=ANIO,
                             plustrabajo_mill_h=S, pct_masa_mundial=S / masa * 100, renta_mill_h=Rh,
                             renta_mmusd=float(Y.renta_mmusd.fillna(0).sum()), renta_pct_masa=Rh / masa * 100,
                             productivo_pct_masa=(S + Rh) / masa * 100,
@@ -422,15 +433,17 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
             # (los opiáceos, no: tras la prohibición de los talibanes en 2023 el precio del opio subió en lugar de caer el valor)
             idx = {'narco': i_coca, 'cannabis': i_can, 'meta_asia': i_met}
             R_dro = sum(float(R24.get(l, 0) or 0) * idx.get(l, 1.0) for l in ('narco', 'opiaceos', 'cannabis', 'meta_asia', 'captagon', 'extasis', 'nuevas')) * IPC[y] / IPC[ANIO]
-            S_oro, R_oro_usd, R_oro_h = {}, 0.0, 0.0
-            mb = mub(y)
+            S_oro, R_oro_usd, R_oro_h, R_oro_nac, C_oro = {}, 0.0, 0.0, 0.0, 0.0
+            mb = mub(y); mb24 = mub(ANIO)
             for clave, (r, paises, idx, s24, mr24) in oro.items():
                 i = idx(y); S_oro[clave] = s24 * i
                 if r is not None and mb and mr24:
                     V = float(r.valor_mmusd) * i * PRECIO_ORO[y] / PRECIO_ORO[ANIO]
                     mr = mureg(y, paises) or mr24
-                    VP = float(r.valor_producido_mmusd) * i * mr / mr24
+                    VP = float(r.valor_producido_mmusd) * i * mb / mb24                              # μ̄ mundial de cada año
+                    VPn = float(r.valor_producido_nac_mmusd) * i * mr / mr24                         # contraste nacional
                     CC = float(getattr(r, 'capital_constante_mmusd', 0.0) or 0.0) * i * mr / mr24   # proporcional al valor nuevo
+                    R_oro_nac += max(V - CC - VPn, 0.0); C_oro += max(CC + VP - V, 0.0)
                     R = max(V - CC - VP, 0.0); R_oro_usd += R; R_oro_h += R * 1e9 / mb / 1e6
             R_dro_h = R_dro * 1e9 / mb / 1e6 if mb else np.nan
             mineria = fijo_mineria + sum(S_oro.values())
@@ -441,6 +454,7 @@ def serie(E, A, P=None, dir_datos=None, previos=None):
                               renta_drogas_mmusd=R_dro, renta_drogas_mill_h=R_dro_h, renta_drogas_pct_masa=R_dro_h / masa * 100,
                               renta_mill_h=R_dro_h + R_oro_h, usuarios_cannabis_mill=USUARIOS_CANNABIS[y], incautaciones_meta_t=INCAUT_META[y],
                               mineria_mill_h=mineria, extraccion_mill_h=fijo_extraccion, oro_latam_mill_h=S_oro.get('oro', 0.0), oro_africa_mill_h=S_oro.get('oro_africa', 0.0),
+                              renta_oro_nac_mmusd=R_oro_nac, valor_cedido_oro_mmusd=C_oro, valor_cedido_oro_mill_h=C_oro * 1e9 / mb / 1e6 if mb else np.nan, valor_cedido_oro_pct_masa=C_oro * 1e9 / mb / 1e6 / masa * 100 if mb else np.nan,
                               renta_oro_mmusd=R_oro_usd, renta_oro_mill_h=R_oro_h, renta_oro_pct_masa=R_oro_h / masa * 100,
                               precio_oro=PRECIO_ORO[y], indice_oro_latam=_idx_oro_latam(y), indice_oro_africa=_idx_oro_africa(y),
                               sexual_mill_h=S_sex, forzado_legal_mill_h=S_priv + S_est,

@@ -298,7 +298,7 @@ def calcular(dir_datos, dir_out, ligero=False):
                 if esc == 'alto':
                     filas_c.append(dict(anio=y2, caso='Con la rama criminal, el trabajo forzado y la renta tratada como producida: escenario alto',
                                         plustrabajo_mmh=tot2 * (1 + t.productivo_pct_masa / 100), obreros_mill=ob2,
-                                        diferencia_pct=t.productivo_pct_masa, nota='variante no central: la renta de la prohibición, minera, forestal y pesquera como si fuera producida'))
+                                        diferencia_pct=t.productivo_pct_masa, nota='variante no central: la renta de la prohibición como si fuera producida'))
             S = pd.concat([S, pd.DataFrame(filas_c)], ignore_index=True)
     except Exception as e:  # noqa: BLE001
         print('Escenarios del narco-capital omitidos:', repr(e))
