@@ -1,43 +1,61 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Globe — Cognitive Map of Capital</title>
 <meta name="description" content="Planetary representation of the project&#x27;s data: where the productive proletariat is, how much surplus labour each economy yields and where value is transferred on the world market, in 181 economies, 2000 to 2025.">
+<meta name="theme-color" content="#080b10">
 <link rel="alternate" hreflang="es" href="../globo.html">
-<link rel="stylesheet" href="../style.css?v=07a40082612220640">
-<link rel="stylesheet" href="../mapa.css?v=07a40082612220640">
-<link rel="stylesheet" href="../globo.css?v=07a40082612220640">
+<link rel="stylesheet" href="../globo.css?v=4fec9782612220739">
+<script type="importmap">{"imports":{"three":"./../vendor/three/three.module.min.js","orbita":"./../vendor/three/OrbitControls.js","globo-contenido":"./../globo-contenido.js?v=4fec9782612220739"}}</script>
 </head>
-<body class="pagina-mapa pagina-globo" data-base="../" data-lang="en">
-<a class="saltar" href="#panel">Skip to the panel</a>
-<header class="barra">
+<body class="pagina-globo" data-base="../" data-lang="en">
+<a class="saltar" href="#texto">Skip to the scene text</a>
+<canvas id="lienzo" role="img" aria-label="The world's surplus labour on the sphere"></canvas>
+<div id="lamina" aria-hidden="true"></div>
+<div id="rotulos" aria-hidden="true"></div>
+<svg id="hilo" aria-hidden="true"></svg>
+<div id="avisos" aria-hidden="true" hidden></div>
+<div id="pines" hidden></div>
+<figure id="foto"></figure>
+<div id="tip" hidden></div>
+<header>
   <a class="marca" href="./">Cognitive Map of Capital</a>
-  <nav aria-label="Pages"><a href="map.html">Map</a><a href="globe.html" aria-current="page">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a><span class="idioma" role="group" aria-label="Language / Idioma"><a class="cambiar-idioma" href="../globo.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span></nav>
-</header>
-<div class="escenario">
-  <div class="figura">
-    <div class="lamina globo-lamina" id="lamina">
-      <div id="globo" class="globo" role="img" aria-label="The world's surplus labour on the sphere"></div>
-      <div class="globo-rotulo">
-        <div class="kicker">Interactive figure · Planetary representation</div>
-        <h1>The world's surplus labour on the sphere</h1>
-        <p class="bajada" id="bajada">Productive proletariat, mass of surplus labour, value transfers, the planetary mine, appropriation, criminal routes, war and class struggle in {n} economies, {desde}–{hasta}. Drag to turn the globe; hover over or click a country to read it in the panel; press Tour for a guided visit.</p>
-      </div>
-      <div class="globo-mandos" id="mandos" role="toolbar"></div>
-      <div class="globo-tiempo" id="tiempo"></div>
-      <div class="globo-tip" id="tip" hidden></div>
-      <section class="guia globo-guia" id="guia" hidden aria-live="polite"></section>
-      <div id="estado" aria-live="polite"></div>
-    </div>
+  <nav id="sitio" aria-label="Pages"><a href="map.html">Map</a><a href="globe.html" aria-current="page">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav>
+  <div id="barra">
+    <button id="b-recorrer" type="button"></button>
+    <button id="b-panel" type="button" aria-expanded="false" aria-controls="cajon"></button>
+    <button id="b-capas" type="button" aria-expanded="false" aria-controls="cajon"></button>
+    <button id="b-menu" type="button" aria-expanded="false" aria-controls="sitio"></button>
+    <span id="idioma" role="group" aria-label="Idioma / Language"><a class="cambiar-idioma" href="../globo.html" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span aria-current="true">EN</span></span>
   </div>
-  <aside class="panel globo-panel" id="panel" aria-live="polite"></aside>
-</div>
-<script src="globo-textos.js?v=07a40082612220640"></script>
-<script src="../vendor/d3.min.js?v=07a40082612220640"></script>
-<script src="../vendor/topojson-client.min.js?v=07a40082612220640"></script>
-<script src="../vendor/globe.gl.min.js?v=07a40082612220640"></script>
-<script src="../globo.js?v=07a40082612220640"></script>
+</header>
+<main id="texto" aria-live="polite" tabindex="-1">
+  <h1 id="titulo">The world's surplus labour on the sphere</h1>
+  <p id="cifra"></p>
+  <div id="formas" role="group" aria-label="Surface of the sphere" hidden></div>
+  <div id="lectura"><p id="glosa"></p><div id="guia" hidden><span id="g-paso"></span><button id="g-ant" type="button"></button><button id="g-sig" type="button"></button><button id="g-salir" type="button" aria-label="×">×</button></div><div id="clave" class="clave"></div><button id="volver" type="button" hidden></button></div>
+</main>
+<aside id="ficha" hidden aria-live="polite"></aside>
+<section id="cajon" hidden>
+  <div id="pestanas" role="tablist"><button id="p-panel" type="button" role="tab"></button><button id="p-capas" type="button" role="tab"></button><button id="cierra-cajon" type="button">×</button></div>
+  <div id="panel" tabindex="0"></div>
+  <div id="capas" hidden></div>
+</section>
+<footer>
+  <nav id="escenas"></nav>
+  <div id="tiempo">
+    <button id="tocar" type="button">Play</button>
+    <output id="anio" for="regla">2025</output>
+    <div class="pista"><canvas id="pulso" aria-hidden="true"></canvas>
+    <input id="regla" type="range" min="2000" max="2025" value="2025" aria-label="Date"></div>
+    <span id="fijo"></span>
+  </div>
+</footer>
+<p id="carga">Loading the globe data<span></span></p>
+<script src="globo-textos.js?v=4fec9782612220739"></script>
+<script src="../vendor/d3.min.js?v=4fec9782612220739"></script>
+<script type="module" src="../globo.js?v=4fec9782612220739"></script>
 </body>
 </html>
