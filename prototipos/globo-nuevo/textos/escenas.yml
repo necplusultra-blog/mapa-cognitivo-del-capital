@@ -1,0 +1,211 @@
+# Textos propios del globo nuevo. Los paneles, los colores y el recorrido usan contenido/globo.yml.
+interfaz:
+  marca: Mapa cognitivo del capital
+  prueba: prueba, dic. 2026
+  analisis: Análisis
+  capas: Capas
+  recorrer: Recorrer
+  cerrar: Cerrar
+  ficha: Todos los datos del país
+  puntos: Puntos
+  puntos_obreros: Proletariado productivo (100.000 cada uno)
+  puntos_plus: Masa de plustrabajo (100 M h cada uno)
+  puntos_plus_neto: Masa neta de plustrabajo (100 M h cada uno)
+  puntos_ninguno: Sin puntos
+  escena: Volver a la escena
+  libre: Mapa a medida
+  libre_cifra: "{n} capas activas"
+  libre_cifra_una: una capa activa
+  libre_cifra_cero: sin capas activas
+  libre_glosa: Combine flujos, marcas y colores a voluntad. El análisis de cada capa aparece en el panel.
+  carga: Cargando los datos del globo
+  error: "No se pudo cargar el globo: hace falta un navegador con WebGL 2."
+  mil_m: mil M
+  gente_millones: "{n} millones"
+  gente_millon: 1 millón
+  gente_de: "Del orden de {n} de participantes en su punto máximo, según la fuente"
+  gente_n: "Del orden de {n} participantes en su punto máximo, según la fuente"
+  foto: "Foto: "
+  ver_foto: "Ver la fotografía: "
+  y_mas: y {n} más
+  meses: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+  mes_largo: "{m} de {a}"
+  mes_corto: "{m}. {a}"
+  forma_0: Territorio
+  forma_1: Plustrabajo
+  forma_2: Billonarios
+  escenas: Escenas
+leyenda:
+  obreros: 100.000 proletarios productivos
+  plus: 100 millones de horas de plustrabajo
+  plus_neto: 100 millones de horas de plustrabajo neto
+  icio: "Transferencia de valor: 50 millones de horas por partícula, del que cede (rojo) al que recibe (azul)"
+  mineria: "La mina planetaria: 500 millones de dólares por partícula, con el color de su grupo"
+  minas: "Cuadrado ocre: horas trabajadas en la minería"
+  granero: "Alimentos básicos: 2 billones de kilocalorías por partícula"
+  nucleos: "Anillo verde: parte en las calorías vegetales del mundo"
+  ia: "Ganancia de las corporaciones de la IA: 10 millones de horas por partícula"
+  armas: "Armas: 10 millones de TIV por partícula; rojo EE.UU., violeta Rusia, ocre China, azul los demás"
+  bases: "Bases en el extranjero; rojo EE.UU., violeta Rusia, ocre China, azul los demás"
+  redes: "Redes de la nueva reacción; azul las europeas, ocre el Foro de Madrid, rojo la CPAC, violeta el Escudo de las Américas"
+  muros: "Muros y vallas: del país que los construye a su vecino"
+  cocaina: "Rutas de la cocaína; el caudal sólo distingue volumen alto y bajo"
+  oro: "Rutas del oro ilegal o no declarado"
+  criminal: "Anillo rojo: país productor de una línea de la rama criminal"
+  guerra: "Espiga: muertes por violencia organizada en una celda de 0,5°"
+  industria: "Cuadrado gris: empresas de armas del Top 100 de SIPRI"
+  antag: "Ondas: epicentros de revueltas y huelgas generales desde 2018; las rojas y ocres, de contenido de clase"
+  focos: "Rombo: región con más protestas del año (ACLED); anillo discontinuo: protestas laborales en China (CDM)"
+  hambre: 100.000 personas subalimentadas
+  hambruna: "Anillo pulsante: población en catástrofe (fase 5 de la CIF)"
+  vivienda: 200.000 personas con menos de 3 dólares diarios
+  riqueza: "Círculo dorado: billonarios; cuadrado azul: sedes de las 50 mayores corporaciones"
+  salud: "Anillo azul: las doce tasas de suicidio más altas"
+  mujeres: 100 mujeres asesinadas en un año
+  mujeres2: "Anillo rosa: las doce tasas más altas"
+  imperialismo: "Rombo: territorio en disputa; azul cadena de valor, ocre mina planetaria, rojo genocidio"
+  reaccion: "Triángulo: las redes encabezan el gobierno (rojo), lo integran (naranja) o lo apoyan (amarillo)"
+proletariado:
+  nombre: Proletariado
+  titulo: El proletariado productivo del mundo
+  valor: "{n} M"
+  cifra: de obreros productivos en {anio}
+  glosa: "Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}). Del valor nuevo que crean se reproducen también las demás clases."
+  clave_1: "Un punto de luz: 100.000 obreros productivos"
+  nota: Repartidos según la población de las ciudades y del campo, no según el lugar de trabajo
+plustrabajo:
+  nombre: Plustrabajo
+  titulo: La Tierra según el plustrabajo
+  titulo_2: La Tierra según sus billonarios
+  valor: "{n} mil M"
+  cifra: de horas de plustrabajo en {anio}
+  cifra_2: billonarios en el mundo, 2026 (Forbes)
+  glosa_0: "Con su territorio a la vista, el mapa esconde de dónde sale el plustrabajo. Pulse «Plustrabajo»: cada país pasa a ocupar la superficie de las horas que rinde al capital."
+  glosa_1: Cada país ocupa la superficie de su plustrabajo en 2025. India y China cubren casi la mitad de la superficie de las economías medidas; Canadá, Australia y Rusia se encogen.
+  glosa_2: Cada país ocupa la superficie de los billonarios que viven en él (2026). EE.UU. crece; África, sin apenas billonarios, casi desaparece.
+  nota: "Color: tasa de plusvalor, en horas"
+transferencias:
+  nombre: Transferencias
+  titulo: El trabajo que cambia de país
+  valor: "{n} mil M"
+  cifra: de horas pasan de un país a otro por el comercio ({anio})
+  glosa: "En el intercambio a igual valor, unos países entregan más horas de las que reciben. El mayor traspaso: de {a} a {b}, {n} mil millones de horas."
+  clave_1: "Una partícula: 50 millones de horas, del que cede…"
+  clave_2: …al que recibe
+  nota: "Se dibujan los mayores pares de cada año. Color del país: saldo (rojo cede, azul recibe)"
+mina:
+  nombre: Mina planetaria
+  titulo: La mina planetaria
+  valor: "{n} mil M"
+  cifra: de dólares en minerales y metales cruzan fronteras ({anio})
+  glosa: La acumulación abarata su capital constante perforando el planeta. Los rótulos nombran al mayor productor de cada mineral clave y su parte de la producción mundial (2024).
+  clave_1: petróleo y gas
+  clave_2: carbón
+  clave_3: minerales metálicos
+  clave_4: otra minería
+  clave_5: metales básicos
+  nota: "Una partícula: 500 millones de dólares. Color del país: renta de los recursos (% del PIB)"
+guerra:
+  nombre: Guerra
+  titulo: El estado de guerra permanente
+  valor: "{n}"
+  cifra: muertes por violencia organizada en {anio}
+  glosa: "La guerra no interrumpe la reproducción del capital: es una de las formas en que se realiza. Reproduzca los años para ver cómo se desplaza sin detenerse."
+  clave_1: Una espiga por celda de 0,5°; altura según la raíz cuadrada de las muertes (UCDP GED)
+armas:
+  nombre: Armas
+  titulo: Las armas cruzan fronteras
+  valor: "{n} %"
+  cifra: de las transferencias mundiales de armas salen de EE.UU. en {anio}
+  glosa: El mayor envío del año va de {a} a {b}. Las cien mayores empresas de armas vendieron {n} mil millones de dólares en {y}.
+  clave_1: Desde EE.UU.
+  clave_2: desde Rusia
+  clave_3: desde China
+  clave_4: desde otros países
+  nota: "Una partícula: 10 millones de TIV, la unidad con que SIPRI mide el volumen de armas mayores entregadas (no su precio)"
+antagonismo:
+  nombre: Lucha de clases
+  titulo: Donde el antagonismo estalla
+  valor: "{n}"
+  cifra: episodios de contenido de clase, de enero de 2018 a {mes}
+  glosa: "Huelgas generales y revueltas por los medios de vida: los puntos donde la reproducción de la relación de capital encuentra una resistencia abierta."
+  clave_1: Conflicto en torno al trabajo; ondas dobles, huelga general
+  clave_2: Conflicto por los medios de subsistencia
+  clave_3: Otros episodios fuertes
+  nota: "Las ondas duran lo que dura el episodio; después queda una brasa. Una partícula: 50.000 participantes en el punto máximo. Color del país: tasa de plusvalor"
+hambre:
+  nombre: Granero y hambre
+  titulo: El hambre en la abundancia
+  valor: "{n} M"
+  cifra: de personas subalimentadas en el mundo ({anio})
+  glosa: "Se producen {kcal} kilocalorías vegetales por persona y día; hacen falta unas {ader}. El grano viaja como mercancía: hacia quien puede pagarlo, no hacia quien tiene hambre."
+  clave_1: "Un punto: 100.000 personas subalimentadas"
+  clave_2: "Una partícula: 2 billones de kilocalorías que cambian de país"
+  nota: "Mayores flujos del año, desde 2010. Color: población subalimentada"
+pobreza:
+  nombre: Pobreza
+  titulo: Vivir con menos de tres dólares
+  valor: "{n} M"
+  cifra: de personas viven con menos de 3 dólares diarios ({anio})
+  glosa: "Con menos de 8,30 dólares viven {n} mil millones, el {p} % de la humanidad. En los países ricos la pobreza toma otra forma: {h} millones de personas sin hogar registradas en 39 países (OCDE)."
+  clave_1: "Un punto: 200.000 personas con menos de 3 dólares diarios"
+  nota: "Dólares de 2021 en paridad de poder adquisitivo. Encuestas del Banco Mundial, interpoladas entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos de 8,30 dólares"
+ia:
+  nombre: IA
+  titulo: Lo que apropia la IA
+  valor: "{n} mil M"
+  cifra: de dólares de ganancia operativa de ocho empresas
+  glosa: Las ganancias de las corporaciones de la IA son plusvalor apropiado, no producido en sus oficinas. Llegan de los países donde venden a las sedes de unas pocas empresas de EE.UU.
+  clave_1: "Una partícula: 10 millones de horas de plustrabajo apropiadas"
+  nota: Ganancia repartida según el país de las ventas y convertida en horas. No se dibuja lo que viene del propio EE.UU.
+  fijo: Último ejercicio anual de cada empresa
+criminal:
+  nombre: Cocaína y oro
+  titulo: La rama criminal
+  valor: "{a}–{b} %"
+  cifra: de la masa mundial de plusvalor, 2024 (escenarios bajo y alto)
+  glosa: La ley prohíbe la mercancía, no la forma mercancía. La cocaína sale de los Andes hacia EE.UU. y el mar del Norte; el oro ilegal adquiere existencia legal en Dubái y Suiza.
+  clave_1: Rutas de la cocaína (UNODC)
+  clave_2: Rutas del oro ilegal y no declarado
+  nota: "El caudal sólo distingue volumen alto, documentado y bajo: las fuentes no dan toneladas por tramo. Anillo: país productor. Color: líneas criminales en las que figura"
+  fijo: Escenarios de 2024
+imperialismo:
+  nombre: Imperialismo
+  titulo: Bases militares y drenaje de plusvalor
+  valor: "{n} mil M"
+  cifra: de horas de plustrabajo salen al año de los países de ingreso bajo y medio
+  glosa: "Es su ingreso primario neto: {r} mil millones de dólares (2024). El servicio de la deuda externa absorbe otros {d} (2025). Sobre el mismo mapa, las bases en territorio ajeno."
+  clave_1: Bases de EE.UU.
+  clave_2: de Rusia
+  clave_3: de China
+  clave_4: de otros Estados
+  nota: "Un hilo por país con base. Rombos: territorios en disputa. Color: ingreso primario neto, % del PIB"
+  fijo: "Bases: lista vigente. Renta: último dato"
+reaccion:
+  nombre: Reacción
+  titulo: Las redes de la nueva derecha
+  valor: "{n}"
+  cifra: países en redes internacionales de la nueva derecha; encabezan el gobierno en {m}
+  glosa: Partidos, movimientos y gobiernos que participan en redes documentadas. No hay acuerdo sobre cómo nombrar el fenómeno ni sobre su especificidad histórica.
+  clave_1: Redes europeas (Patriotas, ECR, ESN)
+  clave_2: Foro de Madrid
+  clave_3: CPAC
+  clave_4: Escudo de las Américas
+  nota: "Países: rojo, encabezan el gobierno; naranja, participan en él o lo apoyan; violeta, sólo Escudo de las Américas; azul, oposición"
+  fijo: Diciembre de 2026
+mujeres:
+  nombre: Mujeres
+  titulo: El trabajo que no se paga
+  valor: "{n} mil M"
+  cifra: de horas diarias de cuidados no pagados en el mundo; el {p} % las hacen mujeres (OIT)
+  glosa: El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, en gran parte sin pago.
+  clave_1: "Un punto: 100 mujeres asesinadas en un año"
+  nota: "Repartidas según la población, no por lugar del hecho; faltan países sin registro. Color: horas diarias de cuidados no pagados de las mujeres"
+  fijo: Último dato de cada país
+malestar:
+  nombre: Salud mental
+  titulo: El malestar en la reproducción
+  valor: "{n}"
+  cifra: muertes por suicidio por cada 100.000 habitantes en el mundo, {anio} (OMS)
+  glosa: Una tasa social, no una suma de casos privados. Unos {n} millones de personas trabajan 49 horas o más por semana en los países con registro.
+  nota: Tasa por cada 100.000 habitantes, estandarizada por edad

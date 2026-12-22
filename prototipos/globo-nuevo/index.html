@@ -3,32 +3,46 @@
 <head>
 <meta charset="utf-8">
 <title>Globo nuevo</title>
-<meta name="claude:search" content="Prototipo del globo del Mapa cognitivo del capital: una Tierra en 3D con el proletariado productivo como puntos de luz, los flujos de tiempo de trabajo, la mina planetaria, la guerra, la lucha de clases con fotografías, el hambre, la IA, la rama criminal, el imperialismo, la reacción, los cuidados y la salud mental. La esfera se deforma para que cada país ocupe la superficie de su plustrabajo.">
+<meta name="claude:search" content="Prototipo del globo del Mapa cognitivo del capital: una Tierra en 3D con quince escenas (proletariado, plustrabajo, transferencias, mina planetaria, guerra, armas, lucha de clases con fotografías, hambre, pobreza, IA, rama criminal, imperialismo, reacción, mujeres y salud mental), panel de análisis, fichas de países, mapa a medida con todas las capas y colores, y recorrido guiado, en español e inglés.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="globo.css">
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="lienzo" aria-label="Globo terráqueo interactivo"></canvas>
+<div id="lamina" aria-hidden="true"></div>
 <div id="rotulos" aria-hidden="true"></div>
 <svg id="hilo" aria-hidden="true"></svg>
 <div id="avisos" aria-hidden="true" hidden></div>
 <div id="pines" hidden></div>
 <figure id="foto"></figure>
+<div id="tip" hidden></div>
 <header>
-  <p class="marca">Mapa cognitivo del capital <span>prueba, dic. 2026</span></p>
+  <p class="marca"><b id="marca">Mapa cognitivo del capital</b> <span id="prueba">prueba, dic. 2026</span></p>
+  <div id="barra">
+    <button id="b-recorrer" type="button">Recorrer</button>
+    <button id="b-panel" type="button" aria-expanded="false" aria-controls="cajon">Análisis</button>
+    <button id="b-capas" type="button" aria-expanded="false" aria-controls="cajon">Capas</button>
+    <span id="idioma"><button id="l-es" type="button" lang="es" aria-label="Español">ES</button><button id="l-en" type="button" lang="en" aria-label="English">EN</button></span>
+  </div>
 </header>
 <main id="texto" aria-live="polite">
   <h1 id="titulo">El proletariado productivo del mundo</h1>
   <p id="cifra"></p>
   <div id="formas" role="group" aria-label="Superficie de la esfera" hidden></div>
-  <div id="lectura"><p id="glosa"></p><p id="clave"></p></div>
+  <div id="lectura"><p id="glosa"></p><div id="guia" hidden><span id="g-paso"></span><button id="g-ant" type="button"></button><button id="g-sig" type="button"></button><button id="g-salir" type="button" aria-label="Salir">×</button></div><div id="clave" class="clave"></div><button id="volver" type="button" hidden></button></div>
 </main>
 <aside id="ficha" hidden aria-live="polite"></aside>
+<section id="cajon" hidden>
+  <div id="pestanas" role="tablist"><button id="p-panel" type="button" role="tab"></button><button id="p-capas" type="button" role="tab"></button><button id="cierra-cajon" type="button">×</button></div>
+  <div id="panel" tabindex="0"></div>
+  <div id="capas" hidden></div>
+</section>
 <footer>
   <nav id="escenas" aria-label="Escenas"></nav>
   <div id="tiempo">
-    <button id="tocar" type="button" aria-label="Reproducir los años">Reproducir</button>
+    <button id="tocar" type="button">Reproducir</button>
     <output id="anio" for="regla">2025</output>
     <div class="pista"><canvas id="pulso" aria-hidden="true"></canvas>
     <input id="regla" type="range" min="2000" max="2025" value="2025" aria-label="Fecha"></div>
@@ -36,6 +50,7 @@
   </div>
 </footer>
 <p id="carga">Cargando los datos del globo<span></span></p>
+<script src="d3.min.js"></script>
 <script type="module" src="globo.js"></script>
 </body>
 </html>

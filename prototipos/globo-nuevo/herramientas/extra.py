@@ -93,4 +93,16 @@ O['territorios']=[[t['lat'],t['lng'],t['nombre_es']] for t in i['territorios']];
 m=J('mujeres'); O['muj']={k:[(v.get('cuidados') or [0,None,None])[1],(v.get('cuidados') or [0,None,None])[2],(v.get('homicidio_m') or [0,None,None])[2],(v.get('homicidio_m') or [0,None,None])[1]] for k,v in m['paises'].items()}; print({k:v for k,v in m['resumen'].items()})
 s=J('salud_mental'); O['sui']={k:[ (v.get(str(y)) or [None])[0] for y in range(2000,2022)] for k,v in s['paises'].items()}; O['sui_m']=[x['total'] for x in s['serie']]; O['jorn']={k:v['pct'] for k,v in s['jornadas'].items()}; O['jorn_mill']=s['resumen']['jornadas_mill']; O['jorn_mu']=s['resumen']['largas_muertes_2016']
 r=J('reaccion'); O['redes']=r['arcos']; O['muros']=[x[:4] for x in r['muros']]; O['posic']={k:v.get('posicion') for k,v in r['paises'].items() if v.get('posicion')}; O['reac_res']={k:r['resumen'][k] for k in('encabeza','gobierno','n_paises_red','n_partidos')}; print(set(O['posic'].values()),{x[0] for x in r['arcos']})
+# ---- inglés y masa de plustrabajo en puntos (1 punto = 100 millones de horas)
+for k,p in G['paises'].items():
+    if k in O['paises']: O['paises'][k]['ne']=p['en']; O['paises'][k]['pn']=[None if x is None else round(x,2) for x in p['plus_neto']]
+j=0
+for e in A['episodios']:
+    if e['lat'] is None: continue
+    O['epis'][j]=O['epis'][j][:11]+[e['n_en'] if e['clase'] else '']; j+=1
+for f in O['fotos']: f['pie_en'],f['f_en']=PIES_EN[f['k'].upper()]; f['nota_en']={'':'','recortada':'cropped','rostros difuminados':'faces blurred'}[f['nota']]
+L=[]
+for k,p in G['paises'].items():
+    if k in iid: L+=reparte(k,int(round(max(x or 0 for x in p['plus'])*10)),.45)
+np.array(L,'<i2').tofile(S+'datos/plustrabajo.bin'); print('puntos plustrabajo',len(L)//4)
 json.dump(O,open(S+'datos/globo.json','w'),ensure_ascii=False,separators=(',',':'),allow_nan=False); print(os.path.getsize(S+'datos/globo.json')//1024,'KB'); os.system(f'du -ch {S}fotos/*|tail -1')

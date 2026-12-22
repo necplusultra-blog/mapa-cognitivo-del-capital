@@ -3,17 +3,20 @@
 //  1. cada marca es una cantidad (un punto = 100.000 obreros; una partícula = 50 millones de horas);
 //  2. todo se coloca por latitud y longitud y pasa por la misma función sitio(), de modo que luces, flujos y
 //     marcas siguen a la esfera cuando ésta se deforma;
-//  3. los textos están en ESCENAS, separados del dibujo.
+//  3. los textos están en textos/ (escenas.yml y globo.yml del sitio); los paneles, en contenido.js.
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
+import { crearContenido } from './contenido.js';
 
 const $ = id => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt = (x, d = 0) => x == null ? 's. d.' : x.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true });
+const [, enHash, ANCLA] = location.hash.match(/^#(en\/?)?(.*)$/) || [];
+const LANG = enHash ? 'en' : 'es', ANC = (enHash ? 'en/' : '');
+const fmt = (x, d = 0) => x == null ? '—' : x.toLocaleString(LANG === 'es' ? 'es-CL' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ---------- carga, con avance real
-const PESOS = { 'datos/globo.json': 1070, 'datos/luces.bin': 118, 'datos/c_plustrabajo.bin': 389, 'datos/c_billonarios.bin': 389, 'datos/ids.json': 2, 'datos/hambre.bin': 76, 'datos/mujeres.bin': 5, 'datos/pobreza.bin': 100 };
+const PESOS = { 'datos/globo.json': 1290, 'datos/plustrabajo.bin': 169, [`textos/${LANG}.json`]: 95, 'datos/luces.bin': 118, 'datos/c_plustrabajo.bin': 389, 'datos/c_billonarios.bin': 389, 'datos/ids.json': 2, 'datos/hambre.bin': 76, 'datos/mujeres.bin': 5, 'datos/pobreza.bin': 100 };
 let bajado = 0; const totalKB = Object.values(PESOS).reduce((a, b) => a + b) + 900;
 const avance = kb => { bajado += kb; $('carga').style.setProperty('--p', Math.min(100, bajado / totalKB * 100) + '%'); };
 async function bajar(u) {
@@ -27,11 +30,15 @@ const json = async u => JSON.parse(new TextDecoder().decode(await bajar(u)));
 const imagen = u => new Promise((s, n) => { const i = new Image(); i.onload = () => { avance(300); s(i); }; i.onerror = n; i.src = u; });
 
 async function iniciar() {
-  const [D, IDS, luces, bHambre, bMujeres, bPobreza, cPlus, cBill, iPaises, iLineas, iRelieve] = await Promise.all([
-    json('datos/globo.json'), json('datos/ids.json'), bajar('datos/luces.bin'), bajar('datos/hambre.bin'), bajar('datos/mujeres.bin'), bajar('datos/pobreza.bin'), bajar('datos/c_plustrabajo.bin'), bajar('datos/c_billonarios.bin'),
+  const [D, IDS, luces, bHambre, bMujeres, bPobreza, bPlus, TX, cPlus, cBill, iPaises, iLineas, iRelieve] = await Promise.all([
+    json('datos/globo.json'), json('datos/ids.json'), bajar('datos/luces.bin'), bajar('datos/hambre.bin'), bajar('datos/mujeres.bin'), bajar('datos/pobreza.bin'), bajar('datos/plustrabajo.bin'), json(`textos/${LANG}.json`), bajar('datos/c_plustrabajo.bin'), bajar('datos/c_billonarios.bin'),
     imagen('datos/paises.png'), imagen('datos/lineas.png'), imagen('datos/relieve.jpg')]);
-  const P = D.paises, nom = k => (P[k] || {}).n || k;
-  const est = { escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, corre: false, foto: null, guia: true };
+  const P = D.paises, nom = k => (P[k] || {})[LANG === 'es' ? 'n' : 'ne'] || k;
+  // capa de contenido: paneles, 44 colores, marcas y fichas (contenido.js, extraído del globo publicado)
+  const motor = { actualizar: () => alCambiarDatos(), leyenda: () => pintarLeyenda(), seleccionar: (k, v) => elegir(k, v) };
+  const C = crearContenido({ TX, LANG, BASE: '', d3: window.d3, motor }), S = C.S, T = C.T, X = (k, v) => T('escenas.' + k, v);
+  const listo = C.cargar();
+  const est = { escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, libre: null, paso: null, cajon: '', corre: false, foto: null, guia: true };
 
   // ---------- escena de three.js
   const lienzo = $('lienzo');
@@ -39,8 +46,8 @@ async function iniciar() {
   R.setClearColor(0x080b10); const movil = innerWidth < 860;
   R.setPixelRatio(Math.min(devicePixelRatio, 2));
   const E = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .05, 50);
-  const C = new OrbitControls(cam, lienzo);
-  Object.assign(C, { enableDamping: true, dampingFactor: .06, enablePan: false, minDistance: 1.6, maxDistance: 9, rotateSpeed: .5, autoRotateSpeed: .28, autoRotate: !quieto });
+  const O = new OrbitControls(cam, lienzo);
+  Object.assign(O, { enableDamping: true, dampingFactor: .06, enablePan: false, minDistance: 1.6, maxDistance: 9, rotateSpeed: .5, autoRotateSpeed: .28, autoRotate: !quieto });
 
   // ---------- texturas
   const tex = (img, o = {}) => { const t = new THREE.Texture(img); Object.assign(t, { wrapS: THREE.RepeatWrapping, anisotropy: 8, colorSpace: THREE.NoColorSpace, needsUpdate: true }, o); return t; };
@@ -57,7 +64,7 @@ async function iniciar() {
   const lut = () => { const t = new THREE.DataTexture(new Uint8Array(256 * 4), 256, 1); t.needsUpdate = true; return t; };
   const LA = lut(), LB = lut();                                       // color por país: de A a B, para fundir
   const numeros = () => new THREE.DataTexture(new Float32Array(256 * 4), 256, 1, THREE.RGBAFormat, THREE.FloatType);
-  const LN = numeros(), LH = numeros(), LM = numeros(), LV = numeros();               // cuántos puntos se encienden en cada país
+  const LN = numeros(), LH = numeros(), LM = numeros(), LV = numeros(), LP = numeros();               // cuántos puntos se encienden en cada país
 
   const U = {
     uC1: { value: CARTO[1] }, uC2: { value: CARTO[2] }, uK: { value: new THREE.Vector2() }, uT: { value: 0 }, uPx: { value: 1 },
@@ -139,6 +146,7 @@ async function iniciar() {
       void main(){ float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard; float n=smoothstep(.42,.12,d), h=pow(1.-d,2.5);
         gl_FragColor=vec4((mix(cB,cC,n)*max(n*.95,h*.55))*a*op,1.); }`, { op, uQ: { value: LUT }, cB: { value: new THREE.Vector3(...borde) }, cC: { value: new THREE.Vector3(...centro) } })), op); }
   puntos('luces', luces, LN, [.98, .62, .28], [1, .90, .68], 15, .12);
+  puntos('plus', bPlus, LP, [.42, .72, .70], [.90, 1, .92], 14, .12);
   puntos('hambre', bHambre, LH, [.95, .20, .14], [1, .52, .40], 14, .35);
   puntos('pobreza', bPobreza, LV, [.30, .62, .86], [.80, .94, 1], 13, .25);
   puntos('mujeres', bMujeres, LM, [.86, .26, .62], [1, .74, .90], 44, .4);
@@ -147,36 +155,36 @@ async function iniciar() {
   function flujos(k, lista, cant, colDe, colA) {
     const S = 48, n = lista.length, tot = lista.reduce((s, f) => s + Math.round(f.v / cant), 0) || 1;
     const la = new Float32Array(n * S * 2 * 3), lb = new Float32Array(n * S * 2 * 2), lt = new Float32Array(n * S * 2 * 4); let i = 0;
-    const pa = new Float32Array(tot * 3), pb = new Float32Array(tot * 2), pt = new Float32Array(tot * 4); let j = 0;
+    const pa = new Float32Array(tot * 3), pb = new Float32Array(tot * 2), pt = new Float32Array(tot * 4), ln = new Float32Array(n * S * 2 * 2), pn = new Float32Array(tot * 2); let j = 0;
     const mx = Math.max(...lista.map(f => f.v));
     for (const f of lista) {
       const g = f.g || 0, w = Math.sqrt(f.v / mx);
-      for (let s = 0; s < S; s++) for (const e of [0, 1]) { la.set([f.a[1], f.a[0], 0], i * 3); lb.set([f.b[1], f.b[0]], i * 2); lt.set([(s + e) / S, w, g, 0], i * 4); i++; }
-      const m = Math.round(f.v / cant); for (let s = 0; s < m; s++) { pa.set([f.a[1], f.a[0], 0], j * 3); pb.set([f.b[1], f.b[0]], j * 2); pt.set([(s + Math.random() * .8) / m, w, g, Math.random()], j * 4); j++; }
+      for (let s = 0; s < S; s++) for (const e of [0, 1]) { la.set([f.a[1], f.a[0], 0], i * 3); lb.set([f.b[1], f.b[0]], i * 2); lt.set([(s + e) / S, w, g, 0], i * 4); ln.set(f.n || [0, 0], i * 2); i++; }
+      const m = Math.round(f.v / cant); for (let s = 0; s < m; s++) { pa.set([f.a[1], f.a[0], 0], j * 3); pb.set([f.b[1], f.b[0]], j * 2); pt.set([(s + Math.random() * .8) / m, w, g, Math.random()], j * 4); pn.set(f.n || [0, 0], j * 2); j++; }
     }
-    const geo = (a, b, t) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('b', new THREE.BufferAttribute(b, 2)); g.setAttribute('t', new THREE.BufferAttribute(t, 4)); return g; };
+    const geo = (a, b, t, n) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('b', new THREE.BufferAttribute(b, 2)); g.setAttribute('t', new THREE.BufferAttribute(t, 4)); g.setAttribute('par', new THREE.BufferAttribute(n, 2)); return g; };
     const o1 = { value: 0 }, u = { cD: { value: colDe.map(c => new THREE.Color(c)) }, cA: { value: colA.map(c => new THREE.Color(c)) } };
     const col = `uniform vec3 cD[${colDe.length}],cA[${colDe.length}]; `;
     const viejo = capas[k]; if (viejo) { viejo.o.forEach(([x]) => { E.remove(x); x.geometry.dispose(); x.material.dispose(); }); viejo.o = []; }
-    capa(k, new THREE.LineSegments(geo(la, lb, lt), mat(suma, col + `attribute vec2 b; attribute vec4 t; varying vec3 c; varying float w;
-      void main(){ int i=int(t.z+.5); c=mix(cD[i],cA[i],smoothstep(.15,.85,t.x)); w=t.y; gl_Position=projectionMatrix*modelViewMatrix*vec4(arco(sitio(position.xy),sitio(b),t.x),1.); }`,
+    capa(k, new THREE.LineSegments(geo(la, lb, lt, ln), mat(suma, col + `attribute vec2 b,par; attribute vec4 t; uniform float uSel; varying vec3 c; varying float w;
+      void main(){ int i=int(t.z+.5); c=mix(cD[i],cA[i],smoothstep(.15,.85,t.x)); w=t.y; if(uSel>.5&&abs(par.x-uSel)>.5&&abs(par.y-uSel)>.5){ c*=.10; } gl_Position=projectionMatrix*modelViewMatrix*vec4(arco(sitio(position.xy),sitio(b),t.x),1.); }`,
       'uniform float op; varying vec3 c; varying float w; void main(){ gl_FragColor=vec4(c*(.05+.30*w)*op,1.); }', { ...u, op: o1 })), o1);
-    capa(k, new THREE.Points(geo(pa, pb, pt), mat(suma, col + `attribute vec2 b; attribute vec4 t; uniform float uT,uPx; varying vec3 c; varying float a;
+    capa(k, new THREE.Points(geo(pa, pb, pt, pn), mat(suma, col + `attribute vec2 b,par; attribute vec4 t; uniform float uT,uPx,uSel; varying vec3 c; varying float a;
       void main(){ int i=int(t.z+.5); vec3 A=sitio(position.xy),B=sitio(b); float w=acos(clamp(dot(A,B),-1.,1.)); float x=fract(t.x+uT*.055/max(w,.35));
-        c=mix(cD[i],cA[i],smoothstep(.15,.85,x)); a=smoothstep(0.,.05,x)*smoothstep(1.,.95,x);
+        c=mix(cD[i],cA[i],smoothstep(.15,.85,x)); a=smoothstep(0.,.05,x)*smoothstep(1.,.95,x); if(uSel>.5&&abs(par.x-uSel)>.5&&abs(par.y-uSel)>.5) a*=.07;
         vec3 p=arco(A,B,x); vec3 r=normalize(cross(B-A,p)+1e-5); float s=t.w-.5; p+=(r*s+p*(fract(t.w*7.3)-.5))*.028*t.y*sin(3.1416*x);
         vec4 m=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*m; gl_PointSize=uPx*clamp(13./-m.z,2.2,8.); }`,
       'uniform float op; varying vec3 c; varying float a; void main(){ float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard; gl_FragColor=vec4((c*pow(1.-d,1.4)+vec3(.9)*smoothstep(.4,0.,d)*.35)*a*op,1.); }', { ...u, op: o1 })), o1);
     if (viejo) { capas[k].v = viejo.v; pintarCapa(k); }
     return tot;
   }
-  const cen = k => P[k].c, hay = f => P[f[0]] && P[f[1]];
+  const cen = k => P[k].c, par = (a, b) => ({ a: cen(a), b: cen(b), n: [P[a].i, P[b].i] }), hay = f => P[f[0]] && P[f[1]];
   const anioDe = (o, y) => { const k = Object.keys(o).map(Number); return Math.min(Math.max(y, Math.min(...k)), Math.max(...k)); };
   function flujosAnio(y) {
     const yi = anioDe(D.icio, y), ym = anioDe(D.mina, y);
-    if (flujosAnio.i !== yi) { flujosAnio.i = yi; flujos('icio', D.icio[yi].filter(hay).map(f => ({ a: cen(f[0]), b: cen(f[1]), v: f[2] })), .05, ['#ff5a36'], ['#8fc4ff']); }
+    if (flujosAnio.i !== yi) { flujosAnio.i = yi; flujos('icio', D.icio[yi].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2] })), .05, ['#ff5a36'], ['#8fc4ff']); }
     if (flujosAnio.m !== ym) { flujosAnio.m = ym; const G = ['petroleo_gas', 'carbon', 'minerales_metalicos', 'otra_mineria', 'metales_basicos'], c = ['#e9b949', '#b3a7c9', '#e8793f', '#7fc4ad', '#a9c3d6'];
-      flujos('mina', D.mina[ym].filter(hay).map(f => ({ a: cen(f[0]), b: cen(f[1]), v: f[3], g: G.indexOf(f[2]) })), .5, c, c); }
+      flujos('mina', D.mina[ym].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[3], g: G.indexOf(f[2]) })), .5, c, c); }
   }
 
   // 3. espigas de la guerra: altura = muertes en la celda (raíz cuadrada)
@@ -191,14 +199,15 @@ async function iniciar() {
     if (v) pintarCapa('guerra');
   }
   // flujos de un solo momento
-  const G_IA = D.ia.filter(f => f[0] !== 'USA' && P[f[0]]).map(f => { const e = D.ia_emp.find(x => x[0] === f[1]); return { a: cen(f[0]), b: [e[1], e[2]], v: f[2] }; });
+  const G_IA = D.ia.filter(f => f[0] !== 'USA' && P[f[0]]).map(f => { const e = D.ia_emp.find(x => x[0] === f[1]); return { a: cen(f[0]), b: [e[1], e[2]], v: f[2], n: [P[f[0]].i, 0] }; });
   flujos('ia', G_IA, .01, ['#7fe0d2'], ['#d9c8ff']);
   { const v = { alto: 34, documentado: 18, bajo: 8 }; const r = (l, g) => l.map(x => ({ a: [x[0], x[1]], b: [x[2], x[3]], v: v[x[4]], g }));
-    flujos('rutas', [...r(D.r_cocaina, 0), ...r(D.r_oro, 1)], 1, ['#e6f0ff', '#f5b83d'], ['#a9c8ff', '#ffe09a']); }
-  { const g = { USA: 0, RUS: 1, CHN: 2 }; flujos('bases', D.bases.filter(hay).map(b => ({ a: cen(b[0]), b: cen(b[1]), v: 5, g: g[b[0]] ?? 3 })), 1, ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8'], ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8']); }
-  { const g = { patriotas: 0, ecr: 0, esn: 0, foro_madrid: 1, cpac: 2, escudo: 3 }; flujos('redes', D.redes.filter(r => P[r[1]] && P[r[2]] && r[1] !== r[2]).map(r => ({ a: cen(r[1]), b: cen(r[2]), v: 5, g: g[r[0]] })), 1, ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff'], ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff']); }
-  function armas(y) { const k = anioDe(D.armas, y); if (armas.y === k) return; armas.y = k; const g = { USA: 0, RUS: 1, CHN: 2 }, c = ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8']; flujos('armas', D.armas[k].filter(hay).map(f => ({ a: cen(f[0]), b: cen(f[1]), v: f[2], g: g[f[0]] ?? 3 })), 10, c, c); }
-  function granero(y) { const k = anioDe(D.granero, y); if (granero.y === k) return; granero.y = k; flujos('granero', D.granero[k].filter(hay).map(f => ({ a: cen(f[0]), b: cen(f[1]), v: f[2] })), 2, ['#f3c64f'], ['#fff0b8']); }
+    flujos('cocaina', r(D.r_cocaina, 0), 1, ['#e6f0ff'], ['#a9c8ff']); flujos('oro', r(D.r_oro, 0), 1, ['#f5b83d'], ['#ffe09a']); }
+  flujos('muros', D.muros.filter(hay).map(w => ({ ...par(w[0], w[1]), v: 5 })), 1, ['#d9dce6'], ['#ffffff']);
+  { const g = { USA: 0, RUS: 1, CHN: 2 }; flujos('bases', D.bases.filter(hay).map(b => ({ ...par(b[0], b[1]), v: 5, g: g[b[0]] ?? 3 })), 1, ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8'], ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8']); }
+  { const g = { patriotas: 0, ecr: 0, esn: 0, foro_madrid: 1, cpac: 2, escudo: 3 }; flujos('redes', D.redes.filter(r => P[r[1]] && P[r[2]] && r[1] !== r[2]).map(r => ({ ...par(r[1], r[2]), v: 5, g: g[r[0]] })), 1, ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff'], ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff']); }
+  function armas(y) { const k = anioDe(D.armas, y); if (armas.y === k) return; armas.y = k; const g = { USA: 0, RUS: 1, CHN: 2 }, c = ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8']; flujos('armas', D.armas[k].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2], g: g[f[0]] ?? 3 })), 10, c, c); }
+  function granero(y) { const k = anioDe(D.granero, y); if (granero.y === k) return; granero.y = k; flujos('granero', D.granero[k].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2] })), 2, ['#f3c64f'], ['#fff0b8']); }
 
   // 4. epicentros: ondas que recorren la superficie mientras el episodio dura y una brasa cuando termina.
   //    El reloj es uL (año con decimales); el nacimiento y la extinción de cada episodio salen de los datos.
@@ -230,6 +239,34 @@ async function iniciar() {
         gl_Position=projectionMatrix*m; gl_PointSize=a<=.003?0.:uPx*clamp(9./-m.z,1.8,7.); }`,
       'uniform float op; varying vec3 c; varying float a; void main(){ float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard; gl_FragColor=vec4((c*pow(1.-d,1.3)+vec3(.5)*smoothstep(.4,0.,d))*a*op*.85,1.); }', { op })), op);
   }
+  // 5. marcas: anillos, cuadrados, triángulos y rombos apoyados en la superficie; los datos salen de contenido.js
+  const tono = h => new THREE.Color().setStyle(h, THREE.LinearSRGBColorSpace);
+  const EJE = { genocidio: '#ff5a5a', mina: '#e0a030', cadena: '#5bc0d9', guerra: '#ff8a3d', bases: '#b796ff' }, POS = { encabeza: '#ff5a43', gobierno: '#f09040', apoyo: '#f0cc55' };
+  const FORMA = { anillo: 0, cuadrado: 1, triangulo: 2, rombo: 3, punteado: 4, disco: 5 };
+  const ESTILO = { crimen: ['#ff4d5e', 'anillo', 1], industria: ['#c9ced6', 'cuadrado'], mina: ['#e08a4a', 'cuadrado'], granero: ['#c4cc5c', 'anillo'], hambruna: ['#ffb0ac', 'anillo', 1], billonarios: ['#f2d98a', 'disco'], monopolio: ['#9fc0ee', 'cuadrado'],
+    suicidio: ['#9cc8f0', 'anillo'], feminicidio: ['#ff9ccc', 'anillo'], foco: ['#ffd6ba', 'rombo'], china: ['#ff7a55', 'punteado'], territorio: ['#fff', 'rombo', 1], reaccion: ['#fff', 'triangulo'] };
+  const tocables = {};
+  function marcas(k, lista) {
+    const n = lista.length, q = new THREE.PlaneGeometry(2, 2, 6, 6), g = new THREE.InstancedBufferGeometry(); g.index = q.index; g.setAttribute('position', q.attributes.position); g.instanceCount = n;
+    const a = new Float32Array(n * 4), b = new Float32Array(n * 4);
+    lista.forEach((d, i) => { const e = ESTILO[d.tipo], h = d.tipo === 'territorio' ? EJE[d.t.ejes[0]] : d.tipo === 'reaccion' ? POS[d.q.posicion] : e[0], px = d.px || (d.tipo === 'reaccion' ? 17 : 15), z = tono(h);
+      a.set([d.lng, d.lat, Math.max(.010, px * .00165), (i * .618) % 1], i * 4); b.set([z.r, z.g, z.b, FORMA[e[1]] + (e[2] ? 10 : 0)], i * 4); d.r = Math.max(.010, px * .00165); });
+    g.setAttribute('s', new THREE.InstancedBufferAttribute(a, 4)); g.setAttribute('q', new THREE.InstancedBufferAttribute(b, 4));
+    const v = capas[k], op = { value: v ? v.v : 0 }; if (v) { v.o.forEach(([x]) => { E.remove(x); x.geometry.dispose(); x.material.dispose(); }); v.o = []; }
+    capa(k, new THREE.Mesh(g, mat({ ...normal, side: THREE.DoubleSide }, `attribute vec4 s,q; varying vec2 u; varying vec4 k; varying float f;
+      void main(){ vec3 P=sitio(s.xy); vec3 e=normalize(cross(vec3(0.,1.,0.),P)), n=cross(P,e); u=position.xy*(q.w>9.5?2.2:1.25); k=q; f=s.w; vec3 p=normalize(P+(e*u.x+n*u.y)*s.z)*1.0045; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`, `
+      uniform float op,uT; varying vec2 u; varying vec4 k; varying float f;
+      void main(){ float t=mod(k.w,10.),d=length(u); if(t>.5&&t<1.5) d=max(abs(u.x),abs(u.y))*1.12; else if(t>1.5&&t<2.5) d=max(abs(u.x)*.9+u.y*.55,-u.y)*1.25; else if(t>2.5&&t<3.5) d=(abs(u.x)+abs(u.y));
+        float w=fwidth(d)*1.1,b=max(.10,w*1.6); float borde=smoothstep(b+w,b,abs(d-.9)), dentro=smoothstep(.9+w,.9,d);
+        if(t>3.5&&t<4.5) borde*=step(.45,fract(atan(u.y,u.x)*2.2282));
+        float o=borde*.95+dentro*(t>4.5?.42:.16);
+        if(k.w>9.5){ float x=fract(uT*.42+f); o+=smoothstep(.10,.0,abs(d-.9-x*1.2))*(1.-x)*(1.-x)*.9; }
+        if(o<.01) discard; gl_FragColor=vec4(k.rgb,min(1.,o)*op); }`, { op })), op);
+    tocables[k] = lista; if (v) pintarCapa(k);
+  }
+  const GRUPOS = { m_criminal: 'criminal', m_industria: 'industria', m_minas: 'minas', m_nucleos: 'nucleos', m_hambruna: 'hambruna', m_riqueza: 'riqueza', m_salud: 'salud', m_mujeres: 'mujeres', m_territorios: 'territorios', m_posicion: 'posicion', m_focos: 'focos' };
+  let hayC = false;
+  function marcasActivas() { if (!hayC) return; const v = capasDe(actual()); for (const k in GRUPOS) if (v.includes(k)) { const l = C.MARCAS[GRUPOS[k]](); if (l.length) { marcas(k, l); if (capas[k]) capas[k].m = 1; } else if (capas[k]) capas[k].m = 0; } }
   function pintarCapa(k) { const c = capas[k]; for (const [o, op] of c.o) { op.value = c.v; o.visible = c.v > .004; } }
 
   // ---------- color de los países
@@ -239,6 +276,7 @@ async function iniciar() {
   const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#c9482c', '#7c4a43', '#39434f', '#46678f', '#7fb2ec']), R_V = hex(['#26323c', '#2f4658', '#3f6480', '#5f8cab']), R_H = hex(['#26323c', '#4a3a3a', '#7d3a34', '#b8483a']), R_C = hex(['#33343f', '#5a3f63', '#93528c', '#dc96c4']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
   const iy = () => est.anio - 2000;
   const COLOR = {
+    S: k => { const p = hayC && C.D.paises[k]; if (S.color === 'ninguno') return COLOR.base(k); if (!p) return null; const x = C.val(p, S.color, S.anio); if (x == null) return null; const e = C.ESC[S.color], c = window.d3.rgb(e.f(e.log ? Math.max(x, e.d[0]) : x)); return [c.r, c.g, c.b]; },
     base: k => mezcla(R_X, .8), e: k => P[k].e[iy()] == null ? null : mezcla(R_E, (P[k].e[iy()] - .8) / 3.2),
     renta: k => P[k].r == null ? null : mezcla(R_M, Math.sqrt(P[k].r / 35)),
     pobreza: k => { const v = D.pob[k]; return v ? mezcla(R_V, v[1][Math.max(0, Math.min(24, est.anio - 2000))] / 100) : null; },
@@ -259,89 +297,93 @@ async function iniciar() {
   function ponerLuces() { const f = LN.image.data; for (const k in P) f[P[k].i * 4] = Math.max(.5, P[k].o[iy()] * 10); LN.needsUpdate = true;
     const h = LH.image.data, a = Math.max(0, Math.min(19, est.anio - 2005)); for (const k in D.hambre) if (P[k]) h[P[k].i * 4] = (D.hambre[k][0][a] || 0) * 10; LH.needsUpdate = true;
     const w = LV.image.data, z = Math.max(0, Math.min(24, est.anio - 2000)); for (const k in D.pob) if (P[k]) w[P[k].i * 4] = D.pob[k][0][z] * 5; LV.needsUpdate = true;
-    IDS.forEach((k, j) => { LM.image.data[(j + 1) * 4] = 1e4; }); LM.needsUpdate = true; }
+    IDS.forEach((k, j) => { LM.image.data[(j + 1) * 4] = 1e4; }); LM.needsUpdate = true;
+    const q = LP.image.data, neto = S.columnas === 'plus_neto'; for (const k in P) q[P[k].i * 4] = ((neto ? P[k].pn : P[k].pl)[iy()] || 0) * 10; LP.needsUpdate = true; }
 
-  // ---------- escenas (textos)
-  const MES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
-  const mesTxt = (m, corto) => { const a = Math.floor(m + .02), i = Math.max(0, Math.min(11, Math.floor((m - a) * 12 + .02))); return corto ? MES[i].slice(0, 3) + '. ' + a : MES[i] + ' de ' + a; };
-  const suma25 = (k, y = iy()) => D.mundo[k][y];
+  // ---------- escenas: qué capas y colores usa cada una; los textos están en textos/escenas.yml
+  const MES = C.T && TX.escenas.interfaz.meses;
+  const mesTxt = (m, corto) => { const a = Math.floor(m + .02), i = Math.max(0, Math.min(11, Math.floor((m - a) * 12 + .02))); return X('interfaz.' + (corto ? 'mes_corto' : 'mes_largo'), { m: corto ? MES[i].slice(0, 3) : MES[i], a }); };
+  const enMundo = (k, y = iy()) => D.mundo[k][y];
   const rampa = (cs, a, m, b) => `<span class="rampa" style="background:linear-gradient(90deg,${cs.map(c => `rgb(${c.map(Math.round)})`)})"></span><span class="ext"><span>${a}</span><span>${m}</span><span>${b}</span></span>`;
-  const pto = (c, t) => `<span><i style="background:${c}"></i>${t}</span>`;
+  const pto = (c, t) => `<span><i style="background:${c}"></i>${esc(t)}</span>`, nota = t => `<span>${esc(t)}</span>`, dec = x => LANG === 'es' ? x : x.replace(',', '.'), pct = x => x + (LANG === 'es' ? ' %' : '%');
+  const claves = (id, cols, cola = '') => cols.map((c, i) => pto(c, X(`${id}.clave_${i + 1}`))).join('') + nota(X(id + '.nota')) + cola;
   const mayor = (y, k) => Object.entries(P).map(([i, p]) => [i, p[k][y]]).sort((a, b) => b[1] - a[1]);
-  const PAISES_R = ['CHN', 'IND', 'USA', 'BRA', 'IDN', 'DEU', 'MEX', 'NGA', 'RUS'];
+  const PAISES_R = ['CHN', 'IND', 'USA', 'BRA', 'IDN', 'DEU', 'MEX', 'NGA', 'RUS'], POT = ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8'], RE_E = () => rampa(R_E, dec('0,8'), dec('2,4'), '4');
   const ESCENAS = [
-    { id: 'proletariado', n: 'Proletariado', titulo: 'El proletariado productivo del mundo', capas: ['luces'], color: 'base', ver: [22, 92], rot: PAISES_R,
-      cifra: () => [fmt(suma25('obreros')) + ' M', 'de obreros productivos en ' + est.anio],
-      glosa: () => { const m = mayor(iy(), 'o'); return `Casi la mitad vive en dos países: ${nom(m[0][0])} (${fmt(m[0][1])} millones) y ${nom(m[1][0])} (${fmt(m[1][1])}). Del valor nuevo que crean se reproducen también las demás clases.`; },
-      clave: () => pto('#ffd48f', 'Un punto de luz: 100.000 obreros productivos') + '<span>Repartidos según la población de las ciudades y del campo, no según el lugar de trabajo</span>' },
-    { id: 'plustrabajo', n: 'Plustrabajo', titulo: () => est.forma === 2 ? 'La Tierra según sus billonarios' : 'La Tierra según el plustrabajo', capas: [], color: 'e', tinte: 1.02, ver: [22, 82], rot: PAISES_R, formas: true,
-      cifra: () => est.forma === 2 ? ['3.428', 'billonarios en el mundo, 2026 (Forbes)'] : [fmt(suma25('plus')) + ' mil M', 'de horas de plustrabajo en ' + est.anio],
-      glosa: () => ['Con su territorio a la vista, el mapa esconde de dónde sale el plustrabajo. Pulse «Plustrabajo»: cada país pasa a ocupar la superficie de las horas que rinde al capital.',
-        'Cada país ocupa la superficie de su plustrabajo en 2025. India y China cubren casi la mitad de la superficie de las economías medidas; Canadá, Australia y Rusia se encogen.',
-        'Cada país ocupa la superficie de los billonarios que viven en él (2026). EE.UU. crece; África, sin apenas billonarios, casi desaparece.'][est.forma],
-      clave: () => '<span>Color: tasa de plusvalor, en horas</span>' + rampa(R_E, '0,8', '2,4', '4') },
-    { id: 'transferencias', n: 'Transferencias', titulo: 'El trabajo que cambia de país', capas: ['icio'], color: 'neto', tinte: .85, ver: [28, 38], rot: ['IND', 'CHN', 'USA', 'DEU', 'VNM', 'GBR', 'FRA', 'MAR', 'IDN'],
-      cifra: () => { const y = anioDe(D.icio, est.anio); return [fmt(D.icio_total[y]) + ' mil M', `de horas pasan de un país a otro por el comercio (${y})`]; },
-      glosa: () => { const y = anioDe(D.icio, est.anio), f = D.icio[y].filter(hay)[0]; return `En el intercambio a igual valor, unos países entregan más horas de las que reciben. El mayor traspaso: de ${nom(f[0])} a ${nom(f[1])}, ${fmt(f[2], 1)} mil millones de horas.`; },
-      clave: () => pto('#ff5a36', 'Una partícula: 50 millones de horas, del que cede…') + pto('#8fc4ff', '…al que recibe') + '<span>Se dibujan los mayores pares de cada año. Color del país: saldo (rojo cede, azul recibe)</span>' },
-    { id: 'mina', n: 'Mina planetaria', titulo: 'La mina planetaria', capas: ['mina'], color: 'renta', tinte: .72, ver: [2, -52], rot: [], minerales: true,
-      cifra: () => { const y = anioDe(D.mina, est.anio); return [fmt(Object.values(D.mina_total[y]).reduce((a, b) => a + b)) + ' mil M', `de dólares en minerales y metales cruzan fronteras (${y})`]; },
-      glosa: () => 'La acumulación abarata su capital constante perforando el planeta. Los rótulos nombran al mayor productor de cada mineral clave y su parte de la producción mundial (2024).',
-      clave: () => ['petróleo y gas,#e9b949', 'carbón,#b3a7c9', 'minerales metálicos,#e8793f', 'otra minería,#7fc4ad', 'metales básicos,#a9c3d6'].map(x => pto(...x.split(',').reverse())).join('') + '<span>Una partícula: 500 millones de dólares. Color del país: renta de los recursos (% del PIB)</span>' },
-    { id: 'guerra', n: 'Guerra', titulo: 'El estado de guerra permanente', capas: ['guerra'], color: 'base', ver: [20, 38], rot: ['UKR', 'SDN', 'ETH', 'COD', 'MMR', 'MEX', 'SYR', 'AFG', 'NGA'],
-      cifra: () => [fmt(D.muertes[est.anio]), 'muertes por violencia organizada en ' + est.anio],
-      glosa: () => 'La guerra no interrumpe la reproducción del capital: es una de las formas en que se realiza. Reproduzca los años para ver cómo se desplaza sin detenerse.',
-      clave: () => pto('#ff4a2c', 'Una espiga por celda de 0,5°; altura según la raíz cuadrada de las muertes (UCDP GED)') },
-    { id: 'armas', n: 'Armas', titulo: 'Las armas cruzan fronteras', capas: ['armas'], color: 'base', tinte: .85, ver: [32, 28], rot: ['USA', 'RUS', 'CHN', 'FRA', 'DEU', 'UKR', 'IND', 'SAU', 'KOR'],
-      cifra: () => [fmt(D.armas_eeuu[est.anio]) + ' %', `de las transferencias mundiales de armas salen de EE.UU. en ${est.anio}`],
-      glosa: () => { const f = D.armas[est.anio].filter(hay)[0], y = anioDe(D.top100, est.anio); return `El mayor envío del año va de ${nom(f[0])} a ${nom(f[1])}. Las cien mayores empresas de armas vendieron ${fmt(D.top100[y] / 1000)} mil millones de dólares en ${y}.`; },
-      clave: () => pto('#ff6b45', 'Desde EE.UU.') + pto('#b796ff', 'desde Rusia') + pto('#ffd257', 'desde China') + pto('#8fb9e8', 'desde otros países') + '<span>Una partícula: 10 millones de TIV, la unidad con que SIPRI mide el volumen de armas mayores entregadas (no su precio)</span>' },
-    { id: 'antagonismo', n: 'Lucha de clases', titulo: 'Donde el antagonismo estalla', capas: ['clase'], color: 'e', tinte: .42, ver: [14, 8], rot: [], meses: true,
-      cifra: () => [fmt(EPIS.filter(e => e[6] && e[2] <= est.mes + .001).length), `episodios de contenido de clase, de enero de 2018 a ${mesTxt(est.mes)}`],
-      glosa: () => 'Huelgas generales y revueltas por los medios de vida: los puntos donde la reproducción de la relación de capital encuentra una resistencia abierta.',
-      clave: () => pto('#ff5c33', 'Conflicto en torno al trabajo; ondas dobles, huelga general') + pto('#ffa82e', 'Conflicto por los medios de subsistencia') + pto('#8d9598', 'Otros episodios fuertes') + '<span>Las ondas duran lo que dura el episodio; después queda una brasa. Una partícula: 50.000 participantes en el punto máximo. Color del país: tasa de plusvalor</span>' },
-    { id: 'hambre', n: 'Granero y hambre', titulo: 'El hambre en la abundancia', capas: ['granero', 'hambre'], color: 'hambre', tinte: .75, ver: [10, 48], rot: ['IND', 'NGA', 'PAK', 'ETH', 'COD', 'CHN', 'BRA', 'USA', 'AFG'], desde: 2005, hasta: 2024,
-      cifra: () => { const y = anioDe(D.hambre_mundo, est.anio); return [fmt(D.hambre_mundo[y]) + ' M', `de personas subalimentadas en el mundo (${y})`]; },
-      glosa: () => `Se producen ${fmt(D.granero_res.prod_veg_kcal_pc)} kilocalorías vegetales por persona y día; hacen falta unas ${fmt(D.granero_res.ader)}. El grano viaja como mercancía: hacia quien puede pagarlo, no hacia quien tiene hambre.`,
-      clave: () => pto('#ff6a52', 'Un punto: 100.000 personas subalimentadas') + pto('#f3c64f', 'Una partícula: 2 billones de kilocalorías que cambian de país') + '<span>Mayores flujos del año, desde 2010. Color: población subalimentada</span>' + rampa(R_H, '0 %', '11 %', '45 %') },
-    { id: 'pobreza', n: 'Pobreza', titulo: 'Vivir con menos de tres dólares', capas: ['pobreza'], color: 'pobreza', tinte: .85, ver: [6, 40], rot: ['NGA', 'COD', 'IND', 'CHN', 'ETH', 'TZA', 'PAK', 'BRA', 'YEM'], hasta: 2024,
-      cifra: () => { const y = anioDe(D.pob_m, est.anio); return [fmt(D.pob_m[y][0]) + ' M', `de personas viven con menos de 3 dólares diarios (${y})`]; },
-      glosa: () => { const y = anioDe(D.pob_m, est.anio); return `Con menos de 8,30 dólares viven ${fmt(D.pob_m[y][1] / 1000, 1)} mil millones, el ${fmt(D.pob_m[y][2])} % de la humanidad. En los países ricos la pobreza toma otra forma: ${fmt(D.sinhogar / 1e6, 1)} millones de personas sin hogar registradas en 39 países (OCDE).`; },
-      clave: () => pto('#a9dcf7', 'Un punto: 200.000 personas con menos de 3 dólares diarios') + '<span>Dólares de 2021 en paridad de poder adquisitivo. Encuestas del Banco Mundial, interpoladas entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos de 8,30 dólares</span>' + rampa(R_V, '0 %', '50 %', '100 %') },
-    { id: 'ia', n: 'IA', titulo: 'Lo que apropia la IA', capas: ['ia'], color: 'base', tinte: .8, ver: [26, -92, 1.18], rot: ['CHN', 'DEU', 'GBR', 'JPN', 'IND', 'FRA', 'BRA', 'CAN', 'USA'], fijo: 'Último ejercicio anual de cada empresa',
-      cifra: () => [fmt(D.ia_emp.reduce((a, e) => a + e[3], 0) / 1000) + ' mil M', 'de dólares de ganancia operativa de ocho empresas'],
-      glosa: () => 'Las ganancias de las corporaciones de la IA son plusvalor apropiado, no producido en sus oficinas. Llegan de los países donde venden a las sedes de unas pocas empresas de EE.UU.',
-      clave: () => pto('#b9d8e6', 'Una partícula: 10 millones de horas de plustrabajo apropiadas') + '<span>Ganancia repartida según el país de las ventas y convertida en horas. No se dibuja lo que viene del propio EE.UU.</span>' },
-    { id: 'criminal', n: 'Cocaína y oro', titulo: 'La rama criminal', capas: ['rutas'], color: 'crimen', tinte: .78, ver: [8, -28], rot: ['COL', 'MEX', 'BRA', 'USA', 'SDN', 'ARE', 'CHE', 'IND', 'ESP'], fijo: 'Escenarios de 2024',
-      cifra: () => { const t = D.crim_tot; return [`${fmt(t.total_criminal_bajo[1], 1)}–${fmt(t.total_criminal_alto[1], 1)} %`, 'de la masa mundial de plusvalor, 2024 (escenarios bajo y alto)']; },
-      glosa: () => 'La ley prohíbe la mercancía, no la forma mercancía. La cocaína sale de los Andes hacia EE.UU. y el mar del Norte; el oro ilegal adquiere existencia legal en Dubái y Suiza.',
-      clave: () => pto('#e6f0ff', 'Rutas de la cocaína (UNODC)') + pto('#f5b83d', 'Rutas del oro ilegal y no declarado') + '<span>El caudal sólo distingue volumen alto, documentado y bajo: las fuentes no dan toneladas por tramo. Color: líneas criminales en las que el país figura como productor</span>' },
-    { id: 'imperialismo', n: 'Imperialismo', titulo: 'Bases militares y drenaje de plusvalor', capas: ['bases'], color: 'renta_ext', tinte: .85, ver: [26, 52], rot: ['USA', 'RUS', 'CHN', 'GBR', 'TUR', 'FRA', 'IND', 'DEU', 'AUS'], fijo: 'Bases: lista vigente. Renta: último dato',
-      cifra: () => [fmt(D.imp_res.renta_primaria_mm_h, 1) + ' mil M', 'de horas de plustrabajo salen al año de los países de ingreso bajo y medio'],
-      glosa: () => `Es su ingreso primario neto: ${fmt(-D.imp_res.renta_primaria_neta_mmusd)} mil millones de dólares (2024). El servicio de la deuda externa absorbe otros ${fmt(D.imp_res.servicio_deuda_mmusd)} (2025). Sobre el mismo mapa, las bases en territorio ajeno.`,
-      clave: () => pto('#ff6b45', 'Bases de EE.UU.') + pto('#b796ff', 'de Rusia') + pto('#ffd257', 'de China') + pto('#8fb9e8', 'de otros Estados') + '<span>Un hilo por país con base. Color: ingreso primario neto, % del PIB</span>' + rampa(R_T, '−10', '0', '+10') },
-    { id: 'reaccion', n: 'Reacción', titulo: 'Las redes de la nueva derecha', capas: ['redes'], color: 'posicion', tinte: .95, ver: [34, -28], rot: ['USA', 'ARG', 'CHL', 'ITA', 'HUN', 'ESP', 'BRA', 'SLV', 'IND'], fijo: 'Diciembre de 2026',
-      cifra: () => [fmt(D.reac_res.n_paises_red), `países en redes internacionales de la nueva derecha; encabezan el gobierno en ${D.reac_res.encabeza.length}`],
-      glosa: () => 'Partidos, movimientos y gobiernos que participan en redes documentadas. No hay acuerdo sobre cómo nombrar el fenómeno ni sobre su especificidad histórica.',
-      clave: () => pto('#8fb9e8', 'Redes europeas (Patriotas, ECR, ESN)') + pto('#f0b23c', 'Foro de Madrid') + pto('#ff6b45', 'CPAC') + pto('#c79bff', 'Escudo de las Américas') + '<span>Países: rojo, encabezan el gobierno; naranja, participan en él o lo apoyan; violeta, sólo Escudo de las Américas; azul, oposición</span>' },
-    { id: 'mujeres', n: 'Mujeres', titulo: 'El trabajo que no se paga', capas: ['mujeres'], color: 'cuidados', tinte: .95, ver: [16, -62], rot: ['MEX', 'USA', 'BRA', 'COL', 'ARG', 'ESP', 'IND', 'ZAF', 'TUR'], fijo: 'Último dato de cada país',
-      cifra: () => ['16,4 mil M', 'de horas diarias de cuidados no pagados en el mundo; el 76 % las hacen mujeres (OIT)'],
-      glosa: () => 'El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, en gran parte sin pago.',
-      clave: () => pto('#f08fc8', 'Un punto: 100 mujeres asesinadas en un año') + '<span>Repartidas según la población, no por lugar del hecho; faltan países sin registro. Color: horas diarias de cuidados no pagados de las mujeres</span>' + rampa(R_C, '2 h', '4 h', '6 h') },
-    { id: 'malestar', n: 'Salud mental', titulo: 'El malestar en la reproducción', capas: [], color: 'suicidio', tinte: 1, ver: [30, 100], rot: ['KOR', 'IND', 'CHN', 'JPN', 'RUS', 'MNG', 'IDN', 'KAZ', 'AUS'], hasta: 2021,
-      cifra: () => [fmt(D.sui_m[Math.min(21, iy())], 1), `muertes por suicidio por cada 100.000 habitantes en el mundo, ${Math.min(2021, est.anio)} (OMS)`],
-      glosa: () => `Una tasa social, no una suma de casos privados. Unos ${fmt(D.jorn_mill)} millones de personas trabajan 49 horas o más por semana en los países con registro.`,
-      clave: () => '<span>Tasa por cada 100.000 habitantes, estandarizada por edad</span>' + rampa(R_S, '0', '7,5', '30') }
+    { id: 'proletariado', s: { columnas: 'obreros' }, color: 'base', ver: [22, 92], rot: PAISES_R, valor: () => ({ n: fmt(enMundo('obreros')) }), cifra: () => ({ anio: est.anio }),
+      glosa: () => { const m = mayor(iy(), 'o'); return { a: nom(m[0][0]), na: fmt(m[0][1]), b: nom(m[1][0]), nb: fmt(m[1][1]) }; }, clave: () => claves('proletariado', ['#ffd48f']), serie: () => D.mundo.obreros },
+    { id: 'plustrabajo', s: () => est.forma === 2 ? { color: 'e', panel: ['riqueza'] } : { color: 'e' }, color: 'e', tinte: 1.02, ver: [22, 82], rot: PAISES_R, formas: true, serie: () => D.mundo.plus,
+      titulo: () => est.forma === 2 ? X('plustrabajo.titulo_2') : X('plustrabajo.titulo'), valor: () => est.forma === 2 ? fmt(3428) : { n: fmt(enMundo('plus')) }, cifra: () => est.forma === 2 ? X('plustrabajo.cifra_2') : { anio: est.anio },
+      glosa: () => X('plustrabajo.glosa_' + est.forma), clave: () => claves('plustrabajo', [], RE_E()) },
+    { id: 'transferencias', s: { flujos: ['icio'], color: 'icio' }, color: 'neto', tinte: .85, ver: [28, 38], rot: ['IND', 'CHN', 'USA', 'DEU', 'VNM', 'GBR', 'FRA', 'MAR', 'IDN'], valor: () => ({ n: fmt(D.icio_total[anioDe(D.icio, est.anio)]) }), cifra: () => ({ anio: anioDe(D.icio, est.anio) }),
+      glosa: () => { const f = D.icio[anioDe(D.icio, est.anio)].filter(hay)[0]; return { a: nom(f[0]), b: nom(f[1]), n: fmt(f[2], 1) }; }, clave: () => claves('transferencias', ['#ff5a36', '#8fc4ff']), serie: () => Object.values(D.icio_total) },
+    { id: 'mina', s: { flujos: ['mineria'], color: 'renta' }, color: 'renta', tinte: .72, ver: [2, -52], rot: [], minerales: true, valor: () => ({ n: fmt(Object.values(D.mina_total[anioDe(D.mina, est.anio)]).reduce((a, b) => a + b)) }), cifra: () => ({ anio: anioDe(D.mina, est.anio) }),
+      clave: () => claves('mina', ['#e9b949', '#b3a7c9', '#e8793f', '#7fc4ad', '#a9c3d6']) },
+    { id: 'guerra', s: { guerra: true }, sin: ['m_industria'], color: 'base', ver: [20, 38], rot: ['UKR', 'SDN', 'ETH', 'COD', 'MMR', 'MEX', 'SYR', 'AFG', 'NGA'], valor: () => ({ n: fmt(D.muertes[est.anio]) }), cifra: () => ({ anio: est.anio }), clave: () => pto('#ff4a2c', X('guerra.clave_1')), serie: () => Object.values(D.muertes) },
+    { id: 'armas', s: { flujos: ['armas'], guerra: true }, sin: ['guerra'], color: 'base', tinte: .85, ver: [32, 28], rot: ['USA', 'RUS', 'CHN', 'FRA', 'DEU', 'UKR', 'IND', 'SAU', 'KOR'], valor: () => ({ n: fmt(D.armas_eeuu[est.anio]) }), cifra: () => ({ anio: est.anio }),
+      glosa: () => { const f = D.armas[est.anio].filter(hay)[0], y = anioDe(D.top100, est.anio); return { a: nom(f[0]), b: nom(f[1]), n: fmt(D.top100[y] / 1000), y }; }, clave: () => claves('armas', POT) + pto('#c9ced6', X('leyenda.industria')), serie: () => Object.values(D.armas_total) },
+    { id: 'antagonismo', s: { antag: true, color: 'e' }, sin: ['m_focos'], color: 'e', tinte: .42, ver: [14, 8], rot: [], meses: true, valor: () => ({ n: fmt(EPIS.filter(e => e[6] && e[2] <= est.mes + .001).length) }), cifra: () => ({ mes: mesTxt(est.mes) }), clave: () => claves('antagonismo', ['#ff5c33', '#ffa82e', '#8d9598']) },
+    { id: 'hambre', s: { flujos: ['granero'], hambre: true, color: 'subalimentacion', panel: ['hambre', 'granero'] }, sin: ['m_nucleos'], color: 'hambre', tinte: .75, ver: [10, 48], rot: ['IND', 'NGA', 'PAK', 'ETH', 'COD', 'CHN', 'BRA', 'USA', 'AFG'], desde: 2005, hasta: 2024,
+      valor: () => ({ n: fmt(D.hambre_mundo[anioDe(D.hambre_mundo, est.anio)]) }), cifra: () => ({ anio: anioDe(D.hambre_mundo, est.anio) }), glosa: () => ({ kcal: fmt(D.granero_res.prod_veg_kcal_pc), ader: fmt(D.granero_res.ader) }), clave: () => claves('hambre', ['#ff6a52', '#f3c64f'], rampa(R_H, pct('0'), pct('11'), pct('45'))) },
+    { id: 'pobreza', s: { vivienda: true, color: 'pobreza830' }, color: 'pobreza', tinte: .85, ver: [6, 40], rot: ['NGA', 'COD', 'IND', 'CHN', 'ETH', 'TZA', 'PAK', 'BRA', 'YEM'], hasta: 2024, valor: () => ({ n: fmt(D.pob_m[anioDe(D.pob_m, est.anio)][0]) }), cifra: () => ({ anio: anioDe(D.pob_m, est.anio) }),
+      glosa: () => { const v = D.pob_m[anioDe(D.pob_m, est.anio)]; return { n: fmt(v[1] / 1000, 1), p: fmt(v[2]), h: fmt(D.sinhogar / 1e6, 1) }; }, clave: () => claves('pobreza', ['#a9dcf7'], rampa(R_V, pct('0'), pct('50'), pct('100'))), serie: () => Object.values(D.pob_m).map(x => x[0]) },
+    { id: 'ia', s: { flujos: ['ia'] }, color: 'base', tinte: .8, ver: [26, -92, 1.18], rot: ['CHN', 'DEU', 'GBR', 'JPN', 'IND', 'FRA', 'BRA', 'CAN', 'USA'], fijo: true, valor: () => ({ n: fmt(D.ia_emp.reduce((a, e) => a + e[3], 0) / 1000) }), clave: () => claves('ia', ['#b9d8e6']) },
+    { id: 'criminal', s: { flujos: ['cocaina', 'oro'], criminal: true }, color: 'crimen', tinte: .78, ver: [8, -28], rot: ['COL', 'MEX', 'BRA', 'USA', 'SDN', 'ARE', 'CHE', 'IND', 'ESP'], fijo: true, valor: () => ({ a: fmt(D.crim_tot.total_criminal_bajo[1], 1), b: fmt(D.crim_tot.total_criminal_alto[1], 1) }), clave: () => claves('criminal', ['#e6f0ff', '#f5b83d']) },
+    { id: 'imperialismo', s: { flujos: ['bases'], imperialismo: true, color: 'renta_primaria' }, color: 'renta_ext', tinte: .85, ver: [26, 52], rot: ['USA', 'RUS', 'CHN', 'GBR', 'TUR', 'FRA', 'IND', 'DEU', 'AUS'], fijo: true, valor: () => ({ n: fmt(D.imp_res.renta_primaria_mm_h, 1) }),
+      glosa: () => ({ r: fmt(-D.imp_res.renta_primaria_neta_mmusd), d: fmt(D.imp_res.servicio_deuda_mmusd) }), clave: () => claves('imperialismo', POT, rampa(R_T, '−10', '0', '+10')) },
+    { id: 'reaccion', s: { flujos: ['redes'], reaccion: true, color: 'reaccion_pos' }, sin: ['m_posicion'], color: 'posicion', tinte: .95, ver: [34, -28], rot: ['USA', 'ARG', 'CHL', 'ITA', 'HUN', 'ESP', 'BRA', 'SLV', 'IND'], fijo: true, valor: () => ({ n: fmt(D.reac_res.n_paises_red) }), cifra: () => ({ m: D.reac_res.encabeza.length }), clave: () => claves('reaccion', ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff']) },
+    { id: 'mujeres', s: { mujeres: true, color: 'cuidados_m' }, sin: ['m_mujeres'], color: 'cuidados', tinte: .95, ver: [16, -62], rot: ['MEX', 'USA', 'BRA', 'COL', 'ARG', 'ESP', 'IND', 'ZAF', 'TUR'], fijo: true, valor: () => ({ n: fmt(16.4, 1) }), cifra: () => ({ p: 76 }), clave: () => claves('mujeres', ['#f08fc8'], rampa(R_C, '2 h', '4 h', '6 h')) },
+    { id: 'malestar', s: { salud: true, color: 'suicidio' }, sin: ['m_salud'], color: 'suicidio', tinte: 1, ver: [30, 100], rot: ['KOR', 'IND', 'CHN', 'JPN', 'RUS', 'MNG', 'IDN', 'KAZ', 'AUS'], hasta: 2021, valor: () => ({ n: fmt(D.sui_m[Math.min(21, iy())], 1) }), cifra: () => ({ anio: Math.min(2021, est.anio) }),
+      glosa: () => ({ n: fmt(D.jorn_mill) }), clave: () => claves('malestar', [], rampa(R_S, '0', dec('7,5'), '30')), serie: () => D.sui_m }
   ];
+  const actual = () => est.libre || ESCENAS[est.escena];
+  // un texto de escena: la plantilla de escenas.yml con sus variables, o el texto ya compuesto
+  const compone = (s, k) => { const v = s[k] ? s[k]() : {}; return typeof v === 'string' ? v : X(s.id + '.' + k, v); };
+
+  // ---------- estado de las capas: el mismo de los paneles (S), que cada escena fija y el mapa a medida combina
+  const FL = { icio: 'icio', mineria: 'mina', granero: 'granero', ia: 'ia', armas: 'armas', bases: 'bases', redes: 'redes', muros: 'muros', cocaina: 'cocaina', oro: 'oro' };
+  const MARCA = { criminal: ['m_criminal'], guerra: ['guerra', 'm_industria'], antag: ['clase', 'm_focos'], hambre: ['hambre', 'm_hambruna'], vivienda: ['pobreza'], riqueza: ['m_riqueza'], salud: ['m_salud'], mujeres: ['mujeres', 'm_mujeres'], imperialismo: ['m_territorios'], reaccion: ['m_posicion'] };
+  const PUNTOS = { obreros: 'luces', plus: 'plus', plus_neto: 'plus', ninguno: null };
+  function capasDe(s) {
+    const v = [PUNTOS[S.columnas], ...S.flujos.map(f => FL[f]), ...Object.keys(MARCA).filter(k => S[k]).flatMap(k => MARCA[k])];
+    if (S.flujos.includes('mineria')) v.push('m_minas'); if (S.flujos.includes('granero')) v.push('m_nucleos');
+    return v.filter(k => k && !(s.sin || []).includes(k));
+  }
+  function fijarS(o) { Object.keys(MARCA).forEach(k => { S[k] = false; }); Object.assign(S, { columnas: 'ninguno', color: 'ninguno', flujos: [], linea: null, panel: null }, o); S.flujos = S.flujos.slice(); S.anio = est.anio; S.sel = est.pais; }
+  function pedirDatos() { if (!hayC) return; Object.keys(MARCA).forEach(k => { if (S[k] && C.DATOS[k]) C.DATOS[k](); }); const f = { granero: 'granero', bases: 'imperialismo', redes: 'reaccion', muros: 'reaccion' }; S.flujos.forEach(k => f[k] && C.DATOS[f[k]]()); if (S.color !== 'ninguno') C.val(C.D.paises.MEX, S.color, S.anio); }
+  function aplicarCapas(suave = true) {
+    const v = capasDe(actual()); for (const k in capas) capas[k].m = v.includes(k) ? 1 : 0;
+    if (!actual().meses) U.uL.value = est.anio >= 2025 ? FIN : est.anio + .999;
+    pedirDatos(); marcasActivas(); colorear(actual().color, suave);
+  }
+  // cuando llega un archivo de datos o cambia una línea del panel
+  let pendiente = 0;
+  function alCambiarDatos() { cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(() => { marcasActivas(); if (actual().color === 'S') colorear('S', false); rotular(actual()); if (est.cajon) pintarPanel(); }); }
+
+  // ---------- leyenda del mapa a medida
+  const COLL = { icio: '#8fc4ff', mineria: '#e8793f', granero: '#f3c64f', ia: '#b9d8e6', armas: '#ff6b45', bases: '#ff6b45', redes: '#f0b23c', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
+  const MAS = { mineria: ['minas', '#e08a4a'], granero: ['nucleos', '#c4cc5c'], guerra: ['industria', '#c9ced6'], antag: ['focos', '#ffd6ba'], hambre: ['hambruna', '#ffb0ac'], mujeres: ['mujeres2', '#ff9ccc'] };
+  function leyendaS() {
+    let h = S.columnas !== 'ninguno' ? pto(S.columnas === 'obreros' ? '#ffd48f' : '#a9e0d6', X('leyenda.' + S.columnas)) : '';
+    [...S.flujos, ...Object.keys(MARCA).filter(k => S[k])].forEach(k => { h += pto(COLL[k], X('leyenda.' + k)); if (MAS[k]) h += pto(MAS[k][1], X('leyenda.' + MAS[k][0])); });
+    if (S.color !== 'ninguno' && hayC) { const e = C.ESC[S.color]; h += nota(T('mandos.color_' + S.color));
+      if (e.cat) h += e.cats.map((r, i) => pto(e.f(i), T(e.pref + r))).join('');
+      else { const N = 8, cs = Array.from({ length: N + 1 }, (_, i) => { const c = window.d3.rgb(e.f(e.log ? e.d[0] * Math.pow(e.d[1] / e.d[0], i / N) : e.d[0] + (e.d[1] - e.d[0]) * i / N)); return [c.r, c.g, c.b]; }), m = e.log ? Math.sqrt(e.d[0] * e.d[1]) : (e.d[0] + e.d[1]) / 2, f = x => fmt(x, e.log ? (e.ldec || 0) : e.dec) + (e.suf ? (LANG === 'es' ? ' %' : '%') : '');
+        h += rampa(cs, ...(e.divtick || [f(e.d[0]), f(m), f(e.d[1])])); } }
+    return h;
+  }
+  function pintarLeyenda() { const e = $('leyenda'); if (e) e.innerHTML = '<div class="clave">' + (est.libre ? leyendaS() : actual().clave()) + '</div>'; }
 
   // ---------- rótulos sobre el globo
   const cajaR = $('rotulos'); let rot = [];
   function rotular(s) {
-    cajaR.textContent = ''; rot = [];
-    const pon = (k, h) => { const e = document.createElement('span'); e.innerHTML = h; cajaR.append(e); rot.push({ e, g: P[k].c, w: e.offsetWidth, h: e.offsetHeight }); };
-    if (s.minerales) { const g = {}; D.clave.forEach(([n, [k, c]]) => { if (P[k]) (g[k] = g[k] || []).push(`${n[0]} ${fmt(c)} %`); });
-      Object.entries(g).sort((a, b) => b[1].length - a[1].length).forEach(([k, m]) => pon(k, esc(nom(k)) + m.slice(0, 3).map(x => `<small>${esc(x)}</small>`).join('') + (m.length > 3 ? `<small>y ${m.length - 3} más</small>` : ''))); }
-    else s.rot.forEach(k => P[k] && pon(k, esc(nom(k))));
+    cajaR.textContent = ''; rot = []; const v = capasDe(s);
+    const pon = (k, h, g0, cl) => { const e = document.createElement('span'); e.innerHTML = h; if (cl) e.className = cl; e.style.opacity = 0; cajaR.append(e); rot.push({ e, g: g0 || P[k].c, w: e.offsetWidth, h: e.offsetHeight }); };
+    if (s.minerales) { const g = {}; D.clave.forEach(([n, [k, c]]) => { if (P[k]) (g[k] = g[k] || []).push(`${n[LANG === 'es' ? 0 : 1]} ${pct(fmt(c))}`); });
+      Object.entries(g).sort((a, b) => b[1].length - a[1].length).forEach(([k, m]) => pon(k, esc(nom(k)) + m.slice(0, 3).map(x => `<small>${esc(x)}</small>`).join('') + (m.length > 3 ? `<small>${X('interfaz.y_mas', { n: m.length - 3 })}</small>` : ''))); }
+    if (hayC) ['m_territorios', 'm_hambruna', 'm_focos'].forEach(k => { if (v.includes(k)) (tocables[k] || []).forEach(d => { const t = d.tipo === 'territorio' ? d.t[LANG === 'es' ? 'nombre_es' : 'nombre_en'] : d.tipo === 'hambruna' ? 'IPC 5' : d.tipo === 'china' ? 'CDM' : ''; if (t) pon(null, esc(t), [d.lat - 3, d.lng], 'lugar'); }); });
+    if (v.includes('ia')) D.ia_emp.forEach(e => pon(null, esc(e[0]), [e[1], e[2]], 'lugar'));
+    if (!s.minerales) (s.rot || PAISES_R).forEach(k => P[k] && pon(k, esc(nom(k))));
   }
   const vA = new THREE.Vector3(), vB = new THREE.Vector3();
   function sitioJS(la, lo, o) {
@@ -362,36 +404,46 @@ async function iniciar() {
   }
 
   // ---------- cámara
-  let vuelo = null; const DIST = () => innerWidth < 860 ? 7.1 : Math.max(4.15, 3.55 + .9 * Math.max(0, 1.5 - innerWidth / innerHeight));
+  let vuelo = null; const DIST = () => innerWidth < 860 ? 7.1 : (est.cajon && innerWidth < 1800 ? 1.13 : 1) * Math.max(4.15, 3.55 + .9 * Math.max(0, 1.5 - innerWidth / innerHeight));
   const esf = (la, lo, d) => { const r = Math.PI / 180; return new THREE.Vector3(Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r), Math.cos(la * r) * Math.cos(lo * r)).multiplyScalar(d); };
   const volar = (la, lo, d = DIST(), t = 1900) => { if (quieto) { cam.position.copy(esf(la, lo, d)); return; } vuelo = { a: cam.position.clone(), b: esf(la, lo, d), t0: performance.now(), t }; };
   function encuadre() {
     const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; U.uPx.value = R.getPixelRatio() * Math.min(1.25, h / 900 + .15);
-    // en pantallas anchas el globo se corre a la derecha para dejar sitio al texto; en el teléfono, un poco hacia arriba
-    if (w >= 860) cam.setViewOffset(w, h, -w * .125, h * .035, w, h); else cam.setViewOffset(w, h, 0, h * .06, w, h);
-    cam.updateProjectionMatrix(); if (ESCENAS[est.escena].meses) dibujarPulso();
+    if (actual().meses) dibujarPulso(); else dibujarSerie(); correr1(1);
   }
+  // en pantallas anchas el globo se corre para dejar sitio al texto y, si está abierto, al panel; en el teléfono, un poco hacia arriba
+  let corr = .125;
+  const corrMeta = () => { const w = innerWidth, l = Math.min(400, w * .31); return est.cajon ? (l + (w - 430 - l) / 2) / w - .5 : .125; };
+  function correr1(x) { const w = innerWidth, h = innerHeight; corr += (corrMeta() - corr) * x; if (w >= 860) cam.setViewOffset(w, h, -w * corr, h * .035, w, h); else cam.setViewOffset(w, h, 0, h * .06, w, h); cam.updateProjectionMatrix(); }
   addEventListener('resize', encuadre);
 
   // ---------- estado → página
   function textos() {
-    const s = ESCENAS[est.escena], [a, b] = s.cifra();
-    $('titulo').textContent = typeof s.titulo === 'function' ? s.titulo() : s.titulo; $('cifra').innerHTML = `${esc(a)}<small>${esc(b)}</small>`; $('glosa').textContent = s.glosa(); $('clave').innerHTML = s.clave();
+    const s = actual();
+    $('titulo').textContent = s.titulo ? s.titulo() : X(s.id + '.titulo'); const v = compone(s, 'valor'); const cf = compone(s, 'cifra'); $('cifra').innerHTML = v || cf ? `${esc(v)}<small>${esc(cf)}</small>` : '';
+    const g = compone(s, 'glosa'); if (s.html) $('glosa').innerHTML = g; else $('glosa').textContent = g; $('clave').innerHTML = s.clave();
     $('anio').textContent = s.meses ? mesTxt(est.mes, true) : est.anio; $('regla').value = s.meses ? est.mes : est.anio;
     $('formas').hidden = !s.formas; document.querySelectorAll('#formas button').forEach((x, i) => x.setAttribute('aria-pressed', i === est.forma));
   }
   function pista() {   // qué recorre el reloj en cada escena: años, meses o nada
-    const s = ESCENAS[est.escena], r = $('regla'); $('tiempo').className = s.fijo ? 'fijo' : s.meses ? 'meses' : ''; $('fijo').textContent = s.fijo || '';
-    if (s.meses) { r.min = 2018; r.max = FIN; r.step = 1 / 12; } else { r.min = s.desde || 2000; r.max = s.hasta || 2025; r.step = 1; if (est.anio < r.min || est.anio > r.max) ponerAnio(Math.max(+r.min, Math.min(+r.max, est.anio))); }
-    if (s.meses) dibujarPulso();
+    const s = actual(), r = $('regla'); $('tiempo').className = s.fijo ? 'fijo' : s.meses ? 'meses' : 'serie'; $('fijo').textContent = s.fijo ? X(s.id + '.fijo') : '';
+    if (s.meses) { r.min = 2018; r.max = FIN; r.step = 1 / 12; } else { r.min = s.desde || 2000; r.max = s.hasta || 2025; r.step = 1; if (est.anio < r.min || est.anio > r.max) { est.vuelta = est.anio; ponerAnio(Math.max(+r.min, Math.min(+r.max, est.anio))); } }
+    if (s.meses) dibujarPulso(); else if (!s.fijo) dibujarSerie();
+  }
+  // bajo la regla, la serie de la escena (o la del país elegido)
+  function dibujarSerie() {
+    const k = $('pulso'), w = k.clientWidth, h = k.clientHeight, z = Math.min(2, devicePixelRatio), s = actual(); if (!w) return; k.width = w * z; k.height = h * z; const x = k.getContext('2d'); x.scale(z, z);
+    const v = (est.pais ? P[est.pais][S.columnas === 'obreros' ? 'o' : 'pl'] : s.serie ? s.serie() : D.mundo[S.columnas === 'plus' ? 'plus' : 'obreros']).filter(a => a != null), m = Math.max(...v), Y = i => 8 + i / (v.length - 1) * (w - 16);
+    x.beginPath(); x.moveTo(Y(0), h / 2); v.forEach((a, i) => x.lineTo(Y(i), h / 2 - a / m * (h / 2 - 3))); x.lineTo(Y(v.length - 1), h / 2); const g = x.createLinearGradient(0, 0, 0, h / 2); g.addColorStop(0, 'rgba(233,207,155,.42)'); g.addColorStop(1, 'rgba(233,207,155,.04)'); x.fillStyle = g; x.fill();
   }
   function ponerAnio(y) {
-    est.anio = y; ponerLuces(); flujosAnio(y); granero(y); armas(y); espigas(y); colorear(ESCENAS[est.escena].color, false); textos(); if (est.pais) ficha(est.pais);
+    est.anio = S.anio = y; ponerLuces(); flujosAnio(y); granero(y); armas(y); espigas(y); aplicarCapas(false); textos(); if (est.pais) ficha(est.pais); if (est.cajon) pintarPanel();
   }
   let mesV = -1;
+  $('regla').addEventListener('input', () => { est.vuelta = 0; });
   function ponerMes(m) {
     est.mes = Math.max(2018, Math.min(FIN, m)); U.uL.value = est.mes; const v = Math.floor(est.mes * 12 + .01); if (v === mesV) return; mesV = v;
-    const y = Math.min(2025, Math.floor(est.mes + .02)); if (y !== est.anio) { est.anio = y; colorear('e', false); } textos();
+    const y = Math.min(2025, Math.floor(est.mes + .02)); if (y !== est.anio) { est.anio = S.anio = y; colorear('e', false); if (est.cajon) pintarPanel(); } textos();
   }
   // tira del tiempo: cada raya es un episodio; altura según los participantes
   function dibujarPulso() {
@@ -402,35 +454,36 @@ async function iniciar() {
   }
 
   // ---------- fotografías: una tarjeta unida por un hilo a su epicentro
-  F.forEach(f => { f.e = EPIS[f.ep]; f.img = new Image(); f.img.decoding = 'async'; const b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; b.setAttribute('aria-label', 'Ver la fotografía: ' + f.pie); b.onclick = () => { est.guia = true; parar(); abrir(f); }; $('pines').append(b); f.b = b; });
+  const pieDe = f => LANG === 'es' ? f.pie : f.pie_en, nomE = e => LANG === 'es' ? e[8] : e[11];
+  F.forEach(f => { f.e = EPIS[f.ep]; f.img = new Image(); f.img.decoding = 'async'; const b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; b.setAttribute('aria-label', X('interfaz.ver_foto') + pieDe(f)); b.onclick = () => { est.guia = true; parar(); abrir(f); }; $('pines').append(b); f.b = b; });
   const cargarFotos = () => F.forEach(f => { if (!f.img.src) { f.img.src = `fotos/${f.k}.jpg`; f.b.style.backgroundImage = `url(fotos/${f.k}.jpg)`; } });
   let desdeFoto = 0;
   function abrir(f) {
     est.foto = f; desdeFoto = performance.now(); document.body.classList.toggle('foto', !!f); $('foto').classList.toggle('ver', !!f); $('hilo').style.opacity = f ? 1 : 0; if (!f) { U.uSel.value = est.pais ? P[est.pais].i : 0; return; }
     if (est.pais) ficha(null); if (est.mes < f.ini) ponerMes(f.ini);
     const e = f.e; U.uSel.value = (P[e[9]] || { i: 0 }).i;
-    $('foto').innerHTML = `<button id="cierra" type="button" aria-label="Cerrar la fotografía">×</button><div class="marco"><img src="fotos/${f.k}.jpg" alt="${esc(f.pie)}" width="840" height="560"></div>
-      <figcaption><b>${esc(e[8])}${e[8].includes(nom(e[9])) ? '' : '. ' + esc(nom(e[9]))}</b><span>${esc(f.pie)}. ${esc(f.f)}</span>${e[4] ? `<span>Del orden de ${esc(gente(e[4]))} participantes en su punto máximo, según la fuente</span>` : ''}
-      <small>Foto: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.autor)}, Wikimedia Commons</a>, ${f.lu ? `<a href="${f.lu}" target="_blank" rel="noopener">${esc(f.lic)}</a>` : esc(f.lic)}${f.nota ? ' (' + esc(f.nota) + ')' : ''}</small></figcaption>`;
+    $('foto').innerHTML = `<button id="cierra" type="button" aria-label="${X('interfaz.cerrar')}">×</button><div class="marco"><img src="fotos/${f.k}.jpg" alt="${esc(pieDe(f))}" width="840" height="560"></div>
+      <figcaption><b>${esc(nomE(e))}${nomE(e).includes(nom(e[9])) ? '' : '. ' + esc(nom(e[9]))}</b><span>${esc(pieDe(f))}. ${esc(LANG === 'es' ? f.f : f.f_en)}</span>${e[4] ? `<span>${esc(X('interfaz.' + (e[4] >= 1e6 ? 'gente_de' : 'gente_n'), { n: gente(e[4]) }))}</span>` : ''}
+      <small>${X('interfaz.foto')}<a href="${f.url}" target="_blank" rel="noopener">${esc(f.autor)}, Wikimedia Commons</a>, ${f.lu ? `<a href="${f.lu}" target="_blank" rel="noopener">${esc(f.lic)}</a>` : esc(f.lic)}${f.nota ? ' (' + esc(LANG === 'es' ? f.nota : f.nota_en) + ')' : ''}</small></figcaption>`;
     $('cierra').onclick = () => { abrir(null); };
     if (est.guia) volar(e[0], e[1] + (innerWidth < 860 ? 0 : 9), DIST() * .8, 1700);
   }
-  const gente = n => n >= 1e6 ? fmt(n / 1e6, n % 1e6 ? 1 : 0) + (n >= 2e6 ? ' millones de' : ' millón de') : fmt(n);
+  const gente = n => n < 1e6 ? fmt(n) : n < 1.05e6 ? X('interfaz.gente_millon') : X('interfaz.gente_millones', { n: fmt(n / 1e6, n % 1e6 && n < 1e7 ? 1 : 0) });
   // sigue al epicentro: pines, avisos de los episodios que nacen y el hilo de la tarjeta
   const avisos = Array.from({ length: 5 }, () => { const s = document.createElement('span'); s.className = 'aviso'; $('avisos').append(s); return s; });
   const pant = (la, lo) => { sitioJS(la, lo, vA); vB.copy(cam.position).sub(vA); const ok = vA.dot(vB.normalize()); vA.multiplyScalar(1.004).project(cam); return [(vA.x + 1) / 2 * innerWidth, (1 - vA.y) / 2 * innerHeight, ok]; };
   function seguir() {
-    const en = !!ESCENAS[est.escena].meses, W = innerWidth, H = innerHeight, oc = [], tel = W < 860; $('pines').hidden = $('avisos').hidden = !en; if (!en) return;
+    const en = !!actual().meses, W = innerWidth, H = innerHeight, oc = [], tel = W < 860; $('pines').hidden = $('avisos').hidden = !en; if (!en) return;
     let c = null;
     if (est.foto) { const [x, y, ok] = pant(est.foto.e[0], est.foto.e[1]), k = $('foto'), w = k.offsetWidth, h = k.offsetHeight; let X, Y;
-      if (tel) { X = 16; Y = H - 112 - h; } else { X = Math.min(W - w - 24, x + 84); Y = Math.max(20, Math.min(H - h - 130, y - h * .62)); }
+      if (tel) { X = 16; Y = H - 112 - h; } else { X = Math.min(W - w - (est.cajon ? 454 : 24), x + 84); Y = Math.max(20, Math.min(H - h - 130, y - h * .62)); }
       k.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; c = [X, Y, X + w, Y + h];
       $('hilo').innerHTML = ok > .05 ? (tel ? `<path d="M${x},${y}V${Y}"/>` : `<path d="M${x},${y}L${X - 26},${Y + 40}H${X}"/>`) + `<circle cx="${x}" cy="${y}" r="4"/>` : ''; oc.push([x - 26, y - 26, x + 26, y + 26], c); }
     const choca = q => oc.some(p => q[0] < p[2] && q[2] > p[0] && q[1] < p[3] && q[3] > p[1]);
     if (!tel) { const m = $('texto').getBoundingClientRect(); oc.push([m.left, m.top, m.right, m.bottom]); }
     for (const f of [...F].reverse()) { const [x, y, ok] = pant(f.e[0], f.e[1]), q = [x - 19, y - 58, x + 19, y - 20]; const v = f !== est.foto && est.mes >= f.ini - .001 && ok > .25 && q[1] > (tel ? 130 : 10) && y < H - 130 && !choca(q); if (v) oc.push(q); f.b.classList.toggle('ver', v); f.b.tabIndex = v ? 0 : -1; if (ok > 0) f.b.style.transform = `translate(${(x - 22).toFixed(1)}px,${(y - 61).toFixed(1)}px)`; }
     const nac = EPIS.filter(e => e[6] && e[8] && est.mes >= e[2] - .001 && est.mes - e[2] < .34 && !(est.foto && est.foto.e === e)).sort((a, b) => b[2] - a[2] || (b[4] || 0) - (a[4] || 0));
-    let i = 0; for (const s of avisos) { let puesto = false; while (nac[i] && !puesto) { const e = nac[i++], [x, y, ok] = pant(e[0], e[1]); if (ok < .2) continue; const t = `${esc(e[8])}<small>${esc(nom(e[9]))}${e[4] ? ', ' + esc(gente(e[4]).replace(' de', '')) : ''}</small>`; if (s.t !== t) { s.innerHTML = t; s.t = t; s.w = s.offsetWidth; } const q = [x + 12, y - 14, x + 16 + s.w, y + 26]; if (choca(q) || q[2] > W - 4 || (tel && (y < 130 || y > H - 330))) continue; oc.push(q); s.style.transform = `translate(${(x + 14).toFixed(1)}px,${(y - 12).toFixed(1)}px)`; puesto = true; } s.style.opacity = puesto ? 1 : 0; if (!puesto) s.t = ''; }
+    let i = 0; for (const s of avisos) { let puesto = false; while (nac[i] && !puesto) { const e = nac[i++], [x, y, ok] = pant(e[0], e[1]); if (ok < .2) continue; const t = `${esc(nomE(e))}<small>${esc(nom(e[9]))}${e[4] ? ', ' + esc(gente(e[4])) : ''}</small>`; if (s.t !== t) { s.innerHTML = t; s.t = t; s.w = s.offsetWidth; } const q = [x + 12, y - 14, x + 16 + s.w, y + 26]; if (choca(q) || q[2] > W - 4 || (tel && (y < 130 || y > H - 330))) continue; oc.push(q); s.style.transform = `translate(${(x + 14).toFixed(1)}px,${(y - 12).toFixed(1)}px)`; puesto = true; } s.style.opacity = puesto ? 1 : 0; if (!puesto) s.t = ''; }
   }
   // recorrido: el tiempo avanza y se detiene en cada fotografía
   let ultMes = 2018;
@@ -441,24 +494,80 @@ async function iniciar() {
     const f = F.find(f => f.ini > ultMes + 1e-6 && f.ini <= est.mes + 1e-6); if (f && !(est.pausaFoto === f)) { ponerMes(f.ini); return abrir(f); }
     if (est.mes >= FIN) { parar(); volar(14, 8); }
   }
-  function escena(i, mover = true) {
-    if (reloj || est.corre) parar(); if (est.foto) abrir(null); if (ESCENAS[est.escena].meses && !ESCENAS[i].meses) ponerAnio(2025); est.escena = i; est.forma = ESCENAS[i].formas ? est.forma : 0; const s = ESCENAS[i];
-    for (const k in capas) capas[k].m = s.capas.includes(k) ? 1 : 0;
-    document.querySelectorAll('#escenas button').forEach((b, j) => { b.setAttribute('aria-current', j === i); if (j === i && innerWidth < 860) b.parentNode.scrollTo({ left: b.offsetLeft - 16, behavior: 'smooth' }); });
-    pista(); colorear(s.color); textos(); rotular(s); if (s.meses) { cargarFotos(); mesV = -1; if (quieto) ponerMes(FIN); else { ponerMes(est.mes >= FIN ? 2018 : est.mes); correr(); } } if (mover) volar(s.ver[0], s.ver[1], DIST() * (s.ver[2] || 1));
-    if (location.hash.slice(1) !== s.id) try { history.replaceState(null, '', '#' + s.id); } catch (e) { /* sin historial */ }
+  function mostrar(mover, suave = true) {   // dibuja la escena, el mapa a medida o el paso del recorrido
+    const s = actual(); document.body.classList.toggle('paso', est.paso != null); $('guia').hidden = est.paso == null; $('volver').hidden = !est.libre || est.paso != null;
+    document.querySelectorAll('#escenas button').forEach((b, j) => { const si = j === est.escena && !est.libre; b.setAttribute('aria-current', si); if (si && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 40, behavior: quieto ? 'auto' : 'smooth' }); });
+    ponerLuces(); aplicarCapas(suave); pista(); textos(); rotular(s); if (est.cajon) { mandos(); pintarPanel(true); }
+    if (s.meses) { cargarFotos(); mesV = -1; if (quieto) ponerMes(FIN); else { ponerMes(est.mes >= FIN ? 2018 : est.mes); correr(); } }
+    if (mover && s.ver) volar(s.ver[0], s.ver[1], DIST() * (s.ver[2] || 1));
   }
-  function forma(i) { est.forma = i; textos(); if (i === 2) volar(24, -40); if (i === 1) volar(22, 82); }
+  function escena(i, mover = true) {
+    if (reloj || est.corre) parar(); if (est.foto) abrir(null); if (actual().meses && !ESCENAS[i].meses) est.anio = 0; est.libre = null; est.paso = null; est.escena = i; est.forma = ESCENAS[i].formas ? est.forma : 0;
+    const s = ESCENAS[i]; fijarS(typeof s.s === 'function' ? s.s() : s.s); if (!est.anio) ponerAnio(2025);
+    if (est.vuelta) { const y = est.vuelta; est.vuelta = 0; ponerAnio(y); }
+    mostrar(mover); if (location.hash.slice(1) !== ANC + s.id) try { history.replaceState(null, '', '#' + ANC + s.id); } catch (e) { /* sin historial */ }
+  }
+  function forma(i) { est.forma = i; const s = ESCENAS[est.escena]; fijarS(typeof s.s === 'function' ? s.s() : s.s); textos(); if (est.cajon) pintarPanel(true); if (i === 2) volar(24, -40); if (i === 1) volar(22, 82); }
 
-  $('escenas').innerHTML = ESCENAS.map((s, i) => `<button type="button" id="e-${s.id}">${s.n}</button>`).join('');
+  $('escenas').innerHTML = ESCENAS.map(s => `<button type="button" id="e-${s.id}">${esc(X(s.id + '.nombre'))}</button>`).join('');
   ESCENAS.forEach((s, i) => { $('e-' + s.id).onclick = () => escena(i); });
-  $('formas').innerHTML = ['Territorio', 'Plustrabajo', 'Billonarios'].map((n, i) => `<button type="button" id="f-${i}">${n}</button>`).join('');
+  $('formas').innerHTML = [0, 1, 2].map(i => `<button type="button" id="f-${i}">${esc(X('interfaz.forma_' + i))}</button>`).join('');
   [0, 1, 2].forEach(i => { $('f-' + i).onclick = () => forma(i); });
-  let reloj = null; const rotulo = () => { $('tocar').textContent = reloj || est.corre ? 'Pausar' : 'Reproducir'; };
+
+  // ---------- mapa a medida: cualquier combinación de flujos, marcas, puntos y colores
+  function libre(o = {}) {
+    if (reloj || est.corre) parar(); if (est.foto) abrir(null); if (actual().meses) { est.anio = S.anio = 2025; flujosAnio(2025); granero(2025); armas(2025); espigas(2025); }
+    S.panel = null; est.forma = 0;
+    const n = () => S.flujos.length + Object.keys(MARCA).filter(k => S[k]).length;
+    est.libre = Object.assign({ id: 'libre', color: 'S', tinte: S.flujos.length ? .8 : .95, titulo: () => X('interfaz.libre'), valor: () => '', cifra: () => { const k = n(); return k ? k === 1 ? X('interfaz.libre_cifra_una') : X('interfaz.libre_cifra', { n: k }) : X('interfaz.libre_cifra_cero'); }, glosa: () => X('interfaz.libre_glosa'), clave: leyendaS, minerales: S.flujos.includes('mineria') }, o);
+    S.sel = est.pais;
+  }
+  const COLORES = Object.keys(TX.mandos).filter(k => k.startsWith('color_') && k !== 'color_ninguno').map(k => k.slice(6));
+  const TEMAS = [['e', 'densidad', 'minutos', 'icio'], ['renta', 'gasto'], ['kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion'], ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'], ['riq1', 'riq50', 'ing10'], ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'], ['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'], ['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'sanciones'], ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'], ['huelgas', 'protestas', 'revueltas']];
+  function mandos() {
+    const op = (v, t, a) => `<option value="${v}"${v === a ? ' selected' : ''}>${esc(t)}</option>`, chk = (d, k, on, c, t) => `<label class="chk"><input type="checkbox" data-${d}="${k}"${on ? ' checked' : ''}><i style="background:${c}"></i><span>${esc(t)}</span></label>`;
+    const sueltos = COLORES.filter(k => !TEMAS.flat().includes(k));
+    $('capas').innerHTML = `<label class="sel"><span>${esc(T('mandos.color'))}</span><select id="m-color">${op('ninguno', T('mandos.color_ninguno'), S.color)}${[...TEMAS, sueltos].filter(g => g.length).map(g => g.map(k => op(k, T('mandos.color_' + k), S.color)).join('')).join('<hr>')}</select></label>
+      <label class="sel"><span>${esc(X('interfaz.puntos'))}</span><select id="m-puntos">${['obreros', 'plus', 'plus_neto', 'ninguno'].map(k => op(k, X('interfaz.puntos_' + k), S.columnas)).join('')}</select></label>
+      <fieldset><legend>${esc(T('mandos.flujos'))}</legend>${C.FLUJOS.map(k => chk('flujo', k, S.flujos.includes(k), COLL[k], T('mandos.flujos_' + k))).join('')}</fieldset>
+      <fieldset><legend>${esc(T('mandos.capas'))}</legend>${Object.keys(MARCA).map(k => chk('marca', k, S[k], COLL[k], T('mandos.' + (k === 'antag' ? 'antagonismo' : k)))).join('')}</fieldset>
+      <div class="fila"><button type="button" id="m-todo">${esc(T('mandos.todo'))}</button><button type="button" id="m-limpiar">${esc(T('mandos.limpiar'))}</button></div>
+      <div class="fila"><button type="button" id="m-girar" aria-pressed="${O.autoRotate}">${esc(T('mandos.girar'))}</button><button type="button" id="m-encuadre">${esc(T('mandos.encuadre'))}</button></div>`;
+    const cambia = f => { f(); libre(); mostrar(false); };
+    $('m-color').onchange = e => cambia(() => { S.color = e.target.value; }); $('m-puntos').onchange = e => cambia(() => { S.columnas = e.target.value; });
+    $('capas').querySelectorAll('[data-flujo]').forEach(x => { x.onchange = () => cambia(() => { S.flujos = C.FLUJOS.filter(k => k === x.dataset.flujo ? x.checked : S.flujos.includes(k)); }); });
+    $('capas').querySelectorAll('[data-marca]').forEach(x => { x.onchange = () => cambia(() => { S[x.dataset.marca] = x.checked; if (!S.criminal) S.linea = null; }); });
+    $('m-todo').onclick = () => cambia(() => { S.flujos = C.FLUJOS.slice(); Object.keys(MARCA).forEach(k => { S[k] = true; }); if (S.columnas === 'ninguno') S.columnas = 'obreros'; });
+    $('m-limpiar').onclick = () => cambia(() => fijarS({}));
+    $('m-girar').onclick = e => { O.autoRotate = !O.autoRotate; e.target.setAttribute('aria-pressed', O.autoRotate); }; $('m-encuadre').onclick = () => { ficha(null); volar(22, 78); };
+  }
+  // ---------- panel: el análisis de cada capa (contenido.js) y los mandos
+  let nPanel = 0;
+  function pintarPanel(arriba) { cancelAnimationFrame(nPanel); nPanel = requestAnimationFrame(() => { if (est.cajon !== 'panel' || !hayC) return; S.sel = est.pais; S.anio = est.anio; C.panel(); if (arriba) $('panel').scrollTop = 0; }); }
+  function cajon(cual) {
+    est.cajon = est.cajon === cual ? '' : cual; document.body.classList.toggle('cajon', !!est.cajon); $('cajon').hidden = !est.cajon; $('panel').hidden = est.cajon !== 'panel'; $('capas').hidden = est.cajon !== 'capas';
+    ['panel', 'capas'].forEach(k => { $('b-' + k).setAttribute('aria-expanded', est.cajon === k); $('p-' + k).setAttribute('aria-selected', est.cajon === k); });
+    if (est.cajon === 'panel') pintarPanel(true); if (est.cajon === 'capas') listo.then(mandos); $('ficha').hidden = !est.pais || !!est.cajon;
+    if (!est.foto && innerWidth >= 860) { const d = cam.position.clone().setLength(DIST() * (actual().ver && actual().ver[2] || 1)); if (quieto) cam.position.copy(d); else vuelo = { a: cam.position.clone(), b: d, t0: performance.now(), t: 700 }; }
+  }
+  ['panel', 'capas'].forEach(k => { $('b-' + k).onclick = () => cajon(k); $('p-' + k).onclick = () => { if (est.cajon !== k) cajon(k); }; });
+  $('cierra-cajon').onclick = () => cajon(est.cajon); $('volver').onclick = () => escena(est.escena);
+
+  // ---------- recorrido guiado: los pasos y textos de globo.yml
+  function recorrido(n) {
+    const L = C.pasos(); if (n < 0 || n >= L.length) return escena(est.escena);
+    const p = L[n], c = C.CONF[p.clave]; if (est.cajon && innerWidth < 1250) cajon(est.cajon); ficha(null);
+    fijarS({ columnas: c.columnas, color: c.color, flujos: c.flujos, ...Object.fromEntries(Object.keys(MARCA).map(k => [k, !!c[k]])) });
+    est.paso = n; libre({ titulo: () => p.titulo, glosa: () => p.texto, html: true, cifra: () => '', ver: [c.vista.lat, c.vista.lng, Math.max(.94, c.vista.altitude / 2.5)] });
+    if (est.anio !== 2025 && !c.reproducir) ponerAnio(2025); O.autoRotate = false; mostrar(true); if (c.reproducir && !quieto) { ponerAnio(2000); setTimeout(() => { if (est.paso === n) $('tocar').click(); }, 1900); }
+    $('g-paso').textContent = T('recorrido.paso', { n: n + 1, total: L.length }); $('g-ant').disabled = !n; $('g-sig').textContent = T('recorrido.' + (n === L.length - 1 ? 'terminar' : 'siguiente'));
+  }
+  $('g-ant').textContent = T('recorrido.anterior'); $('g-ant').onclick = () => recorrido(est.paso - 1); $('g-sig').onclick = () => recorrido(est.paso + 1); $('g-salir').onclick = () => escena(est.escena); $('b-recorrer').onclick = () => listo.then(() => recorrido(0));
+  let reloj = null; const rotulo = () => { $('tocar').textContent = T(reloj || est.corre ? 'mandos.pausar' : 'mandos.reproducir'); };
   function parar() { clearInterval(reloj); reloj = null; est.corre = false; rotulo(); }
   function correr() { est.corre = true; est.guia = true; if (est.mes >= FIN - .01) ponerMes(2018); rotulo(); }
-  $('tocar').onclick = () => { if (reloj || est.corre) return parar(); if (ESCENAS[est.escena].meses) return correr(); const r = $('regla'); if (est.anio >= +r.max) ponerAnio(+r.min); reloj = setInterval(() => { ponerAnio(est.anio + 1); if (est.anio >= +r.max) parar(); }, 750); rotulo(); };
-  $('regla').oninput = e => { parar(); if (est.foto) abrir(null); ESCENAS[est.escena].meses ? ponerMes(+e.target.value) : ponerAnio(+e.target.value); };
+  $('tocar').onclick = () => { if (reloj || est.corre) return parar(); if (actual().meses) return correr(); const r = $('regla'); if (est.anio >= +r.max) ponerAnio(+r.min); reloj = setInterval(() => { ponerAnio(est.anio + 1); if (est.anio >= +r.max) parar(); }, 750); rotulo(); };
+  $('regla').oninput = e => { parar(); if (est.foto) abrir(null); actual().meses ? ponerMes(+e.target.value) : ponerAnio(+e.target.value); };
 
   // ---------- país bajo el cursor (también con la esfera deformada)
   const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 1024; const cx = cv.getContext('2d', { willReadFrequently: true }); cx.imageSmoothingEnabled = false; cx.drawImage(iPaises, 0, 0, 2048, 1024);
@@ -471,20 +580,44 @@ async function iniciar() {
   }
   function ficha(k) {
     if (k && est.foto) { parar(); abrir(null); }
-    est.pais = k; $('ficha').hidden = !k; document.body.classList.toggle('ficha', !!k); U.uSel.value = k ? P[k].i : 0; if (!k) return;
-    const p = P[k], y = iy(), n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)], mx = Math.max(...p.pl), X = p.pl.map((v, i) => `${i / 25 * 230},${50 - v / mx * 46}`);
+    const antes = est.pais; est.pais = S.sel = k; $('ficha').hidden = !k || !!est.cajon; if (antes !== k) { if (est.cajon) pintarPanel(true); if (!actual().meses && !actual().fijo) dibujarSerie(); } document.body.classList.toggle('ficha', !!k); U.uSel.value = k ? P[k].i : 0; if (!k) return;
+    const p = P[k], y = iy(), n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)], mx = Math.max(...p.pl), trazo = p.pl.map((v, i) => `${i / 25 * 230},${50 - v / mx * 46}`);
     const f = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
-    $('ficha').innerHTML = `<button id="cerrar" type="button" aria-label="Cerrar la ficha">×</button><h2>${esc(p.n)}</h2><dl>` + f('Obreros productivos', fmt(p.o[y], p.o[y] < 10 ? 1 : 0) + ' M') + f('Plustrabajo', fmt(p.pl[y], p.pl[y] < 10 ? 1 : 0) + ' mil M h') +
-      f('Tasa de plusvalor', fmt(p.e[y], 2)) + f('Parte del plustrabajo mundial', fmt(p.pl[y] / D.mundo.plus[y] * 100, 1) + ' %') + (n ? f(n[0] < 0 ? 'Cede en el comercio' : 'Recibe en el comercio', fmt(Math.abs(n[0]), 1) + ' mil M h') : '') +
-      `</dl><svg viewBox="0 0 230 52" preserveAspectRatio="none" aria-hidden="true"><polyline points="${X.join(' ')}" fill="none" stroke="#e9cf9b" stroke-width="1.6" vector-effect="non-scaling-stroke"/><line x1="${y / 25 * 230}" x2="${y / 25 * 230}" y1="0" y2="52" stroke="#a9a598" vector-effect="non-scaling-stroke"/></svg><small>Plustrabajo, 2000–2025</small>`;
+    const u = LANG === 'es' ? [' M', ' mil M h'] : ['m', 'bn h'], may = t => t.charAt(0).toUpperCase() + t.slice(1);
+    $('ficha').innerHTML = `<button id="cerrar" type="button" aria-label="${X('interfaz.cerrar')}">×</button><h2>${esc(nom(k))}</h2><dl>` + f(may(T('panel.obreros')), fmt(p.o[y], p.o[y] < 10 ? 1 : 0) + u[0]) + f(may(T('panel.plus')), fmt(p.pl[y], p.pl[y] < 10 ? 1 : 0) + u[1]) +
+      f(may(T('panel.e')), fmt(p.e[y], 2)) + f(may(T('panel.parte')), pct(fmt(p.pl[y] / D.mundo.plus[y] * 100, 1))) + (n ? f(may(T('panel.transferencia_comercio')) + ` (${T('panel.' + (n[0] < 0 ? 'cede' : 'recibe'))})`, fmt(Math.abs(n[0]), 1) + u[1]) : '') +
+      `</dl><svg viewBox="0 0 230 52" preserveAspectRatio="none" aria-hidden="true"><polyline points="${trazo.join(' ')}" fill="none" stroke="#e9cf9b" stroke-width="1.6" vector-effect="non-scaling-stroke"/><line x1="${y / 25 * 230}" x2="${y / 25 * 230}" y1="0" y2="52" stroke="#a9a598" vector-effect="non-scaling-stroke"/></svg><small>${esc(may(T('panel.plus')))}, 2000–2025</small><button id="ficha-mas" type="button">${X('interfaz.ficha')}</button>`;
+    $('ficha-mas').onclick = () => cajon('panel');
     $('cerrar').onclick = () => ficha(null);
   }
+  function elegir(k, vol) { ficha(P[k] ? k : null); if (k && P[k] && vol) { O.autoRotate = false; est.guia = false; volar(P[k].c[0], P[k].c[1], DIST() * .8, 1300); } if (!k) volar(...(actual().ver || [22, 78]).slice(0, 2)); }
+  // qué hay bajo el cursor: una marca, un arco o un país
+  let arcosC = { k: '', l: [] };
+  function arcosVivos() {
+    const k = [S.flujos.join(), est.anio, est.pais, est.libre ? 1 : 0].join('|'); if (arcosC.k === k) return arcosC.l;
+    const l = S.flujos.flatMap(m => C.arcosModo(m)).map(d => { const A = sitioJS(d.startLat, d.startLng, new THREE.Vector3()).clone(), B = sitioJS(d.endLat, d.endLng, new THREE.Vector3()).clone(), w = Math.acos(Math.max(-.9999, Math.min(.9999, A.dot(B)))); return { d, A, B, w }; }).filter(a => a.w > .01);
+    arcosC = { k: l.length ? k : '', l }; return l;
+  }
+  function bajoCursor(x, y) {
+    if (!hayC) return null; const cs = cam.position, W = innerWidth, H = innerHeight; let mejor = null, m = 1e9;
+    for (const k in tocables) if (capas[k] && capas[k].m) for (const d of tocables[k]) { sitioJS(d.lat, d.lng, vA); vB.copy(cs).sub(vA).normalize(); if (vA.dot(vB) < .1) continue; vA.project(cam); const q = Math.hypot((vA.x + 1) / 2 * W - x, (1 - vA.y) / 2 * H - y), r = Math.max(9, (d.r || .02) * H / 2 / Math.tan(cam.fov * Math.PI / 360) / (cs.length() - 1) * .9); if (q < r && q < m) { m = q; mejor = d; } }
+    if (mejor) { const e = C.elemento(mejor); return `<span class="n">${esc(e.title || e.textContent || '')}</span>`; }
+    if (km[0] + km[1] > .01) return null; m = 7;
+    for (const a of arcosVivos()) for (let i = 1; i < 26; i++) { const t = i / 26, s1 = Math.sin((1 - t) * a.w) / Math.sin(a.w), s2 = Math.sin(t * a.w) / Math.sin(a.w); vA.copy(a.A).multiplyScalar(s1).addScaledVector(a.B, s2).multiplyScalar(1.004 + (.03 + .16 * a.w) * 4 * t * (1 - t));
+      vB.copy(vA).sub(cs); const l = vB.length(); vB.divideScalar(l); const b = -cs.dot(vB), h2 = cs.lengthSq() - b * b; if (h2 < 1 && b > 0 && b - Math.sqrt(1 - h2) < l) continue; vA.project(cam); const q = Math.hypot((vA.x + 1) / 2 * W - x, (1 - vA.y) / 2 * H - y); if (q < m) { m = q; mejor = a.d; } }
+    return mejor ? C.etiquetaArco(mejor).replace(/^<div[^>]*>|<\/div>$/g, '') : null;
+  }
+  const colocarTip = () => { const t = $('tip'), x = S.mx + 16 + t.offsetWidth > innerWidth - 8 ? S.mx - t.offsetWidth - 14 : S.mx + 16, y = Math.min(S.my + 14, innerHeight - t.offsetHeight - 8); t.style.left = x + 'px'; t.style.top = y + 'px'; };
+  const quitarTip = () => { S.hover = null; $('tip').hidden = true; };
+  lienzo.addEventListener('pointerleave', () => { U.uSob.value = 0; quitarTip(); });
   let ab = null, ult = 0;
-  lienzo.addEventListener('pointerdown', e => { ab = [e.clientX, e.clientY]; C.autoRotate = false; est.guia = false; vuelo = null; });
+  lienzo.addEventListener('pointerdown', e => { ab = [e.clientX, e.clientY]; quitarTip(); O.autoRotate = false; est.guia = false; vuelo = null; });
   lienzo.addEventListener('pointerup', e => { if (ab && Math.hypot(e.clientX - ab[0], e.clientY - ab[1]) < 6) { const k = IDS[paisEn(e.clientX, e.clientY) - 1]; ficha(P[k] && k !== est.pais ? k : null); } ab = null; });
-  lienzo.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || ab || performance.now() - ult < 40) return; ult = performance.now(); const i = paisEn(e.clientX, e.clientY); U.uSob.value = P[IDS[i - 1]] ? i : 0; lienzo.style.cursor = U.uSob.value ? 'pointer' : ''; });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { ficha(null); if (est.foto) abrir(null); } });
-  addEventListener('hashchange', () => { const i = ESCENAS.findIndex(s => '#' + s.id === location.hash); if (i >= 0 && i !== est.escena) escena(i); });
+  lienzo.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || ab || performance.now() - ult < 45) return; ult = performance.now(); S.mx = e.clientX; S.my = e.clientY;
+    const h = est.foto ? null : bajoCursor(e.clientX, e.clientY), i = h ? 0 : paisEn(e.clientX, e.clientY), k = IDS[i - 1]; U.uSob.value = P[k] ? i : 0;
+    if (h) { $('tip').innerHTML = h; $('tip').hidden = false; colocarTip(); S.hover = null; } else if (hayC && P[k]) { S.hover = k; C.tip(); $('tip').querySelectorAll('div').forEach((x, j) => { if (j > 9) x.remove(); }); colocarTip(); } else quitarTip(); lienzo.style.cursor = U.uSob.value ? 'pointer' : ''; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (est.paso != null) escena(est.escena); ficha(null); if (est.foto) abrir(null); } });
+  addEventListener('hashchange', () => { const i = ESCENAS.findIndex(s => '#' + ANC + s.id === location.hash); if (i >= 0 && i !== est.escena) escena(i); });
 
   // ---------- bucle
   let t0 = performance.now(); const sua = x => x * x * x * (x * (6 * x - 15) + 10);
@@ -492,20 +625,24 @@ async function iniciar() {
   function cuadro(t, fijo) {
     const dt = fijo ? 1 : Math.min(.1, (t - t0) / 1000); t0 = t; andar(dt); if (!quieto) U.uT.value += fijo ? .016 : dt;
     for (const k in capas) { const c = capas[k]; if (c.v !== c.m) { c.v += Math.sign(c.m - c.v) * Math.min(Math.abs(c.m - c.v), dt * 1.4); pintarCapa(k); } }
-    const ti = ESCENAS[est.escena].tinte || 1.15; U.uTinte.value += (ti - U.uTinte.value) * Math.min(1, dt * 3);
+    const ti = actual().tinte || 1.15; U.uTinte.value += (ti - U.uTinte.value) * Math.min(1, dt * 3);
     if (fundido < 1) fundido = Math.min(1, fundido + dt * 1.3); U.uF.value = fundido;
-    const m = ESCENAS[est.escena].formas ? est.forma : 0;
+    if (Math.abs(corr - corrMeta()) > .001 && innerWidth >= 860) correr1(fijo || quieto ? 1 : Math.min(1, dt * 5));
+    const m = actual().formas ? est.forma : 0;
     km = km.map((x, i) => { const o = m === i + 1 ? 1 : 0; return x + Math.sign(o - x) * Math.min(Math.abs(o - x), quieto ? 1 : dt * .55); }); U.uK.value.set(sua(km[0]), sua(km[1])); if (U.uK.value.x + U.uK.value.y > 1) U.uK.value.divideScalar(U.uK.value.x + U.uK.value.y);
     if (vuelo) { const x = Math.min(1, fijo ? 1 : (t - vuelo.t0) / vuelo.t), s = sua(x), a = vuelo.a, b = vuelo.b, la = a.length(), lb = b.length(); vA.copy(a).normalize(); vB.copy(b).normalize(); const w = Math.max(1e-4, vA.angleTo(vB));
       cam.position.copy(vA.multiplyScalar(Math.sin((1 - s) * w)).add(vB.multiplyScalar(Math.sin(s * w))).divideScalar(Math.sin(w))).setLength(la + (lb - la) * s + .5 * Math.sin(Math.PI * s) * w / 3); if (x >= 1) vuelo = null; }
-    C.update(); cam.updateMatrixWorld(); R.render(E, cam); moverRotulos(); seguir();
+    O.update(); cam.updateMatrixWorld(); R.render(E, cam); moverRotulos(); seguir();
   }
-  encuadre(); const i0 = Math.max(0, ESCENAS.findIndex(s => '#' + s.id === location.hash));
+  document.documentElement.lang = LANG; $('marca').textContent = X('interfaz.marca'); $('prueba').textContent = X('interfaz.prueba'); [['b-panel', 'analisis'], ['b-capas', 'capas'], ['b-recorrer', 'recorrer'], ['p-panel', 'analisis'], ['p-capas', 'capas'], ['volver', 'escena']].forEach(([a, b]) => { $(a).textContent = X('interfaz.' + b); }); $('cierra-cajon').setAttribute('aria-label', X('interfaz.cerrar')); $('escenas').setAttribute('aria-label', X('interfaz.escenas'));
+  ['es', 'en'].forEach(l => { const b = $('l-' + l); b.setAttribute('aria-current', l === LANG); b.onclick = () => { if (l === LANG) return; try { history.replaceState(null, '', '#' + (l === 'en' ? 'en/' : '') + ESCENAS[est.escena].id); } catch (e) { location.hash = (l === 'en' ? 'en/' : '') + ESCENAS[est.escena].id; } location.reload(); }; }); rotulo();
+  fijarS({ columnas: 'obreros' }); encuadre(); const i0 = Math.max(0, ESCENAS.findIndex(s => s.id === ANCLA));
   cam.position.copy(esf(ESCENAS[i0].ver[0], ESCENAS[i0].ver[1] + 40, DIST() + 1.2));
   flujosAnio(2025); granero(2025); armas(2025); espigas(2025); ponerLuces(); colorear('base', false);
-  document.fonts.ready.then(() => rotular(ESCENAS[est.escena])); escena(i0);
+  listo.then(() => { hayC = true; aplicarCapas(); textos(); rotular(actual()); pintarPanel(true); }).catch(e => console.error(e));
+  document.fonts.ready.then(() => rotular(actual())); escena(i0);
   $('carga').classList.add('fin');
-  window.GLOBO = { escena, forma, ponerAnio, ponerMes, abrir, parar, F, ficha, cuadro: () => cuadro(performance.now(), true), volar, est, U, R };
+  window.GLOBO = { C, S, listo, cajon, libre, mostrar, recorrido, capas, tocables, bajoCursor, escena, forma, ponerAnio, ponerMes, abrir, parar, F, ficha, cuadro: () => cuadro(performance.now(), true), volar, est, U, R };
   // si el equipo no alcanza unos 35 cuadros por segundo, se baja la resolución antes que la fluidez
   let nq = 0, tq = 0, ta = 0;
   if (!location.search.includes('quieto')) R.setAnimationLoop(t => {
@@ -513,4 +650,4 @@ async function iniciar() {
     cuadro(t);
   });
 }
-iniciar().catch(e => { console.error(e); $('carga').textContent = 'No se pudo cargar el globo: hace falta un navegador con WebGL 2.'; });
+iniciar().catch(e => { console.error(e); $('carga').textContent = LANG === 'es' ? 'No se pudo cargar el globo: hace falta un navegador con WebGL 2.' : 'The globe could not be loaded: it needs a browser with WebGL 2.'; });

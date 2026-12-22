@@ -20,3 +20,22 @@ FOTOS={
 'PRT':('w99zjy-a22ab781',None,'Greve Geral, 11 de Dezembro de 2025, Lisboa. 10.jpg','RitaFMatos','CC BY-SA 4.0',BYSA4,'11 dic. 2025','Huelga general contra el paquete laboral, Lisboa',('PRT',2025,12),''),
 }
 NOMBRES={('OMN',2018,1):'Protestas por el desempleo',('BGD',2018,2):'Protestas por las cuotas de empleo',('FRA',2018,3):'Huelgas ferroviarias',('NIC',2018,4):'Protestas por la seguridad social',('HTI',2018,7):'Protestas de PetroCaribe',('ARG',2018,9):'Protestas contra la austeridad',('CRI',2018,9):'Huelga contra la reforma tributaria',('FRA',2018,11):'Chalecos amarillos',('SDN',2018,12):'Revolución sudanesa',('BGD',2019,1):'Huelgas de la confección',('ITA',2019,2):'Protestas sindicales',('LBR',2019,6):'Protestas económicas',('CHL',2019,10):'Revuelta de octubre',('ECU',2019,10):'Revuelta por el combustible',('LBN',2019,10):'Levantamiento de octubre',('COL',2019,11):'Paro nacional',('IRN',2019,11):'Revuelta por el combustible',('FRA',2019,12):'Huelgas por las pensiones',('LBY',2020,8):'Protestas por las condiciones de vida',('VEN',2020,9):'Protestas por los servicios básicos',('MMR',2021,2):'Huelga general contra el golpe',('COL',2021,4):'Paro nacional',('IRN',2022,1):'Huelgas de empleados públicos',('KAZ',2022,1):'Revuelta por el precio del gas',('MAR',2022,2):'Protestas por la carestía',('PSE',2022,2):'Protestas por la carestía',('LKA',2022,3):'Aragalaya',('ALB',2022,3):'Protestas por los precios',('ESP',2022,3):'Protestas por los precios',('GBR',2022,4):'Protestas por los precios',('BEL',2022,6):'Huelga por el costo de la vida',('ECU',2022,6):'Paro nacional indígena',('MDA',2022,6):'Protestas por el combustible',('HTI',2022,7):'Protestas por la carestía',('FRA',2022,10):'Huelgas por el costo de la vida',('HUN',2022,10):'Protestas docentes',('KOR',2022,11):'Huelga de camioneros',('ALB',2022,11):'Protestas por los precios',('ZAF',2022,11):'Huelga de empleados públicos',('FRA',2023,1):'Huelgas por las pensiones',('ISR',2023,1):'Huelgas contra la reforma judicial',('PRT',2023,1):'Huelga docente',('PRT',2023,2):'Protestas por la carestía',('GRC',2023,3):'Huelgas por el choque de trenes de Tempe',('KEN',2023,3):'Protestas por la inflación',('GBR',2023,3):'Huelgas de médicos',('PAK',2023,8):'Protestas por el precio de la luz',('SYR',2023,8):'Protestas contra Asad',('ARG',2023,12):'Protestas contra la austeridad',('FIN',2023,12):'Huelgas contra la reforma laboral',('ESP',2024,4):'Protestas por la vivienda',('ARG',2024,4):'Marcha universitaria',('KEN',2024,6):'Revuelta contra la Ley de Finanzas',('BGD',2024,7):'Revuelta de julio',('ARG',2024,8):'Protestas de jubilados',('NGA',2024,8):'Protestas contra el mal gobierno',('PER',2024,9):'Paro contra la extorsión',('MOZ',2024,10):'Huelga general poselectoral',('GRC',2025,4):'Huelga general',('KEN',2025,5):'Huelga de la salud',('USA',2025,5):'Primero de mayo',('TUR',2025,5):'Primero de mayo',('FRA',2025,5):'Primero de mayo',('AGO',2025,7):'Revuelta por el combustible',('IND',2025,7):'Bharat Bandh, huelga general',('MDG',2025,9):'Revuelta por los cortes de agua y luz',('VEN',2026,7):'Protestas por los apagones',('FRA',2026,9):'Protestas por la educación y la carestía',('LBY',2026,9):'Huelga docente'}
+PIES_EN={
+'FRA1':('Yellow vests on the Champs-Élysées, Paris','17 Nov. 2018'),
+'SDN':('Sit-in outside the army headquarters, Khartoum','7 Apr. 2019'),
+'ECU':('Assembly at the House of Culture, Quito, against the fuel price rise','10 Oct. 2019'),
+'CHL':("Chile's largest march, Santiago",'25 Oct. 2019'),
+'LBN':("Martyrs' Square, Beirut",'18 Oct. 2019'),
+'IRN':('Protests against the fuel price rise, Iran','Nov. 2019'),
+'IND':('Tikri camp, on the approaches to Delhi: the farmers’ march coincided with the general strike of 26 November 2020','6 Jan. 2021'),
+'MMR':('Yangon against the military coup','8 Feb. 2021'),
+'COL':('Cali against the tax reform','1 May 2021'),
+'KAZ':('Aktobe, in the revolt over the price of gas','4 Jan. 2022'),
+'LKA':('Outside the Presidential Secretariat, Colombo','13 Apr. 2022'),
+'FRA2':('Paris against the pension reform','28 Mar. 2023'),
+'ARG':('CGT general strike, Avenida 9 de Julio, Buenos Aires','24 Jan. 2024'),
+'KEN':('Police and tear gas against the protests over the Finance Bill, Nairobi','June 2024'),
+'BGD':('Movement against quotas in public employment, Dhaka','6 July 2024'),
+'MDG':('Barricade in the protests over water and power cuts, Antananarivo','2025'),
+'PRT':('General strike against the labour package, Lisbon','11 Dec. 2025'),
+}

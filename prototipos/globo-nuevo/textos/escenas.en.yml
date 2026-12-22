@@ -1,0 +1,210 @@
+interfaz:
+  marca: Cognitive Map of Capital
+  prueba: trial, Dec. 2026
+  analisis: Analysis
+  capas: Layers
+  recorrer: Tour
+  cerrar: Close
+  ficha: All the data for this country
+  puntos: Points
+  puntos_obreros: Productive proletariat (100,000 each)
+  puntos_plus: Mass of surplus labour (100m h each)
+  puntos_plus_neto: Net mass of surplus labour (100m h each)
+  puntos_ninguno: No points
+  escena: Back to the scene
+  libre: Your own map
+  libre_cifra: "{n} active layers"
+  libre_cifra_una: one active layer
+  libre_cifra_cero: no active layers
+  libre_glosa: Combine flows, marks and colours freely. The analysis of each layer appears in the panel.
+  carga: Loading the globe's data
+  error: "The globe could not be loaded: it needs a browser with WebGL 2."
+  mil_m: bn
+  gente_millones: "{n} million"
+  gente_millon: 1 million
+  gente_de: "In the order of {n} participants at its peak, according to the source"
+  gente_n: "In the order of {n} participants at its peak, according to the source"
+  foto: "Photo: "
+  ver_foto: "See the photograph: "
+  y_mas: and {n} more
+  meses: [January, February, March, April, May, June, July, August, September, October, November, December]
+  mes_largo: "{m} {a}"
+  mes_corto: "{m} {a}"
+  forma_0: Territory
+  forma_1: Surplus labour
+  forma_2: Billionaires
+  escenas: Scenes
+leyenda:
+  obreros: 100,000 productive proletarians
+  plus: 100 million hours of surplus labour
+  plus_neto: 100 million hours of net surplus labour
+  icio: "Value transfer: 50 million hours per particle, from the country that cedes (red) to the one that receives (blue)"
+  mineria: "The planetary mine: 500 million dollars per particle, in the colour of its group"
+  minas: "Ochre square: hours worked in mining"
+  granero: "Staple foods: 2 trillion kilocalories per particle"
+  nucleos: "Green ring: share of the world's plant calories"
+  ia: "Profit of the AI corporations: 10 million hours per particle"
+  armas: "Arms: 10 million TIV per particle; red US, violet Russia, ochre China, blue the rest"
+  bases: "Bases abroad; red US, violet Russia, ochre China, blue the rest"
+  redes: "Networks of the new reaction; blue the European ones, ochre the Madrid Forum, red CPAC, violet the Shield of the Americas"
+  muros: "Walls and fences: from the country that builds them to its neighbour"
+  cocaina: "Cocaine routes; the flow only distinguishes high and low volume"
+  oro: "Routes of illegal or undeclared gold"
+  criminal: "Red ring: country producing a line of the criminal branch"
+  guerra: "Spike: deaths from organised violence in a 0.5° cell"
+  industria: "Grey square: arms companies in SIPRI's Top 100"
+  antag: "Waves: epicentres of revolts and general strikes since 2018; the red and ochre ones, with class content"
+  focos: "Diamond: region with the most protests in the year (ACLED); dashed ring: labour protests in China (CDM)"
+  hambre: 100,000 undernourished people
+  hambruna: "Pulsing ring: population in catastrophe (IPC Phase 5)"
+  vivienda: 200,000 people on less than 3 dollars a day
+  riqueza: "Gold circle: billionaires; blue square: headquarters of the 50 largest corporations"
+  salud: "Blue ring: the twelve highest suicide rates"
+  mujeres: 100 women killed in a year
+  mujeres2: "Pink ring: the twelve highest rates"
+  imperialismo: "Diamond: contested territory; blue value chain, ochre planetary mine, red genocide"
+  reaccion: "Triangle: the networks lead the government (red), take part in it (orange) or support it (yellow)"
+proletariado:
+  nombre: Proletariat
+  titulo: The world's productive proletariat
+  valor: "{n}m"
+  cifra: productive workers in {anio}
+  glosa: "Almost half live in two countries: {a} ({na} million) and {b} ({nb}). The other classes are also reproduced out of the new value they create."
+  clave_1: "One point of light: 100,000 productive workers"
+  nota: Shared out by the population of towns and countryside, not by place of work
+plustrabajo:
+  nombre: Surplus labour
+  titulo: The Earth by surplus labour
+  titulo_2: The Earth by its billionaires
+  valor: "{n}bn"
+  cifra: hours of surplus labour in {anio}
+  cifra_2: billionaires in the world, 2026 (Forbes)
+  glosa_0: "With its territory in view, the map hides where surplus labour comes from. Press ‘Surplus labour’: each country takes up the area of the hours it yields to capital."
+  glosa_1: Each country takes up the area of its surplus labour in 2025. India and China cover almost half the area of the economies measured; Canada, Australia and Russia shrink.
+  glosa_2: Each country takes up the area of the billionaires who live in it (2026). The US grows; Africa, with hardly any billionaires, almost disappears.
+  nota: "Colour: rate of surplus value, in hours"
+transferencias:
+  nombre: Transfers
+  titulo: The labour that changes country
+  valor: "{n}bn"
+  cifra: hours pass from one country to another through trade ({anio})
+  glosa: "In exchange at equal value, some countries hand over more hours than they receive. The largest transfer: from {a} to {b}, {n} billion hours."
+  clave_1: "One particle: 50 million hours, from the country that cedes…"
+  clave_2: …to the one that receives
+  nota: "The largest pairs of each year are drawn. Country colour: balance (red cedes, blue receives)"
+mina:
+  nombre: Planetary mine
+  titulo: The planetary mine
+  valor: "${n}bn"
+  cifra: in minerals and metals crosses borders ({anio})
+  glosa: Accumulation cheapens its constant capital by drilling into the planet. The labels name the largest producer of each key mineral and its share of world output (2024).
+  clave_1: oil and gas
+  clave_2: coal
+  clave_3: metal ores
+  clave_4: other mining
+  clave_5: basic metals
+  nota: "One particle: 500 million dollars. Country colour: resource rents (% of GDP)"
+guerra:
+  nombre: War
+  titulo: The permanent state of war
+  valor: "{n}"
+  cifra: deaths from organised violence in {anio}
+  glosa: "War does not interrupt the reproduction of capital: it is one of the forms in which it is carried out. Play the years to see it shift without ever stopping."
+  clave_1: One spike per 0.5° cell; height by the square root of deaths (UCDP GED)
+armas:
+  nombre: Arms
+  titulo: Arms cross borders
+  valor: "{n}%"
+  cifra: of the world's arms transfers come from the US in {anio}
+  glosa: The year's largest shipment goes from {a} to {b}. The hundred largest arms companies sold {n} billion dollars in {y}.
+  clave_1: From the US
+  clave_2: from Russia
+  clave_3: from China
+  clave_4: from other countries
+  nota: "One particle: 10 million TIV, the unit in which SIPRI measures the volume of major arms delivered (not their price)"
+antagonismo:
+  nombre: Class struggle
+  titulo: Where antagonism breaks out
+  valor: "{n}"
+  cifra: episodes with class content, from January 2018 to {mes}
+  glosa: "General strikes and revolts over the means of life: the points where the reproduction of the capital relation meets open resistance."
+  clave_1: Conflict over labour; double waves, general strike
+  clave_2: Conflict over the means of subsistence
+  clave_3: Other strong episodes
+  nota: "The waves last as long as the episode; an ember remains afterwards. One particle: 50,000 participants at the peak. Country colour: rate of surplus value"
+hambre:
+  nombre: Granary and hunger
+  titulo: Hunger amid abundance
+  valor: "{n}m"
+  cifra: undernourished people in the world ({anio})
+  glosa: "{kcal} plant kilocalories are produced per person per day; about {ader} are needed. Grain travels as a commodity: towards those who can pay for it, not towards those who are hungry."
+  clave_1: "One point: 100,000 undernourished people"
+  clave_2: "One particle: 2 trillion kilocalories changing country"
+  nota: "Largest flows of the year, from 2010. Colour: undernourished population"
+pobreza:
+  nombre: Poverty
+  titulo: Living on less than three dollars
+  valor: "{n}m"
+  cifra: people live on less than 3 dollars a day ({anio})
+  glosa: "{n} billion live on less than 8.30 dollars, {p}% of humanity. In rich countries poverty takes another form: {h} million homeless people recorded in 39 countries (OECD)."
+  clave_1: "One point: 200,000 people on less than 3 dollars a day"
+  nota: "2021 dollars at purchasing power parity. World Bank surveys, interpolated between years; where recent data are missing the last figure is kept. Colour: population on less than 8.30 dollars"
+ia:
+  nombre: AI
+  titulo: What AI appropriates
+  valor: "${n}bn"
+  cifra: in operating profit of eight companies
+  glosa: The profits of the AI corporations are surplus value appropriated, not produced in their offices. They flow from the countries where they sell to the headquarters of a few US companies.
+  clave_1: "One particle: 10 million hours of surplus labour appropriated"
+  nota: Profit shared out by country of sale and converted into hours. What comes from the US itself is not drawn
+  fijo: Latest financial year of each company
+criminal:
+  nombre: Cocaine and gold
+  titulo: The criminal branch
+  valor: "{a}–{b}%"
+  cifra: of the world mass of surplus value, 2024 (low and high scenarios)
+  glosa: The law forbids the commodity, not the commodity form. Cocaine leaves the Andes for the US and the North Sea; illegal gold acquires legal existence in Dubai and Switzerland.
+  clave_1: Cocaine routes (UNODC)
+  clave_2: Routes of illegal and undeclared gold
+  nota: "The flow only distinguishes high, documented and low volume: the sources give no tonnes per leg. Ring: producing country. Colour: criminal lines in which it appears"
+  fijo: 2024 scenarios
+imperialismo:
+  nombre: Imperialism
+  titulo: Military bases and the drain of surplus value
+  valor: "{n}bn"
+  cifra: hours of surplus labour leave low- and middle-income countries each year
+  glosa: "This is their net primary income: {r} billion dollars (2024). External debt service absorbs a further {d} billion (2025). On the same map, bases on foreign territory."
+  clave_1: US bases
+  clave_2: Russian
+  clave_3: Chinese
+  clave_4: of other states
+  nota: "One thread per host country. Diamonds: contested territories. Colour: net primary income, % of GDP"
+  fijo: "Bases: current list. Income: latest figure"
+reaccion:
+  nombre: Reaction
+  titulo: The networks of the new right
+  valor: "{n}"
+  cifra: countries in international networks of the new right; they lead the government in {m}
+  glosa: Parties, movements and governments taking part in documented networks. There is no agreement on how to name the phenomenon or on its historical specificity.
+  clave_1: European networks (Patriots, ECR, ESN)
+  clave_2: Madrid Forum
+  clave_3: CPAC
+  clave_4: Shield of the Americas
+  nota: "Countries: red, they lead the government; orange, they take part in it or support it; violet, Shield of the Americas only; blue, opposition"
+  fijo: December 2026
+mujeres:
+  nombre: Women
+  titulo: The labour that goes unpaid
+  valor: "{n}bn"
+  cifra: hours of unpaid care work a day in the world; women do {p}% of them (ILO)
+  glosa: Capital needs labour power to be reproduced, and that reproduction is done above all by women, largely without pay.
+  clave_1: "One point: 100 women killed in a year"
+  nota: "Shared out by population, not by place of the killing; countries without records are missing. Colour: women's daily hours of unpaid care work"
+  fijo: Latest figure for each country
+malestar:
+  nombre: Mental health
+  titulo: Distress in reproduction
+  valor: "{n}"
+  cifra: deaths by suicide per 100,000 inhabitants in the world, {anio} (WHO)
+  glosa: A social rate, not a sum of private cases. Some {n} million people work 49 hours or more a week in the countries with records.
+  nota: Rate per 100,000 inhabitants, age-standardised
