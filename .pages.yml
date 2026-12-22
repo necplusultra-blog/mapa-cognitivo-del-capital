@@ -210,6 +210,9 @@ content:
               - name: siguiente
                 label: "Siguiente"
                 type: string
+              - name: seguir
+                label: "Seguir en el Globo (último paso)"
+                type: string
               - name: terminar
                 label: "Volver al principio"
                 type: string
@@ -1163,6 +1166,27 @@ content:
               - name: y_mas
                 label: "Y mas"
                 type: string
+              - name: ped
+                label: "Versión pedagógica"
+                type: string
+              - name: pista_paso
+                label: "Paso {n} de {t}"
+                type: string
+              - name: siguiente
+                label: "Siguiente"
+                type: string
+              - name: anterior
+                label: "Anterior"
+                type: string
+              - name: al_principio
+                label: "Volver al principio"
+                type: string
+              - name: pensar
+                label: "Para pensar"
+                type: string
+              - name: lejos
+                label: "Para ir más lejos"
+                type: string
               - name: paginas
                 label: "Paginas (botón del menú en pantallas angostas)"
                 type: string
@@ -1726,6 +1750,394 @@ content:
               - name: nota
                 label: "Nota de la leyenda"
                 type: string
+          - name: pedagogica
+            label: "Versión pedagógica (quince pasos)"
+            type: object
+            fields:
+              - name: proletariado
+                label: "Quién trabaja"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: plustrabajo
+                label: "El tiempo sin pagar"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: titulo_2
+                    label: "Título (superficie «Billonarios»)"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: texto_1
+                    label: "Texto (superficie «Plustrabajo»)"
+                    type: text
+                  - name: texto_2
+                    label: "Texto (superficie «Billonarios»)"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: transferencias
+                label: "El trabajo que viaja"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: mina
+                label: "La mina del mundo"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: guerra
+                label: "La guerra"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: armas
+                label: "Las armas"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: antagonismo
+                label: "Las luchas"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: hambre
+                label: "El hambre"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: pobreza
+                label: "La pobreza"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: ia
+                label: "La IA"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: criminal
+                label: "Lo ilegal"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: imperialismo
+                label: "El poder"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: reaccion
+                label: "La reacción"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: mujeres
+                label: "El cuidado"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: malestar
+                label: "El malestar"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
           - name: fotos
             label: "Fotografías de la lucha de clases (pie, fecha y nota)"
             type: object

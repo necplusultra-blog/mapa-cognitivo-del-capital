@@ -24,7 +24,7 @@
   <a class="marca" href="./">Cognitive Map of Capital</a>
   <nav id="sitio" aria-label="Pages"><a href="map.html">Map</a><a href="globe.html" aria-current="page">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav>
   <div id="barra">
-    <a class="ped" href="map.html#ped">Learning version</a>
+    <button id="b-ped" class="ped" type="button" aria-pressed="false"></button>
     <button id="b-recorrer" type="button"></button>
     <button id="b-panel" type="button" aria-expanded="false" aria-controls="cajon"></button>
     <button id="b-capas" type="button" aria-expanded="false" aria-controls="cajon"></button>
@@ -36,7 +36,8 @@
   <h1 id="titulo">{{cabecera.titulo}}</h1>
   <p id="cifra"></p>
   <div id="formas" role="group" aria-label="Surface of the sphere" hidden></div>
-  <div id="lectura"><p id="glosa"></p><div id="guia" hidden><span id="g-paso"></span><button id="g-ant" type="button"></button><button id="g-sig" type="button"></button><button id="g-salir" type="button" aria-label="×">×</button></div><div id="clave" class="clave"></div><button id="volver" type="button" hidden></button></div>
+  <div id="lectura"><p id="glosa"></p><p id="pista" hidden></p><div id="mas" hidden><p id="pensar"></p><details id="lejos"></details></div><div id="clave" class="clave"></div><button id="volver" type="button" hidden></button></div>
+  <div id="guia" hidden><span id="g-paso"></span><button id="g-ant" type="button"></button><button id="g-sig" type="button"></button><button id="g-salir" type="button" aria-label="×">×</button></div>
 </main>
 <aside id="ficha" hidden aria-live="polite"></aside>
 <section id="cajon" hidden>

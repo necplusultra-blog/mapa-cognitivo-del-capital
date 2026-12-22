@@ -21,6 +21,7 @@ window.MAPA_TEXTOS = {
    "pausar": "Pause",
    "anterior": "Previous",
    "siguiente": "Next",
+   "seguir": "Continue on the Globe",
    "terminar": "Back to the start",
    "paso": "Step {n} of {t}",
    "color": "Separate the threads by",

@@ -13,7 +13,7 @@ import { crearContenido } from 'globo-contenido';
 
 const $ = id => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LANG = document.body.dataset.lang || 'es', BASE = document.body.dataset.base || '', TX = window.GLOBO_TEXTOS, ANCLA = location.hash.slice(1);
+const LANG = document.body.dataset.lang || 'es', BASE = document.body.dataset.base || '', TX = window.GLOBO_TEXTOS;
 const DAT = BASE + 'data/globo_', FIG = BASE + 'globo/';
 const fmt = (x, d = 0) => x == null ? '—' : x.toLocaleString(LANG === 'es' ? 'es-CL' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -42,7 +42,7 @@ async function iniciar() {
   const motor = { actualizar: () => alCambiarDatos(), leyenda: () => pintarLeyenda(), seleccionar: (k, v) => elegir(k, v) };
   const C = crearContenido({ TX, LANG, BASE, d3: window.d3, motor }), S = C.S, T = C.T, X = (k, v) => T('escenas.' + k, v);
   const listo = C.cargar();
-  const est = { escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, libre: null, paso: null, cajon: '', corre: false, foto: null, guia: true };
+  const est = { escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, libre: null, paso: null, cajon: '', corre: false, foto: null, guia: true, ped: false };
 
   // ---------- escena de three.js
   const lienzo = $('lienzo');
@@ -342,6 +342,9 @@ async function iniciar() {
   ];
   const actual = () => est.libre || ESCENAS[est.escena];
   // un texto de escena: la plantilla de escenas.yml con sus variables, o el texto ya compuesto
+  // versión pedagógica: los textos de escenas.pedagogica, con las mismas cifras y variables de cada escena
+  const ped = () => est.ped && !est.libre ? TX.escenas.pedagogica[actual().id] : null, md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  const varsDe = (s, k) => { const v = s[k] && !(s.formas && est.forma === 2) ? s[k]() : {}; return typeof v === 'object' ? v : {}; }, pon = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
   const compone = (s, k) => { const v = s[k] ? s[k]() : {}; return typeof v === 'string' ? v : X(s.id + '.' + k, v); };
 
   // ---------- estado de las capas: el mismo de los paneles (S), que cada escena fija y el mapa a medida combina
@@ -423,9 +426,11 @@ async function iniciar() {
 
   // ---------- estado → página
   function textos() {
-    const s = actual();
-    $('titulo').textContent = s.titulo ? s.titulo() : X(s.id + '.titulo'); const v = compone(s, 'valor'); const cf = compone(s, 'cifra'); $('cifra').innerHTML = v || cf ? `${esc(v)}<small>${esc(cf)}</small>` : '';
-    const g = compone(s, 'glosa'); if (s.html) $('glosa').innerHTML = g; else $('glosa').textContent = g; $('clave').innerHTML = s.clave();
+    const s = actual(), p = ped(), f2 = s.formas && est.forma === 2;
+    $('titulo').textContent = p ? (f2 ? p.titulo_2 : p.titulo) : s.titulo ? s.titulo() : X(s.id + '.titulo'); const v = compone(s, 'valor'); const cf = p && !f2 ? pon(p.cifra, varsDe(s, 'cifra')) : compone(s, 'cifra'); $('cifra').innerHTML = v || cf ? `${esc(v)}<small>${esc(cf)}</small>` : '';
+    const g = compone(s, 'glosa'); if (p) $('glosa').innerHTML = s.formas && est.forma ? md(p['texto_' + est.forma]) : pon(p.texto, varsDe(s, 'glosa'));   // «texto» ya llega convertido de Markdown
+     else if (s.html) $('glosa').innerHTML = g; else $('glosa').textContent = g;
+    $('pista').hidden = $('mas').hidden = !p; if (p) { const gv = varsDe(s, 'glosa'), a = $('mas').dataset.id === s.id; $('pista').textContent = p.pista; if (!a) { $('mas').dataset.id = s.id; $('pensar').innerHTML = `<b>${esc(X('interfaz.pensar'))}</b>${md(p.pensar)}`; $('lejos').innerHTML = `<summary>${esc(X('interfaz.lejos'))}</summary><p>${md(pon(p.lejos, gv))}</p>`; $('lejos').open = false; $('lectura').scrollTop = 0; } } $('clave').innerHTML = s.clave();
     $('anio').textContent = s.meses ? mesTxt(est.mes, true) : est.anio; $('regla').value = s.meses ? est.mes : est.anio;
     $('formas').hidden = !s.formas; document.querySelectorAll('#formas button').forEach((x, i) => x.setAttribute('aria-pressed', i === est.forma));
   }
@@ -500,17 +505,24 @@ async function iniciar() {
     if (est.mes >= FIN) { parar(); volar(14, 8); }
   }
   function mostrar(mover, suave = true) {   // dibuja la escena, el mapa a medida o el paso del recorrido
-    const s = actual(); document.body.classList.toggle('paso', est.paso != null); $('guia').hidden = est.paso == null; $('volver').hidden = !est.libre || est.paso != null;
+    const s = actual(); document.body.classList.toggle('paso', est.paso != null); document.body.classList.toggle('ped', !!ped()); $('b-ped').setAttribute('aria-pressed', est.ped); guiar(); $('volver').hidden = !est.libre || est.paso != null;
     document.querySelectorAll('#escenas button').forEach((b, j) => { const si = j === est.escena && !est.libre; b.setAttribute('aria-current', si); if (si && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 40, behavior: quieto ? 'auto' : 'smooth' }); });
     ponerLuces(); aplicarCapas(suave); pista(); textos(); rotular(s); if (est.cajon) { mandos(); pintarPanel(true); }
     if (s.meses) { cargarFotos(); mesV = -1; if (quieto) ponerMes(FIN); else { ponerMes(est.mes >= FIN ? 2018 : est.mes); correr(); } }
     if (mover && s.ver) volar(s.ver[0], s.ver[1], DIST() * (s.ver[2] || 1));
   }
+  // Anterior y Siguiente: sirven al recorrido y a la versión pedagógica
+  function guiar() {
+    const p = ped(), i = est.escena, t = ESCENAS.length; $('guia').hidden = !p && est.paso == null; $('g-salir').hidden = !!p; $('g-ant').textContent = p ? X('interfaz.anterior') : T('recorrido.anterior');
+    if (p) { $('g-paso').textContent = X('interfaz.pista_paso', { n: i + 1, t }); $('g-ant').disabled = !i; $('g-sig').textContent = X('interfaz.' + (i === t - 1 ? 'al_principio' : 'siguiente')); }
+  }
+  const nombres = () => ESCENAS.forEach(s => { $('e-' + s.id).textContent = est.ped ? TX.escenas.pedagogica[s.id].nombre : X(s.id + '.nombre'); });
+  function pedagogica(si) { est.ped = si; nombres(); if (si && est.cajon) cajon(est.cajon); escena(est.escena); }
   function escena(i, mover = true) {
     if (reloj || est.corre) parar(); if (est.foto) abrir(null); if (actual().meses && !ESCENAS[i].meses) est.anio = 0; est.libre = null; est.paso = null; est.escena = i; est.forma = ESCENAS[i].formas ? est.forma : 0;
     const s = ESCENAS[i]; fijarS(typeof s.s === 'function' ? s.s() : s.s); if (!est.anio) ponerAnio(2025);
     if (est.vuelta) { const y = est.vuelta; est.vuelta = 0; ponerAnio(y); }
-    mostrar(mover); if (location.hash.slice(1) !== s.id) try { history.replaceState(null, '', '#' + s.id); } catch (e) { /* sin historial */ }
+    mostrar(mover); const h = '#' + (est.ped ? 'ped/' : '') + s.id; if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) { /* sin historial */ }
   }
   function forma(i) { est.forma = i; const s = ESCENAS[est.escena]; fijarS(typeof s.s === 'function' ? s.s() : s.s); textos(); if (est.cajon) pintarPanel(true); if (i === 2) volar(24, -40); if (i === 1) volar(22, 82); }
 
@@ -567,7 +579,7 @@ async function iniciar() {
     if (est.anio !== 2025 && !c.reproducir) ponerAnio(2025); O.autoRotate = false; mostrar(true); if (c.reproducir && !quieto) { ponerAnio(2000); setTimeout(() => { if (est.paso === n) $('tocar').click(); }, 1900); }
     $('g-paso').textContent = T('recorrido.paso', { n: n + 1, total: L.length }); $('g-ant').disabled = !n; $('g-sig').textContent = T('recorrido.' + (n === L.length - 1 ? 'terminar' : 'siguiente'));
   }
-  $('g-ant').textContent = T('recorrido.anterior'); $('g-ant').onclick = () => recorrido(est.paso - 1); $('g-sig').onclick = () => recorrido(est.paso + 1); $('g-salir').onclick = () => escena(est.escena); $('b-recorrer').onclick = () => listo.then(() => recorrido(0));
+  $('g-ant').textContent = T('recorrido.anterior'); $('g-ant').onclick = () => ped() ? escena(est.escena - 1) : recorrido(est.paso - 1); $('g-sig').onclick = () => ped() ? escena((est.escena + 1) % ESCENAS.length) : recorrido(est.paso + 1); $('b-ped').onclick = () => pedagogica(!est.ped); $('g-salir').onclick = () => escena(est.escena); $('b-recorrer').onclick = () => listo.then(() => recorrido(0));
   let reloj = null; const rotulo = () => { $('tocar').textContent = T(reloj || est.corre ? 'mandos.pausar' : 'mandos.reproducir'); };
   function parar() { clearInterval(reloj); reloj = null; est.corre = false; rotulo(); }
   function correr() { est.corre = true; est.guia = true; if (est.mes >= FIN - .01) ponerMes(2018); rotulo(); }
@@ -622,7 +634,8 @@ async function iniciar() {
     const h = est.foto ? null : bajoCursor(e.clientX, e.clientY), i = h ? 0 : paisEn(e.clientX, e.clientY), k = IDS[i - 1]; U.uSob.value = P[k] ? i : 0;
     if (h) { $('tip').innerHTML = h; $('tip').hidden = false; colocarTip(); S.hover = null; } else if (hayC && P[k]) { S.hover = k; C.tip(); $('tip').querySelectorAll('div').forEach((x, j) => { if (j > 9) x.remove(); }); colocarTip(); } else quitarTip(); lienzo.style.cursor = U.uSob.value ? 'pointer' : ''; });
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (est.paso != null) escena(est.escena); ficha(null); if (est.foto) abrir(null); } });
-  addEventListener('hashchange', () => { const i = ESCENAS.findIndex(s => '#' + s.id === location.hash); if (i >= 0 && i !== est.escena) escena(i); });
+  addEventListener('hashchange', () => { const [si, i] = deHash(); if (i >= 0) est.escena = i; if (si !== est.ped) pedagogica(si); else if (i >= 0) escena(i); });
+  const deHash = () => { const q = location.hash.slice(1).split('/'); return [q[0] === 'ped', ESCENAS.findIndex(s => s.id === q[q.length - 1])]; };
 
   // ---------- bucle
   let t0 = performance.now(); const sua = x => x * x * x * (x * (6 * x - 15) + 10);
@@ -642,8 +655,8 @@ async function iniciar() {
   [['b-panel', 'analisis'], ['b-capas', 'capas'], ['b-recorrer', 'recorrer'], ['p-panel', 'analisis'], ['p-capas', 'capas'], ['volver', 'escena']].forEach(([a, b]) => { $(a).textContent = X('interfaz.' + b); }); $('cierra-cajon').setAttribute('aria-label', X('interfaz.cerrar')); $('escenas').setAttribute('aria-label', X('interfaz.escenas'));
   $('b-menu').textContent = X('interfaz.paginas'); $('b-menu').onclick = () => { const a = $('sitio').classList.toggle('abierto'); $('b-menu').setAttribute('aria-expanded', a); };
   // el otro idioma se abre en la misma escena
-  const idioma = document.querySelector('.cambiar-idioma'), hrefI = idioma.getAttribute('href'); idioma.addEventListener('click', () => { idioma.href = hrefI + '#' + ESCENAS[est.escena].id; }); rotulo();
-  fijarS({ columnas: 'obreros' }); encuadre(); const i0 = Math.max(0, ESCENAS.findIndex(s => s.id === ANCLA));
+  const idioma = document.querySelector('.cambiar-idioma'), hrefI = idioma.getAttribute('href'); idioma.addEventListener('click', () => { idioma.href = hrefI + '#' + (est.ped ? 'ped/' : '') + ESCENAS[est.escena].id; }); rotulo();
+  fijarS({ columnas: 'obreros' }); encuadre(); const [ped0, j0] = deHash(), i0 = Math.max(0, j0); est.ped = ped0; nombres(); $('b-ped').textContent = X('interfaz.ped');
   cam.position.copy(esf(ESCENAS[i0].ver[0], ESCENAS[i0].ver[1] + 40, DIST() + 1.2));
   flujosAnio(2025); granero(2025); armas(2025); espigas(2025); ponerLuces(); colorear('base', false);
   listo.then(() => { hayC = true; aplicarCapas(); textos(); rotular(actual()); pintarPanel(true); }).catch(e => console.error(e));

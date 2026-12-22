@@ -17,6 +17,7 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 
 **Pestaña Globo nueva**
 
+- **Versión pedagógica del globo**: quince pasos, uno por escena, con texto llano, pista, pregunta y «Para ir más lejos», en español e inglés (`contenido/globo.yml`, «escenas» → «pedagogica»). El último paso pedagógico del Mapa continúa en el Globo.
 - **Quince escenas**: proletariado, plustrabajo, transferencias, mina planetaria, guerra, armas, lucha de clases, granero y hambre, pobreza, IA, cocaína y oro, imperialismo, reacción, mujeres y salud mental. Cada punto y cada partícula es una cantidad fija.
 - **La esfera se deforma** según el plustrabajo o los billonarios de cada país (cartograma por difusión; Gastner y Newman, 2004).
 - **Lucha de clases** con reloj mensual, epicentros en movimiento y diecisiete fotografías libres de Wikimedia Commons, con autoría y licencia.

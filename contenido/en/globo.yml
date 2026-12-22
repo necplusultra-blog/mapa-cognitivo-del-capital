@@ -36,6 +36,13 @@ escenas:
     foto: 'Photo: '
     ver_foto: 'See the photograph: '
     y_mas: and {n} more
+    ped: Learning version
+    pista_paso: Step {n} of {t}
+    siguiente: Next
+    anterior: Previous
+    al_principio: Back to the start
+    pensar: Something to think about
+    lejos: Going further
     paginas: Pages
     meses:
     - January
@@ -260,6 +267,210 @@ escenas:
     glosa: A social rate, not a sum of private cases. Some {n} million people work 49 hours or more a
       week in the countries with records.
     nota: Rate per 100,000 inhabitants, age-standardised
+  pedagogica:
+    proletariado:
+      nombre: Who works
+      titulo: Who makes the things you use?
+      cifra: people work for a wage and create surplus value ({anio})
+      texto: 'Each point of light is 100,000 people who work for a wage and whose labour makes a capital
+        grow: in factories, fields, mines, workshops and transport. Marx called them **productive workers**.
+        Almost half live in two countries: {a} ({na} million) and {b} ({nb}).'
+      pista: Turn the Earth and look for the places where most lights gather.
+      pensar: Look at the label on your clothes or your phone. Which country was it made in? Are there many
+        lights there?
+      lejos: “Productive” does not mean useful or important. Cooking at home, caring for others or teaching
+        in a state school are necessary kinds of work, but they create no surplus value for a capital. The
+        word says which labour valorises capital, not which work is worthwhile.
+    plustrabajo:
+      nombre: Unpaid time
+      titulo: What if the map showed unpaid labour?
+      titulo_2: What if the map counted billionaires?
+      cifra: hours of surplus labour in a year ({anio})
+      texto: 'One part of the working day pays for the wage. The rest, **surplus labour**, goes to the employer.
+        An ordinary map does not show where it comes from. Press “Surplus labour”, above: each country comes
+        to take up the space of the hours it hands over.'
+      texto_1: Now the Earth has the shape of the **surplus labour** of 2025. India and China cover almost
+        half the surface of the economies measured. Canada, Australia and Russia, huge on an ordinary map,
+        shrink.
+      texto_2: And this is the Earth according to where billionaires live (2026). The United States grows;
+        Africa almost disappears. Go back to “Surplus labour” and compare the two shapes.
+      pista: Switch between “Territory”, “Surplus labour” and “Billionaires”.
+      pensar: Which countries grow on one map and shrink on the other? Why might that be?
+      lejos: 'The colour shows the rate of surplus value: how many hours of surplus labour there are for
+        each hour that pays for wages. A country may hand over a great deal of surplus labour because its
+        rate is high or because a huge number of people work there. Those are different things, and the
+        map lets you see them separately: one in the colour, the other in the size.'
+    transferencias:
+      nombre: Labour that travels
+      titulo: What is exchanged when two countries trade?
+      cifra: hours of labour pass from some countries to others through trade ({anio})
+      texto: 'Imagine you swap something that took you ten hours for something that took two. The price
+        is the same, but you handed over eight extra hours. Between countries it happens every day. Each
+        particle is 50 million hours: they leave in red from the country that hands over more and arrive
+        in blue at the one that receives more. The largest transfer goes from {a} to {b}.'
+      pista: Choose a country and see whether red threads leave it or blue ones arrive.
+      pensar: If both countries accept the price, how can one hand over more labour than the other?
+      lejos: Nobody needs to cheat anybody. The price does not say how many hours each thing took in each
+        place. Where production has more machines and better techniques, an hour of labour yields commodities
+        that sell for more money. This is called value transfer or unequal exchange, and people who study
+        Marx still debate how to measure it.
+    mina:
+      nombre: The world's mine
+      titulo: Where does your phone come from?
+      cifra: in oil, coal and metals crosses borders ({anio})
+      texto: A phone contains dozens of metals. To make it, and to move almost everything else, the whole
+        planet is drilled. Each particle is 500 million dollars in oil, gas, coal or metals travelling from
+        one country to another. Martín Arboleda calls that system the **planetary mine**.
+      pista: Read the labels and find which mineral comes from each country.
+      pensar: Who keeps the money from a mine? And who is left with the hole?
+      lejos: It suits capital for raw materials to be cheap, because it then invests less in each product.
+        Marx called this the cheapening of constant capital, and it is one of the causes that counteract
+        the fall in the rate of profit. It also pushes for mines to be opened ever further away and ever
+        deeper.
+    guerra:
+      nombre: War
+      titulo: Where is there war?
+      cifra: people died in wars and other armed attacks in {anio}
+      texto: 'Each red spike is a place where people died in a war or another armed attack. The taller it
+        is, the more deaths there were. They are not isolated accidents: war moves from place to place from
+        one year to the next, but it does not stop.'
+      pista: Press “Play” and watch how it moves from the year 2000.
+      pensar: What do the places where war lasts for many years have in common?
+      lejos: War destroys, and at the same time it is part of the normal working of this world. States spend
+        on it part of the surplus value they collect, and the arms industry turns it into profit. That is
+        why the site speaks of a **permanent state of war**.
+    armas:
+      nombre: Arms
+      titulo: Who arms whom?
+      cifra: of the heavy weapons that pass from one country to another come from the US ({anio})
+      texto: Aircraft, tanks, ships and missiles cross borders too. In red, those leaving the United States;
+        in violet, Russia; in ochre, China. The largest shipment of the year goes from {a} to {b}. The hundred
+        largest arms companies sold {n} billion dollars' worth in {y}.
+      pista: Move forward year by year and see where they go.
+      pensar: What else could be done with that money and that labour?
+      lejos: 'The arms industry works like any other: it hires workers and obtains surplus value. What is
+        particular is who buys from it. Its customers are above all states, which pay with part of the surplus
+        value of the whole society. Without military budgets, that business would not exist.'
+    antagonismo:
+      nombre: Struggles
+      titulo: Where do people protest, and why?
+      cifra: major struggles over work or the means of life, from January 2018 to {mes}
+      texto: 'Each wave is born where a major protest or a general strike began. The red ones are about
+        work: wages, pensions, labour laws. The ochre ones, about the price of what people need to live:
+        fuel, transport, bread, electricity. The clock moves by itself, month by month, and photographs
+        appear.'
+      pista: Stop the clock when a photograph appears and read it.
+      pensar: What protests were there in your country in these years? Why did they begin?
+      lejos: 'For Marx, there is more than anger in these struggles. Those who live on a wage and those
+        who live on profit depend on one another and, at the same time, have opposed interests. That opposition
+        lies within capital, not outside it: it is called **class antagonism**. The map shows where it breaks
+        out; it does not predict where it will.'
+    hambre:
+      nombre: Hunger
+      titulo: If there is food for everyone, why is there hunger?
+      cifra: people do not get enough to eat ({anio})
+      texto: 'The world produces {kcal} plant kilocalories per person per day, and about {ader} are needed.
+        There would be enough for everyone. And yet each point is 100,000 people who go hungry. Food is
+        a **commodity**: it travels to those who can pay for it, not to those who need it.'
+      pista: 'Follow the yellow particles: they are grains and other foods moving from country to country.'
+      pensar: What would have to change for food to reach hungry people first?
+      lejos: 'Part of those calories is not eaten by people: it feeds animals, becomes fuel or is lost.
+        Marx distinguished between the use-value of a thing, that it serves some purpose, and its value,
+        which allows it to be sold. When value rules, abundance and hunger can exist at the same time.'
+    pobreza:
+      nombre: Poverty
+      titulo: Can you live on three dollars a day?
+      cifra: people live on less than 3 dollars a day ({anio})
+      texto: 'Each point is 200,000 people who live on less than three dollars a day. {n} billion live on
+        less than 8.30 dollars, {p}% of humanity. In rich countries poverty looks different: {h} million
+        homeless people recorded in 39 countries.'
+      pista: Move the year and see where the lights go out and where they do not.
+      pensar: Make a list of what is spent on you in a day. What would be left out with three dollars?
+      lejos: 'These dollars are adjusted so that they buy the same everywhere. The three-dollar line measures
+        only the most extreme misery: someone living on four is still poor. And poverty is not only having
+        little. It is depending on selling one''s own labour power, or finding no one to sell it to.'
+    ia:
+      nombre: AI
+      titulo: Who profits from artificial intelligence?
+      cifra: made by eight companies in a year
+      texto: 'Eight US companies sell software, advertising, chips and artificial intelligence services
+        all over the world. The threads show which countries their profit comes from and where it goes:
+        the cities of their headquarters. The site reads it as surplus value that other workers created
+        and that these companies **appropriate**.'
+      pista: See how many threads end on the west coast of the United States.
+      pensar: When you use a free app, where does the money the company makes come from?
+      lejos: 'A company can make a huge profit with few workers if it controls something the others need:
+        chips, data centres, search engines. Marx distinguishes between producing surplus value and appropriating
+        it. In competition, part of the surplus value of the whole society ends up with those who hold that
+        advantage.'
+    criminal:
+      nombre: The illegal
+      titulo: Is the illegal capitalism too?
+      cifra: 'of the surplus value measured in the world: that is what the criminal branch adds, on a low
+        and a high estimate (2024)'
+      texto: Cocaine and illegal gold are produced with labour and sold to make money, like any other **commodity**.
+        The fact that the law forbids them does not change that. It changes the price, and how much violence
+        surrounds the business. The white threads are cocaine routes; the golden ones, illegal or undeclared
+        gold.
+      pista: 'Follow the golden threads: many reach Dubai and Switzerland, where gold acquires a legal existence.'
+      pensar: Who takes the risk in this business, and who keeps the money?
+      lejos: 'Prohibition makes the commodity dearer, and whoever controls the route collects the difference:
+        it is a rent. There is forced labour in these branches too. Those who do it are not paid in money,
+        but they are given the means to stay alive, and what they produce is sold like everything else.
+        That is why this labour also creates value.'
+    imperialismo:
+      nombre: Power
+      titulo: How does one country rule over another?
+      cifra: hours of surplus labour leave low- and middle-income countries each year
+      texto: 'The threads link the great powers to their **military bases** in other countries. At the same
+        time, money leaves low- and middle-income countries: {r} billion dollars in profits, interest and
+        other income (2024), and {d} billion to pay their debts (2025). Here the power of arms and the power
+        of money can be seen together.'
+      pista: 'Hover over the diamonds: they are contested territories.'
+      pensar: A country may have its own flag and government. Is that enough to decide for itself?
+      lejos: 'Lenin and Rosa Luxemburg explained imperialism more than a hundred years ago: large capitals
+        and states competing for markets, raw materials and territories. Whether those explanations are
+        enough is debated today. Under “Analysis” you can compare several readings, including this site''s.'
+    reaccion:
+      nombre: Reaction
+      titulo: Why do these parties join together?
+      cifra: countries have parties or governments in these networks; in {m} they lead the government
+      texto: 'In many countries, parties have grown that call for a hard line, less immigration and a return
+        to the values of the past. They do not act alone: they meet in international networks such as Patriots
+        for Europe, the Madrid Forum or CPAC. The threads show those networks. In red, the countries where
+        they lead the government.'
+      pista: Find your country. What colour is it?
+      pensar: What fears do these parties speak to? Whom do they blame?
+      lejos: 'Those who study the phenomenon do not even agree on its name: late fascism, post-fascism,
+        crisis ideologies. This site calls it “new forms of reaction” and relates it to the crisis of contemporary
+        capitalism. Under “Analysis” you will find the different readings and the data for each country.'
+    mujeres:
+      nombre: Care
+      titulo: Who cooks, cleans and cares?
+      cifra: hours of unpaid care every day; women do {p}% of them (ILO)
+      texto: 'For someone to be able to go to work, another person cooked, washed and looked after the children
+        or the grandparents. That **care work** is hardly ever paid, and it is done above all by women.
+        The stronger the colour, the more hours a day. The points show another side of that inequality:
+        each one is 100 women killed in a year.'
+      pista: Choose a country and see under “Analysis” how many hours women spend and how many men do.
+      pensar: Who does those tasks in your home? How many hours a day?
+      lejos: Capital needs there to be workers every morning, but it does not pay for the work of raising
+        and caring for them. Silvia Federici, Leopoldina Fortunati and Roswitha Scholz explain in different
+        ways how patriarchy and capitalism are related. Under “Analysis” you can compare them.
+    malestar:
+      nombre: Distress
+      titulo: Is feeling bad just a personal matter?
+      cifra: deaths by suicide per 100,000 inhabitants in the world, {anio} (WHO)
+      texto: 'This map deals with a delicate subject: how many people die by suicide in each country. Behind
+        each number there is a life and there are many causes. But the figures change with place and time,
+        which suggests that the way we live matters too. **If you or someone you know is having a hard time,
+        tell someone you trust or look for a helpline in your country. Asking for help works.**'
+      pista: Move the year and see how the world figure changes.
+      pensar: Which things in everyday life make people feel less alone?
+      lejos: 'There is no single cause. Some {n} million people work 49 hours or more a week in the countries
+        with records, and that harms health. But the countries with greater exploitation are not those that
+        record more suicides. The map does not say that one thing produces the other: it says that mental
+        health is also a social matter.'
   fotos:
   - clave: fra1
     pie: Yellow vests on the Champs-Élysées, Paris

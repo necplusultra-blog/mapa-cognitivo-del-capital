@@ -34,6 +34,13 @@ window.GLOBO_TEXTOS = {
    "foto": "Foto: ",
    "ver_foto": "Ver la fotografía: ",
    "y_mas": "y {n} más",
+   "ped": "Versión pedagógica",
+   "pista_paso": "Paso {n} de {t}",
+   "siguiente": "Siguiente",
+   "anterior": "Anterior",
+   "al_principio": "Volver al principio",
+   "pensar": "Para pensar",
+   "lejos": "Para ir más lejos",
    "paginas": "Páginas",
    "meses": [
     "enero",
@@ -245,6 +252,146 @@ window.GLOBO_TEXTOS = {
    "cifra": "muertes por suicidio por cada 100.000 habitantes en el mundo, {anio} (OMS)",
    "glosa": "Una tasa social, no una suma de casos privados. Unos {n} millones de personas trabajan 49 horas o más por semana en los países con registro.",
    "nota": "Tasa por cada 100.000 habitantes, estandarizada por edad"
+  },
+  "pedagogica": {
+   "proletariado": {
+    "nombre": "Quién trabaja",
+    "titulo": "¿Quién hace las cosas que usas?",
+    "cifra": "de personas trabajan por un salario y crean plusvalor ({anio})",
+    "texto": "Cada punto de luz son 100.000 personas que trabajan por un salario y cuyo trabajo hace crecer un capital: en fábricas, campos, minas, talleres y transportes. Marx las llamó <strong>obreros productivos</strong>. Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}).",
+    "pista": "Gira la Tierra y busca dónde se juntan más luces.",
+    "pensar": "Mira la etiqueta de tu ropa o de tu teléfono. ¿En qué país se hizo? ¿Hay muchas luces allí?",
+    "lejos": "«Productivo» no quiere decir útil ni importante. Cocinar en casa, cuidar o enseñar en una escuela pública son trabajos necesarios, pero no crean plusvalor para un capital. La palabra dice qué trabajo valoriza al capital, no qué trabajo vale la pena."
+   },
+   "plustrabajo": {
+    "nombre": "El tiempo sin pagar",
+    "titulo": "¿Y si el mapa mostrara el trabajo sin pagar?",
+    "titulo_2": "¿Y si el mapa contara billonarios?",
+    "cifra": "de horas de plustrabajo en un año ({anio})",
+    "texto": "Una parte de la jornada paga el salario. El resto, el <strong>plustrabajo</strong>, queda para quien emplea. En un mapa común no se ve de dónde sale. Pulsa «Plustrabajo», arriba: cada país pasa a ocupar el espacio de las horas que entrega.",
+    "texto_1": "Ahora la Tierra tiene la forma del **plustrabajo** de 2025. India y China cubren casi la mitad de la superficie de las economías medidas. Canadá, Australia y Rusia, enormes en el mapa común, se encogen.",
+    "texto_2": "Y esta es la Tierra según dónde viven los billonarios (2026). Estados Unidos crece; África casi desaparece. Vuelve a «Plustrabajo» y compara las dos formas.",
+    "pista": "Cambia entre «Territorio», «Plustrabajo» y «Billonarios».",
+    "pensar": "¿Qué países crecen en un mapa y se encogen en el otro? ¿Por qué será?",
+    "lejos": "El color muestra la tasa de plusvalor: cuántas horas de plustrabajo hay por cada hora que paga el salario. Un país puede entregar mucho plustrabajo porque su tasa es alta o porque en él trabaja muchísima gente. Son cosas distintas, y el mapa permite verlas por separado: una en el color, la otra en el tamaño."
+   },
+   "transferencias": {
+    "nombre": "El trabajo que viaja",
+    "titulo": "¿Qué se intercambia cuando dos países comercian?",
+    "cifra": "de horas de trabajo pasan de unos países a otros por el comercio ({anio})",
+    "texto": "Imagina que cambias algo que te costó diez horas por algo que costó dos. El precio es el mismo, pero entregaste ocho horas de más. Entre países pasa todos los días. Cada partícula son 50 millones de horas: salen en rojo del país que entrega más y llegan en azul al que recibe más. El mayor traspaso va de {a} a {b}.",
+    "pista": "Elige un país y mira si de él salen hilos rojos o le llegan azules.",
+    "pensar": "Si los dos países aceptan el precio, ¿cómo puede uno entregar más trabajo que el otro?",
+    "lejos": "No hace falta que nadie engañe a nadie. El precio no dice cuántas horas costó cada cosa en cada lugar. Donde la producción tiene más máquinas y mejores técnicas, una hora de trabajo da mercancías que se venden por más dinero. A eso se le llama transferencia de valor o intercambio desigual, y quienes estudian a Marx discuten todavía cómo medirlo."
+   },
+   "mina": {
+    "nombre": "La mina del mundo",
+    "titulo": "¿De dónde sale tu teléfono?",
+    "cifra": "de dólares en petróleo, carbón y metales cruzan fronteras ({anio})",
+    "texto": "Un teléfono lleva decenas de metales. Para hacerlo, y para mover casi todo lo demás, se perfora el planeta entero. Cada partícula son 500 millones de dólares en petróleo, gas, carbón o metales que viajan de un país a otro. Martín Arboleda llama a ese sistema la <strong>mina planetaria</strong>.",
+    "pista": "Lee los rótulos y busca qué mineral sale de cada país.",
+    "pensar": "¿Quién se queda con el dinero de una mina? ¿Y quién se queda con el agujero?",
+    "lejos": "Al capital le conviene que las materias primas sean baratas, porque así invierte menos en cada producto. Marx llamó a eso abaratamiento del capital constante, y es una de las causas que contrarrestan la caída de la tasa de ganancia. También empuja a abrir minas cada vez más lejos y más hondas."
+   },
+   "guerra": {
+    "nombre": "La guerra",
+    "titulo": "¿Dónde hay guerra?",
+    "cifra": "personas murieron por guerras y otros ataques armados en {anio}",
+    "texto": "Cada espiga roja es un lugar donde murieron personas en una guerra o en otro ataque armado. Cuanto más alta es, más muertes hubo. No son accidentes sueltos: la guerra cambia de lugar de un año a otro, pero no se detiene.",
+    "pista": "Pulsa «Reproducir» y mira cómo se mueve desde el año 2000.",
+    "pensar": "¿Qué tienen en común los lugares donde la guerra dura muchos años?",
+    "lejos": "La guerra destruye, y a la vez forma parte del funcionamiento normal de este mundo. Los Estados gastan en ella una parte del plusvalor que recaudan, y la industria de armas la convierte en ganancia. Por eso el sitio habla de un **estado de guerra permanente**."
+   },
+   "armas": {
+    "nombre": "Las armas",
+    "titulo": "¿Quién arma a quién?",
+    "cifra": "de las armas pesadas que pasan de un país a otro salen de EE.UU. ({anio})",
+    "texto": "Aviones, tanques, barcos y misiles también cruzan fronteras. En rojo, los que salen de Estados Unidos; en violeta, de Rusia; en ocre, de China. El mayor envío del año va de {a} a {b}. Las cien mayores empresas de armas vendieron {n} mil millones de dólares en {y}.",
+    "pista": "Avanza año por año y mira hacia dónde van.",
+    "pensar": "¿Qué otra cosa se podría hacer con ese dinero y con ese trabajo?",
+    "lejos": "La industria de armas funciona como cualquier otra: contrata trabajadores y obtiene plusvalor. Lo particular es quién le compra. Sus clientes son sobre todo los Estados, que pagan con una parte del plusvalor de toda la sociedad. Sin presupuestos militares, ese negocio no existiría."
+   },
+   "antagonismo": {
+    "nombre": "Las luchas",
+    "titulo": "¿Dónde protesta la gente, y por qué?",
+    "cifra": "grandes luchas por el trabajo o por los medios de vida, de enero de 2018 a {mes}",
+    "texto": "Cada onda nace donde empezó una gran protesta o una huelga general. Las rojas son por el trabajo: salarios, pensiones, leyes laborales. Las ocres, por el precio de lo que se necesita para vivir: combustible, transporte, pan, electricidad. El reloj avanza solo, mes por mes, y van apareciendo fotografías.",
+    "pista": "Detén el reloj cuando aparezca una fotografía y léela.",
+    "pensar": "¿Qué protestas hubo en tu país en estos años? ¿Por qué empezaron?",
+    "lejos": "Para Marx, en estas luchas hay algo más que enojo. Quien vive de un salario y quien vive de la ganancia dependen uno del otro y, al mismo tiempo, tienen intereses opuestos. Esa oposición está dentro del capital, no fuera de él: se llama **antagonismo de clase**. El mapa muestra dónde estalla; no predice dónde lo hará."
+   },
+   "hambre": {
+    "nombre": "El hambre",
+    "titulo": "Si hay comida para todos, ¿por qué hay hambre?",
+    "cifra": "de personas no comen lo suficiente ({anio})",
+    "texto": "Se producen {kcal} kilocalorías vegetales por persona y día, y hacen falta unas {ader}. Alcanzaría para todos. Y sin embargo cada punto son 100.000 personas que pasan hambre. La comida es una <strong>mercancía</strong>: viaja hacia quien puede pagarla, no hacia quien la necesita.",
+    "pista": "Sigue las partículas amarillas: son granos y otros alimentos que cambian de país.",
+    "pensar": "¿Qué tendría que cambiar para que la comida llegara primero a quien tiene hambre?",
+    "lejos": "Una parte de esas calorías no la comen personas: alimenta animales, se vuelve combustible o se pierde. Marx distinguía entre el valor de uso de una cosa, que sirva para algo, y su valor, que permite venderla. Cuando manda el valor, la abundancia y el hambre pueden existir al mismo tiempo."
+   },
+   "pobreza": {
+    "nombre": "La pobreza",
+    "titulo": "¿Se puede vivir con tres dólares al día?",
+    "cifra": "de personas viven con menos de 3 dólares diarios ({anio})",
+    "texto": "Cada punto son 200.000 personas que viven con menos de tres dólares al día. Con menos de 8,30 dólares viven {n} mil millones, el {p} % de la humanidad. En los países ricos la pobreza se ve de otra manera: {h} millones de personas sin hogar registradas en 39 países.",
+    "pista": "Mueve el año y mira dónde se apagan las luces y dónde no.",
+    "pensar": "Haz una lista de lo que se gasta en ti en un día. ¿Qué quedaría fuera con tres dólares?",
+    "lejos": "Estos dólares están ajustados para que compren lo mismo en todas partes. La línea de tres dólares sólo mide la miseria más extrema: quien vive con cuatro sigue siendo pobre. Y la pobreza no es sólo tener poco. Es depender de vender la propia fuerza de trabajo, o no encontrar a quién vendérsela."
+   },
+   "ia": {
+    "nombre": "La IA",
+    "titulo": "¿Quién gana con la inteligencia artificial?",
+    "cifra": "de dólares ganaron ocho empresas en un año",
+    "texto": "Ocho empresas de Estados Unidos venden en todo el mundo programas, publicidad, chips y servicios de inteligencia artificial. Los hilos muestran desde qué países llega su ganancia y hasta dónde: las ciudades de sus sedes. El sitio la lee como plusvalor que crearon otros trabajadores y que estas empresas se <strong>apropian</strong>.",
+    "pista": "Mira cuántos hilos terminan en la costa oeste de Estados Unidos.",
+    "pensar": "Cuando usas una aplicación gratis, ¿de dónde sale el dinero que gana la empresa?",
+    "lejos": "Una empresa puede ganar muchísimo con pocos trabajadores si controla algo que las demás necesitan: chips, centros de datos, buscadores. Marx distingue entre producir plusvalor y apropiarse de él. En la competencia, una parte del plusvalor de toda la sociedad va a parar a quienes tienen esa ventaja."
+   },
+   "criminal": {
+    "nombre": "Lo ilegal",
+    "titulo": "¿Lo ilegal también es capitalismo?",
+    "cifra": "del plusvalor medido en el mundo: eso suma la rama criminal, según un cálculo bajo y otro alto (2024)",
+    "texto": "La cocaína y el oro ilegal se producen con trabajo y se venden para ganar dinero, como cualquier <strong>mercancía</strong>. Que la ley los prohíba no cambia eso. Cambia el precio, y cuánta violencia rodea al negocio. Los hilos blancos son rutas de la cocaína; los dorados, del oro ilegal o no declarado.",
+    "pista": "Sigue los hilos dorados: muchos llegan a Dubái y a Suiza, donde el oro adquiere existencia legal.",
+    "pensar": "¿Quién corre el riesgo en este negocio y quién se queda con el dinero?",
+    "lejos": "La prohibición encarece la mercancía, y quien controla la ruta cobra esa diferencia: es una renta. En estas ramas hay también trabajo forzado. A quienes lo hacen no les pagan con dinero, pero les dan los medios para seguir vivos, y lo que producen se vende como lo demás. Por eso ese trabajo también crea valor."
+   },
+   "imperialismo": {
+    "nombre": "El poder",
+    "titulo": "¿Cómo manda un país sobre otro?",
+    "cifra": "de horas de plustrabajo salen al año de los países de ingreso bajo y medio",
+    "texto": "Los hilos unen a las potencias con sus <strong>bases militares</strong> en otros países. Al mismo tiempo, de los países de ingreso bajo y medio sale dinero: {r} mil millones de dólares en ganancias, intereses y otras rentas (2024), y {d} mil millones para pagar sus deudas (2025). Aquí se ven juntos el poder de las armas y el del dinero.",
+    "pista": "Pasa el cursor por los rombos: son territorios en disputa.",
+    "pensar": "Un país puede tener bandera y gobierno propios. ¿Alcanza con eso para decidir por sí mismo?",
+    "lejos": "Lenin y Rosa Luxemburgo explicaron el imperialismo hace más de cien años: grandes capitales y Estados que compiten por mercados, materias primas y territorios. Hoy se discute si esas explicaciones alcanzan. En «Análisis» puedes comparar varias lecturas, incluida la de este sitio."
+   },
+   "reaccion": {
+    "nombre": "La reacción",
+    "titulo": "¿Por qué se juntan estos partidos?",
+    "cifra": "países tienen partidos o gobiernos en estas redes; en {m} encabezan el gobierno",
+    "texto": "En muchos países crecieron partidos que piden mano dura, menos inmigración y volver a valores del pasado. No actúan solos: se reúnen en redes internacionales, como Patriotas por Europa, el Foro de Madrid o la CPAC. Los hilos muestran esas redes. En rojo, los países donde encabezan el gobierno.",
+    "pista": "Busca tu país. ¿De qué color está?",
+    "pensar": "¿A qué miedos les hablan estos partidos? ¿A quién le echan la culpa?",
+    "lejos": "Quienes estudian el fenómeno no están de acuerdo ni en el nombre: fascismo tardío, posfascismo, ideologías de crisis. Este sitio lo llama «nuevas formas de reacción» y lo relaciona con la crisis del capitalismo contemporáneo. En «Análisis» están las distintas lecturas y los datos de cada país."
+   },
+   "mujeres": {
+    "nombre": "El cuidado",
+    "titulo": "¿Quién cocina, limpia y cuida?",
+    "cifra": "de horas de cuidados sin pago cada día; el {p} % las hacen mujeres (OIT)",
+    "texto": "Para que alguien pueda ir a trabajar, otra persona cocinó, lavó y cuidó a los niños o a los abuelos. Ese <strong>trabajo de cuidados</strong> casi nunca se paga, y lo hacen sobre todo mujeres. Cuanto más intenso es el color, más horas al día. Los puntos muestran otra cara de esa desigualdad: cada uno son 100 mujeres asesinadas en un año.",
+    "pista": "Elige un país y mira en «Análisis» cuántas horas dedican las mujeres y cuántas los hombres.",
+    "pensar": "En tu casa, ¿quién hace esas tareas? ¿Cuántas horas al día?",
+    "lejos": "El capital necesita que haya trabajadores cada mañana, pero no paga el trabajo de criarlos y cuidarlos. Silvia Federici, Leopoldina Fortunati y Roswitha Scholz explican de maneras distintas cómo se relacionan el patriarcado y el capitalismo. En «Análisis» puedes compararlas."
+   },
+   "malestar": {
+    "nombre": "El malestar",
+    "titulo": "¿Sentirse mal es sólo cosa de cada uno?",
+    "cifra": "muertes por suicidio por cada 100.000 habitantes en el mundo, {anio} (OMS)",
+    "texto": "Este mapa trata un tema delicado: cuántas personas mueren por suicidio en cada país. Detrás de cada número hay una vida y muchas causas. Pero las cifras cambian según el lugar y la época, y eso indica que también influye cómo vivimos. <strong>Si tú o alguien que conoces lo está pasando mal, cuéntaselo a una persona de confianza o busca una línea de ayuda de tu país. Pedir ayuda sirve.</strong>",
+    "pista": "Mueve el año y mira cómo cambia la cifra del mundo.",
+    "pensar": "¿Qué cosas de la vida diaria hacen que la gente se sienta más acompañada?",
+    "lejos": "No hay una causa única. Unos {n} millones de personas trabajan 49 horas o más por semana en los países con registro, y eso daña la salud. Pero los países con mayor explotación no son los que registran más suicidios. El mapa no dice que una cosa produzca la otra: dice que la salud mental es también un asunto social."
+   }
   },
   "fotos": [
    {
