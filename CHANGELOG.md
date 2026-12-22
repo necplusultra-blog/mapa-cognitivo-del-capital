@@ -1,5 +1,16 @@
 # Cambios
 
+## v1.4.0 (22 de diciembre de 2026)
+
+El globo nuevo reemplaza al anterior en la pestaña Globo (decisión de Pablo). Incluye todo lo de la v1.3.0, que no llegó a publicarse como versión aparte.
+
+- **Quince escenas**: proletariado, plustrabajo, transferencias, mina planetaria, guerra, armas, lucha de clases, granero y hambre, pobreza, IA, cocaína y oro, imperialismo, reacción, mujeres y salud mental. Cada punto y cada partícula es una cantidad fija.
+- **La esfera se deforma** según el plustrabajo o los billonarios de cada país (cartograma por difusión; Gastner y Newman, 2004).
+- **Lucha de clases** con reloj mensual, epicentros en movimiento y diecisiete fotografías libres de Wikimedia Commons, con autoría y licencia.
+- Conserva lo del globo anterior: análisis por capa, fichas, 44 colores, diez flujos y diez marcas combinables («Mapa a medida»), recorrido de 21 pasos, español e inglés.
+- **Todos los textos, editables en Pages CMS** (`contenido/globo.yml`, grupo «escenas»): títulos, cifras, textos breves, leyendas, botones, pies de foto y nombres de los episodios.
+- Módulo nuevo `sismografo/globo_escenas.py`; texturas y cartogramas en `herramientas/globo/`. Se retiran globe.gl y topojson-client.
+
 ## v1.3.0 (13 de diciembre de 2026)
 
 Antagonismo de clase, granero planetario y hambre, indigencia y vivienda, billonarios y monopolios, salud mental, explotación de las mujeres, imperialismo, nuevas formas de reacción y China.

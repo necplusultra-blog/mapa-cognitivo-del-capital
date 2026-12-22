@@ -5,21 +5,495 @@ cabecera:
     proletariado productivo, cuánto plustrabajo rinde cada economía y hacia
     dónde se transfiere el valor en el mercado mundial, en 181 economías, de
     2000 a 2025.
-  saltar: Ir al panel
-  antetitulo: Figura interactiva · Representación planetaria
+  saltar: Ir al texto de la escena
   titulo: El plustrabajo del mundo sobre la esfera
-  bajada: >-
-    Proletariado productivo, masa de plustrabajo, transferencias de valor, la
-    mina planetaria, apropiación, rutas criminales, guerra y lucha de clases en
-    {n} economías, {desde}–{hasta}. Arrastre para girar el globo; pase el cursor
-    o pinche un país para leerlo en el panel; pulse Recorrer para una visita
-    guiada.
+# Escenas del globo: títulos, cifras, textos breves y leyendas de cada escena; botones; nombres de los episodios de
+# la lucha de clases y pies de las fotografías. {n}, {anio}, {a}… son los datos que el globo inserta: no borrarlos.
+escenas:
+  interfaz:
+    analisis: Análisis
+    capas: Capas
+    recorrer: Recorrer
+    cerrar: Cerrar
+    ficha: Todos los datos del país
+    puntos: Puntos
+    puntos_obreros: Proletariado productivo (100.000 cada uno)
+    puntos_plus: Masa de plustrabajo (100 M h cada uno)
+    puntos_plus_neto: Masa neta de plustrabajo (100 M h cada uno)
+    puntos_ninguno: Sin puntos
+    escena: Volver a la escena
+    libre: Mapa a medida
+    libre_cifra: '{n} capas activas'
+    libre_cifra_una: una capa activa
+    libre_cifra_cero: sin capas activas
+    libre_glosa: Combine flujos, marcas y colores a voluntad. El análisis de cada capa aparece en el panel.
+    carga: Cargando los datos del globo
+    error: 'No se pudo cargar el globo: hace falta un navegador con WebGL 2.'
+    mil_m: mil M
+    gente_millones: '{n} millones'
+    gente_millon: 1 millón
+    gente_de: Del orden de {n} de participantes en su punto máximo, según la fuente
+    gente_n: Del orden de {n} participantes en su punto máximo, según la fuente
+    foto: 'Foto: '
+    ver_foto: 'Ver la fotografía: '
+    y_mas: y {n} más
+    paginas: Páginas
+    meses:
+    - enero
+    - febrero
+    - marzo
+    - abril
+    - mayo
+    - junio
+    - julio
+    - agosto
+    - septiembre
+    - octubre
+    - noviembre
+    - diciembre
+    mes_largo: '{m} de {a}'
+    mes_corto: '{m}. {a}'
+    forma_0: Territorio
+    forma_1: Plustrabajo
+    forma_2: Billonarios
+    escenas: Escenas
+  leyenda:
+    obreros: 100.000 proletarios productivos
+    plus: 100 millones de horas de plustrabajo
+    plus_neto: 100 millones de horas de plustrabajo neto
+    icio: 'Transferencia de valor: 50 millones de horas por partícula, del que cede (rojo) al que recibe
+      (azul)'
+    mineria: 'La mina planetaria: 500 millones de dólares por partícula, con el color de su grupo'
+    minas: 'Cuadrado ocre: horas trabajadas en la minería'
+    granero: 'Alimentos básicos: 2 billones de kilocalorías por partícula'
+    nucleos: 'Anillo verde: parte en las calorías vegetales del mundo'
+    ia: 'Ganancia de las corporaciones de la IA: 10 millones de horas por partícula'
+    armas: 'Armas: 10 millones de TIV por partícula; rojo EE.UU., violeta Rusia, ocre China, azul los
+      demás'
+    bases: Bases en el extranjero; rojo EE.UU., violeta Rusia, ocre China, azul los demás
+    redes: Redes de la nueva reacción; azul las europeas, ocre el Foro de Madrid, rojo la CPAC, violeta
+      el Escudo de las Américas
+    muros: 'Muros y vallas: del país que los construye a su vecino'
+    cocaina: Rutas de la cocaína; el caudal sólo distingue volumen alto y bajo
+    oro: Rutas del oro ilegal o no declarado
+    criminal: 'Anillo rojo: país productor de una línea de la rama criminal'
+    guerra: 'Espiga: muertes por violencia organizada en una celda de 0,5°'
+    industria: 'Cuadrado gris: empresas de armas del Top 100 de SIPRI'
+    antag: 'Ondas: epicentros de revueltas y huelgas generales desde 2018; las rojas y ocres, de contenido
+      de clase'
+    focos: 'Rombo: región con más protestas del año (ACLED); anillo discontinuo: protestas laborales en
+      China (CDM)'
+    hambre: 100.000 personas subalimentadas
+    hambruna: 'Anillo pulsante: población en catástrofe (fase 5 de la CIF)'
+    vivienda: 200.000 personas con menos de 3 dólares diarios
+    riqueza: 'Círculo dorado: billonarios; cuadrado azul: sedes de las 50 mayores corporaciones'
+    salud: 'Anillo azul: las doce tasas de suicidio más altas'
+    mujeres: 100 mujeres asesinadas en un año
+    mujeres2: 'Anillo rosa: las doce tasas más altas'
+    imperialismo: 'Rombo: territorio en disputa; azul cadena de valor, ocre mina planetaria, rojo genocidio'
+    reaccion: 'Triángulo: las redes encabezan el gobierno (rojo), lo integran (naranja) o lo apoyan (amarillo)'
+  proletariado:
+    nombre: Proletariado
+    titulo: El proletariado productivo del mundo
+    valor: '{n} M'
+    cifra: de obreros productivos en {anio}
+    glosa: 'Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}). Del valor nuevo que crean
+      se reproducen también las demás clases.'
+    clave_1: 'Un punto de luz: 100.000 obreros productivos'
+    nota: Repartidos según la población de las ciudades y del campo, no según el lugar de trabajo
+  plustrabajo:
+    nombre: Plustrabajo
+    titulo: La Tierra según el plustrabajo
+    titulo_2: La Tierra según sus billonarios
+    valor: '{n} mil M'
+    cifra: de horas de plustrabajo en {anio}
+    cifra_2: billonarios en el mundo, {anio} (Forbes)
+    glosa_0: 'Con su territorio a la vista, el mapa esconde de dónde sale el plustrabajo. Pulse «Plustrabajo»:
+      cada país pasa a ocupar la superficie de las horas que rinde al capital.'
+    glosa_1: Cada país ocupa la superficie de su plustrabajo en 2025. India y China cubren casi la mitad
+      de la superficie de las economías medidas; Canadá, Australia y Rusia se encogen.
+    glosa_2: Cada país ocupa la superficie de los billonarios que viven en él (2026). EE.UU. crece; África,
+      sin apenas billonarios, casi desaparece.
+    nota: 'Color: tasa de plusvalor, en horas'
+  transferencias:
+    nombre: Transferencias
+    titulo: El trabajo que cambia de país
+    valor: '{n} mil M'
+    cifra: de horas pasan de un país a otro por el comercio ({anio})
+    glosa: 'En el intercambio a igual valor, unos países entregan más horas de las que reciben. El mayor
+      traspaso: de {a} a {b}, {n} mil millones de horas.'
+    clave_1: 'Una partícula: 50 millones de horas, del que cede…'
+    clave_2: …al que recibe
+    nota: 'Se dibujan los mayores pares de cada año. Color del país: saldo (rojo cede, azul recibe)'
+  mina:
+    nombre: Mina planetaria
+    titulo: La mina planetaria
+    valor: '{n} mil M'
+    cifra: de dólares en minerales y metales cruzan fronteras ({anio})
+    glosa: La acumulación abarata su capital constante perforando el planeta. Los rótulos nombran al mayor
+      productor de cada mineral clave y su parte de la producción mundial (2024).
+    clave_1: petróleo y gas
+    clave_2: carbón
+    clave_3: minerales metálicos
+    clave_4: otra minería
+    clave_5: metales básicos
+    nota: 'Una partícula: 500 millones de dólares. Color del país: renta de los recursos (% del PIB)'
+  guerra:
+    nombre: Guerra
+    titulo: El estado de guerra permanente
+    valor: '{n}'
+    cifra: muertes por violencia organizada en {anio}
+    glosa: 'La guerra no interrumpe la reproducción del capital: es una de las formas en que se realiza.
+      Reproduzca los años para ver cómo se desplaza sin detenerse.'
+    clave_1: Una espiga por celda de 0,5°; altura según la raíz cuadrada de las muertes (UCDP GED)
+  armas:
+    nombre: Armas
+    titulo: Las armas cruzan fronteras
+    valor: '{n} %'
+    cifra: de las transferencias mundiales de armas salen de EE.UU. en {anio}
+    glosa: El mayor envío del año va de {a} a {b}. Las cien mayores empresas de armas vendieron {n} mil
+      millones de dólares en {y}.
+    clave_1: Desde EE.UU.
+    clave_2: desde Rusia
+    clave_3: desde China
+    clave_4: desde otros países
+    nota: 'Una partícula: 10 millones de TIV, la unidad con que SIPRI mide el volumen de armas mayores
+      entregadas (no su precio)'
+  antagonismo:
+    nombre: Lucha de clases
+    titulo: Donde el antagonismo estalla
+    valor: '{n}'
+    cifra: episodios de contenido de clase, de enero de 2018 a {mes}
+    glosa: 'Huelgas generales y revueltas por los medios de vida: los puntos donde la reproducción de
+      la relación de capital encuentra una resistencia abierta.'
+    clave_1: Conflicto en torno al trabajo; ondas dobles, huelga general
+    clave_2: Conflicto por los medios de subsistencia
+    clave_3: Otros episodios fuertes
+    nota: 'Las ondas duran lo que dura el episodio; después queda una brasa. Una partícula: 50.000 participantes
+      en el punto máximo. Color del país: tasa de plusvalor'
+  hambre:
+    nombre: Granero y hambre
+    titulo: El hambre en la abundancia
+    valor: '{n} M'
+    cifra: de personas subalimentadas en el mundo ({anio})
+    glosa: 'Se producen {kcal} kilocalorías vegetales por persona y día; hacen falta unas {ader}. El grano
+      viaja como mercancía: hacia quien puede pagarlo, no hacia quien tiene hambre.'
+    clave_1: 'Un punto: 100.000 personas subalimentadas'
+    clave_2: 'Una partícula: 2 billones de kilocalorías que cambian de país'
+    nota: 'Mayores flujos del año, desde 2010. Color: población subalimentada'
+  pobreza:
+    nombre: Pobreza
+    titulo: Vivir con menos de tres dólares
+    valor: '{n} M'
+    cifra: de personas viven con menos de 3 dólares diarios ({anio})
+    glosa: 'Con menos de 8,30 dólares viven {n} mil millones, el {p} % de la humanidad. En los países
+      ricos la pobreza toma otra forma: {h} millones de personas sin hogar registradas en 39 países (OCDE).'
+    clave_1: 'Un punto: 200.000 personas con menos de 3 dólares diarios'
+    nota: 'Dólares de 2021 en paridad de poder adquisitivo. Encuestas del Banco Mundial, interpoladas
+      entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos
+      de 8,30 dólares'
+  ia:
+    nombre: IA
+    titulo: Lo que apropia la IA
+    valor: '{n} mil M'
+    cifra: de dólares de ganancia operativa de ocho empresas
+    glosa: Las ganancias de las corporaciones de la IA son plusvalor apropiado, no producido en sus oficinas.
+      Llegan de los países donde venden a las sedes de unas pocas empresas de EE.UU.
+    clave_1: 'Una partícula: 10 millones de horas de plustrabajo apropiadas'
+    nota: Ganancia repartida según el país de las ventas y convertida en horas. No se dibuja lo que viene
+      del propio EE.UU.
+    fijo: Último ejercicio anual de cada empresa
+  criminal:
+    nombre: Cocaína y oro
+    titulo: La rama criminal
+    valor: '{a}–{b} %'
+    cifra: de la masa mundial de plusvalor, 2024 (escenarios bajo y alto)
+    glosa: La ley prohíbe la mercancía, no la forma mercancía. La cocaína sale de los Andes hacia EE.UU.
+      y el mar del Norte; el oro ilegal adquiere existencia legal en Dubái y Suiza.
+    clave_1: Rutas de la cocaína (UNODC)
+    clave_2: Rutas del oro ilegal y no declarado
+    nota: 'El caudal sólo distingue volumen alto, documentado y bajo: las fuentes no dan toneladas por
+      tramo. Anillo: país productor. Color: líneas criminales en las que figura'
+    fijo: Escenarios de 2024
+  imperialismo:
+    nombre: Imperialismo
+    titulo: Bases militares y drenaje de plusvalor
+    valor: '{n} mil M'
+    cifra: de horas de plustrabajo salen al año de los países de ingreso bajo y medio
+    glosa: 'Es su ingreso primario neto: {r} mil millones de dólares (2024). El servicio de la deuda externa
+      absorbe otros {d} (2025). Sobre el mismo mapa, las bases en territorio ajeno.'
+    clave_1: Bases de EE.UU.
+    clave_2: de Rusia
+    clave_3: de China
+    clave_4: de otros Estados
+    nota: 'Un hilo por país con base. Rombos: territorios en disputa. Color: ingreso primario neto, %
+      del PIB'
+    fijo: 'Bases: lista vigente. Renta: último dato'
+  reaccion:
+    nombre: Reacción
+    titulo: Las redes de la nueva derecha
+    valor: '{n}'
+    cifra: países en redes internacionales de la nueva derecha; encabezan el gobierno en {m}
+    glosa: Partidos, movimientos y gobiernos que participan en redes documentadas. No hay acuerdo sobre
+      cómo nombrar el fenómeno ni sobre su especificidad histórica.
+    clave_1: Redes europeas (Patriotas, ECR, ESN)
+    clave_2: Foro de Madrid
+    clave_3: CPAC
+    clave_4: Escudo de las Américas
+    nota: 'Países: rojo, encabezan el gobierno; naranja, participan en él o lo apoyan; violeta, sólo Escudo
+      de las Américas; azul, oposición'
+    fijo: Diciembre de 2026
+  mujeres:
+    nombre: Mujeres
+    titulo: El trabajo que no se paga
+    valor: '{n} mil M'
+    cifra: de horas diarias de cuidados no pagados en el mundo; el {p} % las hacen mujeres (OIT)
+    glosa: El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre
+      todo mujeres, en gran parte sin pago.
+    clave_1: 'Un punto: 100 mujeres asesinadas en un año'
+    nota: 'Repartidas según la población, no por lugar del hecho; faltan países sin registro. Color: horas
+      diarias de cuidados no pagados de las mujeres'
+    fijo: Último dato de cada país
+  malestar:
+    nombre: Salud mental
+    titulo: El malestar en la reproducción
+    valor: '{n}'
+    cifra: muertes por suicidio por cada 100.000 habitantes en el mundo, {anio} (OMS)
+    glosa: Una tasa social, no una suma de casos privados. Unos {n} millones de personas trabajan 49 horas
+      o más por semana en los países con registro.
+    nota: Tasa por cada 100.000 habitantes, estandarizada por edad
+  fotos:
+  - clave: fra1
+    pie: Chalecos amarillos en los Campos Elíseos, París
+    fecha: 17 nov. 2018
+    nota: ''
+  - clave: sdn
+    pie: Acampada ante el cuartel general del ejército, Jartum
+    fecha: 7 abr. 2019
+    nota: ''
+  - clave: ecu
+    pie: Asamblea en la Casa de la Cultura, Quito, contra el alza del combustible
+    fecha: 10 oct. 2019
+    nota: ''
+  - clave: chl
+    pie: La marcha más grande de Chile, Santiago
+    fecha: 25 oct. 2019
+    nota: ''
+  - clave: lbn
+    pie: Plaza de los Mártires, Beirut
+    fecha: 18 oct. 2019
+    nota: recortada
+  - clave: irn
+    pie: Protestas contra el alza del combustible, Irán
+    fecha: nov. 2019
+    nota: rostros difuminados
+  - clave: ind
+    pie: 'Campamento de Tikri, en los accesos a Delhi: la marcha campesina coincidió con la huelga general
+      del 26 de noviembre de 2020'
+    fecha: 6 ene. 2021
+    nota: ''
+  - clave: mmr
+    pie: Yangón contra el golpe militar
+    fecha: 8 feb. 2021
+    nota: recortada
+  - clave: col
+    pie: Cali contra la reforma tributaria
+    fecha: 1 may. 2021
+    nota: ''
+  - clave: kaz
+    pie: Aktobé, en la revuelta por el precio del gas
+    fecha: 4 ene. 2022
+    nota: rostros difuminados
+  - clave: lka
+    pie: Ante la Secretaría Presidencial, Colombo
+    fecha: 13 abr. 2022
+    nota: ''
+  - clave: fra2
+    pie: París contra la reforma de las pensiones
+    fecha: 28 mar. 2023
+    nota: ''
+  - clave: arg
+    pie: Paro general de la CGT, avenida 9 de Julio, Buenos Aires
+    fecha: 24 ene. 2024
+    nota: ''
+  - clave: ken
+    pie: Policía y gases contra las protestas por la Ley de Finanzas, Nairobi
+    fecha: jun. 2024
+    nota: recortada
+  - clave: bgd
+    pie: Movimiento contra las cuotas en el empleo público, Daca
+    fecha: 6 jul. 2024
+    nota: ''
+  - clave: mdg
+    pie: Barricada en las protestas por los cortes de agua y luz, Antananarivo
+    fecha: '2025'
+    nota: ''
+  - clave: prt
+    pie: Huelga general contra el paquete laboral, Lisboa
+    fecha: 11 dic. 2025
+    nota: ''
+  episodios:
+  - clave: OMN-2018-01
+    nombre: Protestas por el desempleo
+  - clave: BGD-2018-02
+    nombre: Protestas por las cuotas de empleo
+  - clave: FRA-2018-03
+    nombre: Huelgas ferroviarias
+  - clave: NIC-2018-04
+    nombre: Protestas por la seguridad social
+  - clave: HTI-2018-07
+    nombre: Protestas de PetroCaribe
+  - clave: ARG-2018-09
+    nombre: Protestas contra la austeridad
+  - clave: CRI-2018-09
+    nombre: Huelga contra la reforma tributaria
+  - clave: FRA-2018-11
+    nombre: Chalecos amarillos
+  - clave: SDN-2018-12
+    nombre: Revolución sudanesa
+  - clave: BGD-2019-01
+    nombre: Huelgas de la confección
+  - clave: IND-2019-01
+    nombre: Huelga general de India (8–9 ene. 2019)
+  - clave: ITA-2019-02
+    nombre: Protestas sindicales
+  - clave: LBR-2019-06
+    nombre: Protestas económicas
+  - clave: BRA-2019-06
+    nombre: Greve geral contra la reforma de la previsión
+  - clave: CHL-2019-10
+    nombre: Revuelta de octubre
+  - clave: ECU-2019-10
+    nombre: Revuelta por el combustible
+  - clave: LBN-2019-10
+    nombre: Levantamiento de octubre
+  - clave: COL-2019-11
+    nombre: Paro nacional
+  - clave: IRN-2019-11
+    nombre: Revuelta por el combustible
+  - clave: FRA-2019-12
+    nombre: Huelgas por las pensiones
+  - clave: IND-2020-01
+    nombre: Huelga general de India (8 ene. 2020)
+  - clave: LBY-2020-08
+    nombre: Protestas por las condiciones de vida
+  - clave: VEN-2020-09
+    nombre: Protestas por los servicios básicos
+  - clave: IND-2020-11
+    nombre: Huelga general de India (26 nov. 2020)
+  - clave: MMR-2021-02
+    nombre: Huelga general contra el golpe
+  - clave: COL-2021-04
+    nombre: Paro nacional
+  - clave: IRN-2022-01
+    nombre: Huelgas de empleados públicos
+  - clave: KAZ-2022-01
+    nombre: Revuelta por el precio del gas
+  - clave: MAR-2022-02
+    nombre: Protestas por la carestía
+  - clave: PSE-2022-02
+    nombre: Protestas por la carestía
+  - clave: LKA-2022-03
+    nombre: Aragalaya
+  - clave: ALB-2022-03
+    nombre: Protestas por los precios
+  - clave: ESP-2022-03
+    nombre: Protestas por los precios
+  - clave: IND-2022-03
+    nombre: Huelga general de India (28–29 mar. 2022)
+  - clave: GBR-2022-04
+    nombre: Protestas por los precios
+  - clave: BEL-2022-06
+    nombre: Huelga por el costo de la vida
+  - clave: ECU-2022-06
+    nombre: Paro nacional indígena
+  - clave: MDA-2022-06
+    nombre: Protestas por el combustible
+  - clave: HTI-2022-07
+    nombre: Protestas por la carestía
+  - clave: FRA-2022-10
+    nombre: Huelgas por el costo de la vida
+  - clave: HUN-2022-10
+    nombre: Protestas docentes
+  - clave: KOR-2022-11
+    nombre: Huelga de camioneros
+  - clave: ALB-2022-11
+    nombre: Protestas por los precios
+  - clave: ZAF-2022-11
+    nombre: Huelga de empleados públicos
+  - clave: FRA-2023-01
+    nombre: Huelgas por las pensiones
+  - clave: ISR-2023-01
+    nombre: Huelgas contra la reforma judicial
+  - clave: PRT-2023-01
+    nombre: Huelga docente
+  - clave: PRT-2023-02
+    nombre: Protestas por la carestía
+  - clave: GRC-2023-03
+    nombre: Huelgas por el choque de trenes de Tempe
+  - clave: KEN-2023-03
+    nombre: Protestas por la inflación
+  - clave: GBR-2023-03
+    nombre: Huelgas de médicos
+  - clave: PAK-2023-08
+    nombre: Protestas por el precio de la luz
+  - clave: SYR-2023-08
+    nombre: Protestas contra Asad
+  - clave: ARG-2023-12
+    nombre: Protestas contra la austeridad
+  - clave: FIN-2023-12
+    nombre: Huelgas contra la reforma laboral
+  - clave: ARG-2024-01
+    nombre: Paro general de la CGT (24 ene. 2024)
+  - clave: ESP-2024-04
+    nombre: Protestas por la vivienda
+  - clave: ARG-2024-04
+    nombre: Marcha universitaria
+  - clave: ARG-2024-05
+    nombre: Paro general de la CGT (9 may. 2024)
+  - clave: KEN-2024-06
+    nombre: Revuelta contra la Ley de Finanzas
+  - clave: NGA-2024-06
+    nombre: Huelga general indefinida del NLC y el TUC
+  - clave: BGD-2024-07
+    nombre: Revuelta de julio
+  - clave: ARG-2024-08
+    nombre: Protestas de jubilados
+  - clave: NGA-2024-08
+    nombre: Protestas contra el mal gobierno
+  - clave: PER-2024-09
+    nombre: Paro contra la extorsión
+  - clave: MOZ-2024-10
+    nombre: Huelga general poselectoral
+  - clave: GRC-2025-04
+    nombre: Huelga general
+  - clave: ARG-2025-04
+    nombre: Paro general de la CGT (10 abr. 2025)
+  - clave: KEN-2025-05
+    nombre: Huelga de la salud
+  - clave: USA-2025-05
+    nombre: Primero de mayo
+  - clave: TUR-2025-05
+    nombre: Primero de mayo
+  - clave: FRA-2025-05
+    nombre: Primero de mayo
+  - clave: AGO-2025-07
+    nombre: Revuelta por el combustible
+  - clave: IND-2025-07
+    nombre: Bharat Bandh, huelga general
+  - clave: MDG-2025-09
+    nombre: Revuelta por los cortes de agua y luz
+  - clave: ITA-2025-10
+    nombre: Huelga general por Gaza y la Global Sumud Flotilla
+  - clave: PRT-2025-12
+    nombre: Greve geral contra el paquete laboral
+  - clave: VEN-2026-07
+    nombre: Protestas por los apagones
+  - clave: FRA-2026-09
+    nombre: Protestas por la educación y la carestía
+  - clave: LBY-2026-09
+    nombre: Huelga docente
 mandos:
-  columnas: Columnas
-  columnas_obreros: Proletariado productivo
-  columnas_plus: Masa de plustrabajo
-  columnas_plus_neto: Masa neta de plustrabajo
-  columnas_ninguno: Sin columnas
   capas: Capas
   todo: Mostrar todo
   limpiar: Limpiar
@@ -48,11 +522,9 @@ mandos:
   criminal: Rama criminal
   guerra: Guerra y armas
   antagonismo: Antagonismo de clase
-  recorrer: Recorrer
   girar: Girar
   reproducir: Reproducir
   pausar: Pausar
-  anio: Año
   encuadre: Encuadre
   color_kcal: Calorías vegetales producidas por habitante y día (FAO)
   color_subalimentacion: Subalimentación (% de la población, FAO)
@@ -126,13 +598,6 @@ panel:
   volver_mundo: Volver al mundo
   serie: trayectoria 2000–2025
   mayores: las diez mayores masas de plustrabajo
-  leyenda: leyenda
-  leyenda_columna: "columna: {capa} de las ciudades de esa celda (la más alta, {max})"
-  leyenda_flujo: >-
-    arco: tiempo de trabajo que pasa del país que cede (rojo) al que recibe
-    (azul) en el comercio entre ambos; el trazo móvil indica el sentido
-  leyenda_criminal: "anillo: país productor de una línea de la rama criminal"
-  flujos_anio: flujos de {anio}, último año con datos
   ayuda: >-
     arrastrar: girar · rueda o pellizco: acercar · clic en un país: fijarlo ·
     Esc: volver al mundo
@@ -140,86 +605,9 @@ panel:
   mil_millones_usd: mil M USD
   gasto: gasto militar (% del PIB)
   muertes: muertes en combate (UCDP)
-  leyenda_ia: >-
-    arco: ganancia de una corporación de la IA que se origina en las ventas a
-    ese país, hacia su sede
-  leyenda_cocaina: >-
-    arco: tramo de una ruta de la cocaína; grosor según el volumen que indica la
-    fuente
-  leyenda_oro: >-
-    arco: tramo de una ruta del oro ilegal o no declarado; grosor según las
-    toneladas documentadas o el volumen que indica la fuente
-  leyenda_guerra: >-
-    espiga: muertes por violencia organizada en una celda de 0,5° (UCDP GED);
-    naranja, conflicto con participación estatal; amarillo, conflicto no
-    estatal; rojo, violencia unilateral contra civiles
   renta: renta de los recursos naturales (% del PIB)
   horas_min: horas trabajadas en la minería
-  leyenda_mina: >-
-    cuadrado: zona de extracción, según las horas trabajadas en la minería;
-    etiqueta: mayor productor de un mineral clave y su parte mundial; arco:
-    exportaciones mineras o de metales básicos, con el color de su grupo
-  leyenda_industria: >-
-    cuadrado gris: país sede de empresas del Top 100 de SIPRI, según sus
-    ingresos por armas
-  leyenda_armas: >-
-    arco: armas convencionales mayores entregadas por el país proveedor al
-    receptor en los cinco años hasta el seleccionado (TIV de SIPRI)
-  leyenda_antag_clase: >-
-    círculo rojo: epicentro de un episodio fuerte de revuelta con contenido de
-    clase explícito (huelga general, salarios, pensiones o precio de los medios
-    de subsistencia); doble anillo: huelga general; tamaño según el pico de
-    participantes; pulsa si empezó en el año elegido
-  leyenda_antag_otros: >-
-    círculo claro: epicentro de otro episodio fuerte de revuelta (político,
-    democrático, contra la represión)
-  leyenda_antag_china: >-
-    anillo discontinuo: China, protestas laborales dispersas registradas por el
-    China Dissent Monitor (no son episodios del registro)
-  leyenda_antag_foco: >-
-    rombo claro: una de las quince regiones con más protestas del año según
-    ACLED (tamaño según el número de eventos)
   minerales: principales minerales (parte de la producción mundial)
-  leyenda_granero: >-
-    arco: kilocalorías de los alimentos básicos (soya, maíz, trigo, arroz,
-    aceite de palma, cebada, azúcar, sorgo, yuca) que un país importa de otro
-  leyenda_granero_nucleo: >-
-    círculo verde: núcleo del granero planetario (parte del país en las calorías
-    vegetales producidas en el mundo; desde el 1 %)
-  leyenda_hambre: >-
-    círculo granate: personas subalimentadas en el país (FAO); tamaño según el
-    número
-  leyenda_hambruna: >-
-    círculo pulsante: población en catástrofe (fase 5 de la CIF/IPC) en 2025:
-    hambruna confirmada en partes de Gaza y Sudán
-  leyenda_indigencia: >-
-    círculo violeta: personas en pobreza extrema (menos de 3 USD diarios, PPA de
-    2021); tamaño según el número
-  leyenda_suicidio: >-
-    anillo azul: las doce tasas de suicidio más altas (último dato de la OMS);
-    tamaño según la tasa
-  leyenda_feminicidio: >-
-    anillo rosa: las doce tasas más altas de homicidio de mujeres (dato de 2015
-    en adelante)
-  leyenda_territorio: >-
-    rombo: territorio donde el control conecta la cadena de valor (azul), la
-    mina planetaria (ocre) o el genocidio (rojo)
-  leyenda_bases: >-
-    arco: del país que despliega la base al país anfitrión; azul EE.UU., rojo
-    Rusia, ámbar China, lila Reino Unido, verde Francia, rosa Turquía
-  leyenda_redes: >-
-    arco: de la sede o anfitrión de la red al país donde tiene partidos,
-    firmantes o gobiernos aliados
-  leyenda_muros: "arco: del país que construye el muro o la valla al país vecino"
-  leyenda_reaccion: >-
-    triángulo: países donde las redes de la nueva reacción encabezan el gobierno
-    (rojo), lo integran (naranja) o lo sostienen en el parlamento (amarillo)
-  leyenda_billonarios: >-
-    círculo dorado: billonarios en el país (Forbes, 2026); tamaño según el
-    número
-  leyenda_monopolio: >-
-    cuadrado azul: sede de alguna de las 50 mayores corporaciones del mundo por
-    ingresos (Fortune Global 500, 2026)
 criminal:
   titulo: Rama criminal (2024, escenario bajo – alto)
   parrafo: >-
@@ -234,105 +622,118 @@ criminal:
 lectura:
   titulo: Cómo leer el globo
   parrafo: >-
-    Fredric Jameson llamó **mapa cognitivo** a la representación que permite a
-    un sujeto situarse en una totalidad social que excede su experiencia. El
-    globo pone los resultados del sitio sobre la superficie del planeta: las
-    **columnas** muestran dónde se concentra el proletariado productivo (o la
-    masa de plustrabajo que rinde), el **color** de los países una relación (la
-    tasa de plusvalor, el peso del proletariado productivo en la población, el
-    plustrabajo por habitante o la transferencia de valor) y los **arcos** la
-    redistribución del valor en el mercado mundial. Lo que se ve es
-    manifestación fenoménica, no demostración categorial.
+    Fredric Jameson llamó **mapa cognitivo** a la representación que permite a un
+    sujeto situarse en una totalidad social que excede su experiencia. El globo
+    pone los resultados del sitio sobre la superficie del planeta: los **puntos**
+    muestran dónde se concentra el proletariado productivo (o la masa de
+    plustrabajo que rinde), el **color** de los países una relación (la tasa de
+    plusvalor, el peso del proletariado productivo en la población, el plustrabajo
+    por habitante o la transferencia de valor) y los **arcos** la redistribución
+    del valor en el mercado mundial. Lo que se ve es manifestación fenoménica, no
+    demostración categorial.
 como:
   titulo: ¿Cómo se calcula?
   texto: >-
     **Economías y cifras.** Las 181 economías y todas sus cifras son las de la
-    estimación central de la masa mundial de plustrabajo (sección «Masa mundial
-    en horas» de la página principal y «Escala mundial» de la metodología):
-    proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y
-    neta de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor
-    nuevos.
+    estimación central de la masa mundial de plustrabajo (sección «Masa mundial en
+    horas» de la página principal y «Escala mundial» de la metodología):
+    proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y neta
+    de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor nuevos.
+
+
+    **Representación.** Cada punto y cada partícula es una cantidad fija: un punto
+    vale 100.000 proletarios productivos, 100 millones de horas de plustrabajo,
+    100.000 personas subalimentadas, 200.000 personas en pobreza extrema o 100
+    mujeres asesinadas; una partícula, 50 millones de horas (10 millones en la IA), 500 millones de dólares, 10 millones de TIV, 2 billones de kilocalorías
+    o 50.000 participantes, según la escena. Los
+    puntos se reparten según la población de las localidades, no por el lugar del
+    hecho. En la escena del plustrabajo, la esfera se deforma hasta que cada país
+    ocupa una superficie proporcional a su plustrabajo (2025) o a sus billonarios
+    (2026): es un cartograma por difusión, con el método de Gastner y Newman
+    (2004) llevado a la esfera; el océano y las economías sin datos conservan su
+    tamaño, y las economías medidas sin billonarios quedan reducidas al 4 % del
+    suyo. En la lucha de clases, el reloj avanza por meses: las ondas duran lo que
+    dura cada episodio.
 
 
     **Ubicación dentro de cada país.** Las estadísticas dan el número de
     proletarios productivos de cada país, no su lugar de trabajo. El total se
-    divide en una parte agrícola y otra no agrícola: en los 42 países de WIOD,
-    con la parte de la agricultura en los asalariados de sus ramas productivas,
-    la misma base de la estimación central (en China la central no cuenta
-    asalariados agrícolas); en los demás, con la parte de la agricultura en los
-    asalariados de las ramas mercantiles según las encuestas de la OIT. La parte
-    no agrícola se reparte entre las ciudades de más de 15 mil habitantes (hasta
-    120 por país) y la agrícola entre las localidades de 1.000 a 15.000
-    habitantes (hasta 150 por país), siempre según su población (GeoNames). Las
-    localidades indican el poblamiento rural, no los campos de cultivo; las
-    columnas agrupan los puntos en celdas hexagonales.
+    divide en una parte agrícola y otra no agrícola: en los 42 países de WIOD, con
+    la parte de la agricultura en los asalariados de sus ramas productivas, la
+    misma base de la estimación central (en China la central no cuenta asalariados
+    agrícolas); en los demás, con la parte de la agricultura en los asalariados de
+    las ramas mercantiles según las encuestas de la OIT. La parte no agrícola se
+    reparte entre las ciudades de más de 15 mil habitantes (hasta 120 por país) y
+    la agrícola entre las localidades de 1.000 a 15.000 habitantes (hasta 150 por
+    país), siempre según su población (GeoNames). Las localidades indican el
+    poblamiento rural, no los campos de cultivo; cada punto del globo es una
+    cantidad fija de personas o de horas.
 
 
     **Por habitante.** Población de las Penn World Table 11.0; 2024 y 2025
     prolongan el crecimiento medio de 2018–2023. Doce economías pequeñas sin
-    población en la PWT quedan sin cifras por habitante. Minutos diarios = masa
-    de plustrabajo ÷ población ÷ 365 × 60.
+    población en la PWT quedan sin cifras por habitante. Minutos diarios = masa de
+    plustrabajo ÷ población ÷ 365 × 60.
 
 
     **Transferencias de valor entre países (ICIO).** Con las tablas mundiales de
     insumo-producto de la OCDE (sección «Valores y precios»), para cada par de
     economías se calcula el comercio en los dos sentidos (sólo la parte
-    capitalista de la rama que exporta) y las horas de trabajo directo e
-    indirecto que contiene. Si un dólar de lo que el país B vende al país A
-    contiene más horas que un dólar de lo que A vende a B, en el intercambio a
-    igual valor A recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> −
-    h<sub>AB</sub>), con V la media del comercio en los dos sentidos. Se dibujan
-    los 140 mayores traspasos del año (2000–2024). La suma por país no coincide
-    exactamente con la transferencia por país de «Valores y precios», que
-    compara el conjunto de sus exportaciones con el de sus importaciones.
+    capitalista de la rama que exporta) y las horas de trabajo directo e indirecto
+    que contiene. Si un dólar de lo que el país B vende al país A contiene más
+    horas que un dólar de lo que A vende a B, en el intercambio a igual valor A
+    recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), con
+    V la media del comercio en los dos sentidos. Se dibujan los mayores traspasos
+    del año (2000–2024). La suma por país no coincide exactamente con la
+    transferencia por país de «Valores y precios», que compara el conjunto de sus
+    exportaciones con el de sus importaciones.
 
 
-    **La mina planetaria.** Comercio de las ramas de la minería (carbón,
-    petróleo y gas, minerales metálicos, otra minería) y de los metales básicos
-    entre cada par de economías, con las tablas ICIO de la OCDE; se dibujan los
-    180 mayores flujos del año en dólares, y cada arco indica también las horas
-    de trabajo directo e indirecto que contiene. Los cuadrados miden las horas
-    trabajadas en la minería de cada economía de ICIO; el color «Renta de los
-    recursos naturales», la estimación del Banco Mundial (hasta 2021). Las
-    etiquetas y la ficha de cada país dan la parte de la producción mundial de
-    cada mineral según World Mining Data 2026 (Ministerio Federal de Finanzas de
-    Austria; 65 minerales, 168 países, 2020–2024); como sus unidades físicas no
-    son comparables, no se suman minerales distintos. Sigue a Arboleda (2020).
+    **La mina planetaria.** Comercio de las ramas de la minería (carbón, petróleo
+    y gas, minerales metálicos, otra minería) y de los metales básicos entre cada
+    par de economías, con las tablas ICIO de la OCDE; se dibujan los mayores
+    flujos del año en dólares, y cada arco indica también las horas de trabajo
+    directo e indirecto que contiene. Los cuadrados miden las horas trabajadas en
+    la minería de cada economía de ICIO; el color «Renta de los recursos
+    naturales», la estimación del Banco Mundial (hasta 2021). Las etiquetas y la
+    ficha de cada país dan la parte de la producción mundial de cada mineral según
+    World Mining Data 2026 (Ministerio Federal de Finanzas de Austria; 65
+    minerales, 168 países, 2020–2024); como sus unidades físicas no son
+    comparables, no se suman minerales distintos. Sigue a Arboleda (2020).
 
 
-    **Apropiación por las corporaciones de la IA.** Ganancia operativa del
-    último ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle,
-    Broadcom y AMD (sección «Corporaciones de la IA»), repartida por región
-    según los ingresos que cada una declara en su informe 10-K y, dentro de cada
-    región, según el PIB de los países. Supone el mismo margen en todas las
-    regiones. Las ventas registradas por lugar de facturación (Nvidia, Broadcom)
-    atribuyen a Taiwán o Singapur ventas a ensambladores que trabajan para
-    clientes de otros países. En horas: ganancia ÷ μ̄, la expresión monetaria
-    media del tiempo de trabajo.
+    **Apropiación por las corporaciones de la IA.** Ganancia operativa del último
+    ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD
+    (sección «Corporaciones de la IA»), repartida por región según los ingresos
+    que cada una declara en su informe 10-K y, dentro de cada región, según el PIB
+    de los países. Supone el mismo margen en todas las regiones. Las ventas
+    registradas por lugar de facturación (Nvidia, Broadcom) atribuyen a Taiwán o
+    Singapur ventas a ensambladores que trabajan para clientes de otros países. En
+    horas: ganancia ÷ μ̄, la expresión monetaria media del tiempo de trabajo.
 
 
-    **Rutas de la cocaína y del oro.** Tramos esquemáticos documentados por
-    UNODC (cocaína, según incautaciones de 2018–2021), Swissaid (oro africano,
+    **Rutas de la cocaína y del oro.** Tramos esquemáticos documentados por UNODC
+    (cocaína, según incautaciones de 2018–2021), Swissaid (oro africano,
     2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA y Pardo-Herrera
     (2022). El grosor sigue las toneladas cuando la fuente las da; si no, sólo
     distingue volumen alto, bajo o flujo documentado.
 
 
-    **Rama criminal.** Escenarios bajo y alto de 2024 de la sección
-    «Narco-capital y rama criminal»; los países productores son los que declaran
-    las fuentes de cada línea.
+    **Rama criminal.** Escenarios bajo y alto de 2024 de la sección «Narco-capital
+    y rama criminal»; los países productores son los que declaran las fuentes de
+    cada línea.
 
 
     **Guerra y armas.** Violencia organizada: UCDP Georeferenced Event Dataset
-    26.1, muertes («best») de cada evento sumadas en celdas de 0,5° por año y
-    tipo (conflicto estatal, no estatal, violencia unilateral contra civiles).
-    Transferencias de armas: registro de SIPRI de las armas convencionales
-    mayores entregadas en 2000–2025; el TIV entregado de cada acuerdo se reparte
-    en partes iguales entre sus años de entrega, los actores no estatales se
-    asignan al país donde actúan y los arcos suman los cinco años hasta el
-    seleccionado, como hace SIPRI. Los TIV miden volumen, no precio. Industria:
-    ingresos por armas y servicios militares del Top 100 de SIPRI por país sede.
-    Gasto militar: SIPRI vía Banco Mundial (sección «Guerra y armas»).
+    26.1, muertes («best») de cada evento sumadas en celdas de 0,5° por año y tipo
+    (conflicto estatal, no estatal, violencia unilateral contra civiles).
+    Transferencias de armas: registro de SIPRI de las armas convencionales mayores
+    entregadas en 2000–2025; el TIV entregado de cada acuerdo se reparte en partes
+    iguales entre sus años de entrega, los actores no estatales se asignan al país
+    donde actúan y los arcos suman los cinco años hasta el seleccionado, como hace
+    SIPRI. Los TIV miden volumen, no precio. Industria: ingresos por armas y
+    servicios militares del Top 100 de SIPRI por país sede. Gasto militar: SIPRI
+    vía Banco Mundial (sección «Guerra y armas»).
 
 
     **Antagonismo de clase.** Episodios fuertes de revuelta de 2018 a octubre de
@@ -342,25 +743,23 @@ como:
     generales que Carnegie no registra; huelgas generales, epicentros y muertos
     verificados uno por uno con su fuente. Contenido de clase explícito: huelga
     general, o detonante en el trabajo o en el precio de los medios de
-    subsistencia. Cada círculo se dibuja en el epicentro del episodio y se
-    acumula desde 2018 hasta el año elegido. Días no trabajados por huelga: OIT,
-    IRdata (unas 40 economías desde 2018). Protestas y manifestaciones violentas
-    por millón de habitantes, y las quince regiones con más eventos de cada año:
+    subsistencia. Cada círculo se dibuja en el epicentro del episodio y se acumula
+    desde 2018 hasta el año elegido. Días no trabajados por huelga: OIT, IRdata
+    (unas 40 economías desde 2018). Protestas y manifestaciones violentas por
+    millón de habitantes, y las quince regiones con más eventos de cada año:
     ACLED, datos agregados (Asia, África, Oriente Medio y América Latina desde
     2018; Europa y EE.UU. desde 2020; Canadá y Oceanía desde 2021). China: China
     Dissent Monitor (Freedom House), sólo cifras agregadas. Sección «Antagonismo
-    de clase» de la página principal.
-
-    **Granero planetario y hambre.** Calorías vegetales producidas: producción
-    de cada producto vegetal primario de los balances alimentarios de la FAO
-    (2010–2024) por las kilocalorías por kilo del mismo producto en el
-    suministro mundial, sin contar dos veces el azúcar ni los aceites (salvo el
-    de palma); incluye lo que va a piensos, biocombustibles y pérdidas. Arcos:
-    importaciones declaradas de nueve alimentos básicos en la matriz comercial
-    de FAOSTAT, convertidas a kilocalorías con tablas de composición
-    (aproximación); los 140 mayores pares del año. Hambre: prevalencia y número
-    de personas subalimentadas e inseguridad alimentaria (escala FIES) de la
-    FAO; catástrofe (fase 5 de la CIF/IPC) del Global Report on Food Crises
+    de clase» de la página principal. **Granero planetario y hambre.** Calorías
+    vegetales producidas: producción de cada producto vegetal primario de los
+    balances alimentarios de la FAO (2010–2024) por las kilocalorías por kilo del
+    mismo producto en el suministro mundial, sin contar dos veces el azúcar ni los
+    aceites (salvo el de palma); incluye lo que va a piensos, biocombustibles y
+    pérdidas. Arcos: importaciones declaradas de nueve alimentos básicos en la
+    matriz comercial de FAOSTAT, convertidas a kilocalorías con tablas de
+    composición (aproximación); los 140 mayores pares del año. Hambre: prevalencia
+    y número de personas subalimentadas e inseguridad alimentaria (escala FIES) de
+    la FAO; catástrofe (fase 5 de la CIF/IPC) del Global Report on Food Crises
     2026.
 fuentes:
   texto: >-
@@ -371,12 +770,13 @@ fuentes:
     UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition
     (2025); UCDP GED 26.1; SIPRI, registro de transferencias y Top 100; SIPRI y
     UCDP vía Banco Mundial; FAOSTAT (balances alimentarios, matriz comercial
-    detallada, seguridad alimentaria); Global Report on Food Crises 2026;
-    Carnegie Endowment, Global Protest Tracker (2026); OIT, IRdata; ACLED
-    (Raleigh, Kishi y Linke, 2023); China Dissent Monitor (Freedom House); rama
-    criminal: véase «Narco-capital y rama criminal»; población: Penn World Table
-    11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth
-    (dominio público) vía world-atlas; globo: globe.gl y three.js (MIT).
+    detallada, seguridad alimentaria); Global Report on Food Crises 2026; Carnegie
+    Endowment, Global Protest Tracker (2026); OIT, IRdata; ACLED (Raleigh, Kishi y
+    Linke, 2023); China Dissent Monitor (Freedom House); rama criminal: véase
+    «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y
+    localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público)
+    vía world-atlas; relieve: imagen de three-globe (MIT); globo: three.js (MIT); fotografías: Wikimedia Commons, con su
+    autoría y licencia en cada tarjeta.
 flujos:
   icio_titulo: Transferencias de valor entre países, {anio}
   icio_parrafo: >-
@@ -444,15 +844,13 @@ recorrido:
   anterior: Anterior
   siguiente: Siguiente
   terminar: Terminar
-  salir: Salir
   pasos:
     - clave: inicio
       titulo: El proletariado productivo del mundo
       texto: >-
-        Cada columna suma a los proletarios productivos de una zona: los
-        asalariados cuyo trabajo produce plusvalor. Seis de cada diez viven en
-        Asia; China e India concentran casi la mitad de la masa mundial de
-        plustrabajo.
+        Cada punto de luz son 100.000 proletarios productivos: los asalariados cuyo
+        trabajo produce plusvalor. Seis de cada diez viven en Asia; China e India
+        concentran casi la mitad de la masa mundial de plustrabajo.
     - clave: campo
       titulo: También en el campo
       texto: >-
@@ -464,8 +862,8 @@ recorrido:
       titulo: La tasa de plusvalor
       texto: >-
         El color muestra cuántas horas de plustrabajo rinde cada hora de trabajo
-        necesario. Las columnas pasan a medir la masa de plustrabajo: el tiempo
-        que el capital se apropia sin equivalente.
+        necesario. Los puntos pasan a medir la masa de plustrabajo, cien millones de
+        horas cada uno: el tiempo que el capital se apropia sin equivalente.
     - clave: minutos
       titulo: El plustrabajo por habitante
       texto: >-
@@ -529,25 +927,24 @@ recorrido:
     - clave: hambre
       titulo: El hambre en la abundancia
       texto: >-
-        Pese a esa abundancia, unos 660 millones de personas pasan hambre
-        crónica y unos 800 millones viven en inseguridad alimentaria grave. El
-        color marca la subalimentación; los círculos, cuántas personas la
-        padecen: India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos
-        pulsantes son la catástrofe (fase 5 de la CIF): hambruna confirmada en
-        Gaza y Sudán en 2025, también en Sudán del Sur, Yemen, Haití y Malí. Las
-        espigas de la guerra caen sobre los mismos lugares. Tampoco los países
-        ricos escapan: en EE.UU., unos 37 millones de personas viven en
-        inseguridad alimentaria.
+        Pese a esa abundancia, unos 660 millones de personas pasan hambre crónica y
+        unos 800 millones viven en inseguridad alimentaria grave. El color marca la
+        subalimentación; los puntos, cuántas personas la padecen, cien mil cada uno:
+        India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos pulsantes son la
+        catástrofe (fase 5 de la CIF): hambruna confirmada en Gaza y Sudán en 2025,
+        también en Sudán del Sur, Yemen, Haití y Malí. Las espigas de la guerra caen
+        sobre los mismos lugares. Tampoco los países ricos escapan: en EE.UU., unos 37
+        millones de personas viven en inseguridad alimentaria.
     - clave: indigencia
       titulo: Indigencia y vivienda
       texto: >-
-        En 2024, unos 820 millones de personas vivían con menos de 3 dólares
-        diarios, y casi la mitad de la humanidad, unos 3.800 millones, con menos
-        de 8,30. Los círculos violetas marcan la pobreza extrema: Nigeria, la
-        RDC, Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los
-        centros falta la vivienda: en EE.UU. hay unas 746.000 personas sin
-        hogar, en Alemania unas 532.000; en los países de la OCDE con datos, la
-        vivienda se encareció frente al ingreso desde el año 2000.
+        En 2024, unos 820 millones de personas vivían con menos de 3 dólares diarios,
+        y casi la mitad de la humanidad, unos 3.800 millones, con menos de 8,30. Los
+        puntos marcan la pobreza extrema, 200.000 personas cada uno: Nigeria, la RDC,
+        Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los centros
+        falta la vivienda: en EE.UU. hay unas 746.000 personas sin hogar, en Alemania
+        unas 532.000; en los países de la OCDE con datos, la vivienda se encareció
+        frente al ingreso desde el año 2000.
     - clave: riqueza
       titulo: Billonarios y monopolios
       texto: >-
@@ -619,14 +1016,13 @@ recorrido:
     - clave: antagonismo
       titulo: El antagonismo de clase
       texto: >-
-        La reproducción del capital es también reproducción de la relación de
-        clase y de su antagonismo. Los círculos marcan los epicentros de las
-        revueltas y huelgas generales más fuertes desde 2018; los rojos tuvieron
-        un contenido de clase explícito. Las luchas en el trabajo se concentran
-        en Europa, Argentina, India y Nigeria; las revueltas por los precios de
-        la subsistencia, en economías de tasa de plusvalor alta, como Sudán,
-        Irán, Kazajistán, Sri Lanka o Kenia. Los arcos siguen al valor que esas
-        economías ceden o reciben.
+        La reproducción del capital es también reproducción de la relación de clase y
+        de su antagonismo. Las ondas marcan los epicentros de las revueltas y huelgas
+        generales más fuertes desde 2018; las rojas y ocres tuvieron un contenido de
+        clase explícito. Las luchas en el trabajo se concentran en Europa, Argentina,
+        India y Nigeria; las revueltas por los precios de la subsistencia, en
+        economías de tasa de plusvalor alta, como Sudán, Irán, Kazajistán, Sri Lanka o
+        Kenia. Los arcos siguen al valor que esas economías ceden o reciben.
     - clave: tiempo
       titulo: Veinticinco años
       texto: >-

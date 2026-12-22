@@ -594,34 +594,692 @@ content:
           - name: saltar
             label: "saltar"
             type: string
-          - name: antetitulo
-            label: "antetitulo"
-            type: string
           - name: titulo
             label: "titulo"
             type: string
-          - name: bajada
-            label: "bajada"
-            type: text
+      - name: escenas
+        label: "Escenas: títulos, textos breves, leyendas, fotografías y episodios"
+        type: object
+        fields:
+          - name: interfaz
+            label: "Botones y rótulos de la interfaz"
+            type: object
+            fields:
+              - name: analisis
+                label: "Analisis"
+                type: string
+              - name: capas
+                label: "Capas"
+                type: string
+              - name: recorrer
+                label: "Recorrer"
+                type: string
+              - name: cerrar
+                label: "Cerrar"
+                type: string
+              - name: ficha
+                label: "Ficha"
+                type: string
+              - name: puntos
+                label: "Puntos"
+                type: string
+              - name: puntos_obreros
+                label: "Puntos obreros"
+                type: string
+              - name: puntos_plus
+                label: "Puntos plus"
+                type: string
+              - name: puntos_plus_neto
+                label: "Puntos plus neto"
+                type: string
+              - name: puntos_ninguno
+                label: "Puntos ninguno"
+                type: string
+              - name: escena
+                label: "Escena"
+                type: string
+              - name: libre
+                label: "Libre"
+                type: string
+              - name: libre_cifra
+                label: "Libre cifra"
+                type: string
+              - name: libre_cifra_una
+                label: "Libre cifra una"
+                type: string
+              - name: libre_cifra_cero
+                label: "Libre cifra cero"
+                type: string
+              - name: libre_glosa
+                label: "Libre glosa"
+                type: text
+              - name: carga
+                label: "Carga"
+                type: string
+              - name: error
+                label: "Error"
+                type: string
+              - name: mil_m
+                label: "Mil m"
+                type: string
+              - name: gente_millones
+                label: "Gente millones"
+                type: string
+              - name: gente_millon
+                label: "Gente millon"
+                type: string
+              - name: gente_de
+                label: "Gente de"
+                type: string
+              - name: gente_n
+                label: "Gente n"
+                type: string
+              - name: foto
+                label: "Foto"
+                type: string
+              - name: ver_foto
+                label: "Ver foto"
+                type: string
+              - name: y_mas
+                label: "Y mas"
+                type: string
+              - name: paginas
+                label: "Paginas (botón del menú en pantallas angostas)"
+                type: string
+              - name: meses
+                label: "Meses (doce, en orden)"
+                type: string
+                list: true
+              - name: mes_largo
+                label: "Mes largo"
+                type: string
+              - name: mes_corto
+                label: "Mes corto"
+                type: string
+              - name: forma_0
+                label: "Forma 0"
+                type: string
+              - name: forma_1
+                label: "Forma 1"
+                type: string
+              - name: forma_2
+                label: "Forma 2"
+                type: string
+              - name: escenas
+                label: "Escenas"
+                type: string
+          - name: leyenda
+            label: "Leyendas del mapa a medida (una por capa)"
+            type: object
+            fields:
+              - name: obreros
+                label: "Capa: obreros"
+                type: string
+              - name: plus
+                label: "Capa: plus"
+                type: string
+              - name: plus_neto
+                label: "Capa: plus_neto"
+                type: string
+              - name: icio
+                label: "Capa: icio"
+                type: text
+              - name: mineria
+                label: "Capa: mineria"
+                type: text
+              - name: minas
+                label: "Capa: minas"
+                type: string
+              - name: granero
+                label: "Capa: granero"
+                type: string
+              - name: nucleos
+                label: "Capa: nucleos"
+                type: string
+              - name: ia
+                label: "Capa: ia"
+                type: text
+              - name: armas
+                label: "Capa: armas"
+                type: text
+              - name: bases
+                label: "Capa: bases"
+                type: text
+              - name: redes
+                label: "Capa: redes"
+                type: text
+              - name: muros
+                label: "Capa: muros"
+                type: string
+              - name: cocaina
+                label: "Capa: cocaina"
+                type: string
+              - name: oro
+                label: "Capa: oro"
+                type: string
+              - name: criminal
+                label: "Capa: criminal"
+                type: string
+              - name: guerra
+                label: "Capa: guerra"
+                type: string
+              - name: industria
+                label: "Capa: industria"
+                type: string
+              - name: antag
+                label: "Capa: antag"
+                type: text
+              - name: focos
+                label: "Capa: focos"
+                type: text
+              - name: hambre
+                label: "Capa: hambre"
+                type: string
+              - name: hambruna
+                label: "Capa: hambruna"
+                type: string
+              - name: vivienda
+                label: "Capa: vivienda"
+                type: string
+              - name: riqueza
+                label: "Capa: riqueza"
+                type: text
+              - name: salud
+                label: "Capa: salud"
+                type: string
+              - name: mujeres
+                label: "Capa: mujeres"
+                type: string
+              - name: mujeres2
+                label: "Capa: mujeres2"
+                type: string
+              - name: imperialismo
+                label: "Capa: imperialismo"
+                type: text
+              - name: reaccion
+                label: "Capa: reaccion"
+                type: text
+          - name: proletariado
+            label: "Escena: Proletariado"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+          - name: plustrabajo
+            label: "Escena: Plustrabajo"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: titulo_2
+                label: "Título (superficie «Billonarios»)"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: cifra_2
+                label: "Qué mide la cifra (superficie «Billonarios»)"
+                type: string
+              - name: glosa_0
+                label: "Texto breve (superficie «Territorio»)"
+                type: text
+              - name: glosa_1
+                label: "Texto breve (superficie «Plustrabajo»)"
+                type: text
+              - name: glosa_2
+                label: "Texto breve (superficie «Billonarios»)"
+                type: text
+              - name: nota
+                label: "Nota de la leyenda"
+                type: string
+          - name: transferencias
+            label: "Escena: Transferencias"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+          - name: mina
+            label: "Escena: Mina planetaria"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: clave_3
+                label: "Leyenda 3"
+                type: string
+              - name: clave_4
+                label: "Leyenda 4"
+                type: string
+              - name: clave_5
+                label: "Leyenda 5"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+          - name: guerra
+            label: "Escena: Guerra"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: text
+          - name: armas
+            label: "Escena: Armas"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: clave_3
+                label: "Leyenda 3"
+                type: string
+              - name: clave_4
+                label: "Leyenda 4"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+          - name: antagonismo
+            label: "Escena: Lucha de clases"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: clave_3
+                label: "Leyenda 3"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+          - name: hambre
+            label: "Escena: Granero y hambre"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: string
+          - name: pobreza
+            label: "Escena: Pobreza"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+          - name: ia
+            label: "Escena: IA"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: fijo
+                label: "Fecha de los datos (abajo)"
+                type: string
+          - name: criminal
+            label: "Escena: Cocaína y oro"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: fijo
+                label: "Fecha de los datos (abajo)"
+                type: string
+          - name: imperialismo
+            label: "Escena: Imperialismo"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: text
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: clave_3
+                label: "Leyenda 3"
+                type: string
+              - name: clave_4
+                label: "Leyenda 4"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: fijo
+                label: "Fecha de los datos (abajo)"
+                type: string
+          - name: reaccion
+            label: "Escena: Reacción"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: text
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: clave_3
+                label: "Leyenda 3"
+                type: string
+              - name: clave_4
+                label: "Leyenda 4"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: fijo
+                label: "Fecha de los datos (abajo)"
+                type: string
+          - name: mujeres
+            label: "Escena: Mujeres"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: text
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: fijo
+                label: "Fecha de los datos (abajo)"
+                type: string
+          - name: malestar
+            label: "Escena: Salud mental"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: text
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: nota
+                label: "Nota de la leyenda"
+                type: string
+          - name: fotos
+            label: "Fotografías de la lucha de clases (pie, fecha y nota)"
+            type: object
+            list: true
+            fields:
+              - name: clave
+                label: "Clave (no cambiar)"
+                type: string
+                readonly: true
+              - name: pie
+                label: "Pie de foto"
+                type: text
+              - name: fecha
+                label: "Fecha"
+                type: string
+              - name: nota
+                label: "Nota (recorte, rostros difuminados)"
+                type: string
+          - name: episodios
+            label: "Nombres de los episodios de la lucha de clases"
+            type: object
+            list: true
+            fields:
+              - name: clave
+                label: "Clave: país, año y mes (no cambiar)"
+                type: string
+                readonly: true
+              - name: nombre
+                label: "Nombre"
+                type: string
       - name: mandos
         label: "Mandos (selectores y botones)"
         type: object
         fields:
-          - name: columnas
-            label: "columnas"
-            type: string
-          - name: columnas_obreros
-            label: "columnas obreros"
-            type: string
-          - name: columnas_plus
-            label: "columnas plus"
-            type: string
-          - name: columnas_plus_neto
-            label: "columnas plus neto"
-            type: string
-          - name: columnas_ninguno
-            label: "columnas ninguno"
-            type: string
           - name: capas
             label: "capas"
             type: string
@@ -706,9 +1364,6 @@ content:
           - name: antagonismo
             label: "antagonismo"
             type: string
-          - name: recorrer
-            label: "recorrer"
-            type: string
           - name: girar
             label: "girar"
             type: string
@@ -717,9 +1372,6 @@ content:
             type: string
           - name: pausar
             label: "pausar"
-            type: string
-          - name: anio
-            label: "anio"
             type: string
           - name: encuadre
             label: "encuadre"
@@ -923,21 +1575,6 @@ content:
           - name: mayores
             label: "mayores"
             type: string
-          - name: leyenda
-            label: "leyenda"
-            type: string
-          - name: leyenda_columna
-            label: "leyenda columna"
-            type: string
-          - name: leyenda_flujo
-            label: "leyenda flujo"
-            type: text
-          - name: leyenda_criminal
-            label: "leyenda criminal"
-            type: string
-          - name: flujos_anio
-            label: "flujos anio"
-            type: string
           - name: ayuda
             label: "ayuda"
             type: text
@@ -959,90 +1596,15 @@ content:
           - name: menores5
             label: "menores 5"
             type: string
-          - name: leyenda_ia
-            label: "leyenda ia"
-            type: text
-          - name: leyenda_cocaina
-            label: "leyenda cocaina"
-            type: string
-          - name: leyenda_oro
-            label: "leyenda oro"
-            type: text
-          - name: leyenda_guerra
-            label: "leyenda guerra"
-            type: text
           - name: renta
             label: "renta"
             type: string
           - name: horas_min
             label: "horas min"
             type: string
-          - name: leyenda_mina
-            label: "leyenda mina"
-            type: text
-          - name: leyenda_industria
-            label: "leyenda industria"
-            type: string
-          - name: leyenda_armas
-            label: "leyenda armas"
-            type: text
-          - name: leyenda_antag_clase
-            label: "leyenda antag clase"
-            type: text
-          - name: leyenda_antag_otros
-            label: "leyenda antag otros"
-            type: text
-          - name: leyenda_antag_china
-            label: "leyenda antag china"
-            type: text
-          - name: leyenda_antag_foco
-            label: "leyenda antag foco (ACLED)"
-            type: text
           - name: minerales
             label: "minerales"
             type: string
-          - name: leyenda_granero
-            label: "leyenda granero"
-            type: text
-          - name: leyenda_granero_nucleo
-            label: "leyenda granero nucleo"
-            type: text
-          - name: leyenda_hambre
-            label: "leyenda hambre"
-            type: text
-          - name: leyenda_hambruna
-            label: "leyenda hambruna"
-            type: text
-          - name: leyenda_indigencia
-            label: "leyenda indigencia"
-            type: text
-          - name: leyenda_suicidio
-            label: "leyenda suicidio"
-            type: text
-          - name: leyenda_feminicidio
-            label: "leyenda feminicidio"
-            type: text
-          - name: leyenda_territorio
-            label: "leyenda territorio"
-            type: text
-          - name: leyenda_bases
-            label: "leyenda bases"
-            type: text
-          - name: leyenda_redes
-            label: "leyenda redes"
-            type: text
-          - name: leyenda_muros
-            label: "leyenda muros"
-            type: text
-          - name: leyenda_reaccion
-            label: "leyenda reaccion"
-            type: text
-          - name: leyenda_billonarios
-            label: "leyenda billonarios"
-            type: text
-          - name: leyenda_monopolio
-            label: "leyenda monopolio"
-            type: text
       - name: criminal
         label: "Rama criminal"
         type: object
@@ -1182,9 +1744,6 @@ content:
             type: string
           - name: terminar
             label: "terminar"
-            type: string
-          - name: salir
-            label: "salir"
             type: string
           - name: pasos
             label: "Pasos del recorrido"

@@ -23,6 +23,10 @@ En unos cinco minutos, GitHub Actions reconstruye y publica el sitio. El avance 
   - En el recorrido, cada paso tiene una `clave` que decide adónde vuela la cámara: no la cambies. Sí puedes reordenar, quitar o duplicar pasos y cambiar sus títulos y textos.
   - Si borras un campo, el sitio usa el texto por defecto del código.
   - La versión inglesa está en `en/mapa.yml`.
+- `globo.yml`: **todos los textos de la pestaña Globo**. En Pages CMS aparece como «Pestaña Globo (textos)». El grupo «Escenas» reúne, para cada una de las quince escenas, el nombre en la barra, el título, la cifra, el texto breve, la leyenda y la nota; además, los botones, los pies de las fotografías y los nombres de los episodios de la lucha de clases. Los demás grupos son los selectores, los paneles de análisis de cada capa y el recorrido guiado. Reglas:
+  - `{n}`, `{anio}`, `{a}`… son datos que inserta el globo: se pueden mover, pero no borrar ni renombrar.
+  - Las «claves» (de los pasos, las fotografías y los episodios) no se cambian: enlazan el texto con el dato.
+  - La versión inglesa está en `en/globo.yml`.
 
 ## Formato
 
