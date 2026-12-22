@@ -65,6 +65,8 @@ SUBSISTENCIA = re.compile(r'\bfuel\b|petrol|gasoline|diesel|prices?\b|cost of li
                           r'inflation|bread|food|\bfares?\b|electricity|water (short|cut)|power (cut|outage)|austerity|\bIMF\b|'
                           r'value-added|\bVAT\b|tax(es)? on|new tax|tax (hike|increase|reform|proposal|system)|finance bill|budget cut|'
                           r'housing|\brents?\b|eviction|shortages of (goods|food|fuel|medicine)', re.I)
+# el precio de los medios de vida como detonante: prima sobre el trabajo (decisión de Pablo, 22 dic. 2026)
+PRECIO = re.compile(r'fuel (costs?|prices?|subsid)|(rising|high) (fuel |food )?prices?|high cost of living', re.I)
 AGRARIA = re.compile(r'farmer|agricultur|peasant|farm bill', re.I)
 ECOLOGICA = re.compile(r'Just Stop Oil|Extinction Rebellion|Letzte Generation|Ultima Generazione|Greenpeace|climate', re.I)
 HUELGA_GENERAL = re.compile(r'general strike|national strike|nationwide strike|paro nacional|paro general|bandh|hartal|'
@@ -125,7 +127,9 @@ def _contenido(t, covid=False):
     if AGRARIA.search(t) and not re.search(r'workers?|strike', nombre, re.I): return 'agraria'
     if covid and not TRABAJO.search(nombre): return 'politica'
     if re.search(r'\bpolice protest|soldiers', nombre, re.I): return 'corporativa'
-    if TRABAJO.search(t): return 'trabajo'
+    if TRABAJO.search(t):
+        detonante = t.split(' | ', 1)[1] if ' | ' in t else ''
+        return 'subsistencia' if PRECIO.search(detonante) else 'trabajo'
     if SUBSISTENCIA.search(t): return 'subsistencia'
     if AGRARIA.search(t): return 'agraria'
     return 'politica'

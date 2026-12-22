@@ -6,6 +6,7 @@ equivalente en horas mide ese derecho de apropiación, no plustrabajo producido.
 (basada en Forbes y Fortune), por su licencia libre.
   - WID (CC BY 4.0): parte del 1 %, del 10 % y del 50 % más pobre en la riqueza neta y en el ingreso antes de impuestos,
     adultos, reparto igual dentro de la pareja (datos_cache/riqueza/wid_concentracion.csv);
+    el mundo (WLD): riqueza a tipos de cambio de mercado e ingreso en paridad de poder adquisitivo (archivo del 18 dic. 2026);
   - Forbes, vía Wikipedia: número de billonarios por país (2025, 2026), número y fortuna mundial 2000–2026, diez
     mayores fortunas de 2026;
   - Fortune Global 500 2026, vía Wikipedia: las 50 mayores corporaciones por ingresos;
@@ -98,6 +99,9 @@ def construir(dir_res=None, dir_site=None, descarga=False):
                    fortune50_ingresos=_n(F.ingresos_mmusd.sum(), 0), fortune50_ganancia=_n(F.ganancia_mmusd.sum(), 0), fortune50_empleados=int(F.empleados.sum()),
                    fortune50_estatales=int((F.estatal == 'si').sum()), fortune50_usa=int((F.pais == 'USA').sum()), fortune50_chn=int((F.pais == 'CHN').sum()),
                    wid_anio=int(wm.dropna(subset=['riq_top1']).anio.max()), wid_riq1=_n(wm.dropna(subset=['riq_top1']).riq_top1.iloc[-1]), wid_riq10=_n(wm.dropna(subset=['riq_top1']).riq_top10.iloc[-1]), wid_riq50=_n(wm.dropna(subset=['riq_top1']).riq_base50.iloc[-1]), wid_ing10=wid_mundo[-1]['ing10'], wid_ing50=wid_mundo[-1]['ing50'], wid_riq1_1995=_n(wm.riq_top1.iloc[0]))
+    # el ingreso mundial va en paridad de poder adquisitivo (WO-PPP) y la riqueza a tipos de mercado (WO-MER); contraste a mercado:
+    mer = pd.read_csv(os.path.join(DIR, 'wid_mundo_ingreso_mercado.csv')).set_index('anio')
+    resumen.update(wid_ing10_mer=_n(mer.ing_top10_mer.iloc[-1]), wid_ing50_mer=_n(mer.ing_base50_mer.iloc[-1]))
     lc = S.dropna(subset=['cap_mundial_bill'])
     if len(lc): resumen.update(cap_mundial_bill=lc.cap_mundial_bill.iloc[-1], cap_mundial_pct_masa=lc.cap_mundial_pct_masa.iloc[-1], anio_cap_mundial=int(lc.anio.iloc[-1]))
     out = dict(resumen=resumen, serie=serie, wid=wid, wid_mundo=wid_mundo, billonarios=billonarios, top10_personas=BT.to_dict(orient='records'), monopolios=monopolios)

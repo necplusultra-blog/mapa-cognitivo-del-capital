@@ -736,8 +736,8 @@ function drawAntag(A) {
   sc('an-fuertes', f0(R.fuertes)); sc('an-paises', f0(R.paises)); sc('an-clase', f0(R.clase)); sc('an-excl', f0(R.excluidos));
   set('an-fuertes-c', f0(R.fuertes)); set('an-clase-c', f0(R.clase)); set('an-hg-c', f0(R.huelgas_generales));
   sc('an-obreros', f0(P.obreros)); sc('an-obreros-m', f0(P.obreros_mundo)); sc('an-masa', f0(P.masa_pct) + PCT);
-  if (G.trabajo) { sc('an-e-trab', f2(G.trabajo.e_mediana)); sc('an-renta-trab', f1(G.trabajo.renta_media) + PCT); }
-  if (G.subsistencia) { sc('an-e-sub', f2(G.subsistencia.e_mediana)); sc('an-renta-sub', f1(G.subsistencia.renta_media) + PCT); }
+  if (G.trabajo) { sc('an-e-trab', f2(G.trabajo.e_mediana)); sc('an-renta-trab', f1(G.trabajo.renta_media) + PCT); sc('an-renta-trab-med', f1(G.trabajo.renta_mediana) + PCT); }
+  if (G.subsistencia) { sc('an-e-sub', f2(G.subsistencia.e_mediana)); sc('an-renta-sub', f1(G.subsistencia.renta_media) + PCT); sc('an-renta-sub-med', f1(G.subsistencia.renta_mediana) + PCT); }
   if (A.acled) { sc('an-acled-total', f0(A.acled.total_2018_2025)); sc('an-acled-parte', f0(A.acled.parte_clase_pct) + PCT); sc('an-acled-n', f0(A.acled.paises_clase)); if (A.acled.pob_clase_pct != null) sc('an-acled-pob', f0(A.acled.pob_clase_pct) + PCT); sc('an-acled-muertes', f0(A.acled.muertes_2018_2025)); }
   const T = A.tray_mediana || [], t0 = T.find((r) => r.k === 0);
   if (t0) { sc('an-tray', f1(100 - t0.revuelta) + PCT); sc('an-tray-m', f1(100 - t0.mundo) + PCT); }
@@ -801,7 +801,7 @@ function drawRiqueza(Q) {
   sc('rq-anio', String(R.anio)); sc('rq-n', f0(R.billonarios)); sc('rq-f', f1(R.fortuna_bill)); sc('rq-n2000', f0(R.billonarios_2000)); sc('rq-f2000', f1(R.fortuna_2000));
   sc('rq-mu', f1(R.mu)); sc('rq-horas', f0(R.fortuna_mmh)); sc('rq-pct', f0(R.fortuna_pct_masa) + PCT); sc('rq-t', f1(R.top10_bill)); sc('rq-t2000', f1(R.top10_2000));
   sc('rq-wid-anio', String(R.wid_anio)); sc('rq-r1', f1(R.wid_riq1) + PCT); sc('rq-r10', f1(R.wid_riq10) + PCT); sc('rq-r50', f1(R.wid_riq50) + PCT);
-  sc('rq-i10', f0(R.wid_ing10) + PCT); sc('rq-i50', f1(R.wid_ing50) + PCT); sc('rq-ing', f1(R.fortune50_ingresos / 1000));
+  sc('rq-i10', f0(R.wid_ing10) + PCT); sc('rq-i50', f1(R.wid_ing50) + PCT); sc('rq-i10-mer', f1(R.wid_ing10_mer) + PCT); sc('rq-i50-mer', f1(R.wid_ing50_mer) + PCT); sc('rq-ing', f1(R.fortune50_ingresos / 1000));
   set('rq-n-c', f0(R.billonarios)); set('rq-f-c', f1(R.fortuna_bill)); set('rq-pct-c', f0(R.fortuna_pct_masa) + PCT);
   const lab = ['Fortuna de los billonarios (billones de USD)', 'Valor en bolsa de las diez mayores corporaciones (billones de USD)'];
   legend('l-riqueza', lab, [3, 1]);

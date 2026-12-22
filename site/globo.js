@@ -1330,7 +1330,7 @@
     RX.oligarcas.forEach(function (o) { h += '<li><b>' + esc(o[0]) + '</b> <span class="muted">(' + esc(o[1]) + ', ' + o[4] + ')</span><br>' + esc(es ? o[5] : o[6]) + ' <span class="k">' + esc(o[7].replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</span></li>'; });
     h += '</ul><p class="fuente">' + T('reaccion.oligarcas_nota') + '</p>';
     h += '<h4>' + esc(T('reaccion.h_lecturas')) + '</h4>';
-    ['toscano', 'kurz', 'traverso', 'propia'].forEach(function (k) { h += '<p class="fuente">' + T('reaccion.l_' + k) + '</p>'; });
+    ['toscano', 'kurz', 'traverso', 'propia'].forEach(function (k) { T('reaccion.l_' + k).trim().split(/\n\s*\n/).forEach(function (q) { h += '<p class="fuente">' + q + '</p>'; }); });
     h += '<h4>' + esc(T('reaccion.h_imperialismo')) + '</h4><p class="fuente">' + T('reaccion.imperialismo', { rn: C.recib_n, re: C.recib_esc5, rg: C.recib_gob, cn: C.ceden_n, ce: C.ceden_esc5, cg: C.ceden_gob,
       gg: fmt(C.gasto_gob, 1), gr: fmt(C.gasto_resto, 1), dg: fmt(C.gasto_d_gob, 2), dr: fmt(C.gasto_d_resto, 2), lg: fmt(C.ldi_d_gob, 2), lr: fmt(C.ldi_d_resto, 2), eg: fmt(C.expr_d_gob, 2), er: fmt(C.expr_d_resto, 2), ng: C.n_gob,
       rt: fmt(R.refugiados / 1e6, 1), ra: R.refugiados_anio, rp: fmt(R.refugiados_teatros_pct, 0) }) + '</p>';
@@ -1353,7 +1353,7 @@
       + cifra(fmt(R.nuclear_total, 0), '', T('imperialismo.c_nuclear', { d: fmt(R.nuclear_desplegadas, 0) }))
       + cifra(fmt(R.muertes_guerras_2026 / 1e3, 0), T('imperialismo.mil'), T('imperialismo.c_guerras', { m: R.guerras_mayores, n: R.guerras_menores })) + '</div>';
     h += '<h4>' + esc(T('imperialismo.h_lecturas')) + '</h4>';
-    ['lenin', 'intercambio', 'harvey', 'kurz', 'propia'].forEach(function (k) { h += '<p class="fuente">' + T('imperialismo.l_' + k) + '</p>'; });
+    ['lenin', 'intercambio', 'harvey', 'kurz', 'propia'].forEach(function (k) { T('imperialismo.l_' + k).trim().split(/\n\s*\n/).forEach(function (q) { h += '<p class="fuente">' + q + '</p>'; }); });
     h += '<h4>' + esc(T('imperialismo.h_china')) + '</h4><p class="fuente">' + T('imperialismo.china') + '</p>';
     var fv = function (p) { return p && p[1] != null ? fmt(p[1], 1) + ' % <span class="muted">(' + p[0] + ')</span>' : '—'; };
     h += '<h4>' + esc(T('imperialismo.h_rivalidad')) + '</h4><table class="tabla-mini"><tr><th></th><th>' + esc(nom('USA')) + '</th><th>' + esc(nom('CHN')) + '</th></tr>';

@@ -19,10 +19,10 @@ En {{.rq-anio}}, {{.rq-n}} personas poseían fortunas de más de mil millones de
 Fuentes: Forbes, *The World's Billionaires* (2000–2026), y diez mayores corporaciones por capitalización bursátil, vía Wikipedia; valor medio de la hora de trabajo (μ̄) y masa bruta de plustrabajo de la estimación central del mapa. Cálculo propio.
 {: .fuente }
 
-La concentración no se limita a la cúspide. Según la World Inequality Database, en {{.rq-wid-anio}} el 1 % más rico de los adultos del mundo tenía el {{.rq-r1}} de la riqueza neta, el 10 % más rico el {{.rq-r10}}, y la mitad más pobre de la humanidad, el {{.rq-r50}}. En el ingreso, el 10 % más rico recibe el {{.rq-i10}} y el 50 % más pobre, el {{.rq-i50}}. Las 50 mayores corporaciones del mundo, 26 de ellas con sede en EE.UU. y 12 en China (11 de las 50 son estatales), vendieron {{.rq-ing}} billones de dólares en su último año fiscal. En el globo, la capa «Billonarios y monopolios» muestra dónde viven los billonarios y dónde tienen su sede las mayores corporaciones, y los colores de la riqueza del 1 % más rico y de la mitad más pobre muestran la concentración por país.
+La concentración no se limita a la cúspide. Según la World Inequality Database, en {{.rq-wid-anio}} el 1 % más rico de los adultos del mundo tenía el {{.rq-r1}} de la riqueza neta, el 10 % más rico el {{.rq-r10}}, y la mitad más pobre de la humanidad, el {{.rq-r50}}. En el ingreso, medido en paridad de poder adquisitivo, el 10 % más rico recibe el {{.rq-i10}} y el 50 % más pobre, el {{.rq-i50}}. Las 50 mayores corporaciones del mundo, 26 de ellas con sede en EE.UU. y 12 en China (11 de las 50 son estatales), vendieron {{.rq-ing}} billones de dólares en su último año fiscal. En el globo, la capa «Billonarios y monopolios» muestra dónde viven los billonarios y dónde tienen su sede las mayores corporaciones, y los colores de la riqueza del 1 % más rico y de la mitad más pobre muestran la concentración por país.
 {: .llano }
 
-Fuentes: World Inequality Database (CC BY 4.0), riqueza neta personal e ingreso antes de impuestos, adultos, reparto igual dentro de la pareja; Fortune Global 500 2026, vía Wikipedia.
+Fuentes: World Inequality Database (CC BY 4.0), riqueza neta personal (a tipos de cambio de mercado) e ingreso antes de impuestos (en paridad de poder adquisitivo), adultos, reparto igual dentro de la pareja; Fortune Global 500 2026, vía Wikipedia.
 {: .fuente }
 
 :::como ¿Cómo se calcula?
@@ -32,5 +32,5 @@ Fuentes: World Inequality Database (CC BY 4.0), riqueza neta personal e ingreso 
 
 **Monopolios.** Las 50 mayores corporaciones por ingresos (Fortune Global 500 2026) y las diez mayores por capitalización bursátil al final de cada año (al tercer trimestre en 2026). La capitalización total de las empresas cotizadas del mundo viene del Banco Mundial.
 
-**Concentración.** World Inequality Database: participación de cada grupo en la riqueza neta personal y en el ingreso antes de impuestos de los adultos. Las cifras de riqueza combinan encuestas, registros tributarios, cuentas nacionales y listas de grandes fortunas; en muchos países son estimaciones con márgenes amplios.
+**Concentración.** World Inequality Database: participación de cada grupo en la riqueza neta personal y en el ingreso antes de impuestos de los adultos. Para el mundo, la riqueza se convierte a tipos de cambio de mercado, porque un título de propiedad se compra y se vende en el mercado mundial; el ingreso, en paridad de poder adquisitivo, porque se trata de los medios de vida que compra en cada país. A tipos de cambio de mercado, la desigualdad del ingreso es mayor: en {{.rq-wid-anio}}, el 10 % más rico recibe el {{.rq-i10-mer}} y el 50 % más pobre, el {{.rq-i50-mer}}. Las cifras de riqueza combinan encuestas, registros tributarios, cuentas nacionales y listas de grandes fortunas; en muchos países son estimaciones con márgenes amplios.
 :::
