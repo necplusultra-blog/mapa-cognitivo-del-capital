@@ -3,7 +3,7 @@
 # In the tour, each step's «clave» decides layers and camera: do not change it.
 cabecera:
   titulo_pestana: Globe — Cognitive Map of Capital
-  descripcion: 'Planetary representation of the project''s data: where the productive proletariat is, how much surplus labour each economy yields and where value is transferred on the world market, in 181 economies, 2000 to 2025.'
+  descripcion: 'Planetary representation of the project''s data: where the productive proletariat is, how much surplus labour each economy yields and where value is transferred on the world market, in 177 economies, 2000 to 2025.'
   saltar: Skip to the scene text
   titulo: The world's surplus labour on the sphere
 # Globe scenes: titles, figures, short texts and legends of each scene; buttons; names of the class-struggle episodes
@@ -828,7 +828,7 @@ lectura:
 como:
   titulo: How is it calculated?
   texto: >-
-    **Economies and figures.** The 181 economies and all their figures are those
+    **Economies and figures.** The 177 economies and all their figures are those
     of the central estimate of the world mass of surplus labour («World mass in
     hours» on the home page and «World scale» in the methodology): productive
     proletarians, hours, rate of surplus value in hours and gross and net mass of

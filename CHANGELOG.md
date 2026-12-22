@@ -16,6 +16,11 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Teléfono**: las tablas anchas avisan que se deslizan y dejan fija la primera columna; la lámina para imprimir ya no se desborda.
 - Imagen para compartir, icono, dirección canónica y descripción en todas las páginas (`contenido/sitio.yml`, editable en Pages CMS). Los gráficos de contratendencias tienen nombre para los lectores de pantalla.
 
+**Lectura al día** (22 de diciembre)
+
+- Las cifras pasan a la medición de diciembre: EE.UU., masa mundial, crecimiento de la masa neta desde 2018 (+3,1 %) y horas transferidas por el comercio según las tablas de la OCDE. Se actualizan las frases que daban por pendientes módulos ya hechos.
+- La OIT retiró de sus series cuatro economías (Corea del Norte, Eritrea, Guinea Ecuatorial y República Centroafricana): las economías medidas son 177.
+
 **Pestaña Mapa nueva** (`site/mapa.js`)
 
 - Seis escenas: decisiones, trayectorias, relieve, quiebres, mundo, y categorías y series. Cada cálculo es un hilo que cambia de forma de una escena a otra.

@@ -26,7 +26,7 @@ How much would the world mass of surplus labour change if official statistics sa
 [[leyenda l-crim-con]]
 [[grafico c-crim-con]]
 
-Sources: for the gross mass, the central estimate of the map (181 economies; national accounts, ILO, WIOD, TiM, PWT); for the criminal branch, those of the 2016–2024 series (next subsection). Own calculation.
+Sources: for the gross mass, the central estimate of the map (177 economies; national accounts, ILO, WIOD, TiM, PWT); for the criminal branch, those of the 2016–2024 series (next subsection). Own calculation.
 {: .fuente }
 
 :::como How is this chart calculated?
