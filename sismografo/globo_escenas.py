@@ -1,18 +1,18 @@
-"""Datos de las escenas del globo (pestaña Globo): site/data/globo_escenas.json y las nubes de puntos site/data/globo_*.bin.
+"""Datos de las escenas del globo (pestaña Globo): site/data/globo_escenas.json y site/data/globo_localidades.bin.
 
 No estima nada: reúne y ordena resultados ya publicados (globo.json, guerra_globo.json, antagonismo.json, granero.json,
-vivienda.json, mujeres.json, salud_mental.json, imperialismo.json, reaccion.json y riqueza.json). Cada punto es una
-cantidad fija y se reparte dentro del país según la población de sus ciudades y localidades, no por lugar del hecho:
+vivienda.json, mujeres.json, salud_mental.json, imperialismo.json, reaccion.json y riqueza.json). En el globo cada punto
+es una cantidad fija y se reparte dentro del país según la población de sus ciudades y localidades, no por lugar del
+hecho. El reparto lo hace el navegador (site/globo.js, función nube) con las localidades:
 
-  globo_luces.bin         1 punto = 100.000 obreros productivos
-  globo_plustrabajo.bin   1 punto = 100 millones de horas de plustrabajo
-  globo_hambre.bin        1 punto = 100.000 personas subalimentadas
-  globo_pobreza.bin       1 punto = 200.000 personas con menos de 3 dólares diarios
-  globo_mujeres.bin       1 punto = 100 mujeres asesinadas en un año
+  obreros productivos: 1 punto = 10.000 personas        plustrabajo: 1 punto = 10 millones de horas
+  hambre: 1 punto = 10.000 personas subalimentadas      pobreza: 1 punto = 20.000 personas con menos de 3 dólares diarios
+  mujeres: 1 punto = 1 mujer asesinada en un año
 
-Formato de los .bin: enteros de 16 bits, cuatro por punto (latitud × 100, longitud × 100, índice del país, orden en el
-país). El orden permite encender o apagar puntos según el año. Los textos (escenas, nombres de los episodios y pies de
-foto) no están aquí, sino en contenido/globo.yml y contenido/en/globo.yml (grupo «escenas»), editables en Pages CMS.
+Formato de globo_localidades.bin: enteros de 16 bits, cinco por localidad (latitud × 100, longitud × 100, índice del país,
+peso en el empleo productivo y peso en la población; los pesos son relativos a la mayor localidad del país = 32.000).
+Los textos (escenas, nombres de los episodios y pies de foto) no están aquí, sino en contenido/globo.yml y
+contenido/en/globo.yml (grupo «escenas»), editables en Pages CMS.
 
 datos_cache/globo_escenas/: paises.npz (mapa de 2048×1024 con el índice de cada país; lo hace herramientas/globo/geo.py) y
 fotos.json (autoría, licencia y episodio de cada fotografía). Los cartogramas (site/globo/c_*.bin) los hace
@@ -25,36 +25,11 @@ import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(RAIZ, 'datos_cache', 'globo_escenas')
-GIRO = 2.39996   # ángulo áureo: reparte los puntos de una localidad en espiral
 
 
 def clave_episodio(e):
     """Clave de un episodio en globo.yml: país, año y mes de inicio (p. ej. CHL-2019-10)."""
     return f"{e['iso']}-{e['a']}-{e['m']:02d}"
-
-
-class _Reparto:
-    """Reparte N puntos de un país entre sus localidades, en proporción al peso de cada una, sin salir de sus fronteras."""
-    def __init__(self, indice, pais, centros):
-        self.i, self.pais, self.centros = indice, pais, centros
-
-    def _dentro(self, la, lo, k):
-        return self.pais[min(1023, int((la + 90) / 180 * 1024)), int((lo + 180) / 360 * 2048) % 2048] == self.i[k]
-
-    def puntos(self, k, n, lugares, radio, desfase=.6, giro=1.1):
-        q = lugares or ([(*self.centros[k], 1)] if self.centros.get(k) else None)
-        if not q: return []
-        w = np.array([x[2] for x in q], float); w = w / w.sum() if w.sum() > 0 else np.ones(len(q)) / len(q)
-        puestos, vueltas, out = np.zeros(len(q)), np.zeros(len(q)), []
-        for j in range(n):
-            c = int(np.argmax(w * (j + 1) - puestos)); puestos[c] += 1; la, lo = q[c][:2]
-            for _ in range(40):
-                z = vueltas[c] + desfase; vueltas[c] += 1
-                r, th = radio * np.sqrt(z), z * GIRO + giro
-                a2 = la + r * np.sin(th); o2 = lo + r * np.cos(th) / max(.2, np.cos(np.radians(la)))
-                if (desfase == 0 and z == 0) or self._dentro(a2, o2, k): break
-            out += [round(a2 * 100), round(o2 * 100), self.i[k], j]
-        return out
 
 
 def construir(dir_site=None):
@@ -64,15 +39,11 @@ def construir(dir_site=None):
     def J(f):
         with open(os.path.join(dat, f + '.json'), encoding='utf-8') as fh: return json.load(fh)
 
-    def guardar(nombre, lista):
-        np.array(lista, '<i2').tofile(os.path.join(dat, f'globo_{nombre}.bin')); return len(lista) // 4
     G, W, A, gr, v, m, s, im, r, rq = (J(f) for f in ('globo', 'guerra_globo', 'antagonismo', 'granero', 'vivienda', 'mujeres', 'salud_mental', 'imperialismo', 'reaccion', 'riqueza'))
     z = np.load(os.path.join(CACHE, 'paises.npz')); ids = [str(x) for x in z['ids']]; iid = {k: i + 1 for i, k in enumerate(ids)}
-    rep = _Reparto(iid, z['mapa'], {k: p['centro'] for k, p in G['paises'].items()})
     ult = lambda x: next((y for y in reversed(x or []) if y is not None), None)
     lug = defaultdict(list)
     for la, lo, c, a, b in G['puntos']: lug[c].append((la, lo, a, b))
-    pob = {k: [(la, lo, a + b) for la, lo, a, b in q] for k, q in lug.items()}
     paises = {k: p for k, p in G['paises'].items() if k in iid}
     cuenta = {}
 
@@ -80,13 +51,12 @@ def construir(dir_site=None):
     O = {'anios': G['anios'], 'mundo': G['mundo'], 'paises': {k: dict(
         i=iid[k], n=p['es'], ne=p['en'], c=p['centro'], o=p['obreros'], pl=p['plus'], e=p['e'], pob=p['pob'], h=p['horas'], r=ult(p.get('renta')),
         mi=p.get('minerales'), pn=[None if x is None else round(x, 2) for x in p['plus_neto']]) for k, p in paises.items()}}
-    luces, plus = [], []
+    loc = []
     for k, p in paises.items():
         ag = p['agr'][-1] if isinstance(p['agr'], list) else p['agr']; ag = ag or 0; ag = ag / 100 if ag > 1 else ag
-        q = [(la, lo, a * (1 - ag) + b * ag) for la, lo, a, b in lug.get(k, [])]
-        luces += rep.puntos(k, max(1, int(round(max(x or 0 for x in p['obreros']) * 10))), q, .13, 0, 0)
-        plus += rep.puntos(k, int(round(max(x or 0 for x in p['plus']) * 10)), pob.get(k), .15 * .45 / .6)
-    cuenta['luces'], cuenta['plustrabajo'] = guardar('luces', luces), guardar('plustrabajo', plus)
+        q = lug.get(k, []); o = [a * (1 - ag) + b * ag for _, _, a, b in q]; t = [a + b for _, _, a, b in q]; mo, mt = max(o or [0]) or 1, max(t or [0]) or 1
+        for (la, lo, _, _), x, y in zip(q, o, t): loc += [round(la * 100), round(lo * 100), iid[k], round(x / mo * 32000), round(y / mt * 32000)]
+    np.array(loc, '<i2').tofile(os.path.join(dat, 'globo_localidades.bin')); cuenta['localidades'] = len(loc) // 5
 
     # ---- flujos: ICIO, minería, granero, IA, armas, bases, redes, muros, rutas
     b, mi = G['flujos']['icio_bilateral'], G['flujos']['mineria']
@@ -126,28 +96,21 @@ def construir(dir_site=None):
         e = eps[n[0]]; O['fotos'].append(dict(k=f['k'], lat=e['lat'], lng=e['lng'], ini=O['epis'][n[0]][2], autor=f['autor'], lic=f['lic'], lu=f['lu'], url=f['url'], ep=n[0]))
 
     # ---- hambre y pobreza
-    L = []; O['hambre'] = {}
+    O['hambre'] = {}
     for k, h in gr['hambre'].items():
         if k not in iid: continue
         col = lambda j: [(h.get(str(y)) or [None] * 8)[j] for y in range(2005, 2025)]
-        O['hambre'][k] = [col(1), col(0)]; n = int(round(max([x for x in col(1) if x] or [0]) * 10))
-        if n and pob.get(k): L += rep.puntos(k, n, pob[k], .15)
-    cuenta['hambre'] = guardar('hambre', L); O['hambre_mundo'] = {x['anio']: x['subalimentados_mill'] for x in gr['serie']}
-    L = []; O['pob'] = {}
+        O['hambre'][k] = [col(1), col(0)]
+    O['hambre_mundo'] = {x['anio']: x['subalimentados_mill'] for x in gr['serie']}
+    O['pob'] = {}
     for k, d in v['paises'].items():
         if k not in iid: continue
         ys = sorted(int(y) for y in d)
         col = lambda j: [round(float(np.interp(y, ys, [d[str(q)][j] or 0 for q in ys])), 2) for y in range(2000, 2025)]
-        O['pob'][k] = [col(3), col(2)]; L += rep.puntos(k, int(round(max(col(3)) * 5)), pob.get(k), .15)
-    cuenta['pobreza'] = guardar('pobreza', L)
+        O['pob'][k] = [col(3), col(2)]
     O['pob_m'] = {x['anio']: [x['n300'], x['n830'], x['p830']] for x in v['serie']}; O['sinhogar'] = v['resumen']['sin_hogar_ocde']
 
     # ---- mujeres, salud mental, imperialismo, reacción, billonarios
-    L = []
-    for k, x in m['paises'].items():
-        h = x.get('homicidio_m')
-        if h and h[2] and k in iid: L += rep.puntos(k, int(round(h[2] / 100)), pob.get(k), .15)
-    cuenta['mujeres'] = guardar('mujeres', L)
     g3 = lambda x, c: x.get(c) or [0, None, None]
     O['muj'] = {k: [g3(x, 'cuidados')[1], g3(x, 'cuidados')[2], g3(x, 'homicidio_m')[2], g3(x, 'homicidio_m')[1]] for k, x in m['paises'].items()}
     O['muj_res'] = {k: m['resumen'][k] for k in ('cuidados_horas_dia_mm', 'cuidados_parte_mujeres')}

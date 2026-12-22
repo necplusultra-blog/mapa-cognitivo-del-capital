@@ -94,7 +94,10 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Gastner, M. T. y Newman, M. E. J. (2004). Diffusion-based method for producing density-equalizing maps. *Proceedings of the National Academy of Sciences*, 101(20), 7499-7504. https://doi.org/10.1073/pnas.0400280101
 - GeoNames (2024). Ciudades y localidades de más de 1.000 habitantes (cities1000), vía los paquetes geonamescache y all-the-cities. Licencia CC BY 4.0.
 - OIT. *Employment by sex, status in employment and economic activity* (EMP_TEMP_SEX_STE_ECO_NB_A), ILOSTAT.
+- Hoffleit, D. y Warren, W. H. (1991). *The Bright Star Catalogue* (5.ª ed. rev.). Observatorio de la Universidad de Yale. Estrellas del fondo, vía d3-celestial.
+- NASA Earth Observatory (2004). *Blue Marble: Next Generation*, con topografía y batimetría. Superficie de la Tierra. Dominio público.
 - Natural Earth. Admin 0 – Countries, 1:50 millones, vía world-atlas 2.0. Dominio público.
+- Patterson, T. *Shaded Relief*. Elevación del terreno, vía webgl-earth. Dominio público.
 
 **Métodos y bases de datos**
 

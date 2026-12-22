@@ -11,15 +11,16 @@ cabecera:
 # la lucha de clases y pies de las fotografías. {n}, {anio}, {a}… son los datos que el globo inserta: no borrarlos.
 escenas:
   interfaz:
+    apertura: Cada punto de luz son 10.000 obreros productivos
     analisis: Análisis
     capas: Capas
     recorrer: Recorrer
     cerrar: Cerrar
     ficha: Todos los datos del país
     puntos: Puntos
-    puntos_obreros: Proletariado productivo (100.000 cada uno)
-    puntos_plus: Masa de plustrabajo (100 M h cada uno)
-    puntos_plus_neto: Masa neta de plustrabajo (100 M h cada uno)
+    puntos_obreros: Proletariado productivo (10.000 cada uno)
+    puntos_plus: Masa de plustrabajo (10 M h cada uno)
+    puntos_plus_neto: Masa neta de plustrabajo (10 M h cada uno)
     puntos_ninguno: Sin puntos
     escena: Volver a la escena
     libre: Mapa a medida
@@ -65,37 +66,37 @@ escenas:
     forma_2: Billonarios
     escenas: Escenas
   leyenda:
-    obreros: 100.000 proletarios productivos
-    plus: 100 millones de horas de plustrabajo
-    plus_neto: 100 millones de horas de plustrabajo neto
-    icio: 'Transferencia de valor: 50 millones de horas por partícula, del que cede (rojo) al que recibe
-      (azul)'
-    mineria: 'La mina planetaria: 500 millones de dólares por partícula, con el color de su grupo'
+    obreros: 10.000 proletarios productivos
+    plus: 10 millones de horas de plustrabajo
+    plus_neto: 10 millones de horas de plustrabajo neto
+    icio: 'Transferencia de valor: 10 millones de horas por partícula, del que cede (ámbar) al que recibe
+      (azul claro)'
+    mineria: 'La mina planetaria: 100 millones de dólares por partícula, con el color de su grupo'
     minas: 'Cuadrado ocre: horas trabajadas en la minería'
-    granero: 'Alimentos básicos: 2 billones de kilocalorías por partícula'
+    granero: 'Alimentos básicos: 100 mil millones de kilocalorías por partícula'
     nucleos: 'Anillo verde: parte en las calorías vegetales del mundo'
     ia: 'Ganancia de las corporaciones de la IA: 10 millones de horas por partícula'
-    armas: 'Armas: 10 millones de TIV por partícula; rojo EE.UU., violeta Rusia, ocre China, azul los
+    armas: 'Armas: 1 millón de TIV por partícula; coral EE.UU., violeta Rusia, amarillo China, azul los
       demás'
-    bases: Bases en el extranjero; rojo EE.UU., violeta Rusia, ocre China, azul los demás
-    redes: Redes de la nueva reacción; azul las europeas, ocre el Foro de Madrid, rojo la CPAC, violeta
+    bases: Bases en el extranjero; coral EE.UU., violeta Rusia, amarillo China, azul los demás
+    redes: Redes de la nueva reacción; azul las europeas, amarillo el Foro de Madrid, coral la CPAC, violeta
       el Escudo de las Américas
     muros: 'Muros y vallas: del país que los construye a su vecino'
     cocaina: Rutas de la cocaína; el caudal sólo distingue volumen alto y bajo
     oro: Rutas del oro ilegal o no declarado
     criminal: 'Anillo rojo: país productor de una línea de la rama criminal'
-    guerra: 'Espiga: muertes por violencia organizada en una celda de 0,5°'
+    guerra: 'Fuego y columna de luz: muertes por violencia organizada en una celda de 0,5°'
     industria: 'Cuadrado gris: empresas de armas del Top 100 de SIPRI'
     antag: 'Ondas: epicentros de revueltas y huelgas generales desde 2018; las rojas y ocres, de contenido
       de clase'
     focos: 'Rombo: región con más protestas del año (ACLED); anillo discontinuo: protestas laborales en
       China (CDM)'
-    hambre: 100.000 personas subalimentadas
+    hambre: 10.000 personas subalimentadas
     hambruna: 'Anillo pulsante: población en catástrofe (fase 5 de la CIF)'
-    vivienda: 200.000 personas con menos de 3 dólares diarios
+    vivienda: 20.000 personas con menos de 3 dólares diarios
     riqueza: 'Círculo dorado: billonarios; cuadrado azul: sedes de las 50 mayores corporaciones'
     salud: 'Anillo azul: las doce tasas de suicidio más altas'
-    mujeres: 100 mujeres asesinadas en un año
+    mujeres: una mujer asesinada en un año
     mujeres2: 'Anillo rosa: las doce tasas más altas'
     imperialismo: 'Rombo: territorio en disputa; azul cadena de valor, ocre mina planetaria, rojo genocidio'
     reaccion: 'Triángulo: las redes encabezan el gobierno (rojo), lo integran (naranja) o lo apoyan (amarillo)'
@@ -106,10 +107,11 @@ escenas:
     cifra: de obreros productivos en {anio}
     glosa: 'Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}). Del valor nuevo que crean
       se reproducen también las demás clases.'
-    clave_1: 'Un punto de luz: 100.000 obreros productivos'
+    clave_1: 'Un punto de luz: 10.000 obreros productivos'
     nota: Repartidos según la población de las ciudades y del campo, no según el lugar de trabajo
   plustrabajo:
     nombre: Plustrabajo
+    altura: 'Altura: masa de plustrabajo del país'
     titulo: La Tierra según el plustrabajo
     titulo_2: La Tierra según sus billonarios
     valor: '{n} mil M'
@@ -124,16 +126,19 @@ escenas:
     nota: 'Color: tasa de plusvalor, en horas'
   transferencias:
     nombre: Transferencias
+    altura: 'Altura: se hunden los países que ceden horas y se elevan los que las reciben'
     titulo: El trabajo que cambia de país
     valor: '{n} mil M'
     cifra: de horas pasan de un país a otro por el comercio ({anio})
     glosa: 'En el intercambio a igual valor, unos países entregan más horas de las que reciben. El mayor
       traspaso: de {a} a {b}, {n} mil millones de horas.'
-    clave_1: 'Una partícula: 50 millones de horas, del que cede…'
+    clave_1: 'Una partícula: 10 millones de horas, del que cede…'
     clave_2: …al que recibe
-    nota: 'Se dibujan los mayores pares de cada año. Color del país: saldo (rojo cede, azul recibe)'
+    nota: 'Se dibujan los mayores pares de cada año. Color del país: saldo (cobre cede, azul recibe).
+      Los puntos fijos son los obreros productivos, 10.000 cada uno'
   mina:
     nombre: Mina planetaria
+    altura: 'Altura: la misma renta de los recursos'
     titulo: La mina planetaria
     valor: '{n} mil M'
     cifra: de dólares en minerales y metales cruzan fronteras ({anio})
@@ -144,7 +149,7 @@ escenas:
     clave_3: minerales metálicos
     clave_4: otra minería
     clave_5: metales básicos
-    nota: 'Una partícula: 500 millones de dólares. Color del país: renta de los recursos (% del PIB)'
+    nota: 'Una partícula: 100 millones de dólares, repartidas por el territorio de cada país. Color del país: renta de los recursos (% del PIB)'
   guerra:
     nombre: Guerra
     titulo: El estado de guerra permanente
@@ -152,7 +157,7 @@ escenas:
     cifra: muertes por violencia organizada en {anio}
     glosa: 'La guerra no interrumpe la reproducción del capital: es una de las formas en que se realiza.
       Reproduzca los años para ver cómo se desplaza sin detenerse.'
-    clave_1: Una espiga por celda de 0,5°; altura según la raíz cuadrada de las muertes (UCDP GED)
+    clave_1: Un fuego por celda de 0,5°; su columna crece con la raíz cuadrada de las muertes (UCDP GED)
   armas:
     nombre: Armas
     titulo: Las armas cruzan fronteras
@@ -164,7 +169,7 @@ escenas:
     clave_2: desde Rusia
     clave_3: desde China
     clave_4: desde otros países
-    nota: 'Una partícula: 10 millones de TIV, la unidad con que SIPRI mide el volumen de armas mayores
+    nota: 'Una partícula: 1 millón de TIV, la unidad con que SIPRI mide el volumen de armas mayores
       entregadas (no su precio)'
   antagonismo:
     nombre: Lucha de clases
@@ -180,22 +185,24 @@ escenas:
       en el punto máximo. Color del país: tasa de plusvalor'
   hambre:
     nombre: Granero y hambre
+    altura: 'Profundidad: cuanto mayor es la parte subalimentada de la población, más se hunde el país'
     titulo: El hambre en la abundancia
     valor: '{n} M'
     cifra: de personas subalimentadas en el mundo ({anio})
     glosa: 'Se producen {kcal} kilocalorías vegetales por persona y día; hacen falta unas {ader}. El grano
       viaja como mercancía: hacia quien puede pagarlo, no hacia quien tiene hambre.'
-    clave_1: 'Un punto: 100.000 personas subalimentadas'
-    clave_2: 'Una partícula: 2 billones de kilocalorías que cambian de país'
+    clave_1: 'Un punto: 10.000 personas subalimentadas'
+    clave_2: 'Una partícula: 100 mil millones de kilocalorías que cambian de país'
     nota: 'Mayores flujos del año, desde 2010. Color: población subalimentada'
   pobreza:
     nombre: Pobreza
+    altura: 'Profundidad: cuanto mayor es esa parte de la población, más se hunde el país'
     titulo: Vivir con menos de tres dólares
     valor: '{n} M'
     cifra: de personas viven con menos de 3 dólares diarios ({anio})
     glosa: 'Con menos de 8,30 dólares viven {n} mil millones, el {p} % de la humanidad. En los países
       ricos la pobreza toma otra forma: {h} millones de personas sin hogar registradas en 39 países (OCDE).'
-    clave_1: 'Un punto: 200.000 personas con menos de 3 dólares diarios'
+    clave_1: 'Un punto: 20.000 personas con menos de 3 dólares diarios'
     nota: 'Dólares de 2021 en paridad de poder adquisitivo. Encuestas del Banco Mundial, interpoladas
       entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos
       de 8,30 dólares'
@@ -206,12 +213,14 @@ escenas:
     cifra: de dólares de ganancia operativa de ocho empresas
     glosa: Las ganancias de las corporaciones de la IA son plusvalor apropiado, no producido en sus oficinas.
       Llegan de los países donde venden a las sedes de unas pocas empresas de EE.UU.
-    clave_1: 'Una partícula: 10 millones de horas de plustrabajo apropiadas'
+    clave_1: 'Una partícula: 10 millones de horas de plustrabajo apropiadas, del país donde se vende…'
+    clave_2: …a la sede de la empresa
     nota: Ganancia repartida según el país de las ventas y convertida en horas. No se dibuja lo que viene
       del propio EE.UU.
     fijo: Último ejercicio anual de cada empresa
   criminal:
     nombre: Cocaína y oro
+    altura: 'Altura: el mismo número de líneas'
     titulo: La rama criminal
     valor: '{a}–{b} %'
     cifra: de la masa mundial de plusvalor, 2024 (escenarios bajo y alto)
@@ -224,6 +233,7 @@ escenas:
     fijo: Escenarios de 2024
   imperialismo:
     nombre: Imperialismo
+    altura: 'Altura: se hunden los países de los que sale renta y se elevan los que la reciben'
     titulo: Bases militares y drenaje de plusvalor
     valor: '{n} mil M'
     cifra: de horas de plustrabajo salen al año de los países de ingreso bajo y medio
@@ -233,11 +243,12 @@ escenas:
     clave_2: de Rusia
     clave_3: de China
     clave_4: de otros Estados
-    nota: 'Un hilo por país con base. Rombos: territorios en disputa. Color: ingreso primario neto, %
+    nota: 'Un cauce de luz por país con base. Rombos: territorios en disputa. Color: ingreso primario neto, %
       del PIB'
     fijo: 'Bases: lista vigente. Renta: último dato'
   reaccion:
     nombre: Reacción
+    altura: 'Altura: se elevan los países donde estas fuerzas encabezan el gobierno, lo integran o lo apoyan'
     titulo: Las redes de la nueva derecha
     valor: '{n}'
     cifra: países en redes internacionales de la nueva derecha; encabezan el gobierno en {m}
@@ -252,17 +263,19 @@ escenas:
     fijo: Diciembre de 2026
   mujeres:
     nombre: Mujeres
+    altura: 'Altura: las mismas horas de cuidados'
     titulo: El trabajo que no se paga
     valor: '{n} mil M'
     cifra: de horas diarias de cuidados no pagados en el mundo; el {p} % las hacen mujeres (OIT)
     glosa: El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre
       todo mujeres, en gran parte sin pago.
-    clave_1: 'Un punto: 100 mujeres asesinadas en un año'
+    clave_1: 'Un punto: una mujer asesinada en un año'
     nota: 'Repartidas según la población, no por lugar del hecho; faltan países sin registro. Color: horas
       diarias de cuidados no pagados de las mujeres'
     fijo: Último dato de cada país
   malestar:
     nombre: Salud mental
+    altura: 'Altura: la misma tasa'
     titulo: El malestar en la reproducción
     valor: '{n}'
     cifra: muertes por suicidio por cada 100.000 habitantes en el mundo, {anio} (OMS)
@@ -274,7 +287,7 @@ escenas:
       nombre: Quién trabaja
       titulo: ¿Quién hace las cosas que usas?
       cifra: de personas trabajan por un salario y crean plusvalor ({anio})
-      texto: 'Cada punto de luz son 100.000 personas que trabajan por un salario y cuyo trabajo hace crecer
+      texto: 'Cada punto de luz son 10.000 personas que trabajan por un salario y cuyo trabajo hace crecer
         un capital: en fábricas, campos, minas, talleres y transportes. Marx las llamó **obreros productivos**.
         Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}).'
       pista: Gira la Tierra y busca dónde se juntan más luces.
@@ -306,10 +319,10 @@ escenas:
       titulo: ¿Qué se intercambia cuando dos países comercian?
       cifra: de horas de trabajo pasan de unos países a otros por el comercio ({anio})
       texto: 'Imagina que cambias algo que te costó diez horas por algo que costó dos. El precio es el mismo,
-        pero entregaste ocho horas de más. Entre países pasa todos los días. Cada partícula son 50 millones
-        de horas: salen en rojo del país que entrega más y llegan en azul al que recibe más. El mayor traspaso
+        pero entregaste ocho horas de más. Entre países pasa todos los días. Cada partícula son 10 millones
+        de horas: salen en color ámbar del país que entrega más y llegan en azul claro al que recibe más. El mayor traspaso
         va de {a} a {b}.'
-      pista: Elige un país y mira si de él salen hilos rojos o le llegan azules.
+      pista: Elige un país y mira si de él salen corrientes ámbar o le llegan azules.
       pensar: Si los dos países aceptan el precio, ¿cómo puede uno entregar más trabajo que el otro?
       lejos: No hace falta que nadie engañe a nadie. El precio no dice cuántas horas costó cada cosa en
         cada lugar. Donde la producción tiene más máquinas y mejores técnicas, una hora de trabajo da mercancías
@@ -320,7 +333,7 @@ escenas:
       titulo: ¿De dónde sale tu teléfono?
       cifra: de dólares en petróleo, carbón y metales cruzan fronteras ({anio})
       texto: Un teléfono lleva decenas de metales. Para hacerlo, y para mover casi todo lo demás, se perfora
-        el planeta entero. Cada partícula son 500 millones de dólares en petróleo, gas, carbón o metales
+        el planeta entero. Cada partícula son 100 millones de dólares en petróleo, gas, carbón o metales
         que viajan de un país a otro. Martín Arboleda llama a ese sistema la **mina planetaria**.
       pista: Lee los rótulos y busca qué mineral sale de cada país.
       pensar: ¿Quién se queda con el dinero de una mina? ¿Y quién se queda con el agujero?
@@ -331,8 +344,8 @@ escenas:
       nombre: La guerra
       titulo: ¿Dónde hay guerra?
       cifra: personas murieron por guerras y otros ataques armados en {anio}
-      texto: 'Cada espiga roja es un lugar donde murieron personas en una guerra o en otro ataque armado.
-        Cuanto más alta es, más muertes hubo. No son accidentes sueltos: la guerra cambia de lugar de un
+      texto: 'Cada fuego es un lugar donde murieron personas en una guerra o en otro ataque armado.
+        Cuanto más alta es su columna de luz, más muertes hubo. No son accidentes sueltos: la guerra cambia de lugar de un
         año a otro, pero no se detiene.'
       pista: Pulsa «Reproducir» y mira cómo se mueve desde el año 2000.
       pensar: ¿Qué tienen en común los lugares donde la guerra dura muchos años?
@@ -343,8 +356,8 @@ escenas:
       nombre: Las armas
       titulo: ¿Quién arma a quién?
       cifra: de las armas pesadas que pasan de un país a otro salen de EE.UU. ({anio})
-      texto: Aviones, tanques, barcos y misiles también cruzan fronteras. En rojo, los que salen de Estados
-        Unidos; en violeta, de Rusia; en ocre, de China. El mayor envío del año va de {a} a {b}. Las cien
+      texto: Aviones, tanques, barcos y misiles también cruzan fronteras. En color coral, los que salen de Estados
+        Unidos; en violeta, de Rusia; en amarillo, de China. El mayor envío del año va de {a} a {b}. Las cien
         mayores empresas de armas vendieron {n} mil millones de dólares en {y}.
       pista: Avanza año por año y mira hacia dónde van.
       pensar: ¿Qué otra cosa se podría hacer con ese dinero y con ese trabajo?
@@ -370,7 +383,7 @@ escenas:
       titulo: Si hay comida para todos, ¿por qué hay hambre?
       cifra: de personas no comen lo suficiente ({anio})
       texto: 'Se producen {kcal} kilocalorías vegetales por persona y día, y hacen falta unas {ader}. Alcanzaría
-        para todos. Y sin embargo cada punto son 100.000 personas que pasan hambre. La comida es una **mercancía**:
+        para todos. Y sin embargo cada punto son 10.000 personas que pasan hambre. La comida es una **mercancía**:
         viaja hacia quien puede pagarla, no hacia quien la necesita.'
       pista: 'Sigue las partículas amarillas: son granos y otros alimentos que cambian de país.'
       pensar: ¿Qué tendría que cambiar para que la comida llegara primero a quien tiene hambre?
@@ -381,7 +394,7 @@ escenas:
       nombre: La pobreza
       titulo: ¿Se puede vivir con tres dólares al día?
       cifra: de personas viven con menos de 3 dólares diarios ({anio})
-      texto: 'Cada punto son 200.000 personas que viven con menos de tres dólares al día. Con menos de 8,30
+      texto: 'Cada punto son 20.000 personas que viven con menos de tres dólares al día. Con menos de 8,30
         dólares viven {n} mil millones, el {p} % de la humanidad. En los países ricos la pobreza se ve de
         otra manera: {h} millones de personas sin hogar registradas en 39 países.'
       pista: Mueve el año y mira dónde se apagan las luces y dónde no.
@@ -450,7 +463,7 @@ escenas:
       texto: 'Para que alguien pueda ir a trabajar, otra persona cocinó, lavó y cuidó a los niños o a los
         abuelos. Ese **trabajo de cuidados** casi nunca se paga, y lo hacen sobre todo mujeres. Cuanto más
         intenso es el color, más horas al día. Los puntos muestran otra cara de esa desigualdad: cada uno
-        son 100 mujeres asesinadas en un año.'
+        es una mujer asesinada en un año.'
       pista: Elige un país y mira en «Análisis» cuántas horas dedican las mujeres y cuántas los hombres.
       pensar: En tu casa, ¿quién hace esas tareas? ¿Cuántas horas al día?
       lejos: El capital necesita que haya trabajadores cada mañana, pero no paga el trabajo de criarlos
@@ -849,10 +862,13 @@ como:
 
 
     **Representación.** Cada punto y cada partícula es una cantidad fija: un punto
-    vale 100.000 proletarios productivos, 100 millones de horas de plustrabajo,
-    100.000 personas subalimentadas, 200.000 personas en pobreza extrema o 100
-    mujeres asesinadas; una partícula, 50 millones de horas (10 millones en la IA), 500 millones de dólares, 10 millones de TIV, 2 billones de kilocalorías
-    o 50.000 participantes, según la escena. Los
+    vale 10.000 proletarios productivos, 10 millones de horas de plustrabajo,
+    10.000 personas subalimentadas, 20.000 personas en pobreza extrema o una
+    mujer asesinada; una partícula, 10 millones de horas, 100 millones de dólares, 1 millón de TIV, 100 mil millones de kilocalorías
+    o 50.000 participantes, según la escena. Las rutas, las bases y las redes no tienen cantidad: su
+    número de partículas es fijo. Las partículas salen y llegan repartidas según la población de cada país (en la
+    mina, por su territorio), no por el lugar exacto, y su camino es el círculo máximo, no la ruta real. En varias escenas los países se elevan o
+    se hunden según la magnitud que indica la leyenda. Los
     puntos se reparten según la población de las localidades, no por el lugar del
     hecho. En la escena del plustrabajo, la esfera se deforma hasta que cada país
     ocupa una superficie proporcional a su plustrabajo (2025) o a sus billonarios
@@ -982,7 +998,8 @@ fuentes:
     Linke, 2023); China Dissent Monitor (Freedom House); rama criminal: véase
     «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y
     localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público)
-    vía world-atlas; relieve: imagen de three-globe (MIT); globo: three.js (MIT); fotografías: Wikimedia Commons, con su
+    vía world-atlas; superficie: Blue Marble Next Generation (NASA, dominio público);
+    relieve: Shaded Relief, Tom Patterson (dominio público); estrellas: Yale Bright Star Catalogue; globo: three.js (MIT); fotografías: Wikimedia Commons, con su
     autoría y licencia en cada tarjeta.
 flujos:
   icio_titulo: Transferencias de valor entre países, {anio}
@@ -1023,7 +1040,7 @@ rutas:
 guerra:
   titulo: Guerra y armas
   parrafo: >-
-    Las espigas sitúan, celda por celda, las muertes por violencia organizada;
+    Las columnas de luz sitúan, celda por celda, las muertes por violencia organizada;
     los cuadrados grises, los países sede de la industria de armas; los arcos de
     «Transferencias de armas», quién arma a quién. La industria de armas produce
     plusvalor como cualquier otra y, por medio de los presupuestos militares, se
@@ -1055,7 +1072,7 @@ recorrido:
     - clave: inicio
       titulo: El proletariado productivo del mundo
       texto: >-
-        Cada punto de luz son 100.000 proletarios productivos: los asalariados cuyo
+        Cada punto de luz son 10.000 proletarios productivos: los asalariados cuyo
         trabajo produce plusvalor. Seis de cada diez viven en Asia; China e India
         concentran casi la mitad de la masa mundial de plustrabajo.
     - clave: campo
@@ -1115,7 +1132,7 @@ recorrido:
     - clave: guerra
       titulo: Guerra y armas
       texto: >-
-        Las espigas marcan dónde murieron personas por violencia organizada en
+        Las columnas de luz marcan dónde murieron personas por violencia organizada en
         2025: Ucrania, Sudán, Gaza, el este de la RDC, el Sahel. Los arcos
         muestran quién arma a quién (2021–2025): EE.UU. a Arabia Saudita,
         Ucrania y Japón; Rusia a India; China a Pakistán. El gasto militar
@@ -1139,7 +1156,7 @@ recorrido:
         subalimentación; los puntos, cuántas personas la padecen, cien mil cada uno:
         India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos pulsantes son la
         catástrofe (fase 5 de la CIF): hambruna confirmada en Gaza y Sudán en 2025,
-        también en Sudán del Sur, Yemen, Haití y Malí. Las espigas de la guerra caen
+        también en Sudán del Sur, Yemen, Haití y Malí. Los fuegos de la guerra caen
         sobre los mismos lugares. Tampoco los países ricos escapan: en EE.UU., unos 37
         millones de personas viven en inseguridad alimentaria.
     - clave: indigencia
@@ -1147,7 +1164,7 @@ recorrido:
       texto: >-
         En 2024, unos 820 millones de personas vivían con menos de 3 dólares diarios,
         y casi la mitad de la humanidad, unos 3.800 millones, con menos de 8,30. Los
-        puntos marcan la pobreza extrema, 200.000 personas cada uno: Nigeria, la RDC,
+        puntos marcan la pobreza extrema, 20.000 personas cada uno: Nigeria, la RDC,
         Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los centros
         falta la vivienda: en EE.UU. hay unas 746.000 personas sin hogar, en Alemania
         unas 532.000; en los países de la OCDE con datos, la vivienda se encareció

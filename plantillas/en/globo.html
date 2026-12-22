@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#080b10">
 <link rel="alternate" hreflang="es" href="../globo.html">
 <link rel="stylesheet" href="../globo.css?v={{version}}">
-<script type="importmap">{"imports":{"three":"./../vendor/three/three.module.min.js","orbita":"./../vendor/three/OrbitControls.js","globo-contenido":"./../globo-contenido.js?v={{version}}"}}</script>
+<script type="importmap">{"imports":{"three":"./../vendor/three/three.module.min.js","orbita":"./../vendor/three/OrbitControls.js","globo-contenido":"./../globo-contenido.js?v={{version}}","globo-luz":"./../globo-luz.js?v={{version}}"}}</script>
 </head>
-<body class="pagina-globo" data-base="../" data-lang="en">
+<body class="pagina-globo entrada" data-base="../" data-lang="en">
 <a class="saltar" href="#texto">{{cabecera.saltar}}</a>
 <canvas id="lienzo" role="img" aria-label="{{cabecera.titulo}}"></canvas>
 <div id="lamina" aria-hidden="true"></div>
@@ -32,9 +32,10 @@
     <span id="idioma" role="group" aria-label="Idioma / Language"><a class="cambiar-idioma" href="../globo.html" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span aria-current="true">EN</span></span>
   </div>
 </header>
+<div id="apertura" aria-hidden="true"><p id="ap-1"></p><p id="ap-2"></p></div>
 <main id="texto" aria-live="polite" tabindex="-1">
   <h1 id="titulo">{{cabecera.titulo}}</h1>
-  <p id="cifra"></p>
+  <div id="cifra"><p class="valor"><span id="odo" aria-hidden="true"></span><span id="unidad" aria-hidden="true"></span><span id="leida" class="oculto"></span></p><p id="que"></p></div>
   <div id="formas" role="group" aria-label="Surface of the sphere" hidden></div>
   <div id="lectura"><p id="glosa"></p><p id="pista" hidden></p><div id="mas" hidden><p id="pensar"></p><details id="lejos"></details></div><div id="clave" class="clave"></div><button id="volver" type="button" hidden></button></div>
   <div id="guia" hidden><span id="g-paso"></span><button id="g-ant" type="button"></button><button id="g-sig" type="button"></button><button id="g-salir" type="button" aria-label="×">×</button></div>

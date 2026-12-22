@@ -1160,6 +1160,9 @@ content:
             label: "Botones y rótulos de la interfaz"
             type: object
             fields:
+              - name: apertura
+                label: "Frase de la apertura"
+                type: string
               - name: analisis
                 label: "Analisis"
                 type: string
@@ -1407,6 +1410,9 @@ content:
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
+                type: string
               - name: titulo
                 label: "Título"
                 type: string
@@ -1441,6 +1447,9 @@ content:
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
+                type: string
               - name: titulo
                 label: "Título"
                 type: string
@@ -1468,6 +1477,9 @@ content:
             fields:
               - name: nombre
                 label: "Nombre en la barra de escenas"
+                type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
                 type: string
               - name: titulo
                 label: "Título"
@@ -1593,6 +1605,9 @@ content:
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
+                type: string
               - name: titulo
                 label: "Título"
                 type: string
@@ -1620,6 +1635,9 @@ content:
             fields:
               - name: nombre
                 label: "Nombre en la barra de escenas"
+                type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
                 type: string
               - name: titulo
                 label: "Título"
@@ -1661,6 +1679,9 @@ content:
               - name: clave_1
                 label: "Leyenda 1"
                 type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
               - name: nota
                 label: "Nota de la leyenda"
                 type: text
@@ -1673,6 +1694,9 @@ content:
             fields:
               - name: nombre
                 label: "Nombre en la barra de escenas"
+                type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
                 type: string
               - name: titulo
                 label: "Título"
@@ -1704,6 +1728,9 @@ content:
             fields:
               - name: nombre
                 label: "Nombre en la barra de escenas"
+                type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
                 type: string
               - name: titulo
                 label: "Título"
@@ -1742,6 +1769,9 @@ content:
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
+                type: string
               - name: titulo
                 label: "Título"
                 type: string
@@ -1779,6 +1809,9 @@ content:
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
+                type: string
               - name: titulo
                 label: "Título"
                 type: string
@@ -1806,6 +1839,9 @@ content:
             fields:
               - name: nombre
                 label: "Nombre en la barra de escenas"
+                type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
                 type: string
               - name: titulo
                 label: "Título"

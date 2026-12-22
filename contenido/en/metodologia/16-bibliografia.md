@@ -94,7 +94,10 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Gastner, M. T. and Newman, M. E. J. (2004). Diffusion-based method for producing density-equalizing maps. *Proceedings of the National Academy of Sciences*, 101(20), 7499-7504. https://doi.org/10.1073/pnas.0400280101
 - GeoNames (2024). Cities and localities of more than 1,000 inhabitants (cities1000), via the geonamescache and all-the-cities packages. Licence CC BY 4.0.
 - ILO. *Employment by sex, status in employment and economic activity* (EMP_TEMP_SEX_STE_ECO_NB_A), ILOSTAT.
+- Hoffleit, D. and Warren, W. H. (1991). *The Bright Star Catalogue* (5th rev. ed.). Yale University Observatory. Background stars, via d3-celestial.
+- NASA Earth Observatory (2004). *Blue Marble: Next Generation*, with topography and bathymetry. Surface of the Earth. Public domain.
 - Natural Earth. Admin 0 – Countries, 1:50m, via world-atlas 2.0. Public domain.
+- Patterson, T. *Shaded Relief*. Terrain elevation, via webgl-earth. Public domain.
 
 **Methods and databases**
 

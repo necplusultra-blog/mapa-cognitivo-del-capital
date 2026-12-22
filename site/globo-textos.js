@@ -8,15 +8,16 @@ window.GLOBO_TEXTOS = {
  },
  "escenas": {
   "interfaz": {
+   "apertura": "Cada punto de luz son 10.000 obreros productivos",
    "analisis": "Análisis",
    "capas": "Capas",
    "recorrer": "Recorrer",
    "cerrar": "Cerrar",
    "ficha": "Todos los datos del país",
    "puntos": "Puntos",
-   "puntos_obreros": "Proletariado productivo (100.000 cada uno)",
-   "puntos_plus": "Masa de plustrabajo (100 M h cada uno)",
-   "puntos_plus_neto": "Masa neta de plustrabajo (100 M h cada uno)",
+   "puntos_obreros": "Proletariado productivo (10.000 cada uno)",
+   "puntos_plus": "Masa de plustrabajo (10 M h cada uno)",
+   "puntos_plus_neto": "Masa neta de plustrabajo (10 M h cada uno)",
    "puntos_ninguno": "Sin puntos",
    "escena": "Volver a la escena",
    "libre": "Mapa a medida",
@@ -64,32 +65,32 @@ window.GLOBO_TEXTOS = {
    "escenas": "Escenas"
   },
   "leyenda": {
-   "obreros": "100.000 proletarios productivos",
-   "plus": "100 millones de horas de plustrabajo",
-   "plus_neto": "100 millones de horas de plustrabajo neto",
-   "icio": "Transferencia de valor: 50 millones de horas por partícula, del que cede (rojo) al que recibe (azul)",
-   "mineria": "La mina planetaria: 500 millones de dólares por partícula, con el color de su grupo",
+   "obreros": "10.000 proletarios productivos",
+   "plus": "10 millones de horas de plustrabajo",
+   "plus_neto": "10 millones de horas de plustrabajo neto",
+   "icio": "Transferencia de valor: 10 millones de horas por partícula, del que cede (ámbar) al que recibe (azul claro)",
+   "mineria": "La mina planetaria: 100 millones de dólares por partícula, con el color de su grupo",
    "minas": "Cuadrado ocre: horas trabajadas en la minería",
-   "granero": "Alimentos básicos: 2 billones de kilocalorías por partícula",
+   "granero": "Alimentos básicos: 100 mil millones de kilocalorías por partícula",
    "nucleos": "Anillo verde: parte en las calorías vegetales del mundo",
    "ia": "Ganancia de las corporaciones de la IA: 10 millones de horas por partícula",
-   "armas": "Armas: 10 millones de TIV por partícula; rojo EE.UU., violeta Rusia, ocre China, azul los demás",
-   "bases": "Bases en el extranjero; rojo EE.UU., violeta Rusia, ocre China, azul los demás",
-   "redes": "Redes de la nueva reacción; azul las europeas, ocre el Foro de Madrid, rojo la CPAC, violeta el Escudo de las Américas",
+   "armas": "Armas: 1 millón de TIV por partícula; coral EE.UU., violeta Rusia, amarillo China, azul los demás",
+   "bases": "Bases en el extranjero; coral EE.UU., violeta Rusia, amarillo China, azul los demás",
+   "redes": "Redes de la nueva reacción; azul las europeas, amarillo el Foro de Madrid, coral la CPAC, violeta el Escudo de las Américas",
    "muros": "Muros y vallas: del país que los construye a su vecino",
    "cocaina": "Rutas de la cocaína; el caudal sólo distingue volumen alto y bajo",
    "oro": "Rutas del oro ilegal o no declarado",
    "criminal": "Anillo rojo: país productor de una línea de la rama criminal",
-   "guerra": "Espiga: muertes por violencia organizada en una celda de 0,5°",
+   "guerra": "Fuego y columna de luz: muertes por violencia organizada en una celda de 0,5°",
    "industria": "Cuadrado gris: empresas de armas del Top 100 de SIPRI",
    "antag": "Ondas: epicentros de revueltas y huelgas generales desde 2018; las rojas y ocres, de contenido de clase",
    "focos": "Rombo: región con más protestas del año (ACLED); anillo discontinuo: protestas laborales en China (CDM)",
-   "hambre": "100.000 personas subalimentadas",
+   "hambre": "10.000 personas subalimentadas",
    "hambruna": "Anillo pulsante: población en catástrofe (fase 5 de la CIF)",
-   "vivienda": "200.000 personas con menos de 3 dólares diarios",
+   "vivienda": "20.000 personas con menos de 3 dólares diarios",
    "riqueza": "Círculo dorado: billonarios; cuadrado azul: sedes de las 50 mayores corporaciones",
    "salud": "Anillo azul: las doce tasas de suicidio más altas",
-   "mujeres": "100 mujeres asesinadas en un año",
+   "mujeres": "una mujer asesinada en un año",
    "mujeres2": "Anillo rosa: las doce tasas más altas",
    "imperialismo": "Rombo: territorio en disputa; azul cadena de valor, ocre mina planetaria, rojo genocidio",
    "reaccion": "Triángulo: las redes encabezan el gobierno (rojo), lo integran (naranja) o lo apoyan (amarillo)"
@@ -100,11 +101,12 @@ window.GLOBO_TEXTOS = {
    "valor": "{n} M",
    "cifra": "de obreros productivos en {anio}",
    "glosa": "Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}). Del valor nuevo que crean se reproducen también las demás clases.",
-   "clave_1": "Un punto de luz: 100.000 obreros productivos",
+   "clave_1": "Un punto de luz: 10.000 obreros productivos",
    "nota": "Repartidos según la población de las ciudades y del campo, no según el lugar de trabajo"
   },
   "plustrabajo": {
    "nombre": "Plustrabajo",
+   "altura": "Altura: masa de plustrabajo del país",
    "titulo": "La Tierra según el plustrabajo",
    "titulo_2": "La Tierra según sus billonarios",
    "valor": "{n} mil M",
@@ -117,16 +119,18 @@ window.GLOBO_TEXTOS = {
   },
   "transferencias": {
    "nombre": "Transferencias",
+   "altura": "Altura: se hunden los países que ceden horas y se elevan los que las reciben",
    "titulo": "El trabajo que cambia de país",
    "valor": "{n} mil M",
    "cifra": "de horas pasan de un país a otro por el comercio ({anio})",
    "glosa": "En el intercambio a igual valor, unos países entregan más horas de las que reciben. El mayor traspaso: de {a} a {b}, {n} mil millones de horas.",
-   "clave_1": "Una partícula: 50 millones de horas, del que cede…",
+   "clave_1": "Una partícula: 10 millones de horas, del que cede…",
    "clave_2": "…al que recibe",
-   "nota": "Se dibujan los mayores pares de cada año. Color del país: saldo (rojo cede, azul recibe)"
+   "nota": "Se dibujan los mayores pares de cada año. Color del país: saldo (cobre cede, azul recibe). Los puntos fijos son los obreros productivos, 10.000 cada uno"
   },
   "mina": {
    "nombre": "Mina planetaria",
+   "altura": "Altura: la misma renta de los recursos",
    "titulo": "La mina planetaria",
    "valor": "{n} mil M",
    "cifra": "de dólares en minerales y metales cruzan fronteras ({anio})",
@@ -136,7 +140,7 @@ window.GLOBO_TEXTOS = {
    "clave_3": "minerales metálicos",
    "clave_4": "otra minería",
    "clave_5": "metales básicos",
-   "nota": "Una partícula: 500 millones de dólares. Color del país: renta de los recursos (% del PIB)"
+   "nota": "Una partícula: 100 millones de dólares, repartidas por el territorio de cada país. Color del país: renta de los recursos (% del PIB)"
   },
   "guerra": {
    "nombre": "Guerra",
@@ -144,7 +148,7 @@ window.GLOBO_TEXTOS = {
    "valor": "{n}",
    "cifra": "muertes por violencia organizada en {anio}",
    "glosa": "La guerra no interrumpe la reproducción del capital: es una de las formas en que se realiza. Reproduzca los años para ver cómo se desplaza sin detenerse.",
-   "clave_1": "Una espiga por celda de 0,5°; altura según la raíz cuadrada de las muertes (UCDP GED)"
+   "clave_1": "Un fuego por celda de 0,5°; su columna crece con la raíz cuadrada de las muertes (UCDP GED)"
   },
   "armas": {
    "nombre": "Armas",
@@ -156,7 +160,7 @@ window.GLOBO_TEXTOS = {
    "clave_2": "desde Rusia",
    "clave_3": "desde China",
    "clave_4": "desde otros países",
-   "nota": "Una partícula: 10 millones de TIV, la unidad con que SIPRI mide el volumen de armas mayores entregadas (no su precio)"
+   "nota": "Una partícula: 1 millón de TIV, la unidad con que SIPRI mide el volumen de armas mayores entregadas (no su precio)"
   },
   "antagonismo": {
    "nombre": "Lucha de clases",
@@ -171,21 +175,23 @@ window.GLOBO_TEXTOS = {
   },
   "hambre": {
    "nombre": "Granero y hambre",
+   "altura": "Profundidad: cuanto mayor es la parte subalimentada de la población, más se hunde el país",
    "titulo": "El hambre en la abundancia",
    "valor": "{n} M",
    "cifra": "de personas subalimentadas en el mundo ({anio})",
    "glosa": "Se producen {kcal} kilocalorías vegetales por persona y día; hacen falta unas {ader}. El grano viaja como mercancía: hacia quien puede pagarlo, no hacia quien tiene hambre.",
-   "clave_1": "Un punto: 100.000 personas subalimentadas",
-   "clave_2": "Una partícula: 2 billones de kilocalorías que cambian de país",
+   "clave_1": "Un punto: 10.000 personas subalimentadas",
+   "clave_2": "Una partícula: 100 mil millones de kilocalorías que cambian de país",
    "nota": "Mayores flujos del año, desde 2010. Color: población subalimentada"
   },
   "pobreza": {
    "nombre": "Pobreza",
+   "altura": "Profundidad: cuanto mayor es esa parte de la población, más se hunde el país",
    "titulo": "Vivir con menos de tres dólares",
    "valor": "{n} M",
    "cifra": "de personas viven con menos de 3 dólares diarios ({anio})",
    "glosa": "Con menos de 8,30 dólares viven {n} mil millones, el {p} % de la humanidad. En los países ricos la pobreza toma otra forma: {h} millones de personas sin hogar registradas en 39 países (OCDE).",
-   "clave_1": "Un punto: 200.000 personas con menos de 3 dólares diarios",
+   "clave_1": "Un punto: 20.000 personas con menos de 3 dólares diarios",
    "nota": "Dólares de 2021 en paridad de poder adquisitivo. Encuestas del Banco Mundial, interpoladas entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos de 8,30 dólares"
   },
   "ia": {
@@ -194,12 +200,14 @@ window.GLOBO_TEXTOS = {
    "valor": "{n} mil M",
    "cifra": "de dólares de ganancia operativa de ocho empresas",
    "glosa": "Las ganancias de las corporaciones de la IA son plusvalor apropiado, no producido en sus oficinas. Llegan de los países donde venden a las sedes de unas pocas empresas de EE.UU.",
-   "clave_1": "Una partícula: 10 millones de horas de plustrabajo apropiadas",
+   "clave_1": "Una partícula: 10 millones de horas de plustrabajo apropiadas, del país donde se vende…",
+   "clave_2": "…a la sede de la empresa",
    "nota": "Ganancia repartida según el país de las ventas y convertida en horas. No se dibuja lo que viene del propio EE.UU.",
    "fijo": "Último ejercicio anual de cada empresa"
   },
   "criminal": {
    "nombre": "Cocaína y oro",
+   "altura": "Altura: el mismo número de líneas",
    "titulo": "La rama criminal",
    "valor": "{a}–{b} %",
    "cifra": "de la masa mundial de plusvalor, 2024 (escenarios bajo y alto)",
@@ -211,6 +219,7 @@ window.GLOBO_TEXTOS = {
   },
   "imperialismo": {
    "nombre": "Imperialismo",
+   "altura": "Altura: se hunden los países de los que sale renta y se elevan los que la reciben",
    "titulo": "Bases militares y drenaje de plusvalor",
    "valor": "{n} mil M",
    "cifra": "de horas de plustrabajo salen al año de los países de ingreso bajo y medio",
@@ -219,11 +228,12 @@ window.GLOBO_TEXTOS = {
    "clave_2": "de Rusia",
    "clave_3": "de China",
    "clave_4": "de otros Estados",
-   "nota": "Un hilo por país con base. Rombos: territorios en disputa. Color: ingreso primario neto, % del PIB",
+   "nota": "Un cauce de luz por país con base. Rombos: territorios en disputa. Color: ingreso primario neto, % del PIB",
    "fijo": "Bases: lista vigente. Renta: último dato"
   },
   "reaccion": {
    "nombre": "Reacción",
+   "altura": "Altura: se elevan los países donde estas fuerzas encabezan el gobierno, lo integran o lo apoyan",
    "titulo": "Las redes de la nueva derecha",
    "valor": "{n}",
    "cifra": "países en redes internacionales de la nueva derecha; encabezan el gobierno en {m}",
@@ -237,16 +247,18 @@ window.GLOBO_TEXTOS = {
   },
   "mujeres": {
    "nombre": "Mujeres",
+   "altura": "Altura: las mismas horas de cuidados",
    "titulo": "El trabajo que no se paga",
    "valor": "{n} mil M",
    "cifra": "de horas diarias de cuidados no pagados en el mundo; el {p} % las hacen mujeres (OIT)",
    "glosa": "El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre todo mujeres, en gran parte sin pago.",
-   "clave_1": "Un punto: 100 mujeres asesinadas en un año",
+   "clave_1": "Un punto: una mujer asesinada en un año",
    "nota": "Repartidas según la población, no por lugar del hecho; faltan países sin registro. Color: horas diarias de cuidados no pagados de las mujeres",
    "fijo": "Último dato de cada país"
   },
   "malestar": {
    "nombre": "Salud mental",
+   "altura": "Altura: la misma tasa",
    "titulo": "El malestar en la reproducción",
    "valor": "{n}",
    "cifra": "muertes por suicidio por cada 100.000 habitantes en el mundo, {anio} (OMS)",
@@ -258,7 +270,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "Quién trabaja",
     "titulo": "¿Quién hace las cosas que usas?",
     "cifra": "de personas trabajan por un salario y crean plusvalor ({anio})",
-    "texto": "Cada punto de luz son 100.000 personas que trabajan por un salario y cuyo trabajo hace crecer un capital: en fábricas, campos, minas, talleres y transportes. Marx las llamó <strong>obreros productivos</strong>. Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}).",
+    "texto": "Cada punto de luz son 10.000 personas que trabajan por un salario y cuyo trabajo hace crecer un capital: en fábricas, campos, minas, talleres y transportes. Marx las llamó <strong>obreros productivos</strong>. Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}).",
     "pista": "Gira la Tierra y busca dónde se juntan más luces.",
     "pensar": "Mira la etiqueta de tu ropa o de tu teléfono. ¿En qué país se hizo? ¿Hay muchas luces allí?",
     "lejos": "«Productivo» no quiere decir útil ni importante. Cocinar en casa, cuidar o enseñar en una escuela pública son trabajos necesarios, pero no crean plusvalor para un capital. La palabra dice qué trabajo valoriza al capital, no qué trabajo vale la pena."
@@ -279,8 +291,8 @@ window.GLOBO_TEXTOS = {
     "nombre": "El trabajo que viaja",
     "titulo": "¿Qué se intercambia cuando dos países comercian?",
     "cifra": "de horas de trabajo pasan de unos países a otros por el comercio ({anio})",
-    "texto": "Imagina que cambias algo que te costó diez horas por algo que costó dos. El precio es el mismo, pero entregaste ocho horas de más. Entre países pasa todos los días. Cada partícula son 50 millones de horas: salen en rojo del país que entrega más y llegan en azul al que recibe más. El mayor traspaso va de {a} a {b}.",
-    "pista": "Elige un país y mira si de él salen hilos rojos o le llegan azules.",
+    "texto": "Imagina que cambias algo que te costó diez horas por algo que costó dos. El precio es el mismo, pero entregaste ocho horas de más. Entre países pasa todos los días. Cada partícula son 10 millones de horas: salen en color ámbar del país que entrega más y llegan en azul claro al que recibe más. El mayor traspaso va de {a} a {b}.",
+    "pista": "Elige un país y mira si de él salen corrientes ámbar o le llegan azules.",
     "pensar": "Si los dos países aceptan el precio, ¿cómo puede uno entregar más trabajo que el otro?",
     "lejos": "No hace falta que nadie engañe a nadie. El precio no dice cuántas horas costó cada cosa en cada lugar. Donde la producción tiene más máquinas y mejores técnicas, una hora de trabajo da mercancías que se venden por más dinero. A eso se le llama transferencia de valor o intercambio desigual, y quienes estudian a Marx discuten todavía cómo medirlo."
    },
@@ -288,7 +300,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "La mina del mundo",
     "titulo": "¿De dónde sale tu teléfono?",
     "cifra": "de dólares en petróleo, carbón y metales cruzan fronteras ({anio})",
-    "texto": "Un teléfono lleva decenas de metales. Para hacerlo, y para mover casi todo lo demás, se perfora el planeta entero. Cada partícula son 500 millones de dólares en petróleo, gas, carbón o metales que viajan de un país a otro. Martín Arboleda llama a ese sistema la <strong>mina planetaria</strong>.",
+    "texto": "Un teléfono lleva decenas de metales. Para hacerlo, y para mover casi todo lo demás, se perfora el planeta entero. Cada partícula son 100 millones de dólares en petróleo, gas, carbón o metales que viajan de un país a otro. Martín Arboleda llama a ese sistema la <strong>mina planetaria</strong>.",
     "pista": "Lee los rótulos y busca qué mineral sale de cada país.",
     "pensar": "¿Quién se queda con el dinero de una mina? ¿Y quién se queda con el agujero?",
     "lejos": "Al capital le conviene que las materias primas sean baratas, porque así invierte menos en cada producto. Marx llamó a eso abaratamiento del capital constante, y es una de las causas que contrarrestan la caída de la tasa de ganancia. También empuja a abrir minas cada vez más lejos y más hondas."
@@ -297,7 +309,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "La guerra",
     "titulo": "¿Dónde hay guerra?",
     "cifra": "personas murieron por guerras y otros ataques armados en {anio}",
-    "texto": "Cada espiga roja es un lugar donde murieron personas en una guerra o en otro ataque armado. Cuanto más alta es, más muertes hubo. No son accidentes sueltos: la guerra cambia de lugar de un año a otro, pero no se detiene.",
+    "texto": "Cada fuego es un lugar donde murieron personas en una guerra o en otro ataque armado. Cuanto más alta es su columna de luz, más muertes hubo. No son accidentes sueltos: la guerra cambia de lugar de un año a otro, pero no se detiene.",
     "pista": "Pulsa «Reproducir» y mira cómo se mueve desde el año 2000.",
     "pensar": "¿Qué tienen en común los lugares donde la guerra dura muchos años?",
     "lejos": "La guerra destruye, y a la vez forma parte del funcionamiento normal de este mundo. Los Estados gastan en ella una parte del plusvalor que recaudan, y la industria de armas la convierte en ganancia. Por eso el sitio habla de un **estado de guerra permanente**."
@@ -306,7 +318,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "Las armas",
     "titulo": "¿Quién arma a quién?",
     "cifra": "de las armas pesadas que pasan de un país a otro salen de EE.UU. ({anio})",
-    "texto": "Aviones, tanques, barcos y misiles también cruzan fronteras. En rojo, los que salen de Estados Unidos; en violeta, de Rusia; en ocre, de China. El mayor envío del año va de {a} a {b}. Las cien mayores empresas de armas vendieron {n} mil millones de dólares en {y}.",
+    "texto": "Aviones, tanques, barcos y misiles también cruzan fronteras. En color coral, los que salen de Estados Unidos; en violeta, de Rusia; en amarillo, de China. El mayor envío del año va de {a} a {b}. Las cien mayores empresas de armas vendieron {n} mil millones de dólares en {y}.",
     "pista": "Avanza año por año y mira hacia dónde van.",
     "pensar": "¿Qué otra cosa se podría hacer con ese dinero y con ese trabajo?",
     "lejos": "La industria de armas funciona como cualquier otra: contrata trabajadores y obtiene plusvalor. Lo particular es quién le compra. Sus clientes son sobre todo los Estados, que pagan con una parte del plusvalor de toda la sociedad. Sin presupuestos militares, ese negocio no existiría."
@@ -324,7 +336,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "El hambre",
     "titulo": "Si hay comida para todos, ¿por qué hay hambre?",
     "cifra": "de personas no comen lo suficiente ({anio})",
-    "texto": "Se producen {kcal} kilocalorías vegetales por persona y día, y hacen falta unas {ader}. Alcanzaría para todos. Y sin embargo cada punto son 100.000 personas que pasan hambre. La comida es una <strong>mercancía</strong>: viaja hacia quien puede pagarla, no hacia quien la necesita.",
+    "texto": "Se producen {kcal} kilocalorías vegetales por persona y día, y hacen falta unas {ader}. Alcanzaría para todos. Y sin embargo cada punto son 10.000 personas que pasan hambre. La comida es una <strong>mercancía</strong>: viaja hacia quien puede pagarla, no hacia quien la necesita.",
     "pista": "Sigue las partículas amarillas: son granos y otros alimentos que cambian de país.",
     "pensar": "¿Qué tendría que cambiar para que la comida llegara primero a quien tiene hambre?",
     "lejos": "Una parte de esas calorías no la comen personas: alimenta animales, se vuelve combustible o se pierde. Marx distinguía entre el valor de uso de una cosa, que sirva para algo, y su valor, que permite venderla. Cuando manda el valor, la abundancia y el hambre pueden existir al mismo tiempo."
@@ -333,7 +345,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "La pobreza",
     "titulo": "¿Se puede vivir con tres dólares al día?",
     "cifra": "de personas viven con menos de 3 dólares diarios ({anio})",
-    "texto": "Cada punto son 200.000 personas que viven con menos de tres dólares al día. Con menos de 8,30 dólares viven {n} mil millones, el {p} % de la humanidad. En los países ricos la pobreza se ve de otra manera: {h} millones de personas sin hogar registradas en 39 países.",
+    "texto": "Cada punto son 20.000 personas que viven con menos de tres dólares al día. Con menos de 8,30 dólares viven {n} mil millones, el {p} % de la humanidad. En los países ricos la pobreza se ve de otra manera: {h} millones de personas sin hogar registradas en 39 países.",
     "pista": "Mueve el año y mira dónde se apagan las luces y dónde no.",
     "pensar": "Haz una lista de lo que se gasta en ti en un día. ¿Qué quedaría fuera con tres dólares?",
     "lejos": "Estos dólares están ajustados para que compren lo mismo en todas partes. La línea de tres dólares sólo mide la miseria más extrema: quien vive con cuatro sigue siendo pobre. Y la pobreza no es sólo tener poco. Es depender de vender la propia fuerza de trabajo, o no encontrar a quién vendérsela."
@@ -378,7 +390,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "El cuidado",
     "titulo": "¿Quién cocina, limpia y cuida?",
     "cifra": "de horas de cuidados sin pago cada día; el {p} % las hacen mujeres (OIT)",
-    "texto": "Para que alguien pueda ir a trabajar, otra persona cocinó, lavó y cuidó a los niños o a los abuelos. Ese <strong>trabajo de cuidados</strong> casi nunca se paga, y lo hacen sobre todo mujeres. Cuanto más intenso es el color, más horas al día. Los puntos muestran otra cara de esa desigualdad: cada uno son 100 mujeres asesinadas en un año.",
+    "texto": "Para que alguien pueda ir a trabajar, otra persona cocinó, lavó y cuidó a los niños o a los abuelos. Ese <strong>trabajo de cuidados</strong> casi nunca se paga, y lo hacen sobre todo mujeres. Cuanto más intenso es el color, más horas al día. Los puntos muestran otra cara de esa desigualdad: cada uno es una mujer asesinada en un año.",
     "pista": "Elige un país y mira en «Análisis» cuántas horas dedican las mujeres y cuántas los hombres.",
     "pensar": "En tu casa, ¿quién hace esas tareas? ¿Cuántas horas al día?",
     "lejos": "El capital necesita que haya trabajadores cada mañana, pero no paga el trabajo de criarlos y cuidarlos. Silvia Federici, Leopoldina Fortunati y Roswitha Scholz explican de maneras distintas cómo se relacionan el patriarcado y el capitalismo. En «Análisis» puedes compararlas."
@@ -941,10 +953,10 @@ window.GLOBO_TEXTOS = {
  },
  "como": {
   "titulo": "¿Cómo se calcula?",
-  "texto": "<strong>Economías y cifras.</strong> Las 177 economías y todas sus cifras son las de la estimación central de la masa mundial de plustrabajo (sección «Masa mundial en horas» de la página principal y «Escala mundial» de la metodología): proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y neta de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor nuevos.</p>\n<p><strong>Representación.</strong> Cada punto y cada partícula es una cantidad fija: un punto vale 100.000 proletarios productivos, 100 millones de horas de plustrabajo, 100.000 personas subalimentadas, 200.000 personas en pobreza extrema o 100 mujeres asesinadas; una partícula, 50 millones de horas (10 millones en la IA), 500 millones de dólares, 10 millones de TIV, 2 billones de kilocalorías o 50.000 participantes, según la escena. Los puntos se reparten según la población de las localidades, no por el lugar del hecho. En la escena del plustrabajo, la esfera se deforma hasta que cada país ocupa una superficie proporcional a su plustrabajo (2025) o a sus billonarios (2026): es un cartograma por difusión, con el método de Gastner y Newman (2004) llevado a la esfera; el océano y las economías sin datos conservan su tamaño, y las economías medidas sin billonarios quedan reducidas al 4 % del suyo. En la lucha de clases, el reloj avanza por meses: las ondas duran lo que dura cada episodio.</p>\n<p><strong>Ubicación dentro de cada país.</strong> Las estadísticas dan el número de proletarios productivos de cada país, no su lugar de trabajo. El total se divide en una parte agrícola y otra no agrícola: en los 42 países de WIOD, con la parte de la agricultura en los asalariados de sus ramas productivas, la misma base de la estimación central (en China la central no cuenta asalariados agrícolas); en los demás, con la parte de la agricultura en los asalariados de las ramas mercantiles según las encuestas de la OIT. La parte no agrícola se reparte entre las ciudades de más de 15 mil habitantes (hasta 120 por país) y la agrícola entre las localidades de 1.000 a 15.000 habitantes (hasta 150 por país), siempre según su población (GeoNames). Las localidades indican el poblamiento rural, no los campos de cultivo; cada punto del globo es una cantidad fija de personas o de horas.</p>\n<p><strong>Por habitante.</strong> Población de las Penn World Table 11.0; 2024 y 2025 prolongan el crecimiento medio de 2018–2023. Doce economías pequeñas sin población en la PWT quedan sin cifras por habitante. Minutos diarios = masa de plustrabajo ÷ población ÷ 365 × 60.</p>\n<p><strong>Transferencias de valor entre países (ICIO).</strong> Con las tablas mundiales de insumo-producto de la OCDE (sección «Valores y precios»), para cada par de economías se calcula el comercio en los dos sentidos (sólo la parte capitalista de la rama que exporta) y las horas de trabajo directo e indirecto que contiene. Si un dólar de lo que el país B vende al país A contiene más horas que un dólar de lo que A vende a B, en el intercambio a igual valor A recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), con V la media del comercio en los dos sentidos. Se dibujan los mayores traspasos del año (2000–2024). La suma por país no coincide exactamente con la transferencia por país de «Valores y precios», que compara el conjunto de sus exportaciones con el de sus importaciones.</p>\n<p><strong>La mina planetaria.</strong> Comercio de las ramas de la minería (carbón, petróleo y gas, minerales metálicos, otra minería) y de los metales básicos entre cada par de economías, con las tablas ICIO de la OCDE; se dibujan los mayores flujos del año en dólares, y cada arco indica también las horas de trabajo directo e indirecto que contiene. Los cuadrados miden las horas trabajadas en la minería de cada economía de ICIO; el color «Renta de los recursos naturales», la estimación del Banco Mundial (hasta 2021). Las etiquetas y la ficha de cada país dan la parte de la producción mundial de cada mineral según World Mining Data 2026 (Ministerio Federal de Finanzas de Austria; 65 minerales, 168 países, 2020–2024); como sus unidades físicas no son comparables, no se suman minerales distintos. Sigue a Arboleda (2020).</p>\n<p><strong>Apropiación por las corporaciones de la IA.</strong> Ganancia operativa del último ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD (sección «Corporaciones de la IA»), repartida por región según los ingresos que cada una declara en su informe 10-K y, dentro de cada región, según el PIB de los países. Supone el mismo margen en todas las regiones. Las ventas registradas por lugar de facturación (Nvidia, Broadcom) atribuyen a Taiwán o Singapur ventas a ensambladores que trabajan para clientes de otros países. En horas: ganancia ÷ μ̄, la expresión monetaria media del tiempo de trabajo.</p>\n<p><strong>Rutas de la cocaína y del oro.</strong> Tramos esquemáticos documentados por UNODC (cocaína, según incautaciones de 2018–2021), Swissaid (oro africano, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA y Pardo-Herrera (2022). El grosor sigue las toneladas cuando la fuente las da; si no, sólo distingue volumen alto, bajo o flujo documentado.</p>\n<p><strong>Rama criminal.</strong> Escenarios bajo y alto de 2024 de la sección «Narco-capital y rama criminal»; los países productores son los que declaran las fuentes de cada línea.</p>\n<p><strong>Guerra y armas.</strong> Violencia organizada: UCDP Georeferenced Event Dataset 26.1, muertes («best») de cada evento sumadas en celdas de 0,5° por año y tipo (conflicto estatal, no estatal, violencia unilateral contra civiles). Transferencias de armas: registro de SIPRI de las armas convencionales mayores entregadas en 2000–2025; el TIV entregado de cada acuerdo se reparte en partes iguales entre sus años de entrega, los actores no estatales se asignan al país donde actúan y los arcos suman los cinco años hasta el seleccionado, como hace SIPRI. Los TIV miden volumen, no precio. Industria: ingresos por armas y servicios militares del Top 100 de SIPRI por país sede. Gasto militar: SIPRI vía Banco Mundial (sección «Guerra y armas»).</p>\n<p><strong>Antagonismo de clase.</strong> Episodios fuertes de revuelta de 2018 a octubre de 2026: los del Global Protest Tracker de Carnegie que cumplen al menos uno de cuatro criterios (pico de 100.000 personas o más, tres meses o más, huelga general nacional o represión con diez muertos o más), más las huelgas generales que Carnegie no registra; huelgas generales, epicentros y muertos verificados uno por uno con su fuente. Contenido de clase explícito: huelga general, o detonante en el trabajo o en el precio de los medios de subsistencia. Cada círculo se dibuja en el epicentro del episodio y se acumula desde 2018 hasta el año elegido. Días no trabajados por huelga: OIT, IRdata (unas 40 economías desde 2018). Protestas y manifestaciones violentas por millón de habitantes, y las quince regiones con más eventos de cada año: ACLED, datos agregados (Asia, África, Oriente Medio y América Latina desde 2018; Europa y EE.UU. desde 2020; Canadá y Oceanía desde 2021). China: China Dissent Monitor (Freedom House), sólo cifras agregadas. Sección «Antagonismo de clase» de la página principal. <strong>Granero planetario y hambre.</strong> Calorías vegetales producidas: producción de cada producto vegetal primario de los balances alimentarios de la FAO (2010–2024) por las kilocalorías por kilo del mismo producto en el suministro mundial, sin contar dos veces el azúcar ni los aceites (salvo el de palma); incluye lo que va a piensos, biocombustibles y pérdidas. Arcos: importaciones declaradas de nueve alimentos básicos en la matriz comercial de FAOSTAT, convertidas a kilocalorías con tablas de composición (aproximación); los 140 mayores pares del año. Hambre: prevalencia y número de personas subalimentadas e inseguridad alimentaria (escala FIES) de la FAO; catástrofe (fase 5 de la CIF/IPC) del Global Report on Food Crises 2026."
+  "texto": "<strong>Economías y cifras.</strong> Las 177 economías y todas sus cifras son las de la estimación central de la masa mundial de plustrabajo (sección «Masa mundial en horas» de la página principal y «Escala mundial» de la metodología): proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y neta de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor nuevos.</p>\n<p><strong>Representación.</strong> Cada punto y cada partícula es una cantidad fija: un punto vale 10.000 proletarios productivos, 10 millones de horas de plustrabajo, 10.000 personas subalimentadas, 20.000 personas en pobreza extrema o una mujer asesinada; una partícula, 10 millones de horas, 100 millones de dólares, 1 millón de TIV, 100 mil millones de kilocalorías o 50.000 participantes, según la escena. Las rutas, las bases y las redes no tienen cantidad: su número de partículas es fijo. Las partículas salen y llegan repartidas según la población de cada país (en la mina, por su territorio), no por el lugar exacto, y su camino es el círculo máximo, no la ruta real. En varias escenas los países se elevan o se hunden según la magnitud que indica la leyenda. Los puntos se reparten según la población de las localidades, no por el lugar del hecho. En la escena del plustrabajo, la esfera se deforma hasta que cada país ocupa una superficie proporcional a su plustrabajo (2025) o a sus billonarios (2026): es un cartograma por difusión, con el método de Gastner y Newman (2004) llevado a la esfera; el océano y las economías sin datos conservan su tamaño, y las economías medidas sin billonarios quedan reducidas al 4 % del suyo. En la lucha de clases, el reloj avanza por meses: las ondas duran lo que dura cada episodio.</p>\n<p><strong>Ubicación dentro de cada país.</strong> Las estadísticas dan el número de proletarios productivos de cada país, no su lugar de trabajo. El total se divide en una parte agrícola y otra no agrícola: en los 42 países de WIOD, con la parte de la agricultura en los asalariados de sus ramas productivas, la misma base de la estimación central (en China la central no cuenta asalariados agrícolas); en los demás, con la parte de la agricultura en los asalariados de las ramas mercantiles según las encuestas de la OIT. La parte no agrícola se reparte entre las ciudades de más de 15 mil habitantes (hasta 120 por país) y la agrícola entre las localidades de 1.000 a 15.000 habitantes (hasta 150 por país), siempre según su población (GeoNames). Las localidades indican el poblamiento rural, no los campos de cultivo; cada punto del globo es una cantidad fija de personas o de horas.</p>\n<p><strong>Por habitante.</strong> Población de las Penn World Table 11.0; 2024 y 2025 prolongan el crecimiento medio de 2018–2023. Doce economías pequeñas sin población en la PWT quedan sin cifras por habitante. Minutos diarios = masa de plustrabajo ÷ población ÷ 365 × 60.</p>\n<p><strong>Transferencias de valor entre países (ICIO).</strong> Con las tablas mundiales de insumo-producto de la OCDE (sección «Valores y precios»), para cada par de economías se calcula el comercio en los dos sentidos (sólo la parte capitalista de la rama que exporta) y las horas de trabajo directo e indirecto que contiene. Si un dólar de lo que el país B vende al país A contiene más horas que un dólar de lo que A vende a B, en el intercambio a igual valor A recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), con V la media del comercio en los dos sentidos. Se dibujan los mayores traspasos del año (2000–2024). La suma por país no coincide exactamente con la transferencia por país de «Valores y precios», que compara el conjunto de sus exportaciones con el de sus importaciones.</p>\n<p><strong>La mina planetaria.</strong> Comercio de las ramas de la minería (carbón, petróleo y gas, minerales metálicos, otra minería) y de los metales básicos entre cada par de economías, con las tablas ICIO de la OCDE; se dibujan los mayores flujos del año en dólares, y cada arco indica también las horas de trabajo directo e indirecto que contiene. Los cuadrados miden las horas trabajadas en la minería de cada economía de ICIO; el color «Renta de los recursos naturales», la estimación del Banco Mundial (hasta 2021). Las etiquetas y la ficha de cada país dan la parte de la producción mundial de cada mineral según World Mining Data 2026 (Ministerio Federal de Finanzas de Austria; 65 minerales, 168 países, 2020–2024); como sus unidades físicas no son comparables, no se suman minerales distintos. Sigue a Arboleda (2020).</p>\n<p><strong>Apropiación por las corporaciones de la IA.</strong> Ganancia operativa del último ejercicio de Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom y AMD (sección «Corporaciones de la IA»), repartida por región según los ingresos que cada una declara en su informe 10-K y, dentro de cada región, según el PIB de los países. Supone el mismo margen en todas las regiones. Las ventas registradas por lugar de facturación (Nvidia, Broadcom) atribuyen a Taiwán o Singapur ventas a ensambladores que trabajan para clientes de otros países. En horas: ganancia ÷ μ̄, la expresión monetaria media del tiempo de trabajo.</p>\n<p><strong>Rutas de la cocaína y del oro.</strong> Tramos esquemáticos documentados por UNODC (cocaína, según incautaciones de 2018–2021), Swissaid (oro africano, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA y Pardo-Herrera (2022). El grosor sigue las toneladas cuando la fuente las da; si no, sólo distingue volumen alto, bajo o flujo documentado.</p>\n<p><strong>Rama criminal.</strong> Escenarios bajo y alto de 2024 de la sección «Narco-capital y rama criminal»; los países productores son los que declaran las fuentes de cada línea.</p>\n<p><strong>Guerra y armas.</strong> Violencia organizada: UCDP Georeferenced Event Dataset 26.1, muertes («best») de cada evento sumadas en celdas de 0,5° por año y tipo (conflicto estatal, no estatal, violencia unilateral contra civiles). Transferencias de armas: registro de SIPRI de las armas convencionales mayores entregadas en 2000–2025; el TIV entregado de cada acuerdo se reparte en partes iguales entre sus años de entrega, los actores no estatales se asignan al país donde actúan y los arcos suman los cinco años hasta el seleccionado, como hace SIPRI. Los TIV miden volumen, no precio. Industria: ingresos por armas y servicios militares del Top 100 de SIPRI por país sede. Gasto militar: SIPRI vía Banco Mundial (sección «Guerra y armas»).</p>\n<p><strong>Antagonismo de clase.</strong> Episodios fuertes de revuelta de 2018 a octubre de 2026: los del Global Protest Tracker de Carnegie que cumplen al menos uno de cuatro criterios (pico de 100.000 personas o más, tres meses o más, huelga general nacional o represión con diez muertos o más), más las huelgas generales que Carnegie no registra; huelgas generales, epicentros y muertos verificados uno por uno con su fuente. Contenido de clase explícito: huelga general, o detonante en el trabajo o en el precio de los medios de subsistencia. Cada círculo se dibuja en el epicentro del episodio y se acumula desde 2018 hasta el año elegido. Días no trabajados por huelga: OIT, IRdata (unas 40 economías desde 2018). Protestas y manifestaciones violentas por millón de habitantes, y las quince regiones con más eventos de cada año: ACLED, datos agregados (Asia, África, Oriente Medio y América Latina desde 2018; Europa y EE.UU. desde 2020; Canadá y Oceanía desde 2021). China: China Dissent Monitor (Freedom House), sólo cifras agregadas. Sección «Antagonismo de clase» de la página principal. <strong>Granero planetario y hambre.</strong> Calorías vegetales producidas: producción de cada producto vegetal primario de los balances alimentarios de la FAO (2010–2024) por las kilocalorías por kilo del mismo producto en el suministro mundial, sin contar dos veces el azúcar ni los aceites (salvo el de palma); incluye lo que va a piensos, biocombustibles y pérdidas. Arcos: importaciones declaradas de nueve alimentos básicos en la matriz comercial de FAOSTAT, convertidas a kilocalorías con tablas de composición (aproximación); los 140 mayores pares del año. Hambre: prevalencia y número de personas subalimentadas e inseguridad alimentaria (escala FIES) de la FAO; catástrofe (fase 5 de la CIF/IPC) del Global Report on Food Crises 2026."
  },
  "fuentes": {
-  "texto": "Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial, renta de los recursos naturales; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI, registro de transferencias y Top 100; SIPRI y UCDP vía Banco Mundial; FAOSTAT (balances alimentarios, matriz comercial detallada, seguridad alimentaria); Global Report on Food Crises 2026; Carnegie Endowment, Global Protest Tracker (2026); OIT, IRdata; ACLED (Raleigh, Kishi y Linke, 2023); China Dissent Monitor (Freedom House); rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; relieve: imagen de three-globe (MIT); globo: three.js (MIT); fotografías: Wikimedia Commons, con su autoría y licencia en cada tarjeta."
+  "texto": "Fuentes: estimación central del proyecto (OIT, OCDE, WIOD, TiM, PWT 11.0; véase «Escala mundial» en la metodología); OCDE, tablas ICIO (2025, 2026); OIT, empleo por situación y actividad; SEC, informes 10-K; Banco Mundial, renta de los recursos naturales; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI, registro de transferencias y Top 100; SIPRI y UCDP vía Banco Mundial; FAOSTAT (balances alimentarios, matriz comercial detallada, seguridad alimentaria); Global Report on Food Crises 2026; Carnegie Endowment, Global Protest Tracker (2026); OIT, IRdata; ACLED (Raleigh, Kishi y Linke, 2023); China Dissent Monitor (Freedom House); rama criminal: véase «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público) vía world-atlas; superficie: Blue Marble Next Generation (NASA, dominio público); relieve: Shaded Relief, Tom Patterson (dominio público); estrellas: Yale Bright Star Catalogue; globo: three.js (MIT); fotografías: Wikimedia Commons, con su autoría y licencia en cada tarjeta."
  },
  "flujos": {
   "icio_titulo": "Transferencias de valor entre países, {anio}",
@@ -964,7 +976,7 @@ window.GLOBO_TEXTOS = {
  },
  "guerra": {
   "titulo": "Guerra y armas",
-  "parrafo": "Las espigas sitúan, celda por celda, las muertes por violencia organizada; los cuadrados grises, los países sede de la industria de armas; los arcos de «Transferencias de armas», quién arma a quién. La industria de armas produce plusvalor como cualquier otra y, por medio de los presupuestos militares, se apropia de una parte del plusvalor que los Estados captan de la masa mundial: de ahí la necesidad de un estado de guerra permanente. Véase la sección «Guerra y armas» de la página principal.",
+  "parrafo": "Las columnas de luz sitúan, celda por celda, las muertes por violencia organizada; los cuadrados grises, los países sede de la industria de armas; los arcos de «Transferencias de armas», quién arma a quién. La industria de armas produce plusvalor como cualquier otra y, por medio de los presupuestos militares, se apropia de una parte del plusvalor que los Estados captan de la masa mundial: de ahí la necesidad de un estado de guerra permanente. Véase la sección «Guerra y armas» de la página principal.",
   "gasto_mundial": "gasto militar mundial, {anio}",
   "gasto_horas": "de la masa mundial de plustrabajo ({horas} mil M h a μ̄)",
   "nota": "UCDP GED 26.1 (eventos georreferenciados de violencia organizada letal, 2000–2025); SIPRI, registro de transferencias 2000–2025 (el TIV de cada acuerdo se reparte en partes iguales entre sus años de entrega) y Top 100 2002–2024. «Trans-European» agrupa a Airbus y MBDA. Las muertes de Gaza figuran bajo Israel, como en UCDP.",
@@ -984,7 +996,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "inicio",
     "titulo": "El proletariado productivo del mundo",
-    "texto": "Cada punto de luz son 100.000 proletarios productivos: los asalariados cuyo trabajo produce plusvalor. Seis de cada diez viven en Asia; China e India concentran casi la mitad de la masa mundial de plustrabajo."
+    "texto": "Cada punto de luz son 10.000 proletarios productivos: los asalariados cuyo trabajo produce plusvalor. Seis de cada diez viven en Asia; China e India concentran casi la mitad de la masa mundial de plustrabajo."
    },
    {
     "clave": "campo",
@@ -1029,7 +1041,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "guerra",
     "titulo": "Guerra y armas",
-    "texto": "Las espigas marcan dónde murieron personas por violencia organizada en 2025: Ucrania, Sudán, Gaza, el este de la RDC, el Sahel. Los arcos muestran quién arma a quién (2021–2025): EE.UU. a Arabia Saudita, Ucrania y Japón; Rusia a India; China a Pakistán. El gasto militar mundial equivale a cerca del 8 % de la masa mundial de plustrabajo."
+    "texto": "Las columnas de luz marcan dónde murieron personas por violencia organizada en 2025: Ucrania, Sudán, Gaza, el este de la RDC, el Sahel. Los arcos muestran quién arma a quién (2021–2025): EE.UU. a Arabia Saudita, Ucrania y Japón; Rusia a India; China a Pakistán. El gasto militar mundial equivale a cerca del 8 % de la masa mundial de plustrabajo."
    },
    {
     "clave": "granero",
@@ -1039,12 +1051,12 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "hambre",
     "titulo": "El hambre en la abundancia",
-    "texto": "Pese a esa abundancia, unos 660 millones de personas pasan hambre crónica y unos 800 millones viven en inseguridad alimentaria grave. El color marca la subalimentación; los puntos, cuántas personas la padecen, cien mil cada uno: India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos pulsantes son la catástrofe (fase 5 de la CIF): hambruna confirmada en Gaza y Sudán en 2025, también en Sudán del Sur, Yemen, Haití y Malí. Las espigas de la guerra caen sobre los mismos lugares. Tampoco los países ricos escapan: en EE.UU., unos 37 millones de personas viven en inseguridad alimentaria."
+    "texto": "Pese a esa abundancia, unos 660 millones de personas pasan hambre crónica y unos 800 millones viven en inseguridad alimentaria grave. El color marca la subalimentación; los puntos, cuántas personas la padecen, cien mil cada uno: India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos pulsantes son la catástrofe (fase 5 de la CIF): hambruna confirmada en Gaza y Sudán en 2025, también en Sudán del Sur, Yemen, Haití y Malí. Los fuegos de la guerra caen sobre los mismos lugares. Tampoco los países ricos escapan: en EE.UU., unos 37 millones de personas viven en inseguridad alimentaria."
    },
    {
     "clave": "indigencia",
     "titulo": "Indigencia y vivienda",
-    "texto": "En 2024, unos 820 millones de personas vivían con menos de 3 dólares diarios, y casi la mitad de la humanidad, unos 3.800 millones, con menos de 8,30. Los puntos marcan la pobreza extrema, 200.000 personas cada uno: Nigeria, la RDC, Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los centros falta la vivienda: en EE.UU. hay unas 746.000 personas sin hogar, en Alemania unas 532.000; en los países de la OCDE con datos, la vivienda se encareció frente al ingreso desde el año 2000."
+    "texto": "En 2024, unos 820 millones de personas vivían con menos de 3 dólares diarios, y casi la mitad de la humanidad, unos 3.800 millones, con menos de 8,30. Los puntos marcan la pobreza extrema, 20.000 personas cada uno: Nigeria, la RDC, Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los centros falta la vivienda: en EE.UU. hay unas 746.000 personas sin hogar, en Alemania unas 532.000; en los países de la OCDE con datos, la vivienda se encareció frente al ingreso desde el año 2000."
    },
    {
     "clave": "riqueza",
