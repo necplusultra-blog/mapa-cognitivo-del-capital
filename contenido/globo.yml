@@ -471,74 +471,73 @@ escenas:
         registran más suicidios. El mapa no dice que una cosa produzca la otra: dice que la salud mental
         es también un asunto social.'
   fotos:
+  - clave: nic
+    pie: 'Barricada en llamas, Nicaragua'
+    fecha: '20 abr. 2018'
+    nota: 'recortada'
   - clave: fra1
-    pie: Chalecos amarillos en los Campos Elíseos, París
-    fecha: 17 nov. 2018
+    pie: 'Chalecos amarillos y gases al pie del Arco de Triunfo, París, tras una jornada de enfrentamientos'
+    fecha: '1 dic. 2018'
     nota: ''
   - clave: sdn
-    pie: Acampada ante el cuartel general del ejército, Jartum
-    fecha: 7 abr. 2019
+    pie: 'Barricadas de adoquines entre el humo, Jartum'
+    fecha: '15 may. 2019'
     nota: ''
   - clave: ecu
-    pie: Asamblea en la Casa de la Cultura, Quito, contra el alza del combustible
-    fecha: 10 oct. 2019
-    nota: ''
+    pie: 'Enfrentamientos con la policía contra el alza del combustible'
+    fecha: '9 oct. 2019'
+    nota: 'recortada'
   - clave: chl
-    pie: La marcha más grande de Chile, Santiago
-    fecha: 25 oct. 2019
+    pie: 'La primera línea bajo el chorro del carro lanza agua, Vicuña Mackenna, Santiago'
+    fecha: '20 nov. 2019'
     nota: ''
   - clave: lbn
     pie: Plaza de los Mártires, Beirut
     fecha: 18 oct. 2019
     nota: recortada
   - clave: irn
-    pie: Protestas contra el alza del combustible, Irán
-    fecha: nov. 2019
-    nota: rostros difuminados
+    pie: 'Un banco en llamas en la revuelta por el precio del combustible'
+    fecha: '17 nov. 2019'
+    nota: 'recortada'
   - clave: ind
-    pie: 'Campamento de Tikri, en los accesos a Delhi: la marcha campesina coincidió con la huelga general
-      del 26 de noviembre de 2020'
-    fecha: 6 ene. 2021
+    pie: 'Gases contra los campesinos en Nangloi, Delhi: la marcha comenzó con la huelga general del 26 de noviembre de 2020'
+    fecha: '26 ene. 2021'
     nota: ''
   - clave: mmr
-    pie: Yangón contra el golpe militar
-    fecha: 8 feb. 2021
-    nota: recortada
+    pie: 'Barricada frente a la policía y el ejército, Mandalay'
+    fecha: '3 mar. 2021'
+    nota: 'recortada; un rostro difuminado'
   - clave: col
-    pie: Cali contra la reforma tributaria
-    fecha: 1 may. 2021
-    nota: ''
+    pie: '«Es justo rebelarse», pintada en un vidrio roto, Cali'
+    fecha: '8 may. 2021'
+    nota: 'recortada; contraste ajustado'
   - clave: kaz
-    pie: Aktobé, en la revuelta por el precio del gas
-    fecha: 4 ene. 2022
-    nota: rostros difuminados
+    pie: 'Autobús de la policía quemado el 5 de enero, Almaty'
+    fecha: '7 ene. 2022'
+    nota: 'recortada'
   - clave: lka
-    pie: Ante la Secretaría Presidencial, Colombo
-    fecha: 13 abr. 2022
+    pie: 'Calle Chatham, Colombo, el día en que la multitud tomó la residencia presidencial'
+    fecha: '9 jul. 2022'
     nota: ''
+  - clave: ecu2
+    pie: 'Neumáticos ardiendo ante la Gobernación del Azuay, Cuenca'
+    fecha: '14 jun. 2022'
+    nota: 'recortada'
   - clave: fra2
-    pie: París contra la reforma de las pensiones
-    fecha: 28 mar. 2023
-    nota: ''
-  - clave: arg
-    pie: Paro general de la CGT, avenida 9 de Julio, Buenos Aires
-    fecha: 24 ene. 2024
-    nota: ''
+    pie: 'Fuego en la calle contra la reforma de las pensiones, París'
+    fecha: '28 mar. 2023'
+    nota: 'recortada'
   - clave: ken
     pie: Policía y gases contra las protestas por la Ley de Finanzas, Nairobi
     fecha: jun. 2024
     nota: recortada
   - clave: bgd
-    pie: Movimiento contra las cuotas en el empleo público, Daca
-    fecha: 6 jul. 2024
-    nota: ''
+    pie: 'Fuego en el cruce Mirpur 10, Daca, el día del cierre total'
+    fecha: '18 jul. 2024'
+    nota: 'recortada'
   - clave: mdg
     pie: Barricada en las protestas por los cortes de agua y luz, Antananarivo
     fecha: '2025'
-    nota: ''
-  - clave: prt
-    pie: Huelga general contra el paquete laboral, Lisboa
-    fecha: 11 dic. 2025
     nota: ''
   episodios:
   - clave: OMN-2018-01

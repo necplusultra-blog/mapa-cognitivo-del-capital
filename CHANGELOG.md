@@ -20,7 +20,7 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Versión pedagógica del globo**: quince pasos, uno por escena, con texto llano, pista, pregunta y «Para ir más lejos», en español e inglés (`contenido/globo.yml`, «escenas» → «pedagogica»). El último paso pedagógico del Mapa continúa en el Globo.
 - **Quince escenas**: proletariado, plustrabajo, transferencias, mina planetaria, guerra, armas, lucha de clases, granero y hambre, pobreza, IA, cocaína y oro, imperialismo, reacción, mujeres y salud mental. Cada punto y cada partícula es una cantidad fija.
 - **La esfera se deforma** según el plustrabajo o los billonarios de cada país (cartograma por difusión; Gastner y Newman, 2004).
-- **Lucha de clases** con reloj mensual, epicentros en movimiento y diecisiete fotografías libres de Wikimedia Commons, con autoría y licencia.
+- **Lucha de clases** con reloj mensual, epicentros en movimiento y diecisiete fotografías libres de Wikimedia Commons, con autoría y licencia. Muestran el choque mismo (barricadas, fuego, gases, primera línea) y no las concentraciones pacíficas.
 - Conserva lo del globo anterior: análisis por capa, fichas, 44 colores, diez flujos y diez marcas combinables («Mapa a medida»), recorrido de 21 pasos, español e inglés.
 - **Todos los textos, editables en Pages CMS** (`contenido/globo.yml`, grupo «escenas»): títulos, cifras, textos breves, leyendas, botones, pies de foto y nombres de los episodios.
 - Módulo nuevo `sismografo/globo_escenas.py`; texturas y cartogramas en `herramientas/globo/`. Se retiran globe.gl y topojson-client.

@@ -472,74 +472,73 @@ escenas:
         record more suicides. The map does not say that one thing produces the other: it says that mental
         health is also a social matter.'
   fotos:
+  - clave: nic
+    pie: 'Burning barricade, Nicaragua'
+    fecha: '20 Apr. 2018'
+    nota: 'cropped'
   - clave: fra1
-    pie: Yellow vests on the Champs-Élysées, Paris
-    fecha: 17 Nov. 2018
+    pie: 'Yellow vests amid tear gas by the Arc de Triomphe, Paris, after a day of clashes'
+    fecha: '1 Dec. 2018'
     nota: ''
   - clave: sdn
-    pie: Sit-in outside the army headquarters, Khartoum
-    fecha: 7 Apr. 2019
+    pie: 'Paving-stone barricades amid the smoke, Khartoum'
+    fecha: '15 May 2019'
     nota: ''
   - clave: ecu
-    pie: Assembly at the House of Culture, Quito, against the fuel price rise
-    fecha: 10 Oct. 2019
-    nota: ''
+    pie: 'Clashes with the police over the fuel price rise'
+    fecha: '9 Oct. 2019'
+    nota: 'cropped'
   - clave: chl
-    pie: Chile's largest march, Santiago
-    fecha: 25 Oct. 2019
+    pie: 'The “primera línea” (front line) under the jet of a police water cannon, Vicuña Mackenna, Santiago'
+    fecha: '20 Nov. 2019'
     nota: ''
   - clave: lbn
     pie: Martyrs' Square, Beirut
     fecha: 18 Oct. 2019
     nota: cropped
   - clave: irn
-    pie: Protests against the fuel price rise, Iran
-    fecha: Nov. 2019
-    nota: faces blurred
+    pie: 'A bank in flames during the revolt over the price of fuel'
+    fecha: '17 Nov. 2019'
+    nota: 'cropped'
   - clave: ind
-    pie: 'Tikri camp, on the approaches to Delhi: the farmers’ march coincided with the general strike
-      of 26 November 2020'
-    fecha: 6 Jan. 2021
+    pie: 'Tear gas against the farmers in Nangloi, Delhi: their march began with the general strike of 26 November 2020'
+    fecha: '26 Jan. 2021'
     nota: ''
   - clave: mmr
-    pie: Yangon against the military coup
-    fecha: 8 Feb. 2021
-    nota: cropped
+    pie: 'Barricade facing the police and the army, Mandalay'
+    fecha: '3 Mar. 2021'
+    nota: 'cropped; one face blurred'
   - clave: col
-    pie: Cali against the tax reform
-    fecha: 1 May 2021
-    nota: ''
+    pie: '“It is right to rebel”, graffiti on shattered glass, Cali'
+    fecha: '8 May 2021'
+    nota: 'cropped; contrast adjusted'
   - clave: kaz
-    pie: Aktobe, in the revolt over the price of gas
-    fecha: 4 Jan. 2022
-    nota: faces blurred
+    pie: 'Police bus burned on 5 January, Almaty'
+    fecha: '7 Jan. 2022'
+    nota: 'cropped'
   - clave: lka
-    pie: Outside the Presidential Secretariat, Colombo
-    fecha: 13 Apr. 2022
+    pie: 'Chatham Street, Colombo, on the day the crowd took the presidential residence'
+    fecha: '9 July 2022'
     nota: ''
+  - clave: ecu2
+    pie: 'Burning tyres outside the Azuay provincial government, Cuenca'
+    fecha: '14 June 2022'
+    nota: 'cropped'
   - clave: fra2
-    pie: Paris against the pension reform
-    fecha: 28 Mar. 2023
-    nota: ''
-  - clave: arg
-    pie: CGT general strike, Avenida 9 de Julio, Buenos Aires
-    fecha: 24 Jan. 2024
-    nota: ''
+    pie: 'Fire in the street against the pension reform, Paris'
+    fecha: '28 Mar. 2023'
+    nota: 'cropped'
   - clave: ken
     pie: Police and tear gas against the protests over the Finance Bill, Nairobi
     fecha: June 2024
     nota: cropped
   - clave: bgd
-    pie: Movement against quotas in public employment, Dhaka
-    fecha: 6 July 2024
-    nota: ''
+    pie: 'Fire at the Mirpur 10 junction, Dhaka, on the day of the complete shutdown'
+    fecha: '18 July 2024'
+    nota: 'cropped'
   - clave: mdg
     pie: Barricade in the protests over water and power cuts, Antananarivo
     fecha: '2025'
-    nota: ''
-  - clave: prt
-    pie: General strike against the labour package, Lisbon
-    fecha: 11 Dec. 2025
     nota: ''
   episodios:
   - clave: OMN-2018-01

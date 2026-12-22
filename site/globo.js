@@ -474,7 +474,7 @@ async function iniciar() {
     const e = f.e; U.uSel.value = (P[e[9]] || { i: 0 }).i;
     $('foto').innerHTML = `<button id="cierra" type="button" aria-label="${X('interfaz.cerrar')}">×</button><div class="marco"><img src="${FIG}fotos/${f.k}.jpg" alt="${esc(pieDe(f))}" width="840" height="560"></div>
       <figcaption><b>${esc(nomE(e))}${nomE(e).includes(nom(e[9])) ? '' : '. ' + esc(nom(e[9]))}</b><span>${esc(pieDe(f))}. ${esc(txF(f, 'fecha'))}</span>${e[4] ? `<span>${esc(X('interfaz.' + (e[4] >= 1e6 ? 'gente_de' : 'gente_n'), { n: gente(e[4]) }))}</span>` : ''}
-      <small>${X('interfaz.foto')}<a href="${f.url}" target="_blank" rel="noopener">${esc(f.autor)}, Wikimedia Commons</a>, ${f.lu ? `<a href="${f.lu}" target="_blank" rel="noopener">${esc(f.lic)}</a>` : esc(f.lic)}${txF(f, 'nota') ? ' (' + esc(txF(f, 'nota')) + ')' : ''}</small></figcaption>`;
+      <small>${X('interfaz.foto')}<a href="${f.url}" target="_blank" rel="noopener">${esc(f.autor)}, Wikimedia Commons</a>, ${f.lu ? `<a href="${f.lu}" target="_blank" rel="noopener">${esc(f.lic)}</a>` : esc(f.lic === 'dominio público' && document.body.dataset.lang === 'en' ? 'public domain' : f.lic)}${txF(f, 'nota') ? ' (' + esc(txF(f, 'nota')) + ')' : ''}</small></figcaption>`;
     $('cierra').onclick = () => { abrir(null); };
     if (est.guia) volar(e[0], e[1] + (innerWidth < 860 ? 0 : 9), DIST() * .8, 1700);
   }
