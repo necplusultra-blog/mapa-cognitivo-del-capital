@@ -223,7 +223,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - IISS (2025). *The Military Balance 2025*. London: International Institute for Strategic Studies (via Wikipedia, "List of countries by number of military and paramilitary personnel").
 - Independent International Commission of Inquiry on the Occupied Palestinian Territory, including East Jerusalem, and Israel (2025 and 2026). Reports to the UN Human Rights Council and General Assembly.
 - Group of Experts on the Democratic Republic of the Congo (2026). Final report (S/2026/466). UN Security Council.
-- Chatham House (2025). *Gold and war in Sudan*. London: Royal Institute of International Affairs.
+- Soliman, A. and Baldo, S. (2025). *Gold and the war in Sudan: How regional solutions can support an end to conflict*. London: Chatham House (Royal Institute of International Affairs), March 2025.
 - World Bank (2026). *World Development Indicators* and *International Debt Statistics* (BN.GSR.FCTY.CD, DT.TDS.DECT.CD, NV.IND.MANF.CD, NY.GDP.MKTP.PP.CD, IP.PAT.RESD).
 - Wikipedia (2026). "List of ongoing armed conflicts" and "List of countries with overseas military bases", accessed 12 December 2026.
 

@@ -1,0 +1,10 @@
+# How the site appears when a link is shared (messaging, social networks, search engines). The image is imagenes/compartir-en.jpg, 1200×630.
+compartir:
+  titulo_sitio: Cognitive Map of Capital
+  imagen_texto: The Earth with each country coloured by its rate of surplus value and the title Cognitive Map of Capital
+descripciones:
+  inicio: 'A public, reproducible observatory of the rate and mass of profit and surplus value, in money and in labour time: the United States and the world, as a space of theoretically explicit specifications.'
+  lectura: A first critical interpretation of the data of the cognitive map from the Marxian theory of the immanent limits of capital.
+  metodologia: How each series of the cognitive map is calculated, with its sources, its theoretical decisions and its limits.
+  glosario: The symbols, categories and series of the Cognitive Map of Capital, explained one by one.
+  descargas: All the results of the Cognitive Map of Capital as CSV files, under licence CC BY 4.0.

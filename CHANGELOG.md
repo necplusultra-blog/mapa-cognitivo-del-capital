@@ -8,6 +8,14 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 
 - Todas las páginas comparten el lenguaje visual del Mapa y del Globo: fondo oscuro, los 352 cálculos como hilos de luz en las portadas (`site/sitio.js`), gráficos que se trazan al entrar en pantalla, tablas largas con barra propia. Al imprimir, tinta sobre blanco.
 
+**Revisión previa a la versión** (22 de diciembre)
+
+- Los 288 cálculos de EE.UU. (desde 1948) y los 352 que dibuja el Mapa (con los 64 intra-rama, desde 1964) quedan explicados en la página principal, la Lectura y la Metodología.
+- **Descargas**: los 111 archivos aparecen descritos y ordenados por tema; faltaban 40, casi todos de las capas nuevas.
+- Kosovo entra en `antagonismo_paises.csv` con sus dos episodios fuertes («sin medición»). Se corrige la referencia de Chatham House sobre el oro y la guerra en Sudán (Soliman y Baldo, 2025).
+- **Teléfono**: las tablas anchas avisan que se deslizan y dejan fija la primera columna; la lámina para imprimir ya no se desborda.
+- Imagen para compartir, icono, dirección canónica y descripción en todas las páginas (`contenido/sitio.yml`, editable en Pages CMS). Los gráficos de contratendencias tienen nombre para los lectores de pantalla.
+
 **Pestaña Mapa nueva** (`site/mapa.js`)
 
 - Seis escenas: decisiones, trayectorias, relieve, quiebres, mundo, y categorías y series. Cada cálculo es un hilo que cambia de forma de una escena a otra.

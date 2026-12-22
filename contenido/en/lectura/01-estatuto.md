@@ -23,7 +23,7 @@ Each possible answer to each question leads down a different path, and that is a
 - which kinds of labour count as producing surplus value;
 - how capital is valued.
 
-If a single one of those decisions changes, the result is another specification. Combining these decisions yields 288 different versions of the calculation of the rate of profit, and that is the set of possible calculations of the rate of profit. Each version states which decisions it made, so that no one auditing this project has to guess where each number comes from.
+If a single one of those decisions changes, the result is another specification. Combining these decisions yields 288 different versions of the calculation of the rate of profit, and that is the set of possible calculations of the rate of profit. (The [Map](mapa.html) tab draws 352: to these 288, which begin in 1948, it adds another 64 with the intra-industry correction, which can only be calculated from 1964.) Each version states which decisions it made, so that no one auditing this project has to guess where each number comes from.
 
 The idea comes from social-science methodology. Steegen, Tuerlinckx, Gelman and Vanpaemel proposed it in 2016 under the name *multiverse analysis*; Simonsohn, Simmons and Nelson (2020) formalised it as *specification curve analysis*. The core of their argument is that when a study presents a single result, it hides all the other reasonable decisions it could have made, and with them all the possible results. Each combination of theoretical decisions in a study produces a possible result, so showing them all together at the same time lets the rest of the research community see clearly which conclusions hold across all the specifications and which depend on a particular choice.
 

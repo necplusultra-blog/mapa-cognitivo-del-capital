@@ -57,7 +57,7 @@ function lineChart(id, rows, series, o = {}) {
   (o.bands || []).forEach((b) => rows.forEach((r) => ext.push(+r[b[0]], +r[b[1]])));
   if (o.ref != null) ext.push(o.ref);
   const y = d3.scaleLinear().domain(d3.extent(ext)).nice().range([H - mb, mt]);
-  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', tr(o.aria || ''));
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria ? tr(o.aria) : series.map((s) => tr(s.label)).join('; '));   // sin título propio, el lector de pantalla nombra las series
   const gy = svg.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(o.yfmt || d3.format(',.0f')));
   let ml = 0; gy.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength()); }); ml += 12;
   gy.attr('transform', `translate(${ml},0)`); gy.selectAll('.tick line').attr('x2', W - ml - mr);
@@ -400,6 +400,7 @@ let D = {};
 function draw() {
   const { meta, bandas, ref, quiebres, decadas, masa, mtasas, mmasa, trim, sens } = D;
   set('m-act', meta.actualizado); set('m-fin', meta.eeuu_fin); set('m-wfin', meta.mundo_fin); set('m-n', meta.eeuu_n);
+  set('m-n2', meta.eeuu_n); set('m-nintra', meta.eeuu_n_intra); set('m-ntot', meta.eeuu_n + (meta.eeuu_n_intra || 0));
   const last = bandas[bandas.length - 1], b82 = bandas.find((r) => r.anio === 1982);
   set('k-med', f1(last.p50)); set('k-med82', f1(b82.p50));
   const mi = masa.filter((r) => r.e_intra != null);

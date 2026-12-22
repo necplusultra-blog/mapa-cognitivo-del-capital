@@ -144,7 +144,15 @@ figure.placa { margin: 14px 0 10px; padding: 20px 20px 10px; background: linear-
 
 /* tablas */
 .tablewrap { overflow: auto; max-height: 33rem; margin: 14px 0 20px; scrollbar-width: thin; scrollbar-color: #3a424e transparent; }   /* las tablas largas se recorren por dentro */
-.tablewrap thead th { position: sticky; top: 0; background: var(--papel); }
+.tablewrap thead th { position: sticky; top: 0; background: var(--papel); z-index: 1; }
+/* tablas más anchas que la pantalla (sitio.js marca .ancha): la primera columna queda fija y un aviso dice que se desliza */
+.tablewrap.ancha th:first-child, .tablewrap.ancha td:first-child { position: sticky; left: 0; background: var(--papel); z-index: 1; max-width: 42vw; box-shadow: 1px 0 0 var(--reticula); }
+.tablewrap.ancha thead th:first-child { z-index: 2; }
+details .tablewrap thead th, details .tablewrap.ancha th:first-child, details .tablewrap.ancha td:first-child { background: var(--hoja); }
+.tablewrap.ancha { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); margin-top: 4px; }
+.tablewrap.ancha.fin { -webkit-mask-image: none; mask-image: none; }
+.tablewrap:focus-visible { outline: 2px solid var(--estilete); outline-offset: 2px; }
+.desliza { font: .8rem var(--sans); color: var(--gris); margin: 12px 0 0; text-align: right; }
 table { border-collapse: collapse; width: 100%; font: .9rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--reticula); vertical-align: top; }
 thead th { color: var(--gris); font-weight: 500; border-bottom-color: #4a525e; }
@@ -184,6 +192,7 @@ article.lectura p { margin: .4rem 0 .7rem; font-size: .98rem; }
 article.lectura.activa, article.lectura:focus { outline: none; box-shadow: 0 0 0 1px var(--estilete); }
 article.lectura .ver-grafico { display: none; margin: 0 0 10px; padding: 6px 10px; font: 500 .85rem/1.2 var(--sans); color: var(--tinta);
   background: transparent; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
+@media (max-width: 560px) { table { font-size: .82rem; } th, td { padding: 7px 9px 7px 0; } .tablewrap.ancha td + td, .tablewrap.ancha th + th { padding-left: 9px; } }
 @media (max-width: 900px), (hover: none) { article.lectura .ver-grafico { display: inline-block; } }
 
 /* agradecimiento de la portada */

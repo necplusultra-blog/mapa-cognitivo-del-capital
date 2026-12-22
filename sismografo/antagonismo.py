@@ -53,6 +53,7 @@ ALIAS_CIUDAD = {'Washington D.C.': 'Washington', 'Washington, DC': 'Washington',
                 'Malé': 'Male', 'Papeetee': 'Papeete', 'Naypyidaw': 'Nay Pyi Taw',
                 'Muzaffarabad': 'Muzaffarābād'}
 # economías sin ciudades en la caché de GeoNames
+NOMBRES_SIN_MEDICION = {'XKX': ('Kosovo', 'Kosovo')}
 COORD_EXTRA = {'XKX': (42.663, 21.164, 'Pristina')}
 
 # movilizaciones abiertamente reaccionarias o progubernamentales (fuera del registro)
@@ -267,6 +268,12 @@ def cruce(E, H, R):
             var_tasa_2013_2018=(r18 - r13) * 100 if r13 is not None and r18 is not None else None,
             renta_recursos_pct=renta[-1] if renta else None, agr_2018=(P.get('agr') or [None] * len(anios))[j18],
             dias_huelga_mil_media=H[(H.iso3 == iso) & (H.anio >= DESDE)].dias_por_mil.mean() if len(H) else None))
+    # países con episodios fuertes que la medición mundial no incluye (hoy, Kosovo): entran con sus episodios y sin medición
+    for iso, f in F[~F.iso3.isin(list(G['paises']))].groupby('iso3'):
+        es, en = NOMBRES_SIN_MEDICION.get(iso, (f.Country.iloc[0], f.Country.iloc[0]))
+        filas.append(dict(iso3=iso, es=es, en=en, region='Europa' if iso == 'XKX' else None, medicion='sin medición', episodios=int(len(f)),
+                          episodios_clase=int(f.clase.sum()), huelgas_generales=int(f.huelga_general.sum()),
+                          muertos=float(f.muertos.sum()) if f.muertos.notna().any() else None, primer_anio=int(f.anio.min())))
     X = pd.DataFrame(filas)
     # trayectoria de la tasa de ganancia en los cinco años previos a cada episodio fuerte de clase (hasta 2023, PWT)
     tray = []

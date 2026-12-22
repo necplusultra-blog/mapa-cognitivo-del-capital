@@ -5,7 +5,7 @@ menu: El espacio de especificaciones
 ---
 ## El espacio de especificaciones
 
-El conjunto principal (1948–) combina estas bifurcaciones y suma {{m-n}} especificaciones. Cada una se normaliza a su propio promedio del periodo (=100) y el sitio muestra sus percentiles 10, 25, 50, 75 y 90.
+El conjunto principal (1948–) combina estas bifurcaciones y suma {{m-n}} especificaciones. La familia intra-rama, que sólo puede calcularse desde 1964, agrega otras {{m-nintra}}: son las {{m-ntot}} que dibuja la pestaña [Mapa](mapa.html). Cada una se normaliza a su propio promedio del periodo (=100) y el sitio muestra sus percentiles 10, 25, 50, 75 y 90.
 
 | Bifurcación | Opciones | Posición asociada |
 | --- | --- | --- |

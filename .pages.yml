@@ -140,6 +140,78 @@ content:
       primary: seccion
       fields: [seccion, id]
 
+  - name: sitio
+    label: "Al compartir el sitio (títulos y descripciones)"
+    type: file
+    path: contenido/sitio.yml
+    format: yaml
+    fields:
+      - name: compartir
+        label: "Tarjeta para compartir"
+        type: object
+        fields:
+          - name: titulo_sitio
+            label: "Nombre del sitio"
+            type: string
+          - name: imagen_texto
+            label: "Texto alternativo de la imagen"
+            type: text
+      - name: descripciones
+        label: "Descripción de cada página"
+        type: object
+        fields:
+          - name: inicio
+            label: "Página principal"
+            type: text
+          - name: lectura
+            label: "Lectura"
+            type: text
+          - name: metodologia
+            label: "Metodología"
+            type: text
+          - name: glosario
+            label: "Glosario"
+            type: text
+          - name: descargas
+            label: "Descargas"
+            type: text
+
+  - name: sitio_en
+    label: "English: Sharing the site (titles and descriptions)"
+    type: file
+    path: contenido/en/sitio.yml
+    format: yaml
+    fields:
+      - name: compartir
+        label: "Sharing card"
+        type: object
+        fields:
+          - name: titulo_sitio
+            label: "Site name"
+            type: string
+          - name: imagen_texto
+            label: "Alternative text of the image"
+            type: text
+      - name: descripciones
+        label: "Description of each page"
+        type: object
+        fields:
+          - name: inicio
+            label: "Home page"
+            type: text
+          - name: lectura
+            label: "Reading"
+            type: text
+          - name: metodologia
+            label: "Methodology"
+            type: text
+          - name: glosario
+            label: "Glossary"
+            type: text
+          - name: descargas
+            label: "Downloads"
+            type: text
+
   - name: mapa
     label: Pestaña Mapa (textos)
     type: file

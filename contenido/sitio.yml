@@ -1,0 +1,10 @@
+# Cómo se presenta el sitio al compartir un enlace (WhatsApp, redes, buscadores). La imagen es imagenes/compartir.jpg (inglés: compartir-en.jpg), de 1200×630.
+compartir:
+  titulo_sitio: Mapa cognitivo del capital
+  imagen_texto: La Tierra con cada país coloreado por su tasa de plusvalor y el título Mapa cognitivo del capital
+descripciones:
+  inicio: 'Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.'
+  lectura: Una primera interpretación crítica de los datos del mapa cognitivo desde la teoría marxiana de los límites inmanentes del capital.
+  metodologia: Cómo se calcula cada serie del mapa cognitivo, con sus fuentes, sus decisiones teóricas y sus límites.
+  glosario: Los símbolos, las categorías y las series del mapa cognitivo del capital, explicados uno por uno.
+  descargas: Todos los resultados del mapa cognitivo del capital en archivos CSV, bajo licencia CC BY 4.0.

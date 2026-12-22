@@ -6,6 +6,15 @@
   var RAIZ = document.currentScript.src.replace(/[^/]*$/, ''), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var m = document.querySelector('.menu'); if (m) m.onclick = function () { m.setAttribute('aria-expanded', m.nextElementSibling.classList.toggle('abierto')); };
 
+  /* tablas más anchas que la pantalla: primera columna fija, aviso y desplazamiento con el teclado */
+  function anchas() { document.querySelectorAll('.tablewrap').forEach(function (w) {
+    if (!w.clientWidth) return; var a = w.scrollWidth > w.clientWidth + 4, v = w.previousElementSibling, hay = v && v.classList.contains('desliza');
+    w.classList.toggle('ancha', a); if (a) w.tabIndex = 0; else w.removeAttribute('tabindex');
+    if (a && !hay) { v = document.createElement('p'); v.className = 'desliza'; v.setAttribute('aria-hidden', 'true'); v.textContent = document.documentElement.lang === 'en' ? 'Slide the table →' : 'Deslice la tabla →'; w.before(v);
+      w.onscroll = function () { w.classList.toggle('fin', w.scrollLeft + w.clientWidth > w.scrollWidth - 6); }; } else if (!a && hay) v.remove(); }); }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(anchas); document.querySelectorAll('.tablewrap').forEach(function (w) { ro.observe(w); if (w.firstElementChild) ro.observe(w.firstElementChild); });
+    new MutationObserver(function (ms) { ms.forEach(function (q) { q.addedNodes.forEach(function (e) { if (e.querySelectorAll) (e.matches('.tablewrap') ? [e] : [].slice.call(e.querySelectorAll('.tablewrap'))).forEach(function (w) { ro.observe(w); if (w.firstElementChild) ro.observe(w.firstElementChild); }); }); }); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true }); }
+
   /* gráficos: quien no puede animar o no tiene IntersectionObserver los ve completos desde el principio */
   if (!quieto && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.remove('espera'); e.target.classList.add('traza'); }); }, { rootMargin: '0px 0px -12% 0px' });

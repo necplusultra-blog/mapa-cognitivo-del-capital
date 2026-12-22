@@ -33,7 +33,7 @@
 <script>
 fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) => {
   const s = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-  s('m-act', m.actualizado); s('m-commit', m.commit || '—'); s('m-n', m.eeuu_n);
+  s('m-act', m.actualizado); s('m-commit', m.commit || '—'); s('m-n', m.eeuu_n); s('m-nintra', m.eeuu_n_intra); s('m-ntot', m.eeuu_n + (m.eeuu_n_intra || 0));
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>

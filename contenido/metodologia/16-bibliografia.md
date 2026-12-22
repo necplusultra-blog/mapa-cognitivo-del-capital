@@ -223,7 +223,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - IISS (2025). *The Military Balance 2025*. Londres: International Institute for Strategic Studies (vía Wikipedia, «List of countries by number of military and paramilitary personnel»).
 - Comisión Internacional Independiente de Investigación sobre el Territorio Palestino Ocupado, incluida Jerusalén Oriental, e Israel (2025 y 2026). Informes al Consejo de Derechos Humanos y a la Asamblea General de la ONU.
 - Grupo de Expertos sobre la República Democrática del Congo (2026). Informe final (S/2026/466). Consejo de Seguridad de la ONU.
-- Chatham House (2025). *Gold and war in Sudan*. Londres: Royal Institute of International Affairs.
+- Soliman, A. y Baldo, S. (2025). *Gold and the war in Sudan: How regional solutions can support an end to conflict*. Londres: Chatham House (Royal Institute of International Affairs), marzo de 2025.
 - Banco Mundial (2026). *World Development Indicators* e *International Debt Statistics* (BN.GSR.FCTY.CD, DT.TDS.DECT.CD, NV.IND.MANF.CD, NY.GDP.MKTP.PP.CD, IP.PAT.RESD).
 - Wikipedia (2026). «List of ongoing armed conflicts» y «List of countries with overseas military bases», consultadas el 12 de diciembre de 2026.
 

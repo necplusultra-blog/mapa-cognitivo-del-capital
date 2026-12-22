@@ -122,3 +122,4 @@ body.pagina-mapa {
   .guia { left: 8px; bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .guia { transition: none; } }
+.pagina-mapa .barra .ped { color: var(--ocre); }

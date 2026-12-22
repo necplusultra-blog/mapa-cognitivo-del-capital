@@ -5,7 +5,7 @@ menu: The specification space
 ---
 ## The specification space
 
-The main set (1948–) combines these forks and adds up to {{m-n}} specifications. Each one is normalised to its own average for the period (=100) and the site shows its 10th, 25th, 50th, 75th and 90th percentiles.
+The main set (1948–) combines these forks and adds up to {{m-n}} specifications. The intra-industry family, which can only be calculated from 1964, adds another {{m-nintra}}: together they are the {{m-ntot}} drawn in the [Map](mapa.html) tab. Each one is normalised to its own average for the period (=100) and the site shows its 10th, 25th, 50th, 75th and 90th percentiles.
 
 | Fork | Options | Associated position |
 | --- | --- | --- |

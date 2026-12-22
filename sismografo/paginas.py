@@ -105,7 +105,8 @@ def _bloques(texto):
 
 
 def _md(texto):
-    return markdown.markdown(_bloques(texto), extensions=EXT, output_format='html5')
+    h = markdown.markdown(_bloques(texto), extensions=EXT, output_format='html5')
+    return re.sub(r'(?<!<div class="tablewrap">)<table>(.*?)</table>', r'<div class="tablewrap"><table>\1</table></div>', h, flags=re.S)
 
 
 def _version():
@@ -138,6 +139,33 @@ def _enlaces_en(h):
     return h
 
 
+URL = 'https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/'
+
+
+def _cabeza(salida, lang, pagina, tx):
+    """Añade a <head> el icono, la dirección canónica, la descripción (si falta) y la tarjeta que se ve al compartir el
+    enlace. Los textos están en contenido/sitio.yml y contenido/en/sitio.yml; la imagen, en site/imagenes/."""
+    com, des = tx.get('compartir') or {}, tx.get('descripciones') or {}
+    q = lambda t: html.escape(str(t), quote=True)
+    m = re.search(r'<title>(.*?)</title>', salida, flags=re.S)
+    titulo = html.unescape(m.group(1).strip()) if m else com.get('titulo_sitio', '')
+    m = re.search(r'<meta name="description" content="([^"]*)"', salida)
+    desc = html.unescape(m.group(1)) if m else des.get(pagina, '')
+    ruta = NOMBRES[lang][pagina].replace(os.sep, '/')
+    ruta = ('en/' if lang == 'en' else '') + re.sub(r'(^|/)index\.html$', r'\1', ruta)
+    base = '../' if lang == 'en' or pagina == 'descargas' else ''
+    img = URL + 'imagenes/' + ('compartir.jpg' if lang == 'es' else 'compartir-en.jpg')
+    L = [] if m or not desc else [f'<meta name="description" content="{q(desc)}">']
+    L += [f'<link rel="icon" href="{base}imagenes/icono.svg" type="image/svg+xml">', f'<link rel="icon" href="{base}imagenes/icono-32.png" sizes="32x32" type="image/png">',
+          f'<link rel="apple-touch-icon" href="{base}imagenes/icono-180.png">', f'<link rel="canonical" href="{URL}{ruta}">',
+          '<meta property="og:type" content="website">', f'<meta property="og:site_name" content="{q(com.get("titulo_sitio", ""))}">',
+          f'<meta property="og:title" content="{q(titulo)}">', f'<meta property="og:description" content="{q(desc)}">', f'<meta property="og:url" content="{URL}{ruta}">',
+          f'<meta property="og:image" content="{img}">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+          f'<meta property="og:image:alt" content="{q(com.get("imagen_texto", ""))}">', f'<meta property="og:locale" content="{"es_CL" if lang == "es" else "en_GB"}">',
+          '<meta name="twitter:card" content="summary_large_image">']
+    return salida.replace('</head>', '\n'.join(L) + '\n</head>', 1)
+
+
 def construir(dir_site=None):
     dir_site = dir_site or os.path.join(RAIZ, 'site')
     version = _version()
@@ -167,6 +195,7 @@ def construir(dir_site=None):
                       .replace('{{portada}}', '\n'.join(lugares['portada'])).replace('{{pie}}', '\n'.join(lugares['pie']))
                       .replace('{{version}}', version))
             if lang == 'en': salida = _enlaces_en(salida)
+            salida = _cabeza(salida, lang, pagina, textos_mapa(lang, 'sitio'))
             fn_s = os.path.join(destino, NOMBRES[lang][pagina])
             os.makedirs(os.path.dirname(fn_s), exist_ok=True)
             open(fn_s, 'w', encoding='utf-8').write(salida)
@@ -249,6 +278,7 @@ def _mapa(lang, base_c, base_p, destino, version, pagina='mapa', plantilla=None)
     salida = open(fn_p, encoding='utf-8').read().replace('{{version}}', version)
     salida = re.sub(r'\{\{cabecera\.(\w+)\}\}', campo, salida)
     if lang == 'en': salida = _enlaces_en(salida)
+    salida = _cabeza(salida, lang, plantilla, textos_mapa(lang, 'sitio'))
     open(os.path.join(destino, NOMBRES[lang][plantilla]), 'w', encoding='utf-8').write(salida)
 
 
