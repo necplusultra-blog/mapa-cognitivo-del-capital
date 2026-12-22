@@ -97,9 +97,15 @@ def _mundo_usd(dir_datos, fin):
     """Masa mundial de ganancia bruta en USD corrientes: Σ (1 − participación salarial PWT) × PIB (Banco Mundial)."""
     url = f'https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2000:{fin}'
     req = urllib.request.Request(url, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=120) as r: wb = json.loads(r.read())[1]
-    gdp = pd.DataFrame([(x['countryiso3code'], int(x['date']), x['value']) for x in wb if x['value'] and x['countryiso3code']],
-                       columns=['iso3', 'anio', 'pib']).pivot(index='anio', columns='iso3', values='pib')
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r: wb = json.loads(r.read())[1]
+        gdp = pd.DataFrame([(x['countryiso3code'], int(x['date']), x['value']) for x in wb if x['value'] and x['countryiso3code']],
+                           columns=['iso3', 'anio', 'pib'])
+    except Exception as e:  # noqa: BLE001 — mismo indicador en la copia guardada de intercambio.py
+        print('Banco Mundial (PIB, módulo IA): se usa la copia guardada', repr(e))
+        from sismografo.intercambio import CACHE
+        g = pd.read_csv(CACHE); gdp = g[(g.serie == 'pib') & g.anio.between(2000, fin)].rename(columns={'valor': 'pib'})[['iso3', 'anio', 'pib']]
+    gdp = gdp.pivot(index='anio', columns='iso3', values='pib')
     pwt = pd.read_stata(os.path.join(dir_datos, 'pwt', 'pwt110.dta'))
     lab = pwt.pivot_table(index='year', columns='countrycode', values='labsh').reindex(range(2000, fin + 1)).ffill()  # años sin PWT: última participación
     cols = sorted(set(gdp.columns) & set(lab.columns))
