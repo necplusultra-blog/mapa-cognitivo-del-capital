@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Globo nuevo</title>
+<meta name="claude:search" content="Prototipo del globo del Mapa cognitivo del capital: una Tierra en 3D con el proletariado productivo como puntos de luz, los flujos de tiempo de trabajo, la mina planetaria, la guerra y la lucha de clases. La esfera se deforma para que cada país ocupe la superficie de su plustrabajo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="globo.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Globo terráqueo interactivo"></canvas>
+<div id="rotulos" aria-hidden="true"></div>
+<header>
+  <p class="marca">Mapa cognitivo del capital <span>prueba, dic. 2026</span></p>
+</header>
+<main id="texto" aria-live="polite">
+  <h1 id="titulo">El proletariado productivo del mundo</h1>
+  <p id="cifra"></p>
+  <div id="formas" role="group" aria-label="Superficie de la esfera" hidden></div>
+  <div id="lectura"><p id="glosa"></p><p id="clave"></p></div>
+</main>
+<aside id="ficha" hidden aria-live="polite"></aside>
+<footer>
+  <nav id="escenas" aria-label="Escenas"></nav>
+  <div id="tiempo">
+    <button id="tocar" type="button" aria-label="Reproducir los años">Reproducir</button>
+    <output id="anio" for="regla">2025</output>
+    <input id="regla" type="range" min="2000" max="2025" value="2025" aria-label="Año">
+  </div>
+</footer>
+<p id="carga">Cargando los datos del globo<span></span></p>
+<script type="module" src="globo.js"></script>
+</body>
+</html>
