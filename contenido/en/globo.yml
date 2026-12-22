@@ -68,22 +68,22 @@ escenas:
     obreros: 10,000 productive proletarians
     plus: 10 million hours of surplus labour
     plus_neto: 10 million hours of net surplus labour
-    icio: 'Value transfer: 50 million hours per particle, from the country that cedes (red) to the one
-      that receives (blue)'
-    mineria: 'The planetary mine: 500 million dollars per particle, in the colour of its group'
+    icio: 'Value transfer: 10 million hours per particle, from the country that cedes (amber) to the one
+      that receives (pale blue)'
+    mineria: 'The planetary mine: 100 million dollars per particle, in the colour of its group'
     minas: 'Ochre square: hours worked in mining'
-    granero: 'Staple foods: 2 trillion kilocalories per particle'
+    granero: 'Staple foods: 100 billion kilocalories per particle'
     nucleos: 'Green ring: share of the world''s plant calories'
     ia: 'Profit of the AI corporations: 10 million hours per particle'
-    armas: 'Arms: 10 million TIV per particle; red US, violet Russia, ochre China, blue the rest'
-    bases: Bases abroad; red US, violet Russia, ochre China, blue the rest
-    redes: Networks of the new reaction; blue the European ones, ochre the Madrid Forum, red CPAC, violet
+    armas: 'Arms: 1 million TIV per particle; coral US, violet Russia, yellow China, blue the rest'
+    bases: Bases abroad; coral US, violet Russia, yellow China, blue the rest
+    redes: Networks of the new reaction; blue the European ones, yellow the Madrid Forum, coral CPAC, violet
       the Shield of the Americas
     muros: 'Walls and fences: from the country that builds them to its neighbour'
     cocaina: Cocaine routes; the flow only distinguishes high and low volume
     oro: Routes of illegal or undeclared gold
     criminal: 'Red ring: country producing a line of the criminal branch'
-    guerra: 'Spike: deaths from organised violence in a 0.5° cell'
+    guerra: 'Fire and column of light: deaths from organised violence in a 0.5° cell'
     industria: 'Grey square: arms companies in SIPRI''s Top 100'
     antag: 'Waves: epicentres of revolts and general strikes since 2018; the red and ochre ones, with
       class content'
@@ -131,9 +131,10 @@ escenas:
     cifra: hours pass from one country to another through trade ({anio})
     glosa: 'In exchange at equal value, some countries hand over more hours than they receive. The largest
       transfer: from {a} to {b}, {n} billion hours.'
-    clave_1: 'One particle: 50 million hours, from the country that cedes…'
+    clave_1: 'One particle: 10 million hours, from the country that cedes…'
     clave_2: …to the one that receives
-    nota: 'The largest pairs of each year are drawn. Country colour: balance (red cedes, blue receives)'
+    nota: 'The largest pairs of each year are drawn. Country colour: balance (copper cedes, blue receives).
+      The fixed points are the productive workers, 10,000 each'
   mina:
     nombre: Planetary mine
     altura: 'Height: the same resource rent'
@@ -147,7 +148,7 @@ escenas:
     clave_3: metal ores
     clave_4: other mining
     clave_5: basic metals
-    nota: 'One particle: 500 million dollars. Country colour: resource rents (% of GDP)'
+    nota: 'One particle: 100 million dollars, spread over the territory of each country. Country colour: resource rents (% of GDP)'
   guerra:
     nombre: War
     titulo: The permanent state of war
@@ -155,7 +156,7 @@ escenas:
     cifra: deaths from organised violence in {anio}
     glosa: 'War does not interrupt the reproduction of capital: it is one of the forms in which it is
       carried out. Play the years to see it shift without ever stopping.'
-    clave_1: One spike per 0.5° cell; height by the square root of deaths (UCDP GED)
+    clave_1: One fire per 0.5° cell; its column grows with the square root of deaths (UCDP GED)
   armas:
     nombre: Arms
     titulo: Arms cross borders
@@ -167,7 +168,7 @@ escenas:
     clave_2: from Russia
     clave_3: from China
     clave_4: from other countries
-    nota: 'One particle: 10 million TIV, the unit in which SIPRI measures the volume of major arms delivered
+    nota: 'One particle: 1 million TIV, the unit in which SIPRI measures the volume of major arms delivered
       (not their price)'
   antagonismo:
     nombre: Class struggle
@@ -190,7 +191,7 @@ escenas:
     glosa: '{kcal} plant kilocalories are produced per person per day; about {ader} are needed. Grain
       travels as a commodity: towards those who can pay for it, not towards those who are hungry.'
     clave_1: 'One point: 10,000 undernourished people'
-    clave_2: 'One particle: 2 trillion kilocalories changing country'
+    clave_2: 'One particle: 100 billion kilocalories changing country'
     nota: 'Largest flows of the year, from 2010. Colour: undernourished population'
   pobreza:
     nombre: Poverty
@@ -210,7 +211,8 @@ escenas:
     cifra: in operating profit of eight companies
     glosa: The profits of the AI corporations are surplus value appropriated, not produced in their offices.
       They flow from the countries where they sell to the headquarters of a few US companies.
-    clave_1: 'One particle: 10 million hours of surplus labour appropriated'
+    clave_1: 'One particle: 10 million hours of surplus labour appropriated, from the country of sale…'
+    clave_2: …to the company headquarters
     nota: Profit shared out by country of sale and converted into hours. What comes from the US itself
       is not drawn
     fijo: Latest financial year of each company
@@ -239,7 +241,7 @@ escenas:
     clave_2: Russian
     clave_3: Chinese
     clave_4: of other states
-    nota: 'One thread per host country. Diamonds: contested territories. Colour: net primary income, %
+    nota: 'One stream of light per host country. Diamonds: contested territories. Colour: net primary income, %
       of GDP'
     fijo: 'Bases: current list. Income: latest figure'
   reaccion:
@@ -317,9 +319,9 @@ escenas:
       cifra: hours of labour pass from some countries to others through trade ({anio})
       texto: 'Imagine you swap something that took you ten hours for something that took two. The price
         is the same, but you handed over eight extra hours. Between countries it happens every day. Each
-        particle is 50 million hours: they leave in red from the country that hands over more and arrive
-        in blue at the one that receives more. The largest transfer goes from {a} to {b}.'
-      pista: Choose a country and see whether red threads leave it or blue ones arrive.
+        particle is 10 million hours: they leave in amber from the country that hands over more and arrive
+        in pale blue at the one that receives more. The largest transfer goes from {a} to {b}.'
+      pista: Choose a country and see whether amber streams leave it or blue ones arrive.
       pensar: If both countries accept the price, how can one hand over more labour than the other?
       lejos: Nobody needs to cheat anybody. The price does not say how many hours each thing took in each
         place. Where production has more machines and better techniques, an hour of labour yields commodities
@@ -330,7 +332,7 @@ escenas:
       titulo: Where does your phone come from?
       cifra: in oil, coal and metals crosses borders ({anio})
       texto: A phone contains dozens of metals. To make it, and to move almost everything else, the whole
-        planet is drilled. Each particle is 500 million dollars in oil, gas, coal or metals travelling from
+        planet is drilled. Each particle is 100 million dollars in oil, gas, coal or metals travelling from
         one country to another. Martín Arboleda calls that system the **planetary mine**.
       pista: Read the labels and find which mineral comes from each country.
       pensar: Who keeps the money from a mine? And who is left with the hole?
@@ -342,8 +344,8 @@ escenas:
       nombre: War
       titulo: Where is there war?
       cifra: people died in wars and other armed attacks in {anio}
-      texto: 'Each red spike is a place where people died in a war or another armed attack. The taller it
-        is, the more deaths there were. They are not isolated accidents: war moves from place to place from
+      texto: 'Each fire is a place where people died in a war or another armed attack. The taller its
+        column of light, the more deaths there were. They are not isolated accidents: war moves from place to place from
         one year to the next, but it does not stop.'
       pista: Press “Play” and watch how it moves from the year 2000.
       pensar: What do the places where war lasts for many years have in common?
@@ -354,8 +356,8 @@ escenas:
       nombre: Arms
       titulo: Who arms whom?
       cifra: of the heavy weapons that pass from one country to another come from the US ({anio})
-      texto: Aircraft, tanks, ships and missiles cross borders too. In red, those leaving the United States;
-        in violet, Russia; in ochre, China. The largest shipment of the year goes from {a} to {b}. The hundred
+      texto: Aircraft, tanks, ships and missiles cross borders too. In coral, those leaving the United States;
+        in violet, Russia; in yellow, China. The largest shipment of the year goes from {a} to {b}. The hundred
         largest arms companies sold {n} billion dollars' worth in {y}.
       pista: Move forward year by year and see where they go.
       pensar: What else could be done with that money and that labour?
@@ -849,8 +851,10 @@ como:
     **Representation.** Each point and each particle is a fixed quantity: a point
     stands for 10,000 productive proletarians, 10 million hours of surplus
     labour, 10,000 undernourished people, 20,000 people in extreme poverty or
-    one woman killed; a particle, for 50 million hours (10 million for AI), 500 million dollars, 10 million TIV, 2 trillion kilocalories
-    or 50,000 participants, depending on the scene. In several scenes countries rise or
+    one woman killed; a particle, for 10 million hours, 100 million dollars, 1 million TIV, 100 billion kilocalories
+    or 50,000 participants, depending on the scene. Routes, bases and networks carry no quantity: their number of
+    particles is fixed. Particles leave and arrive shared out by the population of each country (in the mine,
+    over its territory), not at the exact place, and they follow the great circle, not the real route. In several scenes countries rise or
     sink with the magnitude given in the key. Points are
     shared out by the population of localities, not by place of occurrence. In the
     surplus labour scene the sphere is deformed until each country takes up an
@@ -977,7 +981,7 @@ fuentes:
     ILO, IRdata; ACLED (Raleigh, Kishi and Linke 2023); China Dissent Monitor
     (Freedom House); criminal branch: see «Narco-capital and the criminal branch»;
     population: Penn World Table 11.0; cities and localities: GeoNames (CC BY
-    4.0); polygons: Natural Earth (public domain) via world-atlas; relief: image from three-globe (MIT); globe: three.js (MIT); photographs: Wikimedia Commons, with author and licence on each card.
+    4.0); polygons: Natural Earth (public domain) via world-atlas; surface: Blue Marble Next Generation (NASA, public domain); relief: Shaded Relief, Tom Patterson (public domain); stars: Yale Bright Star Catalogue; globe: three.js (MIT); photographs: Wikimedia Commons, with author and licence on each card.
 flujos:
   icio_titulo: Value transfers between countries, {anio}
   icio_parrafo: When one country exchanges commodities with another at equal exchange value, each dollar it hands over may contain more or fewer hours of labour than each dollar it receives. The arcs show the largest of these transfers of labour time between pairs of countries (in total, {total} bn hours across all pairs in the table).
@@ -994,7 +998,7 @@ rutas:
   oro_parrafo: Gold from illegal or undeclared artisanal mining in Africa mostly reaches Dubai, where it acquires a legal existence, and from there Switzerland and India; Uganda and Rwanda re-export gold from the DRC, and Sudanese gold also leaves through Egypt, Chad and Libya. Illegal gold from South America goes to India, the Emirates and the United States. Where the source gives tonnes, width follows them.
 guerra:
   titulo: War and arms
-  parrafo: 'Spikes locate, cell by cell, deaths from organised violence; grey squares, the home countries of the arms industry; the «Arms transfers» arcs, who arms whom. The arms industry produces surplus value like any other and, through military budgets, appropriates part of the surplus value that states capture from the world mass: hence the necessity of a permanent state of war. See the «War and arms» section of the home page.'
+  parrafo: 'Columns of light locate, cell by cell, deaths from organised violence; grey squares, the home countries of the arms industry; the «Arms transfers» arcs, who arms whom. The arms industry produces surplus value like any other and, through military budgets, appropriates part of the surplus value that states capture from the world mass: hence the necessity of a permanent state of war. See the «War and arms» section of the home page.'
   gasto_mundial: world military expenditure, {anio}
   gasto_horas: of the world mass of surplus labour ({horas} bn h at μ̄)
   nota: UCDP GED 26.1 (georeferenced events of lethal organised violence, 2000–2025); SIPRI transfer register 2000–2025 (each deal's TIV is shared equally among its delivery years) and Top 100 2002–2024. «Trans-European» groups Airbus and MBDA. Deaths in Gaza appear under Israel, as in UCDP.
@@ -1045,7 +1049,7 @@ recorrido:
     texto: Gold from illegal or undeclared artisanal mining in Africa and South America reaches Dubai, Switzerland, India and the United States. In 2024 the Emirates imported some 453 tonnes of African gold not declared by the producing countries (Swissaid).
   - clave: guerra
     titulo: War and arms
-    texto: 'Spikes mark where people died from organised violence in 2025: Ukraine, Sudan, Gaza, eastern DRC, the Sahel. Arcs show who arms whom (2021–2025): the United States arms Saudi Arabia, Ukraine and Japan; Russia, India; China, Pakistan. World military expenditure is equivalent to about 8% of the world mass of surplus labour.'
+    texto: 'Columns of light mark where people died from organised violence in 2025: Ukraine, Sudan, Gaza, eastern DRC, the Sahel. Arcs show who arms whom (2021–2025): the United States arms Saudi Arabia, Ukraine and Japan; Russia, India; China, Pakistan. World military expenditure is equivalent to about 8% of the world mass of surplus labour.'
   - clave: granero
     titulo: The planetary granary
     texto: 'In 2024 humanity produced some 5,000 plant kilocalories per person per day: more than twice the average it needs to live (about 2,400), enough for some 17 billion people. The cores of the granary are China, the US, India, Brazil, Indonesia, Russia and Argentina. The arcs follow the calories of trade: soybeans from Brazil and the US to China, maize from the US to Mexico and Japan, palm oil from Indonesia to India, wheat from Russia to Egypt. Almost two in five tonnes of cereals go to feed, not to people.'
@@ -1057,7 +1061,7 @@ recorrido:
       the points, how many suffer it, a hundred thousand each: India, Nigeria, the
       DRC, Pakistan, Ethiopia. The pulsing circles are catastrophe (IPC Phase 5):
       famine confirmed in Gaza and Sudan in 2025, also in South Sudan, Yemen, Haiti
-      and Mali. The spikes of war fall on the same places. Rich countries do not
+      and Mali. The fires of war fall on the same places. Rich countries do not
       escape either: in the US, some 37 million people live in food insecurity.
   - clave: indigencia
     titulo: Destitution and housing

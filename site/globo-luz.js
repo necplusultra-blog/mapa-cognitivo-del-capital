@@ -17,8 +17,7 @@ export const SITIO = `
   float terreno(vec2 u,float l){ return max(0.,textureLod(uRel,u,l).r-.098)*uTer; }
   float altoEn(vec2 u,float l){ float c=textureLod(uTie,u,l).r; return c>.503?altoPais(idDe(u))*smoothstep(.503,.66,c)+terreno(u,l):0.; }   // las islas angostas suben menos
   float alto(vec2 g){ return altoEn(vec2((g.x+180.)/360.,(g.y+90.)/180.),0.); }
-  vec3 arco(vec3 a,vec3 b,float t,float ha,float hb){ float w=acos(clamp(dot(a,b),-.9999,.9999)); vec3 p=(sin((1.-t)*w)*a+sin(t*w)*b)/sin(w);
-    return p*(1.003+mix(ha,hb,t)+(.03+.17*w)*4.*t*(1.-t)); }`;
+  vec3 gran(vec3 a,vec3 b,float t){ float w=acos(clamp(dot(a,b),-.9999,.9999)); return (sin((1.-t)*w)*a+sin(t*w)*b)/sin(max(w,1e-3)); }`;
 
 // atmósfera: profundidad óptica hacia el Sol según la aproximación de Schüler a la función de Chapman
 const CIELO = `
@@ -36,7 +35,7 @@ const CIELO = `
     return (sR*BR*pR+sM*BM*pM)*uAire; }`;
 
 const LUZ = `
-  uniform sampler2D uA,uB,uBor; uniform float uF,uSel,uSob,uTinte,uNoche,uT,uRet; uniform vec3 uSolC;
+  uniform sampler2D uA,uB,uBor,uSat; uniform float uF,uSel,uSob,uTinte,uNoche,uT,uRet; uniform vec3 uSolC;
   const float GR=57.29578;
   float borde(vec2 u,float l){ float v=textureLod(uBor,u,l).r; return v*v*1.6; }                 // grados hasta el límite más cercano
   float costa(vec2 u,float l){ return (textureLod(uTie,u,l).r*255.-128.)/127.*.4; }              // grados hasta la costa, tierra > 0
@@ -47,23 +46,26 @@ const LUZ = `
     vec3 sol=uSolC*mix(vec3(1.,.42,.16),vec3(1.),smoothstep(-.02,.30,pl))*max(0.,nl)*som*smoothstep(-.06,.06,pl);
     vec3 amb=mix(vec3(.022,.027,.038),vec3(.11,.135,.17),dia)*ao;
     vec2 q=abs(fract((u*vec2(36.,18.))-.5)-.5)*10./max(vec2(pix/max(.08,sqrt(1.-P.y*P.y)),pix),1e-4); float ret=(1.-clamp(min(q.x,q.y)-.2,0.,1.))*uRet;
-    if(cs<=0.){                                                                                   // mar: vidrio oscuro que refleja el cielo y el Sol
-      if(pared){ float z=clamp((1.-r)/max(.004,1.-techo),0.,1.); return mix(vec3(.030,.075,.115),vec3(.004,.010,.018),sqrt(z))*(.5+.9*dia)+vec3(.10,.24,.34)*smoothstep(.0035,.0,1.-r)*(.4+dia); }
-      vec3 o=vec3(.0024,.0050,.0092)*(.55+2.2*dia*(.35+max(0.,pl))); float F=.02+.70*pow(1.-nv,5.);
-      o+=F*vec3(.030,.075,.150)*(.10+1.1*dia);
-      vec3 H=normalize(uS+V); float nh=max(0.,dot(P,H)); o+=uSolC*pow(nh,26.)*.030*som*smoothstep(-.02,.12,pl)*vec3(1.,.86,.66);
-      o+=vec3(.020,.050,.075)*exp(cs*13.)*(.35+dia); o+=vec3(.045,.075,.100)*ret*.10*(.4+dia); return o; }
-    vec3 alb=pow(mix(textureLod(uA,c,0.).rgb,textureLod(uB,c,0.).rgb,uF),vec3(2.2))*uTinte;
-    if(uSel>.5) alb*=abs(id-uSel)<.5?1.25:.38; if(uSob>.5&&abs(id-uSob)<.5) alb=alb*1.35+.012;
+    const vec3 Y=vec3(.2126,.7152,.0722); vec3 sat=pow(textureLod(uSat,u,max(0.,l-.4)).rgb,vec3(2.2));
+    if(cs<=0.){                                                                                   // mar: fondo marino de la imagen de satélite, cielo reflejado y brillo rasante del Sol
+      if(pared){ float z=clamp((1.-r)/max(.004,1.-techo),0.,1.); return mix(vec3(.018,.040,.062),vec3(.003,.007,.012),sqrt(z))*(.4+.8*dia); }
+      float F=.02+.60*pow(1.-nv,5.); vec3 o=(mix(vec3(dot(sat,Y)),sat,.78)*vec3(.70,.80,.84)+vec3(.0010,.0026,.0044))*(uSolC*max(0.,pl)*som*1.05+amb*.9+uNoche*.55);
+      o+=F*vec3(.024,.060,.125)*(.08+1.0*dia);
+      vec3 H=normalize(uS+V); float nh=max(0.,dot(P,H)); o+=uSolC*pow(nh,22.)*.020*som*smoothstep(-.02,.12,pl)*vec3(1.,.84,.62);
+      o+=vec3(.030,.052,.072)*ret*.05*(.4+dia); return o; }
+    // tierra: el terreno real; donde hay dato, su color tiñe el terreno y conserva el grano fino (montañas, ríos, desiertos)
+    vec4 da=mix(textureLod(uA,c,0.),textureLod(uB,c,0.),uF); vec3 dato=pow(da.rgb,vec3(2.2))*uTinte;
+    float lu=dot(sat,Y),lm=dot(pow(textureLod(uSat,u,5.5).rgb,vec3(2.2)),Y),gr=clamp((lu+.012)/(lm+.012),.35,2.1);
+    dato=mix(vec3(dot(dato,Y)),dato,.80); vec3 pelo=mix(vec3(lu),sat,.70)*.80+.0025, alb=mix(pelo,dato*mix(1.,gr,.88)+(sat-lu)*.20,da.a);
+    if(uSel>.5) alb*=abs(id-uSel)<.5?1.2:.42; if(uSob>.5&&abs(id-uSob)<.5) alb=alb*1.3+.008;
     float H0=altoPais(id),d=borde(u,l); vec3 o;
-    if(pared){ float z=clamp((r-techo)/max(.0015,1.+H0-techo),0.,1.);                              // paredes: más oscuras hacia el fondo
-      o=alb*(sol*.95+amb*1.1+uNoche*.8)*mix(.30,1.,z*z); }
+    if(pared){ float z=clamp((r-techo)/max(.0015,1.+H0-techo),0.,1.);                              // corte: roca en estratos, más oscura hacia el fondo
+      float es=.80+.20*sin((r-1.)*2100.+sin(dot(P,vec3(31.,57.,43.)))*2.6); vec3 roca=mix(vec3(.066,.056,.048),dato,.22*da.a)*es;
+      o=roca*(sol*1.1+amb*1.2+uNoche*.9)*mix(.16,1.,z*z); }
     else { o=alb*(sol+amb+uNoche);
-      float bi=smoothstep(.16+pix,.05,d)*smoothstep(.002,.012,abs(H0)); o+=alb*bi*(.55+.9*max(0.,nl)*som)*(H0>0.?1.:.35);   // canto iluminado
-      float w=max(.022,pix*.55),lin=smoothstep(w+pix*.7,w-pix*.3,d);
-      o=mix(o,o*.30+vec3(.012,.018,.026)*(.4+dia),lin*(cs>.06?.85:.25)*(1.-.6*smoothstep(.002,.012,abs(H0))));
-      o+=alb*ret*.05; }
-    float el=smoothstep(max(.09,pix*1.6),0.,d); if(uSel>.5&&abs(id-uSel)<.5) o+=vec3(1.9,1.35,.66)*el*(pared?.25:1.); else if(uSob>.5&&abs(id-uSob)<.5) o+=vec3(.62,.70,.80)*el*(pared?.2:.8);
+      float w=max(.014,pix*.42),lin=smoothstep(w+pix*.7,w-pix*.3,d);                               // frontera: una línea fina, como en una carta
+      o*=1.-lin*(cs>.06?.42:.10); }
+    float el=smoothstep(max(.05,pix*1.25),0.,d); if(uSel>.5&&abs(id-uSel)<.5) o+=vec3(1.1,.84,.46)*el*(pared?.2:1.); else if(uSob>.5&&abs(id-uSob)<.5) o+=vec3(.34,.40,.46)*el*(pared?.2:.8);
     return o; }
   vec3 relieveN(vec3 P,vec3 E,vec3 O,vec2 u,float l,float k){ float t=exp2(l)/4096.; float x=textureLod(uRel,u+vec2(t,0.),l).r-textureLod(uRel,u-vec2(t,0.),l).r,y=textureLod(uRel,u+vec2(0.,t*2.),l).r-textureLod(uRel,u-vec2(0.,t*2.),l).r;
     return normalize(P-(E*x/max(.2,sqrt(1.-P.y*P.y))+O*y)*k/exp2(l*.62)); }`;

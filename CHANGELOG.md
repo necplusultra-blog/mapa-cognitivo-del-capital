@@ -31,8 +31,10 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 **Pestaña Globo nueva**
 
 - **Imagen nueva** (`site/globo-luz.js`): la Tierra se traza rayo a rayo con el relieve real, atmósfera con dispersión de la luz, sombras, estrellas del catálogo de Yale y resplandor en alto rango dinámico. La calidad se ajusta sola al equipo.
-- **Los países se levantan o se hunden** según la magnitud que indica la leyenda de cada escena.
-- Un punto de luz = 10.000 obreros productivos (antes, 100.000); 10 millones de horas; 10.000 personas subalimentadas; 20.000 en pobreza extrema; una mujer asesinada. Los flujos son cometas, cada uno una cantidad fija.
+- **Superficie real**: imagen de satélite de la NASA (Blue Marble Next Generation), con su relieve y su fondo marino; los datos tiñen el terreno sin taparlo. Los países se levantan o se hunden según la magnitud que indica la leyenda.
+- **Flujos**: corrientes de partículas de luz que salen de las localidades de un país, confluyen en un cauce y se abren sobre las del otro. Una partícula = 10 millones de horas, 100 millones de dólares, 1 millón de TIV o 100 mil millones de kilocalorías.
+- **Guerra**: un fuego por celda y una columna de luz según las muertes. Marcas con trazo de carta.
+- Un punto de luz = 10.000 obreros productivos (antes, 100.000); 10 millones de horas; 10.000 personas subalimentadas; 20.000 en pobreza extrema; una mujer asesinada.
 - **Interfaz**: apertura, tablero con las quince cifras a la vez, línea de tiempo con una columna por año, rótulos con la cifra de cada país, flechas del teclado para pasar de escena.
 - Corrección: la escena de la pobreza fallaba en 2019, año sin total mundial del Banco Mundial; ahora toma el último disponible.
 - **Versión pedagógica del globo**: quince pasos, uno por escena, con texto llano, pista, pregunta y «Para ir más lejos», en español e inglés (`contenido/globo.yml`, «escenas» → «pedagogica»). El último paso pedagógico del Mapa continúa en el Globo.

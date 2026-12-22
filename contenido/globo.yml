@@ -69,23 +69,23 @@ escenas:
     obreros: 10.000 proletarios productivos
     plus: 10 millones de horas de plustrabajo
     plus_neto: 10 millones de horas de plustrabajo neto
-    icio: 'Transferencia de valor: 50 millones de horas por partícula, del que cede (rojo) al que recibe
-      (azul)'
-    mineria: 'La mina planetaria: 500 millones de dólares por partícula, con el color de su grupo'
+    icio: 'Transferencia de valor: 10 millones de horas por partícula, del que cede (ámbar) al que recibe
+      (azul claro)'
+    mineria: 'La mina planetaria: 100 millones de dólares por partícula, con el color de su grupo'
     minas: 'Cuadrado ocre: horas trabajadas en la minería'
-    granero: 'Alimentos básicos: 2 billones de kilocalorías por partícula'
+    granero: 'Alimentos básicos: 100 mil millones de kilocalorías por partícula'
     nucleos: 'Anillo verde: parte en las calorías vegetales del mundo'
     ia: 'Ganancia de las corporaciones de la IA: 10 millones de horas por partícula'
-    armas: 'Armas: 10 millones de TIV por partícula; rojo EE.UU., violeta Rusia, ocre China, azul los
+    armas: 'Armas: 1 millón de TIV por partícula; coral EE.UU., violeta Rusia, amarillo China, azul los
       demás'
-    bases: Bases en el extranjero; rojo EE.UU., violeta Rusia, ocre China, azul los demás
-    redes: Redes de la nueva reacción; azul las europeas, ocre el Foro de Madrid, rojo la CPAC, violeta
+    bases: Bases en el extranjero; coral EE.UU., violeta Rusia, amarillo China, azul los demás
+    redes: Redes de la nueva reacción; azul las europeas, amarillo el Foro de Madrid, coral la CPAC, violeta
       el Escudo de las Américas
     muros: 'Muros y vallas: del país que los construye a su vecino'
     cocaina: Rutas de la cocaína; el caudal sólo distingue volumen alto y bajo
     oro: Rutas del oro ilegal o no declarado
     criminal: 'Anillo rojo: país productor de una línea de la rama criminal'
-    guerra: 'Espiga: muertes por violencia organizada en una celda de 0,5°'
+    guerra: 'Fuego y columna de luz: muertes por violencia organizada en una celda de 0,5°'
     industria: 'Cuadrado gris: empresas de armas del Top 100 de SIPRI'
     antag: 'Ondas: epicentros de revueltas y huelgas generales desde 2018; las rojas y ocres, de contenido
       de clase'
@@ -132,9 +132,10 @@ escenas:
     cifra: de horas pasan de un país a otro por el comercio ({anio})
     glosa: 'En el intercambio a igual valor, unos países entregan más horas de las que reciben. El mayor
       traspaso: de {a} a {b}, {n} mil millones de horas.'
-    clave_1: 'Una partícula: 50 millones de horas, del que cede…'
+    clave_1: 'Una partícula: 10 millones de horas, del que cede…'
     clave_2: …al que recibe
-    nota: 'Se dibujan los mayores pares de cada año. Color del país: saldo (rojo cede, azul recibe)'
+    nota: 'Se dibujan los mayores pares de cada año. Color del país: saldo (cobre cede, azul recibe).
+      Los puntos fijos son los obreros productivos, 10.000 cada uno'
   mina:
     nombre: Mina planetaria
     altura: 'Altura: la misma renta de los recursos'
@@ -148,7 +149,7 @@ escenas:
     clave_3: minerales metálicos
     clave_4: otra minería
     clave_5: metales básicos
-    nota: 'Una partícula: 500 millones de dólares. Color del país: renta de los recursos (% del PIB)'
+    nota: 'Una partícula: 100 millones de dólares, repartidas por el territorio de cada país. Color del país: renta de los recursos (% del PIB)'
   guerra:
     nombre: Guerra
     titulo: El estado de guerra permanente
@@ -156,7 +157,7 @@ escenas:
     cifra: muertes por violencia organizada en {anio}
     glosa: 'La guerra no interrumpe la reproducción del capital: es una de las formas en que se realiza.
       Reproduzca los años para ver cómo se desplaza sin detenerse.'
-    clave_1: Una espiga por celda de 0,5°; altura según la raíz cuadrada de las muertes (UCDP GED)
+    clave_1: Un fuego por celda de 0,5°; su columna crece con la raíz cuadrada de las muertes (UCDP GED)
   armas:
     nombre: Armas
     titulo: Las armas cruzan fronteras
@@ -168,7 +169,7 @@ escenas:
     clave_2: desde Rusia
     clave_3: desde China
     clave_4: desde otros países
-    nota: 'Una partícula: 10 millones de TIV, la unidad con que SIPRI mide el volumen de armas mayores
+    nota: 'Una partícula: 1 millón de TIV, la unidad con que SIPRI mide el volumen de armas mayores
       entregadas (no su precio)'
   antagonismo:
     nombre: Lucha de clases
@@ -191,7 +192,7 @@ escenas:
     glosa: 'Se producen {kcal} kilocalorías vegetales por persona y día; hacen falta unas {ader}. El grano
       viaja como mercancía: hacia quien puede pagarlo, no hacia quien tiene hambre.'
     clave_1: 'Un punto: 10.000 personas subalimentadas'
-    clave_2: 'Una partícula: 2 billones de kilocalorías que cambian de país'
+    clave_2: 'Una partícula: 100 mil millones de kilocalorías que cambian de país'
     nota: 'Mayores flujos del año, desde 2010. Color: población subalimentada'
   pobreza:
     nombre: Pobreza
@@ -212,7 +213,8 @@ escenas:
     cifra: de dólares de ganancia operativa de ocho empresas
     glosa: Las ganancias de las corporaciones de la IA son plusvalor apropiado, no producido en sus oficinas.
       Llegan de los países donde venden a las sedes de unas pocas empresas de EE.UU.
-    clave_1: 'Una partícula: 10 millones de horas de plustrabajo apropiadas'
+    clave_1: 'Una partícula: 10 millones de horas de plustrabajo apropiadas, del país donde se vende…'
+    clave_2: …a la sede de la empresa
     nota: Ganancia repartida según el país de las ventas y convertida en horas. No se dibuja lo que viene
       del propio EE.UU.
     fijo: Último ejercicio anual de cada empresa
@@ -241,7 +243,7 @@ escenas:
     clave_2: de Rusia
     clave_3: de China
     clave_4: de otros Estados
-    nota: 'Un hilo por país con base. Rombos: territorios en disputa. Color: ingreso primario neto, %
+    nota: 'Un cauce de luz por país con base. Rombos: territorios en disputa. Color: ingreso primario neto, %
       del PIB'
     fijo: 'Bases: lista vigente. Renta: último dato'
   reaccion:
@@ -317,10 +319,10 @@ escenas:
       titulo: ¿Qué se intercambia cuando dos países comercian?
       cifra: de horas de trabajo pasan de unos países a otros por el comercio ({anio})
       texto: 'Imagina que cambias algo que te costó diez horas por algo que costó dos. El precio es el mismo,
-        pero entregaste ocho horas de más. Entre países pasa todos los días. Cada partícula son 50 millones
-        de horas: salen en rojo del país que entrega más y llegan en azul al que recibe más. El mayor traspaso
+        pero entregaste ocho horas de más. Entre países pasa todos los días. Cada partícula son 10 millones
+        de horas: salen en color ámbar del país que entrega más y llegan en azul claro al que recibe más. El mayor traspaso
         va de {a} a {b}.'
-      pista: Elige un país y mira si de él salen hilos rojos o le llegan azules.
+      pista: Elige un país y mira si de él salen corrientes ámbar o le llegan azules.
       pensar: Si los dos países aceptan el precio, ¿cómo puede uno entregar más trabajo que el otro?
       lejos: No hace falta que nadie engañe a nadie. El precio no dice cuántas horas costó cada cosa en
         cada lugar. Donde la producción tiene más máquinas y mejores técnicas, una hora de trabajo da mercancías
@@ -331,7 +333,7 @@ escenas:
       titulo: ¿De dónde sale tu teléfono?
       cifra: de dólares en petróleo, carbón y metales cruzan fronteras ({anio})
       texto: Un teléfono lleva decenas de metales. Para hacerlo, y para mover casi todo lo demás, se perfora
-        el planeta entero. Cada partícula son 500 millones de dólares en petróleo, gas, carbón o metales
+        el planeta entero. Cada partícula son 100 millones de dólares en petróleo, gas, carbón o metales
         que viajan de un país a otro. Martín Arboleda llama a ese sistema la **mina planetaria**.
       pista: Lee los rótulos y busca qué mineral sale de cada país.
       pensar: ¿Quién se queda con el dinero de una mina? ¿Y quién se queda con el agujero?
@@ -342,8 +344,8 @@ escenas:
       nombre: La guerra
       titulo: ¿Dónde hay guerra?
       cifra: personas murieron por guerras y otros ataques armados en {anio}
-      texto: 'Cada espiga roja es un lugar donde murieron personas en una guerra o en otro ataque armado.
-        Cuanto más alta es, más muertes hubo. No son accidentes sueltos: la guerra cambia de lugar de un
+      texto: 'Cada fuego es un lugar donde murieron personas en una guerra o en otro ataque armado.
+        Cuanto más alta es su columna de luz, más muertes hubo. No son accidentes sueltos: la guerra cambia de lugar de un
         año a otro, pero no se detiene.'
       pista: Pulsa «Reproducir» y mira cómo se mueve desde el año 2000.
       pensar: ¿Qué tienen en común los lugares donde la guerra dura muchos años?
@@ -354,8 +356,8 @@ escenas:
       nombre: Las armas
       titulo: ¿Quién arma a quién?
       cifra: de las armas pesadas que pasan de un país a otro salen de EE.UU. ({anio})
-      texto: Aviones, tanques, barcos y misiles también cruzan fronteras. En rojo, los que salen de Estados
-        Unidos; en violeta, de Rusia; en ocre, de China. El mayor envío del año va de {a} a {b}. Las cien
+      texto: Aviones, tanques, barcos y misiles también cruzan fronteras. En color coral, los que salen de Estados
+        Unidos; en violeta, de Rusia; en amarillo, de China. El mayor envío del año va de {a} a {b}. Las cien
         mayores empresas de armas vendieron {n} mil millones de dólares en {y}.
       pista: Avanza año por año y mira hacia dónde van.
       pensar: ¿Qué otra cosa se podría hacer con ese dinero y con ese trabajo?
@@ -862,8 +864,10 @@ como:
     **Representación.** Cada punto y cada partícula es una cantidad fija: un punto
     vale 10.000 proletarios productivos, 10 millones de horas de plustrabajo,
     10.000 personas subalimentadas, 20.000 personas en pobreza extrema o una
-    mujer asesinada; una partícula, 50 millones de horas (10 millones en la IA), 500 millones de dólares, 10 millones de TIV, 2 billones de kilocalorías
-    o 50.000 participantes, según la escena. En varias escenas los países se elevan o
+    mujer asesinada; una partícula, 10 millones de horas, 100 millones de dólares, 1 millón de TIV, 100 mil millones de kilocalorías
+    o 50.000 participantes, según la escena. Las rutas, las bases y las redes no tienen cantidad: su
+    número de partículas es fijo. Las partículas salen y llegan repartidas según la población de cada país (en la
+    mina, por su territorio), no por el lugar exacto, y su camino es el círculo máximo, no la ruta real. En varias escenas los países se elevan o
     se hunden según la magnitud que indica la leyenda. Los
     puntos se reparten según la población de las localidades, no por el lugar del
     hecho. En la escena del plustrabajo, la esfera se deforma hasta que cada país
@@ -994,7 +998,8 @@ fuentes:
     Linke, 2023); China Dissent Monitor (Freedom House); rama criminal: véase
     «Narco-capital y rama criminal»; población: Penn World Table 11.0; ciudades y
     localidades: GeoNames (CC BY 4.0); polígonos: Natural Earth (dominio público)
-    vía world-atlas; relieve: imagen de three-globe (MIT); globo: three.js (MIT); fotografías: Wikimedia Commons, con su
+    vía world-atlas; superficie: Blue Marble Next Generation (NASA, dominio público);
+    relieve: Shaded Relief, Tom Patterson (dominio público); estrellas: Yale Bright Star Catalogue; globo: three.js (MIT); fotografías: Wikimedia Commons, con su
     autoría y licencia en cada tarjeta.
 flujos:
   icio_titulo: Transferencias de valor entre países, {anio}
@@ -1035,7 +1040,7 @@ rutas:
 guerra:
   titulo: Guerra y armas
   parrafo: >-
-    Las espigas sitúan, celda por celda, las muertes por violencia organizada;
+    Las columnas de luz sitúan, celda por celda, las muertes por violencia organizada;
     los cuadrados grises, los países sede de la industria de armas; los arcos de
     «Transferencias de armas», quién arma a quién. La industria de armas produce
     plusvalor como cualquier otra y, por medio de los presupuestos militares, se
@@ -1127,7 +1132,7 @@ recorrido:
     - clave: guerra
       titulo: Guerra y armas
       texto: >-
-        Las espigas marcan dónde murieron personas por violencia organizada en
+        Las columnas de luz marcan dónde murieron personas por violencia organizada en
         2025: Ucrania, Sudán, Gaza, el este de la RDC, el Sahel. Los arcos
         muestran quién arma a quién (2021–2025): EE.UU. a Arabia Saudita,
         Ucrania y Japón; Rusia a India; China a Pakistán. El gasto militar
@@ -1151,7 +1156,7 @@ recorrido:
         subalimentación; los puntos, cuántas personas la padecen, cien mil cada uno:
         India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos pulsantes son la
         catástrofe (fase 5 de la CIF): hambruna confirmada en Gaza y Sudán en 2025,
-        también en Sudán del Sur, Yemen, Haití y Malí. Las espigas de la guerra caen
+        también en Sudán del Sur, Yemen, Haití y Malí. Los fuegos de la guerra caen
         sobre los mismos lugares. Tampoco los países ricos escapan: en EE.UU., unos 37
         millones de personas viven en inseguridad alimentaria.
     - clave: indigencia

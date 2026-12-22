@@ -1679,6 +1679,9 @@ content:
               - name: clave_1
                 label: "Leyenda 1"
                 type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
               - name: nota
                 label: "Nota de la leyenda"
                 type: text

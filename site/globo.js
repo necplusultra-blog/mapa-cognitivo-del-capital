@@ -1,6 +1,6 @@
 // Pestaña Globo del Mapa cognitivo del capital: la Tierra en three.js, con quince escenas, mapa a medida y recorrido.
 // Tres principios:
-//  1. cada marca es una cantidad (un punto = 10.000 obreros; un cometa = 50 millones de horas);
+//  1. cada marca es una cantidad (un punto = 10.000 obreros; un grano de los flujos = 10 millones de horas);
 //  2. todo se coloca por latitud y longitud y pasa por la misma función sitio(), de modo que luces, flujos y
 //     marcas siguen a la esfera cuando ésta se deforma;
 //  3. todos los textos están en contenido/globo.yml y contenido/en/globo.yml (globo-textos.js), editables en Pages CMS.
@@ -22,7 +22,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 // ---------- carga, con avance real
 const KB = 2320;   // KiB de datos que se descargan antes de empezar, sin comprimir (las cuatro imágenes van aparte)
-let bajado = 0; const totalKB = KB + 780;
+let bajado = 0; const totalKB = KB + 975;
 const avance = kb => { bajado += kb; $('carga').style.setProperty('--p', Math.min(100, bajado / totalKB * 100) + '%'); };
 async function bajar(u) {
   const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status);
@@ -36,9 +36,9 @@ const imagen = u => new Promise((s, n) => { const i = new Image(); i.onload = ()
 
 $('carga').firstChild.data = TX.escenas.interfaz.carga;
 async function iniciar() {
-  const [D, IDS, bLug, bEst, cPlus, cBill, iPaises, iBorde, iTierra, iRelieve] = await Promise.all([
+  const [D, IDS, bLug, bEst, cPlus, cBill, iPaises, iBorde, iTierra, iRelieve, iSat] = await Promise.all([
     json(DAT + 'escenas.json'), json(FIG + 'ids.json'), bajar(DAT + 'localidades.bin'), bajar(FIG + 'estrellas.bin'), bajar(FIG + 'c_plustrabajo.bin'), bajar(FIG + 'c_billonarios.bin'),
-    imagen(FIG + 'paises.png'), imagen(FIG + 'borde.webp'), imagen(FIG + 'tierra.webp'), imagen(FIG + 'relieve.webp')]);
+    imagen(FIG + 'paises.png'), imagen(FIG + 'borde.webp'), imagen(FIG + 'tierra.webp'), imagen(FIG + 'relieve.webp'), imagen(FIG + 'satelite.webp')]);
   const P = D.paises, nom = k => (P[k] || {})[LANG === 'es' ? 'n' : 'ne'] || k;
   // capa de contenido: paneles, 44 colores, marcas y fichas (globo-contenido.js)
   const motor = { actualizar: () => alCambiarDatos(), leyenda: () => pintarLeyenda(), seleccionar: (k, v) => elegir(k, v) };
@@ -58,7 +58,7 @@ async function iniciar() {
   // ---------- texturas
   const tex = (img, o = {}) => { const t = new THREE.Texture(img); Object.assign(t, { wrapS: THREE.RepeatWrapping, format: THREE.RedFormat, anisotropy: 1, colorSpace: THREE.NoColorSpace, needsUpdate: true }, o); return t; };
   const tPais = tex(iPaises, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false });
-  const tBor = tex(iBorde), tTie = tex(iTierra), tRel = tex(iRelieve);
+  const tBor = tex(iBorde), tTie = tex(iTierra), tRel = tex(iRelieve), tSat = tex(iSat, { format: THREE.RGBAFormat, anisotropy: 1 });
   const CW = 360, CH = 180;
   const carto = b => {   // posiciones deformadas, en media precisión (filtrado lineal garantizado en WebGL2)
     const e = new Int16Array(b), h = new Uint16Array(CW * CH * 4), f = new Float32Array(CW * CH * 3);
@@ -74,8 +74,8 @@ async function iniciar() {
 
   const U = {
     uC1: { value: CARTO[1] }, uC2: { value: CARTO[2] }, uK: { value: new THREE.Vector2() }, uT: { value: 0 }, uPx: { value: 1 },
-    uPais: { value: tPais }, uBor: { value: tBor }, uTie: { value: tTie }, uRel: { value: tRel }, uHA: { value: HA }, uHB: { value: HB }, uOla: { value: 9 }, uA: { value: LA }, uB: { value: LB }, uF: { value: 1 },
-    uSel: { value: 0 }, uSob: { value: 0 }, uN: { value: LN }, uTinte: { value: 1 }, uL: { value: 2018 }
+    uPais: { value: tPais }, uBor: { value: tBor }, uTie: { value: tTie }, uRel: { value: tRel }, uSat: { value: tSat }, uHA: { value: HA }, uHB: { value: HB }, uOla: { value: 9 }, uA: { value: LA }, uB: { value: LB }, uF: { value: 1 },
+    uSel: { value: 0 }, uSob: { value: 0 }, uTen: { value: 1 }, uN: { value: LN }, uTinte: { value: 1 }, uL: { value: 2018 }
   };
   const mat = (o, vs, fs, u = {}) => new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, u), vertexShader: SITIO + vs, fragmentShader: fs, ...o });
 
@@ -124,8 +124,8 @@ async function iniciar() {
         a*=(.55+.9*az(6.)*az(7.))*(1.-${late.toFixed(2)}*(.5+.5*sin(uT*1.6+az(8.)*6.283)));
         if(uSel>.5&&abs(q.x-uSel)>.5) a*=.22;
         gl_Position=projectionMatrix*m; gl_PointSize=uPx*clamp(${tam.toFixed(1)}/-m.z,1.7,9.)*(1.+.6*f); }`, `
-      uniform vec3 cC; varying float a;
-      void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(cC*a*exp(-d*d*4.2)*smoothstep(1.,.8,d),.5); }`, { op, uQ: { value: LUT }, cC: { value: new THREE.Color(color).multiplyScalar(brillo) } })), op); }
+      uniform vec3 cC; uniform float uTen; varying float a;
+      void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(cC*a*uTen*exp(-d*d*4.2)*smoothstep(1.,.8,d),.5); }`, { op, uQ: { value: LUT }, cC: { value: new THREE.Color(color).multiplyScalar(brillo) } })), op); }
   // las nubes se forman la primera vez que se piden
   const maxDe = v => Math.max(0, ...(v || []).filter(x => x != null)), porPais = f => Object.fromEntries(Object.keys(P).map(k => [k, f(k)]));
   const NUBES = {
@@ -133,41 +133,41 @@ async function iniciar() {
     plus: () => puntos('plus', nube(porPais(k => maxDe(P[k].pl) * 100), 3, .020), LP, '#7fe6d8', .8, 4.2, .15),
     hambre: () => puntos('hambre', nube(porPais(k => maxDe((D.hambre[k] || [])[0]) * 100), 3, .030), LH, '#ff4a2e', 2.0, 5.0, .45),
     pobreza: () => puntos('pobreza', nube(porPais(k => maxDe((D.pob[k] || [])[0]) * 50), 3, .028), LV, '#8fd0ff', 1.3, 4.6, .25),
-    mujeres: () => puntos('mujeres', nube(porPais(k => (D.muj[k] || [])[2] || 0), 3, .035), LM, '#ff5cb8', 1.9, 5.0, .5)
+    mujeres: () => puntos('mujeres', nube(porPais(k => (D.muj[k] || [])[2] || 0), 3, .035), LM, '#ff7cc0', 1.7, 5.0, .5)
   };
   const pedirNubes = v => v.forEach(k => { if (NUBES[k]) { const f = NUBES[k]; delete NUBES[k]; f(); } });
 
-  // 2. flujos: un hilo tenue por par y cometas en número proporcional a la cantidad
+  // 2. flujos: polvo de luz. Cada grano es una cantidad fija: sale de una localidad del país de origen, confluye con los demás
+  //    en un cauce que sigue el círculo máximo y se abre, como un delta, sobre las localidades del país de destino.
   U.uPant = { value: new THREE.Vector2(1, 1) };
-  const CINTA = (() => { const n = 10, p = [], i = []; for (let k = 0; k <= n; k++) p.push(-1, k / n, 0, 1, k / n, 0); for (let k = 0; k < n; k++) i.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 2, k * 2 + 1, k * 2 + 3); return { p: new THREE.Float32BufferAttribute(p, 3), i: new THREE.Uint16BufferAttribute(i, 1) }; })();
-  function flujos(k, lista, cant, colDe, colA, luz = 1) {
-    const S = 48, n = lista.length, tot = lista.reduce((s, f) => s + Math.round(f.v / cant), 0) || 1;
-    const la = new Float32Array(n * S * 2 * 3), lb = new Float32Array(n * S * 2 * 2), lt = new Float32Array(n * S * 2 * 4); let i = 0;
-    const pa = new Float32Array(tot * 3), pb = new Float32Array(tot * 2), pt = new Float32Array(tot * 4), ln = new Float32Array(n * S * 2 * 2), pn = new Float32Array(tot * 2); let j = 0;
-    const mx = Math.max(...lista.map(f => f.v));
-    for (const f of lista) {
-      const g = f.g || 0, w = Math.sqrt(f.v / mx);
-      for (let s = 0; s < S; s++) for (const e of [0, 1]) { la.set([f.a[1], f.a[0], 0], i * 3); lb.set([f.b[1], f.b[0]], i * 2); lt.set([(s + e) / S, w, g, 0], i * 4); ln.set(f.n || [0, 0], i * 2); i++; }
-      const m = Math.round(f.v / cant); for (let s = 0; s < m; s++) { pa.set([f.a[1], f.a[0], 0], j * 3); pb.set([f.b[1], f.b[0]], j * 2); pt.set([(s + Math.random() * .8) / m, w, g, Math.random()], j * 4); pn.set(f.n || [0, 0], j * 2); j++; }
-    }
-    const geo = (a, b, t, n) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('b', new THREE.BufferAttribute(b, 2)); g.setAttribute('t', new THREE.BufferAttribute(t, 4)); g.setAttribute('par', new THREE.BufferAttribute(n, 2)); return g; };
-    const o1 = { value: 0 }, u = { uLuz: { value: luz }, cD: { value: colDe.map(c => new THREE.Color(c)) }, cA: { value: colA.map(c => new THREE.Color(c)) } };
-    const col = `uniform vec3 cD[${colDe.length}],cA[${colDe.length}]; `;
-    const viejo = capas[k]; if (viejo) { viejo.o.forEach(([x]) => { E.remove(x); if (!x.isMesh) x.geometry.dispose(); x.material.dispose(); }); viejo.o = []; }
-    capa(k, new THREE.LineSegments(geo(la, lb, lt, ln), mat(suma, col + `attribute vec2 b,par; attribute vec4 t; uniform float uSel; varying vec3 c; varying float w;
-      void main(){ int i=int(t.z+.5); c=mix(cD[i],cA[i],smoothstep(.15,.85,t.x)); w=t.y; if(uSel>.5&&abs(par.x-uSel)>.5&&abs(par.y-uSel)>.5){ c*=.10; } gl_Position=projectionMatrix*modelViewMatrix*vec4(arco(sitio(position.xy),sitio(b),t.x,alto(position.xy),alto(b)),1.); }`,
-      'uniform float op,uLuz; varying vec3 c; varying float w; void main(){ gl_FragColor=vec4(c*(.035+.17*w)*op*uLuz,.4); }', { ...u, op: o1 })), o1);
-    // cometas: cada uno es una cantidad fija; una cinta fina que se apaga hacia la cola
-    const gc = new THREE.InstancedBufferGeometry(); gc.setIndex(CINTA.i); gc.setAttribute('position', CINTA.p); gc.instanceCount = tot;
-    [['a', pa, 3], ['b', pb, 2], ['t', pt, 4], ['par', pn, 2]].forEach(([n, x, m]) => gc.setAttribute(n, new THREE.InstancedBufferAttribute(x, m)));
-    capa(k, new THREE.Mesh(gc, mat({ ...suma, side: THREE.DoubleSide }, col + `attribute vec3 a; attribute vec2 b,par; attribute vec4 t; uniform float uT,uPx,uSel; uniform vec2 uPant; varying vec3 c; varying float v,y;
-      void main(){ int i=int(t.z+.5); vec3 A=sitio(a.xy),B=sitio(b); float ha=alto(a.xy),hb=alto(b),w=acos(clamp(dot(A,B),-1.,1.)),L=min(.34,.055/max(w,.12)); float x=fract(t.x+uT*.055/max(w,.35))*(1.+L),z=x-position.y*L;
-        float s=t.w-.5,q=fract(t.w*7.3)-.5; vec3 r=normalize(cross(B-A,A+B)+1e-5); float x0=clamp(z,0.,1.),x1=clamp(z+.012,0.,1.); if(x1<=x0) x0=x1-.012;
-        vec3 p=arco(A,B,x0,ha,hb)+(r*s+A*q)*.030*t.y*sin(3.1416*x0),p2=arco(A,B,x1,ha,hb)+(r*s+A*q)*.030*t.y*sin(3.1416*x1);
-        c=mix(cD[i],cA[i],smoothstep(.15,.85,x0)); y=position.y; v=smoothstep(0.,.03,z)*smoothstep(1.02,.97,z); if(uSel>.5&&abs(par.x-uSel)>.5&&abs(par.y-uSel)>.5) v*=.05;
+  const cinta = n => { const p = [], i = []; for (let k = 0; k <= n; k++) p.push(-1, k / n, 0, 1, k / n, 0); for (let k = 0; k < n; k++) i.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 2, k * 2 + 1, k * 2 + 3); return { p: new THREE.Float32BufferAttribute(p, 3), i: new THREE.Uint16BufferAttribute(i, 1) }; }, HEBRA = cinta(4), COLUMNA = cinta(1);
+  const azar = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // siempre la misma secuencia: los granos no saltan de un año a otro
+  const acum = {}; const lugar = (id, z) => { if (!acum[id]) { const q = LUG[id] || []; let t = 0; acum[id] = q.map(x => t += x[3] + .01); } const c = acum[id]; if (!c.length) return null; const v = z * c[c.length - 1]; let a = 0, b = c.length - 1; while (a < b) { const m = a + b >> 1; if (c[m] < v) a = m + 1; else b = m; } return LUG[id][a]; };
+  let suelo = null; const terreno = (id, z) => { if (!suelo) { suelo = {}; const r = azar(7); for (let i = 0; i < 260000; i++) { const la = Math.asin(r() * 2 - 1) * 57.29578, lo = r() * 360 - 180, k = idEn(la, lo); if (k) (suelo[k] = suelo[k] || []).push([la, lo]); } } const q = suelo[id]; return q ? q[Math.floor(z * q.length)] : null; };
+  const uni = (la, lo, o, i) => { const r = Math.PI / 180, c = Math.cos(la * r); o[i] = c * Math.sin(lo * r); o[i + 1] = Math.sin(la * r); o[i + 2] = c * Math.cos(lo * r); };
+  // lista: [{ a, b, v, g, n }]; cant: lo que vale un grano; o.luz: brillo; o.fijo: granos por vínculo cuando la fuente no da cantidades; o.suelo: repartir por el territorio y no por la población
+  function flujos(k, lista, cant, colDe, colA, o = {}) {
+    const cu = f => o.fijo ? Math.round(o.fijo * (f.c || 1)) : Math.round(f.v / cant), tot = lista.reduce((s, f) => s + cu(f), 0) || 1, mx = Math.max(...lista.map(f => f.v));
+    const A = new Float32Array(tot * 3), B = new Float32Array(tot * 3), Ce = new Float32Array(tot * 3), De = new Float32Array(tot * 3), t = new Float32Array(tot * 4), q = new Float32Array(tot * 4), pr = new Float32Array(tot * 2); let j = 0; const ce = [0, 0, 0], de = [0, 0, 0];
+    for (const f of lista) { const n = f.n || [0, 0], r = azar(Math.round(f.a[1] * 91 + f.a[0] * 337 + f.b[1] * 1201 + f.b[0] * 5003)), w = Math.sqrt(f.v / mx), m = cu(f); uni(f.a[0], f.a[1], ce, 0); uni(f.b[0], f.b[1], de, 0); const fase = r();
+      const pone = (id, c, V) => { const z = r(), e = id ? o.suelo ? terreno(id, z) : lugar(id, z) : null, s = e ? .22 : o.boca ?? .5, x = r() + r() + r() - 1.5, y = r() + r() + r() - 1.5, la = (e ? e[0] : c[0]) + x * s; uni(la, (e ? e[1] : c[1]) + y * s / Math.max(.2, Math.cos(la * Math.PI / 180)), V, j * 3); };
+      for (let i = 0; i < m; i++, j++) { pone(n[0], f.a, A); pone(n[1], f.b, B); Ce.set(ce, j * 3); De.set(de, j * 3); t.set([r(), w, f.g || 0, r()], j * 4); q.set([r() + r() + r() - 1.5, r() + r() + r() - 1.5, r(), fase], j * 4); pr.set(n, j * 2); } }
+    const g = new THREE.InstancedBufferGeometry(); g.setIndex(HEBRA.i); g.setAttribute('position', HEBRA.p); g.instanceCount = tot;
+    [['A', A, 3], ['B', B, 3], ['Ce', Ce, 3], ['De', De, 3], ['t', t, 4], ['q', q, 4], ['par', pr, 2]].forEach(([n, x, m]) => g.setAttribute(n, new THREE.InstancedBufferAttribute(x, m)));
+    const o1 = { value: 0 }, viejo = capas[k]; if (viejo) { viejo.o.forEach(([x]) => { E.remove(x); x.geometry.dispose(); x.material.dispose(); }); viejo.o = []; }
+    capa(k, new THREE.Mesh(g, mat({ ...suma, side: THREE.DoubleSide }, `uniform vec3 cD[${colDe.length}],cA[${colDe.length}]; attribute vec3 A,B,Ce,De; attribute vec4 t,q; attribute vec2 par; uniform float uT,uPx,uSel,op; uniform vec2 uPant; varying vec3 c; varying vec2 v;
+      float wg; vec3 via(float x,float ha,float hb){ float s=sin(3.14159*x),e=smoothstep(0.,.24,x)*smoothstep(1.,.76,x);
+        vec3 p=mix(gran(A,B,x),gran(Ce,De,x),e*.93),l=normalize(cross(Ce,De)+1e-5); float an=(.0045+.017*t.y)*(.6+.4*s);
+        float me=wg*s*(.030*sin(x*5.2+q.w*6.283)+.012*sin(x*11.+q.w*17.));                                        // el cauce serpentea
+        float tu=.0035*sin(x*19.+q.z*6.283+uT*.23)+.0022*sin(x*41.-uT*.31+q.x*9.);                               // y cada grano vibra dentro de él
+        p=normalize(p+l*(me*e+q.x*an*e+tu*s)); return p*(1.0035+mix(ha,hb,smoothstep(.08,.92,x))+(.005+.040*wg)*s*(.82+.36*q.y)+q.y*an*.35*s); }
+      void main(){ if(op<.003){ gl_Position=vec4(2.); return; } int i=int(t.z+.5); wg=acos(clamp(dot(Ce,De),-1.,1.)); float ha=altoPais(par.x),hb=altoPais(par.y),L=min(.42,.046/max(wg,.06));
+        float x=fract(t.x+uT*.032*(.75+.5*t.w)/max(wg,.12)),y=position.y,x0=clamp(x-(1.-y)*L,0.,1.),x1=min(1.,x0+.006); if(x1<=x0) x0=x1-.006;
+        vec3 p=via(x0,ha,hb),p2=via(x1,ha,hb); c=mix(cD[i],cA[i],smoothstep(.10,.90,x0)); float f=smoothstep(0.,.05,x)*smoothstep(1.,.95,x)*smoothstep(0.,.25,op*1.3-t.w*.3)*(.35+1.3*q.z*q.z*q.z)*mix(.30,1.,smoothstep(0.,.20,x)*smoothstep(1.,.80,x));
+        if(uSel>.5&&abs(par.x-uSel)>.5&&abs(par.y-uSel)>.5) f*=.05; c*=f; v=vec2(position.x,y);
         vec4 m=projectionMatrix*modelViewMatrix*vec4(p,1.),m2=projectionMatrix*modelViewMatrix*vec4(p2,1.); vec2 dir=(m2.xy/m2.w-m.xy/m.w)*uPant; dir=length(dir)>1e-5?normalize(dir):vec2(1.,0.);
-        m.xy+=vec2(-dir.y,dir.x)/uPant*2.*position.x*uPx*(1.15-.75*y)*m.w; gl_Position=m; }`,
-      'uniform float op,uLuz; varying vec3 c; varying float v,y; void main(){ float f=1.-y; gl_FragColor=vec4((c*(.25+2.6*f*f*f)+vec3(1.4)*pow(f,22.))*f*v*op*uLuz,.6); }', { ...u, op: o1 })), o1);
+        m.xy+=vec2(-dir.y,dir.x)/uPant*2.*position.x*uPx*.72*m.w; gl_Position=m; }`,
+      'uniform float op,uLuz; varying vec3 c; varying vec2 v; void main(){ float y=clamp(v.y,0.,1.),s=max(0.,sin(3.14159*y)); gl_FragColor=vec4(c*exp(-v.x*v.x*2.6)*s*sqrt(y)*op*uLuz,.5); }', { op: o1, uLuz: { value: o.luz || 1 }, cD: { value: colDe.map(c => new THREE.Color(c)) }, cA: { value: colA.map(c => new THREE.Color(c)) } })), o1);
     if (viejo) { capas[k].v = viejo.v; pintarCapa(k); }
     return tot;
   }
@@ -175,32 +175,37 @@ async function iniciar() {
   const anioDe = (o, y) => { const k = Object.keys(o).map(Number).sort((a, b) => a - b); let r = k[0]; for (const a of k) if (a <= y) r = a; return r; };   // el último año disponible hasta y
   function flujosAnio(y) {
     const yi = anioDe(D.icio, y), ym = anioDe(D.mina, y);
-    if (flujosAnio.i !== yi) { flujosAnio.i = yi; flujos('icio', D.icio[yi].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2] })), .05, ['#ff4a24'], ['#6fb0ff'], .72); }
-    if (flujosAnio.m !== ym) { flujosAnio.m = ym; const G = ['petroleo_gas', 'carbon', 'minerales_metalicos', 'otra_mineria', 'metales_basicos'], c = ['#e9b949', '#b3a7c9', '#e8793f', '#7fc4ad', '#a9c3d6'];
-      flujos('mina', D.mina[ym].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[3], g: G.indexOf(f[2]) })), .5, c, c); }
+    if (flujosAnio.i !== yi) { flujosAnio.i = yi; flujos('icio', D.icio[yi].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2] })), .01, ['#ff9b52'], ['#b0caff'], { luz: .90 }); }
+    if (flujosAnio.m !== ym) { flujosAnio.m = ym; const G = ['petroleo_gas', 'carbon', 'minerales_metalicos', 'otra_mineria', 'metales_basicos'], c = ['#ffc46b', '#c9c0d8', '#ff9a62', '#9fd6c0', '#bcd4ea'];
+      flujos('mina', D.mina[ym].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[3], g: G.indexOf(f[2]) })), .1, c, c, { luz: 1, suelo: true }); }
   }
 
-  // 3. espigas de la guerra: altura = muertes en la celda (raíz cuadrada)
+  // 3. la guerra: en cada celda, un fuego visto desde órbita y una columna de luz; altura = muertes (raíz cuadrada)
   function espigas(y) {
-    const c = D.celdas[anioDe(D.celdas, y)] || [], n = c.length, a = new Float32Array(n * 18), b = new Float32Array(n * 18); let i = 0;
-    for (const [la, lo, m] of c) { const h = .008 + Math.sqrt(m) * .0021, w = .0022 + Math.sqrt(m) * .00003;
-      for (const [x, z] of [[-1, 0], [1, 0], [0, 1]]) { a.set([lo, la, 0], i * 3); b.set([x * w, z * h, z], i * 3); i++; } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a.slice(0, i * 3), 3)); g.setAttribute('e', new THREE.BufferAttribute(b.slice(0, i * 3), 3));
-    const v = capas.guerra, op = { value: v ? v.v : 0 }; if (v) { v.o.forEach(([x]) => { E.remove(x); x.geometry.dispose(); }); v.o = []; }
-    capa('guerra', new THREE.Mesh(g, mat({ ...suma, side: THREE.DoubleSide }, `attribute vec3 e; varying float z; void main(){ vec3 p=sitio(position.xy)*(1.+alto(position.xy)); vec4 m=modelViewMatrix*vec4(p,1.); vec3 u=normalize(normalMatrix*p); vec3 r=normalize(cross(u,m.xyz)+1e-6); m.xyz+=r*e.x+u*e.y; z=e.z; gl_Position=projectionMatrix*m; }`,
-      'uniform float op; varying float z; void main(){ gl_FragColor=vec4(mix(vec3(3.2,.22,.06),vec3(2.4,1.0,.42),z)*(1.-.45*z)*op,.7); }', { op })), op);
+    const c = D.celdas[anioDe(D.celdas, y)] || [], n = c.length, q = new Float32Array(n * 4), z = new Float32Array(n);
+    c.forEach(([la, lo, m], i) => { const r = azar(Math.round(la * 8 + 9000) * 6007 + Math.round(lo * 8 + 9000)); r(); q.set([lo + (r() - .5) * .44, la + (r() - .5) * .44, .008 + Math.sqrt(m) * .0021, Math.sqrt(m)], i * 4); z[i] = (i * .618) % 1; });
+    const v = capas.guerra, op = { value: v ? v.v : 0 }; if (v) { v.o.forEach(([x]) => { E.remove(x); x.geometry.dispose(); x.material.dispose(); }); v.o = []; }
+    const geo = (p, i) => { const g = new THREE.InstancedBufferGeometry(); g.setIndex(i); g.setAttribute('position', p); g.instanceCount = n; g.setAttribute('q', new THREE.InstancedBufferAttribute(q, 4)); g.setAttribute('z', new THREE.InstancedBufferAttribute(z, 1)); return g; };
+    capa('guerra', new THREE.Mesh(geo(COLUMNA.p, COLUMNA.i), mat({ ...suma, side: THREE.DoubleSide }, `attribute vec4 q; attribute float z; uniform float uPx,op; uniform vec2 uPant; varying vec2 v; varying float k;
+      void main(){ vec3 p=sitio(q.xy); float h=alto(q.xy); vec4 a=projectionMatrix*modelViewMatrix*vec4(p*(1.0005+h),1.),b=projectionMatrix*modelViewMatrix*vec4(p*(1.0005+h+q.z*op),1.),m=mix(a,b,position.y);
+        vec2 d=(b.xy/b.w-a.xy/a.w)*uPant; d=length(d)>1e-4?normalize(d):vec2(0.,1.); v=position.xy; k=min(1.,.30+q.w*.022); m.xy+=vec2(-d.y,d.x)/uPant*2.*position.x*uPx*(1.3+min(2.6,q.w*.030))*(1.-.55*position.y)*m.w; gl_Position=m; }`,
+      'uniform float op; varying vec2 v; varying float k; void main(){ float f=1.-v.y; vec3 c=mix(vec3(.85,.10,.025),vec3(2.6,1.05,.36),f*f); gl_FragColor=vec4(c*exp(-v.x*v.x*3.4)*(.16+.84*f*f)*k*op,.6); }', { op })), op);
+    capa('guerra', new THREE.Mesh(geo(new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], 3), new THREE.Uint16BufferAttribute([0, 1, 2, 2, 1, 3], 1)), mat({ ...suma, side: THREE.DoubleSide }, `attribute vec4 q; attribute float z; varying vec2 u; varying float k,f;
+      void main(){ vec3 P=sitio(q.xy),e=normalize(cross(vec3(0.,1.,0.),P)),n=cross(P,e); u=position.xy; k=q.w; f=z; vec3 p=normalize(P+(e*u.x+n*u.y)*(.0065+min(.034,q.w*.00042)))*(1.0012+alto(q.xy)); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
+      `uniform float op,uT; varying vec2 u; varying float k,f; void main(){ float d=length(u); if(d>1.) discard; float t=.86+.14*sin(uT*(2.1+f*2.3)+f*40.)*sin(uT*1.3+f*17.);
+        gl_FragColor=vec4((vec3(2.4,1.15,.42)*exp(-d*d*26.)+vec3(.62,.13,.03)*exp(-d*d*4.5)*(1.-d))*min(1.5,.45+k*.02)*t*op,.6); }`, { op })), op);
     if (v) pintarCapa('guerra');
   }
   // flujos de un solo momento
   const G_IA = D.ia.filter(f => f[0] !== 'USA' && P[f[0]]).map(f => { const e = D.ia_emp.find(x => x[0] === f[1]); return { a: cen(f[0]), b: [e[1], e[2]], v: f[2], n: [P[f[0]].i, 0] }; });
-  flujos('ia', G_IA, .01, ['#3fd6c0'], ['#a98cff'], .34);
-  { const v = { alto: 34, documentado: 18, bajo: 8 }; const r = (l, g) => l.map(x => ({ a: [x[0], x[1]], b: [x[2], x[3]], v: v[x[4]], g }));
-    flujos('cocaina', r(D.r_cocaina, 0), 1, ['#e6f0ff'], ['#a9c8ff']); flujos('oro', r(D.r_oro, 0), 1, ['#f5b83d'], ['#ffe09a']); }
-  flujos('muros', D.muros.filter(hay).map(w => ({ ...par(w[0], w[1]), v: 5 })), 1, ['#d9dce6'], ['#ffffff']);
-  { const g = { USA: 0, RUS: 1, CHN: 2 }; flujos('bases', D.bases.filter(hay).map(b => ({ ...par(b[0], b[1]), v: 5, g: g[b[0]] ?? 3 })), 1, ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8'], ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8']); }
-  { const g = { patriotas: 0, ecr: 0, esn: 0, foro_madrid: 1, cpac: 2, escudo: 3 }; flujos('redes', D.redes.filter(r => P[r[1]] && P[r[2]] && r[1] !== r[2]).map(r => ({ ...par(r[1], r[2]), v: 5, g: g[r[0]] })), 1, ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff'], ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff']); }
-  function armas(y) { const k = anioDe(D.armas, y); if (armas.y === k) return; armas.y = k; const g = { USA: 0, RUS: 1, CHN: 2 }, c = ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8']; flujos('armas', D.armas[k].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2], g: g[f[0]] ?? 3 })), 10, c, c); }
-  function granero(y) { const k = anioDe(D.granero, y); if (granero.y === k) return; granero.y = k; flujos('granero', D.granero[k].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2] })), 2, ['#f3c64f'], ['#fff0b8']); }
+  flujos('ia', G_IA, .01, ['#ffa868'], ['#adc6ff'], { luz: .80, boca: .12 });
+  { const v = { alto: 34, documentado: 18, bajo: 8 }, q = { alto: 1, documentado: .53, bajo: .24 }; const r = (l, g) => l.map(x => ({ a: [x[0], x[1]], b: [x[2], x[3]], v: v[x[4]], c: q[x[4]], g }));
+    flujos('cocaina', r(D.r_cocaina, 0), 1, ['#dfe8ff'], ['#c0d3ff'], { fijo: 760, luz: .62, boca: 2.2 }); flujos('oro', r(D.r_oro, 0), 1, ['#ffb648'], ['#ffdf9e'], { fijo: 760, luz: .72, boca: 2.2 }); }
+  flujos('muros', D.muros.filter(hay).map(w => ({ ...par(w[0], w[1]), v: 5 })), 1, ['#d9dce6'], ['#ffffff'], { fijo: 160 });
+  { const g = { USA: 0, RUS: 1, CHN: 2 }; flujos('bases', D.bases.filter(hay).map(b => ({ ...par(b[0], b[1]), v: 5, g: g[b[0]] ?? 3 })), 1, ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee'], ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee'], { fijo: 170, luz: .9 }); }
+  { const g = { patriotas: 0, ecr: 0, esn: 0, foro_madrid: 1, cpac: 2, escudo: 3 }; flujos('redes', D.redes.filter(r => P[r[1]] && P[r[2]] && r[1] !== r[2]).map(r => ({ ...par(r[1], r[2]), v: 5, g: g[r[0]] })), 1, ['#a9c6ee', '#ffc46b', '#ff8f5e', '#c9b6ff'], ['#a9c6ee', '#ffc46b', '#ff8f5e', '#c9b6ff'], { fijo: 160, luz: .78 }); }
+  function armas(y) { const k = anioDe(D.armas, y); if (armas.y === k) return; armas.y = k; const g = { USA: 0, RUS: 1, CHN: 2 }, c = ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee']; flujos('armas', D.armas[k].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2], g: g[f[0]] ?? 3 })), 1, c, c, { luz: .80 }); }
+  function granero(y) { const k = anioDe(D.granero, y); if (granero.y === k) return; granero.y = k; flujos('granero', D.granero[k].filter(hay).map(f => ({ ...par(f[0], f[1]), v: f[2] })), .1, ['#ffcf70'], ['#ffeec4'], { luz: .85 }); }
 
   // 4. epicentros: ondas que recorren la superficie mientras el episodio dura y una brasa cuando termina.
   //    El reloj es uL (año con decimales); el nacimiento y la extinción de cada episodio salen de los datos.
@@ -215,12 +220,12 @@ async function iniciar() {
       uniform float op,uT; varying vec2 u; varying vec4 k; varying float viva,edad;
       void main(){ float d=length(u); if(d>1.) discard; float w=fwidth(d); bool cl=k.x>.5;
         vec3 c=!cl?vec3(.62,.66,.68):k.x>1.5?vec3(1.,.66,.18):vec3(1.,.30,.16); float o=0.;
-        float z=.0042/k.w;                                             // brasa: del mismo tamaño para todos
-        o+=smoothstep(z+w,z,d)*(cl?.75:.35)+exp(-d*d/(z*z*9.))*(cl?.35:.05);
-        if(viva>.01){ float A=0.; for(int i=0;i<3;i++){ float f=fract(uT*.20+k.z+float(i)/3.); float g=mix(.035,.012,f); A+=smoothstep(g+w,g*.3,abs(d-f))*pow(1.-f,1.3); if(k.y>.5) A+=smoothstep(g+w,g*.3,abs(d-f*.88))*pow(1.-f,1.3)*.7; }
+        float z=.0036/k.w;                                             // brasa: del mismo tamaño para todos
+        o+=exp(-d*d/(z*z*1.6))*(cl?1.1:.4)+exp(-d*d/(z*z*14.))*(cl?.30:.05);
+        if(viva>.01){ float A=0.; for(int i=0;i<3;i++){ float f=fract(uT*.20+k.z+float(i)/3.); float g=max(w*.8,.006),a=pow(1.-f,1.6)*smoothstep(0.,.12,f); A+=exp(-pow((d-f)/g,2.))*a*.42+exp(-pow((d-f*.97)/.05,2.))*a*.07; if(k.y>.5) A+=exp(-pow((d-f*.90)/g,2.))*a*.30; }
           float lat=.5+.5*sin(uT*3.2+k.z*6.283);
-          o+=viva*(cl?1.:.28)*(A+exp(-d*d/(.010+.006*lat))*(.75+.35*lat)+(1.-d)*(1.-d)*.10); }
-        float r=edad/.22; if(r<1.) o+=(cl?1.3:.4)*(1.-r)*(smoothstep(.10,0.,abs(d-r))+exp(-d*d*40.));   // estallido
+          o+=viva*(cl?1.:.28)*(A+exp(-d*d/(.0035+.0015*lat))*(.9+.3*lat)+exp(-d*d/.030)*(.20+.05*lat)); }
+        float r=edad/.22; if(r<1.) o+=(cl?1.:.4)*(1.-r)*(exp(-pow((d-r)/.018,2.))*.6+exp(-d*d*60.));   // estallido
         c*=c; gl_FragColor=vec4(mix(c,vec3(1.,.88,.66),smoothstep(.9,1.8,o)*.7)*(min(o,1.8)*1.5+o*o*.5)*op,.8); }`, { op })), op);
     // la multitud: 50.000 participantes por partícula en el punto máximo; confluye en el epicentro y se eleva
     const m = []; EPIS.forEach((e, i) => { if (!e[6]) return; const c = Math.max(6, Math.round((e[4] || 0) / 5e4)), R0 = tamE(e) * 1.05 + (c > 900 ? .10 : 0); for (let j = 0; j < c; j++) m.push([e[1], e[0], 0, e[2], Math.max(e[3] || e[2], e[2] + .1), R0, e[6], Math.random() * 6.283, Math.random(), .5 + Math.random() * .5]); });
@@ -249,12 +254,12 @@ async function iniciar() {
     capa(k, new THREE.Mesh(g, mat({ ...normal, side: THREE.DoubleSide }, `attribute vec4 s,q; varying vec2 u; varying vec4 k; varying float f;
       void main(){ vec3 P=sitio(s.xy); vec3 e=normalize(cross(vec3(0.,1.,0.),P)), n=cross(P,e); u=position.xy*(q.w>9.5?2.2:1.25); k=q; f=s.w; vec3 p=normalize(P+(e*u.x+n*u.y)*s.z)*(1.006+alto(s.xy)); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`, `
       uniform float op,uT; varying vec2 u; varying vec4 k; varying float f;
-      void main(){ float t=mod(k.w,10.),d=length(u); if(t>.5&&t<1.5) d=max(abs(u.x),abs(u.y))*1.12; else if(t>1.5&&t<2.5) d=max(abs(u.x)*.9+u.y*.55,-u.y)*1.25; else if(t>2.5&&t<3.5) d=(abs(u.x)+abs(u.y));
-        float w=fwidth(d)*1.1,b=max(.10,w*1.6); float borde=smoothstep(b+w,b,abs(d-.9)), dentro=smoothstep(.9+w,.9,d);
+      void main(){ float t=mod(k.w+.02,10.),d=length(u); if(t>.5&&t<1.5) d=max(abs(u.x),abs(u.y))*1.12; else if(t>1.5&&t<2.5) d=max(abs(u.x)*.9+u.y*.55,-u.y)*1.25; else if(t>2.5&&t<3.5) d=(abs(u.x)+abs(u.y));
+        float w=fwidth(d); float borde=smoothstep(w*1.25,w*.45,abs(d-.9)), dentro=smoothstep(.9+w,.9-w,d);
         if(t>3.5&&t<4.5) borde*=step(.45,fract(atan(u.y,u.x)*2.2282));
-        float o=borde*.95+dentro*(t>4.5?.42:.16);
-        if(k.w>9.5){ float x=fract(uT*.42+f); o+=smoothstep(.10,.0,abs(d-.9-x*1.2))*(1.-x)*(1.-x)*.9; }
-        if(o<.01) discard; gl_FragColor=vec4(k.rgb*(1.15+borde*.5),min(1.,o)*op); }`, { op })), op);
+        float o=borde*.88+dentro*(t>4.5?.20:0.);
+        if(k.w>9.5){ float x=fract(uT*.16+f); o+=smoothstep(w*1.4,0.,abs(d-.9-x*.9))*(1.-x)*(1.-x)*.34; }
+        if(o<.01) discard; vec3 c=mix(k.rgb,vec3(.92,.90,.84),.42); gl_FragColor=vec4(c*(.82+borde*.25),min(1.,o)*op); }`, { op })), op);
     tocables[k] = lista; if (v) pintarCapa(k);
   }
   const GRUPOS = { m_criminal: 'criminal', m_industria: 'industria', m_minas: 'minas', m_nucleos: 'nucleos', m_hambruna: 'hambruna', m_riqueza: 'riqueza', m_salud: 'salud', m_mujeres: 'mujeres', m_territorios: 'territorios', m_posicion: 'posicion', m_focos: 'focos' };
@@ -266,7 +271,7 @@ async function iniciar() {
   const NEUTRO = [44, 56, 68], SIN = [30, 37, 46];
   const mezcla = (cs, t) => { t = Math.max(0, Math.min(1, t)) * (cs.length - 1); const i = Math.min(cs.length - 2, Math.floor(t)), f = t - i; return cs[i].map((x, j) => x + (cs[i + 1][j] - x) * f); };
   const hex = c => c.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-  const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#c9482c', '#7c4a43', '#39434f', '#46678f', '#7fb2ec']), R_V = hex(['#26323c', '#2f4658', '#3f6480', '#5f8cab']), R_H = hex(['#26323c', '#4a3a3a', '#7d3a34', '#b8483a']), R_C = hex(['#33343f', '#5a3f63', '#93528c', '#dc96c4']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
+  const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#b9683a', '#76543f', '#3a434d', '#466387', '#7ea9dc']), R_V = hex(['#26323c', '#2f4658', '#3f6480', '#5f8cab']), R_H = hex(['#2b3238', '#4b3d3a', '#74463b', '#9a5040']), R_C = hex(['#34353f', '#56455c', '#80607f', '#bd9ab3']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
   const iy = () => est.anio - 2000;
   const COLOR = {
     S: k => { const p = hayC && C.D.paises[k]; if (S.color === 'ninguno') return COLOR.base(k); if (!p) return null; const x = C.val(p, S.color, S.anio); if (x == null) return null; const e = C.ESC[S.color], c = window.d3.rgb(e.f(e.log ? Math.max(x, e.d[0]) : x)); return [c.r, c.g, c.b]; },
@@ -276,23 +281,23 @@ async function iniciar() {
     hambre: k => { const h = (D.hambre[k] || [])[1], v = h && h[Math.max(0, Math.min(19, est.anio - 2005))]; return v == null ? null : mezcla(R_H, Math.sqrt(v / 45)); },
     cuidados: k => (D.muj[k] || [])[0] == null ? null : mezcla(R_C, (D.muj[k][0] - 2) / 4), renta_ext: k => { const v = (D.imp[k] || [])[0]; return v == null ? null : mezcla(R_T, .5 + Math.sign(v) * Math.pow(Math.min(1, Math.abs(v) / 10), .6) / 2); },
     suicidio: k => { const v = D.sui[k] && D.sui[k][Math.max(0, Math.min(21, est.anio - 2000))]; return v == null ? null : mezcla(R_S, Math.sqrt(v / 30)); },
-    posicion: k => ({ encabeza: [134, 42, 32], gobierno: [150, 88, 46], apoyo: [150, 88, 46], escudo: [96, 74, 138], oposicion: [88, 108, 130], extraparlamentario: [70, 84, 100] })[D.posic[k]] || SIN,
+    posicion: k => ({ encabeza: [122, 50, 40], gobierno: [150, 88, 46], apoyo: [150, 88, 46], escudo: [96, 74, 138], oposicion: [88, 108, 130], extraparlamentario: [70, 84, 100] })[D.posic[k]] || SIN,
     crimen: k => { const n = D.crim.filter(c => c.includes(k)).length; return mezcla(R_M, n ? .3 + n / 6 : 0); },
     neto: k => { const n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)]; return n ? mezcla(R_T, .5 + Math.sign(n[0]) * Math.pow(Math.min(1, Math.abs(n[0]) / 70), .45) / 2) : null; }
   };
   // altura de cada país: la misma magnitud que el color, salvo en el plustrabajo, donde es la masa de horas.
   // Lo que falta o se entrega (hambre, pobreza, valor cedido) hunde; lo que se acumula, levanta.
   const cap = (x, m) => Math.max(-m, Math.min(m, x)), ALTO = {
-    e: k => est.forma ? 0 : P[k].pl[iy()] / 500 * .15,
-    neto: k => { const n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)]; return n ? cap(n[0] / 110, 1.15) * .085 : 0; },
-    renta: k => cap((P[k].r || 0) / 40, 1) * .07, crimen: k => D.crim.filter(c => c.includes(k)).length / 6 * .05,
-    pobreza: k => { const v = D.pob[k]; return v ? -v[1][Math.max(0, Math.min(24, est.anio - 2000))] / 100 * .055 : 0; },
-    hambre: k => { const h = (D.hambre[k] || [])[1], v = h && h[Math.max(0, Math.min(19, est.anio - 2005))]; return v ? -cap(v / 45, 1) * .085 : 0; },
-    renta_ext: k => { const v = (D.imp[k] || [])[0]; return v ? cap(v / 12, 1) * .065 : 0; },
-    posicion: k => ({ encabeza: .055, gobierno: .032, apoyo: .02 })[D.posic[k]] || 0,
-    cuidados: k => (D.muj[k] || [])[0] == null ? 0 : cap((D.muj[k][0] - 1.5) / 5, 1) * .06,
-    suicidio: k => { const v = D.sui[k] && D.sui[k][Math.max(0, Math.min(21, est.anio - 2000))]; return v ? cap(v / 30, 1) * .07 : 0; },
-    S: k => { const p = hayC && C.D.paises[k]; if (!p || S.color === 'ninguno') return 0; const e = C.ESC[S.color], x = C.val(p, S.color, S.anio); if (x == null || e.cat) return 0; const [a, b] = [e.d[0], e.d[e.d.length - 1]], t = e.log ? Math.log(Math.max(x, a) / a) / Math.log(b / a) : (x - a) / (b - a); return e.div || e.divtick ? cap(t * 2 - 1, 1) * .045 : cap(Math.max(0, t), 1) * .05; }
+    e: k => est.forma ? 0 : P[k].pl[iy()] / 500 * .066,
+    neto: k => { const n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)]; return n ? cap(n[0] / 110, 1.15) * .040 : 0; },
+    renta: k => cap((P[k].r || 0) / 40, 1) * .034, crimen: k => D.crim.filter(c => c.includes(k)).length / 6 * .026,
+    pobreza: k => { const v = D.pob[k]; return v ? -v[1][Math.max(0, Math.min(24, est.anio - 2000))] / 100 * .032 : 0; },
+    hambre: k => { const h = (D.hambre[k] || [])[1], v = h && h[Math.max(0, Math.min(19, est.anio - 2005))]; return v ? -cap(v / 45, 1) * .045 : 0; },
+    renta_ext: k => { const v = (D.imp[k] || [])[0]; return v ? cap(v / 12, 1) * .034 : 0; },
+    posicion: k => ({ encabeza: .026, gobierno: .016, apoyo: .010 })[D.posic[k]] || 0,
+    cuidados: k => (D.muj[k] || [])[0] == null ? 0 : cap((D.muj[k][0] - 1.5) / 5, 1) * .030,
+    suicidio: k => { const v = D.sui[k] && D.sui[k][Math.max(0, Math.min(21, est.anio - 2000))]; return v ? cap(v / 30, 1) * .036 : 0; },
+    S: k => { const p = hayC && C.D.paises[k]; if (!p || S.color === 'ninguno') return 0; const e = C.ESC[S.color], x = C.val(p, S.color, S.anio); if (x == null || e.cat) return 0; const [a, b] = [e.d[0], e.d[e.d.length - 1]], t = e.log ? Math.log(Math.max(x, a) / a) / Math.log(b / a) : (x - a) / (b - a); return e.div || e.divtick ? cap(t * 2 - 1, 1) * .026 : cap(Math.max(0, t), 1) * .028; }
   };
   let subida = 1; const altoId = i => { const a = HA.image.data[i * 4], b = HB.image.data[i * 4]; return (a + (b - a) * U.uHF.value) * U.uEx.value; };
   function levantar(modo, suave) {
@@ -306,7 +311,7 @@ async function iniciar() {
     levantar(modo, suave);
     const a = LA.image.data, b = LB.image.data;
     if (suave) { for (let i = 0; i < a.length; i++) a[i] = a[i] + (b[i] - a[i]) * Math.min(1, fundido); fundido = 0; LA.needsUpdate = true; }
-    IDS.forEach((k, j) => { const c = P[k] ? COLOR[modo](k) || SIN : modo === 'base' ? [32, 40, 50] : SIN; b.set([...c.map(Math.round), 255], (j + 1) * 4); });
+    IDS.forEach((k, j) => { const c = P[k] && modo !== 'base' && !(modo === 'S' && S.color === 'ninguno') ? COLOR[modo](k) : null; b.set(c && c !== SIN ? [...c.map(Math.round), 255] : [...(c || SIN), 0], (j + 1) * 4); });
     LB.needsUpdate = true; if (!suave) { a.set(b); LA.needsUpdate = true; fundido = 1; }
   }
   function ponerLuces() { const f = LN.image.data; for (const k in P) f[P[k].i * 4] = Math.max(1, P[k].o[iy()] * 100); LN.needsUpdate = true;
@@ -323,32 +328,32 @@ async function iniciar() {
   const pto = (c, t) => `<span><i style="background:${c}"></i>${esc(t)}</span>`, nota = t => `<span>${esc(t)}</span>`, dec = x => LANG === 'es' ? x : x.replace(',', '.'), pct = x => x + (LANG === 'es' ? ' %' : '%');
   const claves = (id, cols, cola = '') => cols.map((c, i) => pto(c, X(`${id}.clave_${i + 1}`))).join('') + nota(X(id + '.nota')) + cola + (TX.escenas[id].altura && !(id === 'plustrabajo' && est.forma) ? nota(X(id + '.altura')) : '');
   const mayor = (y, k) => Object.entries(P).map(([i, p]) => [i, p[k][y]]).sort((a, b) => b[1] - a[1]);
-  const PAISES_R = ['CHN', 'IND', 'USA', 'BRA', 'IDN', 'DEU', 'MEX', 'NGA', 'RUS'], POT = ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8'], RE_E = () => rampa(R_E, dec('0,8'), dec('2,4'), '4');
+  const PAISES_R = ['CHN', 'IND', 'USA', 'BRA', 'IDN', 'DEU', 'MEX', 'NGA', 'RUS'], POT = ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee'], RE_E = () => rampa(R_E, dec('0,8'), dec('2,4'), '4');
   const ESCENAS = [
-    { id: 'proletariado', s: { columnas: 'obreros' }, color: 'base', ver: [8, 88, .80, 9, -5], sol: [128, 34], noche: .10, rot: PAISES_R, valor: () => ({ n: fmt(enMundo('obreros')) }), cifra: () => ({ anio: est.anio }),
+    { id: 'proletariado', s: { columnas: 'obreros' }, color: 'base', ver: [8, 88, .80, 9, -5], sol: [128, 34], noche: .065, rot: PAISES_R, valor: () => ({ n: fmt(enMundo('obreros')) }), cifra: () => ({ anio: est.anio }),
       glosa: () => { const m = mayor(iy(), 'o'); return { a: nom(m[0][0]), na: fmt(m[0][1]), b: nom(m[1][0]), nb: fmt(m[1][1]) }; }, clave: () => claves('proletariado', ['#ffd48f']), serie: () => D.mundo.obreros },
-    { id: 'plustrabajo', s: () => est.forma === 2 ? { color: 'e', panel: ['riqueza'] } : { color: 'e' }, color: 'e', tinte: 1.02, ver: [-2, 84, .92, 9, 0], sol: [-58, 26], noche: .13, rot: PAISES_R, formas: true, serie: () => D.mundo.plus,
+    { id: 'plustrabajo', s: () => est.forma === 2 ? { color: 'e', panel: ['riqueza'] } : { color: 'e' }, color: 'e', tinte: .92, ver: [-2, 84, .90, 11, -2], sol: [-76, 12], noche: .10, rot: PAISES_R, formas: true, serie: () => D.mundo.plus,
       titulo: () => est.forma === 2 ? X('plustrabajo.titulo_2') : X('plustrabajo.titulo'), valor: () => est.forma === 2 ? fmt(D.billonarios[0]) : { n: fmt(enMundo('plus')) }, cifra: () => est.forma === 2 ? X('plustrabajo.cifra_2', { anio: D.billonarios[1] }) : { anio: est.anio },
       glosa: () => X('plustrabajo.glosa_' + est.forma), clave: () => claves('plustrabajo', [], RE_E()) },
-    { id: 'transferencias', s: { flujos: ['icio'], color: 'icio' }, color: 'neto', tinte: .85, ver: [2, 74, .92, 8, 0], sol: [-60, 24], noche: .15, rot: ['IND', 'CHN', 'USA', 'DEU', 'VNM', 'GBR', 'FRA', 'MAR', 'IDN'], valor: () => ({ n: fmt(D.icio_total[anioDe(D.icio, est.anio)]) }), cifra: () => ({ anio: anioDe(D.icio, est.anio) }),
-      glosa: () => { const f = D.icio[anioDe(D.icio, est.anio)].filter(hay)[0]; return { a: nom(f[0]), b: nom(f[1]), n: fmt(f[2], 1) }; }, clave: () => claves('transferencias', ['#ff5a36', '#8fc4ff']), serie: () => D.icio_total },
-    { id: 'mina', s: { flujos: ['mineria'], color: 'renta' }, color: 'renta', tinte: .72, ver: [-29, -58, .86, 9, 4], sol: [-64, 18], noche: .12, rot: [], minerales: true, valor: () => ({ n: fmt(Object.values(D.mina_total[anioDe(D.mina, est.anio)]).reduce((a, b) => a + b)) }), cifra: () => ({ anio: anioDe(D.mina, est.anio) }),
-      clave: () => claves('mina', ['#e9b949', '#b3a7c9', '#e8793f', '#7fc4ad', '#a9c3d6']), serie: () => D.mina_total },
+    { id: 'transferencias', s: { columnas: 'obreros', flujos: ['icio'], color: 'icio' }, tenue: .42, color: 'neto', tinte: .80, ver: [2, 78, .88, 10, -4], sol: [118, 26], noche: .20, rot: ['IND', 'CHN', 'USA', 'DEU', 'VNM', 'GBR', 'FRA', 'MAR', 'IDN'], valor: () => ({ n: fmt(D.icio_total[anioDe(D.icio, est.anio)]) }), cifra: () => ({ anio: anioDe(D.icio, est.anio) }),
+      glosa: () => { const f = D.icio[anioDe(D.icio, est.anio)].filter(hay)[0]; return { a: nom(f[0]), b: nom(f[1]), n: fmt(f[2], 1) }; }, clave: () => claves('transferencias', ['#ff9b52', '#b0caff']), serie: () => D.icio_total },
+    { id: 'mina', s: { flujos: ['mineria'], color: 'renta' }, color: 'renta', tinte: .62, ver: [-29, -58, .86, 9, 4], sol: [-92, 16], noche: .15, rot: [], minerales: true, valor: () => ({ n: fmt(Object.values(D.mina_total[anioDe(D.mina, est.anio)]).reduce((a, b) => a + b)) }), cifra: () => ({ anio: anioDe(D.mina, est.anio) }),
+      clave: () => claves('mina', ['#ffc46b', '#c9c0d8', '#ff9a62', '#9fd6c0', '#bcd4ea']), serie: () => D.mina_total },
     { id: 'guerra', s: { guerra: true }, sin: ['m_industria'], color: 'base', ver: [-13, 33, .79, 13, -2], sol: [120, 30], noche: .09, rot: ['UKR', 'SDN', 'ETH', 'COD', 'MMR', 'MEX', 'SYR', 'AFG', 'NGA'], valor: () => ({ n: fmt(D.muertes[est.anio]) }), cifra: () => ({ anio: est.anio }), clave: () => pto('#ff4a2c', X('guerra.clave_1')), serie: () => D.muertes },
     { id: 'armas', s: { flujos: ['armas'], guerra: true }, sin: ['guerra'], color: 'base', tinte: .85, ver: [22, 24, .92, 8, 0], sol: [112, 34], noche: .09, rot: ['USA', 'RUS', 'CHN', 'FRA', 'DEU', 'UKR', 'IND', 'SAU', 'KOR'], valor: () => ({ n: fmt(D.armas_eeuu[est.anio]) }), cifra: () => ({ anio: est.anio }),
       glosa: () => { const f = D.armas[est.anio].filter(hay)[0], y = anioDe(D.top100, est.anio); return { a: nom(f[0]), b: nom(f[1]), n: fmt(D.top100[y] / 1000), y }; }, clave: () => claves('armas', POT) + pto('#c9ced6', X('leyenda.industria')), serie: () => D.armas_eeuu },
     { id: 'antagonismo', s: { antag: true, color: 'e' }, sin: ['m_focos'], color: 'e', tinte: .62, ver: [14, 8, .98, 6, 0], sol: [106, 34], noche: .26, rot: [], meses: true, valor: () => ({ n: fmt(EPIS.filter(e => e[6] && e[2] <= (actual().meses ? est.mes : FIN) + .001).length) }), cifra: () => ({ mes: mesTxt(est.mes) }), clave: () => claves('antagonismo', ['#ff5c33', '#ffa82e', '#8d9598']) },
-    { id: 'hambre', s: { flujos: ['granero'], hambre: true, color: 'subalimentacion', panel: ['hambre', 'granero'] }, sin: ['m_nucleos'], color: 'hambre', tinte: .75, ver: [-2, 40, .88, 8, 0], sol: [-62, 22], noche: .15, rot: ['IND', 'NGA', 'PAK', 'ETH', 'COD', 'CHN', 'BRA', 'USA', 'AFG'], desde: 2005, hasta: 2024,
-      valor: () => ({ n: fmt(D.hambre_mundo[anioDe(D.hambre_mundo, est.anio)]) }), cifra: () => ({ anio: anioDe(D.hambre_mundo, est.anio) }), glosa: () => ({ kcal: fmt(D.granero_res.prod_veg_kcal_pc), ader: fmt(D.granero_res.ader) }), clave: () => claves('hambre', ['#ff6a52', '#f3c64f'], rampa(R_H, pct('0'), pct('11'), pct('45'))), serie: () => D.hambre_mundo },
-    { id: 'pobreza', s: { vivienda: true, color: 'pobreza830' }, color: 'pobreza', tinte: .85, ver: [-4, 42, .88, 8, 0], sol: [-60, 24], noche: .15, rot: ['NGA', 'COD', 'IND', 'CHN', 'ETH', 'TZA', 'PAK', 'BRA', 'YEM'], hasta: 2024, valor: () => ({ n: fmt(D.pob_m[anioDe(D.pob_m, est.anio)][0]) }), cifra: () => ({ anio: anioDe(D.pob_m, est.anio) }),
+    { id: 'hambre', s: { flujos: ['granero'], hambre: true, color: 'subalimentacion', panel: ['hambre', 'granero'] }, sin: ['m_nucleos'], color: 'hambre', tinte: .62, ver: [-2, 40, .88, 8, 0], sol: [116, 26], noche: .22, rot: ['IND', 'NGA', 'PAK', 'ETH', 'COD', 'CHN', 'BRA', 'USA', 'AFG'], desde: 2005, hasta: 2024,
+      valor: () => ({ n: fmt(D.hambre_mundo[anioDe(D.hambre_mundo, est.anio)]) }), cifra: () => ({ anio: anioDe(D.hambre_mundo, est.anio) }), glosa: () => ({ kcal: fmt(D.granero_res.prod_veg_kcal_pc), ader: fmt(D.granero_res.ader) }), clave: () => claves('hambre', ['#ff6a52', '#ffcf70'], rampa(R_H, pct('0'), pct('11'), pct('45'))), serie: () => D.hambre_mundo },
+    { id: 'pobreza', s: { vivienda: true, color: 'pobreza830' }, color: 'pobreza', tinte: .80, ver: [-4, 42, .88, 9, 0], sol: [112, 24], noche: .22, rot: ['NGA', 'COD', 'IND', 'CHN', 'ETH', 'TZA', 'PAK', 'BRA', 'YEM'], hasta: 2024, valor: () => ({ n: fmt(D.pob_m[anioDe(D.pob_m, est.anio)][0]) }), cifra: () => ({ anio: anioDe(D.pob_m, est.anio) }),
       glosa: () => { const v = D.pob_m[anioDe(D.pob_m, est.anio)]; return { n: fmt(v[1] / 1000, 1), p: fmt(v[2]), h: fmt(D.sinhogar / 1e6, 1) }; }, clave: () => claves('pobreza', ['#a9dcf7'], rampa(R_V, pct('0'), pct('50'), pct('100'))), serie: () => D.pob_m },
-    { id: 'ia', s: { flujos: ['ia'] }, color: 'base', tinte: .8, ver: [22, -88, .92, 9, 0], sol: [122, 34], noche: .09, rot: ['CHN', 'DEU', 'GBR', 'JPN', 'IND', 'FRA', 'BRA', 'CAN', 'USA'], fijo: true, valor: () => ({ n: fmt(D.ia_emp.reduce((a, e) => a + e[3], 0) / 1000) }), clave: () => claves('ia', ['#a98cff']) },
-    { id: 'criminal', s: { flujos: ['cocaina', 'oro'], criminal: true }, color: 'crimen', tinte: .78, ver: [0, -42, .90, 8, 0], sol: [-62, 22], noche: .13, rot: ['COL', 'MEX', 'BRA', 'USA', 'SDN', 'ARE', 'CHE', 'IND', 'ESP'], fijo: true, valor: () => ({ a: fmt(D.crim_tot.total_criminal_bajo[1], 1), b: fmt(D.crim_tot.total_criminal_alto[1], 1) }), clave: () => claves('criminal', ['#e6f0ff', '#f5b83d']) },
-    { id: 'imperialismo', s: { flujos: ['bases'], imperialismo: true, color: 'renta_primaria' }, color: 'renta_ext', tinte: .85, ver: [12, 48, .92, 8, 0], sol: [-60, 24], noche: .15, rot: ['USA', 'RUS', 'CHN', 'GBR', 'TUR', 'FRA', 'IND', 'DEU', 'AUS'], fijo: true, valor: () => ({ n: fmt(D.imp_res.renta_primaria_mm_h, 1) }),
+    { id: 'ia', s: { flujos: ['ia'] }, color: 'base', tinte: .8, ver: [22, -88, .92, 9, 0], sol: [122, 34], noche: .09, rot: ['CHN', 'DEU', 'GBR', 'JPN', 'IND', 'FRA', 'BRA', 'CAN', 'USA'], fijo: true, valor: () => ({ n: fmt(D.ia_emp.reduce((a, e) => a + e[3], 0) / 1000) }), clave: () => claves('ia', ['#ffa868', '#adc6ff']) },
+    { id: 'criminal', s: { flujos: ['cocaina', 'oro'], criminal: true }, color: 'crimen', tinte: .60, ver: [0, -42, .90, 8, 0], sol: [-98, 20], noche: .17, rot: ['COL', 'MEX', 'BRA', 'USA', 'SDN', 'ARE', 'CHE', 'IND', 'ESP'], fijo: true, valor: () => ({ a: fmt(D.crim_tot.total_criminal_bajo[1], 1), b: fmt(D.crim_tot.total_criminal_alto[1], 1) }), clave: () => claves('criminal', ['#dfe8ff', '#ffb648']) },
+    { id: 'imperialismo', s: { flujos: ['bases'], imperialismo: true, color: 'renta_primaria' }, color: 'renta_ext', tinte: .70, ver: [12, 48, .92, 8, 0], sol: [114, 26], noche: .20, rot: ['USA', 'RUS', 'CHN', 'GBR', 'TUR', 'FRA', 'IND', 'DEU', 'AUS'], fijo: true, valor: () => ({ n: fmt(D.imp_res.renta_primaria_mm_h, 1) }),
       glosa: () => ({ r: fmt(-D.imp_res.renta_primaria_neta_mmusd), d: fmt(D.imp_res.servicio_deuda_mmusd) }), clave: () => claves('imperialismo', POT, rampa(R_T, '−10', '0', '+10')) },
-    { id: 'reaccion', s: { flujos: ['redes'], reaccion: true, color: 'reaccion_pos' }, sin: ['m_posicion'], color: 'posicion', tinte: .95, ver: [14, -40, .92, 9, 0], sol: [-60, 24], noche: .15, rot: ['USA', 'ARG', 'CHL', 'ITA', 'HUN', 'ESP', 'BRA', 'SLV', 'IND'], fijo: true, valor: () => ({ n: fmt(D.reac_res.n_paises_red) }), cifra: () => ({ m: D.reac_res.encabeza.length }), clave: () => claves('reaccion', ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff']) },
-    { id: 'mujeres', s: { mujeres: true, color: 'cuidados_m' }, sin: ['m_mujeres'], color: 'cuidados', tinte: .95, ver: [2, -70, .92, 8, 0], sol: [-60, 24], noche: .15, rot: ['MEX', 'USA', 'BRA', 'COL', 'ARG', 'ESP', 'IND', 'ZAF', 'TUR'], fijo: true, valor: () => ({ n: fmt(D.muj_res.cuidados_horas_dia_mm, 1) }), cifra: () => ({ p: fmt(D.muj_res.cuidados_parte_mujeres) }), clave: () => claves('mujeres', ['#f08fc8'], rampa(R_C, '2 h', '4 h', '6 h')) },
-    { id: 'malestar', s: { salud: true, color: 'suicidio' }, sin: ['m_salud'], color: 'suicidio', tinte: 1, ver: [12, 96, .92, 9, 0], sol: [-60, 24], noche: .15, rot: ['KOR', 'IND', 'CHN', 'JPN', 'RUS', 'MNG', 'IDN', 'KAZ', 'AUS'], hasta: 2021, valor: () => ({ n: fmt(D.sui_m[Math.min(21, iy())], 1) }), cifra: () => ({ anio: Math.min(2021, est.anio) }),
+    { id: 'reaccion', s: { flujos: ['redes'], reaccion: true, color: 'reaccion_pos' }, sin: ['m_posicion'], color: 'posicion', tinte: .80, ver: [20, -44, .90, 9, 0], sol: [-100, 22], noche: .20, rot: ['USA', 'ARG', 'CHL', 'ITA', 'HUN', 'ESP', 'BRA', 'SLV', 'IND'], fijo: true, valor: () => ({ n: fmt(D.reac_res.n_paises_red) }), cifra: () => ({ m: D.reac_res.encabeza.length }), clave: () => claves('reaccion', ['#a9c6ee', '#ffc46b', '#ff8f5e', '#c9b6ff']) },
+    { id: 'mujeres', s: { mujeres: true, color: 'cuidados_m' }, sin: ['m_mujeres'], color: 'cuidados', tinte: .80, ver: [2, -70, .92, 9, 0], sol: [-102, 22], noche: .24, rot: ['MEX', 'USA', 'BRA', 'COL', 'ARG', 'ESP', 'IND', 'ZAF', 'TUR'], fijo: true, valor: () => ({ n: fmt(D.muj_res.cuidados_horas_dia_mm, 1) }), cifra: () => ({ p: fmt(D.muj_res.cuidados_parte_mujeres) }), clave: () => claves('mujeres', ['#ff8cc8'], rampa(R_C, '2 h', '4 h', '6 h')) },
+    { id: 'malestar', s: { salud: true, color: 'suicidio' }, sin: ['m_salud'], color: 'suicidio', tinte: .86, ver: [12, 96, .92, 9, 0], sol: [-80, 14], noche: .12, rot: ['KOR', 'IND', 'CHN', 'JPN', 'RUS', 'MNG', 'IDN', 'KAZ', 'AUS'], hasta: 2021, valor: () => ({ n: fmt(D.sui_m[Math.min(21, iy())], 1) }), cifra: () => ({ anio: Math.min(2021, est.anio) }),
       glosa: () => ({ n: fmt(D.jorn_mill) }), clave: () => claves('malestar', [], rampa(R_S, '0', dec('7,5'), '30')), serie: () => D.sui_m }
   ];
   const actual = () => est.libre || ESCENAS[est.escena];
@@ -379,7 +384,7 @@ async function iniciar() {
   function alCambiarDatos() { cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(() => { marcasActivas(); if (actual().color === 'S') colorear('S', false); rotular(actual()); if (est.cajon) pintarPanel(); }); }
 
   // ---------- leyenda del mapa a medida
-  const COLL = { icio: '#8fc4ff', mineria: '#e8793f', granero: '#f3c64f', ia: '#a98cff', armas: '#ff6b45', bases: '#ff6b45', redes: '#f0b23c', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
+  const COLL = { icio: '#ff9b52', mineria: '#ff9a62', granero: '#ffcf70', ia: '#adc6ff', armas: '#ff8f5e', bases: '#ff8f5e', redes: '#ffc46b', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
   const MAS = { mineria: ['minas', '#e08a4a'], granero: ['nucleos', '#c4cc5c'], guerra: ['industria', '#c9ced6'], antag: ['focos', '#ffd6ba'], hambre: ['hambruna', '#ffb0ac'], mujeres: ['mujeres2', '#ff9ccc'] };
   function leyendaS() {
     let h = S.columnas !== 'ninguno' ? pto(S.columnas === 'obreros' ? '#ffd48f' : '#a9e0d6', X('leyenda.' + S.columnas)) : '';
@@ -578,7 +583,7 @@ async function iniciar() {
     if (reloj || est.corre) parar(); if (est.foto) abrir(null); if (actual().meses) { est.anio = S.anio = 2025; flujosAnio(2025); granero(2025); armas(2025); espigas(2025); }
     S.panel = null; est.forma = 0;
     const n = () => S.flujos.length + Object.keys(MARCA).filter(k => S[k]).length;
-    est.libre = Object.assign({ id: 'libre', color: 'S', tinte: S.flujos.length ? .8 : .95, titulo: () => X('interfaz.libre'), valor: () => '', cifra: () => { const k = n(); return k ? k === 1 ? X('interfaz.libre_cifra_una') : X('interfaz.libre_cifra', { n: k }) : X('interfaz.libre_cifra_cero'); }, glosa: () => X('interfaz.libre_glosa'), clave: leyendaS, minerales: S.flujos.includes('mineria') }, o);
+    est.libre = Object.assign({ id: 'libre', color: 'S', tinte: S.flujos.length ? .64 : .82, titulo: () => X('interfaz.libre'), valor: () => '', cifra: () => { const k = n(); return k ? k === 1 ? X('interfaz.libre_cifra_una') : X('interfaz.libre_cifra', { n: k }) : X('interfaz.libre_cifra_cero'); }, glosa: () => X('interfaz.libre_glosa'), clave: leyendaS, minerales: S.flujos.includes('mineria') }, o);
     S.sel = est.pais;
   }
   const COLORES = Object.keys(TX.mandos).filter(k => k.startsWith('color_') && k !== 'color_ninguno').map(k => k.slice(6));
@@ -662,8 +667,8 @@ async function iniciar() {
     if (!hayC) return null; const cs = cam.position, W = innerWidth, H = innerHeight; let mejor = null, m = 1e9;
     for (const k in tocables) if (capas[k] && capas[k].m) for (const d of tocables[k]) { sitioJS(d.lat, d.lng, vA); vB.copy(cs).sub(vA).normalize(); if (vA.dot(vB) < .1) continue; vA.project(cam); const q = Math.hypot((vA.x + 1) / 2 * W - x, (1 - vA.y) / 2 * H - y), r = Math.max(9, (d.r || .02) * H / 2 / Math.tan(cam.fov * Math.PI / 360) / (cs.length() - 1) * .9); if (q < r && q < m) { m = q; mejor = d; } }
     if (mejor) { const e = C.elemento(mejor); return `<span class="n">${esc(e.title || e.textContent || '')}</span>`; }
-    if (km[0] + km[1] > .01) return null; m = 7;
-    for (const a of arcosVivos()) for (let i = 1; i < 26; i++) { const t = i / 26, s1 = Math.sin((1 - t) * a.w) / Math.sin(a.w), s2 = Math.sin(t * a.w) / Math.sin(a.w); vA.copy(a.A).multiplyScalar(s1).addScaledVector(a.B, s2).multiplyScalar(1.003 + a.ha + (a.hb - a.ha) * t + (.03 + .17 * a.w) * 4 * t * (1 - t));
+    if (km[0] + km[1] > .01) return null; m = 11;
+    for (const a of arcosVivos()) for (let i = 1; i < 26; i++) { const t = i / 26, s1 = Math.sin((1 - t) * a.w) / Math.sin(a.w), s2 = Math.sin(t * a.w) / Math.sin(a.w); vA.copy(a.A).multiplyScalar(s1).addScaledVector(a.B, s2).multiplyScalar(1.0035 + a.ha + (a.hb - a.ha) * t + (.005 + .040 * a.w) * Math.sin(Math.PI * t));
       vB.copy(vA).sub(cs); const l = vB.length(); vB.divideScalar(l); const b = -cs.dot(vB), h2 = cs.lengthSq() - b * b; if (h2 < 1 && b > 0 && b - Math.sqrt(1 - h2) < l) continue; vA.project(cam); const q = Math.hypot((vA.x + 1) / 2 * W - x, (1 - vA.y) / 2 * H - y); if (q < m) { m = q; mejor = a.d; } }
     return mejor ? C.etiquetaArco(mejor).replace(/^<div[^>]*>|<\/div>$/g, '') : null;
   }
@@ -686,7 +691,7 @@ async function iniciar() {
   function cuadro(t, fijo) {
     const dt = fijo ? 1 : Math.min(.1, (t - t0) / 1000); t0 = t; andar(dt); if (!quieto) U.uT.value += fijo ? .016 : dt;
     for (const k in capas) { const c = capas[k]; if (c.v !== c.m) { c.v += Math.sign(c.m - c.v) * Math.min(Math.abs(c.m - c.v), dt * (NUBE.has(k) ? .62 : 1.4)); pintarCapa(k); } }
-    const ti = actual().tinte || 1.15; U.uTinte.value += (ti - U.uTinte.value) * Math.min(1, dt * 3);
+    const ti = actual().tinte || 1.15; U.uTen.value += ((actual().tenue || 1) - U.uTen.value) * Math.min(1, dt * 2); U.uTinte.value += (ti - U.uTinte.value) * Math.min(1, dt * 3);
     if (fundido < 1) fundido = Math.min(1, fundido + dt * 1.3); U.uF.value = fundido;
     if (Math.abs(corr - corrMeta()) > .001 && innerWidth >= 860) correr1(fijo || quieto ? 1 : Math.min(1, dt * 5));
     const m = actual().formas ? est.forma : 0;
@@ -697,7 +702,7 @@ async function iniciar() {
       cam.position.copy(vA.multiplyScalar(Math.sin((1 - s) * w)).add(vB.multiplyScalar(Math.sin(s * w))).divideScalar(Math.sin(w))).setLength(la + (lb - la) * s + .5 * Math.sin(Math.PI * s) * w / 3); if (x >= 1) vuelo = null; }
     O.update(); { const [a, b] = mira(), x = fijo || quieto ? 1 : Math.min(1, dt * 1.6); inc += (a - inc) * x; gir += (b - gir) * x; } cam.rotateX(inc); cam.rotateZ(gir); cam.updateMatrixWorld();
     // la luz: cada escena dice de dónde viene el Sol; mientras se arrastra el globo, el Sol se queda quieto
-    { const l = actual().sol || [-48, 30], x = fijo || quieto ? 1 : Math.min(1, dt * 1.5), n = actual().noche ?? .16; luzS[0] += (l[0] - luzS[0]) * x; luzS[1] += (l[1] - luzS[1]) * x; U.uNoche.value += (n - U.uNoche.value) * x; LZ.sol(luzS[0], luzS[1], fijo || quieto ? 1 : ab ? 0 : Math.min(1, dt * 2.2)); }
+    { const l = actual().sol || [-94, 20], x = fijo || quieto ? 1 : Math.min(1, dt * 1.5), n = actual().noche ?? .18; luzS[0] += (l[0] - luzS[0]) * x; luzS[1] += (l[1] - luzS[1]) * x; U.uNoche.value += (n - U.uNoche.value) * x; LZ.sol(luzS[0], luzS[1], fijo || quieto ? 1 : ab ? 0 : Math.min(1, dt * 2.2)); }
     entrar(fijo ? 9 : dt); LZ.pintar(); moverRotulos(); seguir();
   }
   // la entrada: el espacio, el filo del amanecer y los puntos que se encienden desde el centro hacia el borde
