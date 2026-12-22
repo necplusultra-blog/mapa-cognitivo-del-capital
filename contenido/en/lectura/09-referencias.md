@@ -42,6 +42,7 @@ menu: References
 - Moseley, F. (1991). *The Falling Rate of Profit in the Postwar United States Economy*. London: Macmillan.
 - Moseley, F. (1997). The rate of profit and the future of capitalism. *Review of Radical Political Economics*, 29(4), 23–41.
 - Moseley, F. (2016). *Money and Totality: A Macro-Monetary Interpretation of Marx's Logic in Capital and the End of the ‘Transformation Problem’*. Leiden: Brill.
+- Pega, F., Náfrádi, B., Momen, N. C. et al. (2021). Global, regional, and national burdens of ischemic heart disease and stroke attributable to exposure to long working hours for 194 countries, 2000–2016. *Environment International*, 154, 106595. https://doi.org/10.1016/j.envint.2021.106595
 - Roberts, M. (2016). *The Long Depression*. Chicago: Haymarket Books.
 - Roberts, M. (2018, 2 November). The US rate of profit in 2017. *The Next Recession* (blog). https://thenextrecession.wordpress.com/2018/11/02/the-us-rate-of-profit-in-2017/
 - Shaikh, A. (2016). *Capitalism: Competition, Conflict, Crises*. New York: Oxford University Press.

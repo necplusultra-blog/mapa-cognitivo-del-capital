@@ -26,7 +26,7 @@ Cada barra suma el plustrabajo producido por un grupo de líneas de «La rama cr
 [[leyenda l-crim-con]]
 [[grafico c-crim-con]]
 
-Fuentes: para la masa bruta, la estimación central del mapa (181 economías; cuentas nacionales, OIT, WIOD, TiM, PWT); para la rama criminal, las de la serie 2016–2024 (siguiente subsección). Cálculo propio.
+Fuentes: para la masa bruta, la estimación central del mapa (177 economías; cuentas nacionales, OIT, WIOD, TiM, PWT); para la rama criminal, las de la serie 2016–2024 (siguiente subsección). Cálculo propio.
 {: .fuente }
 
 :::como ¿Cómo se calcula este gráfico?

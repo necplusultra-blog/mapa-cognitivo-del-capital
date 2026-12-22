@@ -4,11 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
-<meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
 <meta name="theme-color" content="#080b10">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="stylesheet" href="style.css?v=0ab55c42612222010">
+<link rel="stylesheet" href="style.css?v=476989e2612222124">
 <script src="vendor/d3.min.js"></script>
+<meta name="description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
+<link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
+<link rel="icon" href="imagenes/icono-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="imagenes/icono-180.png">
+<link rel="canonical" href="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mapa cognitivo del capital">
+<meta property="og:title" content="Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor">
+<meta property="og:description" content="Observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor, en dinero y en tiempo de trabajo: EE.UU. y mundo, como espacio de especificaciones teóricamente explícitas.">
+<meta property="og:url" content="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/">
+<meta property="og:image" content="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/imagenes/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La Tierra con cada país coloreado por su tasa de plusvalor y el título Mapa cognitivo del capital">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -90,7 +105,7 @@
 <p class="fuente">Fuentes: BEA: cuentas nacionales (NIPA), PIB por industria y activos fijos; BLS: encuesta de establecimientos (CES, vía FRED); Reserva Federal (Z.1, vía FRED): existencias de las sociedades no financieras. Cálculo propio de 288 especificaciones.</p>
 <details class="como">
 <summary>¿Cómo se calcula este gráfico?</summary>
-<p>Cada especificación es una tasa anual r = numerador / denominador. El numerador cambia según la bifurcación: excedente neto, ganancia antes o después de impuestos, o plusvalor ampliado por ramas. El denominador es el stock neto de activos fijos del BEA a fin de año (K), a costo corriente o histórico, con o sin propiedad intelectual y existencias, y todo el capital o sólo el de las ramas productivas (en ese caso, la depreciación de las ramas improductivas no se resta del numerador). En el sector empresarial hay además una bifurcación con el capital variable en el denominador: pv/(K + V). La lista completa está en la <a href="metodologia.html#multiverso">metodología, §5</a>.</p>
+<p>Cada especificación es una tasa anual r = numerador / denominador. El numerador cambia según la bifurcación: excedente neto, ganancia antes o después de impuestos, o plusvalor ampliado por ramas. El denominador es el stock neto de activos fijos del BEA a fin de año (K), a costo corriente o histórico, con o sin propiedad intelectual y existencias, y todo el capital o sólo el de las ramas productivas (en ese caso, la depreciación de las ramas improductivas no se resta del numerador). En el sector empresarial hay además una bifurcación con el capital variable en el denominador: pv/(K + V). La lista completa está en la <a href="metodologia.html#multiverso">metodología, §5</a>. La pestaña <a href="mapa.html">Mapa</a> muestra <span id="m-ntot">—</span> cálculos: a estos <span id="m-n2">—</span>, que comienzan en 1948, les suma los <span id="m-nintra">—</span> con la corrección intra-rama, que sólo pueden calcularse desde 1964 y por eso no entran en este gráfico.</p>
 <p>Para comparar especificaciones de niveles distintos, cada serie se divide por su promedio del periodo y se multiplica por 100. Luego, para cada año, se calculan los percentiles 10, 25, 50, 75 y 90 de todas las series. El abanico no es un intervalo de confianza: muestra cuánto depende el nivel de la tasa de las decisiones teóricas.</p>
 </details>
 </section>
@@ -394,7 +409,7 @@
 </figure>
 <p class="fuente">Fuentes: WIOD, Cuentas Socioeconómicas 2016 y tablas insumo-producto nacionales (2000–2014); OCDE: cuentas nacionales por rama (tablas 6 y 7) y TiM 2025 (China, Indonesia, Rusia y las 35 economías fuera de WIOD, 2000–2022); ONU: cuentas nacionales, tabla 2.6 (Brasil e India); Banco de la Reserva de India: India KLEMS (2024); OIT (ILOSTAT): asalariados, ocupación, horas y participación del trabajo; Penn World Table 11.0: depreciación y horas; Banco Mundial: consumo de capital fijo (NY.ADJ.DKAP.GN.ZS). Cálculo propio.</p>
 <div class="tablewrap">
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Depreciación de China e India</th>
@@ -406,7 +421,7 @@
 </tr>
 </thead>
 <tbody id="t-rn"></tbody>
-</table>
+</table></div>
 </div>
 <details class="como">
 <summary>¿Cómo se calculan estas variantes?</summary>
@@ -431,7 +446,7 @@
 </figure>
 <p class="fuente">Fuentes: OCDE, TiM 2025 (ocupados, remuneración de los asalariados y valor agregado por rama, 2000–2022); OIT (ILOSTAT): asalariados y ocupados por sección, horas semanales, participación del trabajo y asalariados modelados; Penn World Table 11.0: depreciación. Para los 42 países de WIOD, las fuentes del primer gráfico de esta sección. Cálculo propio.</p>
 <div class="tablewrap">
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Economía</th>
@@ -443,10 +458,10 @@
 </tr>
 </thead>
 <tbody id="t-amp"></tbody>
-</table>
+</table></div>
 </div>
 <div class="tablewrap">
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Economía de medición agregada</th>
@@ -458,7 +473,7 @@
 </tr>
 </thead>
 <tbody id="t-agr"></tbody>
-</table>
+</table></div>
 </div>
 <details class="como">
 <summary>¿Cómo se miden las economías de fuera de WIOD?</summary>
@@ -509,7 +524,7 @@
 <summary>Diagnóstico del empalme OCDE–WIOD en 2014</summary>
 <p>Si las dos fuentes miden lo mismo, los cocientes de 2014 deberían estar cerca de 1. El nivel lo pone WIOD; la OCDE sólo aporta la variación posterior. La columna «r PWT» es la depreciación de la Penn World Table sin calibrar: su distancia a «r OCDE» es la que corrige la calibración.</p>
 <div class="tablewrap">
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>País</th>
@@ -523,7 +538,7 @@
 </tr>
 </thead>
 <tbody id="t-hmd"></tbody>
-</table>
+</table></div>
 </div>
 </details>
 <p class="nota">Advertencias: las cifras posteriores a 2014 son encadenadas, no niveles medidos de nuevo; en los países de la OCDE la variación sí se mide por rama. China es una estimación. No hay corrección intra-rama en la escala mundial. La suma mundial cuenta horas de trabajo explotado, no tiempo de trabajo abstracto del mercado mundial: según Marx, el trabajo nacional más productivo cuenta en el mercado mundial como trabajo más intenso, y esa ponderación queda para la fase de la transformación. Por diferencias de definición, la e de EE.UU. aquí no coincide con la de la sección de EE.UU.</p>
@@ -640,7 +655,7 @@
 <p class="llano">Todo el mapa cognitivo cuenta el trabajo en horas: una hora es una hora. Hay dos movimientos del capital contemporáneo que esa medida no registra bien, y los dos van en la misma dirección: hacen que la medición en horas <strong>subestime</strong> el plustrabajo. Esta sección no corrige las cifras; informa de ese sesgo, de su dirección y de lo que se sabe de su tamaño.</p>
 <h3 id="la-intensidad-del-trabajo">La intensidad del trabajo</h3>
 <p class="llano">Marx distingue, junto a la prolongación de la jornada y al aumento de la fuerza productiva, una tercera vía del plusvalor: la intensificación, es decir, más trabajo comprimido en el mismo tiempo, con menos poros en la jornada (Marx, 2018, cap. XIII). Una hora más intensa crea más valor que una hora de intensidad normal, pero en las cuentas aparece igual. Si la intensidad sube, la tasa de plusvalor en horas queda por debajo de la efectiva. No hay estadística que mida la intensidad directamente; las encuestas europeas de condiciones de trabajo preguntan desde 1991 si se trabaja a gran velocidad o con plazos ajustados. Lo que muestran es una intensificación fuerte entre 1991 y 2005 y una meseta alta desde entonces: un tercio de los trabajadores europeos trabaja a gran velocidad tres cuartos del tiempo o más.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Indicador (Encuesta Europea de Condiciones de Trabajo)</th>
@@ -675,13 +690,13 @@
 <td>33 % · 34 % · 34 %</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="nota">Fuentes: Eurofound (2007; 2016; 2025). Las cifras de cada fila no son comparables con las de otras filas: cambian la pregunta, el umbral y los países. La encuesta telefónica de 2021 (49 % trabajaba con frecuencia a alta velocidad) usó otro método y no se incluye.</p>
 <p>El mapa cognitivo no ajusta las horas por estos indicadores: son percepciones de los trabajadores, y cualquier factor de conversión entre «trabajar a gran velocidad» y valor producido sería arbitrario. Además, los datos son europeos: no hay una serie equivalente para EE.UU. ni para el resto del mundo. Lo que se puede afirmar es la dirección del sesgo: donde la intensidad sube o se mantiene alta, la medición en horas no exagera la explotación; si algo, la subestima.</p>
 <h3 id="el-trabajo-de-plataformas">El trabajo de plataformas</h3>
 <p class="llano">Los conductores de Uber, los repartidores y quienes hacen tareas en línea figuran en las estadísticas como trabajadores por cuenta propia. Con el criterio general del mapa cognitivo, el ingreso de los cuentapropistas no es plusvalor y no cuentan como obreros productivos. Pero en el criterio de esta investigación el trabajo de plataformas como el de Uber es trabajo productivo en el sentido de Marx: la plataforma opera como un capitalista que subsume el trabajo de los conductores. De la tarifa que paga el cliente, retiene una comisión —a menudo entre el 20 % y el 40 %— y entrega el resto al conductor. Esa comisión, descontados los costos de servidores, oficinas y programas, es la forma en que aparece el plusvalor extraído del trabajo vivo. El conductor trabaja una parte de su jornada para cubrir su subsistencia, la gasolina y el desgaste de su auto (trabajo necesario), y el resto para la plataforma (plustrabajo). Es una forma de salario a destajo (Marx, 2018, cap. XIX): da la apariencia de una libertad mayor que la del salario fijo y empuja al propio trabajador a alargar e intensificar su jornada. El capital de la plataforma —programas, algoritmos, marca— sólo se valoriza cuando el conductor se conecta y hace el viaje.</p>
 <p>Como las estadísticas los registran como cuentapropistas, la medición del mapa cognitivo deja fuera a estos trabajadores: también aquí el sesgo es hacia abajo. Su peso es todavía pequeño en EE.UU., pero crece en el mundo.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Indicador</th>
@@ -706,11 +721,11 @@
 <td>Banco Mundial (2023)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="nota">La estimación del Banco Mundial cubre sólo el trabajo en línea (tareas y servicios a distancia), no el que se hace en un lugar físico, como el transporte o el reparto; el límite superior incluye a quienes lo hacen como actividad secundaria. Según el mismo informe, la demanda de trabajo en línea por plataformas creció un 41 % entre 2016 y el primer trimestre de 2023. El BLS anunció cifras de trabajo por aplicaciones para 2023, todavía no publicadas.</p>
 <h4 id="un-orden-de-magnitud-escenarios-para-el-transporte-y-el-reparto">Un orden de magnitud: escenarios para el transporte y el reparto</h4>
 <p class="llano">Aunque no hay series, sí hay cifras sueltas para los países donde este trabajo más pesa. Con ellas se arman dos escenarios, en trabajadores equivalentes a tiempo completo (ETC), para conductores y repartidores (decisión del autor: el trabajo en línea queda fuera, porque sus cifras son mucho más inciertas y en su mayoría ocasionales). En el escenario bajo trabajan <span id="pl-etc-b">—</span> millones de ETC, que suman <span id="pl-plus-b">—</span> mil millones de horas de plustrabajo, <span id="pl-pct-b">—</span> sobre la masa mundial central; en el alto, <span id="pl-etc-a">—</span> millones de ETC, <span id="pl-plus-a">—</span> mil millones de horas y <span id="pl-pct-a">—</span>. El efecto es pequeño porque la tasa de plusvalor de estas plataformas es baja (<span id="pl-e-b">—</span> a <span id="pl-e-a">—</span>): el conductor o el repartidor trabaja la mayor parte de su jornada para reponer su subsistencia y su vehículo, y la comisión que retiene la plataforma, descontados sus costos, es una parte menor de la tarifa. El sesgo de la medición central es, entonces, hacia abajo pero acotado.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>País o región</th>
@@ -757,7 +772,7 @@
 <td>Eurostat, piloto 2022: 0,65 % de la población de 15 a 64 años en el último mes; 22,7 % de ellos, más de 30 h al mes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="fuente">Fuentes: IBGE (2025), PNAD Contínua, módulo de trabajo por plataformas digitales (2024); Ministerio de Transporte de China y Meituan, citados por Caixin (2025); NITI Aayog (2022); Atkins, Brummet y Johnson (2025), encuesta EPOP (NBER); Eurostat (2023), estadísticas experimentales de empleo en plataformas digitales; Uber, resultados del cuarto trimestre de 2024. Cálculo propio.</p>
 <details class="como">
 <summary>¿Cómo se calculan los escenarios?</summary>
@@ -811,7 +826,7 @@
 <h2 id="el-narco-capital-cocaina-y-drogas-sinteticas">El narco-capital: cocaína y drogas sintéticas</h2>
 <p class="llano">Una rama entera de la división capitalista del trabajo social, la que la legalidad vigente declara criminal, emplea fuerza de trabajo pagada por debajo de su costo de subsistencia, y aun trabajo esclavo. Como el valor de una mercancía no depende de que la hayan producido trabajadores con derechos o trabajo forzado, sino del tiempo de trabajo socialmente necesario, esa rama es una fuente de plustrabajo (Jiménez Cea, 2026; Márquez Covarrubias, 2023). Esta sección intenta medir cuánto pesa con las reglas del mapa, separando dos cosas que en el dinero aparecen juntas: el <strong>plustrabajo que se produce</strong> en el cultivo, la transformación y el transporte, y la <strong>renta que se apropia</strong> gracias a la prohibición, que se paga con salarios y rentas de los consumidores y entra en la economía formal mediante el lavado de dinero. Son escenarios declarados, con supuestos a la vista; no entran en la estimación central.</p>
 <p class="llano">El resultado tiene dos escalas. En la escala mundial, el plustrabajo producido en el circuito de la cocaína y de los sintéticos mexicanos es muy pequeño: entre <span class="nc-sp-b">—</span> y <span class="nc-sp-a">—</span> de la masa mundial de plustrabajo en <span class="nc-anio">—</span>. La renta de la prohibición es mucho mayor: equivale a entre <span class="nc-rp-b">—</span> y <span class="nc-rp-a">—</span> de la masa mundial, o a <span class="nc-pp-b">—</span>–<span class="nc-pp-a">—</span> si se la trata como si fuera producida. En la escala nacional, el peso cambia de orden: el ingreso de la cocaína que captan las organizaciones colombianas equivale a cerca del <span class="nc-col-b">—</span> de la masa de plustrabajo de Colombia (el plustrabajo producido por los jornaleros de la coca, a entre <span class="nc-colp-b">—</span> y <span class="nc-colp-a">—</span>), y los ingresos de exportación de los cárteles mexicanos a entre <span class="nc-mex-b">—</span> y <span class="nc-mex-a">—</span> de la de México. El poder de esta rama no se explica por las horas que explota, sino por la masa de dinero que se apropia sin producirla y que, lavada, se convierte en capital en la economía formal.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Resultado (<span class="nc-anio">—</span>)</th>
@@ -901,7 +916,7 @@
 <td><span class="nc-mexp-a">—</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="fuente">Fuentes: UNODC-SIMCI (2024), DEVIDA (2024) y UNODC (2025): hectáreas de coca; Mejía y Rico (2011): jornales por hectárea; Prieto-Curiel, Campedelli y Hope (2023): miembros de los cárteles mexicanos; Midgette et al. (2019), EMCDDA y Europol (2019, 2022): valor al menudeo en EE.UU. y la UE; Tobón y Mejía (2026): ingreso captado en Colombia; Kilmer et al. (2010): ingresos de exportación de los cárteles mexicanos; Banco Mundial y Penn World Table 11.0: PIB y horas trabajadas; para las tasas de plusvalor y las masas nacionales, la estimación central del mapa. Los supuestos propios se indican en el cálculo. Cálculo propio.</p>
 <details class="como">
 <summary>¿Cómo se calcula?</summary>
@@ -913,7 +928,7 @@
 </details>
 <h3 id="la-mineria-ilegal-de-oro">La minería ilegal de oro</h3>
 <p class="llano">La minería ilegal de oro es una actividad propia del narco-capital: los mismos grupos armados que controlan los territorios de la coca controlan los ríos y las minas, y en Colombia y Perú el oro ilegal ya mueve tanto dinero como la cocaína. Aquí rige el mismo criterio: todo trabajo sometido a un capital produce plusvalor, tenga o no salario: los asalariados de las dragas, retroexcavadoras y socavones, quienes trabajan forzados o por deudas, quienes se reparten la producción con el dueño de la maquinaria y quienes están obligados a vender al grupo armado. Su trabajo necesario es el valor de los medios de subsistencia que reciben. Sólo los mineros realmente independientes forman valor sin plusvalor, y la extorsión de los grupos armados es apropiación de un plusvalor ya producido. Hay una diferencia decisiva con la cocaína: el oro ilegal se vende al precio mundial, una vez lavado en los mercados legales, de modo que no existe un sobreprecio de la prohibición. En el escenario bajo, el plustrabajo producido en la minería ilegal de oro de América del Sur equivale a <span class="or-sp-b">—</span> de la masa mundial en <span class="or-anio">—</span>; en el alto, a <span class="or-sp-a">—</span>: más que en todo el circuito de la cocaína. Si sólo se contara a los asalariados en sentido estricto, serían <span class="or-spa-b">—</span> y <span class="or-spa-a">—</span>. En la escala nacional pesa mucho más: las exportaciones de oro ilegal de Perú equivalen a cerca del <span class="or-per-b">—</span> de la masa de plustrabajo del país, y el oro ilegal de Colombia, a cerca del <span class="or-col-b">—</span> de la suya.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Minería ilegal de oro, América del Sur (<span class="or-anio">—</span>)</th>
@@ -993,7 +1008,7 @@
 <td><span class="or-col-a">—</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="fuente">Fuentes: IPE (2025): exportaciones de oro ilegal de Perú; FACT Coalition (2025): parte de Perú en el oro ilegal de la región; Tobón y Mejía (2026): oro ilegal en Colombia; Banco Mundial y Pact (2019): trabajadores de la minería artesanal y en pequeña escala; Banco Mundial y Penn World Table 11.0: PIB y horas trabajadas; para las tasas de plusvalor y las masas nacionales, la estimación central del mapa. Cálculo propio.</p>
 <details class="como">
 <summary>¿Cómo se calcula la minería ilegal de oro?</summary>
@@ -1004,7 +1019,7 @@
 </details>
 <h3 id="la-mineria-ilegal-de-oro-en-africa">La minería ilegal de oro en África</h3>
 <p class="llano">África es el mayor productor de oro no declarado del mundo. La minería artesanal ocupa a millones de personas en el Sahel, en África occidental y oriental y en el este de la RDC; la mayor parte de su oro sale de contrabando, sobre todo hacia los Emiratos Árabes Unidos, y en Burkina Faso, Malí, Níger y el este de la RDC los grupos armados gravan las minas para financiarse. Rige el mismo criterio que en América del Sur. En buena parte de esta minería un «patrocinador» adelanta el equipo y se reparte la producción con los mineros, sin pagar salario: ese trabajo está sometido a un capital y produce plusvalor, igual que el de los niños y el trabajo forzado en los pozos. En el escenario bajo, el plustrabajo producido en la minería de oro no declarada de África equivale a <span class="oa-sp-b">—</span> de la masa mundial en <span class="oa-anio">—</span>; en el alto, a <span class="oa-sp-a">—</span>: más del triple que en América del Sur y mucho más que todo el circuito de la cocaína. Contando sólo a los asalariados en sentido estricto, serían <span class="oa-spa-b">—</span> y <span class="oa-spa-a">—</span>. El sentido de la transferencia depende de la medida. Con la productividad media mundial, el oro se vende por mucho menos que el valor de las horas gastadas en extraerlo: los mineros africanos ceden entre <span class="oa-ced-b">—</span> y <span class="oa-ced-a">—</span> miles de millones de dólares de valor a intermediarios, contrabandistas y refinadoras, casi todos fuera de África. Con la productividad de los países productores, que es muy baja, el mismo oro deja una renta de <span class="oa-rn-b">—</span> a <span class="oa-rn-a">—</span> miles de millones, que se quedan quienes controlan la tierra y el comercio. En Ghana, el oro de la pequeña minería sin licencia equivale a cerca del <span class="oa-gha-b">—</span> del PIB.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Minería de oro no declarada, África (<span class="oa-anio">—</span>)</th>
@@ -1079,7 +1094,7 @@
 <td><span class="oa-gha-a">—</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="fuente">Fuentes: Swissaid (2024): oro de la minería artesanal africana no declarado; Banco Mundial y Pact (2019): trabajadores de la minería artesanal y en pequeña escala; Srem (2026): pequeña minería y mineros sin licencia en Ghana; Banco Mundial y Penn World Table 11.0: PIB y horas trabajadas; para las tasas de plusvalor, la estimación central del mapa. Cálculo propio.</p>
 <details class="como">
 <summary>¿Cómo se calcula la minería ilegal de oro en África?</summary>
@@ -1095,7 +1110,7 @@
 <h4 id="el-valor-en-el-mercado-mundial-y-la-renta-de-la-tierra-usurpada">El valor en el mercado mundial y la renta de la tierra usurpada</h4>
 <p>El oro, el cobalto, la madera o la cocaína se producen para el mercado mundial, y el valor es una categoría de la totalidad social. Por eso la medida central expresa el valor de sus horas con la productividad media mundial (μ̄); la de los países productores queda como contraste. Las horas trabajadas, el plustrabajo y la tasa de plusvalor son los mismos en las dos medidas. Cambia lo que se compara con el precio, y cada una responde a una pregunta distinta.</p>
 <p class="llano">La medida mundial muestra cuánto trabajo entregan estas ramas al mercado mundial por el precio que reciben. La nacional muestra la ventaja de quien controla la tierra frente a los demás capitales de su país: la <strong>renta de la tierra usurpada</strong>. Es renta del suelo, del subsuelo y del mar. Quien extrae minerales, tala o pesca ilegalmente salta el monopolio que Estados o propietarios privados tienen sobre yacimientos, bosques y aguas, y se queda con la renta que ellos cobrarían.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Miles de millones de dólares, <span class="cr-anio">—</span> (escenarios bajo – alto)</th>
@@ -1120,7 +1135,7 @@
 <td><span class="cr-cedn-b">—</span> – <span class="cr-cedn-a">—</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>El valor cedido debe leerse como un máximo. μ̄ cuenta cada hora como una hora social media, pero el tiempo de trabajo socialmente necesario de cada rama lo fijan las condiciones medias de sus propios productores, incluidas las grandes minas mecanizadas. Una parte de las horas gastadas con pico y batea no llega a contar como valor en el mercado mundial.</p>
 <div class="tablewrap"><table><thead><tr><th>Línea</th><th>Plustrabajo producido, escenario bajo</th><th>Plustrabajo producido, escenario alto</th><th>Renta apropiada, bajo</th><th>Renta apropiada, alto</th><th>Valor cedido, bajo</th><th>Valor cedido, alto</th></tr></thead><tbody id="t-crim"></tbody></table></div>
 
@@ -1349,7 +1364,7 @@
 
 <p class="fuente">Fuentes: estimación central del proyecto; Penn World Table 11.0 (Feenstra, Inklaar y Timmer, 2015; versión 11.0, 2025).</p>
 <p class="llano">Las estimaciones publicadas coinciden en lo principal: la rentabilidad del capital en China cae desde la crisis de 2008, aunque discrepan en la medida y en el sector.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Estimación</th>
@@ -1390,7 +1405,7 @@
 <td>de <span class="cn-tasa00">—</span> % a <span class="cn-tasa">—</span> %</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="capital-estatal-capital-privado-y-la-deuda">Capital estatal, capital privado y la deuda</h3>
 <p class="llano">El Estado chino es propietario de la mayor parte de las grandes empresas, que compiten en el mercado mundial como cualquier otro capital: doce de las cincuenta mayores corporaciones del mundo por ingresos son chinas, y diez de ellas son estatales (véase «Billonarios, monopolios y concentración de la riqueza»). Entre las cien mayores empresas cotizadas, las privadas pasaron del 8 % de la capitalización en 2010 al 55 % a mediados de 2021; la ofensiva regulatoria contra las plataformas las bajó al 33,5 % a mediados de 2024, y el auge de la inteligencia artificial las devolvió al 41 % a mediados de 2026. La acumulación descansó en el crédito: la deuda de hogares y empresas no financieras subió de <span class="cn-dp08">—</span> % del PIB en 2008 a <span class="cn-dp">—</span> % en <span class="cn-d-a">—</span>, la de los hogares de <span class="cn-dh08">—</span> % a <span class="cn-dh">—</span> %, y la del gobierno de <span class="cn-dg08">—</span> % a <span class="cn-dg">—</span> %.</p>
 <div class="legend" id="l-china-deuda"></div>
@@ -1618,9 +1633,9 @@
 <p>Investigación doctoral de Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, aprobada para su candidatura al Doctorado en Sociología (ICSyH-BUAP), que concluirá en agosto de 2029, realizada con una beca de la SECIHTI (número 4052073). Gracias a la clase trabajadora mexicana, que hace posible esta beca. Marco teórico: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>Cómo citar: Jiménez Cea (2026), <em>Mapa cognitivo del capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Código abierto (MIT) y datos derivados (CC BY 4.0) en <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="descargas/">Descargas</a>. <a href="metodologia.html">Metodología</a>. <a href="glosario.html">Glosario</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Editar los textos</a>.</p>
 </footer>
-<script src="app.js?v=0ab55c42612222010"></script>
-<script src="explorador.js?v=0ab55c42612222010" defer></script>
+<script src="app.js?v=476989e2612222124"></script>
+<script src="explorador.js?v=476989e2612222124" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="sitio.js?v=0ab55c42612222010"></script>
+<script src="sitio.js?v=476989e2612222124"></script>
 </body>
 </html>
