@@ -8,15 +8,16 @@ window.GLOBO_TEXTOS = {
  },
  "escenas": {
   "interfaz": {
+   "apertura": "Each point of light is 10,000 productive workers",
    "analisis": "Analysis",
    "capas": "Layers",
    "recorrer": "Tour",
    "cerrar": "Close",
    "ficha": "All the data for this country",
    "puntos": "Points",
-   "puntos_obreros": "Productive proletariat (100,000 each)",
-   "puntos_plus": "Mass of surplus labour (100m h each)",
-   "puntos_plus_neto": "Net mass of surplus labour (100m h each)",
+   "puntos_obreros": "Productive proletariat (10,000 each)",
+   "puntos_plus": "Mass of surplus labour (10m h each)",
+   "puntos_plus_neto": "Net mass of surplus labour (10m h each)",
    "puntos_ninguno": "No points",
    "escena": "Back to the scene",
    "libre": "Your own map",
@@ -64,9 +65,9 @@ window.GLOBO_TEXTOS = {
    "escenas": "Scenes"
   },
   "leyenda": {
-   "obreros": "100,000 productive proletarians",
-   "plus": "100 million hours of surplus labour",
-   "plus_neto": "100 million hours of net surplus labour",
+   "obreros": "10,000 productive proletarians",
+   "plus": "10 million hours of surplus labour",
+   "plus_neto": "10 million hours of net surplus labour",
    "icio": "Value transfer: 50 million hours per particle, from the country that cedes (red) to the one that receives (blue)",
    "mineria": "The planetary mine: 500 million dollars per particle, in the colour of its group",
    "minas": "Ochre square: hours worked in mining",
@@ -84,12 +85,12 @@ window.GLOBO_TEXTOS = {
    "industria": "Grey square: arms companies in SIPRI's Top 100",
    "antag": "Waves: epicentres of revolts and general strikes since 2018; the red and ochre ones, with class content",
    "focos": "Diamond: region with the most protests in the year (ACLED); dashed ring: labour protests in China (CDM)",
-   "hambre": "100,000 undernourished people",
+   "hambre": "10,000 undernourished people",
    "hambruna": "Pulsing ring: population in catastrophe (IPC Phase 5)",
-   "vivienda": "200,000 people on less than 3 dollars a day",
+   "vivienda": "20,000 people on less than 3 dollars a day",
    "riqueza": "Gold circle: billionaires; blue square: headquarters of the 50 largest corporations",
    "salud": "Blue ring: the twelve highest suicide rates",
-   "mujeres": "100 women killed in a year",
+   "mujeres": "one woman killed in a year",
    "mujeres2": "Pink ring: the twelve highest rates",
    "imperialismo": "Diamond: contested territory; blue value chain, ochre planetary mine, red genocide",
    "reaccion": "Triangle: the networks lead the government (red), take part in it (orange) or support it (yellow)"
@@ -100,11 +101,12 @@ window.GLOBO_TEXTOS = {
    "valor": "{n}m",
    "cifra": "productive workers in {anio}",
    "glosa": "Almost half live in two countries: {a} ({na} million) and {b} ({nb}). The other classes are also reproduced out of the new value they create.",
-   "clave_1": "One point of light: 100,000 productive workers",
+   "clave_1": "One point of light: 10,000 productive workers",
    "nota": "Shared out by the population of towns and countryside, not by place of work"
   },
   "plustrabajo": {
    "nombre": "Surplus labour",
+   "altura": "Height: the country’s mass of surplus labour",
    "titulo": "The Earth by surplus labour",
    "titulo_2": "The Earth by its billionaires",
    "valor": "{n}bn",
@@ -117,6 +119,7 @@ window.GLOBO_TEXTOS = {
   },
   "transferencias": {
    "nombre": "Transfers",
+   "altura": "Height: countries that cede hours sink; those that receive them rise",
    "titulo": "The labour that changes country",
    "valor": "{n}bn",
    "cifra": "hours pass from one country to another through trade ({anio})",
@@ -127,6 +130,7 @@ window.GLOBO_TEXTOS = {
   },
   "mina": {
    "nombre": "Planetary mine",
+   "altura": "Height: the same resource rent",
    "titulo": "The planetary mine",
    "valor": "${n}bn",
    "cifra": "in minerals and metals crosses borders ({anio})",
@@ -171,21 +175,23 @@ window.GLOBO_TEXTOS = {
   },
   "hambre": {
    "nombre": "Granary and hunger",
+   "altura": "Depth: the larger the undernourished share of the population, the deeper the country sinks",
    "titulo": "Hunger amid abundance",
    "valor": "{n}m",
    "cifra": "undernourished people in the world ({anio})",
    "glosa": "{kcal} plant kilocalories are produced per person per day; about {ader} are needed. Grain travels as a commodity: towards those who can pay for it, not towards those who are hungry.",
-   "clave_1": "One point: 100,000 undernourished people",
+   "clave_1": "One point: 10,000 undernourished people",
    "clave_2": "One particle: 2 trillion kilocalories changing country",
    "nota": "Largest flows of the year, from 2010. Colour: undernourished population"
   },
   "pobreza": {
    "nombre": "Poverty",
+   "altura": "Depth: the larger that share of the population, the deeper the country sinks",
    "titulo": "Living on less than three dollars",
    "valor": "{n}m",
    "cifra": "people live on less than 3 dollars a day ({anio})",
    "glosa": "{n} billion live on less than 8.30 dollars, {p}% of humanity. In rich countries poverty takes another form: {h} million homeless people recorded in 39 countries (OECD).",
-   "clave_1": "One point: 200,000 people on less than 3 dollars a day",
+   "clave_1": "One point: 20,000 people on less than 3 dollars a day",
    "nota": "2021 dollars at purchasing power parity. World Bank surveys, interpolated between years; where recent data are missing the last figure is kept. Colour: population on less than 8.30 dollars"
   },
   "ia": {
@@ -200,6 +206,7 @@ window.GLOBO_TEXTOS = {
   },
   "criminal": {
    "nombre": "Cocaine and gold",
+   "altura": "Height: the same number of lines",
    "titulo": "The criminal branch",
    "valor": "{a}–{b}%",
    "cifra": "of the world mass of surplus value, 2024 (low and high scenarios)",
@@ -211,6 +218,7 @@ window.GLOBO_TEXTOS = {
   },
   "imperialismo": {
    "nombre": "Imperialism",
+   "altura": "Height: countries that income leaves sink; those that receive it rise",
    "titulo": "Military bases and the drain of surplus value",
    "valor": "{n}bn",
    "cifra": "hours of surplus labour leave low- and middle-income countries each year",
@@ -224,6 +232,7 @@ window.GLOBO_TEXTOS = {
   },
   "reaccion": {
    "nombre": "Reaction",
+   "altura": "Height: countries where these forces lead, join or support the government rise",
    "titulo": "The networks of the new right",
    "valor": "{n}",
    "cifra": "countries in international networks of the new right; they lead the government in {m}",
@@ -237,16 +246,18 @@ window.GLOBO_TEXTOS = {
   },
   "mujeres": {
    "nombre": "Women",
+   "altura": "Height: the same hours of care",
    "titulo": "The labour that goes unpaid",
    "valor": "{n}bn",
    "cifra": "hours of unpaid care work a day in the world; women do {p}% of them (ILO)",
    "glosa": "Capital needs labour power to be reproduced, and that reproduction is done above all by women, largely without pay.",
-   "clave_1": "One point: 100 women killed in a year",
+   "clave_1": "One point: one woman killed in a year",
    "nota": "Shared out by population, not by place of the killing; countries without records are missing. Colour: women's daily hours of unpaid care work",
    "fijo": "Latest figure for each country"
   },
   "malestar": {
    "nombre": "Mental health",
+   "altura": "Height: the same rate",
    "titulo": "Distress in reproduction",
    "valor": "{n}",
    "cifra": "deaths by suicide per 100,000 inhabitants in the world, {anio} (WHO)",
@@ -258,7 +269,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "Who works",
     "titulo": "Who makes the things you use?",
     "cifra": "people work for a wage and create surplus value ({anio})",
-    "texto": "Each point of light is 100,000 people who work for a wage and whose labour makes a capital grow: in factories, fields, mines, workshops and transport. Marx called them <strong>productive workers</strong>. Almost half live in two countries: {a} ({na} million) and {b} ({nb}).",
+    "texto": "Each point of light is 10,000 people who work for a wage and whose labour makes a capital grow: in factories, fields, mines, workshops and transport. Marx called them <strong>productive workers</strong>. Almost half live in two countries: {a} ({na} million) and {b} ({nb}).",
     "pista": "Turn the Earth and look for the places where most lights gather.",
     "pensar": "Look at the label on your clothes or your phone. Which country was it made in? Are there many lights there?",
     "lejos": "“Productive” does not mean useful or important. Cooking at home, caring for others or teaching in a state school are necessary kinds of work, but they create no surplus value for a capital. The word says which labour valorises capital, not which work is worthwhile."
@@ -324,7 +335,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "Hunger",
     "titulo": "If there is food for everyone, why is there hunger?",
     "cifra": "people do not get enough to eat ({anio})",
-    "texto": "The world produces {kcal} plant kilocalories per person per day, and about {ader} are needed. There would be enough for everyone. And yet each point is 100,000 people who go hungry. Food is a <strong>commodity</strong>: it travels to those who can pay for it, not to those who need it.",
+    "texto": "The world produces {kcal} plant kilocalories per person per day, and about {ader} are needed. There would be enough for everyone. And yet each point is 10,000 people who go hungry. Food is a <strong>commodity</strong>: it travels to those who can pay for it, not to those who need it.",
     "pista": "Follow the yellow particles: they are grains and other foods moving from country to country.",
     "pensar": "What would have to change for food to reach hungry people first?",
     "lejos": "Part of those calories is not eaten by people: it feeds animals, becomes fuel or is lost. Marx distinguished between the use-value of a thing, that it serves some purpose, and its value, which allows it to be sold. When value rules, abundance and hunger can exist at the same time."
@@ -333,7 +344,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "Poverty",
     "titulo": "Can you live on three dollars a day?",
     "cifra": "people live on less than 3 dollars a day ({anio})",
-    "texto": "Each point is 200,000 people who live on less than three dollars a day. {n} billion live on less than 8.30 dollars, {p}% of humanity. In rich countries poverty looks different: {h} million homeless people recorded in 39 countries.",
+    "texto": "Each point is 20,000 people who live on less than three dollars a day. {n} billion live on less than 8.30 dollars, {p}% of humanity. In rich countries poverty looks different: {h} million homeless people recorded in 39 countries.",
     "pista": "Move the year and see where the lights go out and where they do not.",
     "pensar": "Make a list of what is spent on you in a day. What would be left out with three dollars?",
     "lejos": "These dollars are adjusted so that they buy the same everywhere. The three-dollar line measures only the most extreme misery: someone living on four is still poor. And poverty is not only having little. It is depending on selling one's own labour power, or finding no one to sell it to."
@@ -378,7 +389,7 @@ window.GLOBO_TEXTOS = {
     "nombre": "Care",
     "titulo": "Who cooks, cleans and cares?",
     "cifra": "hours of unpaid care every day; women do {p}% of them (ILO)",
-    "texto": "For someone to be able to go to work, another person cooked, washed and looked after the children or the grandparents. That <strong>care work</strong> is hardly ever paid, and it is done above all by women. The stronger the colour, the more hours a day. The points show another side of that inequality: each one is 100 women killed in a year.",
+    "texto": "For someone to be able to go to work, another person cooked, washed and looked after the children or the grandparents. That <strong>care work</strong> is hardly ever paid, and it is done above all by women. The stronger the colour, the more hours a day. The points show another side of that inequality: each one is a woman killed in a year.",
     "pista": "Choose a country and see under “Analysis” how many hours women spend and how many men do.",
     "pensar": "Who does those tasks in your home? How many hours a day?",
     "lejos": "Capital needs there to be workers every morning, but it does not pay for the work of raising and caring for them. Silvia Federici, Leopoldina Fortunati and Roswitha Scholz explain in different ways how patriarchy and capitalism are related. Under “Analysis” you can compare them."
@@ -941,7 +952,7 @@ window.GLOBO_TEXTOS = {
  },
  "como": {
   "titulo": "How is it calculated?",
-  "texto": "<strong>Economies and figures.</strong> The 181 economies and all their figures are those of the central estimate of the world mass of surplus labour («World mass in hours» on the home page and «World scale» in the methodology): productive proletarians, hours, rate of surplus value in hours and gross and net mass of surplus labour, 2000 to 2025. The globe makes no new value calculations.</p>\n<p><strong>Representation.</strong> Each point and each particle is a fixed quantity: a point stands for 100,000 productive proletarians, 100 million hours of surplus labour, 100,000 undernourished people, 200,000 people in extreme poverty or 100 women killed; a particle, for 50 million hours (10 million for AI), 500 million dollars, 10 million TIV, 2 trillion kilocalories or 50,000 participants, depending on the scene. Points are shared out by the population of localities, not by place of occurrence. In the surplus labour scene the sphere is deformed until each country takes up an area proportional to its surplus labour (2025) or to its billionaires (2026): a diffusion cartogram, using the method of Gastner and Newman (2004) carried over to the sphere; the ocean and the economies without data keep their size, and measured economies without billionaires shrink to 4% of theirs. In the class struggle scene the clock moves by months: the waves last as long as each episode.</p>\n<p><strong>Location within each country.</strong> Statistics give the number of productive proletarians in each country, not their place of work. The total is divided into an agricultural and a non-agricultural part: in the 42 WIOD countries, with the share of agriculture in the wage labourers of their productive industries, the same basis as the central estimate (in China the central estimate counts no agricultural wage labourers); elsewhere, with the share of agriculture in the wage labourers of market industries according to ILO surveys. The non-agricultural part is shared out among cities of more than 15,000 inhabitants (up to 120 per country) and the agricultural part among localities of 1,000 to 15,000 inhabitants (up to 150 per country), always by population (GeoNames). Localities indicate rural settlement, not cropland; each point on the globe is a fixed quantity of people or hours.</p>\n<p><strong>Per inhabitant.</strong> Population from the Penn World Table 11.0; 2024 and 2025 extend the average growth of 2018–2023. Twelve small economies without population in the PWT have no per-inhabitant figures. Daily minutes = mass of surplus labour ÷ population ÷ 365 × 60.</p>\n<p><strong>Value transfers between countries (ICIO).</strong> With the OECD world input–output tables («Values and prices»), for each pair of economies the trade in both directions (only the capitalist part of the exporting industry) and the hours of direct and indirect labour it contains are computed. If a dollar of what country B sells to country A contains more hours than a dollar of what A sells to B, in exchange at equal value A receives labour time from B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), where V is the mean of trade in both directions. The largest transfers of the year are drawn (2000–2024). The sum by country does not exactly match the transfer by country in «Values and prices», which compares all of a country's exports with all of its imports.</p>\n<p><strong>The planetary mine.</strong> Trade of the mining industries (coal, oil and gas, metal ores, other mining) and of basic metals between each pair of economies, from the OECD ICIO tables; the largest flows of the year in dollars are drawn, and each arc also gives the hours of direct and indirect labour it contains. Squares measure hours worked in mining in each ICIO economy; the «Natural resource rents» colour, the World Bank estimate (to 2021). The labels and each country's card give its share of world production of each mineral according to World Mining Data 2026 (Austrian Federal Ministry of Finance; 65 minerals, 168 countries, 2020–2024); as their physical units are not comparable, different minerals are not added together. Follows Arboleda (2020).</p>\n<p><strong>Appropriation by AI corporations.</strong> Operating profit for the latest fiscal year of Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom and AMD («AI corporations»), shared out by region according to the revenues each declares in its 10-K report and, within each region, according to countries' GDP. It assumes the same margin in all regions. Sales recorded by billing location (Nvidia, Broadcom) attribute to Taiwan or Singapore sales to assemblers working for customers in other countries. In hours: profit ÷ μ̄, the average monetary expression of labour time.</p>\n<p><strong>Cocaine and gold routes.</strong> Schematic legs documented by UNODC (cocaine, according to seizures in 2018–2021), Swissaid (African gold, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA and Pardo-Herrera (2022). Width follows tonnes where the source gives them; otherwise it only distinguishes high volume, low volume or documented flow.</p>\n<p><strong>Criminal branch.</strong> Low and high 2024 scenarios from «Narco-capital and the criminal branch»; producing countries are those declared by the sources of each line.</p>\n<p><strong>War and arms.</strong> Organised violence: UCDP Georeferenced Event Dataset 26.1, deaths ('best') of each event summed in 0.5° cells by year and type (state-based conflict, non-state conflict, one-sided violence against civilians). Arms transfers: SIPRI register of major conventional arms delivered in 2000–2025; each deal's delivered TIV is shared equally among its delivery years, non-state actors are assigned to the country where they operate, and the arcs add up the five years to the selected one, as SIPRI does. TIVs measure volume, not price. Industry: arms and military services revenues of the SIPRI Top 100 by home country. Military expenditure: SIPRI via World Bank («War and arms» section).</p>\n<p><strong>Class antagonism.</strong> Strong episodes of revolt from 2018 to October 2026: those in Carnegie's Global Protest Tracker that meet at least one of four criteria (a peak of 100,000 people or more, three months or more, a national general strike, or repression with ten or more deaths), plus the general strikes that Carnegie does not record; general strikes, epicentres and deaths verified one by one with their source. Explicit class content: a general strike, or a trigger in labour or in the price of the means of subsistence. Each circle is drawn at the episode's epicentre and accumulates from 2018 to the selected year. Working days lost to strikes: ILO, IRdata (some 40 economies since 2018). Protests and violent demonstrations per million inhabitants, and the fifteen regions with most events each year: ACLED, aggregated data (Asia, Africa, the Middle East and Latin America from 2018; Europe and the US from 2020; Canada and Oceania from 2021). China: China Dissent Monitor (Freedom House), aggregate figures only. «Class antagonism» section of the home page. <strong>Planetary granary and hunger.</strong> Plant calories produced: production of each primary plant product in FAO food balance sheets (2010–2024) times the kilocalories per kilo of the same product in world food supply, without counting sugar or oils twice (except palm oil); it includes what goes to feed, biofuels and losses. Arcs: reported imports of nine staple foods in the FAOSTAT detailed trade matrix, converted to kilocalories with food composition tables (an approximation); the 140 largest pairs of the year. Hunger: FAO prevalence and number of undernourished people and food insecurity (FIES scale); catastrophe (IPC Phase 5) from the Global Report on Food Crises 2026."
+  "texto": "<strong>Economies and figures.</strong> The 181 economies and all their figures are those of the central estimate of the world mass of surplus labour («World mass in hours» on the home page and «World scale» in the methodology): productive proletarians, hours, rate of surplus value in hours and gross and net mass of surplus labour, 2000 to 2025. The globe makes no new value calculations.</p>\n<p><strong>Representation.</strong> Each point and each particle is a fixed quantity: a point stands for 10,000 productive proletarians, 10 million hours of surplus labour, 10,000 undernourished people, 20,000 people in extreme poverty or one woman killed; a particle, for 50 million hours (10 million for AI), 500 million dollars, 10 million TIV, 2 trillion kilocalories or 50,000 participants, depending on the scene. In several scenes countries rise or sink with the magnitude given in the key. Points are shared out by the population of localities, not by place of occurrence. In the surplus labour scene the sphere is deformed until each country takes up an area proportional to its surplus labour (2025) or to its billionaires (2026): a diffusion cartogram, using the method of Gastner and Newman (2004) carried over to the sphere; the ocean and the economies without data keep their size, and measured economies without billionaires shrink to 4% of theirs. In the class struggle scene the clock moves by months: the waves last as long as each episode.</p>\n<p><strong>Location within each country.</strong> Statistics give the number of productive proletarians in each country, not their place of work. The total is divided into an agricultural and a non-agricultural part: in the 42 WIOD countries, with the share of agriculture in the wage labourers of their productive industries, the same basis as the central estimate (in China the central estimate counts no agricultural wage labourers); elsewhere, with the share of agriculture in the wage labourers of market industries according to ILO surveys. The non-agricultural part is shared out among cities of more than 15,000 inhabitants (up to 120 per country) and the agricultural part among localities of 1,000 to 15,000 inhabitants (up to 150 per country), always by population (GeoNames). Localities indicate rural settlement, not cropland; each point on the globe is a fixed quantity of people or hours.</p>\n<p><strong>Per inhabitant.</strong> Population from the Penn World Table 11.0; 2024 and 2025 extend the average growth of 2018–2023. Twelve small economies without population in the PWT have no per-inhabitant figures. Daily minutes = mass of surplus labour ÷ population ÷ 365 × 60.</p>\n<p><strong>Value transfers between countries (ICIO).</strong> With the OECD world input–output tables («Values and prices»), for each pair of economies the trade in both directions (only the capitalist part of the exporting industry) and the hours of direct and indirect labour it contains are computed. If a dollar of what country B sells to country A contains more hours than a dollar of what A sells to B, in exchange at equal value A receives labour time from B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), where V is the mean of trade in both directions. The largest transfers of the year are drawn (2000–2024). The sum by country does not exactly match the transfer by country in «Values and prices», which compares all of a country's exports with all of its imports.</p>\n<p><strong>The planetary mine.</strong> Trade of the mining industries (coal, oil and gas, metal ores, other mining) and of basic metals between each pair of economies, from the OECD ICIO tables; the largest flows of the year in dollars are drawn, and each arc also gives the hours of direct and indirect labour it contains. Squares measure hours worked in mining in each ICIO economy; the «Natural resource rents» colour, the World Bank estimate (to 2021). The labels and each country's card give its share of world production of each mineral according to World Mining Data 2026 (Austrian Federal Ministry of Finance; 65 minerals, 168 countries, 2020–2024); as their physical units are not comparable, different minerals are not added together. Follows Arboleda (2020).</p>\n<p><strong>Appropriation by AI corporations.</strong> Operating profit for the latest fiscal year of Microsoft, Alphabet, Amazon, Meta, Nvidia, Oracle, Broadcom and AMD («AI corporations»), shared out by region according to the revenues each declares in its 10-K report and, within each region, according to countries' GDP. It assumes the same margin in all regions. Sales recorded by billing location (Nvidia, Broadcom) attribute to Taiwan or Singapore sales to assemblers working for customers in other countries. In hours: profit ÷ μ̄, the average monetary expression of labour time.</p>\n<p><strong>Cocaine and gold routes.</strong> Schematic legs documented by UNODC (cocaine, according to seizures in 2018–2021), Swissaid (African gold, 2024–2026), GI-TOC, FACT Coalition, Chatham House, LBMA and Pardo-Herrera (2022). Width follows tonnes where the source gives them; otherwise it only distinguishes high volume, low volume or documented flow.</p>\n<p><strong>Criminal branch.</strong> Low and high 2024 scenarios from «Narco-capital and the criminal branch»; producing countries are those declared by the sources of each line.</p>\n<p><strong>War and arms.</strong> Organised violence: UCDP Georeferenced Event Dataset 26.1, deaths ('best') of each event summed in 0.5° cells by year and type (state-based conflict, non-state conflict, one-sided violence against civilians). Arms transfers: SIPRI register of major conventional arms delivered in 2000–2025; each deal's delivered TIV is shared equally among its delivery years, non-state actors are assigned to the country where they operate, and the arcs add up the five years to the selected one, as SIPRI does. TIVs measure volume, not price. Industry: arms and military services revenues of the SIPRI Top 100 by home country. Military expenditure: SIPRI via World Bank («War and arms» section).</p>\n<p><strong>Class antagonism.</strong> Strong episodes of revolt from 2018 to October 2026: those in Carnegie's Global Protest Tracker that meet at least one of four criteria (a peak of 100,000 people or more, three months or more, a national general strike, or repression with ten or more deaths), plus the general strikes that Carnegie does not record; general strikes, epicentres and deaths verified one by one with their source. Explicit class content: a general strike, or a trigger in labour or in the price of the means of subsistence. Each circle is drawn at the episode's epicentre and accumulates from 2018 to the selected year. Working days lost to strikes: ILO, IRdata (some 40 economies since 2018). Protests and violent demonstrations per million inhabitants, and the fifteen regions with most events each year: ACLED, aggregated data (Asia, Africa, the Middle East and Latin America from 2018; Europe and the US from 2020; Canada and Oceania from 2021). China: China Dissent Monitor (Freedom House), aggregate figures only. «Class antagonism» section of the home page. <strong>Planetary granary and hunger.</strong> Plant calories produced: production of each primary plant product in FAO food balance sheets (2010–2024) times the kilocalories per kilo of the same product in world food supply, without counting sugar or oils twice (except palm oil); it includes what goes to feed, biofuels and losses. Arcs: reported imports of nine staple foods in the FAOSTAT detailed trade matrix, converted to kilocalories with food composition tables (an approximation); the 140 largest pairs of the year. Hunger: FAO prevalence and number of undernourished people and food insecurity (FIES scale); catastrophe (IPC Phase 5) from the Global Report on Food Crises 2026."
  },
  "fuentes": {
   "texto": "Sources: the project's central estimate (ILO, OECD, WIOD, TiM, PWT 11.0; see «World scale» in the methodology); OECD ICIO tables (2025, 2026); ILO, employment by status and activity; SEC, 10-K reports; World Bank, natural resource rents; World Mining Data 2026; Arboleda (2020); UNODC (2023); Swissaid (2024, 2025, 2026); GI-TOC (2026); FACT Coalition (2025); UCDP GED 26.1; SIPRI transfer register and Top 100; SIPRI and UCDP via the World Bank; FAOSTAT (food balance sheets, detailed trade matrix, food security); Global Report on Food Crises 2026; Carnegie Endowment, Global Protest Tracker (2026); ILO, IRdata; ACLED (Raleigh, Kishi and Linke 2023); China Dissent Monitor (Freedom House); criminal branch: see «Narco-capital and the criminal branch»; population: Penn World Table 11.0; cities and localities: GeoNames (CC BY 4.0); polygons: Natural Earth (public domain) via world-atlas; relief: image from three-globe (MIT); globe: three.js (MIT); photographs: Wikimedia Commons, with author and licence on each card."
@@ -984,7 +995,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "inicio",
     "titulo": "The world's productive proletariat",
-    "texto": "Each point of light is 100,000 productive proletarians: the wage labourers whose labour produces surplus value. Six in ten live in Asia; China and India account for almost half of the world mass of surplus labour."
+    "texto": "Each point of light is 10,000 productive proletarians: the wage labourers whose labour produces surplus value. Six in ten live in Asia; China and India account for almost half of the world mass of surplus labour."
    },
    {
     "clave": "campo",
@@ -1044,7 +1055,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "indigencia",
     "titulo": "Destitution and housing",
-    "texto": "In 2024, some 820 million people lived on less than 3 dollars a day, and almost half of humanity, some 3.8 billion, on less than 8.30. The points mark extreme poverty, 200,000 people each: Nigeria, the DRC, Pakistan, Ethiopia, India, Mozambique, Uganda, Kenya. Housing is lacking in the centres too: the US has some 746,000 homeless people, Germany some 532,000; in the OECD countries with data, housing has become more expensive relative to income since 2000."
+    "texto": "In 2024, some 820 million people lived on less than 3 dollars a day, and almost half of humanity, some 3.8 billion, on less than 8.30. The points mark extreme poverty, 20,000 people each: Nigeria, the DRC, Pakistan, Ethiopia, India, Mozambique, Uganda, Kenya. Housing is lacking in the centres too: the US has some 746,000 homeless people, Germany some 532,000; in the OECD countries with data, housing has become more expensive relative to income since 2000."
    },
    {
     "clave": "riqueza",

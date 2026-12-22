@@ -11,15 +11,16 @@ cabecera:
 # la lucha de clases y pies de las fotografías. {n}, {anio}, {a}… son los datos que el globo inserta: no borrarlos.
 escenas:
   interfaz:
+    apertura: Cada punto de luz son 10.000 obreros productivos
     analisis: Análisis
     capas: Capas
     recorrer: Recorrer
     cerrar: Cerrar
     ficha: Todos los datos del país
     puntos: Puntos
-    puntos_obreros: Proletariado productivo (100.000 cada uno)
-    puntos_plus: Masa de plustrabajo (100 M h cada uno)
-    puntos_plus_neto: Masa neta de plustrabajo (100 M h cada uno)
+    puntos_obreros: Proletariado productivo (10.000 cada uno)
+    puntos_plus: Masa de plustrabajo (10 M h cada uno)
+    puntos_plus_neto: Masa neta de plustrabajo (10 M h cada uno)
     puntos_ninguno: Sin puntos
     escena: Volver a la escena
     libre: Mapa a medida
@@ -65,9 +66,9 @@ escenas:
     forma_2: Billonarios
     escenas: Escenas
   leyenda:
-    obreros: 100.000 proletarios productivos
-    plus: 100 millones de horas de plustrabajo
-    plus_neto: 100 millones de horas de plustrabajo neto
+    obreros: 10.000 proletarios productivos
+    plus: 10 millones de horas de plustrabajo
+    plus_neto: 10 millones de horas de plustrabajo neto
     icio: 'Transferencia de valor: 50 millones de horas por partícula, del que cede (rojo) al que recibe
       (azul)'
     mineria: 'La mina planetaria: 500 millones de dólares por partícula, con el color de su grupo'
@@ -90,12 +91,12 @@ escenas:
       de clase'
     focos: 'Rombo: región con más protestas del año (ACLED); anillo discontinuo: protestas laborales en
       China (CDM)'
-    hambre: 100.000 personas subalimentadas
+    hambre: 10.000 personas subalimentadas
     hambruna: 'Anillo pulsante: población en catástrofe (fase 5 de la CIF)'
-    vivienda: 200.000 personas con menos de 3 dólares diarios
+    vivienda: 20.000 personas con menos de 3 dólares diarios
     riqueza: 'Círculo dorado: billonarios; cuadrado azul: sedes de las 50 mayores corporaciones'
     salud: 'Anillo azul: las doce tasas de suicidio más altas'
-    mujeres: 100 mujeres asesinadas en un año
+    mujeres: una mujer asesinada en un año
     mujeres2: 'Anillo rosa: las doce tasas más altas'
     imperialismo: 'Rombo: territorio en disputa; azul cadena de valor, ocre mina planetaria, rojo genocidio'
     reaccion: 'Triángulo: las redes encabezan el gobierno (rojo), lo integran (naranja) o lo apoyan (amarillo)'
@@ -106,10 +107,11 @@ escenas:
     cifra: de obreros productivos en {anio}
     glosa: 'Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}). Del valor nuevo que crean
       se reproducen también las demás clases.'
-    clave_1: 'Un punto de luz: 100.000 obreros productivos'
+    clave_1: 'Un punto de luz: 10.000 obreros productivos'
     nota: Repartidos según la población de las ciudades y del campo, no según el lugar de trabajo
   plustrabajo:
     nombre: Plustrabajo
+    altura: 'Altura: masa de plustrabajo del país'
     titulo: La Tierra según el plustrabajo
     titulo_2: La Tierra según sus billonarios
     valor: '{n} mil M'
@@ -124,6 +126,7 @@ escenas:
     nota: 'Color: tasa de plusvalor, en horas'
   transferencias:
     nombre: Transferencias
+    altura: 'Altura: se hunden los países que ceden horas y se elevan los que las reciben'
     titulo: El trabajo que cambia de país
     valor: '{n} mil M'
     cifra: de horas pasan de un país a otro por el comercio ({anio})
@@ -134,6 +137,7 @@ escenas:
     nota: 'Se dibujan los mayores pares de cada año. Color del país: saldo (rojo cede, azul recibe)'
   mina:
     nombre: Mina planetaria
+    altura: 'Altura: la misma renta de los recursos'
     titulo: La mina planetaria
     valor: '{n} mil M'
     cifra: de dólares en minerales y metales cruzan fronteras ({anio})
@@ -180,22 +184,24 @@ escenas:
       en el punto máximo. Color del país: tasa de plusvalor'
   hambre:
     nombre: Granero y hambre
+    altura: 'Profundidad: cuanto mayor es la parte subalimentada de la población, más se hunde el país'
     titulo: El hambre en la abundancia
     valor: '{n} M'
     cifra: de personas subalimentadas en el mundo ({anio})
     glosa: 'Se producen {kcal} kilocalorías vegetales por persona y día; hacen falta unas {ader}. El grano
       viaja como mercancía: hacia quien puede pagarlo, no hacia quien tiene hambre.'
-    clave_1: 'Un punto: 100.000 personas subalimentadas'
+    clave_1: 'Un punto: 10.000 personas subalimentadas'
     clave_2: 'Una partícula: 2 billones de kilocalorías que cambian de país'
     nota: 'Mayores flujos del año, desde 2010. Color: población subalimentada'
   pobreza:
     nombre: Pobreza
+    altura: 'Profundidad: cuanto mayor es esa parte de la población, más se hunde el país'
     titulo: Vivir con menos de tres dólares
     valor: '{n} M'
     cifra: de personas viven con menos de 3 dólares diarios ({anio})
     glosa: 'Con menos de 8,30 dólares viven {n} mil millones, el {p} % de la humanidad. En los países
       ricos la pobreza toma otra forma: {h} millones de personas sin hogar registradas en 39 países (OCDE).'
-    clave_1: 'Un punto: 200.000 personas con menos de 3 dólares diarios'
+    clave_1: 'Un punto: 20.000 personas con menos de 3 dólares diarios'
     nota: 'Dólares de 2021 en paridad de poder adquisitivo. Encuestas del Banco Mundial, interpoladas
       entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos
       de 8,30 dólares'
@@ -212,6 +218,7 @@ escenas:
     fijo: Último ejercicio anual de cada empresa
   criminal:
     nombre: Cocaína y oro
+    altura: 'Altura: el mismo número de líneas'
     titulo: La rama criminal
     valor: '{a}–{b} %'
     cifra: de la masa mundial de plusvalor, 2024 (escenarios bajo y alto)
@@ -224,6 +231,7 @@ escenas:
     fijo: Escenarios de 2024
   imperialismo:
     nombre: Imperialismo
+    altura: 'Altura: se hunden los países de los que sale renta y se elevan los que la reciben'
     titulo: Bases militares y drenaje de plusvalor
     valor: '{n} mil M'
     cifra: de horas de plustrabajo salen al año de los países de ingreso bajo y medio
@@ -238,6 +246,7 @@ escenas:
     fijo: 'Bases: lista vigente. Renta: último dato'
   reaccion:
     nombre: Reacción
+    altura: 'Altura: se elevan los países donde estas fuerzas encabezan el gobierno, lo integran o lo apoyan'
     titulo: Las redes de la nueva derecha
     valor: '{n}'
     cifra: países en redes internacionales de la nueva derecha; encabezan el gobierno en {m}
@@ -252,17 +261,19 @@ escenas:
     fijo: Diciembre de 2026
   mujeres:
     nombre: Mujeres
+    altura: 'Altura: las mismas horas de cuidados'
     titulo: El trabajo que no se paga
     valor: '{n} mil M'
     cifra: de horas diarias de cuidados no pagados en el mundo; el {p} % las hacen mujeres (OIT)
     glosa: El capital necesita que la fuerza de trabajo se reproduzca, y esa reproducción la hacen sobre
       todo mujeres, en gran parte sin pago.
-    clave_1: 'Un punto: 100 mujeres asesinadas en un año'
+    clave_1: 'Un punto: una mujer asesinada en un año'
     nota: 'Repartidas según la población, no por lugar del hecho; faltan países sin registro. Color: horas
       diarias de cuidados no pagados de las mujeres'
     fijo: Último dato de cada país
   malestar:
     nombre: Salud mental
+    altura: 'Altura: la misma tasa'
     titulo: El malestar en la reproducción
     valor: '{n}'
     cifra: muertes por suicidio por cada 100.000 habitantes en el mundo, {anio} (OMS)
@@ -274,7 +285,7 @@ escenas:
       nombre: Quién trabaja
       titulo: ¿Quién hace las cosas que usas?
       cifra: de personas trabajan por un salario y crean plusvalor ({anio})
-      texto: 'Cada punto de luz son 100.000 personas que trabajan por un salario y cuyo trabajo hace crecer
+      texto: 'Cada punto de luz son 10.000 personas que trabajan por un salario y cuyo trabajo hace crecer
         un capital: en fábricas, campos, minas, talleres y transportes. Marx las llamó **obreros productivos**.
         Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}).'
       pista: Gira la Tierra y busca dónde se juntan más luces.
@@ -370,7 +381,7 @@ escenas:
       titulo: Si hay comida para todos, ¿por qué hay hambre?
       cifra: de personas no comen lo suficiente ({anio})
       texto: 'Se producen {kcal} kilocalorías vegetales por persona y día, y hacen falta unas {ader}. Alcanzaría
-        para todos. Y sin embargo cada punto son 100.000 personas que pasan hambre. La comida es una **mercancía**:
+        para todos. Y sin embargo cada punto son 10.000 personas que pasan hambre. La comida es una **mercancía**:
         viaja hacia quien puede pagarla, no hacia quien la necesita.'
       pista: 'Sigue las partículas amarillas: son granos y otros alimentos que cambian de país.'
       pensar: ¿Qué tendría que cambiar para que la comida llegara primero a quien tiene hambre?
@@ -381,7 +392,7 @@ escenas:
       nombre: La pobreza
       titulo: ¿Se puede vivir con tres dólares al día?
       cifra: de personas viven con menos de 3 dólares diarios ({anio})
-      texto: 'Cada punto son 200.000 personas que viven con menos de tres dólares al día. Con menos de 8,30
+      texto: 'Cada punto son 20.000 personas que viven con menos de tres dólares al día. Con menos de 8,30
         dólares viven {n} mil millones, el {p} % de la humanidad. En los países ricos la pobreza se ve de
         otra manera: {h} millones de personas sin hogar registradas en 39 países.'
       pista: Mueve el año y mira dónde se apagan las luces y dónde no.
@@ -450,7 +461,7 @@ escenas:
       texto: 'Para que alguien pueda ir a trabajar, otra persona cocinó, lavó y cuidó a los niños o a los
         abuelos. Ese **trabajo de cuidados** casi nunca se paga, y lo hacen sobre todo mujeres. Cuanto más
         intenso es el color, más horas al día. Los puntos muestran otra cara de esa desigualdad: cada uno
-        son 100 mujeres asesinadas en un año.'
+        es una mujer asesinada en un año.'
       pista: Elige un país y mira en «Análisis» cuántas horas dedican las mujeres y cuántas los hombres.
       pensar: En tu casa, ¿quién hace esas tareas? ¿Cuántas horas al día?
       lejos: El capital necesita que haya trabajadores cada mañana, pero no paga el trabajo de criarlos
@@ -849,10 +860,11 @@ como:
 
 
     **Representación.** Cada punto y cada partícula es una cantidad fija: un punto
-    vale 100.000 proletarios productivos, 100 millones de horas de plustrabajo,
-    100.000 personas subalimentadas, 200.000 personas en pobreza extrema o 100
-    mujeres asesinadas; una partícula, 50 millones de horas (10 millones en la IA), 500 millones de dólares, 10 millones de TIV, 2 billones de kilocalorías
-    o 50.000 participantes, según la escena. Los
+    vale 10.000 proletarios productivos, 10 millones de horas de plustrabajo,
+    10.000 personas subalimentadas, 20.000 personas en pobreza extrema o una
+    mujer asesinada; una partícula, 50 millones de horas (10 millones en la IA), 500 millones de dólares, 10 millones de TIV, 2 billones de kilocalorías
+    o 50.000 participantes, según la escena. En varias escenas los países se elevan o
+    se hunden según la magnitud que indica la leyenda. Los
     puntos se reparten según la población de las localidades, no por el lugar del
     hecho. En la escena del plustrabajo, la esfera se deforma hasta que cada país
     ocupa una superficie proporcional a su plustrabajo (2025) o a sus billonarios
@@ -1055,7 +1067,7 @@ recorrido:
     - clave: inicio
       titulo: El proletariado productivo del mundo
       texto: >-
-        Cada punto de luz son 100.000 proletarios productivos: los asalariados cuyo
+        Cada punto de luz son 10.000 proletarios productivos: los asalariados cuyo
         trabajo produce plusvalor. Seis de cada diez viven en Asia; China e India
         concentran casi la mitad de la masa mundial de plustrabajo.
     - clave: campo
@@ -1147,7 +1159,7 @@ recorrido:
       texto: >-
         En 2024, unos 820 millones de personas vivían con menos de 3 dólares diarios,
         y casi la mitad de la humanidad, unos 3.800 millones, con menos de 8,30. Los
-        puntos marcan la pobreza extrema, 200.000 personas cada uno: Nigeria, la RDC,
+        puntos marcan la pobreza extrema, 20.000 personas cada uno: Nigeria, la RDC,
         Pakistán, Etiopía, India, Mozambique, Uganda, Kenia. También en los centros
         falta la vivienda: en EE.UU. hay unas 746.000 personas sin hogar, en Alemania
         unas 532.000; en los países de la OCDE con datos, la vivienda se encareció
