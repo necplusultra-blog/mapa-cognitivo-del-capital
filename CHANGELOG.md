@@ -11,7 +11,7 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 **Pestaña Mapa nueva** (`site/mapa.js`)
 
 - Seis escenas: decisiones, trayectorias, relieve, quiebres, mundo, y categorías y series. Cada cálculo es un hilo que cambia de forma de una escena a otra.
-- **Versión pedagógica** (idea del hijo de Pablo): ocho pasos en lenguaje llano, con una pista, una pregunta y un texto «Para ir más lejos», en español e inglés. Se abre con un botón desde todas las páginas.
+- **Versión pedagógica**: ocho pasos en lenguaje llano, con una pista, una pregunta y un texto «Para ir más lejos», en español e inglés. Se abre con un botón desde todas las páginas.
 - Textos en `contenido/mapa.yml`, grupo «escenas», editables en Pages CMS.
 - La figura anterior, con su recorrido y sus descargas en PNG y SVG, queda en `lamina.html`.
 
