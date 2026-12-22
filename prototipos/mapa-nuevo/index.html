@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mapa nuevo</title>
+<meta name="claude:search" content="Prototipo de la pestaña Mapa del Mapa cognitivo del capital: los 352 cálculos de la tasa de ganancia de EE.UU. y los 24 mundiales como hilos que pasan de árbol de decisiones a trayectorias, relieve, quiebres y mapa de series, con una versión pedagógica en ocho pasos, en español e inglés.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="mapa.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Mapa interactivo de los cálculos de la tasa de ganancia"></canvas>
+<div id="rotulos"></div>
+<div id="tip" hidden></div>
+<header><b id="marca"></b><div id="barra"><button id="b-ped" type="button" aria-pressed="false"></button><button id="b-enc" type="button"></button><span id="idioma"><button id="l-es" type="button" lang="es" aria-label="Español">ES</button><button id="l-en" type="button" lang="en" aria-label="English">EN</button></span></div></header>
+<main aria-live="polite">
+  <h1 id="titulo"></h1><p id="cifra"></p>
+  <section id="ficha" hidden></section>
+  <div id="lectura"><p id="glosa"></p><p id="nota"></p>
+    <div id="separar"><label><span id="l-dec"></span><select id="dec"></select></label><div id="leyenda"></div></div>
+    <div id="mas" hidden><p id="pensar"></p><details id="lejos"></details></div></div>
+  <div id="pasos"><button id="ant" type="button"></button><button id="sig" type="button"></button><span id="paso"></span></div>
+</main>
+<footer><nav id="escenas"></nav><div id="tiempo"><button id="tocar" type="button"></button><output id="anio" for="regla"></output><div class="pista"><svg id="serie" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true"></svg><input id="regla" type="range" step="1" aria-label="Año / Year"></div></div></footer>
+<p id="carga">Cargando los datos del mapa<span></span></p>
+<script type="module" src="mapa.js"></script>
+</body>
+</html>
