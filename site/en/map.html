@@ -1,44 +1,37 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map — Cognitive Map of Capital</title>
 <meta name="description" content="Interactive figure of the project: the set of possible calculations of the rate of profit according to the theoretical decisions of contemporary Marxist literature, for the United States and the world, with their structural breaks and the series published on the site.">
+<meta name="theme-color" content="#080b10">
 <link rel="alternate" hreflang="es" href="../mapa.html">
-<link rel="stylesheet" href="../style.css?v=4fec9782612220739">
-<link rel="stylesheet" href="../mapa.css?v=4fec9782612220739">
+<link rel="stylesheet" href="../mapa.css?v=b15877a2612220849">
+<script type="importmap">{"imports":{"three":"./../vendor/three/three.module.min.js","orbita":"./../vendor/three/OrbitControls.js"}}</script>
 </head>
-<body class="pagina-mapa">
-<a class="saltar" href="#panel">Skip to panel</a>
-<header class="barra">
+<body data-base="../" data-lang="en">
+<a class="saltar" href="#texto">Skip to panel</a>
+<canvas id="lienzo" role="img" aria-label="The set of possible calculations of the rate of profit in the United States and the world according to the different theoretical decisions of contemporary Marxist literature"></canvas>
+<div id="rotulos"></div>
+<div id="tip" hidden></div>
+<header>
   <a class="marca" href="./">Cognitive Map of Capital</a>
-  <nav aria-label="Pages"><a href="map.html" aria-current="page">Map</a><a href="globe.html">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a><span class="idioma" role="group" aria-label="Language / Idioma"><a class="cambiar-idioma" href="../mapa.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span></nav>
+  <nav id="sitio" aria-label="Pages"><a href="map.html" aria-current="page">Map</a><a href="globe.html">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav>
+  <div id="barra"><button id="b-ped" type="button" aria-pressed="false"></button><button id="b-sim" type="button" aria-expanded="false" aria-controls="cajon"></button><button id="b-enc" type="button"></button><button id="b-menu" type="button" aria-expanded="false" aria-controls="sitio"></button><span id="idioma" role="group" aria-label="Idioma / Language"><a class="cambiar-idioma" href="../mapa.html" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span aria-current="true">EN</span></span></div>
 </header>
-<div class="escenario">
-  <div class="figura">
-    <div class="cab-figura">
-      <div class="rotulo"><div class="kicker">Interactive figure · Cognitive Map of Capital</div>
-        <h1>The set of possible calculations of the rate of profit in the United States and the world according to the different theoretical decisions of contemporary Marxist literature</h1>
-        <p class="bajada">Each calculation combines explicit theoretical decisions; all are published, not one chosen. Hover over or click an element to read it in the panel.</p></div>
-      <div class="mandos" role="toolbar" aria-label="Toolbar">
-        <button class="btn-recorrer" id="btn-recorrer" aria-pressed="false">Tour</button>
-        <button id="btn-simbolos" aria-pressed="false">Symbols</button>
-        <span class="grupo"><button id="menos" aria-label="Zoom out">−</button><button id="mas" aria-label="Zoom in">+</button><button id="encuadre">Reset view</button></span>
-        <span class="grupo"><button id="png">PNG</button><button id="svg">SVG</button></span>
-      </div>
-    </div>
-    <div class="lamina" id="lamina">
-      <div id="estado" aria-live="polite"></div>
-      <section class="guia" id="guia" hidden aria-live="polite" aria-label="Recorrido guiado"></section>
-      <div class="simbolos" id="simbolos" hidden role="dialog" aria-label="Símbolos y expresiones"></div>
-    </div>
-  </div>
-  <aside class="panel" id="panel" aria-live="polite"></aside>
-</div>
-<script src="mapa-textos.js?v=4fec9782612220739"></script>
-<script src="../mapa-cognitivo.js?v=4fec9782612220739"></script>
-<script src="../explorador.js?v=4fec9782612220739"></script>
-<script src="../mapa-pagina.js?v=4fec9782612220739"></script>
+<main id="texto" aria-live="polite" tabindex="-1">
+  <h1 id="titulo">The set of possible calculations of the rate of profit in the United States and the world according to the different theoretical decisions of contemporary Marxist literature</h1><p id="cifra"></p>
+  <section id="ficha" hidden></section>
+  <div id="lectura"><p id="glosa"></p><p id="nota"></p>
+    <div id="separar"><label><span id="l-dec"></span><select id="dec"></select></label><div id="leyenda"></div></div>
+    <div id="mas" hidden><p id="pensar"></p><details id="lejos"></details></div></div>
+  <div id="pasos"><button id="ant" type="button"></button><button id="sig" type="button"></button><span id="paso"></span></div>
+</main>
+<section id="cajon" hidden></section>
+<footer><nav id="escenas" aria-label="Scenes"></nav><div id="tiempo"><button id="tocar" type="button"></button><output id="anio" for="regla"></output><div class="pista"><svg id="serie" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true"></svg><input id="regla" type="range" step="1" aria-label="Year"></div></div></footer>
+<p id="carga">…<span></span></p>
+<script src="mapa-textos.js?v=b15877a2612220849"></script>
+<script type="module" src="../mapa.js?v=b15877a2612220849"></script>
 </body>
 </html>

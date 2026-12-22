@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloads — Cognitive Map of Capital</title>
+<meta name="theme-color" content="#080b10">
 <link rel="alternate" hreflang="es" href="../descargas/">
-<link rel="stylesheet" href="../style.css?v=4fec9782612220739">
+<link rel="stylesheet" href="../style.css?v=b15877a2612220849">
 </head>
 <body class="doc">
 <a class="saltar" href="#contenido">Skip to content</a>
 <header class="barra">
   <a class="marca" href="./">Cognitive Map of Capital</a>
-  <nav aria-label="Pages"><a href="map.html">Map</a><a href="globe.html">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html" aria-current="page">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a><span class="idioma" role="group" aria-label="Language / Idioma"><a class="cambiar-idioma" href="../descargas/" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span></nav>
+  <button class="menu" type="button" aria-expanded="false">Pages</button><nav aria-label="Pages"><a href="map.html">Map</a><a href="globe.html">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html" aria-current="page">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav>
+  <a class="ped" href="map.html#ped">Learning version</a>
+  <span class="idioma" role="group" aria-label="Language / Idioma"><a class="cambiar-idioma" href="../descargas/" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span>
 </header>
 <div class="portada">
 <h1 id="downloads">Downloads</h1>
@@ -186,5 +189,6 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
 });
 </script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
+<script src="../sitio.js?v=b15877a2612220849"></script>
 </body>
 </html>
