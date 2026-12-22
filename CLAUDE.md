@@ -6,4 +6,5 @@
 - Lo que muestra el sitio es manifestación fenoménica, no demostración categorial: evita formulaciones que sugieran «medir la distancia a un tope».
 - Verifica localmente con `python run.py --sin-descarga` y renderiza el sitio antes de hacer push.
 - Los textos del sitio se editan en `contenido/` (Markdown; guía en `contenido/LEEME.md`), no en `site/*.html`, que se genera con `python -m sismografo.paginas` (también lo hace `run.py`). El marco de las páginas está en `plantillas/`; el estilo, en `site/style.css`.
+- Tres lenguajes, un solo diseño: `site/style.css` y `site/sitio.js` (páginas de texto), `site/mapa.*` (Mapa) y `site/globo.*` (Globo). El ocre señala lo que se puede pulsar; los demás colores son de los datos. Todo texto nuevo va en `contenido/` (español e inglés) con su campo en `.pages.yml`.
 - Cada gráfico debe tener su desplegable «¿Cómo se calcula?» actualizado cuando cambie el método, y debajo un párrafo `{: .fuente }` con la fuente de sus datos (en español y en inglés).

@@ -659,7 +659,7 @@ function drawCrim(CR) {
     yy += lh;
     rs.forEach((r) => {
       svg.append('rect').attr('x', ml).attr('y', yy).attr('width', Math.max(1, x(r.v) - ml)).attr('height', bh - 2)
-        .style('fill', col(r)).style('opacity', r.esc === 'bajo' ? 0.55 : 1);
+        .style('fill', r.esc === 'bajo' ? `color-mix(in srgb, ${col(r)} 48%, #fff)` : col(r));
       svg.append('text').attr('x', x(r.v) + 4).attr('y', yy + bh - 3).attr('font-size', 11).style('fill', 'currentColor')
         .text(fmt(r.v) + (r.esc ? (EN ? (r.esc === 'bajo' ? ' (low)' : ' (high)') : (r.esc === 'bajo' ? ' (bajo)' : ' (alto)')) : ''));
       yy += bh; });

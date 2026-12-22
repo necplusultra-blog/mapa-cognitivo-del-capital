@@ -150,5 +150,6 @@ figcaption span{color:#d3cec0}figcaption small{font-size:13px;color:var(--gris);
 #lamina{position:fixed;inset:0;pointer-events:none;z-index:-1}
 #escenas button{flex:none}
 /* páginas del sitio: en línea si caben; si no, en un menú */
-@media(max-width:1240px){#b-menu{display:block}#sitio{display:none;position:absolute;top:44px;right:0;flex-direction:column;gap:0;margin:0;background:rgba(13,17,24,.97);border-radius:8px;padding:8px 20px}#sitio.abierto{display:flex}}
+@media(max-width:1400px){#b-menu{display:block}#sitio{display:none;position:absolute;top:44px;right:0;flex-direction:column;gap:0;margin:0;background:rgba(13,17,24,.97);border-radius:8px;padding:8px 20px}#sitio.abierto{display:flex}}
 header::before{content:"";position:absolute;inset:-14px -32px -14px;background:linear-gradient(rgba(8,11,16,.94) 45%,rgba(8,11,16,0));z-index:-1;pointer-events:none}
+#barra .ped{color:var(--ocre);text-decoration:none;border:1px solid rgba(233,207,155,.45);border-radius:6px;padding:0 14px;line-height:38px;margin-right:4px;white-space:nowrap}#barra .ped:hover{background:rgba(233,207,155,.14)}@media(max-width:860px){#barra .ped{display:none}}

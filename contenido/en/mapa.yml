@@ -12,6 +12,211 @@ cabecera:
   boton_alejar: Zoom out
   boton_acercar: Zoom in
   boton_encuadre: Reset view
+# Map scenes: «normal» is the standard version; «pedagogica», the one opened by the «Learning version» button.
+# {n}, {anio}, {min}… are filled in by the map: do not delete them. **bold** marks the concepts.
+escenas:
+  interfaz:
+    ped: Learning version
+    paginas: Pages
+    reproducir: Play
+    pausar: Pause
+    anterior: Previous
+    siguiente: Next
+    terminar: Back to the start
+    paso: Step {n} of {t}
+    color: Separate the threads by
+    sin: No decision
+    calculos: calculations
+    pensar: Something to think about
+    lejos: Going further
+    decisiones: Decisions of this calculation
+    tasa: Rate of profit
+    quiebres: Changes of course
+    ninguno: none
+    mediana: median
+    noaplica: not applicable
+    soltar: Release
+    carga: Loading the map data
+    error: 'The map could not be loaded: it needs a browser with WebGL 2.'
+    series: series
+    horas: h
+    eeuu: US
+    mundo: world
+    paises: countries
+    nec: to live on
+    plus: for the company
+    capital: 100 invested
+    ganancia: surplus value of the year
+    restablecer: Reset view
+    simbolos: Symbols
+    cerrar: Close
+    lamina: Printable plate (PNG and SVG)
+    tabla: Table of the calculations (CSV)
+  normal:
+    decisiones:
+      nombre: Decisions
+      titulo: Every fork is a theoretical decision
+      cifra: '{n}'
+      que: possible calculations of the US rate of profit
+      texto: 'There is no single way to measure the rate of profit. The threads start out together and
+        part whenever Marxist literature offers more than one answer: which sector, what counts as surplus
+        value, how capital is valued. All the calculations are published, not a chosen one.'
+      nota: Click a decision to separate the threads by colour, or a thread to read its decisions.
+    tiempo:
+      nombre: Trajectories
+      titulo: Levels differ; the movement is similar
+      cifra: '{med}'
+      que: median of the calculations in {anio} (100 = average of each)
+      texto: In {fin}, levels range from {min} to {max}%. Yet {baja} of the {n} calculations are lower
+        in 1982 than in 1966, and {sube} are higher in {fin} than in 1982.
+      nota: 'One thread: one calculation. Light line: the median.'
+    relieve:
+      nombre: Relief
+      titulo: The relief of the rate of profit
+      cifra: '{n}'
+      que: calculations side by side, from 1948 to {fin}
+      texto: Height is the rate of each calculation relative to its own average. A valley that crosses
+        the whole relief is a fall that withstands theoretical decisions; one that takes up only a strip
+        depends on them.
+      nota: 'Colour: from the lowest rate to the highest. Drag to turn.'
+    quiebres:
+      nombre: Breaks
+      titulo: The years in which the trend changes
+      cifra: '{q}'
+      que: calculations record a structural break in {anioq}, the year with most coincidences
+      texto: Each row is a calculation and each spark, a year in which its trend breaks. When the sparks
+        of many rows line up, the break does not depend on one particular theoretical decision. No cut-off
+        is set in advance.
+      nota: 'Bars: calculations with a break in each year, out of {n}.'
+    mundo:
+      nombre: World
+      titulo: The world rate of profit
+      cifra: '{n}'
+      que: calculations with the Penn World Table, up to {p} countries
+      texto: The measure, the weighting, the inclusion of China and the panel of countries vary. In the
+        {cae} calculations that cover the whole period, the rate in {fin} is lower than in 1960.
+      nota: 'Turquoise threads: world. In the background, the US calculations. Light line: world median.'
+    series:
+      nombre: Categories and series
+      titulo: From the logic of capital to its forms of appearance
+      cifra: '{n}'
+      que: published series, in thirteen sections
+      texto: The series hang from the category they set out, in the order of categorial exposition (01–05).
+        The category comes first; the series are its phenomenal manifestation in prices and hours, not
+        its demonstration.
+      nota: Hover over a point to read the series and its expression; click a section to open it.
+  pedagogica:
+    jornada:
+      nombre: The working day
+      titulo: Who is the clock working for?
+      cifra: '{b}'
+      que: of every 8 hours go to the company (US, {anio})
+      texto: 'Imagine an 8-hour working day. In the first {a}, workers produce as much value as they receive
+        in wages: what they need to live on. For the rest of the day they go on producing, but that part
+        is not paid for. Marx called it **surplus labour**, and the value it creates, **surplus value**.'
+      pista: Move the year, below. In 1972 the first part lasted {a0}.
+      pensar: Wages seem to pay for all 8 hours. Why does nobody notice that part of them goes unpaid?
+      lejos: 'In a real working day one part does not come first and the other later: they are mixed in
+        every minute. The proportion between them is the **rate of surplus value**, e = s / v. It goes
+        unnoticed because wages appear as the price of labour, when they are the price of labour power.
+        Marx explains this in volume I of *Capital*, in the part on wages.'
+    ganancia:
+      nombre: Profit
+      titulo: What do 100 dollars yield?
+      cifra: '{r}'
+      que: dollars of surplus value for every 100 invested ({anio})
+      texto: 'Each golden bar is a dollar put into machines, buildings and software: there are 100. The
+        red ones are the surplus value obtained with them in a year. That ratio is the **rate of profit**.
+        Making a gain is not enough for companies: they compare how much they gain with how much they
+        invested.'
+      pista: Move the year and watch the number of red bars change.
+      pensar: If surplus value is created by labour, what may happen when more and more is invested in
+        machines and less in workers?
+      lejos: 'Only one of the 352 calculations is used here: surplus value over net fixed capital (r =
+        s / K), with the within-industry correction. Marx divides by all the capital advanced, wages included.
+        That the rate tends to fall, and that there are forces that counteract the fall, is the subject
+        of part three of volume III of *Capital*.'
+    decisiones:
+      nombre: The decisions
+      titulo: Why are there {n} answers?
+      cifra: '{n}'
+      que: ways of calculating the same rate of profit
+      texto: 'No office publishes Marx’s rate of profit: it has to be calculated. And to calculate it,
+        decisions have to be made. Should banks be included? Is a patent capital? People who study Marx
+        do not always agree. At every doubt the path splits, like the branches of a tree, until there
+        are {n} threads.'
+      pista: Tap a decision, above, and watch the threads separate by colour.
+      pensar: If someone shows you a single number, what would you ask before believing it?
+      lejos: 'Publishing every calculation makes it impossible to pick the most convenient one. What holds
+        in almost all of them does not depend on one particular decision; what changes from one to another
+        shows what is under debate, and that debate is theoretical: data alone do not settle it.'
+    tiempo:
+      nombre: The years
+      titulo: Does profit go up or down?
+      cifra: '{med}'
+      que: middle value in {anio} (100 = what is normal for each thread)
+      texto: 'Each thread is one of the answers, since 1948. They do not agree on the number: in {fin}
+        they range from {min} to {max} dollars for every 100. But they have a similar shape. Of the {n}
+        threads, {baja} are lower in 1982 than in 1966, and {sube} are higher in {fin} than in 1982.'
+      pista: Press “Play” to watch the years go by.
+      pensar: If {n} people measure in different ways and almost all of them see the same thing, what
+        does that tell you?
+      lejos: 'To compare shapes and not sizes, each thread is divided by its own average. What you see
+        is the **manifestation** of the logic of capital in the statistics. It does not prove that logic:
+        understanding why it moves takes theory.'
+    quiebres:
+      nombre: The turns
+      titulo: When does the course change?
+      cifra: '{anioq}'
+      que: 'is the year in which most threads change course: {q} of {n}'
+      texto: 'Now each thread is a row. A red spark marks a year in which its trend changes: it was rising
+        and starts to fall, or the other way round, or its pace changes. If the sparks of many rows fall
+        in the same year, the change does not depend on a single way of calculating.'
+      pista: Look for other columns of sparks and see which year the bars mark.
+      pensar: '{anioq} comes after the oil crisis of 1973 and a world recession. What was happening in
+        your country at the time?'
+      lejos: 'The changes are found by a statistical method, not by a person: many cut-offs are tried
+        and the one that best describes the curve is kept (BIC criterion). A coincidence does not say
+        why it happened: that is for history to explain.'
+    relieve:
+      nombre: The landscape
+      titulo: A landscape made of profits
+      cifra: '{n}'
+      que: threads, side by side
+      texto: The same threads now form a mountain range. Where the ground is high and light, profit was
+        high; where it is low and dark, it was low. If a valley crosses the landscape from side to side,
+        almost every calculation sees that fall.
+      pista: Drag to turn the landscape and look for the valley of the early 1980s.
+      pensar: Why do some valleys take up only part of the landscape?
+      lejos: 'The strips of the relief are families of calculations: all corporations, non-financial corporations
+        and the business sector with different criteria of productive labour. Where the strips do not
+        match, a theoretical decision changes the result.'
+    mundo:
+      nombre: The world
+      titulo: And in the rest of the world?
+      cifra: '{cae} of {n}'
+      que: world calculations are lower in {fin} than in 1960
+      texto: 'These threads bring together data from up to {p} countries. There are several ways of doing
+        that too: with or without China, giving more weight to large economies or to those with more capital.
+        Here the long movement is downwards, unlike the United States since 1982.'
+      pista: Compare the turquoise threads with those of the US, in the background.
+      pensar: How can profit rise in one country while it falls in the world as a whole?
+      lejos: 'World data are coarser: they do not allow productive and unproductive labour to be separated,
+        so these rates measure profit in general and not surplus value. Part of the answer lies in the
+        value transfers between countries: you can see them on the Globe page.'
+    series:
+      nombre: All together
+      titulo: Everything is connected
+      cifra: '{n}'
+      que: data series, like {n} instruments measuring the same thing from different sides
+      texto: 'At the centre is the **logic of capital**: putting in money to get more money out, again
+        and again. The branches grow from there: how much surplus value is produced, how much labour yields,
+        where time goes and what limits it meets. Each point on the outside is a data series of the site.'
+      pista: Tap a branch to go to that part of the site.
+      pensar: It takes less time than before to produce what we need. Why don’t we work less?
+      lejos: 'The branches follow the order in which the categories are set out: surplus value and profit,
+        productive forces, disposable time and immanent limits. The limits are immanent because they do
+        not come from outside: capital produces them through its own development.'
 panel:
   boton_todos_simbolos: All symbols
   antetitulo: how to read the figure

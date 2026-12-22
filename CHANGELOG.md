@@ -1,8 +1,21 @@
 # Cambios
 
-## v1.4.0 (22 de diciembre de 2026)
+## v2.0.0 (diciembre de 2026)
 
-El globo nuevo reemplaza al anterior en la pestaña Globo (decisión de Pablo). Incluye todo lo de la v1.3.0, que no llegó a publicarse como versión aparte.
+Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógica. Incluye todo lo anotado abajo como v1.3.0, que no llegó a publicarse como versión aparte. Los textos anteriores del sitio no cambian.
+
+**Diseño**
+
+- Todas las páginas comparten el lenguaje visual del Mapa y del Globo: fondo oscuro, los 352 cálculos como hilos de luz en las portadas (`site/sitio.js`), gráficos que se trazan al entrar en pantalla, tablas largas con barra propia. Al imprimir, tinta sobre blanco.
+
+**Pestaña Mapa nueva** (`site/mapa.js`)
+
+- Seis escenas: decisiones, trayectorias, relieve, quiebres, mundo, y categorías y series. Cada cálculo es un hilo que cambia de forma de una escena a otra.
+- **Versión pedagógica** (idea del hijo de Pablo): ocho pasos en lenguaje llano, con una pista, una pregunta y un texto «Para ir más lejos», en español e inglés. Se abre con un botón desde todas las páginas.
+- Textos en `contenido/mapa.yml`, grupo «escenas», editables en Pages CMS.
+- La figura anterior, con su recorrido y sus descargas en PNG y SVG, queda en `lamina.html`.
+
+**Pestaña Globo nueva**
 
 - **Quince escenas**: proletariado, plustrabajo, transferencias, mina planetaria, guerra, armas, lucha de clases, granero y hambre, pobreza, IA, cocaína y oro, imperialismo, reacción, mujeres y salud mental. Cada punto y cada partícula es una cantidad fija.
 - **La esfera se deforma** según el plustrabajo o los billonarios de cada país (cartograma por difusión; Gastner y Newman, 2004).

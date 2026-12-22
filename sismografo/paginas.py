@@ -25,8 +25,8 @@ oculta: si (la sección aparece sólo cuando hay datos), lugar: portada | pie.
 
 La pestaña Mapa no tiene secciones: todos sus textos (cabecera, panel, fichas, símbolos, recorrido guiado, rótulos de
 la lámina) viven en contenido/mapa.yml y contenido/en/mapa.yml. Este módulo construye mapa.html (en/map.html) desde
-plantillas/mapa.html y escribe site/mapa-textos.js (site/en/mapa-textos.js), que leen mapa-cognitivo.js y
-mapa-pagina.js; lo que falte en el YAML se toma de los textos por defecto del código.
+plantillas/mapa.html y escribe site/mapa-textos.js (site/en/mapa-textos.js), que lee mapa.js (grupo «escenas»). La lámina
+anterior (lamina.html, en/plate.html) usa el mismo YAML; en ella, lo que falte se toma de los textos por defecto del código.
 """
 import glob, html, os, re
 
@@ -120,9 +120,9 @@ def _version():
 # Idiomas: los textos en inglés viven en contenido/en/<página>/ y sus plantillas en plantillas/en/; se publican en site/en/
 # con nombres de archivo en inglés. Los enlaces internos de los textos traducidos pueden escribirse con los nombres en
 # español: se reescriben al construir.
-NOMBRES = {'es': {'inicio': 'index.html', 'lectura': 'lectura.html', 'metodologia': 'metodologia.html', 'glosario': 'glosario.html', 'mapa': 'mapa.html',
+NOMBRES = {'es': {'inicio': 'index.html', 'lectura': 'lectura.html', 'metodologia': 'metodologia.html', 'glosario': 'glosario.html', 'mapa': 'mapa.html', 'lamina': 'lamina.html',
                   'globo': 'globo.html', 'descargas': os.path.join('descargas', 'index.html')},
-           'en': {'inicio': 'index.html', 'lectura': 'reading.html', 'metodologia': 'methodology.html', 'glosario': 'glossary.html', 'mapa': 'map.html',
+           'en': {'inicio': 'index.html', 'lectura': 'reading.html', 'metodologia': 'methodology.html', 'glosario': 'glossary.html', 'mapa': 'map.html', 'lamina': 'plate.html',
                   'globo': 'globe.html', 'descargas': 'downloads.html'}}
 
 
@@ -132,6 +132,7 @@ def _enlaces_en(h):
     h = re.sub(r'href="(\./)?glosario\.html', 'href="glossary.html', h)
     h = re.sub(r'href="(\./)?mapa\.html', 'href="map.html', h)
     h = re.sub(r'href="(\./)?globo\.html', 'href="globe.html', h)
+    h = re.sub(r'href="(\./)?lamina\.html', 'href="plate.html', h)
     h = re.sub(r'href="(\./)?descargas/"', 'href="downloads.html"', h)   # la página de descargas tiene versión inglesa
     h = re.sub(r'href="(\./)?descargas/', 'href="../descargas/', h)       # los archivos CSV son los mismos
     return h
@@ -170,6 +171,7 @@ def construir(dir_site=None):
             os.makedirs(os.path.dirname(fn_s), exist_ok=True)
             open(fn_s, 'w', encoding='utf-8').write(salida)
         _mapa(lang, base_c, base_p, destino, version)
+        _mapa(lang, base_c, base_p, destino, version, plantilla='lamina')   # la lámina anterior, para imprimir
         _mapa(lang, base_c, base_p, destino, version, pagina='globo')
 
 
@@ -224,7 +226,7 @@ def textos_mapa(lang='es', pagina='mapa'):
     return yaml.safe_load(open(fn, encoding='utf-8')) or {}
 
 
-def _mapa(lang, base_c, base_p, destino, version, pagina='mapa'):
+def _mapa(lang, base_c, base_p, destino, version, pagina='mapa', plantilla=None):
     """site/<pagina>-textos.js y <pagina>.html a partir de contenido/<pagina>.yml y plantillas/<pagina>.html.
     Sirve para la pestaña Mapa (mapa.yml → MAPA_TEXTOS) y para la pestaña Globo (globo.yml → GLOBO_TEXTOS)."""
     import json
@@ -234,7 +236,8 @@ def _mapa(lang, base_c, base_p, destino, version, pagina='mapa'):
     with open(os.path.join(destino, f'{pagina}-textos.js'), 'w', encoding='utf-8') as f:
         f.write('/* Generado por sismografo/paginas.py a partir de contenido/' + ('' if lang == 'es' else 'en/')
                 + f'{pagina}.yml: no editar aquí. */\nwindow.{pagina.upper()}_TEXTOS = ' + json.dumps(tx, ensure_ascii=False, indent=1) + ';\n')
-    fn_p = os.path.join(base_p, f'{pagina}.html')
+    plantilla = plantilla or pagina
+    fn_p = os.path.join(base_p, f'{plantilla}.html')
     if not os.path.exists(fn_p): return
     cab = crudo.get('cabecera') or {}
 
@@ -246,7 +249,7 @@ def _mapa(lang, base_c, base_p, destino, version, pagina='mapa'):
     salida = open(fn_p, encoding='utf-8').read().replace('{{version}}', version)
     salida = re.sub(r'\{\{cabecera\.(\w+)\}\}', campo, salida)
     if lang == 'en': salida = _enlaces_en(salida)
-    open(os.path.join(destino, NOMBRES[lang][pagina]), 'w', encoding='utf-8').write(salida)
+    open(os.path.join(destino, NOMBRES[lang][plantilla]), 'w', encoding='utf-8').write(salida)
 
 
 if __name__ == '__main__':

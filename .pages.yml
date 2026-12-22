@@ -184,6 +184,486 @@ content:
           - name: boton_encuadre
             label: "Botón encuadre"
             type: string
+      - name: escenas
+        label: "Escenas del mapa y versión pedagógica"
+        type: object
+        fields:
+          - name: interfaz
+            label: "Botones y rótulos"
+            type: object
+            fields:
+              - name: ped
+                label: "Versión pedagógica"
+                type: string
+              - name: paginas
+                label: "Páginas"
+                type: string
+              - name: reproducir
+                label: "Reproducir"
+                type: string
+              - name: pausar
+                label: "Pausar"
+                type: string
+              - name: anterior
+                label: "Anterior"
+                type: string
+              - name: siguiente
+                label: "Siguiente"
+                type: string
+              - name: terminar
+                label: "Volver al principio"
+                type: string
+              - name: paso
+                label: "Paso {n} de {t}"
+                type: string
+              - name: color
+                label: "Separar los hilos por"
+                type: string
+              - name: sin
+                label: "Ninguna decisión"
+                type: string
+              - name: calculos
+                label: "cálculos"
+                type: string
+              - name: pensar
+                label: "Para pensar"
+                type: string
+              - name: lejos
+                label: "Para ir más lejos"
+                type: string
+              - name: decisiones
+                label: "Decisiones de este cálculo"
+                type: string
+              - name: tasa
+                label: "Tasa de ganancia"
+                type: string
+              - name: quiebres
+                label: "Cambios de rumbo"
+                type: string
+              - name: ninguno
+                label: "ninguno"
+                type: string
+              - name: mediana
+                label: "mediana"
+                type: string
+              - name: noaplica
+                label: "no aplica"
+                type: string
+              - name: soltar
+                label: "Soltar"
+                type: string
+              - name: carga
+                label: "Cargando los datos del mapa"
+                type: string
+              - name: error
+                label: "No se pudo cargar el mapa: hace falta un navegador con WebGL"
+                type: string
+              - name: series
+                label: "series"
+                type: string
+              - name: horas
+                label: "h"
+                type: string
+              - name: eeuu
+                label: "EE.UU."
+                type: string
+              - name: mundo
+                label: "mundo"
+                type: string
+              - name: paises
+                label: "países"
+                type: string
+              - name: nec
+                label: "para vivir"
+                type: string
+              - name: plus
+                label: "para la empresa"
+                type: string
+              - name: capital
+                label: "100 invertidos"
+                type: string
+              - name: ganancia
+                label: "plusvalor del año"
+                type: string
+              - name: restablecer
+                label: "Encuadre"
+                type: string
+              - name: simbolos
+                label: "Símbolos"
+                type: string
+              - name: cerrar
+                label: "Cerrar"
+                type: string
+              - name: lamina
+                label: "Lámina para imprimir (PNG y SVG)"
+                type: string
+              - name: tabla
+                label: "Tabla de los cálculos (CSV)"
+                type: string
+          - name: normal
+            label: "Escenas"
+            type: object
+            fields:
+              - name: decisiones
+                label: "Decisiones"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: nota
+                    label: "Nota"
+                    type: text
+              - name: tiempo
+                label: "Trayectorias"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: nota
+                    label: "Nota"
+                    type: text
+              - name: relieve
+                label: "Relieve"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: nota
+                    label: "Nota"
+                    type: text
+              - name: quiebres
+                label: "Quiebres"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: nota
+                    label: "Nota"
+                    type: text
+              - name: mundo
+                label: "Mundo"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: nota
+                    label: "Nota"
+                    type: text
+              - name: series
+                label: "Categorías y series"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: nota
+                    label: "Nota"
+                    type: text
+          - name: pedagogica
+            label: "Versión pedagógica (ocho pasos)"
+            type: object
+            fields:
+              - name: jornada
+                label: "La jornada"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: ganancia
+                label: "La ganancia"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: decisiones
+                label: "Las decisiones"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: tiempo
+                label: "Los años"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: quiebres
+                label: "Los giros"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: relieve
+                label: "El paisaje"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: mundo
+                label: "El mundo"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: series
+                label: "Todo junto"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Cifra principal"
+                    type: string
+                  - name: que
+                    label: "Qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
       - name: panel
         label: Panel «Cómo leer la figura»
         type: object

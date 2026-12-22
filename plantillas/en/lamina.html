@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{cabecera.titulo_pestana}}</title>
+<meta name="description" content="{{cabecera.descripcion}}">
+<link rel="alternate" hreflang="es" href="../lamina.html">
+<link rel="stylesheet" href="../style.css?v={{version}}">
+<link rel="stylesheet" href="../lamina.css?v={{version}}">
+</head>
+<body class="pagina-mapa">
+<a class="saltar" href="#panel">{{cabecera.saltar}}</a>
+<header class="barra">
+  <a class="marca" href="./">Cognitive Map of Capital</a>
+  <nav aria-label="Pages"><a href="map.html">Map</a><a href="globe.html">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a><span class="idioma" role="group" aria-label="Language / Idioma"><a class="cambiar-idioma" href="../lamina.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span></nav>
+</header>
+<div class="escenario">
+  <div class="figura">
+    <div class="cab-figura">
+      <div class="rotulo"><div class="kicker">{{cabecera.antetitulo}}</div>
+        <h1>{{cabecera.titulo}}</h1>
+        <p class="bajada">{{cabecera.bajada}}</p></div>
+      <div class="mandos" role="toolbar" aria-label="Toolbar">
+        <button class="btn-recorrer" id="btn-recorrer" aria-pressed="false">{{cabecera.boton_recorrer}}</button>
+        <button id="btn-simbolos" aria-pressed="false">{{cabecera.boton_simbolos}}</button>
+        <span class="grupo"><button id="menos" aria-label="{{cabecera.boton_alejar}}">−</button><button id="mas" aria-label="{{cabecera.boton_acercar}}">+</button><button id="encuadre">{{cabecera.boton_encuadre}}</button></span>
+        <span class="grupo"><button id="png">PNG</button><button id="svg">SVG</button></span>
+      </div>
+    </div>
+    <div class="lamina" id="lamina">
+      <div id="estado" aria-live="polite"></div>
+      <section class="guia" id="guia" hidden aria-live="polite" aria-label="Recorrido guiado"></section>
+      <div class="simbolos" id="simbolos" hidden role="dialog" aria-label="Símbolos y expresiones"></div>
+    </div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<script src="mapa-textos.js?v={{version}}"></script>
+<script src="../lamina-motor.js?v={{version}}"></script>
+<script src="../explorador.js?v={{version}}"></script>
+<script src="../lamina.js?v={{version}}"></script>
+</body>
+</html>

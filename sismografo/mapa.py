@@ -203,7 +203,7 @@ def construir(destino=None):
     }
     with open(destino, 'w', encoding='utf-8') as f:
         json.dump(salida, f, ensure_ascii=False, separators=(',', ':'))
-    _series_y_tabla(eeuu, os.path.dirname(destino))
+    _series_y_tabla(eeuu, mundo, os.path.dirname(destino))
     _tabla_glosario(salida['familias'])
     import csv as _csv
     with open(os.path.join(RAIZ, 'resultados', 'glosario_globo.csv'), 'w', encoding='utf-8', newline='') as f:
@@ -231,7 +231,15 @@ def _tabla_glosario(familias):
                 w.writerow([fam['n'], c, g[0], g[2], g[3], g[1], glosario.expresion_en(g[2]), g[4]])
 
 
-def _series_y_tabla(eeuu, dir_data):
+def _series_mundo(mundo):
+    """Tasa anual (%) de cada cálculo mundial, en el orden de mapa.json (para la escena «Mundo» de la pestaña Mapa)."""
+    with open(os.path.join(RAIZ, 'resultados', 'mundo_tasas.csv'), encoding='utf-8') as f:
+        filas = list(csv.DictReader(f))
+    num = lambda x: round(float(x) * 100, 3) if x not in ('', 'nan', 'NaN', None) else None
+    return {'mundo_anios': [int(r['anio']) for r in filas], 'mundo': [[num(r.get(s['id'])) for r in filas] for s in mundo]}
+
+
+def _series_y_tabla(eeuu, mundo, dir_data):
     """Serie anual de cada especificación (para el explorador) y tabla descargable del multiverso."""
     ruta = os.path.join(RAIZ, 'resultados', 'eeuu_tasas_especificaciones.csv')
     if not os.path.exists(ruta):
@@ -244,7 +252,7 @@ def _series_y_tabla(eeuu, dir_data):
     num = lambda x: round(float(x) * 100, 2) if x not in ('', 'nan', 'NaN') else None
     series = [[num(r[col[s['id']]]) for r in filas] if s['id'] in col else [None] * len(anios) for s in eeuu]
     with open(os.path.join(dir_data, 'mapa_series.json'), 'w', encoding='utf-8') as f:
-        json.dump({'anios': anios, 'eeuu': series}, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'anios': anios, 'eeuu': series, **_series_mundo(mundo)}, f, ensure_ascii=False, separators=(',', ':'))
     # tabla: decisiones en palabras y tasa (%) en tres años de referencia
     fin = anios[-1]
     cortes = [a for a in (1948, 1982, fin) if a in anios]
