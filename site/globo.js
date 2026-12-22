@@ -1101,7 +1101,7 @@
         + cifra(fmt(P.e[j], 2), '', T('panel.e')) + cifra(fmt(parte, 1), '%', T('panel.parte'))
         + cifra(fmt(val(P, 'minutos', S.anio), 0), 'min', T('panel.minutos')) + cifra(fmt(val(P, 'densidad', S.anio), 1), '', T('panel.densidad'))
         + transferencia('icio', S.sel) + transferencia('comercio', S.sel) + '</div>';
-      if (P.minerales && P.minerales.length && D.wmd) h += '<p class="medicion">' + esc(T('panel.minerales')) + ' (' + D.wmd.anio + '): ' + P.minerales.map(function (m) { return esc(D.wmd.nombres[m[0]][LANG === 'es' ? 0 : 1]) + ' ' + fmt(m[1], 1) + ' %' + (m[2] <= 3 ? ' (' + m[2] + '.º)' : ''); }).join(', ') + '</p>';
+      if (P.minerales && P.minerales.length && D.wmd) h += '<p class="medicion">' + esc(T('panel.minerales')) + ' (' + D.wmd.anio + '): ' + P.minerales.map(function (m) { return esc(D.wmd.nombres[m[0]][LANG === 'es' ? 0 : 1]) + ' ' + fmt(m[1], 1) + ' %' + (m[2] <= 3 ? ' (' + (LANG === 'es' ? m[2] + '.º' : ['', '1st', '2nd', '3rd'][m[2]]) + ')' : ''); }).join(', ') + '</p>';
       h += '<h3>' + esc(T('panel.serie')) + '</h3><div class="serie" id="serie"></div>';
       h += '<button class="boton" id="btn-mundo">' + esc(T('panel.volver_mundo')) + '</button>';
     }

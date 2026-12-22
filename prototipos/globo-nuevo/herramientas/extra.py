@@ -4,7 +4,7 @@ from collections import defaultdict
 from datos_base import *
 R='/home/claude/mapa-cognitivo-del-capital/site/data/'; S='/home/claude/globo-nuevo/'
 J=lambda f:json.load(open(R+f+'.json'))
-A=json.load(open('/tmp/an/data/antagonismo.json')); G=J('globo'); O=json.load(open(S+'datos/globo.json'))
+A=json.load(open(R+'antagonismo.json')); G=J('globo'); O=json.load(open(S+'datos/globo.json'))
 # ---- fotografías (capturas de la versión web de Wikimedia Commons, 1200×800)
 D='/tmp/claude-tool-results/'; D+=os.listdir(D)[0]+'/'
 os.makedirs(S+'fotos',exist_ok=True); fot=[]
