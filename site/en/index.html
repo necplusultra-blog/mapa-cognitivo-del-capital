@@ -4,11 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cognitive Map of Capital — rate and mass of profit and surplus value</title>
-<meta name="description" content="A public, reproducible observatory of the rate and mass of profit and surplus value, in money and in labour time: the United States and the world, as a space of theoretically explicit specifications.">
 <meta name="theme-color" content="#080b10">
 <link rel="alternate" hreflang="es" href="../">
-<link rel="stylesheet" href="../style.css?v=0ab55c42612222010">
+<link rel="stylesheet" href="../style.css?v=476989e2612222124">
 <script src="../vendor/d3.min.js"></script>
+<meta name="description" content="A public, reproducible observatory of the rate and mass of profit and surplus value, in money and in labour time: the United States and the world, as a space of theoretically explicit specifications.">
+<link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
+<link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../imagenes/icono-180.png">
+<link rel="canonical" href="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cognitive Map of Capital">
+<meta property="og:title" content="Cognitive Map of Capital — rate and mass of profit and surplus value">
+<meta property="og:description" content="A public, reproducible observatory of the rate and mass of profit and surplus value, in money and in labour time: the United States and the world, as a space of theoretically explicit specifications.">
+<meta property="og:url" content="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/en/">
+<meta property="og:image" content="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/imagenes/compartir-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Earth with each country coloured by its rate of surplus value and the title Cognitive Map of Capital">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -90,7 +105,7 @@
 <p class="fuente">Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED); Federal Reserve (Z.1, via FRED): inventories of non-financial corporations. Own calculation of 288 specifications.</p>
 <details class="como">
 <summary>How is this chart calculated?</summary>
-<p>Each specification is an annual rate r = numerator / denominator. The numerator changes according to the fork: net surplus, profit before or after tax, or broad surplus value by industry. The denominator is the BEA's year-end net stock of fixed assets (K), at current or historical cost, with or without intellectual property products and inventories, and either all capital or only that of the productive industries (in that case, the depreciation of the unproductive industries is not subtracted from the numerator). In the business sector there is also a fork with variable capital in the denominator: pv/(K + V). The full list is in the <a href="methodology.html#multiverso">methodology, §5</a>.</p>
+<p>Each specification is an annual rate r = numerator / denominator. The numerator changes according to the fork: net surplus, profit before or after tax, or broad surplus value by industry. The denominator is the BEA's year-end net stock of fixed assets (K), at current or historical cost, with or without intellectual property products and inventories, and either all capital or only that of the productive industries (in that case, the depreciation of the unproductive industries is not subtracted from the numerator). In the business sector there is also a fork with variable capital in the denominator: pv/(K + V). The full list is in the <a href="methodology.html#multiverso">methodology, §5</a>. The <a href="map.html">Map</a> tab shows <span id="m-ntot">—</span> calculations: to these <span id="m-n2">—</span>, which begin in 1948, it adds the <span id="m-nintra">—</span> with the intra-industry correction, which can only be calculated from 1964 and are therefore not part of this chart.</p>
 <p>To compare specifications at different levels, each series is divided by its period average and multiplied by 100. Then, for each year, the 10th, 25th, 50th, 75th and 90th percentiles of all the series are calculated. The fan is not a confidence interval: it shows how much the level of the rate depends on theoretical decisions.</p>
 </details>
 </section>
@@ -394,7 +409,7 @@
 </figure>
 <p class="fuente">Sources: WIOD, Socio-Economic Accounts 2016 and national input–output tables (2000–2014); OECD: national accounts by industry (tables 6 and 7) and TiM 2025 (China, Indonesia, Russia and the 35 economies outside WIOD, 2000–2022); UN: national accounts, table 2.6 (Brazil and India); Reserve Bank of India: India KLEMS (2024); ILO (ILOSTAT): employees, employment, hours and labour share; Penn World Table 11.0: depreciation and hours; World Bank: consumption of fixed capital (NY.ADJ.DKAP.GN.ZS). Own calculation.</p>
 <div class="tablewrap">
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Depreciation in China and India</th>
@@ -406,7 +421,7 @@
 </tr>
 </thead>
 <tbody id="t-rn"></tbody>
-</table>
+</table></div>
 </div>
 <details class="como">
 <summary>How are these variants calculated?</summary>
@@ -431,7 +446,7 @@
 </figure>
 <p class="fuente">Sources: OECD, TiM 2025 (persons employed, compensation of employees and value added by industry, 2000–2022); ILO (ILOSTAT): employees and persons employed by section, weekly hours, labour share and modelled employees; Penn World Table 11.0: depreciation. For the 42 WIOD countries, the sources of the first chart in this section. Own calculation.</p>
 <div class="tablewrap">
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Economy</th>
@@ -443,10 +458,10 @@
 </tr>
 </thead>
 <tbody id="t-amp"></tbody>
-</table>
+</table></div>
 </div>
 <div class="tablewrap">
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Economy of aggregate measurement</th>
@@ -458,7 +473,7 @@
 </tr>
 </thead>
 <tbody id="t-agr"></tbody>
-</table>
+</table></div>
 </div>
 <details class="como">
 <summary>How are the economies outside WIOD measured?</summary>
@@ -509,7 +524,7 @@
 <summary>Diagnostics of the OECD–WIOD splice in 2014</summary>
 <p>If the two sources measure the same thing, the 2014 ratios should be close to 1. WIOD sets the level; the OECD only supplies the subsequent change. The column ‘r PWT’ is Penn World Table depreciation without calibration: its distance from ‘r OECD’ is what the calibration corrects.</p>
 <div class="tablewrap">
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Country</th>
@@ -523,7 +538,7 @@
 </tr>
 </thead>
 <tbody id="t-hmd"></tbody>
-</table>
+</table></div>
 </div>
 </details>
 <p class="nota">Caveats: the figures after 2014 are chained, not newly measured levels; in the OECD countries the change is indeed measured by industry. China is an estimate. There is no within-industry correction at the world scale. The world sum counts hours of exploited labour, not abstract labour time of the world market: according to Marx, the more productive national labour counts on the world market as more intensive labour, and that weighting is left for the transformation phase. Because of differences in definition, the e of the United States here does not coincide with that of the United States section.</p>
@@ -640,7 +655,7 @@
 <p class="llano">The whole cognitive map counts labour in hours: an hour is an hour. There are two movements of contemporary capital that this measure does not register well, and both point in the same direction: they make the measurement in hours <strong>underestimate</strong> surplus labour. This section does not correct the figures; it reports that bias, its direction and what is known about its size.</p>
 <h3 id="the-intensity-of-labour">The intensity of labour</h3>
 <p class="llano">Alongside the prolongation of the working day and the increase in productive force, Marx distinguishes a third path to surplus value: intensification, that is, more labour compressed into the same time, with fewer pores in the working day (Marx, 2018, ch. XIII). A more intensive hour creates more value than an hour of normal intensity, but in the accounts it appears the same. If intensity rises, the rate of surplus value in hours falls short of the effective one. No statistic measures intensity directly; since 1991 the European working conditions surveys have asked whether people work at high speed or to tight deadlines. What they show is a strong intensification between 1991 and 2005 and a high plateau since then: a third of European workers work at high speed three-quarters of the time or more.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Indicator (European Working Conditions Survey)</th>
@@ -675,13 +690,13 @@
 <td>33% · 34% · 34%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="nota">Sources: Eurofound (2007; 2016; 2025). The figures in each row are not comparable with those in other rows: the question, the threshold and the countries change. The 2021 telephone survey (49% frequently worked at high speed) used a different method and is not included.</p>
 <p>The cognitive map does not adjust hours by these indicators: they are workers' perceptions, and any conversion factor between ‘working at high speed’ and value produced would be arbitrary. Moreover, the data are European: there is no equivalent series for the United States or for the rest of the world. What can be asserted is the direction of the bias: where intensity rises or remains high, the measurement in hours does not exaggerate exploitation; if anything, it underestimates it.</p>
 <h3 id="platform-work">Platform work</h3>
 <p class="llano">Uber drivers, delivery riders and those who perform online tasks appear in the statistics as own-account (self-employed) workers. Under the cognitive map's general criterion, the income of own-account workers is not surplus value and they do not count as productive workers. But under the criterion of this research, platform work such as Uber's is productive labour in Marx's sense: the platform operates as a capitalist that subsumes the labour of the drivers. From the fare paid by the customer, it retains a commission—often between 20% and 40%—and hands the rest to the driver. That commission, after deducting the costs of servers, offices and software, is the form in which the surplus value extracted from living labour appears. The driver works one part of the working day to cover subsistence, petrol and the wear and tear of the car (necessary labour), and the rest for the platform (surplus labour). It is a form of piece wages (Marx, 2018, ch. XIX): it gives the appearance of greater freedom than a fixed wage and pushes workers themselves to lengthen and intensify their working day. The platform's capital—software, algorithms, brand—is valorised only when the driver logs on and makes the trip.</p>
 <p>Because the statistics record them as own-account workers, the cognitive map's measurement leaves these workers out: here too the bias is downwards. Their weight is still small in the United States, but it is growing worldwide.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Indicator</th>
@@ -706,11 +721,11 @@
 <td>World Bank (2023)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="nota">The World Bank estimate covers only online work (remote tasks and services), not work done in a physical location, such as transport or delivery; the upper bound includes those who do it as a secondary activity. According to the same report, demand for online platform work grew by 41% between 2016 and the first quarter of 2023. The BLS has announced figures on app-based work for 2023, not yet published.</p>
 <h4 id="an-order-of-magnitude-scenarios-for-transport-and-delivery">An order of magnitude: scenarios for transport and delivery</h4>
 <p class="llano">Although there are no series, there are scattered figures for the countries where this work weighs most. With them two scenarios are built, in full-time-equivalent workers (FTE), for drivers and delivery riders (author's decision: online work is left out, because its figures are far more uncertain and mostly occasional). In the low scenario <span id="pl-etc-b">—</span> million FTE work, adding <span id="pl-plus-b">—</span> billion hours of surplus labour, <span id="pl-pct-b">—</span> on the central world mass; in the high scenario, <span id="pl-etc-a">—</span> million FTE, <span id="pl-plus-a">—</span> billion hours and <span id="pl-pct-a">—</span>. The effect is small because the rate of surplus value of these platforms is low (<span id="pl-e-b">—</span> to <span id="pl-e-a">—</span>): the driver or rider works most of the working day to replace their subsistence and vehicle, and the commission the platform retains, after its costs, is a minor part of the fare. The bias of the central measurement is, then, downwards but bounded.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Country or region</th>
@@ -757,7 +772,7 @@
 <td>Eurostat, 2022 pilot: 0.65% of the population aged 15 to 64 in the last month; 22.7% of them, more than 30 h a month</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="fuente">Sources: IBGE (2025), PNAD Contínua, module on work through digital platforms (2024); China's Ministry of Transport and Meituan, cited by Caixin (2025); NITI Aayog (2022); Atkins, Brummet and Johnson (2025), EPOP survey (NBER); Eurostat (2023), experimental statistics on digital platform employment; Uber, fourth-quarter 2024 results. Own calculation.</p>
 <details class="como">
 <summary>How are the scenarios calculated?</summary>
@@ -811,7 +826,7 @@
 <h2 id="narco-capital-cocaine-and-synthetic-drugs">Narco-capital: cocaine and synthetic drugs</h2>
 <p class="llano">A whole branch of the capitalist division of social labour, the one that prevailing legality declares criminal, employs labour power paid below its cost of subsistence, and even slave labour. Since the value of a commodity does not depend on whether it was produced by workers with rights or by forced labour, but on socially necessary labour time, that branch is a source of surplus labour (Jiménez Cea, 2026; Márquez Covarrubias, 2023). This section tries to measure how much it weighs under the rules of the map, separating two things that appear together in money: the <strong>surplus labour that is produced</strong> in cultivation, processing and transport, and the <strong>rent that is appropriated</strong> thanks to prohibition, which is paid out of consumers' wages and incomes and enters the formal economy through money laundering. These are declared scenarios, with their assumptions in view; they do not enter the central estimate.</p>
 <p class="llano">The result has two scales. On the world scale, the surplus labour produced in the circuit of cocaine and of Mexican synthetics is very small: between <span class="nc-sp-b">—</span> and <span class="nc-sp-a">—</span> of the world mass of surplus labour in <span class="nc-anio">—</span>. The rent of prohibition is much larger: it is equivalent to between <span class="nc-rp-b">—</span> and <span class="nc-rp-a">—</span> of the world mass, or to <span class="nc-pp-b">—</span>–<span class="nc-pp-a">—</span> if it is treated as if it were produced. On the national scale, the weight changes by orders of magnitude: the cocaine income captured by Colombian organisations is equivalent to about <span class="nc-col-b">—</span> of Colombia's mass of surplus labour (the surplus labour produced by the coca labourers, to between <span class="nc-colp-b">—</span> and <span class="nc-colp-a">—</span>), and the export revenues of the Mexican cartels to between <span class="nc-mex-b">—</span> and <span class="nc-mex-a">—</span> of Mexico's. The power of this branch is not explained by the hours it exploits, but by the mass of money it appropriates without producing it and which, once laundered, becomes capital in the formal economy.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Result (<span class="nc-anio">—</span>)</th>
@@ -901,7 +916,7 @@
 <td><span class="nc-mexp-a">—</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="fuente">Sources: UNODC-SIMCI (2024), DEVIDA (2024) and UNODC (2025): coca hectares; Mejía and Rico (2011): labour days per hectare; Prieto-Curiel, Campedelli and Hope (2023): members of the Mexican cartels; Midgette et al. (2019), EMCDDA and Europol (2019, 2022): retail value in the US and the EU; Tobón and Mejía (2026): income captured in Colombia; Kilmer et al. (2010): export revenues of the Mexican cartels; World Bank and Penn World Table 11.0: GDP and hours worked; for rates of surplus value and national masses, the central estimate of the map. Our own assumptions are stated in the calculation. Own calculation.</p>
 <details class="como">
 <summary>How is it calculated?</summary>
@@ -913,7 +928,7 @@
 </details>
 <h3 id="illegal-gold-mining">Illegal gold mining</h3>
 <p class="llano">Illegal gold mining is an activity proper to narco-capital: the same armed groups that control the coca territories control the rivers and the mines, and in Colombia and Peru illegal gold already moves as much money as cocaine. The same criterion applies: all labour subjected to a capital produces surplus value, wage or no wage: wage earners on dredges, backhoes and shafts, those working under force or debt, those sharing the output with the owner of the machinery and those obliged to sell to the armed group. Their necessary labour is the value of the means of subsistence they receive. Only truly independent miners form value without surplus value, and extortion by armed groups is appropriation of surplus value already produced. There is a decisive difference from cocaine: illegal gold is sold at the world price, once laundered into legal markets, so there is no price premium from prohibition. In the low scenario, the surplus labour produced in illegal gold mining in South America is equivalent to <span class="or-sp-b">—</span> of the world mass in <span class="or-anio">—</span>; in the high scenario, to <span class="or-sp-a">—</span>: more than in the whole cocaine circuit. Counting only wage earners in the strict sense, it would be <span class="or-spa-b">—</span> and <span class="or-spa-a">—</span>. On the national scale it weighs much more: Peru's illegal gold exports are equivalent to about <span class="or-per-b">—</span> of the country's mass of surplus labour, and Colombia's illegal gold to about <span class="or-col-b">—</span> of its own.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Illegal gold mining, South America (<span class="or-anio">—</span>)</th>
@@ -993,7 +1008,7 @@
 <td><span class="or-col-a">—</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="fuente">Sources: IPE (2025): Peru's illegal gold exports; FACT Coalition (2025): Peru's share of the region's illegal gold; Tobón and Mejía (2026): illegal gold in Colombia; World Bank and Pact (2019): workers in artisanal and small-scale mining; World Bank and Penn World Table 11.0: GDP and hours worked; for rates of surplus value and national masses, the central estimate of the map. Own calculation.</p>
 <details class="como">
 <summary>How is illegal gold mining calculated?</summary>
@@ -1004,7 +1019,7 @@
 </details>
 <h3 id="illegal-gold-mining-in-africa">Illegal gold mining in Africa</h3>
 <p class="llano">Africa is the world's largest producer of undeclared gold. Artisanal mining employs millions of people in the Sahel, West and East Africa and eastern DRC; most of its gold is smuggled out, mainly to the United Arab Emirates, and in Burkina Faso, Mali, Niger and eastern DRC armed groups tax the mines to finance themselves. The same criterion applies as in South America. In much of this mining a "sponsor" advances the equipment and shares the output with the miners, without paying a wage: that labour is subjected to a capital and produces surplus value, as does the labour of children and forced labour in the pits. In the low scenario, the surplus labour produced in Africa's undeclared gold mining is equivalent to <span class="oa-sp-b">—</span> of the world mass in <span class="oa-anio">—</span>; in the high scenario, to <span class="oa-sp-a">—</span>: more than three times South America's figure and far more than the whole cocaine circuit. Counting only wage earners in the strict sense, it would be <span class="oa-spa-b">—</span> and <span class="oa-spa-a">—</span>. The direction of the transfer depends on the measure. At world average productivity, the gold sells for far less than the value of the hours spent extracting it: African miners cede between <span class="oa-ced-b">—</span> and <span class="oa-ced-a">—</span> billion dollars of value to intermediaries, smugglers and refiners, almost all of them outside Africa. At the very low productivity of the producing countries, the same gold leaves a rent of <span class="oa-rn-b">—</span> to <span class="oa-rn-a">—</span> billion, kept by those who control the land and the trade. In Ghana, gold from unlicensed small-scale mining is equivalent to about <span class="oa-gha-b">—</span> of GDP.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Undeclared gold mining, Africa (<span class="oa-anio">—</span>)</th>
@@ -1079,7 +1094,7 @@
 <td><span class="oa-gha-a">—</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="fuente">Sources: Swissaid (2024): undeclared African artisanal gold; World Bank and Pact (2019): workers in artisanal and small-scale mining; Srem (2026): small-scale mining and unlicensed miners in Ghana; World Bank and Penn World Table 11.0: GDP and hours worked; for rates of surplus value, the central estimate of the map. Own calculation.</p>
 <details class="como">
 <summary>How is illegal gold mining in Africa calculated?</summary>
@@ -1095,7 +1110,7 @@
 <h4 id="value-on-the-world-market-and-usurped-ground-rent">Value on the world market and usurped ground rent</h4>
 <p>Gold, cobalt, timber and cocaine are produced for the world market, and value is a category of the social totality. The central measure therefore expresses the value of their hours at world average productivity (μ̄); that of the producing countries is kept as a contrast. Hours worked, surplus labour and the rate of surplus value are the same in both measures. What changes is what is compared with the price, and each measure answers a different question.</p>
 <p class="llano">The world measure shows how much labour these branches hand over to the world market for the price they receive. The national one shows the advantage of whoever controls the land over the other capitals of their country: <strong>usurped ground rent</strong>. It is rent of land, subsoil and sea. Whoever extracts minerals, logs or fishes illegally bypasses the monopoly that states or private owners hold over deposits, forests and waters, and pockets the rent they would charge.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Billion dollars, <span class="cr-anio">—</span> (low – high scenarios)</th>
@@ -1120,7 +1135,7 @@
 <td><span class="cr-cedn-b">—</span> – <span class="cr-cedn-a">—</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The value ceded should be read as a maximum. μ̄ counts every hour as an hour of average social labour, but the socially necessary labour time of each branch is set by the average conditions of its own producers, large mechanised mines included. Part of the hours spent with pick and pan never counts as value on the world market.</p>
 <div class="tablewrap"><table><thead><tr><th>Line</th><th>Surplus labour produced, low scenario</th><th>Surplus labour produced, high scenario</th><th>Rent appropriated, low</th><th>Rent appropriated, high</th><th>Value ceded, low</th><th>Value ceded, high</th></tr></thead><tbody id="t-crim"></tbody></table></div>
 
@@ -1349,7 +1364,7 @@
 
 <p class="fuente">Sources: the project's central estimate; Penn World Table 11.0 (Feenstra, Inklaar and Timmer, 2015; version 11.0, 2025).</p>
 <p class="llano">Published estimates agree on the main point: the profitability of capital in China has been falling since the 2008 crisis, although they differ on the measure and the sector.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Estimate</th>
@@ -1390,7 +1405,7 @@
 <td>from <span class="cn-tasa00">—</span>% to <span class="cn-tasa">—</span>%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="state-capital-private-capital-and-debt">State capital, private capital and debt</h3>
 <p class="llano">The Chinese state owns most of the large firms, which compete on the world market like any other capital: twelve of the world's fifty largest corporations by revenue are Chinese, and ten of them are state-owned (see "Billionaires, monopolies and the concentration of wealth"). Among the hundred largest listed firms, private ones went from 8% of market capitalisation in 2010 to 55% in mid-2021; the regulatory offensive against the platforms brought them down to 33.5% in mid-2024, and the artificial-intelligence boom brought them back to 41% by mid-2026. Accumulation rested on credit: the debt of households and non-financial corporations rose from <span class="cn-dp08">—</span>% of GDP in 2008 to <span class="cn-dp">—</span>% in <span class="cn-d-a">—</span>, that of households from <span class="cn-dh08">—</span>% to <span class="cn-dh">—</span>%, and that of the government from <span class="cn-dg08">—</span>% to <span class="cn-dg">—</span>%.</p>
 <div class="legend" id="l-china-deuda"></div>
@@ -1618,10 +1633,10 @@
 <p>Doctoral research by Pablo Ignacio Jiménez Cea, <em>Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe</em>, approved for his candidacy in the Doctoral Programme in Sociology (ICSyH-BUAP), to be completed in August 2029, carried out with a scholarship from SECIHTI (Mexico’s Secretariat of Science, Humanities, Technology and Innovation), number 4052073. Thanks to the Mexican working class, which makes this scholarship possible. Theoretical framework: Jiménez Cea (2026), <a href="https://doi.org/10.1177/03098168261503922"><em>Capital &amp; Class</em></a>.</p>
 <p>How to cite: Jiménez Cea (2026), <em>Cognitive Map of Capital</em>, DOI <a href="https://doi.org/10.5281/zenodo.24551894">10.5281/zenodo.24551894</a>. Open-source code (MIT) and derived data (CC BY 4.0) on <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">GitHub</a>. <a href="downloads.html">Downloads</a>. <a href="methodology.html">Methodology</a>. <a href="glossary.html">Glossary</a>. <a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/tree/main/contenido">Edit the texts</a>.</p>
 </footer>
-<script src="i18n.js?v=0ab55c42612222010"></script>
-<script src="../app.js?v=0ab55c42612222010"></script>
-<script src="../explorador.js?v=0ab55c42612222010" defer></script>
+<script src="i18n.js?v=476989e2612222124"></script>
+<script src="../app.js?v=476989e2612222124"></script>
+<script src="../explorador.js?v=476989e2612222124" defer></script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="../sitio.js?v=0ab55c42612222010"></script>
+<script src="../sitio.js?v=476989e2612222124"></script>
 </body>
 </html>

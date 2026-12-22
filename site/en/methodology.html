@@ -6,7 +6,23 @@
 <title>Methodology — Cognitive Map of Capital</title>
 <meta name="theme-color" content="#080b10">
 <link rel="alternate" hreflang="es" href="../metodologia.html">
-<link rel="stylesheet" href="../style.css?v=0ab55c42612222010">
+<link rel="stylesheet" href="../style.css?v=476989e2612222124">
+<meta name="description" content="How each series of the cognitive map is calculated, with its sources, its theoretical decisions and its limits.">
+<link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
+<link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../imagenes/icono-180.png">
+<link rel="canonical" href="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/en/methodology.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cognitive Map of Capital">
+<meta property="og:title" content="Methodology — Cognitive Map of Capital">
+<meta property="og:description" content="How each series of the cognitive map is calculated, with its sources, its theoretical decisions and its limits.">
+<meta property="og:url" content="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/en/methodology.html">
+<meta property="og:image" content="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/imagenes/compartir-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Earth with each country coloured by its rate of surplus value and the title Cognitive Map of Capital">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="doc">
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -110,8 +126,8 @@
 </section>
 <section id="multiverso" class="seccion">
 <h2 id="the-specification-space">The specification space</h2>
-<p>The main set (1948–) combines these forks and adds up to <span id="m-n">—</span> specifications. Each one is normalised to its own average for the period (=100) and the site shows its 10th, 25th, 50th, 75th and 90th percentiles.</p>
-<table>
+<p>The main set (1948–) combines these forks and adds up to <span id="m-n">—</span> specifications. The intra-industry family, which can only be calculated from 1964, adds another <span id="m-nintra">—</span>: together they are the <span id="m-ntot">—</span> drawn in the <a href="map.html">Map</a> tab. Each one is normalised to its own average for the period (=100) and the site shows its 10th, 25th, 50th, 75th and 90th percentiles.</p>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Fork</th>
@@ -171,7 +187,7 @@
 <td>Moseley, Shaikh-Tonak</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Scope of K.</strong> With ‘productive industries only’, the capital of the industries that §3 declares unproductive leaves the denominator and its depreciation is no longer subtracted from the numerator: like the wages of those industries, it is paid out of surplus value (consistency with the by-industry criterion; correction from the November 2026 audit). If intellectual property is already outside K, only equipment and structures are removed from those industries, so as not to subtract their intellectual property twice.</p>
 <p><strong>Denominator.</strong> The rate of profit is defined as pv/(c + v), surplus value over the total capital advanced. In the K + V fork, v is the annual compensation of productive labour in the same variant (a, b or c). Using the annual flow amounts to assuming a single turnover of variable capital per year: if v turns over n times, the variable capital advanced is v/n and the rate lies between the two published variants (K and K + V). The national accounts do not publish the number of turnovers. A separate variant estimates it from the inventories of non-financial corporations over their value added, about four turnovers a year since the 1990s (fewer than three in 1948), and shows the resulting rate between the two bounds (<a href="index.html#masa-tasa">home page, ‘The rate of profit with the turnover of variable capital’</a>); the set of specifications does not change. The fork exists only in the business sector, where v is defined; in the corporate specifications the denominator is K.</p>
 <p>K is always the BEA's net stock of fixed assets (end of year). In the business sector, non-profit institutions and households are excluded. The full list of specifications, with all their series, is in the <a href="downloads.html">downloads</a> (<code>eeuu_especificaciones.csv</code>, <code>eeuu_tasas_especificaciones.csv</code>).</p>
@@ -180,7 +196,7 @@
 <section id="referencias" class="seccion">
 <h2 id="the-six-readings-in-the-debate">The six readings in the debate</h2>
 <p>The cognitive map sets six currents of the Marxist debate to read the same data. For five of them it calculates a rate ‘in the manner of’ their authors; the sixth, Heinrich's (2013; 2014), does not propose a measure and is contrasted with the full spread of the specifications.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Reading</th>
@@ -220,7 +236,7 @@
 <td>the spread of the specifications and the table of robustness by decade</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>To these is added a baseline, <strong>business, all productive</strong> (variant a), which does not distinguish between productive and unproductive labour.</p>
 <p>All of them are net, include intellectual property, include neither inventories nor a utilisation adjustment, and use all capital. They are definitions ‘in the manner of’ the authors; the replication of their series, with each author's own definition and current data, is in the <a href="#replicacion">next section</a>. The diagnoses the site attributes to each current summarise their published theses; the critical reading of all six is that of the doctoral research and is in the <a href="reading.html#seis-lecturas">Reading</a>.</p>
 <p><strong>References</strong> (all works cited on the site are in the <a href="#bibliografia">bibliography, §16</a>).
@@ -239,7 +255,7 @@
 <h2 id="replication-of-the-authors-series">Replication of the authors' series</h2>
 <p>The five rates ‘in the manner of’ the authors (previous §) share a common definition so that they can be read together. The replication does the opposite: it rebuilds each series with the definition its author published, using current BEA data, and contrasts it with the values the author reported. The module is <code>sismografo/replicacion.py</code>; the results are in <code>replicacion_series.csv</code>, <code>replicacion_contraste.csv</code> and <code>replicacion_tendencias.csv</code> (downloads).</p>
 <p>The gap between the published and the rebuilt figures has two sources that cannot be fully separated: the revisions of the accounts (intellectual property enters capital in 1999 — software — and in 2013 — R&amp;D and artistic originals —; the 2023 comprehensive revision corrected compensation, profits and stocks) and whatever the reconstruction does not reproduce of each author's method. That is why the criterion is not to hit their numbers, but to check whether the trends on which each reading builds its diagnosis still appear.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Author</th>
@@ -274,7 +290,7 @@
 <td>(national income − compensation) / (private non-residential fixed assets + compensation), at historical and current cost</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Results.</strong> The following are reproduced: Shaikh and Tonak's rate of surplus value with V* of production workers (1975–1982, differences below 0.08; in 1985–1989 the rebuilt rate lies between 0.15 and 0.17 above), the trend of their Marxian rate (changes 1975–1982 and 1982–1989 close to the published ones; the level is higher because the net stock is smaller than the gross stock), Moseley's Uf/V ratio in 1977, Kliman's before-tax rate in 1978 and, approximately, in 2001, and the changes in Roberts's rate that he published in 2018 (those of 2021, with a larger 1982–1997 recovery, are approximated less well). Duménil and Lévy's fall from 1948 to 1982 is approximated; their recovery from 1982 to 2000 (+45%) is not: with today's data it is much smaller, with or without intellectual property. Moseley's conventional rate is approximated only under our reading of his identity (S excluding indirect taxes, C including inventories), which the published text does not make explicit.</p>
 <p><strong>Limits.</strong> Shaikh and Tonak's and Moseley's rates of surplus value cannot be rebuilt before 1964, because the wages of production workers by supersector (BLS CES) begin that year; for 1948–1963 there is only the lower bound by industry. Duménil and Lévy impute a compensation to the labour of non-employees in the business sector; here only their corporate sector is replicated, where that imputation is unnecessary. None of the replications incorporates secondary exploitation (B4), because none of the authors deducts it: these are their definitions, not the cognitive map's.</p>
 </section>
@@ -416,7 +432,7 @@
 
 <p>T &gt; 0 indicates appropriation of alien labour time. The years with at least 100 countries with hours are included (from 2005). It is an approximation without intermediate inputs; a world input-output matrix (OECD ICIO) would make it possible to trace the hours content of each flow (intercambio_horas.csv, intercambio_horas_paises.csv).</p>
 <p><strong>Indicators by countertendency.</strong></p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Countertendency</th>
@@ -456,7 +472,7 @@
 <td>BEA (A587RC, A445RC, B471RC, W326RC, B467RC, A466RC, A455RC), Federal Reserve Z.1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Limitations.</strong> The value of labour power is not observed: the real wage is an indication, not a measure of its distance from value. The intensity of labour, platform work and the extension of the working day beyond paid hours do not yet have indicators. The transfer of hours through foreign trade does not trace intermediate inputs.</p>
 </section>
 <section id="transformacion" class="seccion">
@@ -743,7 +759,7 @@ python run.py                 # downloads, computes and writes resultados/ and s
 <li>IISS (2025). <em>The Military Balance 2025</em>. London: International Institute for Strategic Studies (via Wikipedia, "List of countries by number of military and paramilitary personnel").</li>
 <li>Independent International Commission of Inquiry on the Occupied Palestinian Territory, including East Jerusalem, and Israel (2025 and 2026). Reports to the UN Human Rights Council and General Assembly.</li>
 <li>Group of Experts on the Democratic Republic of the Congo (2026). Final report (S/2026/466). UN Security Council.</li>
-<li>Chatham House (2025). <em>Gold and war in Sudan</em>. London: Royal Institute of International Affairs.</li>
+<li>Soliman, A. and Baldo, S. (2025). <em>Gold and the war in Sudan: How regional solutions can support an end to conflict</em>. London: Chatham House (Royal Institute of International Affairs), March 2025.</li>
 <li>World Bank (2026). <em>World Development Indicators</em> and <em>International Debt Statistics</em> (BN.GSR.FCTY.CD, DT.TDS.DECT.CD, NV.IND.MANF.CD, NY.GDP.MKTP.PP.CD, IP.PAT.RESD).</li>
 <li>Wikipedia (2026). "List of ongoing armed conflicts" and "List of countries with overseas military bases", accessed 12 December 2026.</li>
 </ul>
@@ -812,11 +828,11 @@ python run.py                 # downloads, computes and writes resultados/ and s
 <script>
 fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) => {
   const s = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-  s('m-act', m.actualizado); s('m-commit', m.commit || '—'); s('m-n', m.eeuu_n);
+  s('m-act', m.actualizado); s('m-commit', m.commit || '—'); s('m-n', m.eeuu_n); s('m-nintra', m.eeuu_n_intra); s('m-ntot', m.eeuu_n + (m.eeuu_n_intra || 0));
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
 <script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="../sitio.js?v=0ab55c42612222010"></script>
+<script src="../sitio.js?v=476989e2612222124"></script>
 </body>
 </html>
