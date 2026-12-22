@@ -13,7 +13,7 @@ const fmt = (x, d = 0) => x == null ? 's. d.' : x.toLocaleString('es-CL', { mini
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ---------- carga, con avance real
-const PESOS = { 'datos/globo.json': 1070, 'datos/luces.bin': 118, 'datos/c_plustrabajo.bin': 389, 'datos/c_billonarios.bin': 389, 'datos/ids.json': 2, 'datos/hambre.bin': 76, 'datos/mujeres.bin': 5 };
+const PESOS = { 'datos/globo.json': 1070, 'datos/luces.bin': 118, 'datos/c_plustrabajo.bin': 389, 'datos/c_billonarios.bin': 389, 'datos/ids.json': 2, 'datos/hambre.bin': 76, 'datos/mujeres.bin': 5, 'datos/pobreza.bin': 100 };
 let bajado = 0; const totalKB = Object.values(PESOS).reduce((a, b) => a + b) + 900;
 const avance = kb => { bajado += kb; $('carga').style.setProperty('--p', Math.min(100, bajado / totalKB * 100) + '%'); };
 async function bajar(u) {
@@ -27,8 +27,8 @@ const json = async u => JSON.parse(new TextDecoder().decode(await bajar(u)));
 const imagen = u => new Promise((s, n) => { const i = new Image(); i.onload = () => { avance(300); s(i); }; i.onerror = n; i.src = u; });
 
 async function iniciar() {
-  const [D, IDS, luces, bHambre, bMujeres, cPlus, cBill, iPaises, iLineas, iRelieve] = await Promise.all([
-    json('datos/globo.json'), json('datos/ids.json'), bajar('datos/luces.bin'), bajar('datos/hambre.bin'), bajar('datos/mujeres.bin'), bajar('datos/c_plustrabajo.bin'), bajar('datos/c_billonarios.bin'),
+  const [D, IDS, luces, bHambre, bMujeres, bPobreza, cPlus, cBill, iPaises, iLineas, iRelieve] = await Promise.all([
+    json('datos/globo.json'), json('datos/ids.json'), bajar('datos/luces.bin'), bajar('datos/hambre.bin'), bajar('datos/mujeres.bin'), bajar('datos/pobreza.bin'), bajar('datos/c_plustrabajo.bin'), bajar('datos/c_billonarios.bin'),
     imagen('datos/paises.png'), imagen('datos/lineas.png'), imagen('datos/relieve.jpg')]);
   const P = D.paises, nom = k => (P[k] || {}).n || k;
   const est = { escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, corre: false, foto: null, guia: true };
@@ -57,7 +57,7 @@ async function iniciar() {
   const lut = () => { const t = new THREE.DataTexture(new Uint8Array(256 * 4), 256, 1); t.needsUpdate = true; return t; };
   const LA = lut(), LB = lut();                                       // color por país: de A a B, para fundir
   const numeros = () => new THREE.DataTexture(new Float32Array(256 * 4), 256, 1, THREE.RGBAFormat, THREE.FloatType);
-  const LN = numeros(), LH = numeros(), LM = numeros();               // cuántos puntos se encienden en cada país
+  const LN = numeros(), LH = numeros(), LM = numeros(), LV = numeros();               // cuántos puntos se encienden en cada país
 
   const U = {
     uC1: { value: CARTO[1] }, uC2: { value: CARTO[2] }, uK: { value: new THREE.Vector2() }, uT: { value: 0 }, uPx: { value: 1 },
@@ -140,6 +140,7 @@ async function iniciar() {
         gl_FragColor=vec4((mix(cB,cC,n)*max(n*.95,h*.55))*a*op,1.); }`, { op, uQ: { value: LUT }, cB: { value: new THREE.Vector3(...borde) }, cC: { value: new THREE.Vector3(...centro) } })), op); }
   puntos('luces', luces, LN, [.98, .62, .28], [1, .90, .68], 15, .12);
   puntos('hambre', bHambre, LH, [.95, .20, .14], [1, .52, .40], 14, .35);
+  puntos('pobreza', bPobreza, LV, [.30, .62, .86], [.80, .94, 1], 13, .25);
   puntos('mujeres', bMujeres, LM, [.86, .26, .62], [1, .74, .90], 44, .4);
 
   // 2. flujos: un hilo tenue por par y partículas en número proporcional a la cantidad
@@ -196,6 +197,7 @@ async function iniciar() {
     flujos('rutas', [...r(D.r_cocaina, 0), ...r(D.r_oro, 1)], 1, ['#e6f0ff', '#f5b83d'], ['#a9c8ff', '#ffe09a']); }
   { const g = { USA: 0, RUS: 1, CHN: 2 }; flujos('bases', D.bases.filter(hay).map(b => ({ a: cen(b[0]), b: cen(b[1]), v: 5, g: g[b[0]] ?? 3 })), 1, ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8'], ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8']); }
   { const g = { patriotas: 0, ecr: 0, esn: 0, foro_madrid: 1, cpac: 2, escudo: 3 }; flujos('redes', D.redes.filter(r => P[r[1]] && P[r[2]] && r[1] !== r[2]).map(r => ({ a: cen(r[1]), b: cen(r[2]), v: 5, g: g[r[0]] })), 1, ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff'], ['#8fb9e8', '#f0b23c', '#ff6b45', '#c79bff']); }
+  function armas(y) { const k = anioDe(D.armas, y); if (armas.y === k) return; armas.y = k; const g = { USA: 0, RUS: 1, CHN: 2 }, c = ['#ff6b45', '#b796ff', '#ffd257', '#8fb9e8']; flujos('armas', D.armas[k].filter(hay).map(f => ({ a: cen(f[0]), b: cen(f[1]), v: f[2], g: g[f[0]] ?? 3 })), 10, c, c); }
   function granero(y) { const k = anioDe(D.granero, y); if (granero.y === k) return; granero.y = k; flujos('granero', D.granero[k].filter(hay).map(f => ({ a: cen(f[0]), b: cen(f[1]), v: f[2] })), 2, ['#f3c64f'], ['#fff0b8']); }
 
   // 4. epicentros: ondas que recorren la superficie mientras el episodio dura y una brasa cuando termina.
@@ -234,11 +236,12 @@ async function iniciar() {
   const NEUTRO = [44, 56, 68], SIN = [30, 37, 46];
   const mezcla = (cs, t) => { t = Math.max(0, Math.min(1, t)) * (cs.length - 1); const i = Math.min(cs.length - 2, Math.floor(t)), f = t - i; return cs[i].map((x, j) => x + (cs[i + 1][j] - x) * f); };
   const hex = c => c.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-  const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#c9482c', '#7c4a43', '#39434f', '#46678f', '#7fb2ec']), R_H = hex(['#26323c', '#4a3a3a', '#7d3a34', '#b8483a']), R_C = hex(['#33343f', '#5a3f63', '#93528c', '#dc96c4']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
+  const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#c9482c', '#7c4a43', '#39434f', '#46678f', '#7fb2ec']), R_V = hex(['#26323c', '#2f4658', '#3f6480', '#5f8cab']), R_H = hex(['#26323c', '#4a3a3a', '#7d3a34', '#b8483a']), R_C = hex(['#33343f', '#5a3f63', '#93528c', '#dc96c4']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
   const iy = () => est.anio - 2000;
   const COLOR = {
     base: k => mezcla(R_X, .8), e: k => P[k].e[iy()] == null ? null : mezcla(R_E, (P[k].e[iy()] - .8) / 3.2),
     renta: k => P[k].r == null ? null : mezcla(R_M, Math.sqrt(P[k].r / 35)),
+    pobreza: k => { const v = D.pob[k]; return v ? mezcla(R_V, v[1][Math.max(0, Math.min(24, est.anio - 2000))] / 100) : null; },
     hambre: k => { const h = (D.hambre[k] || [])[1], v = h && h[Math.max(0, Math.min(19, est.anio - 2005))]; return v == null ? null : mezcla(R_H, Math.sqrt(v / 45)); },
     cuidados: k => (D.muj[k] || [])[0] == null ? null : mezcla(R_C, (D.muj[k][0] - 2) / 4), renta_ext: k => { const v = (D.imp[k] || [])[0]; return v == null ? null : mezcla(R_T, .5 + Math.sign(v) * Math.pow(Math.min(1, Math.abs(v) / 10), .6) / 2); },
     suicidio: k => { const v = D.sui[k] && D.sui[k][Math.max(0, Math.min(21, est.anio - 2000))]; return v == null ? null : mezcla(R_S, Math.sqrt(v / 30)); },
@@ -255,6 +258,7 @@ async function iniciar() {
   }
   function ponerLuces() { const f = LN.image.data; for (const k in P) f[P[k].i * 4] = Math.max(.5, P[k].o[iy()] * 10); LN.needsUpdate = true;
     const h = LH.image.data, a = Math.max(0, Math.min(19, est.anio - 2005)); for (const k in D.hambre) if (P[k]) h[P[k].i * 4] = (D.hambre[k][0][a] || 0) * 10; LH.needsUpdate = true;
+    const w = LV.image.data, z = Math.max(0, Math.min(24, est.anio - 2000)); for (const k in D.pob) if (P[k]) w[P[k].i * 4] = D.pob[k][0][z] * 5; LV.needsUpdate = true;
     IDS.forEach((k, j) => { LM.image.data[(j + 1) * 4] = 1e4; }); LM.needsUpdate = true; }
 
   // ---------- escenas (textos)
@@ -288,6 +292,10 @@ async function iniciar() {
       cifra: () => [fmt(D.muertes[est.anio]), 'muertes por violencia organizada en ' + est.anio],
       glosa: () => 'La guerra no interrumpe la reproducción del capital: es una de las formas en que se realiza. Reproduzca los años para ver cómo se desplaza sin detenerse.',
       clave: () => pto('#ff4a2c', 'Una espiga por celda de 0,5°; altura según la raíz cuadrada de las muertes (UCDP GED)') },
+    { id: 'armas', n: 'Armas', titulo: 'Las armas cruzan fronteras', capas: ['armas'], color: 'base', tinte: .85, ver: [32, 28], rot: ['USA', 'RUS', 'CHN', 'FRA', 'DEU', 'UKR', 'IND', 'SAU', 'KOR'],
+      cifra: () => [fmt(D.armas_eeuu[est.anio]) + ' %', `de las transferencias mundiales de armas salen de EE.UU. en ${est.anio}`],
+      glosa: () => { const f = D.armas[est.anio].filter(hay)[0], y = anioDe(D.top100, est.anio); return `El mayor envío del año va de ${nom(f[0])} a ${nom(f[1])}. Las cien mayores empresas de armas vendieron ${fmt(D.top100[y] / 1000)} mil millones de dólares en ${y}.`; },
+      clave: () => pto('#ff6b45', 'Desde EE.UU.') + pto('#b796ff', 'desde Rusia') + pto('#ffd257', 'desde China') + pto('#8fb9e8', 'desde otros países') + '<span>Una partícula: 10 millones de TIV, la unidad con que SIPRI mide el volumen de armas mayores entregadas (no su precio)</span>' },
     { id: 'antagonismo', n: 'Lucha de clases', titulo: 'Donde el antagonismo estalla', capas: ['clase'], color: 'e', tinte: .42, ver: [14, 8], rot: [], meses: true,
       cifra: () => [fmt(EPIS.filter(e => e[6] && e[2] <= est.mes + .001).length), `episodios de contenido de clase, de enero de 2018 a ${mesTxt(est.mes)}`],
       glosa: () => 'Huelgas generales y revueltas por los medios de vida: los puntos donde la reproducción de la relación de capital encuentra una resistencia abierta.',
@@ -296,6 +304,10 @@ async function iniciar() {
       cifra: () => { const y = anioDe(D.hambre_mundo, est.anio); return [fmt(D.hambre_mundo[y]) + ' M', `de personas subalimentadas en el mundo (${y})`]; },
       glosa: () => `Se producen ${fmt(D.granero_res.prod_veg_kcal_pc)} kilocalorías vegetales por persona y día; hacen falta unas ${fmt(D.granero_res.ader)}. El grano viaja como mercancía: hacia quien puede pagarlo, no hacia quien tiene hambre.`,
       clave: () => pto('#ff6a52', 'Un punto: 100.000 personas subalimentadas') + pto('#f3c64f', 'Una partícula: 2 billones de kilocalorías que cambian de país') + '<span>Mayores flujos del año, desde 2010. Color: población subalimentada</span>' + rampa(R_H, '0 %', '11 %', '45 %') },
+    { id: 'pobreza', n: 'Pobreza', titulo: 'Vivir con menos de tres dólares', capas: ['pobreza'], color: 'pobreza', tinte: .85, ver: [6, 40], rot: ['NGA', 'COD', 'IND', 'CHN', 'ETH', 'TZA', 'PAK', 'BRA', 'YEM'], hasta: 2024,
+      cifra: () => { const y = anioDe(D.pob_m, est.anio); return [fmt(D.pob_m[y][0]) + ' M', `de personas viven con menos de 3 dólares diarios (${y})`]; },
+      glosa: () => { const y = anioDe(D.pob_m, est.anio); return `Con menos de 8,30 dólares viven ${fmt(D.pob_m[y][1] / 1000, 1)} mil millones, el ${fmt(D.pob_m[y][2])} % de la humanidad. En los países ricos la pobreza toma otra forma: ${fmt(D.sinhogar / 1e6, 1)} millones de personas sin hogar registradas en 39 países (OCDE).`; },
+      clave: () => pto('#a9dcf7', 'Un punto: 200.000 personas con menos de 3 dólares diarios') + '<span>Dólares de 2021 en paridad de poder adquisitivo. Encuestas del Banco Mundial, interpoladas entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos de 8,30 dólares</span>' + rampa(R_V, '0 %', '50 %', '100 %') },
     { id: 'ia', n: 'IA', titulo: 'Lo que apropia la IA', capas: ['ia'], color: 'base', tinte: .8, ver: [26, -92, 1.18], rot: ['CHN', 'DEU', 'GBR', 'JPN', 'IND', 'FRA', 'BRA', 'CAN', 'USA'], fijo: 'Último ejercicio anual de cada empresa',
       cifra: () => [fmt(D.ia_emp.reduce((a, e) => a + e[3], 0) / 1000) + ' mil M', 'de dólares de ganancia operativa de ocho empresas'],
       glosa: () => 'Las ganancias de las corporaciones de la IA son plusvalor apropiado, no producido en sus oficinas. Llegan de los países donde venden a las sedes de unas pocas empresas de EE.UU.',
@@ -374,7 +386,7 @@ async function iniciar() {
     if (s.meses) dibujarPulso();
   }
   function ponerAnio(y) {
-    est.anio = y; ponerLuces(); flujosAnio(y); granero(y); espigas(y); colorear(ESCENAS[est.escena].color, false); textos(); if (est.pais) ficha(est.pais);
+    est.anio = y; ponerLuces(); flujosAnio(y); granero(y); armas(y); espigas(y); colorear(ESCENAS[est.escena].color, false); textos(); if (est.pais) ficha(est.pais);
   }
   let mesV = -1;
   function ponerMes(m) {
@@ -490,7 +502,7 @@ async function iniciar() {
   }
   encuadre(); const i0 = Math.max(0, ESCENAS.findIndex(s => '#' + s.id === location.hash));
   cam.position.copy(esf(ESCENAS[i0].ver[0], ESCENAS[i0].ver[1] + 40, DIST() + 1.2));
-  flujosAnio(2025); granero(2025); espigas(2025); ponerLuces(); colorear('base', false);
+  flujosAnio(2025); granero(2025); armas(2025); espigas(2025); ponerLuces(); colorear('base', false);
   document.fonts.ready.then(() => rotular(ESCENAS[est.escena])); escena(i0);
   $('carga').classList.add('fin');
   window.GLOBO = { escena, forma, ponerAnio, ponerMes, abrir, parar, F, ficha, cuadro: () => cuadro(performance.now(), true), volar, est, U, R };

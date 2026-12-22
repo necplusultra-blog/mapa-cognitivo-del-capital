@@ -75,6 +75,18 @@ O['ia']=[[f[0],f[1],f[2]] for f in G['ia']['flujos'] if f[2]>=.05]; O['ia_emp']=
 # ---- rutas
 for k in('cocaina','oro'): O['r_'+k]=[[r['lat1'],r['lng1'],r['lat2'],r['lng2'],r['volumen'],r['toneladas'],r['de_es'],r['a_es']] for r in G['rutas'][k]]
 O['crim']=[c['paises'] for c in G['criminal'] if c['paises']]; O['crim_tot']=G['criminal_totales']; O['r_vol']=sorted({x[4] for k in('cocaina','oro') for x in O['r_'+k]}); print(O['r_vol'])
+# ---- armas y vivienda
+gg=J('guerra_globo'); ar=defaultdict(list)
+for x in gg['armas']: ar[x[2]].append([x[0],x[1],x[3]])
+O['armas']={y:[f for f in sorted(v,key=lambda f:-f[2]) if f[2]>=5] for y,v in ar.items()}; O['armas_total']={y:round(sum(f[2] for f in v)) for y,v in ar.items()}
+O['armas_eeuu']={y:round(sum(f[2] for f in v if f[0]=='USA')/sum(f[2] for f in v)*100,1) for y,v in ar.items()}; O['top100']=gg['industria_total']
+v=J('vivienda'); O['pob']={}; L=[]
+for k,d in v['paises'].items():
+    if k not in iid: continue
+    ys=sorted(int(y) for y in d); f=lambda j:[round(float(np.interp(y,ys,[d[str(z)][j] or 0 for z in ys])),2) for y in range(2000,2025)]
+    n,p=f(3),f(2); O['pob'][k]=[n,p]; L+=reparte(k,int(round(max(n)*5)))
+np.array(L,'<i2').tofile(S+'datos/pobreza.bin'); print('puntos pobreza',len(L)//4,[ (2000+i,round(sum(x[0][i] for x in O['pob'].values()))) for i in(0,10,24)])
+O['pob_m']={x['anio']:[x['n300'],x['n830'],x['p830']] for x in v['serie']}; O['sinhogar']=v['resumen']['sin_hogar_ocde']
 # ---- imperialismo, mujeres, salud mental, reacción
 i=J('imperialismo'); O['bases']=i['bases']; O['imp']={k:[(v.get('renta') or [0,None,None])[2],(v.get('deuda') or [0,None,None])[2]] for k,v in i['paises'].items()}; O['imp_res']={k:i['resumen'][k] for k in('renta_primaria_neta_mmusd','renta_primaria_mm_h','servicio_deuda_mmusd','servicio_deuda_mm_h')}
 O['territorios']=[[t['lat'],t['lng'],t['nombre_es']] for t in i['territorios']]; O['nuclear']=[[n['iso3'],n['inventario_total']] for n in i['nuclear']]
