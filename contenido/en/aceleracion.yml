@@ -1,0 +1,117 @@
+# Texts of the figures in the chapter "Acceleration and real subsumption". Edited in Pages CMS or here. See contenido/aceleracion.yml.
+estadios:
+  - nombre: First stage
+    tecnica: Steam and the machine tool
+    entra_desde: 1765
+    entra_hasta: 1825
+    sale_desde: 1873
+    sale_hasta: 1945
+    abarata: Cheap textiles and, later, grain and raw materials carried by the railway and the steamship.
+    sostiene: ''
+    traba: The machine lengthens the working day until it exhausts the working class, and the law limits it. Large-scale industry produces more means of production than capital manages to valorise.
+    crisis: 1873 and 1929
+  - nombre: Second stage
+    tecnica: Electricity, oil and the assembly line
+    entra_desde: 1873
+    entra_hasta: 1945
+    sale_desde: 1973
+    sale_hasta: 2005
+    abarata: Mass-produced housing, food, cars and household appliances. The reproduction of the working class enters entirely into the circulation of capital.
+    sostiene: ''
+    traba: Fixed capital grows faster than the living labour that sets it in motion, and full employment lends strength to workers’ struggles. The rate of profit falls.
+    crisis: '1973'
+  - nombre: Third stage
+    tecnica: Microelectronics, the container and networks
+    entra_desde: 1968
+    entra_hasta: 1995
+    sale_desde: 2008
+    sale_hasta: 2040
+    abarata: Global chains take industry to wherever labour-power costs less. China is proletarianised.
+    sostiene: ''
+    traba: The population still to be incorporated shrinks, and debt anticipates a surplus value that never comes to be produced.
+    crisis: '2008'
+  - nombre: A fourth stage?
+    tecnica: Artificial intelligence and robots
+    entra_desde: 2008
+    entra_hasta: 2030
+    sale_desde: ''
+    sale_hasta: ''
+    abarata: Intellectual labour and services.
+    sostiene: ''
+    traba: Can capital use this technology to restore the basis it undermines? Technology accelerates, general productive power does not, and industry absorbs less living labour.
+    crisis: Open question
+crisis:
+  - 1873
+  - 1929
+  - 1973
+  - 2008
+figura:
+  voz: 'Six series from 1750 to today on a single time axis: technology, output per hour, working week, exploitation, world industry and CO₂, with the stages as overlapping bands'
+  ayuda: Move the cursor over the figure to read each year. Press a stage to light up its time.
+  crisis: Crisis
+  tecnica: Technology reaches the world
+  tecnica_nota: 'Light: share of world population in the countries reached. Figure: years to reach half'
+  tecnica_vivo: '{n}%'
+  producto: Output per hour of labour, Great Britain
+  producto_nota: Multiples of 1760. Logarithmic scale
+  jornada: Working week, Great Britain
+  jornada_nota: Hours, average of all those in employment
+  explotacion: Surplus value per unit of workers’ wages
+  explotacion_nota: Great Britain, approximation using the whole national income. United States, productive workers. The two are not spliced
+  industria: The world’s industry
+  industria_nota: 'Share of each country in manufacturing output. To 1980, Bairoch (includes handicrafts); afterwards, UN'
+  co2: Fossil CO₂
+  co2_nota: Billions of tonnes a year
+tecnicas:
+  ferrocarril: Railway
+  telefono: Telephone
+  automovil: Motor car
+  television: Television
+  movil: Mobile phone
+  internet: Internet
+  ia: Generative AI
+paises:
+  gran_bretana: Great Britain
+  francia_alemania: France and Germany
+  rusia_urss: Russia and USSR
+  eeuu: United States
+  japon: Japan
+  china: China
+  india: India
+  corea: South Korea
+  alemania: Germany
+  francia: France
+  resto: Rest of the world
+fichas:
+  abarata: How it cheapens labour-power
+  sostiene: Which counter-tendencies sustain it
+  traba: Which premise turns into a fetter
+  crisis: Crisis
+tijera:
+  voz: Years taken to double by technology and by output per hour of labour
+  arriba: 'Output per hour: years to double'
+  abajo: 'Technology: years to double'
+  vapor: Power of steam engines
+  transistores: Transistors per processor
+  computo: Compute used to train AI
+  minimo: '{anio}: {n}'
+  unidad: '{n} years'
+  meses: '{n} months'
+mitades:
+  voz: A 40-hour week divided into necessary and surplus labour, before and after each doubling of productive power
+  medida: '{anio}'
+  paso_1: If it doubles
+  paso_2: If it doubles again
+  paso_3: And again
+  paso_4: And again
+  necesario: Necessary labour
+  plustrabajo: Surplus labour
+  gana: '+{n} h'
+lineas:
+  horas: Hours per week
+  producto: Output per hour (1760 = 100)
+  salario: Real wage per hour (1760 = 100)
+  explotacion_gb: Great Britain (approximation)
+  explotacion_eeuu: United States (productive workers)
+  mundo: World
+  empleo: Industry in the employment of seven countries and the world

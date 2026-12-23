@@ -179,7 +179,7 @@ export async function crear(M) {
   const olaColor = k => { const m = olaDe(k, est.anioO); if (!m) return null; const c = TINTA[OL.orden[m[0]]], f = Math.exp(-(est.anioO - m[1]) / 6); return [...c.map(x => x * (.62 + .38 * f)), Math.round(88 + 84 * f)]; };
   const olaEn = y => { let i = OL.mapa[0]; for (const j of OL.mapa) if (OL.tec[j][0] <= y && (j !== 6 || y >= 2025)) i = j; return i; }, parteOla = (i, y) => { let v = 0; for (const [a, p] of OL.curva[OL.orden[i]]) if (a <= y) v = p; return v; };
   const aniosOla = i => OL.tec[i][1] - OL.tec[i][0];
-  const HACE = { olas, ...Object.fromEntries(['calor', 'nino', 'hielo', 'petroleo', 'plantas'].map(k => [k, delClima(k)])), m_desastres, rutas, robots, emisiones, relaves, bosques, agua };
+  const HACE = { olas, ...Object.fromEntries(['calor', 'nino', 'hielo', 'petroleo', 'plantas', 'hoy'].map(k => [k, delClima(k)])), m_desastres, rutas, robots, emisiones, relaves, bosques, agua };
   const pedir = v => Promise.all(v.map(k => { if (k === 'haces') { const p = M.papel(); if (haces.p !== p) haces(p); return null; } if (!HACE[k] || hechas[k]) return hechas[k]; return hechas[k] = Promise.resolve(HACE[k]()).then(() => { if (k === 'rutas') ponerMes(est.mesR); }); }));
 
   // ---------- secciones del panel de análisis

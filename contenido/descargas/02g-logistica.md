@@ -21,3 +21,7 @@ menu: Logística, robots y metabolismo
 - [[archivo clima_quema_gas.csv]] Antorchas de gas detectadas por satélite: lugar y volumen quemado en 2024 y 2025, en miles de millones de m³ (OGIM v3.1).
 - [[archivo clima_instalaciones_co2.csv]] Centrales eléctricas, acerías y cementeras que emitieron 20.000 toneladas de CO₂ o más en 2021 (catálogo CORSO).
 - [[archivo olas_tecnicas.csv]] Año en que el ferrocarril, el teléfono, el automóvil, el televisor, el teléfono móvil, internet y la IA generativa llegaron a cada país (Nemet et al., 2023; UIT; Microsoft AI Economy Institute).
+- [[archivo aceleracion_gran_bretana.csv]] Gran Bretaña, 1750–2023: horas de trabajo por semana, producto y salario real por hora (1760 = 100) y aproximación al plusvalor por unidad de salario obrero (Bank of England; Penn World Table).
+- [[archivo aceleracion_duplicacion.csv]] Años que tardan en duplicarse el producto por hora de ocho países y la potencia de tres técnicas: máquinas de vapor, transistores y cómputo de la IA.
+- [[archivo aceleracion_industria_mundial.csv]] Parte de cada país en la producción manufacturera del mundo: 1750–1980 (Bairoch, 1982) y 1980–2024 (ONU).
+- [[archivo aceleracion_empleo_industrial.csv]] Industria en el empleo por país, en porcentaje, desde 1801 (Herrendorf et al., 2014; OIT).

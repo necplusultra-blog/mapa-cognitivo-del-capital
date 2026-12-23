@@ -6,7 +6,7 @@
 import argparse, json, os
 from sismografo import red
 red.instalar()   # antes que los demás módulos: una fuente caída no debe detener la publicación
-from sismografo import antagonismo, armas, china, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, globo_escenas, globo_capas, globo_clima, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
+from sismografo import antagonismo, armas, china, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, globo_escenas, globo_capas, globo_clima, aceleracion, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
@@ -121,6 +121,10 @@ if __name__ == '__main__':
         globo_clima.construir()     # site/data/globo_clima.json y .bin: calentamiento, El Niño, hielo, petróleo e instalaciones
     except Exception as e:  # noqa: BLE001
         print('Escenas del globo omitidas (quedan las anteriores):', repr(e))
+    try:
+        aceleracion.construir()   # site/data/aceleracion.json: técnica, fuerza productiva, jornada e industria desde 1750 (inicio §10n–10q)
+    except Exception as e:  # noqa: BLE001
+        print('Aceleración omitida:', repr(e))
     try:
         china.construir(descarga=not a.sin_descarga)   # site/data/china.json: proletarización, plusvalor, deuda, protesta (CDM), mercado mundial (inicio §10m)
     except Exception as e:  # noqa: BLE001

@@ -7,7 +7,7 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 **Diseño**
 
 - **Portada nueva**: la Tierra en vivo, encendida por el proletariado productivo, con tres puertas de entrada (Globo, Mapa y Versión pedagógica), un contador del plustrabajo producido en el mundo desde que se abre la página y un índice de capítulos en que la cámara vuela al tema de cada uno.
-- **Nueve capítulos** en páginas propias: Estados Unidos; Mundo; Contratendencias y rama criminal; Guerra e imperialismo; Antagonismo y reacción; Reproducción de la vida; China; Inteligencia artificial; Valores y precios. Las 29 secciones conservan su texto; las direcciones antiguas (`index.html#guerra`) llevan al capítulo. El reparto está en `plantillas/capitulos.yml` y los nombres, en `contenido/capitulos.yml`.
+- **Capítulos** en páginas propias: Estados Unidos; Mundo; Contratendencias y rama criminal; Guerra e imperialismo; Antagonismo y reacción; Reproducción de la vida; China; Aceleración y subsunción real; Inteligencia artificial; Valores y precios. Las 29 secciones conservan su texto; las direcciones antiguas (`index.html#guerra`) llevan al capítulo. El reparto está en `plantillas/capitulos.yml` y los nombres, en `contenido/capitulos.yml`.
 - La Tierra detrás de los títulos (`site/tierra.js`) es la misma del Globo, con los mismos datos. En el teléfono, o donde no se puede dibujar en vivo, se ven fotografías de esas miradas (`herramientas/tierra/fotos.py`).
 - **Gráficos**: líneas de luz con su nombre y su cifra al final, que muestran el año señalado con el cursor o con las flechas del teclado; el mismo color significa lo mismo en todos (EE.UU., China, India, plustrabajo, trabajo necesario, mujeres, hombres).
 - **Mapa**: los hilos se dibujan con luz de alto rango, tienen fondo y se ven sobre la Tierra de noche.
@@ -32,9 +32,15 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - El bosque perdido se ve ahora donde se perdió (causas a 1 km, repartidas según el bosque que había en 2000), y el estrés hídrico, cuenca por cuenca (Aqueduct 4.0).
 - **Escena «Clima»**: el calentamiento desde 1850, año por año; El Niño de 2026, semana por semana; el hielo marino desde 1979 y el que pierden los glaciares; el petróleo extraído desde 1900, con el gas que se quema en los pozos; y las 17.227 centrales, acerías y cementeras de donde sale más de la mitad del CO₂ fósil. Siete descargas más.
 - **Datos al día**: una tarea de GitHub (`clima-diario.yml`) busca todos los días lo último de El Niño, del hielo marino y de la temperatura y lo deja en la rama `datos-diarios`, que la escena «Clima» lee directamente. Si esa rama no responde, se usa la copia incluida en el sitio.
+- **Mirada «Hoy»** en «Clima»: la temperatura del mar de los últimos siete días y el hielo marino del día, comparados con su promedio para la fecha. Se rehace sola cada día.
 - **Escena «Aceleración»**: del ferrocarril a la IA generativa, qué técnica ha llegado a cada país año por año desde 1825, y cuántos años tarda cada una en dar la vuelta al mundo.
 - Siete descargas nuevas. Todo en español e inglés, con versión pedagógica; cada mirada tiene su propio texto pedagógico.
 - **Los Bronces y Río Doce, de cerca**: la superficie se ve a 500 metros por píxel (NASA, Blue Marble Next Generation).
+
+**Capítulo nuevo: «Aceleración y subsunción real»** (23 de diciembre)
+
+- Los estadios de la subsunción real como franjas que se superponen, sin fechas de corte, sobre seis series de 1750 a hoy: la llegada de cada técnica al mundo, el producto por hora, la jornada, la explotación, la industria mundial y el CO₂. Los nombres, los textos y los años de los estadios se editan en el CMS (`contenido/aceleracion.yml`).
+- Cuánto tardan en duplicarse la técnica y el producto por hora en seis países; por qué cada duplicación rinde menos plustrabajo; la jornada y el salario en Gran Bretaña desde 1760; y la parte de la industria en el empleo de siete países. Cuatro descargas nuevas. El sitio pasa a tener diez capítulos.
 
 **Lectura completa** (23 de diciembre)
 

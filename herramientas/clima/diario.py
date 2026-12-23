@@ -298,10 +298,11 @@ for f in (indices, mar, hielo, aire, co2):
 
 hoy = str(dt.datetime.now(dt.timezone.utc).date())
 if len(avisos) < 5:
-    webp('hoy.webp', np.vstack([cv2.imread(f'{D}/cuadros/hoy_mar.png', 0), cv2.imread(f'{D}/cuadros/hoy_hielo.png', 0)]), 86)
+    webp('clima_hoy.webp', np.vstack([cv2.imread(f'{D}/cuadros/hoy_mar.png', 0), cv2.imread(f'{D}/cuadros/hoy_hielo.png', 0)]), 86)
     open(f'{D}/datos/al_dia.txt', 'w').write(hoy)
+    escribe('hoy.csv', [['mar', 'media', 'anomalia', 'hielo'], [E['mar_hoy'], E['mar_media'], E['mar_anomalia'], E['hielo_hoy']]])
     J = dict(version=1, dia=hoy, aire=gc.aire_(lee('temperatura_anual.csv'), lee('co2_ppm_mensual.csv')[-1]), mar=gc.mar_(lee('nino_semanal.csv'), open(f'{D}/datos/nino_ultima_imagen.txt').read()),
-             hielo=dict(hoy=gc.hoy_(lee('hielo_hoy.csv'))), hoy=dict(mar=E['mar_hoy'], media=E['mar_media'], anomalia=E['mar_anomalia'], hielo=E['hielo_hoy']), avisos=avisos)
+             hielo=dict(hoy=gc.hoy_(lee('hielo_hoy.csv'))), hoy=gc.dia_(lee('hoy.csv')), avisos=avisos)
     json.dump(J, open(f'{D}/diario.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     json.dump(E, open(f'{D}/estado.json', 'w'), indent=1)
     open(f'{D}/LEEME.md', 'w', encoding='utf-8').write('# Datos diarios del clima\n\nEsta rama la escribe cada día `.github/workflows/clima-diario.yml` y la lee la escena «Clima» del globo. No se edita a mano: cada actualización la reemplaza entera.\n\n'

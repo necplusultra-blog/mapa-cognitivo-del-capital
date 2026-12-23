@@ -23,7 +23,7 @@ Atajos disponibles en los textos:
 Encabezado opcional de cada archivo (entre líneas ---): id (ancla), menu (texto del índice lateral),
 oculta: si (la sección aparece sólo cuando hay datos), lugar: portada | pie.
 
-La portada (index.html) reúne el encabezado, las cinco cifras, el índice de los nueve capítulos y el alcance. Las demás
+La portada (index.html) reúne el encabezado, las cinco cifras, el índice de los diez capítulos y el alcance. Las demás
 secciones de contenido/inicio/ se publican en los capítulos: el reparto está en plantillas/capitulos.yml y los nombres, en
 contenido/capitulos.yml. Las anclas de siempre (index.html#guerra) llevan al capítulo que contiene la sección. La Tierra que se
 ve detrás de los títulos la dibuja site/tierra.js con el motor del Globo.
@@ -331,9 +331,13 @@ def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version):
     vistas['sig'] = {**_vista(sig['tierra']), 'rotulos': False}
     sigue = (f'<nav class="ventana sigue" data-vista="sig"><a class="siguiente" href="{sig["archivo"][lang]}"><span>{q(i["siguiente"])}</span><strong>{q(tc["capitulos"][sig["clave"]])}</strong></a>'
              f'<p><a href="{ant["archivo"][lang]}">{q(i["anterior"])}: {q(tc["capitulos"][ant["clave"]])}</a><a href="./">{q(i["portada"])}</a></p></nav>')
+    extra = ''   # el capítulo «Aceleración» lleva sus rótulos (contenido/aceleracion.yml) y su propio programa
+    if c['clave'] == 'aceleracion':
+        t = json.dumps(textos_mapa(lang, 'aceleracion'), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+        extra = f'<script type="application/json" id="textos-aceleracion">{t}</script>\n<script src="{"" if lang == "es" else "../"}aceleracion.js?v={version}" defer></script>\n'
     s = open(os.path.join(base_p, 'capitulo.html'), encoding='utf-8').read()
     for a, b in {'nombre': q(nombre), 'numero': q(i['capitulo'].replace('{n}', str(n))), 'menu': menu, 'en_capitulo': q(i['en_capitulo']), 'contenido': '\n'.join(partes), 'sigue': sigue, 'registro': REGISTRO.format(q(i['registro_voz']), q(i['registro'])) if c['clave'] == 'eeuu' else '',
-                 'leyenda': _leyenda(c['tierra'], lang, tc), 'tierra': _tierra(vistas, lang, version), 'pie': '\n'.join(lugares['pie']), 'clave': c['clave'],
+                 'leyenda': _leyenda(c['tierra'], lang, tc), 'tierra': _tierra(vistas, lang, version), 'pie': '\n'.join(lugares['pie']), 'clave': c['clave'], 'extra': extra,
                  'otro': ('en/' + c['archivo']['en']) if lang == 'es' else '../' + c['archivo']['es']}.items():
         s = s.replace('{{' + a + '}}', b)
     return s

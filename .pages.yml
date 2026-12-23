@@ -212,7 +212,7 @@ content:
             label: "Descripción del registro (lector de pantalla)"
             type: text
       - name: capitulos
-        label: "Nombres de los nueve capítulos"
+        label: "Nombres de los diez capítulos"
         type: object
         fields:
           - name: eeuu
@@ -235,6 +235,9 @@ content:
             type: string
           - name: china
             label: "China"
+            type: string
+          - name: aceleracion
+            label: "Aceleración y subsunción real"
             type: string
           - name: ia
             label: "Inteligencia artificial"
@@ -315,7 +318,7 @@ content:
             label: "Description of the record (screen reader)"
             type: text
       - name: capitulos
-        label: "Names of the nine chapters"
+        label: "Names of the ten chapters"
         type: object
         fields:
           - name: eeuu
@@ -339,11 +342,540 @@ content:
           - name: china
             label: "China"
             type: string
+          - name: aceleracion
+            label: "Acceleration and real subsumption"
+            type: string
           - name: ia
             label: "Artificial intelligence"
             type: string
           - name: valores
             label: "Values and prices"
+            type: string
+
+  - name: aceleracion
+    label: "Aceleración: estadios y rótulos"
+    type: file
+    path: contenido/aceleracion.yml
+    format: yaml
+    fields:
+      - name: estadios
+        label: "Los estadios"
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: "Nombre del estadio"
+            type: string
+          - name: tecnica
+            label: "Técnica"
+            type: string
+          - name: entra_desde
+            label: "Empieza a encenderse (año)"
+            type: number
+          - name: entra_hasta
+            label: "Encendido del todo (año)"
+            type: number
+          - name: sale_desde
+            label: "Empieza a apagarse (año; vacío = sigue)"
+            type: number
+          - name: sale_hasta
+            label: "Apagado del todo (año; vacío = sigue)"
+            type: number
+          - name: abarata
+            label: "Cómo abarata la fuerza de trabajo"
+            type: text
+          - name: sostiene
+            label: "Qué contratendencias lo sostienen (vacío = no se muestra)"
+            type: text
+          - name: traba
+            label: "Qué premisa se vuelve traba"
+            type: text
+          - name: crisis
+            label: "Crisis"
+            type: string
+      - name: crisis
+        label: "Crisis señaladas (años)"
+        type: number
+        list: true
+      - name: figura
+        label: "Figura de los estadios: rótulos"
+        type: object
+        fields:
+          - name: voz
+            label: "Descripción (lector de pantalla)"
+            type: text
+          - name: ayuda
+            label: "Instrucción sobre la figura"
+            type: text
+          - name: crisis
+            label: "Palabra «Crisis»"
+            type: string
+          - name: tecnica
+            label: "Fila 1: título"
+            type: string
+          - name: tecnica_nota
+            label: "Fila 1: nota"
+            type: text
+          - name: tecnica_vivo
+            label: "Fila 1: porcentaje al pasar el cursor (conservar {n})"
+            type: string
+          - name: producto
+            label: "Fila 2: título"
+            type: string
+          - name: producto_nota
+            label: "Fila 2: nota"
+            type: string
+          - name: jornada
+            label: "Fila 3: título"
+            type: string
+          - name: jornada_nota
+            label: "Fila 3: nota"
+            type: string
+          - name: explotacion
+            label: "Fila 4: título"
+            type: string
+          - name: explotacion_nota
+            label: "Fila 4: nota"
+            type: text
+          - name: industria
+            label: "Fila 5: título"
+            type: string
+          - name: industria_nota
+            label: "Fila 5: nota"
+            type: text
+          - name: co2
+            label: "Fila 6: título"
+            type: string
+          - name: co2_nota
+            label: "Fila 6: nota"
+            type: string
+      - name: tecnicas
+        label: "Nombres de las técnicas"
+        type: object
+        fields:
+          - name: ferrocarril
+            label: "Ferrocarril"
+            type: string
+          - name: telefono
+            label: "Teléfono"
+            type: string
+          - name: automovil
+            label: "Automóvil"
+            type: string
+          - name: television
+            label: "Televisor"
+            type: string
+          - name: movil
+            label: "Teléfono móvil"
+            type: string
+          - name: internet
+            label: "Internet"
+            type: string
+          - name: ia
+            label: "IA generativa"
+            type: string
+      - name: paises
+        label: "Nombres de los países"
+        type: object
+        fields:
+          - name: gran_bretana
+            label: "Gran Bretaña"
+            type: string
+          - name: francia_alemania
+            label: "Francia y Alemania"
+            type: string
+          - name: rusia_urss
+            label: "Rusia y URSS"
+            type: string
+          - name: eeuu
+            label: "EE.UU."
+            type: string
+          - name: japon
+            label: "Japón"
+            type: string
+          - name: china
+            label: "China"
+            type: string
+          - name: india
+            label: "India"
+            type: string
+          - name: corea
+            label: "Corea del Sur"
+            type: string
+          - name: alemania
+            label: "Alemania"
+            type: string
+          - name: francia
+            label: "Francia"
+            type: string
+          - name: resto
+            label: "Resto del mundo"
+            type: string
+      - name: fichas
+        label: "Fichas de los estadios: encabezados"
+        type: object
+        fields:
+          - name: abarata
+            label: "Cómo abarata la fuerza de trabajo"
+            type: string
+          - name: sostiene
+            label: "Qué contratendencias lo sostienen"
+            type: string
+          - name: traba
+            label: "Qué premisa se vuelve traba"
+            type: string
+          - name: crisis
+            label: "Crisis"
+            type: string
+      - name: tijera
+        label: "Gráfico «Más técnica, menos rendimiento»"
+        type: object
+        fields:
+          - name: voz
+            label: "Años que tardan en duplicarse la técnica y el producto por h"
+            type: text
+          - name: arriba
+            label: "Producto por hora: años en duplicarse"
+            type: string
+          - name: abajo
+            label: "Técnica: años en duplicarse"
+            type: string
+          - name: vapor
+            label: "Potencia de las máquinas de vapor"
+            type: string
+          - name: transistores
+            label: "Transistores por procesador"
+            type: string
+          - name: computo
+            label: "Cómputo con que se entrena la IA"
+            type: string
+          - name: minimo
+            label: "{anio}: {n}"
+            type: string
+          - name: unidad
+            label: "{n} años"
+            type: string
+          - name: meses
+            label: "{n} meses"
+            type: string
+      - name: mitades
+        label: "Gráfico de la semana de 40 horas"
+        type: object
+        fields:
+          - name: voz
+            label: "Semana de 40 horas dividida en trabajo necesario y plustraba"
+            type: text
+          - name: medida
+            label: "{anio}"
+            type: string
+          - name: paso_1
+            label: "Si se duplica"
+            type: string
+          - name: paso_2
+            label: "Si se duplica otra vez"
+            type: string
+          - name: paso_3
+            label: "Y otra"
+            type: string
+          - name: paso_4
+            label: "Y otra"
+            type: string
+          - name: necesario
+            label: "Trabajo necesario"
+            type: string
+          - name: plustrabajo
+            label: "Plustrabajo"
+            type: string
+          - name: gana
+            label: "+{n} h"
+            type: string
+      - name: lineas
+        label: "Rótulos de las líneas"
+        type: object
+        fields:
+          - name: horas
+            label: "Horas por semana"
+            type: string
+          - name: producto
+            label: "Producto por hora (1760 = 100)"
+            type: string
+          - name: salario
+            label: "Salario real por hora (1760 = 100)"
+            type: string
+          - name: explotacion_gb
+            label: "Gran Bretaña (aproximación)"
+            type: string
+          - name: explotacion_eeuu
+            label: "EE.UU. (obreros productivos)"
+            type: string
+          - name: mundo
+            label: "El mundo"
+            type: string
+          - name: empleo
+            label: "La industria en el empleo de siete países y del mundo"
+            type: string
+
+  - name: aceleracion_en
+    label: "English: acceleration (stages and labels)"
+    type: file
+    path: contenido/en/aceleracion.yml
+    format: yaml
+    fields:
+      - name: estadios
+        label: "The stages"
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: "Name of the stage"
+            type: string
+          - name: tecnica
+            label: "Technology"
+            type: string
+          - name: entra_desde
+            label: "Starts lighting up (year)"
+            type: number
+          - name: entra_hasta
+            label: "Fully lit (year)"
+            type: number
+          - name: sale_desde
+            label: "Starts fading (year; empty = still open)"
+            type: number
+          - name: sale_hasta
+            label: "Fully faded (year; empty = still open)"
+            type: number
+          - name: abarata
+            label: "How it cheapens labour-power"
+            type: text
+          - name: sostiene
+            label: "Which counter-tendencies sustain it (empty = not shown)"
+            type: text
+          - name: traba
+            label: "Which premise turns into a fetter"
+            type: text
+          - name: crisis
+            label: "Crisis"
+            type: string
+      - name: crisis
+        label: "Crises marked (years)"
+        type: number
+        list: true
+      - name: figura
+        label: "Figure of the stages: labels"
+        type: object
+        fields:
+          - name: voz
+            label: "Six series from 1750 to today on a single time axis: technol"
+            type: text
+          - name: ayuda
+            label: "Move the cursor over the figure to read each year. Press a s"
+            type: text
+          - name: crisis
+            label: "Crisis"
+            type: string
+          - name: tecnica
+            label: "Technology reaches the world"
+            type: string
+          - name: tecnica_nota
+            label: "Light: share of world population in the countries reached. F"
+            type: text
+          - name: tecnica_vivo
+            label: "{n}%"
+            type: string
+          - name: producto
+            label: "Output per hour of labour, Great Britain"
+            type: string
+          - name: producto_nota
+            label: "Multiples of 1760. Logarithmic scale"
+            type: string
+          - name: jornada
+            label: "Working week, Great Britain"
+            type: string
+          - name: jornada_nota
+            label: "Hours, average of all those in employment"
+            type: string
+          - name: explotacion
+            label: "Surplus value per unit of workers’ wages"
+            type: string
+          - name: explotacion_nota
+            label: "Great Britain, approximation using the whole national income"
+            type: text
+          - name: industria
+            label: "The world’s industry"
+            type: string
+          - name: industria_nota
+            label: "Share of each country in manufacturing output. To 1980, Bair"
+            type: text
+          - name: co2
+            label: "Fossil CO₂"
+            type: string
+          - name: co2_nota
+            label: "Billions of tonnes a year"
+            type: string
+      - name: tecnicas
+        label: "Names of the technologies"
+        type: object
+        fields:
+          - name: ferrocarril
+            label: "Railway"
+            type: string
+          - name: telefono
+            label: "Telephone"
+            type: string
+          - name: automovil
+            label: "Motor car"
+            type: string
+          - name: television
+            label: "Television"
+            type: string
+          - name: movil
+            label: "Mobile phone"
+            type: string
+          - name: internet
+            label: "Internet"
+            type: string
+          - name: ia
+            label: "Generative AI"
+            type: string
+      - name: paises
+        label: "Names of the countries"
+        type: object
+        fields:
+          - name: gran_bretana
+            label: "Great Britain"
+            type: string
+          - name: francia_alemania
+            label: "France and Germany"
+            type: string
+          - name: rusia_urss
+            label: "Russia and USSR"
+            type: string
+          - name: eeuu
+            label: "United States"
+            type: string
+          - name: japon
+            label: "Japan"
+            type: string
+          - name: china
+            label: "China"
+            type: string
+          - name: india
+            label: "India"
+            type: string
+          - name: corea
+            label: "South Korea"
+            type: string
+          - name: alemania
+            label: "Germany"
+            type: string
+          - name: francia
+            label: "France"
+            type: string
+          - name: resto
+            label: "Rest of the world"
+            type: string
+      - name: fichas
+        label: "Stage cards: headings"
+        type: object
+        fields:
+          - name: abarata
+            label: "How it cheapens labour-power"
+            type: string
+          - name: sostiene
+            label: "Which counter-tendencies sustain it"
+            type: string
+          - name: traba
+            label: "Which premise turns into a fetter"
+            type: string
+          - name: crisis
+            label: "Crisis"
+            type: string
+      - name: tijera
+        label: "Chart: More technology, lower returns"
+        type: object
+        fields:
+          - name: voz
+            label: "Years taken to double by technology and by output per hour o"
+            type: string
+          - name: arriba
+            label: "Output per hour: years to double"
+            type: string
+          - name: abajo
+            label: "Technology: years to double"
+            type: string
+          - name: vapor
+            label: "Power of steam engines"
+            type: string
+          - name: transistores
+            label: "Transistors per processor"
+            type: string
+          - name: computo
+            label: "Compute used to train AI"
+            type: string
+          - name: minimo
+            label: "{anio}: {n}"
+            type: string
+          - name: unidad
+            label: "{n} years"
+            type: string
+          - name: meses
+            label: "{n} months"
+            type: string
+      - name: mitades
+        label: "Chart of the 40-hour week"
+        type: object
+        fields:
+          - name: voz
+            label: "A 40-hour week divided into necessary and surplus labour, be"
+            type: text
+          - name: medida
+            label: "{anio}"
+            type: string
+          - name: paso_1
+            label: "If it doubles"
+            type: string
+          - name: paso_2
+            label: "If it doubles again"
+            type: string
+          - name: paso_3
+            label: "And again"
+            type: string
+          - name: paso_4
+            label: "And again"
+            type: string
+          - name: necesario
+            label: "Necessary labour"
+            type: string
+          - name: plustrabajo
+            label: "Surplus labour"
+            type: string
+          - name: gana
+            label: "+{n} h"
+            type: string
+      - name: lineas
+        label: "Line labels"
+        type: object
+        fields:
+          - name: horas
+            label: "Hours per week"
+            type: string
+          - name: producto
+            label: "Output per hour (1760 = 100)"
+            type: string
+          - name: salario
+            label: "Real wage per hour (1760 = 100)"
+            type: string
+          - name: explotacion_gb
+            label: "Great Britain (approximation)"
+            type: string
+          - name: explotacion_eeuu
+            label: "United States (productive workers)"
+            type: string
+          - name: mundo
+            label: "World"
+            type: string
+          - name: empleo
+            label: "Industry in the employment of seven countries and the world"
             type: string
 
   - name: sitio
@@ -2143,6 +2675,9 @@ content:
               - name: foco_4
                 label: "Chimeneas: botón"
                 type: string
+              - name: foco_5
+                label: "Botón 6"
+                type: string
               - name: titulo
                 label: "Calentamiento: título"
                 type: string
@@ -2239,6 +2774,33 @@ content:
               - name: fijo_4
                 label: "Chimeneas: fecha de los datos"
                 type: string
+              - name: titulo_5
+                label: "Título (botón 6)"
+                type: string
+              - name: valor_5
+                label: "Cifra principal (botón 6)"
+                type: string
+              - name: cifra_5
+                label: "Qué mide la cifra (botón 6)"
+                type: text
+              - name: glosa_5
+                label: "Texto breve (botón 6)"
+                type: text
+              - name: puesto_1
+                label: "Hielo de hoy: si es el valor más bajo"
+                type: string
+              - name: puesto_n
+                label: "Hielo de hoy: si no lo es (conservar {n})"
+                type: string
+              - name: clave_mar_hoy
+                label: "Leyenda: mar helado (botón 6)"
+                type: string
+              - name: nota_5
+                label: "Nota de la leyenda (botón 6)"
+                type: text
+              - name: fijo_5
+                label: "Fecha de los datos (botón 6)"
+                type: string
               - name: clase_carbon
                 label: "Tipo de instalación: Centrales de carbón"
                 type: string
@@ -2275,6 +2837,12 @@ content:
               - name: al_dia
                 label: "Aviso de actualización diaria"
                 type: string
+              - name: panel_cifras
+                label: "Panel, Hoy: título de las cifras"
+                type: string
+              - name: panel_cifras_texto
+                label: "Panel, Hoy: cifras (una por línea)"
+                type: text
               - name: panel_origen
                 label: "Panel, Calentamiento, origen: título"
                 type: string
@@ -2343,6 +2911,12 @@ content:
                 type: text
               - name: hielo_fuente
                 label: "Hielo: fuentes"
+                type: text
+              - name: hoy_como
+                label: "Hoy: ¿Cómo se calcula?"
+                type: text
+              - name: hoy_fuente
+                label: "Hoy: fuentes"
                 type: text
               - name: panel_petroleo
                 label: "Panel, Petróleo: título"
@@ -3177,6 +3751,15 @@ content:
                   - name: texto_4
                     label: "Chimeneas: texto"
                     type: text
+                  - name: titulo_5
+                    label: "Hoy: título"
+                    type: string
+                  - name: cifra_5
+                    label: "Hoy: qué mide la cifra"
+                    type: string
+                  - name: texto_5
+                    label: "Hoy: texto"
+                    type: text
               - name: aceleracion
                 label: "Las máquinas"
                 type: object
@@ -3737,6 +4320,9 @@ content:
             type: string
           - name: flujos_plantas
             label: "Capa en los mandos: Centrales, acerías y cementeras"
+            type: string
+          - name: flujos_hoy
+            label: "Capa: el océano y el hielo, hoy"
             type: string
           - name: flujos_agua
             label: "Capa en los mandos: Estrés hídrico"

@@ -21,3 +21,7 @@ menu: Logistics, robots and metabolism
 - [[archivo clima_quema_gas.csv]] Gas flares detected by satellite: place and volume burnt in 2024 and 2025, in billions of m³ (OGIM v3.1).
 - [[archivo clima_instalaciones_co2.csv]] Power stations, steelworks and cement works that emitted 20,000 tonnes of CO₂ or more in 2021 (CORSO catalogue).
 - [[archivo olas_tecnicas.csv]] Year in which the railway, the telephone, the motor car, television, the mobile phone, the internet and generative AI reached each country (Nemet et al., 2023; ITU; Microsoft AI Economy Institute).
+- [[archivo aceleracion_gran_bretana.csv]] Great Britain, 1750–2023: working hours per week, output and real wage per hour (1760 = 100) and an approximation to surplus value per unit of workers’ wages (Bank of England; Penn World Table).
+- [[archivo aceleracion_duplicacion.csv]] Years taken to double by output per hour in eight countries and by the power of three technologies: steam engines, transistors and AI compute.
+- [[archivo aceleracion_industria_mundial.csv]] Share of each country in world manufacturing output: 1750–1980 (Bairoch, 1982) and 1980–2024 (UN).
+- [[archivo aceleracion_empleo_industrial.csv]] Industry in employment by country, as a percentage, since 1801 (Herrendorf et al., 2014; ILO).

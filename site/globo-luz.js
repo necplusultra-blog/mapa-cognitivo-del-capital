@@ -52,6 +52,9 @@ const LUZ = `
     float c=acos(clamp(abs(P.y),0.,1.))*GR/40.; if(c>=.99) return o; float a=atan(P.x,P.z); vec2 q=vec2(sin(a),cos(a))*c; q=vec2((.5+.5*q.x)*.5+(P.y>0.?0.:.5),.5-.5*q.y);
     float h=pila(q),r=textureLod(uCli,vec3(q,uCliR.z),0.).r,e=max(.012,pix*.022),n=smoothstep(.10,.62,h); vec3 b=mix(vec3(.17,.27,.35),vec3(.46,.55,.62),smoothstep(.3,.95,h))*(.84+.16*mota);
     o=mix(o,b*luz,n*.95*uCliV); return mix(o,vec3(1.,.40,.17),smoothstep(e*2.2,e*.6,abs(r-.30))*.80*uCliV); }
+  // hoy: temperatura del mar de los últimos siete días (capa 0) y concentración del hielo marino (capa 1)
+  vec3 hoy(vec3 o,vec2 u,float luz,float mota){ vec2 c=vec2(u.x,1.-u.y); vec4 k=termo((textureLod(uCli,vec3(c,0.),0.).r*(uCliR.y-uCliR.x)+uCliR.x)*.9); o=mix(o,k.rgb*luz,k.a*uCliV);
+    float h=textureLod(uCli,vec3(c,1.),0.).r; return mix(o,mix(vec3(.17,.27,.35),vec3(.46,.55,.62),smoothstep(.3,.95,h))*(.84+.16*mota)*luz,smoothstep(.10,.62,h)*.95*uCliV); }
   // el color de una superficie: P punto unitario, N normal, V hacia el ojo, u textura, r radio, pix tamaño del píxel en grados
   vec3 tocar(vec3 P,vec3 N,vec3 V,vec2 u,float r,float id,float cs,bool pared,float techo,float pix,float l,float som,float ao){
     float nl=dot(N,uS),pl=dot(P,uS),nv=max(0.,dot(P,V)); vec2 c=vec2((id+.5)/256.,.5);
@@ -69,7 +72,7 @@ const LUZ = `
       o+=vec3(.030,.052,.072)*ret*.05*(.4+dia);
       if(uMarV>.002){ vec3 z=textureLod(uMarC,u,max(0.,l-2.)).rgb; float s=1.-uMarK.x,q=max(.004,1.-z.r*s-z.b*(1.-uMarK.y))+2.*z.g*s,t=textureLod(uMar,u,max(0.,l+uMarL)).r; t=t>.004?clamp(t+log2(q)*.0885,0.,1.):0.;   // tráfico real (señales AIS), en escala logarítmica, por el cambio en Suez y Ormuz
         o+=mix(vec3(.050,.150,.230),vec3(1.,.86,.66),smoothstep(.26,.95,t))*(t*.10+t*t*.66+pow(t,7.)*.30)*uMarV; }
-      if(uCliV>.002){ float lz=.42+.75*dia; if(uCliK.w>2.5) o=banquisa(o,P,pix,lz*.92,fract(sin(dot(floor(u*vec2(4096.,2048.)),vec2(12.99,78.23)))*43758.5)); else o=clima(o,u,P,1.,lz,true); }
+      if(uCliV>.002){ float lz=.42+.75*dia,mo=fract(sin(dot(floor(u*vec2(4096.,2048.)),vec2(12.99,78.23)))*43758.5); if(uCliK.w>3.5) o=hoy(o,u,lz,mo); else if(uCliK.w>2.5) o=banquisa(o,P,pix,lz*.92,mo); else o=clima(o,u,P,1.,lz,true); }
       return o; }
     // tierra: el terreno real; donde hay dato, su color tiñe el terreno y conserva el grano fino (montañas, ríos, desiertos)
     vec4 da=mix(textureLod(uA,c,0.),textureLod(uB,c,0.),uF); vec3 dato=pow(da.rgb,vec3(2.2))*uTinte;

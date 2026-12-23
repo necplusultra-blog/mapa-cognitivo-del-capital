@@ -10,7 +10,7 @@ portada:
   puerta_mapa_texto: 'The 352 calculations of the US rate of profit, one per thread, and the world rate.'
   puerta_pedagogica: Learning version
   puerta_pedagogica_texto: 'The same figures, explained step by step for beginners.'
-  capitulos_titulo: Nine chapters
+  capitulos_titulo: Ten chapters
 interfaz:
   capitulos: Chapters
   capitulo: Chapter {n}
@@ -30,5 +30,6 @@ capitulos:
   antagonismo: Antagonism and reaction
   vida: Reproduction of life
   china: China
+  aceleracion: Acceleration and real subsumption
   ia: Artificial intelligence
   valores: Values and prices

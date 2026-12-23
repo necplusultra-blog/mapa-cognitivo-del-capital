@@ -12,13 +12,13 @@ export async function crear(M, { humo }) {
   const { BASE, mat, capa, capas, suma, normal, U, P, puntos, numeros, marcas, fmt, esc, X, LANG, nom, pct, est, quieto, md } = M;
   const diario = Promise.race([fetch(REMOTO + 'diario.json').then(r => r.ok ? r.json() : null), new Promise(s => setTimeout(s, 4000, null))]).catch(() => null);
   const [d, bin, v0] = await Promise.all([fetch(BASE + 'data/globo_clima.json').then(r => r.json()), fetch(BASE + 'data/globo_clima.bin').then(r => r.arrayBuffer()).then(b => new Int16Array(b)), diario]);
-  const COPIA = { aire: d.aire.v.length, mar: d.mar.capas, hielo: d.hielo.capas }, vivo = v0 && v0.version === 1 && v0.dia >= d.dia && v0.aire.v.length >= COPIA.aire && v0.mar.capas >= COPIA.mar ? v0 : null;
-  if (vivo) { d.dia = vivo.dia; for (const k of ['aire', 'mar', 'hielo']) Object.assign(d[k], vivo[k]); }
+  const COPIA = { aire: d.aire.v.length, mar: d.mar.capas, hielo: d.hielo.capas, hoy: 2 }, vivo = v0 && v0.version === 1 && v0.dia >= d.dia && v0.aire.v.length >= COPIA.aire && v0.mar.capas >= COPIA.mar ? v0 : null;
+  if (vivo) { d.dia = vivo.dia; for (const k of ['aire', 'mar', 'hielo', 'hoy']) Object.assign(d[k], vivo[k]); }
   const { aire: A, mar: E, hielo: H, petroleo: O, plantas: I } = d, FA = A.ini + A.v.length - 1, FH = H.ini + H.art.length - 1, FP = O.ini + O.mundo.length - 1, NS = E.semanas.length - 1;
   const PCT = x => pct(fmt(x)), entre = (x, a, b) => Math.max(a, Math.min(b, x)), sg = (x, n = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), n);
 
   // ---------- pilas de imágenes
-  const pilas = {};
+  const pilas = {}, HOY = { cols: 1, w: 1440, h: 720, lo: -6, hi: 8 };
   async function pila(k, z, n) {
     const trae = src => new Promise((s, no) => { const q = new Image(); q.crossOrigin = 'anonymous'; q.onload = () => s(q); q.onerror = no; q.src = src; });
     const i = await (vivo && k !== 'hielo' ? trae(REMOTO + 'globo/clima_' + k + '.webp?' + vivo.dia).catch(() => null) : Promise.resolve(null)) || await trae(BASE + 'globo/clima_' + k + '.webp').then(q => { n = Math.min(n, COPIA[k]); return q; }), c = document.createElement('canvas'); c.width = i.width; c.height = z.h;
@@ -28,10 +28,10 @@ export async function crear(M, { humo }) {
     const t = new THREE.DataArrayTexture(o, z.w, z.h, n); Object.assign(t, { format: THREE.RedFormat, type: THREE.UnsignedByteType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: k === 'hielo' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping, unpackAlignment: 1, needsUpdate: true }); pilas[k] = t;
   }
   // sólo una de las tres imágenes a la vez; al cambiar, la anterior se apaga primero
-  const MODO = { calor: ['aire', 1, () => est.anioT - A.ini, A], nino: ['mar', 2, () => est.semana / 2, E], hielo: ['hielo', 3, () => est.anioH - H.ini, H] };
+  const MODO = { calor: ['aire', 1, () => est.anioT - A.ini, A], nino: ['mar', 2, () => est.semana / 2, E], hielo: ['hielo', 3, () => est.anioH - H.ini, H], hoy: ['hoy', 4, () => 0, HOY] };
   let activa = null, pos = 0, ver = 0;
   function cuadro(dt) {
-    const pide = ['nino', 'hielo', 'calor'].find(k => capas[k] && capas[k].m && pilas[MODO[k][0]]) || null, paso = v => quieto ? 1 : Math.min(1, dt * v);
+    const pide = ['nino', 'hielo', 'calor', 'hoy'].find(k => capas[k] && capas[k].m && pilas[MODO[k][0]]) || null, paso = v => quieto ? 1 : Math.min(1, dt * v);
     if (pide !== activa) { ver += (0 - ver) * paso(5); if (ver < .02 || !activa) { ver = 0; activa = pide; if (activa) { const m = MODO[activa]; U.uCli.value = pilas[m[0]]; pos = m[2](); U.uCliR.value.set(m[3].lo || 0, m[3].hi || 1, m[3].capas ? m[3].capas - 1 : 0, 0); } } }
     if (activa && pide === activa) { const m = MODO[activa], q = m[2](); ver += (1 - ver) * paso(2.2); pos += (q - pos) * (Math.abs(q - pos) > 12 ? paso(3) : paso(9)); if (Math.abs(q - pos) < .004) pos = q; const a = Math.floor(pos); U.uCliK.value.set(a, a + 1, pos - a, m[1]); if (pos === a) U.uCliK.value.y = a; }
     U.uCliV.value = activa ? ver : 0;
@@ -40,6 +40,7 @@ export async function crear(M, { humo }) {
   if (est.anioT >= 2026) est.anioT = FA; if (est.semana >= 48) est.semana = NS;
   // un grupo vacío hace que la capa exista y tenga su aparición gradual
   const vacia = k => capa(k, new THREE.Group(), { value: 0 });
+  const hoy = () => { vacia('hoy'); return pila('hoy', HOY, 2); };
   const calor = () => { vacia('calor'); return pila('aire', A, A.v.length); };
 
   // ---------- puntos del archivo binario: glaciares, petróleo, antorchas e instalaciones
@@ -106,20 +107,22 @@ export async function crear(M, { humo }) {
     b => b(E.n34.map((v, i) => [i, Math.max(.05, v)]), Math.round(est.semana), 0, NS, [0, 1, 2, 3, 4, 5, 6].map(i => Math.round(i * NS / 6)).map(i => [i, mes(i)])),
     b => b(H.art.map((v, i) => [H.ini + i, v]), Math.round(est.anioH), H.ini, FH, [1979, 1990, 2000, 2010, FH], H.ref),
     b => b(O.mundo.map((v, i) => [O.ini + i, v]), Math.round(est.anioP), O.ini, FP, [1900, 1925, 1950, 1973, 2000, FP])];
-  const valor = [() => sg(T[Math.round(est.anioT) - A.ini], 2), () => sg(S(est.semana)), () => fmt(ice(), 1), () => fmt(pet()), () => fmt(I.parte)];
-  const cifra = f => ({ anio: Math.round([est.anioT, 0, est.anioH, est.anioP, 0][f]), fecha: fecha(est.semana, true), ref: fmt(H.ref, 1), n: fmt(I.n) });
-  const glosa = { ppm: fmt(A.ppm[1]), uk: PCT(A.uk[0]), uk50: PCT(A.uk[1]), rel: fmt(E.pico[2], 1), n34: fmt(E.pico[1], 1), fecha_p: dia(E.pico[0], LARGA), fecha_n: dia(E.semanas[NS], LARGA), fecha_h: dia(H.hoy.fecha, LARGA), dia: dia(d.dia, LARGA), ult: FA, mes: dia(`${FA}-${String(A.meses).padStart(2, '0')}-15`, { month: 'long' }), mes_ppm: dia(A.ppm[0] + '-15', { month: 'long', year: 'numeric' }), n12: fmt(E.n12[NS], 1), max: fmt(E.maximo, 1), gl: fmt(H.glaciares[H.glaciares.length - 1]), quema: fmt(O.bcm[O.bcm.length - 1][1]), anioq: O.bcm[O.bcm.length - 1][0], mil: PCT(I.mil), gt: fmt(I.gt, 1), usa: fmt(O.paises.USA[O.mundo.length - 1]), total: fmt(O.mundo.reduce((a, b) => a + b, 0) / 1000), mitad: O.ini + O.mundo.findIndex((_, i) => O.mundo.slice(0, i + 1).reduce((a, b) => a + b, 0) >= O.mundo.reduce((a, b) => a + b, 0) / 2) };
+  const valor = [() => sg(T[Math.round(est.anioT) - A.ini], 2), () => sg(S(est.semana)), () => fmt(ice(), 1), () => fmt(pet()), () => fmt(I.parte), () => fmt(d.hoy.media, 1)];
+  const cifra = f => ({ anio: Math.round([est.anioT, 0, est.anioH, est.anioP, 0, 0][f]), fecha: fecha(est.semana, true), ref: fmt(H.ref, 1), n: fmt(I.n), fecha_m: glosa.fecha_m });
+  const glosa = { ppm: fmt(A.ppm[1]), uk: PCT(A.uk[0]), uk50: PCT(A.uk[1]), rel: fmt(E.pico[2], 1), n34: fmt(E.pico[1], 1), fecha_p: dia(E.pico[0], LARGA), fecha_n: dia(E.semanas[NS], LARGA), fecha_h: dia(H.hoy.fecha, LARGA), fecha_m: dia(d.hoy.mar, LARGA), anom: sg(d.hoy.anomalia).replace('+', ''), art_h: fmt(H.hoy.artico, 1), art_m: fmt(H.hoy.artico_media, 1), puesto: H.hoy.artico_puesto === 1 ? X('clima.puesto_1') : X('clima.puesto_n', { n: fmt(H.hoy.artico_puesto) }), n_h: sg(E.n34[NS]), aire: sg(A.v[A.v.length - 1], 2), dia: dia(d.dia, LARGA), ult: FA, mes: dia(`${FA}-${String(A.meses).padStart(2, '0')}-15`, { month: 'long' }), mes_ppm: dia(A.ppm[0] + '-15', { month: 'long', year: 'numeric' }), n12: fmt(E.n12[NS], 1), max: fmt(E.maximo, 1), gl: fmt(H.glaciares[H.glaciares.length - 1]), quema: fmt(O.bcm[O.bcm.length - 1][1]), anioq: O.bcm[O.bcm.length - 1][0], mil: PCT(I.mil), gt: fmt(I.gt, 1), usa: fmt(O.paises.USA[O.mundo.length - 1]), total: fmt(O.mundo.reduce((a, b) => a + b, 0) / 1000), mitad: O.ini + O.mundo.findIndex((_, i) => O.mundo.slice(0, i + 1).reduce((a, b) => a + b, 0) >= O.mundo.reduce((a, b) => a + b, 0) / 2) };
   function relojes() { ponerPetroleo(); QUE.value = est.anioP >= 2012 ? 1 : 0; }
 
   // ---------- panel de análisis
   let nB = 0; const barra = (t, v, w, c, m = '') => `<li><span class="pos">${++nB}</span><span class="nom">${esc(t)}${m ? ` <span class="muted">(${esc(m)})</span>` : ''}</span><span class="val">${v}</span><span class="barra-r"><span style="width:${entre(w, 0, 100).toFixed(1)}%;background:${c}"></span></span></li>`, lista = f => { nB = 0; return `<ol class="ranking">${f().join('')}</ol>`; };
   const h = (k, v = {}) => `<h3>${esc(X('clima.' + k, { ...glosa, ...v }))}</h3>`, p = (k, v = {}) => md(X('clima.' + k, { ...glosa, ...v })).split('\n').filter(Boolean).map(t => `<p>${t}</p>`).join(''), pie = k => `<details><summary>${esc(X('interfaz.como'))}</summary>${p(k + '_como')}</details><p class="fuente">${md(X('clima.' + k + '_fuente', glosa))}</p>`, alDia = () => `<p class="fuente">${esc(X('clima.al_dia', glosa))}</p>`;
+  const helado = () => { const o = H.hoy, q = Math.max(o.antartida, o.antartida_media, o.artico, o.artico_media), f = k => [barra(X('clima.hoy_' + k), fmt(o[k], 1), o[k] / q * 100, '#dfe9ef'), barra(X('clima.hoy_' + k), fmt(o[k + '_media'], 1), o[k + '_media'] / q * 100, '#5d7382', X('clima.hoy_media'))]; return h('panel_hoy') + p('panel_hoy_texto') + lista(() => [...f('artico'), ...f('antartida')]); };
   const SEC = {
+    hoy: () => h('panel_cifras') + p('panel_cifras_texto') + helado() + pie('hoy') + alDia(),
     calor: () => h('panel_calor') + p('panel_calor_texto') + lista(() => A.decadas.slice().reverse().map(([a, v]) => barra(X('clima.decada', { a }), sg(v, 2) + ' °C', Math.max(0, v) / A.decadas[A.decadas.length - 1][1] * 100, v > 1 ? '#e2553a' : v > .5 ? '#e58a4a' : '#c9a06a', a === 2020 ? `2020–${FA}` : ''))) + h('panel_origen') + p('panel_origen_texto') + pie('calor') + alDia(),
     nino: () => { const l = E.temporadas.slice().sort((a, b) => b[1] - a[1]), r = E.temporadas.slice().sort((a, b) => b[2] - a[2]), t = a => `${a}–${String(a + 1).slice(2)}`; return h('panel_nino') + p('panel_nino_texto') + lista(() => l.map(x => barra(t(x[0]), sg(x[1]) + ' °C', x[1] / l[0][1] * 100, '#e2553a'))) + h('panel_relativo') + p('panel_relativo_texto') + lista(() => r.map(x => barra(t(x[0]), sg(x[2]) + ' °C', x[2] / r[0][2] * 100, '#7ea9dc'))) + h('panel_hambre') + p('panel_hambre_texto') + lista(() => E.hambre.map(([k, n]) => barra(nom(k), fmt(n, 1) + ' M', n / E.hambre[0][1] * 100, '#ff8a80'))) + pie('nino') + alDia(); },
-    hielo: () => { const o = H.hoy, q = Math.max(o.antartida, o.antartida_media, o.artico, o.artico_media), f = (k) => [barra(X('clima.hoy_' + k), fmt(o[k], 1), o[k] / q * 100, '#dfe9ef'), barra(X('clima.hoy_' + k), fmt(o[k + '_media'], 1), o[k + '_media'] / q * 100, '#5d7382', X('clima.hoy_media'))]; return h('panel_hoy') + p('panel_hoy_texto') + lista(() => [...f('artico'), ...f('antartida')]) + h('panel_glaciares') + p('panel_glaciares_texto') + lista(() => H.regiones.slice(0, 12).map(([k, v]) => barra(X('clima.' + k), fmt(v), v / H.regiones[0][1] * 100, '#8fd0ea'))) + h('panel_casquetes') + p('panel_casquetes_texto') + pie('hielo') + alDia(); },
+    hielo: () => helado() + h('panel_glaciares') + p('panel_glaciares_texto') + lista(() => H.regiones.slice(0, 12).map(([k, v]) => barra(X('clima.' + k), fmt(v), v / H.regiones[0][1] * 100, '#8fd0ea'))) + h('panel_casquetes') + p('panel_casquetes_texto') + pie('hielo') + alDia(),
     petroleo: () => { const i = anP(est.anioP), l = Object.entries(O.paises).map(([k, v]) => [k, v[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 12); return h('panel_petroleo', { anio: O.ini + i }) + p('panel_petroleo_texto') + lista(() => l.map(([k, v]) => barra(nom(k), fmt(v, v < 10 ? 1 : 0), v / l[0][1] * 100, '#e0a955'))) + h('panel_quema', { anio: glosa.anioq }) + p('panel_quema_texto') + lista(() => O.quema.map(([k, v]) => barra(nom(k), fmt(v, 1), v / O.quema[0][1] * 100, '#e2553a'))) + pie('petroleo'); },
     plantas: () => h('panel_clases') + p('panel_clases_texto') + lista(() => I.resumen.map(([c, n, v]) => barra(X('clima.clase_' + I.clases[c]), fmt(v), v / I.resumen[0][2] * 100, TONO[I.clases[c]], fmt(n)))) + h('panel_mayores') + p('panel_mayores_texto') + lista(() => I.mayores.map(([k, n, c, v]) => barra(n.replace(/(^|[\s-])\S/g, x => x.toUpperCase()), fmt(v, 1), v / I.mayores[0][3] * 100, TONO[I.clases[c]], nom(k)))) + pie('plantas')
   };
-  return { d, HACE: { calor, nino, hielo, petroleo, plantas }, cuadro, relojes, SEC, barras, valor, cifra, glosa, fecha, TONO, FA, FH, FP, NS, hambre: E.hambre, petroleoDe: k => O.paises[k] ? O.paises[k][anP(est.anioP)] : 0, regiones: H.regiones };
+  return { d, HACE: { calor, hoy, nino, hielo, petroleo, plantas }, cuadro, relojes, SEC, barras, valor, cifra, glosa, fecha, TONO, FA, FH, FP, NS, hambre: E.hambre, petroleoDe: k => O.paises[k] ? O.paises[k][anP(est.anioP)] : 0, regiones: H.regiones };
 }

@@ -1,4 +1,4 @@
-# Estructura de los nueve capítulos: qué secciones de contenido/inicio/ entran en cada uno, en qué archivo se publican y qué
+# Estructura de los diez capítulos: qué secciones de contenido/inicio/ entran en cada uno, en qué archivo se publican y qué
 # muestra la Tierra detrás de sus títulos. Los nombres y textos que se leen están en contenido/capitulos.yml (editable en el CMS).
 # mirada: latitud, longitud, distancia (1 = la del Globo), inclinación y giro. lado: corrimiento horizontal (fracción del ancho).
 # foto: imagen fija de esa misma mirada (site/imagenes/tierra/), para teléfonos y equipos sin WebGL (herramientas/tierra/fotos.py).
@@ -60,6 +60,14 @@ capitulos:
     tierra: { escena: proletariado, mirada: [21, 112, .55, 16, -6], lado: .16, foto: china }
     vistas:
       china: { escena: transferencias, mirada: [24, 116, .70, 12, -4], lado: .20, foto: china-2 }
+  - clave: aceleracion
+    archivo: { es: aceleracion.html, en: acceleration.html }
+    secciones: [estadios, tijera, jornada, industria]
+    tierra: { escena: aceleracion, mirada: [42, 14, .78, 12, -2], lado: .16, foto: aceleracion }
+    vistas:
+      tijera: { escena: robots, mirada: [30, 116, .80, 10, -3], lado: .20, foto: aceleracion-tijera }
+      jornada: { escena: proletariado, mirada: [52, 0, .52, 16, -6], lado: .20, foto: aceleracion-jornada }
+      industria: { escena: transferencias, mirada: [26, 104, .72, 12, -4], lado: .20, foto: aceleracion-industria }
   - clave: ia
     archivo: { es: inteligencia-artificial.html, en: artificial-intelligence.html }
     secciones: [ia]

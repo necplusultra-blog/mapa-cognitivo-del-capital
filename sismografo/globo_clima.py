@@ -36,6 +36,9 @@ def mar_(N, hasta=None):
                 maximo=max(num(x['nino34_anomalia']) for x in N if x['semana'] < '2026'), pico=[s[i]['semana'], n34[i], num(s[i]['nino34_relativa'])])
 
 
+def dia_(H): return dict(mar=H[0]['mar'], media=float(H[0]['media']), anomalia=float(H[0]['anomalia']), hielo=H[0]['hielo'])
+
+
 def hoy_(H): return {k: v if k == 'fecha' else float(v) for k, v in H[0].items()}
 
 
@@ -71,7 +74,7 @@ def construir(dir_site=None, dir_res=None):
     for x in an: b.extend([*c(x), round((float(x['bcm_2025']) ** .5) * 10000)])
     for x in pl: b.extend([*c(x), CLASES.index(x['clase']) * 5000 + round((float(x['mt']) ** .5) * 600)])
     with open(os.path.join(dat, 'globo_clima.bin'), 'wb') as f: b.tofile(f)
-    dia = os.path.join(CACHE, 'al_dia.txt'); O = dict(dia=open(dia).read().strip() if os.path.exists(dia) else mar['semanas'][-1], aire=aire, mar=mar, hielo=hielo, petroleo=pet, plantas=pla, ids=ids, n=[len(g), len(po), len(an), len(pl)])
+    dia = os.path.join(CACHE, 'al_dia.txt'); O = dict(dia=open(dia).read().strip() if os.path.exists(dia) else mar['semanas'][-1], hoy=dia_(lee('hoy.csv')), aire=aire, mar=mar, hielo=hielo, petroleo=pet, plantas=pla, ids=ids, n=[len(g), len(po), len(an), len(pl)])
     with open(os.path.join(dat, 'globo_clima.json'), 'w', encoding='utf-8') as f: json.dump(O, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     # ---- descargas
     def copia(de, a):

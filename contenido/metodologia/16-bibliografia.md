@@ -108,6 +108,14 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Epoch AI (2026). *Trends in AI* (actualizado el 5 de noviembre de 2026). https://epoch.ai/trends
 - Microsoft AI Economy Institute (2026, enero). *Global AI Adoption in 2025: A Widening Digital Divide*. https://www.microsoft.com/en-us/research
 - Nemet, G., Greene, J., Müller-Hansen, F. et al. (2023). Dataset on the adoption of historical technologies informs the scale-up of emerging carbon dioxide removal measures. *Communications Earth & Environment*, 4, 397. https://doi.org/10.1038/s43247-023-01056-1 (datos: HATCH v1.5, https://doi.org/10.5281/zenodo.10231865)
+- Bairoch, P. (1982). International Industrialization Levels from 1750 to 1980. *Journal of European Economic History*, 11(2), 269–333 (cuadros de las pp. 296 y 304).
+- Epoch AI (2026). *Notable AI Models* (consultada el 23 de diciembre de 2026). https://epoch.ai/data/notable-ai-models
+- Herrendorf, B., Rogerson, R. y Valentinyi, Á. (2014). Growth and Structural Transformation. En *Handbook of Economic Growth*, vol. 2, 855–941 (empleo por sector, vía Our World in Data). https://ourworldindata.org/grapher/employment-by-economic-sector
+- ONU, División de Estadística (2026). *National Accounts Main Aggregates Database*: valor agregado por actividad, 1970–2024. https://unstats.un.org/unsd/snaama
+- Rupp, K. (2022). *Microprocessor Trend Data*. https://github.com/karlrupp/microprocessor-trend-data
+- Sheng, E. E. (2023). Did women have an industrious revolution? Women’s time and work in London, 1750–1830. *Continuity and Change*, 38(3), 313–341. https://doi.org/10.1017/S0268416023000371
+- Thomas, R. y Dimsdale, N. (2017). *A Millennium of Macroeconomic Data for the UK* (v3.1). Londres: Bank of England. https://www.bankofengland.co.uk/statistics/research-datasets
+- Voth, H.-J. (2001). The Longest Years: New Estimates of Labor Input in England, 1760–1830. *Journal of Economic History*, 61(4), 1065–1082.
 - Anilkumar, R., Bamber, J., Maussion, F. y Zemp, M. (2026). *BayesGlaM: global glacier mass balance estimates from 1940 to 2025* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24944065
 - Copernicus Climate Change Service (2026, 10 de diciembre). *November 2026: the first month over 2°C above pre-industrial levels*. https://climate.copernicus.eu
 - FAO y PMA (2026, 26 de noviembre). *El Niño adds new hunger hotspots as conflict continues to drive risk of famine*. Roma. https://www.wfp.org/news

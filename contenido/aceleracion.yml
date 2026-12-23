@@ -1,0 +1,121 @@
+# Textos de las figuras del capítulo «Aceleración y subsunción real». Se editan en Pages CMS («Aceleración: figuras y estadios») o aquí.
+# Los párrafos del capítulo están en contenido/inicio/ (10n a 10q). Aquí están los rótulos de los gráficos y los estadios: su nombre,
+# sus textos y los años entre los que cada uno entra y sale de la figura. La figura no traza cortes: entre «entra_desde» y
+# «entra_hasta» la franja se va encendiendo, y entre «sale_desde» y «sale_hasta» se va apagando. Vacío en «sale» = sigue abierta.
+# {n}, {anio} son cifras que inserta el sitio: no borrarlas.
+estadios:
+  - nombre: Primer estadio
+    tecnica: Vapor y máquina herramienta
+    entra_desde: 1765
+    entra_hasta: 1825
+    sale_desde: 1873
+    sale_hasta: 1945
+    abarata: Tejidos baratos y, después, granos y materias primas que traen el ferrocarril y el barco de vapor.
+    sostiene: ''
+    traba: La máquina alarga la jornada hasta agotar a la clase obrera, y la ley la limita. La gran industria produce más medios de producción de los que el capital consigue valorizar.
+    crisis: 1873 y 1929
+  - nombre: Segundo estadio
+    tecnica: Electricidad, petróleo y cadena de montaje
+    entra_desde: 1873
+    entra_hasta: 1945
+    sale_desde: 1973
+    sale_hasta: 2005
+    abarata: Vivienda, alimentos, automóviles y electrodomésticos producidos en serie. La reproducción de la clase obrera entra entera en la circulación del capital.
+    sostiene: ''
+    traba: El capital fijo crece más rápido que el trabajo vivo que lo mueve, y el pleno empleo da fuerza a las luchas obreras. La tasa de ganancia cae.
+    crisis: '1973'
+  - nombre: Tercer estadio
+    tecnica: Microelectrónica, contenedor y redes
+    entra_desde: 1968
+    entra_hasta: 1995
+    sale_desde: 2008
+    sale_hasta: 2040
+    abarata: Las cadenas mundiales llevan la industria adonde la fuerza de trabajo cuesta menos. China se proletariza.
+    sostiene: ''
+    traba: La población que queda por incorporar se reduce, y la deuda anticipa un plusvalor que no llega a producirse.
+    crisis: '2008'
+  - nombre: ¿Un cuarto estadio?
+    tecnica: Inteligencia artificial y robots
+    entra_desde: 2008
+    entra_hasta: 2030
+    sale_desde: ''
+    sale_hasta: ''
+    abarata: El trabajo intelectual y los servicios.
+    sostiene: ''
+    traba: ¿Puede el capital reponer con esta técnica la base que socava? La técnica se acelera, la fuerza productiva general no, y la industria absorbe menos trabajo vivo.
+    crisis: Pregunta abierta
+crisis:
+  - 1873
+  - 1929
+  - 1973
+  - 2008
+figura:
+  voz: 'Seis series de 1750 a hoy sobre un mismo eje de tiempo: técnica, producto por hora, jornada, explotación, industria mundial y CO₂, con los estadios como franjas que se superponen'
+  ayuda: Pasa el cursor por la figura para leer cada año. Pulsa un estadio para iluminar su tiempo.
+  crisis: Crisis
+  tecnica: La técnica llega al mundo
+  tecnica_nota: 'Luz: parte de la población mundial en países alcanzados. Cifra: años hasta la mitad'
+  tecnica_vivo: '{n} %'
+  producto: Producto por hora de trabajo, Gran Bretaña
+  producto_nota: Veces el de 1760. Escala logarítmica
+  jornada: Semana de trabajo, Gran Bretaña
+  jornada_nota: Horas, promedio de todos los ocupados
+  explotacion: Plusvalor por unidad de salario obrero
+  explotacion_nota: Gran Bretaña, aproximación con todo el ingreso nacional. EE.UU., obreros productivos. No se empalman
+  industria: La industria del mundo
+  industria_nota: 'Parte de cada país en la producción manufacturera. Hasta 1980, Bairoch (incluye la artesanía); después, ONU'
+  co2: CO₂ de origen fósil
+  co2_nota: Miles de millones de toneladas al año
+tecnicas:
+  ferrocarril: Ferrocarril
+  telefono: Teléfono
+  automovil: Automóvil
+  television: Televisor
+  movil: Teléfono móvil
+  internet: Internet
+  ia: IA generativa
+paises:
+  gran_bretana: Gran Bretaña
+  francia_alemania: Francia y Alemania
+  rusia_urss: Rusia y URSS
+  eeuu: EE.UU.
+  japon: Japón
+  china: China
+  india: India
+  corea: Corea del Sur
+  alemania: Alemania
+  francia: Francia
+  resto: Resto del mundo
+fichas:
+  abarata: Cómo abarata la fuerza de trabajo
+  sostiene: Qué contratendencias lo sostienen
+  traba: Qué premisa se vuelve traba
+  crisis: Crisis
+tijera:
+  voz: Años que tardan en duplicarse la técnica y el producto por hora de trabajo
+  arriba: 'Producto por hora: años en duplicarse'
+  abajo: 'Técnica: años en duplicarse'
+  vapor: Potencia de las máquinas de vapor
+  transistores: Transistores por procesador
+  computo: Cómputo con que se entrena la IA
+  minimo: '{anio}: {n}'
+  unidad: '{n} años'
+  meses: '{n} meses'
+mitades:
+  voz: Semana de 40 horas dividida en trabajo necesario y plustrabajo, antes y después de cada duplicación de la fuerza productiva
+  medida: '{anio}'
+  paso_1: Si se duplica
+  paso_2: Si se duplica otra vez
+  paso_3: Y otra
+  paso_4: Y otra
+  necesario: Trabajo necesario
+  plustrabajo: Plustrabajo
+  gana: '+{n} h'
+lineas:
+  horas: Horas por semana
+  producto: Producto por hora (1760 = 100)
+  salario: Salario real por hora (1760 = 100)
+  explotacion_gb: Gran Bretaña (aproximación)
+  explotacion_eeuu: EE.UU. (obreros productivos)
+  mundo: El mundo
+  empleo: La industria en el empleo de siete países y del mundo

@@ -10,7 +10,7 @@ portada:
   puerta_mapa_texto: 'Los 352 cálculos de la tasa de ganancia de EE.UU., uno por hilo, y la tasa mundial.'
   puerta_pedagogica: Versión pedagógica
   puerta_pedagogica_texto: 'Las mismas cifras, explicadas paso a paso para quien empieza.'
-  capitulos_titulo: Nueve capítulos
+  capitulos_titulo: Diez capítulos
 interfaz:
   capitulos: Capítulos
   capitulo: Capítulo {n}
@@ -30,5 +30,6 @@ capitulos:
   antagonismo: Antagonismo y reacción
   vida: Reproducción de la vida
   china: China
+  aceleracion: Aceleración y subsunción real
   ia: Inteligencia artificial
   valores: Valores y precios
