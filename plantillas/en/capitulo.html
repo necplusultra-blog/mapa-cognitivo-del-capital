@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nombre}} — Cognitive Map of Capital</title>
+<meta name="theme-color" content="#05070b">
+<link rel="alternate" hreflang="es" href="{{otro}}">
+<link rel="stylesheet" href="../style.css?v={{version}}">
+<script src="../vendor/d3.min.js"></script>
+</head>
+<body class="tierra cap cap-{{clave}}">
+<a class="saltar" href="#contenido">Skip to content</a>
+<div id="cielo" aria-hidden="true"></div>
+{{barra}}
+<div class="ventana apertura" data-vista="c">
+  <div class="sobre"><p class="numero">{{numero}}</p><h1>{{nombre}}</h1><ul class="lista">{{menu}}</ul></div>
+  {{leyenda}}
+</div>
+<nav class="partes" aria-label="{{en_capitulo}}"><p>{{nombre}}</p><ul>{{menu}}</ul></nav>
+<main id="contenido">
+{{registro}}
+{{contenido}}
+</main>
+{{sigue}}
+<footer class="pie">
+{{pie}}
+</footer>
+<script src="i18n.js?v={{version}}"></script>
+<script src="../app.js?v={{version}}"></script>
+<script src="../explorador.js?v={{version}}" defer></script>
+{{tierra}}
+<script src="../sitio.js?v={{version}}"></script>
+</body>
+</html>

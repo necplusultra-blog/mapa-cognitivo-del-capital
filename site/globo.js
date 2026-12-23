@@ -8,14 +8,17 @@
 // La imagen (superficie, aire, estrellas, resplandor) la hace globo-luz.js.
 // Texturas, cartogramas y fotografías: globo/ (herramientas/globo/). Paneles, colores, marcas y fichas: globo-contenido.js.
 // ?quieto detiene el bucle, para hacer capturas (window.GLOBO.cuadro() dibuja un fotograma).
+// Modo marco: si existe window.GLOBO_MARCO, el mismo motor dibuja la Tierra detrás de otra página (tierra.js), sin mandos ni
+// direcciones; la página elige la escena, la mirada y el encuadre con window.GLOBO.vista().
 import * as THREE from 'three';
 import { OrbitControls } from 'orbita';
 import { crearContenido } from 'globo-contenido';
 import { crearLuz, SITIO } from 'globo-luz';
 
-const $ = id => document.getElementById(id);
+const MARCO = window.GLOBO_MARCO || null, RAIZ = MARCO ? MARCO.raiz : document;
+const $ = id => RAIZ.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LANG = document.body.dataset.lang || 'es', BASE = document.body.dataset.base || '', TX = window.GLOBO_TEXTOS;
+const LANG = MARCO ? MARCO.lang : document.body.dataset.lang || 'es', BASE = MARCO ? MARCO.base : document.body.dataset.base || '', TX = window.GLOBO_TEXTOS;
 const DAT = BASE + 'data/globo_', FIG = BASE + 'globo/';
 const fmt = (x, d = 0) => x == null ? '—' : x.toLocaleString(LANG === 'es' ? 'es-CL' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -34,7 +37,7 @@ async function bajar(u) {
 const json = async u => JSON.parse(new TextDecoder().decode(await bajar(u)));
 const imagen = u => new Promise((s, n) => { const i = new Image(); i.onload = () => { avance(195); s(i); }; i.onerror = n; i.src = u; });
 
-$('carga').firstChild.data = TX.escenas.interfaz.carga;
+if (!MARCO) $('carga').firstChild.data = TX.escenas.interfaz.carga;
 async function iniciar() {
   const [D, IDS, bLug, bEst, cPlus, cBill, iPaises, iBorde, iTierra, iRelieve, iSat] = await Promise.all([
     json(DAT + 'escenas.json'), json(FIG + 'ids.json'), bajar(DAT + 'localidades.bin'), bajar(FIG + 'estrellas.bin'), bajar(FIG + 'c_plustrabajo.bin'), bajar(FIG + 'c_billonarios.bin'),
@@ -50,10 +53,10 @@ async function iniciar() {
   const lienzo = $('lienzo');
   const R = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, alpha: false, powerPreference: 'high-performance' });
   R.autoClear = false; const movil = innerWidth < 860;
-  R.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+  R.setPixelRatio(Math.min(devicePixelRatio, MARCO ? 1.5 : 1.7));
   const E = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .05, 50);
   const O = new OrbitControls(cam, lienzo);
-  Object.assign(O, { enableDamping: true, dampingFactor: .06, enablePan: false, minDistance: 1.42, maxDistance: 9, rotateSpeed: .5, autoRotateSpeed: .28, autoRotate: !quieto });
+  Object.assign(O, { enableDamping: true, dampingFactor: .06, enablePan: false, minDistance: 1.42, maxDistance: 9, rotateSpeed: .5, autoRotateSpeed: MARCO ? .16 : .28, autoRotate: !quieto }); if (MARCO) O.enabled = false;
 
   // ---------- texturas
   const tex = (img, o = {}) => { const t = new THREE.Texture(img); Object.assign(t, { wrapS: THREE.RepeatWrapping, format: THREE.RedFormat, anisotropy: 1, colorSpace: THREE.NoColorSpace, needsUpdate: true }, o); return t; };
@@ -421,7 +424,7 @@ async function iniciar() {
   }
   const vA = new THREE.Vector3(), vB = new THREE.Vector3();
   // lo que ocupa el texto, donde no debe haber rótulos
-  let zonas = []; const medirZonas = () => { zonas = ['titulo', 'cifra', 'formas', 'lectura', 'guia'].map(i => $(i).getBoundingClientRect()).filter(r => r.width > 1 && r.height > 1).map(r => [r.left, r.top, r.right, r.bottom]); if (!est.cajon && est.pais) { const r = $('ficha').getBoundingClientRect(); zonas.push([r.left, r.top, r.right, r.bottom]); } };
+  let zonas = []; const medirZonas = () => { if (MARCO) return; zonas = ['titulo', 'cifra', 'formas', 'lectura', 'guia'].map(i => $(i).getBoundingClientRect()).filter(r => r.width > 1 && r.height > 1).map(r => [r.left, r.top, r.right, r.bottom]); if (!est.cajon && est.pais) { const r = $('ficha').getBoundingClientRect(); zonas.push([r.left, r.top, r.right, r.bottom]); } };
   function sitioJS(la, lo, o) {
     const r = Math.PI / 180, b = [Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r), Math.cos(la * r) * Math.cos(lo * r)], k = U.uK.value;
     if (k.x + k.y > .0005) { const i = Math.min(CH - 1, Math.max(0, Math.floor(la + 90))) * CW + (Math.floor(lo + 180) + CW) % CW, p = CARTO[1].f, q = CARTO[2].f;
@@ -430,7 +433,8 @@ async function iniciar() {
   }
   const altoJS = (la, lo) => U.uEx.value > .01 ? altoId(idEn(la, lo)) + .004 : 0;
   function moverRotulos() {
-    const W = innerWidth, H = innerHeight, tel = W < 860, puestos = zonas.slice(), bajo = H - (tel ? 140 : 160); if (est.cajon && !tel) puestos.push([W - 446, 0, W, H]);
+    if (MARCO) { const v = MARCO.rotulos === false ? '0' : '1'; if (cajaR.style.opacity !== v) cajaR.style.opacity = v; }
+    const W = innerWidth, H = innerHeight, tel = W < 860, puestos = (MARCO ? MARCO.zonas() : zonas).slice(), bajo = H - (MARCO ? 26 : tel ? 140 : 160); if (est.cajon && !tel) puestos.push([W - 446, 0, W, H]);
     for (const r of rot) {
       sitioJS(r.g[0], r.g[1], vA); vB.copy(cam.position).sub(vA); let ok = vA.dot(vB.normalize()) > .22;
       vA.multiplyScalar(1.004 + altoJS(r.g[0], r.g[1])).project(cam); const x0 = (vA.x + 1) / 2 * W, iz = r.a && x0 + r.w > W - 10, x = x0 - (r.a ? iz ? r.w : 0 : r.w / 2), y = (1 - vA.y) / 2 * H - (r.a ? r.h + 30 : r.h / 2);
@@ -443,7 +447,7 @@ async function iniciar() {
   // ---------- cámara
   let vuelo = null; const DIST = () => innerWidth < 860 ? 6.6 : (est.cajon && innerWidth < 1800 ? 1.16 : 1) * (3.5 + 1.3 * Math.max(0, 1.6 - innerWidth / innerHeight));
   // inclinación y giro de la mirada: la cámara levanta la vista y el horizonte entra en cuadro
-  let inc = 0, gir = 0; const mira = () => { const v = actual().ver || [], k = innerWidth < 860 ? .35 : est.cajon ? .6 : 1; return [(v[3] || 0) * k * Math.PI / 180, (v[4] || 0) * k * Math.PI / 180]; };
+  let inc = 0, gir = 0; const mira = () => { const v = MARCO && MARCO.ver || actual().ver || [], k = innerWidth < 860 ? .35 : est.cajon ? .6 : 1; return [(v[3] || 0) * k * Math.PI / 180, (v[4] || 0) * k * Math.PI / 180]; };
   const esf = (la, lo, d) => { const r = Math.PI / 180; return new THREE.Vector3(Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r), Math.cos(la * r) * Math.cos(lo * r)).multiplyScalar(d); };
   const volar = (la, lo, d = DIST(), t = 1900) => { if (quieto) { cam.position.copy(esf(la, lo, d)); return; } vuelo = { a: cam.position.clone(), b: esf(la, lo, d), t0: performance.now(), t }; };
   function encuadre() {
@@ -452,8 +456,8 @@ async function iniciar() {
   }
   // en pantallas anchas el globo se corre para dejar sitio al texto y, si está abierto, al panel; en el teléfono, un poco hacia arriba
   let corr = .165;
-  const corrMeta = () => { const w = innerWidth, l = Math.min(400, w * .31); return est.cajon ? (l + (w - 430 - l) / 2) / w - .5 : .165; };
-  function correr1(x) { const w = innerWidth, h = innerHeight; corr += (corrMeta() - corr) * x; if (w >= 860) cam.setViewOffset(w, h, -w * corr, h * .03, w, h); else cam.setViewOffset(w, h, 0, h * .06, w, h); cam.updateProjectionMatrix(); LZ.tono.cen.value.set(.5 + (w >= 860 ? corr * .7 : 0), .52); }
+  const corrMeta = () => { if (MARCO && MARCO.corr != null) return MARCO.corr; const w = innerWidth, l = Math.min(400, w * .31); return est.cajon ? (l + (w - 430 - l) / 2) / w - .5 : .165; };
+  function correr1(x) { const w = innerWidth, h = innerHeight; corr += (corrMeta() - corr) * x; if (w >= 860) cam.setViewOffset(w, h, -w * corr, h * (MARCO && MARCO.alza != null ? MARCO.alza : .03), w, h); else cam.setViewOffset(w, h, 0, h * .06, w, h); cam.updateProjectionMatrix(); LZ.tono.cen.value.set(.5 + (w >= 860 ? corr * .7 : 0), .52); }
   addEventListener('resize', encuadre);
 
   // ---------- estado → página
@@ -513,7 +517,7 @@ async function iniciar() {
   const porClave = l => Object.fromEntries((l || []).map(x => [x.clave, x])), TF = porClave(TX.escenas.fotos), TE = porClave(TX.escenas.episodios);
   const txF = (f, k) => (TF[f.k] || {})[k] || '', pieDe = f => txF(f, 'pie'), nomE = e => (TE[e[12]] || {}).nombre || e[LANG === 'es' ? 8 : 11];
   F.forEach(f => { f.e = EPIS[f.ep]; f.img = new Image(); f.img.decoding = 'async'; const b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; b.setAttribute('aria-label', X('interfaz.ver_foto') + pieDe(f)); b.onclick = () => { est.guia = true; parar(); abrir(f); }; $('pines').append(b); f.b = b; });
-  const cargarFotos = () => F.forEach(f => { if (!f.img.src) { f.img.src = `${FIG}fotos/${f.k}.jpg`; f.b.style.backgroundImage = `url(${FIG}fotos/${f.k}.jpg)`; } });
+  const cargarFotos = () => MARCO || F.forEach(f => { if (!f.img.src) { f.img.src = `${FIG}fotos/${f.k}.jpg`; f.b.style.backgroundImage = `url(${FIG}fotos/${f.k}.jpg)`; } });
   let desdeFoto = 0;
   function abrir(f) {
     est.foto = f; desdeFoto = performance.now(); document.body.classList.toggle('foto', !!f); $('foto').classList.toggle('ver', !!f); $('hilo').style.opacity = f ? 1 : 0; if (!f) { U.uSel.value = est.pais ? P[est.pais].i : 0; return; }
@@ -537,8 +541,8 @@ async function iniciar() {
       k.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; c = [X, Y, X + w, Y + h];
       $('hilo').innerHTML = ok > .05 ? (tel ? `<path d="M${x},${y}V${Y}"/>` : `<path d="M${x},${y}L${X - 26},${Y + 40}H${X}"/>`) + `<circle cx="${x}" cy="${y}" r="4"/>` : ''; oc.push([x - 26, y - 26, x + 26, y + 26], c); }
     const choca = q => oc.some(p => q[0] < p[2] && q[2] > p[0] && q[1] < p[3] && q[3] > p[1]);
-    if (!tel) { const m = $('texto').getBoundingClientRect(); oc.push([m.left, m.top, m.right, m.bottom]); }
-    for (const f of [...F].reverse()) { const [x, y, ok] = pant(f.e[0], f.e[1]), q = [x - 19, y - 58, x + 19, y - 20]; const v = f !== est.foto && est.mes >= f.ini - .001 && ok > .25 && q[1] > (tel ? 130 : 10) && y < H - 130 && !choca(q); if (v) oc.push(q); f.b.classList.toggle('ver', v); f.b.tabIndex = v ? 0 : -1; if (ok > 0) f.b.style.transform = `translate(${(x - 22).toFixed(1)}px,${(y - 61).toFixed(1)}px)`; }
+    if (!tel) { if (MARCO) oc.push(...MARCO.zonas()); else { const m = $('texto').getBoundingClientRect(); oc.push([m.left, m.top, m.right, m.bottom]); } }
+    if (!MARCO) for (const f of [...F].reverse()) { const [x, y, ok] = pant(f.e[0], f.e[1]), q = [x - 19, y - 58, x + 19, y - 20]; const v = f !== est.foto && est.mes >= f.ini - .001 && ok > .25 && q[1] > (tel ? 130 : 10) && y < H - 130 && !choca(q); if (v) oc.push(q); f.b.classList.toggle('ver', v); f.b.tabIndex = v ? 0 : -1; if (ok > 0) f.b.style.transform = `translate(${(x - 22).toFixed(1)}px,${(y - 61).toFixed(1)}px)`; }
     const nac = EPIS.filter(e => e[6] && e[8] && est.mes >= e[2] - .001 && est.mes - e[2] < .34 && !(est.foto && est.foto.e === e)).sort((a, b) => b[2] - a[2] || (b[4] || 0) - (a[4] || 0));
     let i = 0; for (const s of avisos) { let puesto = false; while (nac[i] && !puesto) { const e = nac[i++], [x, y, ok] = pant(e[0], e[1]); if (ok < .2) continue; const t = `${esc(nomE(e))}<small>${esc(nom(e[9]))}${e[4] ? ', ' + esc(gente(e[4])) : ''}</small>`; if (s.t !== t) { s.innerHTML = t; s.t = t; s.w = s.offsetWidth; } const q = [x + 12, y - 14, x + 16 + s.w, y + 26]; if (choca(q) || q[2] > W - 4 || (tel && (y < 130 || y > H - 330))) continue; oc.push(q); s.style.transform = `translate(${(x + 14).toFixed(1)}px,${(y - 12).toFixed(1)}px)`; puesto = true; } s.style.opacity = puesto ? 1 : 0; if (!puesto) s.t = ''; }
   }
@@ -548,12 +552,12 @@ async function iniciar() {
     if (!est.corre) return;
     if (est.foto) { if (performance.now() - desdeFoto < 5600) return; const g = est.foto, sig = F.find(f => f.ini === g.ini && F.indexOf(f) > F.indexOf(g)); if (sig) return abrir(sig); abrir(null); }
     ultMes = est.mes; ponerMes(est.mes + dt * 1.7 / 12);
-    const f = F.find(f => f.ini > ultMes + 1e-6 && f.ini <= est.mes + 1e-6); if (f && !(est.pausaFoto === f)) { ponerMes(f.ini); return abrir(f); }
-    if (est.mes >= FIN) { parar(); volar(14, 8); }
+    const f = !MARCO && F.find(f => f.ini > ultMes + 1e-6 && f.ini <= est.mes + 1e-6); if (f && !(est.pausaFoto === f)) { ponerMes(f.ini); return abrir(f); }
+    if (est.mes >= FIN) { parar(); if (!MARCO) volar(14, 8); }
   }
   function mostrar(mover, suave = true) {   // dibuja la escena, el mapa a medida o el paso del recorrido
     const s = actual(), tx = $('texto'); tx.classList.remove('cambia'); void tx.offsetWidth; if (mover) tx.classList.add('cambia'); document.body.classList.toggle('paso', est.paso != null); document.body.classList.toggle('libre', !!est.libre); document.body.classList.toggle('ped', !!ped()); $('b-ped').setAttribute('aria-pressed', est.ped); guiar(); $('volver').hidden = !est.libre || est.paso != null;
-    document.querySelectorAll('#escenas button').forEach((b, j) => { const si = j === est.escena && !est.libre; b.setAttribute('aria-current', si); if (si && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 40, behavior: quieto ? 'auto' : 'smooth' }); });
+    RAIZ.querySelectorAll('#escenas button').forEach((b, j) => { const si = j === est.escena && !est.libre; b.setAttribute('aria-current', si); if (si && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 40, behavior: quieto ? 'auto' : 'smooth' }); });
     ponerLuces(); aplicarCapas(suave); pista(); textos(); rotular(s); if (est.cajon) { mandos(); pintarPanel(true); }
     if (s.meses) { cargarFotos(); mesV = -1; if (quieto) ponerMes(FIN); else { ponerMes(est.mes >= FIN ? 2018 : est.mes); correr(); } }
     if (mover && s.ver) volar(s.ver[0], s.ver[1], DIST() * (s.ver[2] || 1));
@@ -569,7 +573,7 @@ async function iniciar() {
     if (reloj || est.corre) parar(); if (est.foto) abrir(null); if (actual().meses && !ESCENAS[i].meses) est.anio = 0; est.libre = null; est.paso = null; est.escena = i; est.forma = ESCENAS[i].formas ? est.forma : 0;
     const s = ESCENAS[i]; fijarS(typeof s.s === 'function' ? s.s() : s.s); if (!est.anio) ponerAnio(2025);
     if (est.vuelta) { const y = est.vuelta; est.vuelta = 0; ponerAnio(y); }
-    mostrar(mover); const h = '#' + (est.ped ? 'ped/' : '') + s.id; if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) { /* sin historial */ }
+    mostrar(mover); if (Q0.f) Q0.f(2700); const h = '#' + (est.ped ? 'ped/' : '') + s.id; if (!MARCO && location.hash !== h) try { history.replaceState(null, '', h); } catch (e) { /* sin historial */ }
   }
   function forma(i) { est.forma = i; if (i === 2) billonarios(); const s = ESCENAS[est.escena]; fijarS(typeof s.s === 'function' ? s.s() : s.s); textos(); rotular(s); if (est.cajon) pintarPanel(true); if (i === 0) volar(s.ver[0], s.ver[1], DIST() * s.ver[2]); if (i === 2) volar(16, -52); if (i === 1) volar(22, 82); }
 
@@ -681,12 +685,12 @@ async function iniciar() {
   lienzo.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || ab || performance.now() - ult < 45) return; ult = performance.now(); S.mx = e.clientX; S.my = e.clientY;
     const h = est.foto ? null : bajoCursor(e.clientX, e.clientY), i = h ? 0 : paisEn(e.clientX, e.clientY), k = IDS[i - 1]; U.uSob.value = P[k] ? i : 0;
     if (h) { $('tip').innerHTML = h; $('tip').hidden = false; colocarTip(); S.hover = null; } else if (hayC && P[k]) { S.hover = k; C.tip(); $('tip').querySelectorAll('div').forEach((x, j) => { if (j > 9) x.remove(); }); colocarTip(); } else quitarTip(); lienzo.style.cursor = U.uSob.value ? 'pointer' : ''; });
-  addEventListener('keydown', e => { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.metaKey && !e.ctrlKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && !est.cajon && !est.libre) { const n = ESCENAS.length; escena((est.escena + (e.key === 'ArrowRight' ? 1 : n - 1)) % n); } if (e.key === 'Escape') { if (est.paso != null) escena(est.escena); ficha(null); if (est.foto) abrir(null); } });
-  addEventListener('hashchange', () => { const [si, i] = deHash(); if (i >= 0) est.escena = i; if (si !== est.ped) pedagogica(si); else if (i >= 0) escena(i); });
-  const deHash = () => { const q = location.hash.slice(1).split('/'); return [q[0] === 'ped', ESCENAS.findIndex(s => s.id === q[q.length - 1])]; };
+  if (!MARCO) addEventListener('keydown', e => { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.metaKey && !e.ctrlKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && !est.cajon && !est.libre) { const n = ESCENAS.length; escena((est.escena + (e.key === 'ArrowRight' ? 1 : n - 1)) % n); } if (e.key === 'Escape') { if (est.paso != null) escena(est.escena); ficha(null); if (est.foto) abrir(null); } });
+  if (!MARCO) addEventListener('hashchange', () => { const [si, i] = deHash(); if (i >= 0) est.escena = i; if (si !== est.ped) pedagogica(si); else if (i >= 0) escena(i); });
+  const deHash = () => { if (MARCO) return [false, ESCENAS.findIndex(s => s.id === MARCO.inicio)]; const q = location.hash.slice(1).split('/'); return [q[0] === 'ped', ESCENAS.findIndex(s => s.id === q[q.length - 1])]; };
 
   // ---------- bucle
-  let t0 = performance.now(); const sua = x => x * x * x * (x * (6 * x - 15) + 10);
+  const Q0 = {}; let t0 = performance.now(); const sua = x => x * x * x * (x * (6 * x - 15) + 10);
   let km = [0, 0]; const NUBE = new Set(Object.keys(NUBES)), luzS = [130, 24], entrada = { t: quieto ? 9 : 0, d: 3.9 };
   function cuadro(t, fijo) {
     const dt = fijo ? 1 : Math.min(.1, (t - t0) / 1000); t0 = t; andar(dt); if (!quieto) U.uT.value += fijo ? .016 : dt;
@@ -706,35 +710,44 @@ async function iniciar() {
     entrar(fijo ? 9 : dt); LZ.pintar(); moverRotulos(); seguir();
   }
   // la entrada: el espacio, el filo del amanecer y los puntos que se encienden desde el centro hacia el borde
-  function entrar(dt) { if (entrada.t >= 9) return; entrada.t += dt; const t = entrada.t; LZ.tono.exp_.value = Math.min(1, t / 1.4); U.uOla.value = Math.max(0, t - .7) * .62; if (t > entrada.d) document.body.classList.remove('entrada'); if (t > 5.2) { entrada.t = 9; U.uOla.value = 9; LZ.tono.exp_.value = 1; } }
+  function entrar(dt) { if (entrada.t >= 9) return; entrada.t += dt; const t = entrada.t; LZ.tono.exp_.value = MARCO ? 1 : Math.min(1, t / 1.4); U.uOla.value = Math.max(0, t - .7) * .62; if (t > entrada.d) document.body.classList.remove('entrada'); if (t > 5.2) { entrada.t = 9; U.uOla.value = 9; LZ.tono.exp_.value = 1; } }
   const saltar = () => { if (entrada.t < 9) { entrada.t = 9; U.uOla.value = 9; LZ.tono.exp_.value = 1; document.body.classList.remove('entrada'); } }; ['pointerdown', 'keydown', 'wheel'].forEach(e => addEventListener(e, saltar, { passive: true }));
   // la apertura completa se ve una vez por visita; después, sólo el encendido
-  { let vista = false; try { vista = sessionStorage.getItem('globo') === '1'; sessionStorage.setItem('globo', '1'); } catch (e) { /* sin almacenamiento */ } if (vista) entrada.d = 1.1; $('apertura').hidden = vista; $('ap-1').textContent = document.querySelector('.marca').textContent; $('ap-2').textContent = X('interfaz.apertura'); }
+  if (MARCO) { entrada.d = 0; if (!MARCO.encender) entrada.t = 9; } else { let vista = false; try { vista = sessionStorage.getItem('globo') === '1'; sessionStorage.setItem('globo', '1'); } catch (e) { /* sin almacenamiento */ } if (vista) entrada.d = 1.1; $('apertura').hidden = vista; $('ap-1').textContent = document.querySelector('.marca').textContent; $('ap-2').textContent = X('interfaz.apertura'); }
   if (quieto) document.body.classList.remove('entrada');
   [['b-panel', 'analisis'], ['b-capas', 'capas'], ['b-recorrer', 'recorrer'], ['p-panel', 'analisis'], ['p-capas', 'capas'], ['volver', 'escena']].forEach(([a, b]) => { $(a).textContent = X('interfaz.' + b); }); $('cierra-cajon').setAttribute('aria-label', X('interfaz.cerrar')); $('escenas').setAttribute('aria-label', X('interfaz.escenas'));
   $('b-menu').textContent = X('interfaz.paginas'); $('b-menu').onclick = () => { const a = $('sitio').classList.toggle('abierto'); $('b-menu').setAttribute('aria-expanded', a); };
   // el otro idioma se abre en la misma escena
-  const idioma = document.querySelector('.cambiar-idioma'), hrefI = idioma.getAttribute('href'); idioma.addEventListener('click', () => { idioma.href = hrefI + '#' + (est.ped ? 'ped/' : '') + ESCENAS[est.escena].id; }); rotulo();
+  const idioma = document.querySelector('.cambiar-idioma'), hrefI = idioma.getAttribute('href'); if (!MARCO) idioma.addEventListener('click', () => { idioma.href = hrefI + '#' + (est.ped ? 'ped/' : '') + ESCENAS[est.escena].id; }); rotulo();
   fijarS({ columnas: 'obreros' }); encuadre(); const [ped0, j0] = deHash(), i0 = Math.max(0, j0); est.ped = ped0; nombres(); $('b-ped').textContent = X('interfaz.ped');
   cam.position.copy(esf(ESCENAS[i0].ver[0] + 10, ESCENAS[i0].ver[1] + 62, DIST() + 1.2));
   flujosAnio(2025); granero(2025); armas(2025); espigas(2025); ponerLuces(); colorear('base', false);
   listo.then(() => { hayC = true; aplicarCapas(); textos(); rotular(actual()); pintarPanel(true); }).catch(e => console.error(e));
   document.fonts.ready.then(() => rotular(actual())); escena(i0);
   $('carga').classList.add('fin');
-  window.GLOBO = { LZ, C, S, listo, cajon, libre, mostrar, recorrido, capas, tocables, bajoCursor, escena, forma, ponerAnio, ponerMes, abrir, parar, F, ficha, cuadro: () => cuadro(performance.now(), true), volar, est, U, R };
-  // calidad a la medida del equipo: se mide el tiempo por cuadro y, si pasa de 25 ms, se baja la resolución; si no basta,
-  // se quitan sombras y pasos del trazado. Si bajar no mejora nada (pantallas a 30 Hz, ahorro de batería), se vuelve atrás.
-  const Q = { n: -10, t: 0, ta: 0, prev: null, fin: false };
-  function calidad(t) {
-    if (Q.fin || !Q.ta || t - Q.ta > 400) { Q.ta = t; return; }
-    const d = t - Q.ta; Q.ta = t; if (++Q.n < 1) return; Q.t += d; if (Q.n < 26) return;
-    const m = Q.t / Q.n, r = R.getPixelRatio(); Q.n = -4; Q.t = 0;
-    if (Q.prev && m > Q.prev.m * .92) { R.setPixelRatio(Q.prev.r); U.uSom.value = Q.prev.som; U.uPas.value = Q.prev.pas; encuadre(); Q.fin = true; return; }
-    if (m < 25) { Q.prev = null; return; }
-    Q.prev = { m, r, som: U.uSom.value, pas: U.uPas.value };
-    if (r > .8) { R.setPixelRatio(Math.max(.75, r * Math.max(.6, Math.sqrt(19 / m)))); encuadre(); } else if (U.uSom.value) { U.uSom.value = 0; U.uPas.value = 32; } else Q.fin = true;
+  // modo marco: escena, mirada [latitud, longitud, distancia, inclinación, giro], corrimiento horizontal y vertical, y forma del plustrabajo
+  function vista(o) {
+    const i = ESCENAS.findIndex(s => s.id === o.escena), v = o.ver || ESCENAS[i].ver, f = o.forma || 0; Object.assign(MARCO, { ver: v, corr: o.corr, alza: o.alza, rotulos: o.rotulos });
+    if (est.escena !== i || est.forma !== f || !vista.n) { vista.n = 1; est.forma = f; if (f === 2) billonarios(); if (ESCENAS[i].meses) est.mes = 2018; escena(i, false); }
+    const d = DIST() * (v[2] || 1); if (o.ya) { vuelo = null; cam.position.copy(esf(v[0], v[1], d)); correr1(1); } else volar(v[0], v[1], d, o.t || 2300);
   }
-  window.GLOBO.Q = Q;
-  if (!location.search.includes('quieto')) R.setAnimationLoop(t => { calidad(t); cuadro(t); });
+  window.GLOBO = { vista, pausa: si => { if (vista.p === !!si) return; vista.p = !!si; t0 = performance.now(); R.setAnimationLoop(si ? null : paso); }, LZ, C, S, listo, cajon, libre, mostrar, recorrido, capas, tocables, bajoCursor, escena, forma, ponerAnio, ponerMes, abrir, parar, F, ficha, cuadro: () => cuadro(performance.now(), true), volar, est, U, R };
+  // calidad a la medida del equipo: se cronometra el dibujo de un cuadro (esperando a que la tarjeta termine) y se elige el
+  // nivel que cabe a 60 cuadros por segundo o, en gráficos integrados, a 30 parejos, que se ven mejor que 40 a saltos.
+  const rMax = Math.min(devicePixelRatio, MARCO ? 1.5 : 1.7), NIV = movil ? [[1, 34, 0, 5], [.8, 26, 0, 4], [.62, 22, 0, 3]] : [[1, 60, 16, 8], [1, 34, 8, 6], [.85, 34, 0, 4], [.65, 28, 0, 3]];
+  const Q = { n: 0, i: 0, ms: 0, medio: false, listo: false }, pxQ = new Uint8Array(4), leer = () => { const g = R.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, pxQ); };
+  const nivel = i => { const [r, p, z, k] = NIV[i]; Q.i = i; U.uPas.value = p; U.uSom.value = z; U.uCie.value = k; if (Math.abs(R.getPixelRatio() - rMax * r) > .01) { R.setPixelRatio(rMax * r); encuadre(); } };
+  const costo = () => { LZ.pintar(); leer(); let m = 1e9; for (let i = 0; i < 2; i++) { const a = performance.now(); leer(); const b = performance.now(); LZ.pintar(); leer(); m = Math.min(m, performance.now() - b - (b - a)); } return Q.ms = m; };
+  function calibrar() {
+    if (document.hidden) return; const p60 = MARCO ? 8 : 12.5, p30 = MARCO ? 15 : 25;
+    if (!Q.listo) { for (let i = 0; i < 2; i++) { nivel(i); if (costo() <= p60) { Q.listo = true; return; } } Q.medio = true; nivel(0); }
+    let i = Q.i; while (costo() > p30 && i < NIV.length - 1) nivel(++i); Q.listo = true;
+    if (MARCO && Q.ms > 42) MARCO.falla();   // sin tarjeta gráfica: quedan las fotografías
+  }
+  const paso = t => { if (Q.medio && Q.n++ & 1) return; cuadro(t); };
+  let calib = 0; const pedirCalibrado = ms => { clearTimeout(calib); calib = setTimeout(() => { if (!vista.p) calibrar(); }, ms); };
+  window.GLOBO.Q = Q; Q0.f = location.search.includes('quieto') ? null : ms => pedirCalibrado(Q.listo ? ms : ms + 1900);
+  if (!location.search.includes('quieto')) { cuadro(performance.now()); calibrar(); pedirCalibrado(4600); }
+  if (MARCO) { if (!(Q.listo && Q.ms > 42)) MARCO.listo(window.GLOBO); } else if (!location.search.includes('quieto')) R.setAnimationLoop(paso);
 }
-iniciar().catch(e => { console.error(e); $('carga').textContent = TX.escenas.interfaz.error; });
+iniciar().catch(e => { console.error(e); if (MARCO) return MARCO.falla(e); $('carga').textContent = TX.escenas.interfaz.error; });

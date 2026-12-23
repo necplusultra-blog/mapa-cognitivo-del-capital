@@ -1,0 +1,34 @@
+# Texts of the new home page and of the chapters: names, entrance doors and labels. Edit them in Pages CMS («English: home page and chapters») or here.
+# The introduction of the home page is in contenido/en/inicio/00-portada.md, and that of each chapter in the sections of contenido/en/inicio/.
+# {n} is a figure inserted by the site: do not delete it.
+portada:
+  contador: 'hours of surplus labour produced in the world since this page was opened'
+  contador_nota: 'At a rate of {n} billion hours a year, the central estimate of the gross world mass of surplus labour.'
+  puerta_globo: Globe
+  puerta_globo_texto: 'The Earth, live: where the proletariat is, how much surplus labour it yields and where value goes.'
+  puerta_mapa: Map
+  puerta_mapa_texto: 'The 352 calculations of the US rate of profit, one per thread, and the world rate.'
+  puerta_pedagogica: Learning version
+  puerta_pedagogica_texto: 'The same figures, explained step by step for beginners.'
+  capitulos_titulo: Nine chapters
+interfaz:
+  capitulos: Chapters
+  capitulo: Chapter {n}
+  abrir: Open the chapter
+  en_globo: See it on the Globe
+  siguiente: Next chapter
+  anterior: Previous chapter
+  portada: Home
+  en_capitulo: In this chapter
+  registro: 'Record: median of the specifications of the US rate of profit (100 = period average), with the band of the 10th to 90th percentiles. The marks at the top show the years in which most specifications detect a break in trend.'
+  registro_voz: 'Record of the median of the specifications of the US rate of profit'
+capitulos:
+  eeuu: United States
+  mundo: World
+  contratendencias: Countertendencies and the criminal branch
+  guerra: War and imperialism
+  antagonismo: Antagonism and reaction
+  vida: Reproduction of life
+  china: China
+  ia: Artificial intelligence
+  valores: Values and prices

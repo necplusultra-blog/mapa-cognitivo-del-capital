@@ -31,7 +31,7 @@ async function iniciar() {
   for (let i = 0; i < NE; i++) nivel[ND][i] = yHoja(i);
 
   // ---------- escena de three.js
-  const lienzo = $('lienzo'), R = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' }); R.setClearColor(0x080b10); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const lienzo = $('lienzo'), R = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: 'high-performance' }); R.setClearColor(0x000000, 1); R.setPixelRatio(Math.min(devicePixelRatio, 1.75)); R.autoClear = false;
   const E = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 200), O = new OrbitControls(cam, lienzo); Object.assign(O, { enableDamping: true, dampingFactor: .08, minDistance: 4, maxDistance: 60, screenSpacePanning: true });
   const texPos = () => { const t = new THREE.DataTexture(new Float32Array(N * NH * 4), N, NH, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; };
   const texCol = () => { const t = new THREE.DataTexture(new Float32Array(2 * NH * 4), 2, NH, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; };
@@ -49,9 +49,23 @@ async function iniciar() {
         vC=mix(texelFetch(uCA,ivec2(0,r),0),texelFetch(uCB,ivec2(0,r),0),uFC); vS=position.y; vT=position.x/${(N - 1).toFixed(1)}; vV=p.w; vH=fract(sin(aId*78.233)*4375.85); vP=abs(aId-uSel)<.5?1.:0.; if(p.w<-.5||q0.w<-.5||q1.w<-.5) vV=-1.; }`,
     fragmentShader: `precision highp float; varying vec4 vC; varying float vS,vT,vV,vH,vP; uniform float uV,uT,uFlujo,uRev,uCorte,uSel,uAb; ${RAMPA}
       void main(){ if(vV<-.5||vT>uRev) discard; vec3 c=mix(vC.rgb,rampa(vV),uV*(1.-vC.a*0.)); if(uCorte>=0.) c=vT<uCorte?vec3(.93,.80,.55):vec3(1.,.36,.22);
-        float a=vC.a*(1.-smoothstep(max(.35,1.-1.6*fwidth(vS)),1.,abs(vS))); a*=mix(1.,clamp(vV,0.,1.),uAb); float g=fract(uT*.07+vH-vT); a*=1.+uFlujo*2.4*smoothstep(.95,1.,g)*step(.62,vH); if(uRev<1.) a*=1.+2.*smoothstep(.02,0.,uRev-vT);
+        float a=vC.a*(1.-smoothstep(max(.35,1.-1.6*fwidth(vS)),1.,abs(vS))); a*=mix(1.,clamp(vV,0.,1.),uAb); float g=fract(uT*(.045+.05*fract(vH*7.3))+vH-vT), pu=uFlujo*step(.55,vH)*(pow(g,26.)*3.+smoothstep(.985,1.,g)*5.); a*=(.62+.85*fract(vH*3.7))*(1.+pu); c=mix(c,vec3(1.,.95,.82),clamp(pu*.22,0.,.8)); if(uRev<1.) a*=1.+2.*smoothstep(.02,0.,uRev-vT);
         if(uSel>=0.){ if(vP>.5){ c=mix(c,vec3(1.),.75); a=1.-smoothstep(.35,1.,abs(vS)); } else a*=.3; } gl_FragColor=vec4(c*a,a); }` });
   const hilos = new THREE.Mesh(geo, hilosM); hilos.frustumCulled = false; hilos.renderOrder = 3; E.add(hilos);
+
+  // ---------- luz de alto rango: donde se juntan muchos hilos la luz se acumula, resplandece y se comprime sin recortarse
+  const LUZ = (() => {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); const cp = new THREE.Camera(), uni = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { value: v }]));
+    const pas = (fs, u) => { const m = new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 u; void main(){ u=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: fs }), e = new THREE.Scene(), o = new THREE.Mesh(g, m); o.frustumCulled = false; e.add(o); return { u, a: r => { R.setRenderTarget(r); R.render(e, cp); } }; };
+    const rt = (w, h, s) => new THREE.WebGLRenderTarget(Math.max(2, w | 0), Math.max(2, h | 0), { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: !!s, samples: s || 0, generateMipmaps: false });
+    const baja = pas(`uniform sampler2D t; uniform vec2 p; varying vec2 u; vec3 s(float x,float y){ return min(texture2D(t,u+vec2(x,y)*p).rgb,vec3(20.)); } void main(){ gl_FragColor=vec4(s(0.,0.)*.25+(s(-1.,-1.)+s(1.,-1.)+s(-1.,1.)+s(1.,1.))*.125+(s(-2.,0.)+s(2.,0.)+s(0.,-2.)+s(0.,2.))*.0625,1.); }`, uni({ t: null, p: new THREE.Vector2() }));
+    const sube = pas(`uniform sampler2D t,a; uniform vec2 p; varying vec2 u; vec3 s(float x,float y){ return texture2D(t,u+vec2(x,y)*p).rgb; } void main(){ gl_FragColor=vec4(texture2D(a,u).rgb+(s(0.,0.)*4.+(s(1.,0.)+s(-1.,0.)+s(0.,1.)+s(0.,-1.))*2.+s(1.,1.)+s(-1.,1.)+s(1.,-1.)+s(-1.,-1.))/16.*.8,1.); }`, uni({ t: null, a: null, p: new THREE.Vector2() }));
+    const fin = pas(`uniform sampler2D t,b; varying vec2 u; void main(){ vec3 c=texture2D(t,u).rgb*1.18+texture2D(b,u).rgb*.115; float x=max(c.r,max(c.g,c.b)); const float s=.72; if(x>s){ float d=1.-s,n=1.-d*d/(x+d-s); c*=n/x; c=mix(c,vec3(n),1.-1./(.22*(x-n)+1.)); } gl_FragColor=vec4(c,1.); }`, uni({ t: null, b: null }));
+    let base, B = [], S = []; const tam = new THREE.Vector2(), n = 5;
+    return { pintar() { R.getDrawingBufferSize(tam); const w = tam.x, h = tam.y; if (!base || base.width !== w || base.height !== h) { [base, ...B, ...S].forEach(x => x && x.dispose()); base = rt(w, h, 4); B = []; S = []; for (let i = 1; i <= n; i++) { B.push(rt(w >> i, h >> i)); S.push(rt(w >> i, h >> i)); } }
+      R.setRenderTarget(base); R.clear(); R.render(E, cam); let o = base; const en = (q, r) => { q.u.t.value = r.texture; q.u.p.value.set(1 / r.width, 1 / r.height); };
+      for (let i = 0; i < n; i++) { en(baja, o); baja.a(B[i]); o = B[i]; } for (let i = n - 2; i >= 0; i--) { en(sube, o); sube.u.a.value = B[i].texture; sube.a(S[i]); o = S[i]; } fin.u.t.value = base.texture; fin.u.b.value = o.texture; fin.a(null); } };
+  })();
 
   // ---------- posiciones de cada escena
   const XA = 14.4, xAnio = y => (y - Y0) / (Y1 - Y0) * XA - XA / 2, yInd = v => (v - 110) * .06, val = v => lim((v - 62) / 88, 0, 1);
@@ -67,7 +81,7 @@ async function iniciar() {
   const radial = (a1, a2, a3, t) => { if (t < .25) return polar(a1, R1 * t / .25); if (t < .6) { const q = suave((t - .25) / .35); return polar(a1 + (a2 - a1) * q, R1 + (R2 - R1) * (t - .25) / .35); } const q = suave((t - .6) / .4); return polar(a2 + (a3 - a2) * q, R2 + (R3 - R2) * (t - .6) / .4); };
   const jornadaR = i => 2.15 + (i % NE) / NE * .95, POS = {};
   const hacer = {
-    decisiones: (i, t) => { if (i >= NE) return [-XA / 2, 0, 0, -1]; const p = t * ND, k = Math.min(ND - 1, Math.floor(p)), q = lim((p - k - .12) / .76, 0, 1); return [t * XA - XA / 2, nivel[k][i] + (nivel[k + 1][i] - nivel[k][i]) * suave(q), 0, 1]; },
+    decisiones: (i, t) => { if (i >= NE) return [-XA / 2, 0, 0, -1]; const p = t * ND, k = Math.min(ND - 1, Math.floor(p)), q = lim((p - k - .12) / .76, 0, 1); return [t * XA - XA / 2, nivel[k][i] + (nivel[k + 1][i] - nivel[k][i]) * suave(q), Math.sin(t * Math.PI) * (((i * .618) % 1) - .5) * .9, 1]; },
     tiempo: (i, t) => { const r = i < NE ? IE[i] : i === M_US ? medE : i >= M_OP ? opMed[i - M_OP] : null, v = r && enSerie(r, t * (NY - 1)); return v == null ? [t * XA - XA / 2, 0, 0, -1] : [t * XA - XA / 2, yInd(v), i < NE ? 0 : .05, val(v)]; },
     mundo: (i, t) => { const r = i < NE ? IE[i] : i < NE + NW ? IW[i - NE] : i === M_W ? medW : null, v = r && enSerie(r, t * (NY - 1)); return v == null ? [t * XA - XA / 2, 0, 0, -1] : [t * XA - XA / 2, yInd(v), 0, val(v)]; },
     relieve: (i, t) => { const v = i < NE ? enSerie(IE[i], t * (NY - 1)) : null; return v == null ? [t * XA - XA / 2, 0, 0, -1] : [t * XA * .86 - XA * .43, (v - 100) * .034 + .02, (puesto[i] / NE - .5) * 9, val(v)]; },
@@ -93,8 +107,8 @@ async function iniciar() {
   const chispas = puntos(D.eeuu.specs.flatMap((s, i) => s[1].map(y => ({ p: [xAnio(y), 3.65 - puesto[i] / NE * 5.1, .05], c: rgb('#ff5a36') }))), 9);
   const tono = e => rgb(['', '#e9cf9b', '#5fc7c4', '#8fb9e8', '#ff7a55'][e]);
   const estrellas = puntos([...SER.map(s => ({ p: polar(s.a, R3), c: tono(FAM[s.f].e), s: 1 })), ...HUB.map((h, k) => ({ p: polar(h.a, R2), c: tono(FAM[k].e), s: 1.9 })), ...[1, 2, 3, 4].map(e => ({ p: polar(EST[e], R1), c: [1, .97, .9], s: 2.6 })), { p: [0, 0, .3], c: [1, .97, .9], s: 4 }], -11);
-  const barras = (() => { const mx = Math.max(...D.quiebres.map(q => q[1])), g = new THREE.BufferGeometry(), p = [], ix = []; D.quiebres.forEach(([y, n]) => { if (!n) return; const x = xAnio(y), h = n / mx * 1.45, b = p.length / 3; p.push(x - .05, -3.6, 0, x + .05, -3.6, 0, x + .05, -3.6 + h, 0, x - .05, -3.6 + h, 0); ix.push(b, b + 1, b + 2, b, b + 2, b + 3); }); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); g.setIndex(ix); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff6b45'), transparent: true, opacity: 0 })); m.visible = false; E.add(m); return m; })();
-  const lineas = (l) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(l.flat(2)), 3)); const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: new THREE.Color('#39424f'), transparent: true, opacity: 0 })); m.visible = false; E.add(m); return m; };
+  const barras = (() => { const mx = Math.max(...D.quiebres.map(q => q[1])), g = new THREE.BufferGeometry(), p = [], ix = []; D.quiebres.forEach(([y, n]) => { if (!n) return; const x = xAnio(y), h = n / mx * 1.45, b = p.length / 3; p.push(x - .05, -3.6, 0, x + .05, -3.6, 0, x + .05, -3.6 + h, 0, x - .05, -3.6 + h, 0); ix.push(b, b + 1, b + 2, b, b + 2, b + 3); }); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); g.setIndex(ix); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff6b45').convertLinearToSRGB(), transparent: true, opacity: 0 })); m.visible = false; E.add(m); return m; })();
+  const lineas = (l) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(l.flat(2)), 3)); const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: new THREE.Color('#465364').convertLinearToSRGB(), transparent: true, opacity: 0 })); m.visible = false; E.add(m); return m; };
   const DEC = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020], IND = [60, 80, 100, 120, 140];
   const reja = lineas(IND.map(v => [[-XA / 2, yInd(v), -.02], [XA / 2, yInd(v), -.02]])), rejaD = lineas(Array.from({ length: ND }, (_, k) => { const x = (k + .06) / ND * XA - XA / 2; return [[x, -3.75, -.02], [x, 3.85, -.02]]; })), rejaQ = lineas([[[-XA / 2, -3.6, 0], [XA / 2, -3.6, 0]]]);
   const reloj8 = lineas(Array.from({ length: 48 }, (_, k) => { const a = k / 48 * 2 * Math.PI, r = k % 6 ? 1.95 : 1.8; return [[Math.sin(a) * r, Math.cos(a) * r, 0], [Math.sin(a) * 2.05, Math.cos(a) * 2.05, 0]]; }));
@@ -211,8 +225,13 @@ async function iniciar() {
   function cuadro(t = performance.now(), fijo) {
     const dt = fijo ? 1 : Math.min(.05, (t - t0) / 1000); t0 = t; U.uT.value += fijo ? .02 : quieto ? 0 : dt; if (U.uF.value < 1) { U.uF.value = Math.min(1, U.uF.value + dt / 1.7); if (U.uF.value === 1) U.uA.value = U.uB.value; } U.uFC.value = Math.min(1, U.uFC.value + dt / 1.1); U.uV.value += (valorB - U.uV.value) * Math.min(1, dt * 3);
     const ver = CAPAS[est.k]; todas.forEach(m => { const o = ver.includes(m) ? 1 : 0; if (m.o !== o) opac(m, o > m.o ? (U.uF.value > .45 || m.isLineSegments ? Math.min(1, m.o + dt * 1.6) : m.o) : Math.max(0, m.o - dt * 2.6)); });
-    if (vuelo) { vuelo.u = Math.min(1, vuelo.u + dt / 1.7); const q = suave(vuelo.u); cam.position.lerpVectors(vuelo.p0, vuelo.p, q); O.target.lerpVectors(vuelo.t0, vuelo.t, q); if (vuelo.u === 1) vuelo = null; } O.update(); R.render(E, cam); colocar();
+    if (vuelo) { vuelo.u = Math.min(1, vuelo.u + dt / 1.7); const q = suave(vuelo.u); cam.position.lerpVectors(vuelo.p0, vuelo.p, q); O.target.lerpVectors(vuelo.t0, vuelo.t, q); if (vuelo.u === 1) vuelo = null; } O.update();
+    // la mirada acompaña levemente al cursor: los hilos tienen fondo
+    if (!quieto && !fijo) { vai[0] += (vaiM[0] - vai[0]) * Math.min(1, dt * 2.4); vai[1] += (vaiM[1] - vai[1]) * Math.min(1, dt * 2.4); }
+    const c0 = cam.position.clone(), d0 = c0.distanceTo(O.target); cam.position.x += vai[0] * d0 * .035; cam.position.y -= vai[1] * d0 * .022; cam.lookAt(O.target); cam.updateMatrixWorld();
+    LUZ.pintar(); colocar(); cam.position.copy(c0);
   }
+  const vai = [0, 0], vaiM = [0, 0]; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { vaiM[0] = e.clientX / innerWidth * 2 - 1; vaiM[1] = e.clientY / innerHeight * 2 - 1; } });
   // ---------- arranque
   $('b-ped').textContent = U_('ped'); $('b-enc').textContent = U_('restablecer'); $('b-sim').textContent = U_('simbolos'); $('b-menu').textContent = U_('paginas'); $('ant').textContent = U_('anterior'); $('l-dec').textContent = U_('color');
   $('b-menu').onclick = () => { $('b-menu').setAttribute('aria-expanded', $('sitio').classList.toggle('abierto')); };

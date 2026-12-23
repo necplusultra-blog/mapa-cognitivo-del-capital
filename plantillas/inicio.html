@@ -4,40 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa cognitivo del capital — tasa y masa de ganancia y de plusvalor</title>
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="stylesheet" href="style.css?v={{version}}">
+<script>/* las secciones que estaban en la portada viven ahora en los capítulos: las direcciones antiguas (#guerra) llevan a su capítulo */
+(function(){var A={{anclas}};function ir(){var h=decodeURIComponent(location.hash.slice(1));for(var f in A)if(h&&A[f].indexOf(h)>=0)return location.replace(f+'#'+h);}ir();addEventListener('hashchange',ir);})();</script>
 <script src="vendor/d3.min.js"></script>
 </head>
-<body>
+<body class="tierra inicio">
 <a class="saltar" href="#contenido">Ir al contenido</a>
-<header class="barra">
-  <a class="marca" href="./">Mapa cognitivo del capital</a>
-  <button class="menu" type="button" aria-expanded="false">Páginas</button><nav aria-label="Páginas"><a href="mapa.html">Mapa</a><a href="globo.html">Globo</a><a href="lectura.html">Lectura</a><a href="metodologia.html">Metodología</a><a href="glosario.html">Glosario</a><a href="descargas/">Descargas</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Código</a></nav>
-  <a class="ped" href="mapa.html#ped">Versión pedagógica</a>
-  <span class="idioma" role="group" aria-label="Idioma / Language"><span class="activo" aria-current="true">ES</span><a class="cambiar-idioma" href="en/" hreflang="en" lang="en" title="Read this page in English">EN</a></span>
-</header>
-<div class="portada">
-{{portada}}
-</div>
-<figure class="sismo">
-  <div id="sismo" role="img" aria-label="Registro de la mediana de las especificaciones de la tasa de ganancia de EE.UU."></div>
-  <figcaption>Registro: mediana de las especificaciones de la tasa de ganancia de EE.UU. (100 = promedio del periodo), con la banda de los percentiles 10 a 90. Las marcas superiores señalan los años en que más especificaciones detectan un quiebre de tendencia.</figcaption>
-</figure>
-<div class="cuerpo">
-  <nav class="indice" aria-label="Secciones"><p>En esta página</p><ul>
-{{menu}}
-  </ul></nav>
-  <main id="contenido">
-{{contenido}}
-  </main>
-</div>
+<div id="cielo" aria-hidden="true"></div>
+{{barra}}
+<main id="contenido">
+<section id="apertura" class="ventana" data-vista="apertura">
+  <div class="sobre">{{titulo}}</div>
+  <div class="contador" id="contador" hidden><p class="cuenta" id="cuenta" aria-hidden="true"></p><p class="que">{{contador}}</p><p class="nota">{{contador_nota}}</p></div>
+  {{leyenda}}
+  <nav class="puertas" aria-label="Entradas">{{puertas}}</nav>
+</section>
+<section id="presentacion">
+  <div class="ventana prosa" data-vista="texto"><div class="sobre">{{texto1}}</div></div>
+  <div class="ventana prosa" data-vista="texto2"><div class="sobre">{{texto2}}</div></div>
+</section>
+<section id="cifras" class="seccion cifras-portada"><div class="hoja">{{cifras}}</div></section>
+<section id="capitulos"><div class="fijo"><div class="sobre"><h2>{{capitulos_titulo}}</h2><ol>{{capitulos}}</ol></div></div></section>
+<section id="alcance" class="seccion"><div class="hoja">{{alcance}}</div></section>
+</main>
 <footer class="pie">
 {{pie}}
 </footer>
 <script src="app.js?v={{version}}"></script>
-<script src="explorador.js?v={{version}}" defer></script>
-<script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
+{{tierra}}
 <script src="sitio.js?v={{version}}"></script>
 </body>
 </html>

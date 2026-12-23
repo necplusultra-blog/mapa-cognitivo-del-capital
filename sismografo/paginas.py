@@ -23,12 +23,17 @@ Atajos disponibles en los textos:
 Encabezado opcional de cada archivo (entre líneas ---): id (ancla), menu (texto del índice lateral),
 oculta: si (la sección aparece sólo cuando hay datos), lugar: portada | pie.
 
+La portada (index.html) reúne el encabezado, las cinco cifras, el índice de los nueve capítulos y el alcance. Las demás
+secciones de contenido/inicio/ se publican en los capítulos: el reparto está en plantillas/capitulos.yml y los nombres, en
+contenido/capitulos.yml. Las anclas de siempre (index.html#guerra) llevan al capítulo que contiene la sección. La Tierra que se
+ve detrás de los títulos la dibuja site/tierra.js con el motor del Globo.
+
 La pestaña Mapa no tiene secciones: todos sus textos (cabecera, panel, fichas, símbolos, recorrido guiado, rótulos de
 la lámina) viven en contenido/mapa.yml y contenido/en/mapa.yml. Este módulo construye mapa.html (en/map.html) desde
 plantillas/mapa.html y escribe site/mapa-textos.js (site/en/mapa-textos.js), que lee mapa.js (grupo «escenas»). La lámina
 anterior (lamina.html, en/plate.html) usa el mismo YAML; en ella, lo que falte se toma de los textos por defecto del código.
 """
-import glob, html, os, re
+import glob, html, json, os, re
 
 import markdown, yaml
 
@@ -106,6 +111,7 @@ def _bloques(texto):
 
 def _md(texto):
     h = markdown.markdown(_bloques(texto), extensions=EXT, output_format='html5')
+    h = re.sub(r'<div (hidden(?:="[^"]*")? id="[\w-]+"|id="[\w-]+" hidden(?:="[^"]*")?)>', r'<div class="bloque" \1>', h)   # bloques que aparecen cuando hay datos
     return re.sub(r'(?<!<div class="tablewrap">)<table>(.*?)</table>', r'<div class="tablewrap"><table>\1</table></div>', h, flags=re.S)
 
 
@@ -125,6 +131,12 @@ NOMBRES = {'es': {'inicio': 'index.html', 'lectura': 'lectura.html', 'metodologi
                   'globo': 'globo.html', 'descargas': os.path.join('descargas', 'index.html')},
            'en': {'inicio': 'index.html', 'lectura': 'reading.html', 'metodologia': 'methodology.html', 'glosario': 'glossary.html', 'mapa': 'map.html', 'lamina': 'plate.html',
                   'globo': 'globe.html', 'descargas': 'downloads.html'}}
+
+
+ESTRUCTURA = yaml.safe_load(open(os.path.join(RAIZ, 'plantillas', 'capitulos.yml'), encoding='utf-8'))
+CAPITULOS = ESTRUCTURA['capitulos']
+for _c in CAPITULOS:
+    for _l in ('es', 'en'): NOMBRES[_l]['cap-' + _c['clave']] = _c['archivo'][_l]
 
 
 def _enlaces_en(h):
@@ -152,6 +164,8 @@ def _cabeza(salida, lang, pagina, tx):
     m = re.search(r'<meta name="description" content="([^"]*)"', salida)
     desc = html.unescape(m.group(1)) if m else des.get(pagina, '')
     ruta = NOMBRES[lang][pagina].replace(os.sep, '/')
+    if pagina.startswith('cap-') and not m:   # la descripción de un capítulo son los nombres de sus secciones
+        desc = '. '.join(PARTES[lang].get(pagina[4:], [])) + '.'
     ruta = ('en/' if lang == 'en' else '') + re.sub(r'(^|/)index\.html$', r'\1', ruta)
     base = '../' if lang == 'en' or pagina == 'descargas' else ''
     img = URL + 'imagenes/' + ('compartir.jpg' if lang == 'es' else 'compartir-en.jpg')
@@ -166,6 +180,165 @@ def _cabeza(salida, lang, pagina, tx):
     return salida.replace('</head>', '\n'.join(L) + '\n</head>', 1)
 
 
+# ---------------------------------------------------------------- barra, portada y capítulos
+PARTES = {'es': {}, 'en': {}}      # nombres de las secciones de cada capítulo, para las descripciones
+PAGINAS = [('globo', 'Globo', 'Globe'), ('mapa', 'Mapa', 'Map'), ('lectura', 'Lectura', 'Reading'), ('metodologia', 'Metodología', 'Methodology'),
+           ('glosario', 'Glosario', 'Glossary'), ('descargas', 'Descargas', 'Downloads')]
+CODIGO = 'https://github.com/necplusultra-blog/mapa-cognitivo-del-capital'
+
+
+def _ir(lang, pagina, desde=''):
+    """Dirección de una página del sitio desde otra del mismo idioma (la de descargas en español está en una carpeta)."""
+    sube = '../' if lang == 'es' and desde == 'descargas' else ''
+    n = NOMBRES[lang][pagina].replace(os.sep, '/')
+    return (sube + re.sub(r'(^|/)index\.html$', r'\1', n)) or './'
+
+
+def _barra(lang, pagina, tc):
+    """La misma barra superior en todas las páginas de texto."""
+    es, i, q = lang == 'es', tc['interfaz'], html.escape
+    caps = ''.join(f'<li><a href="{_ir(lang, "cap-" + c["clave"], pagina)}"' + (' aria-current="page"' if pagina == 'cap-' + c['clave'] else '') + f'><span>{n}</span>{q(tc["capitulos"][c["clave"]])}</a></li>'
+                   for n, c in enumerate(CAPITULOS, 1))
+    enl = ''.join(f'<a href="{_ir(lang, k, pagina)}"' + (' aria-current="page"' if k == pagina else '') + f'>{a if es else b}</a>' for k, a, b in PAGINAS)
+    otro = 'en' if es else 'es'
+    dest = NOMBRES[otro][pagina].replace(os.sep, '/')
+    dest = ('../' if pagina == 'descargas' and es else '') + ('en/' if es else '../') + re.sub(r'(^|/)index\.html$', r'\1', dest)
+    cambio = (f'<a class="cambiar-idioma" href="{dest}" hreflang="{otro}" lang="{otro}" title="' + ('Read this page in English' if es else 'Leer esta página en español') + f'">{otro.upper()}</a>')
+    aqui = f'<span class="activo" aria-current="true">{lang.upper()}</span>'
+    return (f'<header class="barra"><a class="marca" href="{_ir(lang, "inicio", pagina)}">' + ('Mapa cognitivo del capital' if es else 'Cognitive Map of Capital') + '</a>'
+            f'<button class="menu" type="button" aria-expanded="false">{"Páginas" if es else "Pages"}</button><nav aria-label="{"Páginas" if es else "Pages"}">'
+            f'<details class="caps"><summary>{q(i["capitulos"])}</summary><ol>{caps}</ol></details>{enl}<a href="{CODIGO}">{"Código" if es else "Code"}</a></nav>'
+            f'<a class="ped" href="{_ir(lang, "mapa", pagina)}#ped">{q(tc["portada"]["puerta_pedagogica"])}</a>'
+            f'<span class="idioma" role="group" aria-label="Idioma / Language">{aqui + cambio if es else cambio + aqui}</span></header>')
+
+
+def _partir(cuerpo):
+    """Título y primer párrafo de una sección (van sobre la Tierra) y el resto (va en la hoja)."""
+    m = re.match(r'\s*(<h2\b.*?</h2>)\s*(<p\b[^>]*>.*?</p>)?', cuerpo, re.S)
+    if not m: return '', cuerpo
+    p = m.group(2) or ''
+    if 'class="fuente"' in p or 'class="nota"' in p: p = ''
+    return m.group(1) + p, cuerpo[m.end(2) if p else m.end(1):]
+
+
+# colores de las claves de cada escena, los mismos de site/globo.js
+CLAVES = {'proletariado': ['#ffd48f'], 'transferencias': ['#ff9b52', '#b0caff'], 'mina': ['#ffc46b', '#c9c0d8', '#ff9a62', '#9fd6c0', '#bcd4ea'], 'guerra': ['#ff4a2c'],
+          'armas': ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee'], 'antagonismo': ['#ff5c33', '#ffa82e', '#8d9598'], 'hambre': ['#ff6a52', '#ffcf70'], 'pobreza': ['#a9dcf7'], 'ia': ['#ffa868', '#adc6ff'],
+          'criminal': ['#dfe8ff', '#ffb648'], 'imperialismo': ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee'], 'reaccion': ['#a9c6ee', '#ffc46b', '#ff8f5e', '#c9b6ff'], 'mujeres': ['#ff8cc8']}
+
+
+def _leyenda(d, lang, tc, enlace=True, sube=''):
+    """Qué muestra la Tierra en una ventana: el título de la escena y su clave (de contenido/globo.yml), y el enlace al Globo."""
+    if not d.get('escena') or not d.get('foto'): return ''
+    k, q = d['escena'], html.escape
+    e, f2 = textos_mapa(lang, 'globo')['escenas'][k], d.get('forma') == 2
+    claves = ''.join(f'<span><i style="background:{col}"></i>{q(str(e[f"clave_{n}"]))}</span>' for n, col in enumerate(CLAVES.get(k, []), 1) if e.get(f'clave_{n}'))
+    nota = '' if f2 else ''.join(f'<span>{q(str(e[x]))}</span>' for x in ('nota', 'altura') if e.get(x) and not (x == 'altura' and d.get('forma')))
+    mes = '<span class="mes"></span>' if k == 'antagonismo' else ''
+    ir = f'<a class="en-globo" href="{sube}{_ir(lang, "globo")}#{k}">{q(tc["interfaz"]["en_globo"])}</a>' if enlace else ''
+    return f'<aside class="lectura-tierra"><p>{q(str(e["titulo_2"] if f2 else e["titulo"]))}{mes}</p><div>{claves}{nota}</div>{ir}</aside>'
+
+
+def _vista(d):
+    """Lo que tierra.js necesita saber de una mirada."""
+    return {k: v for k, v in {'escena': d.get('escena'), 'ver': d.get('mirada'), 'corr': d.get('lado'), 'forma': d.get('forma'), 'foto': d.get('foto'), 'hilos': d.get('hilos'),
+                              'rotulos': d.get('rotulos'), 'encender': d.get('encender')}.items() if v is not None}
+
+
+def _tierra(vistas, lang, version, sube=''):
+    """Datos y programa de la Tierra que se ve detrás de la página."""
+    b = sube if lang == 'es' else '../'
+    imp = {'three': f'./{b}vendor/three/three.module.min.js', 'orbita': f'./{b}vendor/three/OrbitControls.js', 'globo-contenido': f'./{b}globo-contenido.js?v={version}', 'globo-luz': f'./{b}globo-luz.js?v={version}'}
+    imp = {k: v.replace('././', './').replace('./../', '../') for k, v in imp.items()}
+    return ('<script type="importmap">' + json.dumps({'imports': imp}) + '</script>\n<script type="application/json" id="vistas">'
+            + json.dumps({'base': b, 'lang': lang, 'v': version, 'vistas': vistas}, ensure_ascii=False) + f'</script>\n<script type="module" src="{b}tierra.js?v={version}"></script>')
+
+
+def _anclas(secciones, lang):
+    """Qué capítulo contiene cada ancla: las secciones y sus subtítulos."""
+    a = {}
+    for c in CAPITULOS:
+        for sid in c['secciones']:
+            if sid not in secciones: continue
+            for k in [sid] + re.findall(r'<(?:h[2-4]|div|details)[^>]*\bid="([\w-]+)"', secciones[sid]['cuerpo']):
+                a.setdefault(k, c['archivo'][lang])
+    return a
+
+
+def _enlazar(h, anclas, pagina, lang):
+    """Los enlaces internos a secciones de la portada («#guerra», «./#guerra», «index.html#guerra») van al capítulo que las contiene."""
+    aqui, sube = NOMBRES[lang][pagina].replace(os.sep, '/'), '../' if lang == 'es' and pagina == 'descargas' else ''
+    propias = set(re.findall(r'\bid="([\w-]+)"', h)) if pagina == 'inicio' or pagina.startswith('cap-') else None
+
+    def f(m):
+        pre, k = m.group(1), m.group(2)
+        if not pre and (propias is None or k in propias): return m.group(0)
+        if k not in anclas: return m.group(0) if pre or pagina == 'inicio' else f'href="./#{k}"'
+        return f'href="#{k}"' if anclas[k] == aqui else f'href="{sube}{anclas[k]}#{k}"'
+    return re.sub(r'href="((?:\.\./|\./)?(?:index\.html)?)#([\w-]+)"', f, h)
+
+
+def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
+    """La portada: apertura con las tres puertas, el texto de presentación, las cifras, el índice de capítulos y el alcance."""
+    q, i, tp, P = html.escape, tc['interfaz'], tc['portada'], ESTRUCTURA['portada']
+    port = '\n'.join(lugares['portada'])
+    m = re.search(r'<h1\b.*?</h1>', port, re.S)
+    titulo, resto = m.group(0), port[m.end():]
+    k = re.search(r'<p class="lede">.*?</p>', resto, re.S)
+    t1, t2 = (resto[:k.end()], resto[k.end():]) if k else (resto, '')
+    vistas = {'apertura': _vista(P['apertura']), 'texto': _vista(P['texto']), 'texto2': _vista(P['texto2'])}
+    puertas = ''
+    for c, dest in (('globo', _ir(lang, 'globo')), ('mapa', _ir(lang, 'mapa')), ('pedagogica', _ir(lang, 'mapa') + '#ped')):
+        vistas['p-' + c] = _vista(P['puertas'][c])
+        puertas += f'<a class="puerta" href="{dest}" data-puerta="p-{c}"><strong>{q(tp["puerta_" + c])}</strong><span>{q(tp["puerta_" + c + "_texto"])}</span></a>'
+    caps = ''
+    for n, c in enumerate(CAPITULOS, 1):
+        vistas['c-' + c['clave']] = _vista(c['tierra'])
+        d = c['archivo'][lang]
+        partes = ''.join(f'<li><a href="{d}#{s}">{q(secciones[s]["menu"])}</a></li>' for s in c['secciones'] if s in secciones)
+        caps += (f'<li class="capitulo" data-vista="c-{c["clave"]}"><h3><a href="{d}"><span class="n">{n}</span>{q(tc["capitulos"][c["clave"]])}</a></h3>'
+                 f'<div class="dentro"><ul>{partes}</ul><a class="abrir" href="{d}">{q(i["abrir"])}</a></div></li>')
+    alcance = secciones['alcance']
+    s = open(os.path.join(base_p, 'inicio.html'), encoding='utf-8').read()
+    for a, b in {'titulo': titulo, 'texto1': t1, 'texto2': t2, 'puertas': puertas, 'capitulos': caps, 'cifras': secciones['cifras']['cuerpo'], 'alcance': alcance['cuerpo'],
+                 'capitulos_titulo': q(tp['capitulos_titulo']), 'contador': q(tp['contador']), 'contador_nota': q(tp['contador_nota']).replace('{n}', '<span class="pt-n">—</span>'),
+                 'tierra': _tierra(vistas, lang, version), 'pie': '\n'.join(lugares['pie']), 'leyenda': _leyenda(P['apertura'], lang, tc, False),
+                 'anclas': json.dumps({f: [k for k in anclas if anclas[k] == f] for f in dict.fromkeys(anclas.values())}, ensure_ascii=False, separators=(',', ':'))}.items():
+        s = s.replace('{{' + a + '}}', b)
+    return s
+
+
+REGISTRO = '<figure class="sismo"><div id="sismo" role="img" aria-label="{}"></div><figcaption>{}</figcaption></figure>'
+
+
+def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version):
+    q, i = html.escape, tc['interfaz']
+    vistas, partes, menu, lista = {'c': _vista(c['tierra'])}, [], '', ''
+    nombre = tc['capitulos'][c['clave']]
+    for sid in c['secciones']:
+        s = secciones.get(sid)
+        if not s: continue
+        menu += f'<li><a href="#{sid}">{q(s["menu"])}</a></li>'
+        v, oc = (c.get('vistas') or {}).get(sid), ' hidden' if s['oculta'] else ''
+        arriba, abajo = _partir(s['cuerpo'])
+        if v:
+            vistas[sid] = _vista(v)
+            partes.append(f'<section id="{sid}" class="{s["clase"]}"{oc}>\n<div class="ventana" data-vista="{sid}"><div class="sobre">{arriba}</div>{_leyenda(v, lang, tc)}</div>\n<div class="hoja">{abajo}</div>\n</section>')
+        else:
+            partes.append(f'<section id="{sid}" class="{s["clase"]}"{oc}>\n<div class="hoja">{s["cuerpo"]}</div>\n</section>')
+    PARTES[lang][c['clave']] = [secciones[s]['menu'] for s in c['secciones'] if s in secciones]
+    sig, ant = CAPITULOS[n % len(CAPITULOS)], CAPITULOS[n - 2]
+    vistas['sig'] = {**_vista(sig['tierra']), 'rotulos': False}
+    sigue = (f'<nav class="ventana sigue" data-vista="sig"><a class="siguiente" href="{sig["archivo"][lang]}"><span>{q(i["siguiente"])}</span><strong>{q(tc["capitulos"][sig["clave"]])}</strong></a>'
+             f'<p><a href="{ant["archivo"][lang]}">{q(i["anterior"])}: {q(tc["capitulos"][ant["clave"]])}</a><a href="./">{q(i["portada"])}</a></p></nav>')
+    s = open(os.path.join(base_p, 'capitulo.html'), encoding='utf-8').read()
+    for a, b in {'nombre': q(nombre), 'numero': q(i['capitulo'].replace('{n}', str(n))), 'menu': menu, 'en_capitulo': q(i['en_capitulo']), 'contenido': '\n'.join(partes), 'sigue': sigue, 'registro': REGISTRO.format(q(i['registro_voz']), q(i['registro'])) if c['clave'] == 'eeuu' else '',
+                 'leyenda': _leyenda(c['tierra'], lang, tc), 'tierra': _tierra(vistas, lang, version), 'pie': '\n'.join(lugares['pie']), 'clave': c['clave'],
+                 'otro': ('en/' + c['archivo']['en']) if lang == 'es' else '../' + c['archivo']['es']}.items():
+        s = s.replace('{{' + a + '}}', b)
+    return s
+
+
 def construir(dir_site=None):
     dir_site = dir_site or os.path.join(RAIZ, 'site')
     version = _version()
@@ -173,11 +346,21 @@ def construir(dir_site=None):
         base_c = os.path.join(RAIZ, 'contenido') if lang == 'es' else os.path.join(RAIZ, 'contenido', 'en')
         base_p = os.path.join(RAIZ, 'plantillas') if lang == 'es' else os.path.join(RAIZ, 'plantillas', 'en')
         destino = dir_site if lang == 'es' else os.path.join(dir_site, 'en')
+        tc, anclas = textos_mapa(lang, 'capitulos'), {}
+
+        def guardar(salida, pagina):
+            salida = salida.replace('{{barra}}', _barra(lang, pagina, tc)).replace('{{version}}', version)
+            salida = _enlazar(salida, anclas, pagina, lang)
+            if lang == 'en': salida = _enlaces_en(salida)
+            salida = _cabeza(salida, lang, pagina, textos_mapa(lang, 'sitio'))
+            fn_s = os.path.join(destino, NOMBRES[lang][pagina])
+            os.makedirs(os.path.dirname(fn_s), exist_ok=True)
+            open(fn_s, 'w', encoding='utf-8').write(salida)
         for pagina in ('inicio', 'lectura', 'metodologia', 'glosario', 'descargas'):
             archivos = sorted(glob.glob(os.path.join(base_c, pagina, '*.md')))
             fn_p = os.path.join(base_p, f'{pagina}.html')
             if not archivos or not os.path.exists(fn_p): continue
-            partes, menu, lugares = [], [], {'portada': [], 'pie': []}
+            partes, menu, lugares, secciones = [], [], {'portada': [], 'pie': []}, {}
             for fn in archivos:
                 meta, texto = _front(open(fn, encoding='utf-8').read())
                 if pagina == 'descargas': texto = _archivos(texto, lang, archivos)
@@ -187,18 +370,22 @@ def construir(dir_site=None):
                 clase = meta.get('clase', 'seccion')
                 if meta.get('lugar') in lugares:
                     lugares[meta['lugar']].append(cuerpo); continue
+                secciones[sid] = {'cuerpo': cuerpo, 'menu': meta.get('menu', sid), 'clase': clase, 'oculta': bool(oculta)}
                 partes.append(f'<section id="{sid}" class="{clase}"{oculta}>\n{cuerpo}\n</section>')
                 if meta.get('menu'):
                     menu.append(f'<li><a href="#{sid}">{html.escape(meta["menu"])}</a></li>')
-            plantilla = open(fn_p, encoding='utf-8').read()
-            salida = (plantilla.replace('{{contenido}}', '\n'.join(partes)).replace('{{menu}}', '\n'.join(menu))
-                      .replace('{{portada}}', '\n'.join(lugares['portada'])).replace('{{pie}}', '\n'.join(lugares['pie']))
-                      .replace('{{version}}', version))
-            if lang == 'en': salida = _enlaces_en(salida)
-            salida = _cabeza(salida, lang, pagina, textos_mapa(lang, 'sitio'))
-            fn_s = os.path.join(destino, NOMBRES[lang][pagina])
-            os.makedirs(os.path.dirname(fn_s), exist_ok=True)
-            open(fn_s, 'w', encoding='utf-8').write(salida)
+            if pagina == 'inicio':
+                anclas.update(_anclas(secciones, lang))
+                sueltas = [x for x in secciones if x not in ('cifras', 'alcance') and not any(x in c['secciones'] for c in CAPITULOS)]
+                if sueltas: print('Secciones sin capítulo (añadirlas a plantillas/capitulos.yml):', sueltas)
+                for n, c in enumerate(CAPITULOS, 1): guardar(_capitulo(n, c, lang, secciones, lugares, base_p, tc, version), 'cap-' + c['clave'])
+                guardar(_inicio(lang, secciones, lugares, base_p, tc, version, anclas), 'inicio')
+                continue
+            plantilla, dv = open(fn_p, encoding='utf-8').read(), ESTRUCTURA['documentos'][pagina]
+            sube = '../' if pagina == 'descargas' and lang == 'es' else ''
+            plantilla = plantilla.replace('{{leyenda}}', _leyenda(dv, lang, tc, sube=sube)).replace('{{tierra}}', _tierra({'c': _vista(dv)}, lang, version, sube))
+            guardar(plantilla.replace('{{contenido}}', '\n'.join(partes)).replace('{{menu}}', '\n'.join(menu))
+                    .replace('{{portada}}', '\n'.join(lugares['portada'])).replace('{{pie}}', '\n'.join(lugares['pie'])), pagina)
         _mapa(lang, base_c, base_p, destino, version)
         _mapa(lang, base_c, base_p, destino, version, plantilla='lamina')   # la lámina anterior, para imprimir
         _mapa(lang, base_c, base_p, destino, version, pagina='globo')

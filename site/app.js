@@ -39,67 +39,111 @@ if (LANG === 'en') {
     if (el && !(el.closest && el.closest('svg'))) traducirNodo(el);
   }))).observe(document.body, { childList: true, subtree: true });
 }
-const $ = (id) => document.getElementById(id);
+// Cada página (portada, capítulos) tiene sólo una parte de las secciones: hay() dice si un elemento está; $() devuelve un
+// elemento suelto cuando no está, para que el código de una sección ausente no escriba en ninguna parte.
+const hay = (...ids) => ids.some((id) => !!document.getElementById(id));
+const $ = (id) => document.getElementById(id) || Object.assign(document.createElement('div'), { id });
 const set = (id, v) => { const el = $(id); if (el) el.textContent = LANG === 'en' && v != null ? String(v).replace(/(\d)[\s\u00a0]%/g, '$1%') : v; };
 
-function legend(id, labels, cols) {
-  const el = $(id); el.replaceChildren();
-  // cols (opcional): índice de color de cada etiqueta, igual que s.c en lineChart
-  labels.forEach((l, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = C[(cols ? cols[i] : i) % C.length]; s.append(sw, tr(l)); el.append(s); });
+// Colores con significado: el mismo color para lo mismo en todos los gráficos. Lo que no tiene regla toma el primer color libre.
+const TONOS = [
+  [/^(?!.*(con|sin) China)China\b/, '#ffd166'], [/^India\b/, '#b9a2ff'], [/^(Alemania|Mundo: desempleo)/, '#8fd08a'], [/^(Japón|México)/, '#ff8cc8'],
+  [/^(EE\.UU\.(?=$|:|,)|No financiero EE\.UU\. sin)/, '#ff8f5e'], [/altos ingresos/, '#86b3e8'], [/^Mujeres/, '#ff8cc8'], [/^Hombres/, '#86b3e8'],
+  [/^(Trabajo necesario|Necesario|de él, trabajo necesario|Remuneración real|Salario)/, '#86b3e8'], [/^(Plustrabajo|Masa de plustrabajo|de él, plustrabajo|Tasa de plusvalor|Bruta(?=$| \(central|, central))/, '#5fd6c8'],
+  [/^(Mediana|Total(?=$|,)|Cambio de la tasa|Tasa de ganancia|Todos los países|Estimación central|Semana media|Central)/, '#f1ecdf'],
+  [/^(Con contenido de clase|Países con un episodio|Personas subalimentadas|Autocracias \()/, '#ff6a4d'], [/^(Gasto militar|Con la rama criminal, escenario alto|Autocracias cerradas)/, '#ff8f5e']];
+const LIBRES = ['#5fd6c8', '#ff8f5e', '#b9a2ff', '#86b3e8', '#ffd166', '#8fd08a', '#ff8cc8', '#a9b2bf'];
+function tonos(labels) {
+  const u = new Set(), r = labels.map((l) => { const t = TONOS.find(([re]) => re.test(l)); if (!t || u.has(t[1])) return null; u.add(t[1]); return t[1]; });
+  return r.map((x) => { if (x) return x; const y = LIBRES.find((q) => !u.has(q)) || '#a9b2bf'; u.add(y); return y; });
+}
+// la leyenda que precede a un gráfico le da sus colores y sus nombres completos
+const LEY = {};
+const leyendaDe = (el, n) => { if (el.previousElementSibling && el.previousElementSibling.classList.contains('llano-mini')) return null; const L = [...document.querySelectorAll('.legend')].filter((l) => l.compareDocumentPosition(el) & 4).pop(), d = L && LEY[L.id]; return d && d.labels.length === n && el.closest('section') === L.closest('section') ? { ...d, el: L } : null; };
+function legend(id, labels) {
+  const el = $(id), cols = tonos(labels); el.replaceChildren(); el.classList.remove('en-linea'); LEY[id] = { labels, cols };
+  labels.forEach((l, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = cols[i]; s.append(sw, tr(l)); el.append(s); });
 }
 
+// Gráfico de líneas. En pantallas anchas cada serie lleva su nombre y su cifra al final de la línea; al pasar el cursor (o con
+// las flechas del teclado) esas cifras muestran el año señalado.
 function lineChart(id, rows, series, o = {}) {
-  const el = $(id); el.replaceChildren();
+  const el = $(id); if (!el.isConnected) return; el.replaceChildren(); el.classList.add('chart');   // también los que inserta el código
   rows = rows.map((r) => ({ ...r, anio: +r.anio }));
-  const W = el.clientWidth || 640, H = o.height || 250, mt = 10, mb = 24, mr = 12;
+  const L = leyendaDe(el, series.length), nombres = series.map((s, i) => tr(L ? L.labels[i] : s.label)), cols = L ? L.cols : tonos(series.map((s) => s.label));
+  const W = el.clientWidth || 640, ancho = W >= 820, H = ancho ? Math.max(o.height ? o.height * 1.35 : 0, Math.min(500, W * .34), o.height ? 0 : 340, series.length * 58) : (o.height || 270), mt = 16, mb = 30, mr = ancho ? 262 : 14;
+  if (L && !el.classList.contains('repite')) L.el.classList.toggle('en-linea', ancho);
   const ext = [];
   series.forEach((s) => rows.forEach((r) => { if (r[s.key] != null) ext.push(+r[s.key]); }));
   (o.bands || []).forEach((b) => rows.forEach((r) => ext.push(+r[b[0]], +r[b[1]])));
   if (o.ref != null) ext.push(o.ref);
   const y = d3.scaleLinear().domain(d3.extent(ext)).nice().range([H - mb, mt]);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria ? tr(o.aria) : series.map((s) => tr(s.label)).join('; '));   // sin título propio, el lector de pantalla nombra las series
-  const gy = svg.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(o.yfmt || d3.format(',.0f')));
-  let ml = 0; gy.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength()); }); ml += 12;
+  const gy = svg.append('g').attr('class', 'eje-y').call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat(o.yfmt || d3.format(',.0f')));
+  let ml = 0; gy.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength()); }); ml += 14;
   gy.attr('transform', `translate(${ml},0)`); gy.selectAll('.tick line').attr('x2', W - ml - mr);
   const x = d3.scaleLinear().domain(d3.extent(rows, (r) => r.anio)).range([ml, W - mr]);
-  svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.min(Math.max(3, Math.floor((W - ml) / 70)), Math.max(1, Math.round(x.domain()[1] - x.domain()[0])))).tickFormat(o.xlab ? (v) => (o.xlab(v) || '').slice(0, 4) : d3.format('d')));
-  (o.bands || []).forEach((b, i) => svg.append('path').datum(rows).attr('d', d3.area().x((r) => x(r.anio)).y0((r) => y(+r[b[0]])).y1((r) => y(+r[b[1]]))).style('fill', C[0]).style('fill-opacity', i ? 0.3 : 0.14));
-  if (o.ref != null) svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(o.ref)).attr('y2', y(o.ref)).style('stroke', 'var(--muted)').attr('stroke-dasharray', '3,3');
+  svg.append('g').attr('class', 'eje-x').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickSize(6).ticks(Math.min(Math.max(3, Math.floor((W - ml - mr) / 80)), Math.max(1, Math.round(x.domain()[1] - x.domain()[0])))).tickFormat(o.xlab ? (v) => (o.xlab(v) || '').slice(0, 4) : d3.format('d')));
+  const defs = svg.append('defs'), luz = (i, c, a, b) => { const g = defs.append('linearGradient').attr('id', `${id}-g${i}`).attr('gradientUnits', 'userSpaceOnUse').attr('x1', ml).attr('x2', W - mr); [[0, a], [.55, (a + b) / 2 + .1], [1, b]].forEach(([p, q]) => g.append('stop').attr('offset', p).attr('stop-color', c).attr('stop-opacity', Math.min(1, q))); return `url(#${id}-g${i})`; };
+  (o.bands || []).forEach((b, i) => svg.append('path').datum(rows).attr('class', 'banda').attr('d', d3.area().x((r) => x(r.anio)).y0((r) => y(+r[b[0]])).y1((r) => y(+r[b[1]]))).style('fill', luz('b' + i, '#ffd9a0', i ? .14 : .05, i ? .30 : .13)));
+  if (o.ref != null) svg.append('line').attr('class', 'ref').attr('x1', ml).attr('x2', W - mr).attr('y1', y(o.ref)).attr('y2', y(o.ref));
   series.forEach((s, i) => {
     // o.cortes: los años sin dato interrumpen la línea en vez de unir los extremos
     const pts = o.cortes ? rows : rows.filter((r) => r[s.key] != null); const cut = o.prov != null && o.prov >= 0 ? o.prov : Infinity;
-    const ln = d3.line().defined((r) => r[s.key] != null).x((r) => x(r.anio)).y((r) => y(+r[s.key])); const col = C[(s.c ?? i) % C.length];
-    svg.append('path').datum(pts.filter((r) => r.anio < cut)).attr('d', ln).attr('data-key', s.key).style('fill', 'none').style('stroke', col).style('stroke-width', 2);
-    if (cut !== Infinity) svg.append('path').datum(pts.filter((r) => r.anio >= cut - 1)).attr('d', ln).attr('data-key', s.key).style('fill', 'none').style('stroke', col).style('stroke-width', 2).attr('stroke-dasharray', '4,3');
+    const ln = d3.line().defined((r) => r[s.key] != null).x((r) => x(r.anio)).y((r) => y(+r[s.key])), col = cols[i];
+    if (series.length === 1 && !o.bands) { const g = defs.append('linearGradient').attr('id', `${id}-a`).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1); [[0, .26], [1, 0]].forEach(([p, q]) => g.append('stop').attr('offset', p).attr('stop-color', col).attr('stop-opacity', q));
+      svg.append('path').datum(pts).attr('d', d3.area().defined((r) => r[s.key] != null).x((r) => x(r.anio)).y0(H - mb).y1((r) => y(+r[s.key]))).style('fill', `url(#${id}-a)`); }
+    const g = svg.append('g').attr('class', 'serie').attr('data-key', s.key), t1 = pts.filter((r) => r.anio < cut);
+    [[11, .06], [5, .13]].forEach(([w, a]) => g.append('path').datum(t1).attr('d', ln).attr('class', 'halo').style('stroke', col).style('stroke-width', w).style('stroke-opacity', a));
+    g.append('path').datum(t1).attr('d', ln).attr('data-key', s.key).style('stroke', luz(i, col, .5, 1)).style('stroke-width', series.length > 4 ? 1.7 : 2.1);
+    if (cut !== Infinity) g.append('path').datum(pts.filter((r) => r.anio >= cut - 1)).attr('d', ln).attr('data-key', s.key).style('stroke', col).style('stroke-width', 1.8).attr('stroke-dasharray', '2,4');
   });
+  const vf = o.tipfmt || d3.format(',.2f'), nota = (r) => (o.xlab ? o.xlab(r.anio) + (r.provisional ? ' (provisional)' : '') : String(r.anio));
+  const ult = series.map((s) => { const v = rows.filter((r) => r[s.key] != null); return v[v.length - 1]; });
+  const cab = series.map((s, i) => { const g = svg.append('g').attr('class', 'cabeza').attr('data-key', s.key); g.append('circle').attr('r', 9).style('fill', cols[i]).style('opacity', .16); g.append('circle').attr('r', 2.9).style('fill', cols[i]); return g; });
+  const regla = svg.append('g').attr('class', 'regla').style('display', 'none'); regla.append('line').attr('y1', mt).attr('y2', H - mb); const rt = regla.append('text').attr('y', mt - 4).attr('text-anchor', 'middle');
+  // rótulos al final de cada línea
+  let rot = null;
+  if (ancho) {
+    const caja = document.createElement('div'); caja.className = 'finales'; caja.setAttribute('aria-hidden', 'true'); el.append(caja);
+    rot = series.map((s, i) => { const d = document.createElement('div'); d.dataset.key = s.key; d.style.setProperty('--c', cols[i]); const b = document.createElement('b'), t = document.createElement('span'); t.textContent = nombres[i]; d.append(b, t); caja.append(d); return { d, b, y0: ult[i] ? y(+ult[i][s.key]) : mt }; });
+    rot.forEach((r, i) => { r.b.textContent = ult[i] ? tr(vf(+ult[i][series[i].key])) : '—'; r.h = r.d.offsetHeight + 8; });
+    const or = [...rot].sort((a, b) => a.y0 - b.y0); let suelo = 0; or.forEach((r) => { r.y = Math.max(suelo, r.y0 - 17); suelo = r.y + r.h; });
+    const sobra = suelo - H; if (sobra > 0) { let techo = H; [...or].reverse().forEach((r) => { r.y = Math.min(r.y, techo - r.h); techo = r.y; }); }
+    or.forEach((r) => { r.d.style.transform = `translateY(${Math.round(r.y)}px)`; });
+    const k = svg.append('g').attr('class', 'guias'); rot.forEach((r, i) => { if (ult[i]) k.append('path').attr('d', `M${x(ult[i].anio) + 7},${r.y0}H${W - mr + 10}L${W - mr + 22},${r.y + 17}h6`).style('stroke', cols[i]); });
+  }
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
-  const rule = svg.append('line').attr('y1', mt).attr('y2', H - mb).style('stroke', 'var(--muted)').style('display', 'none');
-  const vf = o.tipfmt || d3.format(',.2f');
-  svg.on('pointermove', (ev) => {
-    const yr = Math.round(x.invert(d3.pointer(ev)[0])); const r = rows.find((q) => q.anio === yr); if (!r) return;
-    rule.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
-    tip.style('display', null).text(''); tip.append('div').text(o.xlab ? o.xlab(yr) + (r.provisional ? ' (provisional)' : '') : yr).style('font-weight', 600);
-    (o.tipExtra ? o.tipExtra(r) : []).concat(series.map((s) => [s.label, r[s.key]])).forEach(([l, v]) => { if (v != null) tip.append('div').text(`${tr(l)}: ${tr(vf(+v))}`); });
-    tip.style('left', Math.min(Math.max(0, x(yr) + 10), W - 220) + 'px').style('top', '8px');
-  }).on('pointerleave', () => { tip.style('display', 'none'); rule.style('display', 'none'); });
+  const poner = (r) => {   // sitúa las cabezas y las cifras en un año, o en el último dato si r es nulo
+    series.forEach((s, i) => { const q = r || ult[i], v = q && q[s.key]; cab[i].style('display', v == null ? 'none' : null); if (v != null) cab[i].attr('transform', `translate(${x(q.anio)},${y(+v)})`); if (rot) rot[i].b.textContent = v == null ? '—' : tr(vf(+v)); });
+    regla.style('display', r ? null : 'none'); tip.style('display', 'none'); if (!r) return;
+    regla.attr('transform', `translate(${x(r.anio)},0)`); rt.text(nota(r));
+    const l = (o.tipExtra ? o.tipExtra(r) : []).concat(rot ? [] : series.map((s) => [s.label, r[s.key]])).filter(([, v]) => v != null); if (!l.length) return;
+    tip.style('display', null).text(''); if (!rot) tip.append('div').text(nota(r)).style('font-weight', 600); l.forEach(([a, v]) => tip.append('div').text(`${tr(a)}: ${tr(vf(+v))}`));
+    const w = tip.node().offsetWidth, px = x(r.anio); tip.style('left', (px + 14 + w > W - (rot ? mr : 0) ? Math.max(0, px - w - 14) : px + 14) + 'px').style('top', mt + 'px');
+  };
+  poner(null); let ahora = null;
+  const cerca = (a) => rows.reduce((m, r) => (Math.abs(r.anio - a) < Math.abs(m.anio - a) ? r : m), rows[0]);
+  svg.attr('tabindex', 0).on('pointermove', (ev) => poner(ahora = cerca(x.invert(d3.pointer(ev)[0])))).on('pointerleave blur', () => poner(ahora = null))
+    .on('keydown', (ev) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (!d) return; ev.preventDefault(); const i = ahora ? rows.indexOf(ahora) + d : d > 0 ? 0 : rows.length - 1; poner(ahora = rows[Math.max(0, Math.min(rows.length - 1, i))]); });
 }
 
 function bars(id, rows) {
-  const el = $(id); el.replaceChildren();
-  const W = el.clientWidth || 640, H = 200, mb = 24, mt = 10, ml = 34, mr = 8;
+  const el = $(id); if (!el.isConnected) return; el.replaceChildren();
+  const W = el.clientWidth || 640, H = W > 820 ? 280 : 210, mb = 24, mt = 10, ml = 34, mr = 8;
   const x = d3.scaleBand().domain(rows.map((r) => r.anio)).range([ml, W - mr]).padding(0.15);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.n)]).nice().range([H - mb, mt]);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Quiebres por año');
   svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(4));
   svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.anio).filter((a) => a % 10 === 0)));
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
-  svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.anio)).attr('width', x.bandwidth()).attr('y', (r) => y(r.n)).attr('height', (r) => y(0) - y(r.n)).style('fill', C[0])
+  svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.anio)).attr('width', x.bandwidth()).attr('y', (r) => y(r.n)).attr('height', (r) => y(0) - y(r.n)).attr('rx', 1.5).style('fill', '#ff8f5e')
     .on('pointermove', (ev, r) => tip.style('display', null).text(`${r.anio}: ${r.n} especificaciones`).style('left', Math.min(x(r.anio) + 8, W - 190) + 'px').style('top', '8px'))
     .on('pointerleave', () => tip.style('display', 'none'));
 }
 
 function drawSismo(bandas, quiebres) {
-  const el = $('sismo'); if (!el) return; el.replaceChildren();
+  const el = $('sismo'); if (!el.isConnected) return; el.replaceChildren();
   const W = el.clientWidth, H = el.clientHeight, mt = 34, mb = 26, pad = Math.max(20, Math.min(56, W * 0.04));
   const rows = bandas.map((r) => ({ ...r, anio: +r.anio }));
   const x = d3.scaleLinear().domain(d3.extent(rows, (r) => r.anio)).range([pad, W - pad]);
@@ -123,9 +167,10 @@ function drawSismo(bandas, quiebres) {
 }
 
 function indiceActivo() {
-  const links = [...document.querySelectorAll('.indice a')]; if (!links.length || !('IntersectionObserver' in window)) return;
-  const nav = document.querySelector('.indice');
+  const links = [...document.querySelectorAll('.indice a, .partes li a')]; if (!links.length || !('IntersectionObserver' in window)) return;
+  const nav = document.querySelector('.indice, .partes ul');
   const seguir = (a) => { // mantiene a la vista, dentro del índice, la sección activa
+    if (nav && nav.scrollWidth > nav.clientWidth + 4) nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 40, behavior: 'smooth' });
     if (!nav || nav.scrollHeight <= nav.clientHeight) return;
     const t = a.offsetTop - nav.offsetTop;
     if (t < nav.scrollTop + 40 || t > nav.scrollTop + nav.clientHeight - 60) nav.scrollTop = t - nav.clientHeight / 3; };
@@ -134,8 +179,8 @@ function indiceActivo() {
 }
 
 function barrasFases(id, rows, series) {
-  const el = $(id); if (!el) return; el.replaceChildren();
-  const W = el.clientWidth || 640, H = 260, mt = 12, mb = 40, mr = 8;
+  const el = $(id); if (!el.isConnected) return; el.replaceChildren();
+  const W = el.clientWidth || 640, H = W > 820 ? 360 : 260, mt = 12, mb = 40, mr = 8;
   const etiquetas = rows.map((r) => `${r.desde}–${r.hasta}`);
   const vals = rows.flatMap((r) => series.map((s) => r[s.key] ?? 0));
   const y = d3.scaleLinear().domain(d3.extent([0, ...vals])).nice().range([H - mb, mt]);
@@ -148,9 +193,10 @@ function barrasFases(id, rows, series) {
   svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x0));
   svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--tinta)');
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const cf = (leyendaDe(el, series.length) || { cols: tonos(series.map((s) => s.label)) }).cols;
   rows.forEach((r, i) => series.forEach((s, j) => {
     const v = r[s.key]; if (v == null) return;
-    svg.append('rect').attr('x', x0(etiquetas[i]) + x1(s.key)).attr('width', x1.bandwidth()).attr('y', y(Math.max(0, v))).attr('height', Math.abs(y(v) - y(0))).style('fill', C[j % C.length])
+    svg.append('rect').attr('x', x0(etiquetas[i]) + x1(s.key)).attr('width', x1.bandwidth()).attr('y', y(Math.max(0, v))).attr('height', Math.abs(y(v) - y(0))).attr('rx', 1.5).style('fill', cf[j])
       .on('pointermove', () => tip.style('display', null).text(`${etiquetas[i]} · ${s.label}: ${d3.format('+.3f')(v)}`).style('left', Math.min(x0(etiquetas[i]), W - 260) + 'px').style('top', '6px'))
       .on('pointerleave', () => tip.style('display', 'none'));
   }));
@@ -223,13 +269,13 @@ function drawLecturas(ref, masa, mtasas, decadas) {
   let fija = null;
   const marcar = (a) => {
     const ks = a && a.dataset.series ? a.dataset.series.split(',') : null;
-    d3.select('#c-ref').selectAll('path[data-key]').style('opacity', function () { return !a || !ks || ks.includes(this.dataset.key) ? 1 : 0.13; })
+    d3.select('#c-ref').selectAll('.serie, .cabeza, .finales > div').style('opacity', function () { return !a || !ks || ks.includes(this.dataset.key) ? 1 : 0.13; })
       .style('stroke-width', function () { return a && ks && ks.includes(this.dataset.key) ? 3.2 : 2; });
     arts.forEach((x) => x.classList.toggle('activa', x === a));
   };
   arts.forEach((a) => {
     const k = (a.dataset.series || '').split(',')[0];
-    a.style.borderLeftColor = k in idx ? C[idx[k] % C.length] : 'var(--tinta)';
+    a.style.borderLeftColor = k in idx ? tonos(REFS.map((s) => s[1]))[idx[k]] : 'var(--tinta)';
     a.onmouseenter = a.onfocus = () => { if (!fija) marcar(a); };
     a.onmouseleave = a.onblur = () => { if (!fija) marcar(null); };
     a.onclick = () => { fija = fija === a ? null : a; marcar(fija || a); };
@@ -628,7 +674,7 @@ function drawHM(H, Pz, meta) {
 // Economías de TiM fuera de WIOD (F3e; en la central desde el 3 dic. 2026) frente a la variante de los 42 países de WIOD
 // La rama criminal a la vista: componentes del plustrabajo producido y de la renta, frente al crecimiento de la masa neta
 function drawCrim(CR) {
-  const el = $('c-crim'); if (!el || !CR.length) return;
+  const el = $('c-crim'); if (!el.isConnected || !CR.length) return;
   el.replaceChildren();
   const EN = LANG === 'en';
   const suma = (esc, f) => d3.sum(CR.filter((r) => r.escenario === esc && f(r)), (r) => r.plustrabajo_mill_h || 0) / 1000;
@@ -651,7 +697,7 @@ function drawCrim(CR) {
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v) * 1.05]).nice().range([ml, W - mr]);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
     .attr('aria-label', EN ? 'Surplus labour of the criminal branch and forced labour' : 'Plustrabajo de la rama criminal y del trabajo forzado');
-  const col = (r) => r.tipo === 3 ? 'var(--tinta)' : r.tipo === 2 ? '#9a9a9a' : r.tipo === 1 ? '#b0413e' : C[0];
+  const col = (r) => r.tipo === 3 ? 'var(--tinta)' : r.tipo === 2 ? '#8b93a0' : r.tipo === 1 ? '#ff6a4d' : '#ff8f5e';
   let yy = 4; const fmt = d3.format(EN ? ',.1f' : ',.1f');
   cats.forEach(([lab, , tipo]) => {
     const rs = rows.filter((r) => r.lab === lab);
@@ -660,7 +706,7 @@ function drawCrim(CR) {
     yy += lh;
     rs.forEach((r) => {
       svg.append('rect').attr('x', ml).attr('y', yy).attr('width', Math.max(1, x(r.v) - ml)).attr('height', bh - 2)
-        .style('fill', r.esc === 'bajo' ? `color-mix(in srgb, ${col(r)} 48%, #fff)` : col(r));
+        .style('fill', r.esc === 'bajo' ? `color-mix(in srgb, ${col(r)} 45%, #0a0d13)` : col(r));
       svg.append('text').attr('x', x(r.v) + 4).attr('y', yy + bh - 3).attr('font-size', 11).style('fill', 'currentColor')
         .text(fmt(r.v) + (r.esc ? (EN ? (r.esc === 'bajo' ? ' (low)' : ' (high)') : (r.esc === 'bajo' ? ' (bajo)' : ' (alto)')) : ''));
       yy += bh; });
@@ -670,7 +716,7 @@ function drawCrim(CR) {
 
 // Guerra y armas (inicio §10e): gasto militar mundial y su equivalente en horas frente a la masa de plustrabajo
 function drawGuerra(GU) {
-  if (!GU || !GU.mundo || !GU.mundo.length || !$('guerra')) return;
+  if (!GU || !GU.mundo || !GU.mundo.length || !hay('guerra')) return;
   $('guerra').hidden = false;
   const M = GU.mundo.filter((r) => r.anio >= 2000), z = M[M.length - 1];
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
@@ -696,7 +742,7 @@ function drawGuerra(GU) {
 
 // Guerra y armas (inicio §10e): Top 100 de SIPRI y muertes por violencia organizada de UCDP GED
 function drawGuerraDetalle(GG) {
-  if (!GG || !$('guerra')) return;
+  if (!GG || !hay('guerra')) return;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   if (GG.empresas) {
     const y = String(GG.empresas.anio), X = GG.industria_paises[y] || {};
@@ -713,8 +759,8 @@ function drawGuerraDetalle(GG) {
 
 // Antagonismo de clase (inicio §10f): episodios fuertes de revuelta por año y cruce con la reproducción mundial
 function barrasApiladas(id, rows, series, o = {}) {
-  const el = $(id); if (!el) return; el.replaceChildren();
-  const W = el.clientWidth || 640, H = o.height || 240, mt = 14, mb = 24, ml = o.ml || 34, mr = 8;
+  const el = $(id); if (!el.isConnected) return; el.replaceChildren();
+  const W = el.clientWidth || 640, H = W > 820 ? Math.max(340, o.height || 0) : o.height || 240, mt = 14, mb = 24, ml = o.ml || 34, mr = 8;
   const x = d3.scaleBand().domain(rows.map((r) => r.anio)).range([ml, W - mr]).padding(0.22);
   const tot = (r) => series.reduce((a, s) => a + (r[s.key] || 0), 0);
   const y = d3.scaleLinear().domain([0, d3.max(rows, tot) * 1.12]).nice().range([H - mb, mt]);
@@ -722,10 +768,11 @@ function barrasApiladas(id, rows, series, o = {}) {
   const gy = svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5)); gy.selectAll('.tick line').attr('x2', W - ml - mr);
   svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickFormat((a) => (o.ultimo && a === o.ultimo.anio ? a + '*' : a)));
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const ca = (() => { const L = [...document.querySelectorAll('.legend')].filter((l) => l.compareDocumentPosition(el) & 4).pop(), d = L && LEY[L.id]; return d ? d.cols : tonos(series.map((s) => s.label)); })();
   rows.forEach((r) => {
     let acc = 0;
     series.forEach((s, j) => { const v = r[s.key] || 0; if (!v) return;
-      svg.append('rect').attr('x', x(r.anio)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', y(acc) - y(acc + v)).style('fill', C[(s.c ?? j) % C.length]); acc += v; });
+      svg.append('rect').attr('x', x(r.anio)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(1, y(acc) - y(acc + v) - 1)).attr('rx', 1.5).style('fill', ca[j]); acc += v; });
     if (o.marca && r[o.marca]) svg.append('text').attr('x', x(r.anio) + x.bandwidth() / 2).attr('y', y(acc) - 4).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--tinta)').text('▲'.repeat(Math.min(r[o.marca], 5)));
     svg.append('rect').attr('x', x(r.anio)).attr('width', x.bandwidth()).attr('y', mt).attr('height', H - mb - mt).style('fill', 'transparent')
       .on('pointermove', () => { tip.style('display', null).text(''); tip.append('div').text(r.anio).style('font-weight', 600);
@@ -735,7 +782,7 @@ function barrasApiladas(id, rows, series, o = {}) {
   });
 }
 function drawAntag(A) {
-  if (!A || !A.serie || !$('antagonismo')) return;
+  if (!A || !A.serie || !hay('antagonismo')) return;
   $('antagonismo').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = A.resumen, P = A.parte || {}, G = A.grupos || {}, EN = LANG === 'en';
@@ -757,7 +804,7 @@ function drawAntag(A) {
     { marca: 'huelgas_generales', ultimo: A.serie[A.serie.length - 1], aria: 'Episodios fuertes de revuelta por año, 2018–2026',
       extra: (r) => [`${tr('Huelgas generales')}: ${r.huelgas_generales}`, `${tr('Países')}: ${r.paises_revuelta}`] });
   const el = $('c-antag');
-  if (el && !$('c-antag-nota')) { const p = document.createElement('p'); p.id = 'c-antag-nota'; p.className = 'llano-mini';
+  if (el && !hay('c-antag-nota')) { const p = document.createElement('p'); p.id = 'c-antag-nota'; p.className = 'llano-mini';
     p.textContent = tr('* 2026: hasta la última actualización de Carnegie (octubre).'); el.after(p); }
   legend('l-antag-tray', ['Países con un episodio de clase (mediana)', 'Todos los países, mismos años (mediana)'], [3, 0]);
   lineChart('c-antag-tray', T.map((r) => ({ anio: r.k, rv: r.revuelta, mu: r.mundo })), [{ key: 'rv', label: 'Países con un episodio de clase (mediana)', c: 3 }, { key: 'mu', label: 'Todos los países, mismos años (mediana)', c: 0 }],
@@ -772,14 +819,14 @@ function drawAntag(A) {
         p.e_2018 == null ? '—' : f2(p.e_2018), p.transferencia_pct_2018 == null ? '—' : sg(p.transferencia_pct_2018, 1) + PCT, sg(p.var_tasa_2013_2018, 1)]
         .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); }); tb.append(tr_); });
     const tabla = tb.closest('table');
-    if (tabla && !$('t-antag-nota')) { const n = document.createElement('p'); n.id = 't-antag-nota'; n.className = 'llano-mini';
+    if (tabla && !hay('t-antag-nota')) { const n = document.createElement('p'); n.id = 't-antag-nota'; n.className = 'llano-mini';
       n.textContent = tr(`Los 20 países con más episodios de clase, de ${L.length}; la lista completa está en la descarga antagonismo_paises.csv.`); tabla.after(n); }
   }
 }
 
 // El granero planetario y el hambre (inicio §10g): sismografo/granero.py → data/granero.json
 function drawGranero(G) {
-  if (!G || !G.resumen || !$('granero')) return;
+  if (!G || !G.resumen || !hay('granero')) return;
   $('granero').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = G.resumen, c = R.cereales, A = G.agudo || {};
@@ -804,7 +851,7 @@ function drawGranero(G) {
 
 // Billonarios, monopolios y concentración de la riqueza (inicio §10h): sismografo/riqueza.py → data/riqueza.json
 function drawRiqueza(Q) {
-  if (!Q || !Q.resumen || !$('riqueza')) return;
+  if (!Q || !Q.resumen || !hay('riqueza')) return;
   $('riqueza').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = Q.resumen;
@@ -821,7 +868,7 @@ function drawRiqueza(Q) {
 }
 
 function drawImperialismo(M) {
-  if (!M || !M.resumen || !$('imperialismo')) return;
+  if (!M || !M.resumen || !hay('imperialismo')) return;
   $('imperialismo').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = M.resumen;
@@ -835,7 +882,7 @@ function drawImperialismo(M) {
 }
 
 function drawReaccion(M) {
-  if (!M || !M.resumen || !$('reaccion')) return;
+  if (!M || !M.resumen || !hay('reaccion')) return;
   $('reaccion').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = M.resumen, nm = (i) => (M.paises[i] ? (LANG === 'en' ? M.paises[i].en : M.paises[i].es) : i);
@@ -851,7 +898,7 @@ function drawReaccion(M) {
 }
 
 function drawMujeres(M) {
-  if (!M || !M.resumen || !$('mujeres')) return;
+  if (!M || !M.resumen || !hay('mujeres')) return;
   $('mujeres').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = M.resumen, EN = LANG === 'en', O = (M.plataformas || []).filter((p) => p.anio_fiscal === 2025)[0];
@@ -861,8 +908,8 @@ function drawMujeres(M) {
   set('mj-cuidados-c', f1(R.cuidados_horas_dia_mm)); set('mj-sexual-c', f1(R.explotacion_sexual_mujeres_ninas_mill)); set('mj-fem-c', f0(R.feminicidios_pareja_familia_2025 / 1e3));
   const lab = [tr('Mujeres'), tr('Hombres')];
   legend('l-mujeres', lab, [3, 1]);
-  const el = $('c-mujeres'); if (!el) return; el.replaceChildren();
-  const rows = M.cuidados_top || [], W = el.clientWidth || 640, fila = 22, mt = 6, mb = 24, ml = Math.min(130, W * 0.3), mr = 40, H = mt + mb + rows.length * fila;
+  const el = $('c-mujeres'); if (!el.isConnected) return; el.replaceChildren();
+  const rows = M.cuidados_top || [], W = el.clientWidth || 640, fila = W > 820 ? 27 : 22, mt = 6, mb = 24, ml = Math.min(130, W * 0.3), mr = 40, H = mt + mb + rows.length * fila;
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.mujeres) * 1.08]).nice().range([ml, W - mr]);
   const y = d3.scaleBand().domain(rows.map((r) => r.iso3)).range([mt, H - mb]).padding(0.18);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', tr('Horas diarias de trabajo doméstico y de cuidados no pagado, mujeres y hombres de 15 años o más'));
@@ -870,13 +917,13 @@ function drawMujeres(M) {
   const nm = (r) => (EN ? r.en : r.es) + ' (' + r.anio + ')';
   svg.selectAll('text.nom').data(rows).join('text').attr('class', 'eje').attr('x', ml - 6).attr('y', (r) => y(r.iso3) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text(nm);
   const h2 = y.bandwidth() / 2;
-  svg.selectAll('rect.m').data(rows).join('rect').attr('x', ml).attr('y', (r) => y(r.iso3)).attr('height', h2).attr('width', (r) => x(r.mujeres) - ml).style('fill', C[3]);
-  svg.selectAll('rect.h').data(rows).join('rect').attr('x', ml).attr('y', (r) => y(r.iso3) + h2).attr('height', h2).attr('width', (r) => x(r.hombres) - ml).style('fill', C[1]);
+  svg.selectAll('rect.m').data(rows).join('rect').attr('x', ml).attr('y', (r) => y(r.iso3)).attr('height', h2).attr('width', (r) => x(r.mujeres) - ml).attr('rx', 1.5).style('fill', '#ff8cc8');
+  svg.selectAll('rect.h').data(rows).join('rect').attr('x', ml).attr('y', (r) => y(r.iso3) + h2).attr('height', h2).attr('width', (r) => x(r.hombres) - ml).attr('rx', 1.5).style('fill', '#86b3e8');
   svg.selectAll('text.v').data(rows).join('text').attr('class', 'eje').attr('x', (r) => x(r.mujeres) + 4).attr('y', (r) => y(r.iso3) + h2 - 1).text((r) => f1(r.mujeres));
 }
 
 function drawSalud(M) {
-  if (!M || !M.resumen || !$('salud-mental')) return;
+  if (!M || !M.resumen || !hay('salud-mental')) return;
   $('salud-mental').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = M.resumen, C = M.cruce;
@@ -894,7 +941,7 @@ function drawSalud(M) {
 
 // China: la modernización capitalista acelerada (inicio §10m): sismografo/china.py → data/china.json
 function drawChina(M) {
-  if (!M || !M.resumen || !$('china')) return;
+  if (!M || !M.resumen || !hay('china')) return;
   $('china').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = M.resumen, K = M.cifras || {}, D = M.cdm || {}, EN = LANG === 'en';
@@ -931,7 +978,7 @@ function drawChina(M) {
     barrasApiladas('c-china-cdm', rows, [{ key: 'trabajo', label: l4[0], c: 3 }, { key: 'vivienda', label: l4[1], c: 1 }, { key: 'tierra', label: l4[2], c: 2 }, { key: 'libertades', label: l4[3], c: 0 }, { key: 'resto', label: l4[4], c: 4 }],
       { ml: 44, ultimo: rows[rows.length - 1], aria: tr('Protestas en China por tipo, base descargable del China Dissent Monitor'), extra: (r) => [`${tr('Huelgas')}: ${r.huelgas}`] });
     const el = $('c-china-cdm');
-    if (el && !$('c-china-cdm-nota')) { const p = document.createElement('p'); p.id = 'c-china-cdm-nota'; p.className = 'llano-mini';
+    if (el && !hay('c-china-cdm-nota')) { const p = document.createElement('p'); p.id = 'c-china-cdm-nota'; p.className = 'llano-mini';
       p.textContent = tr('2022 desde mayo; * 2025 hasta julio (fin de la base descargable).'); el.after(p); }
   }
 }
@@ -1075,25 +1122,25 @@ function drawTiempo(T, Dc) {
 
 Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_decadas', 'eeuu_masa', 'mundo_tasas', 'mundo_masa', 'eeuu_trimestral', 'eeuu_sensibilidad'].map(get)).then(([meta, bandas, ref, quiebres, decadas, masa, mtasas, mmasa, trim, sens]) => {
   D = { meta, bandas, ref, quiebres, decadas, masa, mtasas, mmasa, trim, sens }; draw(); drawSismo(bandas, quiebres); indiceActivo();
-  Promise.all([get('eeuu_tiempo'), get('eeuu_descomposicion')]).then(([T, Dc]) => { D.T = T; D.Dc = Dc; drawTiempo(T, Dc); });
+  if (hay('tiempo')) Promise.all([get('eeuu_tiempo'), get('eeuu_descomposicion')]).then(([T, Dc]) => { D.T = T; D.Dc = Dc; drawTiempo(T, Dc); });
   if (meta.mundo_horas) Promise.all([get('mundo_horas'), get('mundo_horas_paises')]).then(([H, Pz]) => { D.H = H; D.Pz = Pz; drawHM(H, Pz, meta); });
-  if (meta.mundo_horas) get('mundo_horas_ampliado').then((M) => { D.AMP = M; drawAMP(M); }).catch(() => {});
-  if (meta.contratendencias) get('contratendencias').then((CT) => { D.CT = CT; $('contratendencias').hidden = false; drawCT(CT); });
-  if (meta.transformacion) get('transformacion').then((TF) => { D.TF = TF; drawTF(TF); });
-  if (meta.robustez_neta) get('robustez_neta').then((RN) => { D.RN = RN; drawRN(RN); });
-  if (meta.replicacion) get('replicacion').then((RP) => { D.RP = RP; drawRP(RP); });
-  if (meta.bloque_b) get('bloque_b').then((BB) => { D.BB = BB; drawBB(BB); });
-  if (meta.fuerzas) get('fuerzas').then((FZ) => { D.FZ = FZ; drawFZ(FZ); });
-  if (meta.ia) Promise.all([get('ia_agregado'), get('ia_empresas')]).then(([A, E]) => { D.iaA = A; D.iaE = E; drawIA(A, E); });
-  get('guerra').then((GU) => { D.GU = GU; drawGuerra(GU); }).catch(() => {});
-  get('guerra_globo').then(drawGuerraDetalle).catch(() => {});
-  get('antagonismo').then((AN) => { D.AN = AN; drawAntag(AN); }).catch(() => {});
-  get('granero').then((GR) => { D.GR = GR; drawGranero(GR); }).catch(() => {});
-  get('riqueza').then((RQ) => { D.RQ = RQ; drawRiqueza(RQ); }).catch(() => {});
-  get('salud_mental').then((SMd) => { D.SM = SMd; drawSalud(SMd); }).catch(() => {});
-  get('mujeres').then((MJd) => { D.MJ = MJd; drawMujeres(MJd); }).catch(() => {});
-  get('imperialismo').then((IMd) => { D.IM = IMd; drawImperialismo(IMd); }).catch(() => {});
-  get('reaccion').then((RXd) => { D.RX = RXd; drawReaccion(RXd); }).catch(() => {});
-  get('china').then((CNd) => { D.CN = CNd; drawChina(CNd); }).catch(() => {});
-  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); if (D.IM) drawImperialismo(D.IM); if (D.RX) drawReaccion(D.RX); if (D.CN) drawChina(D.CN); }, 150); });
+  if (meta.mundo_horas && hay('horas-mundo')) get('mundo_horas_ampliado').then((M) => { D.AMP = M; drawAMP(M); }).catch(() => {});
+  if (meta.contratendencias && hay('contratendencias')) get('contratendencias').then((CT) => { D.CT = CT; $('contratendencias').hidden = false; drawCT(CT); });
+  if (meta.transformacion && hay('transformacion')) get('transformacion').then((TF) => { D.TF = TF; drawTF(TF); });
+  if (meta.robustez_neta && hay('horas-mundo')) get('robustez_neta').then((RN) => { D.RN = RN; drawRN(RN); });
+  if (meta.replicacion && hay('replicacion')) get('replicacion').then((RP) => { D.RP = RP; drawRP(RP); });
+  if (meta.bloque_b && hay('supuestos')) get('bloque_b').then((BB) => { D.BB = BB; drawBB(BB); });
+  if (meta.fuerzas && hay('fuerzas')) get('fuerzas').then((FZ) => { D.FZ = FZ; drawFZ(FZ); });
+  if (meta.ia && hay('ia')) Promise.all([get('ia_agregado'), get('ia_empresas')]).then(([A, E]) => { D.iaA = A; D.iaE = E; drawIA(A, E); });
+  if (hay('guerra')) get('guerra').then((GU) => { D.GU = GU; drawGuerra(GU); }).catch(() => {});
+  if (hay('guerra')) get('guerra_globo').then(drawGuerraDetalle).catch(() => {});
+  if (hay('antagonismo')) get('antagonismo').then((AN) => { D.AN = AN; drawAntag(AN); }).catch(() => {});
+  if (hay('granero')) get('granero').then((GR) => { D.GR = GR; drawGranero(GR); }).catch(() => {});
+  if (hay('riqueza')) get('riqueza').then((RQ) => { D.RQ = RQ; drawRiqueza(RQ); }).catch(() => {});
+  if (hay('salud-mental')) get('salud_mental').then((SMd) => { D.SM = SMd; drawSalud(SMd); }).catch(() => {});
+  if (hay('mujeres')) get('mujeres').then((MJd) => { D.MJ = MJd; drawMujeres(MJd); }).catch(() => {});
+  if (hay('imperialismo')) get('imperialismo').then((IMd) => { D.IM = IMd; drawImperialismo(IMd); }).catch(() => {});
+  if (hay('reaccion')) get('reaccion').then((RXd) => { D.RX = RXd; drawReaccion(RXd); }).catch(() => {});
+  if (hay('china')) get('china').then((CNd) => { D.CN = CNd; drawChina(CNd); }).catch(() => {});
+  let t, w0 = innerWidth; window.addEventListener('resize', () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(t); t = setTimeout(() => { draw(); drawSismo(D.bandas, D.quiebres); if (D.T) drawTiempo(D.T, D.Dc); if (D.H) drawHM(D.H, D.Pz, D.meta); if (D.iaA) drawIA(D.iaA, D.iaE); if (D.CT) drawCT(D.CT); if (D.TF) drawTF(D.TF); if (D.FZ) drawFZ(D.FZ); if (D.BB) drawBB(D.BB); if (D.RN) drawRN(D.RN); if (D.RP) drawRP(D.RP); if (D.AMP) drawAMP(D.AMP); if (D.AN) drawAntag(D.AN); if (D.GR) drawGranero(D.GR); if (D.RQ) drawRiqueza(D.RQ); if (D.SM) drawSalud(D.SM); if (D.MJ) drawMujeres(D.MJ); if (D.IM) drawImperialismo(D.IM); if (D.RX) drawReaccion(D.RX); if (D.CN) drawChina(D.CN); }, 150); });
 }).catch((e) => { const l = document.querySelector('.lede'); if (l) l.insertAdjacentText('afterend', ' No se pudieron cargar los datos: ' + e); });

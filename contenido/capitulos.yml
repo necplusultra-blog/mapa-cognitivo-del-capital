@@ -1,0 +1,34 @@
+# Textos de la portada nueva y de los capítulos: nombres, puertas de entrada y rótulos. Se editan en Pages CMS («Portada y capítulos») o aquí.
+# El texto de presentación de la portada está en contenido/inicio/00-portada.md, y el de cada capítulo, en las secciones de contenido/inicio/.
+# {n} es una cifra que inserta el sitio: no borrarla.
+portada:
+  contador: 'horas de plustrabajo producidas en el mundo desde que se abrió esta página'
+  contador_nota: 'A razón de {n} mil millones de horas al año, la estimación central de la masa mundial bruta de plustrabajo.'
+  puerta_globo: Globo
+  puerta_globo_texto: 'La Tierra en vivo: dónde está el proletariado, cuánto plustrabajo rinde y hacia dónde va el valor.'
+  puerta_mapa: Mapa
+  puerta_mapa_texto: 'Los 352 cálculos de la tasa de ganancia de EE.UU., uno por hilo, y la tasa mundial.'
+  puerta_pedagogica: Versión pedagógica
+  puerta_pedagogica_texto: 'Las mismas cifras, explicadas paso a paso para quien empieza.'
+  capitulos_titulo: Nueve capítulos
+interfaz:
+  capitulos: Capítulos
+  capitulo: Capítulo {n}
+  abrir: Abrir el capítulo
+  en_globo: Ver en el Globo
+  siguiente: Capítulo siguiente
+  anterior: Capítulo anterior
+  portada: Portada
+  en_capitulo: En este capítulo
+  registro: 'Registro: mediana de las especificaciones de la tasa de ganancia de EE.UU. (100 = promedio del periodo), con la banda de los percentiles 10 a 90. Las marcas superiores señalan los años en que más especificaciones detectan un quiebre de tendencia.'
+  registro_voz: 'Registro de la mediana de las especificaciones de la tasa de ganancia de EE.UU.'
+capitulos:
+  eeuu: Estados Unidos
+  mundo: Mundo
+  contratendencias: Contratendencias y rama criminal
+  guerra: Guerra e imperialismo
+  antagonismo: Antagonismo y reacción
+  vida: Reproducción de la vida
+  china: China
+  ia: Inteligencia artificial
+  valores: Valores y precios

@@ -140,6 +140,212 @@ content:
       primary: seccion
       fields: [seccion, id]
 
+  - name: capitulos
+    label: "Portada y capítulos (nombres y rótulos)"
+    type: file
+    path: contenido/capitulos.yml
+    format: yaml
+    fields:
+      - name: portada
+        label: "Portada: puertas de entrada y contador"
+        type: object
+        fields:
+          - name: contador
+            label: "Texto bajo el contador"
+            type: text
+          - name: contador_nota
+            label: "Nota del contador (conservar {n})"
+            type: text
+          - name: puerta_globo
+            label: "Puerta Globo: nombre"
+            type: string
+          - name: puerta_globo_texto
+            label: "Puerta Globo: descripción"
+            type: text
+          - name: puerta_mapa
+            label: "Puerta Mapa: nombre"
+            type: string
+          - name: puerta_mapa_texto
+            label: "Puerta Mapa: descripción"
+            type: text
+          - name: puerta_pedagogica
+            label: "Puerta Versión pedagógica: nombre (también es el botón de la barra)"
+            type: string
+          - name: puerta_pedagogica_texto
+            label: "Puerta Versión pedagógica: descripción"
+            type: text
+          - name: capitulos_titulo
+            label: "Título del índice de capítulos"
+            type: string
+      - name: interfaz
+        label: "Rótulos de los capítulos"
+        type: object
+        fields:
+          - name: capitulos
+            label: "Menú de capítulos"
+            type: string
+          - name: capitulo
+            label: "Número de capítulo (conservar {n})"
+            type: string
+          - name: abrir
+            label: "Enlace para abrir un capítulo"
+            type: string
+          - name: en_globo
+            label: "Enlace a la escena del Globo"
+            type: string
+          - name: siguiente
+            label: "Capítulo siguiente"
+            type: string
+          - name: anterior
+            label: "Capítulo anterior"
+            type: string
+          - name: portada
+            label: "Enlace a la portada"
+            type: string
+          - name: en_capitulo
+            label: "Nombre del índice del capítulo (lector de pantalla)"
+            type: string
+          - name: registro
+            label: "Pie del registro de EE.UU."
+            type: text
+          - name: registro_voz
+            label: "Descripción del registro (lector de pantalla)"
+            type: text
+      - name: capitulos
+        label: "Nombres de los nueve capítulos"
+        type: object
+        fields:
+          - name: eeuu
+            label: "Estados Unidos"
+            type: string
+          - name: mundo
+            label: "Mundo"
+            type: string
+          - name: contratendencias
+            label: "Contratendencias y rama criminal"
+            type: string
+          - name: guerra
+            label: "Guerra e imperialismo"
+            type: string
+          - name: antagonismo
+            label: "Antagonismo y reacción"
+            type: string
+          - name: vida
+            label: "Reproducción de la vida"
+            type: string
+          - name: china
+            label: "China"
+            type: string
+          - name: ia
+            label: "Inteligencia artificial"
+            type: string
+          - name: valores
+            label: "Valores y precios"
+            type: string
+
+  - name: capitulos_en
+    label: "English: home page and chapters"
+    type: file
+    path: contenido/en/capitulos.yml
+    format: yaml
+    fields:
+      - name: portada
+        label: "Home page: entrance doors and counter"
+        type: object
+        fields:
+          - name: contador
+            label: "Text under the counter"
+            type: text
+          - name: contador_nota
+            label: "Counter note (keep {n})"
+            type: text
+          - name: puerta_globo
+            label: "Globe door: name"
+            type: string
+          - name: puerta_globo_texto
+            label: "Globe door: description"
+            type: text
+          - name: puerta_mapa
+            label: "Map door: name"
+            type: string
+          - name: puerta_mapa_texto
+            label: "Map door: description"
+            type: text
+          - name: puerta_pedagogica
+            label: "Learning version door: name (also the button in the bar)"
+            type: string
+          - name: puerta_pedagogica_texto
+            label: "Learning version door: description"
+            type: string
+          - name: capitulos_titulo
+            label: "Title of the list of chapters"
+            type: string
+      - name: interfaz
+        label: "Labels of the chapters"
+        type: object
+        fields:
+          - name: capitulos
+            label: "Chapters menu"
+            type: string
+          - name: capitulo
+            label: "Chapter number (keep {n})"
+            type: string
+          - name: abrir
+            label: "Link to open a chapter"
+            type: string
+          - name: en_globo
+            label: "Link to the scene on the Globe"
+            type: string
+          - name: siguiente
+            label: "Next chapter"
+            type: string
+          - name: anterior
+            label: "Previous chapter"
+            type: string
+          - name: portada
+            label: "Link to the home page"
+            type: string
+          - name: en_capitulo
+            label: "Name of the chapter index (screen reader)"
+            type: string
+          - name: registro
+            label: "Caption of the US record"
+            type: text
+          - name: registro_voz
+            label: "Description of the record (screen reader)"
+            type: text
+      - name: capitulos
+        label: "Names of the nine chapters"
+        type: object
+        fields:
+          - name: eeuu
+            label: "United States"
+            type: string
+          - name: mundo
+            label: "World"
+            type: string
+          - name: contratendencias
+            label: "Countertendencies and the criminal branch"
+            type: string
+          - name: guerra
+            label: "War and imperialism"
+            type: string
+          - name: antagonismo
+            label: "Antagonism and reaction"
+            type: string
+          - name: vida
+            label: "Reproduction of life"
+            type: string
+          - name: china
+            label: "China"
+            type: string
+          - name: ia
+            label: "Artificial intelligence"
+            type: string
+          - name: valores
+            label: "Values and prices"
+            type: string
+
   - name: sitio
     label: "Al compartir el sitio (títulos y descripciones)"
     type: file

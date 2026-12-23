@@ -73,13 +73,13 @@ const LUZ = `
 export function crearLuz({ R, E, cam, U, movil, quieto, nx }) {
   const tel = movil, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   Object.assign(U, { uS: { value: V3(.5, .4, .7) }, uAire: { value: 11 }, uSolC: { value: V3(.94, .89, .82) }, uNoche: { value: .16 }, uRet: { value: 1 }, uTer: { value: .021 }, uEx: { value: 1 }, uHF: { value: 1 },
-    uRe: { value: 1.03 }, uRb: { value: 1 }, uAng: { value: .001 }, uPas: { value: tel ? 34 : 60 }, uSom: { value: tel ? 0 : 16 } });
+    uRe: { value: 1.03 }, uRb: { value: 1 }, uAng: { value: .001 }, uPas: { value: tel ? 34 : 60 }, uSom: { value: tel ? 0 : 16 }, uCie: { value: tel ? 5 : 8 } });
 
   // ---------- la Tierra trazada: cada píxel busca dónde su rayo toca la superficie
   const tierra = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: U,
     vertexShader: 'varying vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }',
     fragmentShader: SITIO + CIELO + LUZ + `
-    uniform float uRe,uRb,uAng; uniform int uPas,uSom; varying vec3 w; uniform mat4 projectionMatrix;
+    uniform float uRe,uRb,uAng; uniform int uPas,uSom,uCie; varying vec3 w; uniform mat4 projectionMatrix;
     vec2 tex(vec3 n){ return vec2(atan(n.x,n.z)*.15915494+.5,asin(clamp(n.y,-1.,1.))*.31830989+.5); }
     void main(){
       vec3 ro=cameraPosition,rd=normalize(w-ro); float b=dot(ro,rd),k=b*b-dot(ro,ro),de=k+uRe*uRe; if(de<=0.) discard;
@@ -101,7 +101,7 @@ export function crearLuz({ R, E, cam, U, movil, quieto, nx }) {
       if(pared) techo=min(techo,1.+min(0.,h)); 
       float som=1.; if(uSom>0&&dot(P,uS)>-.12){ float s=.004; for(int i=0;i<uSom;i++){ vec3 q=p+N*.0016+uS*s; float rq=length(q); if(rq>uRe) break; som=min(som,9.*(rq-1.-altoEn(tex(q/rq),1.))/s+.5); if(som<=0.) break; s*=1.33; } som=clamp(som,0.,1.); }
       vec3 o=tocar(P,N,V,u,r,id,cs,pared,techo,pix,l,som,ao);
-      float da=k+RA*RA; vec3 tr=vec3(1.),in_=vec3(0.); if(da>0.){ float a=max(0.,-b-sqrt(da)); if(a<t) in_=cielo(ro,rd,a,t,${tel ? 5 : 8},tr); }
+      float da=k+RA*RA; vec3 tr=vec3(1.),in_=vec3(0.); if(da>0.){ float a=max(0.,-b-sqrt(da)); if(a<t) in_=cielo(ro,rd,a,t,uCie,tr); }
       o=o*mix(vec3(1.),tr,.55)+in_*(.20+.55*pow(1.-max(0.,dot(P,V)),3.));
       gl_FragColor=vec4(o,0.); vec4 z=projectionMatrix*viewMatrix*vec4(p,1.); gl_FragDepth=z.z/z.w*.5+.5;
     }` }));

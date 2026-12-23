@@ -12,7 +12,8 @@ En unos cinco minutos, GitHub Actions reconstruye y publica el sitio. El avance 
 
 ## Carpetas
 
-- `inicio/`: la página principal. Hay un archivo por sección y el número inicial fija el orden. Para reordenar secciones, cambia los números de los nombres.
+- `inicio/`: la portada y los nueve capítulos. Hay un archivo por sección. La presentación (`00-portada.md`), las cinco cifras (`01-cifras.md`), el alcance y el pie se ven en la portada; las demás secciones, en el capítulo que las contiene. Qué sección va en qué capítulo, y en qué orden, está en `plantillas/capitulos.yml`. Una sección nueva hay que añadirla ahí: si falta, el sitio avisa al construirse.
+- `capitulos.yml`: los nombres de los nueve capítulos, las tres puertas de entrada de la portada, el contador y los rótulos («Capítulo siguiente», «Ver en el Globo»…). En Pages CMS aparece como «Portada y capítulos (nombres y rótulos)». `{n}` es una cifra que inserta el sitio: no la borres. La versión inglesa está en `en/capitulos.yml`. Las direcciones de siempre (`index.html#guerra`) llevan solas al capítulo.
 - `lectura/`: la página «Primera lectura de los resultados», la interpretación teórica de la medición.
 - `metodologia/`: la página de metodología, también con un archivo por sección.
 - `glosario/`: la pestaña «Glosario» (símbolos, series publicadas y decisiones de los cálculos). Las tablas se llenan solas con los datos del mapa; aquí se editan los títulos y los párrafos que las rodean.

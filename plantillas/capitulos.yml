@@ -1,0 +1,76 @@
+# Estructura de los nueve capítulos: qué secciones de contenido/inicio/ entran en cada uno, en qué archivo se publican y qué
+# muestra la Tierra detrás de sus títulos. Los nombres y textos que se leen están en contenido/capitulos.yml (editable en el CMS).
+# mirada: latitud, longitud, distancia (1 = la del Globo), inclinación y giro. lado: corrimiento horizontal (fracción del ancho).
+# foto: imagen fija de esa misma mirada (site/imagenes/tierra/), para teléfonos y equipos sin WebGL (herramientas/tierra/fotos.py).
+portada:
+  apertura: { escena: proletariado, mirada: [9, 84, .74, 13, -8], lado: .15, foto: apertura, encender: true }
+  puertas:
+    globo: { escena: transferencias, mirada: [9, 84, .74, 13, -8], lado: .15, foto: puerta-globo }
+    mapa: { escena: proletariado, mirada: [9, 84, .74, 13, -8], lado: .15, foto: apertura, hilos: true }
+    pedagogica: { escena: plustrabajo, mirada: [9, 84, .74, 13, -8], lado: .15, foto: puerta-pedagogica }
+  texto: { escena: proletariado, mirada: [16, 12, .70, 15, 6], lado: .27, foto: texto, rotulos: false }
+  texto2: { escena: plustrabajo, mirada: [20, -88, .70, 13, -6], lado: .27, foto: texto2, rotulos: false }
+capitulos:
+  - clave: eeuu
+    archivo: { es: estados-unidos.html, en: united-states.html }
+    secciones: [multiverso, explorador, referencias, replicacion, trimestral, quiebres, robustez, masa-tasa, tiempo, fuerzas]
+    tierra: { escena: proletariado, mirada: [31, -97, .58, 15, 4], lado: .16, foto: eeuu, hilos: true, rotulos: false }
+    vistas:
+      tiempo: { escena: proletariado, mirada: [38, -84, .50, 17, -8], lado: .20, foto: eeuu-tiempo, rotulos: false }
+      fuerzas: { escena: plustrabajo, mirada: [24, -100, .74, 12, 4], lado: .20, foto: fuerzas }
+  - clave: mundo
+    archivo: { es: mundo.html, en: world.html }
+    secciones: [mundo, horas-mundo]
+    tierra: { escena: plustrabajo, mirada: [6, 78, .80, 12, -4], lado: .16, foto: mundo }
+    vistas:
+      horas-mundo: { escena: transferencias, mirada: [14, 100, .80, 10, -4], lado: .20, foto: horas-mundo }
+  - clave: contratendencias
+    archivo: { es: contratendencias.html, en: countertendencies.html }
+    secciones: [contratendencias, intensidad, narco]
+    tierra: { escena: mina, mirada: [-27, -60, .80, 10, 5], lado: .16, foto: contratendencias }
+    vistas:
+      intensidad: { escena: proletariado, mirada: [24, 108, .62, 14, -6], lado: .20, foto: intensidad }
+      narco: { escena: criminal, mirada: [4, -52, .82, 9, 2], lado: .20, foto: narco }
+  - clave: guerra
+    archivo: { es: guerra.html, en: war.html }
+    secciones: [guerra, imperialismo]
+    tierra: { escena: guerra, mirada: [6, 32, .68, 14, -4], lado: .16, foto: guerra }
+    vistas:
+      guerra: { escena: armas, mirada: [26, 22, .84, 9, 0], lado: .20, foto: armas }
+      imperialismo: { escena: imperialismo, mirada: [20, 50, .84, 9, 0], lado: .20, foto: imperialismo }
+  - clave: antagonismo
+    archivo: { es: antagonismo.html, en: antagonism.html }
+    secciones: [antagonismo, reaccion]
+    tierra: { escena: antagonismo, mirada: [8, -62, .82, 9, 3], lado: .16, foto: antagonismo }
+    vistas:
+      antagonismo: { escena: antagonismo, mirada: [16, 60, .82, 9, -3], lado: .20, foto: antagonismo-2 }
+      reaccion: { escena: reaccion, mirada: [28, -40, .84, 10, 0], lado: .20, foto: reaccion }
+  - clave: vida
+    archivo: { es: reproduccion-de-la-vida.html, en: reproduction-of-life.html }
+    secciones: [granero, riqueza, salud-mental, mujeres]
+    tierra: { escena: pobreza, mirada: [-2, 30, .74, 13, 4], lado: .16, foto: vida }
+    vistas:
+      granero: { escena: hambre, mirada: [4, 36, .82, 9, 0], lado: .20, foto: granero }
+      riqueza: { escena: plustrabajo, mirada: [16, -52, .94, 6, 0], lado: .20, foto: riqueza, forma: 2 }
+      salud-mental: { escena: malestar, mirada: [20, 104, .82, 10, 0], lado: .20, foto: salud-mental }
+      mujeres: { escena: mujeres, mirada: [6, -72, .82, 10, 2], lado: .20, foto: mujeres }
+  - clave: china
+    archivo: { es: china.html, en: china.html }
+    secciones: [china]
+    tierra: { escena: proletariado, mirada: [21, 112, .55, 16, -6], lado: .16, foto: china }
+    vistas:
+      china: { escena: transferencias, mirada: [24, 116, .70, 12, -4], lado: .20, foto: china-2 }
+  - clave: ia
+    archivo: { es: inteligencia-artificial.html, en: artificial-intelligence.html }
+    secciones: [ia]
+    tierra: { escena: ia, mirada: [22, -96, .80, 11, 2], lado: .16, foto: ia }
+  - clave: valores
+    archivo: { es: valores-y-precios.html, en: values-and-prices.html }
+    secciones: [transformacion, supuestos]
+    tierra: { escena: plustrabajo, mirada: [22, 82, .94, 5, 0], lado: .16, foto: valores, forma: 1 }
+documentos:   # la apertura de cada página de texto
+  lectura: { escena: plustrabajo, mirada: [40, 14, .62, 18, 7], lado: .17, foto: lectura, rotulos: false }
+  metodologia: { escena: proletariado, mirada: [30, -66, .60, 17, 6], lado: .17, foto: metodologia, rotulos: false, hilos: true }
+  glosario: { escena: transferencias, mirada: [32, 62, .66, 16, -8], lado: .17, foto: glosario, rotulos: false }
+  descargas: { escena: hambre, mirada: [-14, -56, .64, 16, 8], lado: .17, foto: descargas, rotulos: false }
+  mapa: { escena: proletariado, mirada: [23, -97, .46, 31, 3], lado: .10, foto: mapa, rotulos: false }

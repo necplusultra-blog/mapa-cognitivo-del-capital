@@ -20,7 +20,7 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
     return LANG === 'es' ? s.replace(/,/g, '§').replace(/\./g, ',').replace(/§/g, '.') : s;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var posTip_ = true, $ = function (id) { return document.getElementById(id); };
+  var posTip_ = true, $ = function (id) { return (window.GLOBO_MARCO ? window.GLOBO_MARCO.raiz : document).getElementById(id); };
 
   var D, META = {}, FEAT = [], G, IDX = {}, GG = null, cargandoGG = false, AN = null, cargandoAN = false, GR = null, cargandoGR = false, VI = null, cargandoVI = false, RQ = null, cargandoRQ = false, SM = null, cargandoSM = false, MJ = null, cargandoMJ = false, IM = null, cargandoIM = false, RX = null, cargandoRX = false;
   var POSICIONES = ['encabeza', 'gobierno', 'apoyo', 'oposicion', 'escudo'];

@@ -4,21 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Primera lectura de los resultados — Mapa cognitivo del capital</title>
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="en/reading.html">
 <link rel="stylesheet" href="style.css?v={{version}}">
 </head>
-<body class="doc">
+<body class="tierra doc doc-lectura">
 <a class="saltar" href="#contenido">Ir al contenido</a>
-<header class="barra">
-  <a class="marca" href="./">Mapa cognitivo del capital</a>
-  <button class="menu" type="button" aria-expanded="false">Páginas</button><nav aria-label="Páginas"><a href="mapa.html">Mapa</a><a href="globo.html">Globo</a><a href="lectura.html" aria-current="page">Lectura</a><a href="metodologia.html">Metodología</a><a href="glosario.html">Glosario</a><a href="descargas/">Descargas</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Código</a></nav>
-  <a class="ped" href="mapa.html#ped">Versión pedagógica</a>
-  <span class="idioma" role="group" aria-label="Idioma / Language"><span class="activo" aria-current="true">ES</span><a class="cambiar-idioma" href="en/reading.html" hreflang="en" lang="en" title="Read this page in English">EN</a></span>
-</header>
-<div class="portada">
+<div id="cielo" aria-hidden="true"></div>
+{{barra}}
+<div class="ventana" data-vista="c"><div class="sobre portada">
 {{portada}}
 </div>
+{{leyenda}}</div>
 <div class="cuerpo">
   <nav class="indice" aria-label="Secciones"><p>Secciones</p><ul>
 {{menu}}
@@ -30,7 +27,7 @@
 <footer class="pie">
 {{pie}}
 </footer>
-<script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
+{{tierra}}
 <script src="sitio.js?v={{version}}"></script>
 </body>
 </html>

@@ -6,7 +6,13 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 
 **Diseño**
 
-- Todas las páginas comparten el lenguaje visual del Mapa y del Globo: fondo oscuro, los 352 cálculos como hilos de luz en las portadas (`site/sitio.js`), gráficos que se trazan al entrar en pantalla, tablas largas con barra propia. Al imprimir, tinta sobre blanco.
+- **Portada nueva**: la Tierra en vivo, encendida por el proletariado productivo, con tres puertas de entrada (Globo, Mapa y Versión pedagógica), un contador del plustrabajo producido en el mundo desde que se abre la página y un índice de capítulos en que la cámara vuela al tema de cada uno.
+- **Nueve capítulos** en páginas propias: Estados Unidos; Mundo; Contratendencias y rama criminal; Guerra e imperialismo; Antagonismo y reacción; Reproducción de la vida; China; Inteligencia artificial; Valores y precios. Las 29 secciones conservan su texto; las direcciones antiguas (`index.html#guerra`) llevan al capítulo. El reparto está en `plantillas/capitulos.yml` y los nombres, en `contenido/capitulos.yml`.
+- La Tierra detrás de los títulos (`site/tierra.js`) es la misma del Globo, con los mismos datos. En el teléfono, o donde no se puede dibujar en vivo, se ven fotografías de esas miradas (`herramientas/tierra/fotos.py`).
+- **Gráficos**: líneas de luz con su nombre y su cifra al final, que muestran el año señalado con el cursor o con las flechas del teclado; el mismo color significa lo mismo en todos (EE.UU., China, India, plustrabajo, trabajo necesario, mujeres, hombres).
+- **Mapa**: los hilos se dibujan con luz de alto rango, tienen fondo y se ven sobre la Tierra de noche.
+- El Globo y la Tierra de la portada cronometran la tarjeta gráfica y eligen la calidad que da un movimiento parejo.
+- Las páginas de texto tienen cada una su propia apertura. Al imprimir, tinta sobre blanco.
 
 **Revisión previa a la versión** (22 de diciembre)
 
