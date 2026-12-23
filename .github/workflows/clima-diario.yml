@@ -1,0 +1,42 @@
+name: Clima, todos los días
+
+# Trae lo último de El Niño, del hielo marino y de la temperatura del planeta (NOAA y NSIDC) y lo deja en la rama
+# «datos-diarios», que la escena «Clima» del globo lee directamente. No recalcula el sitio ni lo vuelve a publicar:
+# tarda un par de minutos. La rama guarda una sola versión, la última, para que el repositorio no crezca.
+on:
+  workflow_dispatch:        # botón «Run workflow»
+  schedule:
+    - cron: '23 19 * * *'   # todos los días, 19:23 UTC (después de que publican la NOAA y el NSIDC)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clima-diario
+  cancel-in-progress: false
+
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install "numpy>=1.26" "pandas>=2.2" scipy h5py netCDF4 rasterio pyproj pycountry opencv-python-headless
+      - name: Recuperar lo de ayer
+        run: |
+          mkdir -p "$RUNNER_TEMP/dia"
+          if git fetch --depth 1 origin datos-diarios; then git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/dia"; fi
+      - name: Traer lo que cambió
+        run: python -u herramientas/clima/diario.py "$RUNNER_TEMP/dia"
+      - name: Guardar en la rama «datos-diarios»
+        env:
+          FICHA: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/dia"
+          git init -q -b datos-diarios
+          git add -A
+          git -c user.name="mapa-cognitivo-bot" -c user.email="mapa-cognitivo-bot@users.noreply.github.com" commit -qm "Datos del clima al $(date -u +%Y-%m-%d)"
+          git push -q -f "https://x-access-token:${FICHA}@github.com/${GITHUB_REPOSITORY}.git" datos-diarios

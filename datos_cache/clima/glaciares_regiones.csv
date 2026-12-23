@@ -1,0 +1,1635 @@
+region,nombre,anio,gt,gt_incertidumbre
+r01,Alaska,1940,28.11,36.14
+r01,Alaska,1941,-17.29,34.32
+r01,Alaska,1942,16.02,38.92
+r01,Alaska,1943,84.79,54.79
+r01,Alaska,1944,22.34,27.35
+r01,Alaska,1945,54.3,44.19
+r01,Alaska,1946,-15.6,31.76
+r01,Alaska,1947,33.96,51.03
+r01,Alaska,1948,-9.98,55.05
+r01,Alaska,1949,45.71,50.75
+r01,Alaska,1950,-17.02,20.45
+r01,Alaska,1951,-29.27,16.32
+r01,Alaska,1952,26.27,42.63
+r01,Alaska,1953,16.24,18.03
+r01,Alaska,1954,-42.3,41.33
+r01,Alaska,1955,36.07,26.25
+r01,Alaska,1956,28.36,42.57
+r01,Alaska,1957,-79.07,29.38
+r01,Alaska,1958,-1.57,27.09
+r01,Alaska,1959,6.34,35.81
+r01,Alaska,1960,45.4,52.82
+r01,Alaska,1961,52.48,32.52
+r01,Alaska,1962,8.82,36.04
+r01,Alaska,1963,-4.47,33.74
+r01,Alaska,1964,7.68,27.42
+r01,Alaska,1965,36.23,37.85
+r01,Alaska,1966,25.92,19.88
+r01,Alaska,1967,-52.99,16.69
+r01,Alaska,1968,-35.37,37.23
+r01,Alaska,1969,-28.79,45.04
+r01,Alaska,1970,67.24,48.49
+r01,Alaska,1971,17.88,24.48
+r01,Alaska,1972,-29.45,21.92
+r01,Alaska,1973,34.86,44.37
+r01,Alaska,1974,-25.45,47.12
+r01,Alaska,1975,34.51,39.38
+r01,Alaska,1976,-2.49,45.92
+r01,Alaska,1977,-68.19,19.75
+r01,Alaska,1978,-33.67,20.58
+r01,Alaska,1979,-35.28,16.59
+r01,Alaska,1980,37.45,22.46
+r01,Alaska,1981,64.23,26.84
+r01,Alaska,1982,-50.83,14.11
+r01,Alaska,1983,-52.95,9.28
+r01,Alaska,1984,-52.45,23.73
+r01,Alaska,1985,29.44,33.07
+r01,Alaska,1986,-25.71,30.24
+r01,Alaska,1987,50.78,26.55
+r01,Alaska,1988,25.14,14.21
+r01,Alaska,1989,-104.7,7.21
+r01,Alaska,1990,-56.91,16.86
+r01,Alaska,1991,6.35,14.49
+r01,Alaska,1992,15.62,26.52
+r01,Alaska,1993,-77.02,18.76
+r01,Alaska,1994,-55.31,11.64
+r01,Alaska,1995,-66.98,29.45
+r01,Alaska,1996,-64.11,23.62
+r01,Alaska,1997,-88.33,19.76
+r01,Alaska,1998,-28.46,7.59
+r01,Alaska,1999,-22.94,26.6
+r01,Alaska,2000,-2.52,23.54
+r01,Alaska,2001,-36.14,23.15
+r01,Alaska,2002,-51.8,20.44
+r01,Alaska,2003,-83.37,6.01
+r01,Alaska,2004,-143.51,10.04
+r01,Alaska,2005,-62.56,16.56
+r01,Alaska,2006,-13.26,6.42
+r01,Alaska,2007,-62.93,7.4
+r01,Alaska,2008,24.93,7.48
+r01,Alaska,2009,-100.94,5.09
+r01,Alaska,2010,-68.22,9.39
+r01,Alaska,2011,-40.18,6.42
+r01,Alaska,2012,81.19,14.74
+r01,Alaska,2013,-120.45,5.84
+r01,Alaska,2014,-85.34,7.09
+r01,Alaska,2015,-103.15,7.83
+r01,Alaska,2016,-76.78,6.72
+r01,Alaska,2017,-72.08,6.43
+r01,Alaska,2018,-101.04,9.92
+r01,Alaska,2019,-177.56,17.43
+r01,Alaska,2020,-65.37,14.83
+r01,Alaska,2021,-37.22,15.68
+r01,Alaska,2022,-66.29,13.76
+r01,Alaska,2023,-37.63,15.04
+r01,Alaska,2024,-37.56,20.41
+r01,Alaska,2025,-57.38,17.24
+r02,W. Canada & US,1940,5.84,11.35
+r02,W. Canada & US,1941,-4.8,5.86
+r02,W. Canada & US,1942,-6.62,3.09
+r02,W. Canada & US,1943,6.75,9.99
+r02,W. Canada & US,1944,-5.14,6.07
+r02,W. Canada & US,1945,-4.48,10.55
+r02,W. Canada & US,1946,15.3,12.0
+r02,W. Canada & US,1947,3.16,6.87
+r02,W. Canada & US,1948,7.9,6.29
+r02,W. Canada & US,1949,6.34,10.65
+r02,W. Canada & US,1950,9.84,13.17
+r02,W. Canada & US,1951,1.78,7.1
+r02,W. Canada & US,1952,13.08,10.47
+r02,W. Canada & US,1953,14.91,14.7
+r02,W. Canada & US,1954,27.84,18.28
+r02,W. Canada & US,1955,16.0,8.84
+r02,W. Canada & US,1956,9.0,13.52
+r02,W. Canada & US,1957,8.43,14.0
+r02,W. Canada & US,1958,-16.29,19.27
+r02,W. Canada & US,1959,19.13,13.45
+r02,W. Canada & US,1960,8.61,11.68
+r02,W. Canada & US,1961,-3.46,13.72
+r02,W. Canada & US,1962,14.35,11.69
+r02,W. Canada & US,1963,6.52,9.36
+r02,W. Canada & US,1964,23.43,12.48
+r02,W. Canada & US,1965,2.69,12.04
+r02,W. Canada & US,1966,18.79,13.38
+r02,W. Canada & US,1967,1.42,14.27
+r02,W. Canada & US,1968,16.49,16.5
+r02,W. Canada & US,1969,8.48,14.26
+r02,W. Canada & US,1970,-5.64,16.23
+r02,W. Canada & US,1971,5.94,14.53
+r02,W. Canada & US,1972,15.73,15.27
+r02,W. Canada & US,1973,11.74,14.52
+r02,W. Canada & US,1974,15.71,11.79
+r02,W. Canada & US,1975,10.17,11.21
+r02,W. Canada & US,1976,15.3,6.49
+r02,W. Canada & US,1977,-5.11,8.87
+r02,W. Canada & US,1978,-3.81,2.44
+r02,W. Canada & US,1979,-5.55,3.1
+r02,W. Canada & US,1980,0.75,3.45
+r02,W. Canada & US,1981,-6.57,7.2
+r02,W. Canada & US,1982,-5.31,2.54
+r02,W. Canada & US,1983,-2.79,3.34
+r02,W. Canada & US,1984,5.68,9.58
+r02,W. Canada & US,1985,-10.88,3.91
+r02,W. Canada & US,1986,0.42,2.65
+r02,W. Canada & US,1987,-14.27,5.34
+r02,W. Canada & US,1988,-2.63,3.51
+r02,W. Canada & US,1989,-11.12,2.03
+r02,W. Canada & US,1990,-10.71,3.65
+r02,W. Canada & US,1991,-2.34,2.35
+r02,W. Canada & US,1992,-17.08,11.64
+r02,W. Canada & US,1993,-8.03,2.28
+r02,W. Canada & US,1994,-9.08,4.24
+r02,W. Canada & US,1995,-6.11,4.81
+r02,W. Canada & US,1996,2.97,3.78
+r02,W. Canada & US,1997,1.11,6.81
+r02,W. Canada & US,1998,-17.88,5.52
+r02,W. Canada & US,1999,3.03,5.64
+r02,W. Canada & US,2000,-4.23,4.85
+r02,W. Canada & US,2001,0.4,5.88
+r02,W. Canada & US,2002,-7.91,2.19
+r02,W. Canada & US,2003,-13.28,8.59
+r02,W. Canada & US,2004,-15.95,1.87
+r02,W. Canada & US,2005,-4.48,4.36
+r02,W. Canada & US,2006,-12.62,3.92
+r02,W. Canada & US,2007,3.42,6.09
+r02,W. Canada & US,2008,-1.88,4.38
+r02,W. Canada & US,2009,-13.79,2.74
+r02,W. Canada & US,2010,-7.85,3.35
+r02,W. Canada & US,2011,6.03,3.8
+r02,W. Canada & US,2012,-5.8,2.46
+r02,W. Canada & US,2013,-17.14,0.94
+r02,W. Canada & US,2014,-14.14,1.31
+r02,W. Canada & US,2015,-26.18,5.73
+r02,W. Canada & US,2016,-10.04,0.84
+r02,W. Canada & US,2017,-6.39,2.87
+r02,W. Canada & US,2018,-10.03,2.28
+r02,W. Canada & US,2019,-18.15,1.2
+r02,W. Canada & US,2020,-1.94,4.77
+r02,W. Canada & US,2021,-10.81,2.96
+r02,W. Canada & US,2022,-9.43,2.92
+r02,W. Canada & US,2023,-15.06,6.24
+r02,W. Canada & US,2024,-12.83,5.33
+r02,W. Canada & US,2025,-11.3,2.4
+r03,Arctic Canada N,1940,-24.58,9.78
+r03,Arctic Canada N,1941,-15.48,5.4
+r03,Arctic Canada N,1942,-22.16,6.32
+r03,Arctic Canada N,1943,-23.7,6.64
+r03,Arctic Canada N,1944,-31.03,6.31
+r03,Arctic Canada N,1945,-16.52,5.21
+r03,Arctic Canada N,1946,-5.95,8.17
+r03,Arctic Canada N,1947,-26.1,12.18
+r03,Arctic Canada N,1948,1.45,8.5
+r03,Arctic Canada N,1949,-31.19,9.22
+r03,Arctic Canada N,1950,-15.01,8.8
+r03,Arctic Canada N,1951,-23.43,9.34
+r03,Arctic Canada N,1952,-27.63,10.35
+r03,Arctic Canada N,1953,9.06,4.72
+r03,Arctic Canada N,1954,-22.09,9.89
+r03,Arctic Canada N,1955,-9.76,8.06
+r03,Arctic Canada N,1956,-5.75,11.19
+r03,Arctic Canada N,1957,-43.19,14.57
+r03,Arctic Canada N,1958,-30.83,11.3
+r03,Arctic Canada N,1959,-32.16,5.53
+r03,Arctic Canada N,1960,-40.04,8.4
+r03,Arctic Canada N,1961,8.6,5.1
+r03,Arctic Canada N,1962,-25.56,8.98
+r03,Arctic Canada N,1963,-8.87,9.5
+r03,Arctic Canada N,1964,16.96,9.09
+r03,Arctic Canada N,1965,1.85,15.08
+r03,Arctic Canada N,1966,7.88,7.35
+r03,Arctic Canada N,1967,8.06,7.87
+r03,Arctic Canada N,1968,-19.98,5.98
+r03,Arctic Canada N,1969,-12.8,6.4
+r03,Arctic Canada N,1970,-3.61,5.42
+r03,Arctic Canada N,1971,-8.72,8.8
+r03,Arctic Canada N,1972,1.69,6.85
+r03,Arctic Canada N,1973,5.03,5.92
+r03,Arctic Canada N,1974,2.73,4.83
+r03,Arctic Canada N,1975,21.3,6.76
+r03,Arctic Canada N,1976,-5.83,6.12
+r03,Arctic Canada N,1977,-19.41,6.21
+r03,Arctic Canada N,1978,6.65,6.6
+r03,Arctic Canada N,1979,5.91,5.06
+r03,Arctic Canada N,1980,14.74,10.15
+r03,Arctic Canada N,1981,-9.25,6.92
+r03,Arctic Canada N,1982,-1.1,5.9
+r03,Arctic Canada N,1983,3.98,5.44
+r03,Arctic Canada N,1984,-1.61,6.49
+r03,Arctic Canada N,1985,-0.71,6.41
+r03,Arctic Canada N,1986,23.14,9.77
+r03,Arctic Canada N,1987,-21.15,9.62
+r03,Arctic Canada N,1988,-23.83,8.17
+r03,Arctic Canada N,1989,22.95,7.72
+r03,Arctic Canada N,1990,-13.12,7.19
+r03,Arctic Canada N,1991,-7.08,10.29
+r03,Arctic Canada N,1992,6.6,9.69
+r03,Arctic Canada N,1993,-14.93,5.35
+r03,Arctic Canada N,1994,12.32,8.47
+r03,Arctic Canada N,1995,-5.86,5.31
+r03,Arctic Canada N,1996,38.32,9.4
+r03,Arctic Canada N,1997,12.47,5.8
+r03,Arctic Canada N,1998,-23.25,5.91
+r03,Arctic Canada N,1999,-32.69,5.48
+r03,Arctic Canada N,2000,-4.46,9.7
+r03,Arctic Canada N,2001,-6.01,6.11
+r03,Arctic Canada N,2002,-6.21,8.38
+r03,Arctic Canada N,2003,-12.64,7.31
+r03,Arctic Canada N,2004,13.38,5.59
+r03,Arctic Canada N,2005,-33.88,8.02
+r03,Arctic Canada N,2006,-18.48,6.66
+r03,Arctic Canada N,2007,-70.04,5.7
+r03,Arctic Canada N,2008,-44.46,7.31
+r03,Arctic Canada N,2009,-49.69,7.7
+r03,Arctic Canada N,2010,-25.53,7.72
+r03,Arctic Canada N,2011,-80.4,6.95
+r03,Arctic Canada N,2012,-58.24,9.61
+r03,Arctic Canada N,2013,19.34,5.16
+r03,Arctic Canada N,2014,-21.57,9.09
+r03,Arctic Canada N,2015,-59.95,5.32
+r03,Arctic Canada N,2016,-30.04,16.69
+r03,Arctic Canada N,2017,-0.46,8.27
+r03,Arctic Canada N,2018,0.51,6.28
+r03,Arctic Canada N,2019,-58.56,9.56
+r03,Arctic Canada N,2020,-68.84,9.03
+r03,Arctic Canada N,2021,1.88,6.27
+r03,Arctic Canada N,2022,-40.29,8.11
+r03,Arctic Canada N,2023,-40.31,10.44
+r03,Arctic Canada N,2024,-1.98,8.01
+r03,Arctic Canada N,2025,2.25,11.0
+r04,Arctic Canada S,1940,-6.33,17.38
+r04,Arctic Canada S,1941,-5.71,10.85
+r04,Arctic Canada S,1942,3.37,11.1
+r04,Arctic Canada S,1943,-13.3,8.81
+r04,Arctic Canada S,1944,-4.3,6.71
+r04,Arctic Canada S,1945,-0.01,10.87
+r04,Arctic Canada S,1946,-3.4,13.25
+r04,Arctic Canada S,1947,-2.89,11.33
+r04,Arctic Canada S,1948,-18.43,6.32
+r04,Arctic Canada S,1949,-7.95,5.68
+r04,Arctic Canada S,1950,-3.17,7.49
+r04,Arctic Canada S,1951,-6.86,9.2
+r04,Arctic Canada S,1952,-9.34,10.78
+r04,Arctic Canada S,1953,-1.53,8.58
+r04,Arctic Canada S,1954,-6.92,9.56
+r04,Arctic Canada S,1955,-3.35,10.93
+r04,Arctic Canada S,1956,-9.08,6.15
+r04,Arctic Canada S,1957,-22.98,4.75
+r04,Arctic Canada S,1958,-18.03,11.63
+r04,Arctic Canada S,1959,-9.36,8.03
+r04,Arctic Canada S,1960,-27.54,7.79
+r04,Arctic Canada S,1961,-10.52,4.11
+r04,Arctic Canada S,1962,-15.74,3.72
+r04,Arctic Canada S,1963,-0.73,15.16
+r04,Arctic Canada S,1964,-1.09,9.86
+r04,Arctic Canada S,1965,-1.7,20.1
+r04,Arctic Canada S,1966,-17.99,8.31
+r04,Arctic Canada S,1967,-0.12,7.06
+r04,Arctic Canada S,1968,-0.21,8.74
+r04,Arctic Canada S,1969,-25.58,9.49
+r04,Arctic Canada S,1970,-4.81,16.63
+r04,Arctic Canada S,1971,-7.23,7.24
+r04,Arctic Canada S,1972,7.21,7.92
+r04,Arctic Canada S,1973,-17.56,6.77
+r04,Arctic Canada S,1974,-8.57,3.91
+r04,Arctic Canada S,1975,-16.2,3.11
+r04,Arctic Canada S,1976,8.08,8.4
+r04,Arctic Canada S,1977,-19.51,14.33
+r04,Arctic Canada S,1978,7.27,8.06
+r04,Arctic Canada S,1979,10.92,6.49
+r04,Arctic Canada S,1980,-16.72,4.9
+r04,Arctic Canada S,1981,-6.7,5.19
+r04,Arctic Canada S,1982,-17.62,7.4
+r04,Arctic Canada S,1983,-4.6,6.25
+r04,Arctic Canada S,1984,-19.94,3.59
+r04,Arctic Canada S,1985,-23.09,5.13
+r04,Arctic Canada S,1986,6.79,7.51
+r04,Arctic Canada S,1987,-19.43,4.4
+r04,Arctic Canada S,1988,-11.71,5.9
+r04,Arctic Canada S,1989,-9.99,4.84
+r04,Arctic Canada S,1990,-18.04,4.8
+r04,Arctic Canada S,1991,-27.62,4.63
+r04,Arctic Canada S,1992,1.02,6.07
+r04,Arctic Canada S,1993,-7.4,3.65
+r04,Arctic Canada S,1994,-1.33,8.56
+r04,Arctic Canada S,1995,-6.05,3.93
+r04,Arctic Canada S,1996,-1.85,10.79
+r04,Arctic Canada S,1997,-3.08,5.56
+r04,Arctic Canada S,1998,-30.28,4.31
+r04,Arctic Canada S,1999,0.38,8.73
+r04,Arctic Canada S,2000,-20.68,3.47
+r04,Arctic Canada S,2001,-28.14,5.31
+r04,Arctic Canada S,2002,-18.67,3.75
+r04,Arctic Canada S,2003,-14.3,5.04
+r04,Arctic Canada S,2004,-2.27,5.3
+r04,Arctic Canada S,2005,-17.51,6.43
+r04,Arctic Canada S,2006,-20.49,3.52
+r04,Arctic Canada S,2007,-30.67,3.61
+r04,Arctic Canada S,2008,-24.52,5.39
+r04,Arctic Canada S,2009,-39.0,4.3
+r04,Arctic Canada S,2010,-34.04,3.53
+r04,Arctic Canada S,2011,-34.34,3.82
+r04,Arctic Canada S,2012,-27.03,5.26
+r04,Arctic Canada S,2013,-10.76,3.14
+r04,Arctic Canada S,2014,-17.03,4.13
+r04,Arctic Canada S,2015,-19.7,3.66
+r04,Arctic Canada S,2016,-34.49,5.39
+r04,Arctic Canada S,2017,-8.15,3.8
+r04,Arctic Canada S,2018,-3.94,7.08
+r04,Arctic Canada S,2019,-59.42,4.17
+r04,Arctic Canada S,2020,-44.09,7.69
+r04,Arctic Canada S,2021,-3.95,4.35
+r04,Arctic Canada S,2022,-26.12,5.14
+r04,Arctic Canada S,2023,-9.75,4.64
+r04,Arctic Canada S,2024,-24.88,8.62
+r04,Arctic Canada S,2025,-19.34,6.12
+r05,Greenland periph.,1940,1.24,36.83
+r05,Greenland periph.,1941,19.62,21.71
+r05,Greenland periph.,1942,31.07,24.01
+r05,Greenland periph.,1943,20.74,23.01
+r05,Greenland periph.,1944,19.76,17.62
+r05,Greenland periph.,1945,23.9,25.49
+r05,Greenland periph.,1946,45.95,28.69
+r05,Greenland periph.,1947,17.3,23.98
+r05,Greenland periph.,1948,20.17,21.0
+r05,Greenland periph.,1949,-16.49,17.95
+r05,Greenland periph.,1950,-12.06,11.81
+r05,Greenland periph.,1951,-5.68,9.62
+r05,Greenland periph.,1952,-20.51,14.52
+r05,Greenland periph.,1953,-8.46,15.37
+r05,Greenland periph.,1954,24.83,26.58
+r05,Greenland periph.,1955,18.63,8.96
+r05,Greenland periph.,1956,23.26,39.91
+r05,Greenland periph.,1957,-1.49,14.71
+r05,Greenland periph.,1958,-0.29,11.9
+r05,Greenland periph.,1959,25.37,37.23
+r05,Greenland periph.,1960,10.98,9.98
+r05,Greenland periph.,1961,18.54,18.47
+r05,Greenland periph.,1962,20.75,19.96
+r05,Greenland periph.,1963,27.31,22.31
+r05,Greenland periph.,1964,39.63,36.97
+r05,Greenland periph.,1965,15.57,20.73
+r05,Greenland periph.,1966,-1.85,5.0
+r05,Greenland periph.,1967,-20.54,16.1
+r05,Greenland periph.,1968,-37.2,8.36
+r05,Greenland periph.,1969,-43.04,13.84
+r05,Greenland periph.,1970,-13.42,11.56
+r05,Greenland periph.,1971,-25.62,5.2
+r05,Greenland periph.,1972,29.34,36.43
+r05,Greenland periph.,1973,2.57,11.34
+r05,Greenland periph.,1974,0.64,18.73
+r05,Greenland periph.,1975,-1.8,9.15
+r05,Greenland periph.,1976,22.13,27.62
+r05,Greenland periph.,1977,7.9,5.26
+r05,Greenland periph.,1978,-16.87,5.69
+r05,Greenland periph.,1979,3.19,21.66
+r05,Greenland periph.,1980,-10.5,6.68
+r05,Greenland periph.,1981,-5.92,5.5
+r05,Greenland periph.,1982,14.17,14.49
+r05,Greenland periph.,1983,39.34,8.48
+r05,Greenland periph.,1984,0.89,10.51
+r05,Greenland periph.,1985,-0.55,8.39
+r05,Greenland periph.,1986,26.5,16.26
+r05,Greenland periph.,1987,8.09,9.93
+r05,Greenland periph.,1988,-36.25,6.82
+r05,Greenland periph.,1989,-24.59,6.55
+r05,Greenland periph.,1990,-39.19,8.12
+r05,Greenland periph.,1991,-25.61,11.88
+r05,Greenland periph.,1992,38.46,23.57
+r05,Greenland periph.,1993,6.9,9.44
+r05,Greenland periph.,1994,3.34,6.07
+r05,Greenland periph.,1995,-38.36,7.27
+r05,Greenland periph.,1996,29.0,15.15
+r05,Greenland periph.,1997,-0.63,6.41
+r05,Greenland periph.,1998,-39.8,5.16
+r05,Greenland periph.,1999,-4.79,9.79
+r05,Greenland periph.,2000,-14.7,5.03
+r05,Greenland periph.,2001,-11.57,13.85
+r05,Greenland periph.,2002,-11.01,17.18
+r05,Greenland periph.,2003,-24.45,8.39
+r05,Greenland periph.,2004,-36.02,13.9
+r05,Greenland periph.,2005,-53.84,10.15
+r05,Greenland periph.,2006,-49.77,13.14
+r05,Greenland periph.,2007,-45.95,5.14
+r05,Greenland periph.,2008,-49.54,13.09
+r05,Greenland periph.,2009,-55.76,15.5
+r05,Greenland periph.,2010,-78.45,13.26
+r05,Greenland periph.,2011,-53.39,7.34
+r05,Greenland periph.,2012,-77.1,5.54
+r05,Greenland periph.,2013,-28.82,7.8
+r05,Greenland periph.,2014,-29.37,8.59
+r05,Greenland periph.,2015,-22.65,9.68
+r05,Greenland periph.,2016,-54.66,5.97
+r05,Greenland periph.,2017,8.07,6.54
+r05,Greenland periph.,2018,16.18,8.06
+r05,Greenland periph.,2019,-67.57,11.39
+r05,Greenland periph.,2020,-38.14,6.89
+r05,Greenland periph.,2021,-36.06,11.63
+r05,Greenland periph.,2022,-21.14,11.71
+r05,Greenland periph.,2023,-21.65,12.65
+r05,Greenland periph.,2024,-43.91,8.6
+r05,Greenland periph.,2025,-33.34,7.06
+r06,Iceland,1940,-0.02,9.54
+r06,Iceland,1941,-6.48,6.33
+r06,Iceland,1942,10.26,8.52
+r06,Iceland,1943,10.72,10.28
+r06,Iceland,1944,9.84,8.32
+r06,Iceland,1945,3.16,6.62
+r06,Iceland,1946,4.08,7.66
+r06,Iceland,1947,0.38,7.82
+r06,Iceland,1948,7.51,7.54
+r06,Iceland,1949,-4.06,4.96
+r06,Iceland,1950,-3.72,6.25
+r06,Iceland,1951,-16.31,9.33
+r06,Iceland,1952,-0.85,7.2
+r06,Iceland,1953,-7.71,6.26
+r06,Iceland,1954,3.5,5.74
+r06,Iceland,1955,0.11,5.38
+r06,Iceland,1956,-0.28,8.01
+r06,Iceland,1957,7.53,7.26
+r06,Iceland,1958,-0.26,6.84
+r06,Iceland,1959,9.34,8.27
+r06,Iceland,1960,2.73,7.06
+r06,Iceland,1961,4.33,9.73
+r06,Iceland,1962,2.59,7.02
+r06,Iceland,1963,9.88,8.31
+r06,Iceland,1964,11.2,8.83
+r06,Iceland,1965,-1.4,7.6
+r06,Iceland,1966,3.39,6.64
+r06,Iceland,1967,3.37,8.02
+r06,Iceland,1968,-0.82,6.94
+r06,Iceland,1969,4.14,6.83
+r06,Iceland,1970,-0.19,10.22
+r06,Iceland,1971,-0.81,8.85
+r06,Iceland,1972,9.82,10.86
+r06,Iceland,1973,10.07,7.97
+r06,Iceland,1974,13.06,8.64
+r06,Iceland,1975,6.31,7.33
+r06,Iceland,1976,6.45,5.72
+r06,Iceland,1977,-4.43,7.38
+r06,Iceland,1978,-0.08,6.38
+r06,Iceland,1979,9.14,6.28
+r06,Iceland,1980,-6.06,6.59
+r06,Iceland,1981,-2.54,6.81
+r06,Iceland,1982,0.67,6.91
+r06,Iceland,1983,0.63,6.74
+r06,Iceland,1984,-6.12,5.69
+r06,Iceland,1985,-4.67,7.26
+r06,Iceland,1986,-0.27,5.72
+r06,Iceland,1987,-6.42,6.41
+r06,Iceland,1988,-11.61,7.06
+r06,Iceland,1989,0.72,5.95
+r06,Iceland,1990,-10.28,6.92
+r06,Iceland,1991,-8.41,5.79
+r06,Iceland,1992,4.2,6.9
+r06,Iceland,1993,-2.48,6.43
+r06,Iceland,1994,-5.39,6.33
+r06,Iceland,1995,-9.76,6.16
+r06,Iceland,1996,-10.11,5.71
+r06,Iceland,1997,-2.59,5.72
+r06,Iceland,1998,-6.27,6.91
+r06,Iceland,1999,-12.02,6.08
+r06,Iceland,2000,-13.29,6.38
+r06,Iceland,2001,-10.87,7.54
+r06,Iceland,2002,-5.82,5.82
+r06,Iceland,2003,-7.03,4.4
+r06,Iceland,2004,-8.24,6.15
+r06,Iceland,2005,-8.15,7.71
+r06,Iceland,2006,-7.21,5.64
+r06,Iceland,2007,-5.44,5.47
+r06,Iceland,2008,-15.02,5.96
+r06,Iceland,2009,-7.64,6.71
+r06,Iceland,2010,-18.39,7.1
+r06,Iceland,2011,-3.11,6.47
+r06,Iceland,2012,-5.51,5.48
+r06,Iceland,2013,-6.57,6.28
+r06,Iceland,2014,-9.41,6.02
+r06,Iceland,2015,3.13,5.35
+r06,Iceland,2016,-12.74,5.96
+r06,Iceland,2017,-5.72,6.65
+r06,Iceland,2018,-2.31,5.94
+r06,Iceland,2019,-6.2,5.3
+r06,Iceland,2020,-2.35,6.44
+r06,Iceland,2021,-9.05,6.22
+r06,Iceland,2022,-1.62,6.48
+r06,Iceland,2023,-4.32,6.48
+r06,Iceland,2024,-5.84,8.81
+r06,Iceland,2025,-12.29,6.1
+r07,Svalbard & Jan Mayen,1940,-11.74,15.57
+r07,Svalbard & Jan Mayen,1941,3.08,9.45
+r07,Svalbard & Jan Mayen,1942,-0.03,11.08
+r07,Svalbard & Jan Mayen,1943,6.13,10.55
+r07,Svalbard & Jan Mayen,1944,9.76,7.81
+r07,Svalbard & Jan Mayen,1945,0.43,11.35
+r07,Svalbard & Jan Mayen,1946,-0.95,9.46
+r07,Svalbard & Jan Mayen,1947,-4.81,8.01
+r07,Svalbard & Jan Mayen,1948,3.17,11.52
+r07,Svalbard & Jan Mayen,1949,13.55,10.98
+r07,Svalbard & Jan Mayen,1950,0.99,8.93
+r07,Svalbard & Jan Mayen,1951,9.61,9.6
+r07,Svalbard & Jan Mayen,1952,-8.18,12.29
+r07,Svalbard & Jan Mayen,1953,-9.28,8.27
+r07,Svalbard & Jan Mayen,1954,3.19,4.13
+r07,Svalbard & Jan Mayen,1955,-11.63,6.47
+r07,Svalbard & Jan Mayen,1956,-8.59,10.26
+r07,Svalbard & Jan Mayen,1957,-5.84,6.32
+r07,Svalbard & Jan Mayen,1958,2.69,8.34
+r07,Svalbard & Jan Mayen,1959,-0.9,8.59
+r07,Svalbard & Jan Mayen,1960,-8.43,4.18
+r07,Svalbard & Jan Mayen,1961,-7.39,8.5
+r07,Svalbard & Jan Mayen,1962,10.05,13.91
+r07,Svalbard & Jan Mayen,1963,5.07,9.52
+r07,Svalbard & Jan Mayen,1964,-0.63,10.88
+r07,Svalbard & Jan Mayen,1965,7.51,10.43
+r07,Svalbard & Jan Mayen,1966,5.7,14.2
+r07,Svalbard & Jan Mayen,1967,-4.74,6.44
+r07,Svalbard & Jan Mayen,1968,-5.82,11.72
+r07,Svalbard & Jan Mayen,1969,-16.68,8.67
+r07,Svalbard & Jan Mayen,1970,-6.03,7.04
+r07,Svalbard & Jan Mayen,1971,-10.33,6.86
+r07,Svalbard & Jan Mayen,1972,-20.37,6.42
+r07,Svalbard & Jan Mayen,1973,-8.28,7.07
+r07,Svalbard & Jan Mayen,1974,-16.29,5.4
+r07,Svalbard & Jan Mayen,1975,-7.21,7.2
+r07,Svalbard & Jan Mayen,1976,-3.99,7.99
+r07,Svalbard & Jan Mayen,1977,-7.41,11.42
+r07,Svalbard & Jan Mayen,1978,-4.22,6.52
+r07,Svalbard & Jan Mayen,1979,-10.02,9.07
+r07,Svalbard & Jan Mayen,1980,-9.59,6.53
+r07,Svalbard & Jan Mayen,1981,-7.48,9.83
+r07,Svalbard & Jan Mayen,1982,1.2,10.49
+r07,Svalbard & Jan Mayen,1983,0.02,5.45
+r07,Svalbard & Jan Mayen,1984,-9.5,6.26
+r07,Svalbard & Jan Mayen,1985,-11.49,2.93
+r07,Svalbard & Jan Mayen,1986,-12.62,6.12
+r07,Svalbard & Jan Mayen,1987,-0.3,8.33
+r07,Svalbard & Jan Mayen,1988,-14.88,7.1
+r07,Svalbard & Jan Mayen,1989,-7.94,6.58
+r07,Svalbard & Jan Mayen,1990,-18.52,2.02
+r07,Svalbard & Jan Mayen,1991,-5.36,3.83
+r07,Svalbard & Jan Mayen,1992,-6.19,3.96
+r07,Svalbard & Jan Mayen,1993,-15.34,4.73
+r07,Svalbard & Jan Mayen,1994,-5.99,5.93
+r07,Svalbard & Jan Mayen,1995,-7.37,3.06
+r07,Svalbard & Jan Mayen,1996,-11.67,5.47
+r07,Svalbard & Jan Mayen,1997,-7.65,4.15
+r07,Svalbard & Jan Mayen,1998,-21.79,3.52
+r07,Svalbard & Jan Mayen,1999,-6.92,2.82
+r07,Svalbard & Jan Mayen,2000,-1.84,4.3
+r07,Svalbard & Jan Mayen,2001,-17.99,2.77
+r07,Svalbard & Jan Mayen,2002,-18.23,2.81
+r07,Svalbard & Jan Mayen,2003,-19.55,3.92
+r07,Svalbard & Jan Mayen,2004,-12.3,2.53
+r07,Svalbard & Jan Mayen,2005,-7.87,1.91
+r07,Svalbard & Jan Mayen,2006,-2.09,3.01
+r07,Svalbard & Jan Mayen,2007,-2.47,2.14
+r07,Svalbard & Jan Mayen,2008,0.53,4.56
+r07,Svalbard & Jan Mayen,2009,-6.96,2.62
+r07,Svalbard & Jan Mayen,2010,-2.22,2.7
+r07,Svalbard & Jan Mayen,2011,-15.95,2.57
+r07,Svalbard & Jan Mayen,2012,-1.58,3.22
+r07,Svalbard & Jan Mayen,2013,-24.52,3.01
+r07,Svalbard & Jan Mayen,2014,-7.38,3.63
+r07,Svalbard & Jan Mayen,2015,-10.7,2.09
+r07,Svalbard & Jan Mayen,2016,-25.72,2.98
+r07,Svalbard & Jan Mayen,2017,-21.32,1.93
+r07,Svalbard & Jan Mayen,2018,-18.15,2.39
+r07,Svalbard & Jan Mayen,2019,-12.87,4.15
+r07,Svalbard & Jan Mayen,2020,-26.18,2.9
+r07,Svalbard & Jan Mayen,2021,-10.47,3.33
+r07,Svalbard & Jan Mayen,2022,-19.9,4.73
+r07,Svalbard & Jan Mayen,2023,-23.31,3.85
+r07,Svalbard & Jan Mayen,2024,-30.9,4.73
+r07,Svalbard & Jan Mayen,2025,-12.58,8.4
+r08,Scandinavia,1940,-1.22,1.47
+r08,Scandinavia,1941,-4.24,0.45
+r08,Scandinavia,1942,-0.55,0.53
+r08,Scandinavia,1943,6.2,1.68
+r08,Scandinavia,1944,2.34,1.13
+r08,Scandinavia,1945,0.36,0.74
+r08,Scandinavia,1946,-0.51,1.11
+r08,Scandinavia,1947,-3.85,1.02
+r08,Scandinavia,1948,1.11,1.56
+r08,Scandinavia,1949,5.16,1.83
+r08,Scandinavia,1950,-0.08,0.89
+r08,Scandinavia,1951,-1.1,0.54
+r08,Scandinavia,1952,2.98,1.05
+r08,Scandinavia,1953,-1.39,0.78
+r08,Scandinavia,1954,-0.62,0.82
+r08,Scandinavia,1955,-0.78,1.0
+r08,Scandinavia,1956,-0.54,1.16
+r08,Scandinavia,1957,2.49,1.04
+r08,Scandinavia,1958,0.03,1.1
+r08,Scandinavia,1959,2.31,0.87
+r08,Scandinavia,1960,-3.7,0.48
+r08,Scandinavia,1961,2.13,1.65
+r08,Scandinavia,1962,4.41,0.86
+r08,Scandinavia,1963,-1.11,1.13
+r08,Scandinavia,1964,4.75,2.89
+r08,Scandinavia,1965,2.51,1.35
+r08,Scandinavia,1966,-0.69,1.01
+r08,Scandinavia,1967,2.33,1.48
+r08,Scandinavia,1968,2.44,0.89
+r08,Scandinavia,1969,-4.03,0.44
+r08,Scandinavia,1970,-2.93,0.39
+r08,Scandinavia,1971,2.91,1.62
+r08,Scandinavia,1972,-0.06,0.4
+r08,Scandinavia,1973,5.43,1.42
+r08,Scandinavia,1974,1.42,0.62
+r08,Scandinavia,1975,2.68,2.75
+r08,Scandinavia,1976,2.9,0.93
+r08,Scandinavia,1977,-1.64,0.86
+r08,Scandinavia,1978,-2.66,0.73
+r08,Scandinavia,1979,0.56,0.79
+r08,Scandinavia,1980,-4.68,0.34
+r08,Scandinavia,1981,-0.44,0.42
+r08,Scandinavia,1982,0.4,0.96
+r08,Scandinavia,1983,2.57,1.58
+r08,Scandinavia,1984,-0.43,0.64
+r08,Scandinavia,1985,-0.97,0.43
+r08,Scandinavia,1986,-1.45,0.57
+r08,Scandinavia,1987,0.9,0.51
+r08,Scandinavia,1988,-3.13,0.4
+r08,Scandinavia,1989,2.9,0.65
+r08,Scandinavia,1990,2.23,0.28
+r08,Scandinavia,1991,-0.91,0.63
+r08,Scandinavia,1992,1.41,0.78
+r08,Scandinavia,1993,2.18,0.58
+r08,Scandinavia,1994,-1.66,0.89
+r08,Scandinavia,1995,1.02,0.66
+r08,Scandinavia,1996,-2.35,0.31
+r08,Scandinavia,1997,-2.61,0.74
+r08,Scandinavia,1998,0.08,0.56
+r08,Scandinavia,1999,-0.88,0.35
+r08,Scandinavia,2000,1.52,0.2
+r08,Scandinavia,2001,-2.79,0.22
+r08,Scandinavia,2002,-3.8,0.16
+r08,Scandinavia,2003,-4.09,0.14
+r08,Scandinavia,2004,-1.27,0.33
+r08,Scandinavia,2005,-0.29,0.12
+r08,Scandinavia,2006,-5.38,0.33
+r08,Scandinavia,2007,0.36,0.18
+r08,Scandinavia,2008,-0.23,0.51
+r08,Scandinavia,2009,-2.04,0.22
+r08,Scandinavia,2010,-3.47,0.22
+r08,Scandinavia,2011,-3.14,0.23
+r08,Scandinavia,2012,2.0,0.15
+r08,Scandinavia,2013,-3.67,0.17
+r08,Scandinavia,2014,-3.01,0.18
+r08,Scandinavia,2015,2.1,0.25
+r08,Scandinavia,2016,-1.71,0.11
+r08,Scandinavia,2017,0.94,0.21
+r08,Scandinavia,2018,-4.63,0.25
+r08,Scandinavia,2019,-2.12,0.29
+r08,Scandinavia,2020,1.14,0.52
+r08,Scandinavia,2021,-3.05,0.25
+r08,Scandinavia,2022,0.31,0.51
+r08,Scandinavia,2023,-3.49,0.36
+r08,Scandinavia,2024,-2.98,0.81
+r08,Scandinavia,2025,0.13,0.74
+r09,Russian Arctic,1940,-44.23,15.96
+r09,Russian Arctic,1941,-14.65,5.13
+r09,Russian Arctic,1942,-21.73,5.81
+r09,Russian Arctic,1943,-18.94,3.78
+r09,Russian Arctic,1944,-12.46,5.76
+r09,Russian Arctic,1945,-6.41,6.59
+r09,Russian Arctic,1946,-17.42,3.86
+r09,Russian Arctic,1947,-16.76,4.17
+r09,Russian Arctic,1948,-7.72,3.21
+r09,Russian Arctic,1949,-6.23,5.06
+r09,Russian Arctic,1950,-23.95,4.48
+r09,Russian Arctic,1951,-14.8,4.73
+r09,Russian Arctic,1952,-22.63,5.2
+r09,Russian Arctic,1953,-24.66,4.36
+r09,Russian Arctic,1954,-20.93,4.54
+r09,Russian Arctic,1955,-25.1,6.2
+r09,Russian Arctic,1956,-18.37,6.62
+r09,Russian Arctic,1957,-27.5,6.27
+r09,Russian Arctic,1958,-17.91,6.21
+r09,Russian Arctic,1959,-33.64,5.43
+r09,Russian Arctic,1960,-18.4,3.84
+r09,Russian Arctic,1961,-38.62,5.81
+r09,Russian Arctic,1962,-15.44,4.05
+r09,Russian Arctic,1963,-5.77,7.36
+r09,Russian Arctic,1964,-10.32,9.94
+r09,Russian Arctic,1965,-33.16,8.04
+r09,Russian Arctic,1966,-16.88,8.57
+r09,Russian Arctic,1967,-7.94,4.36
+r09,Russian Arctic,1968,-1.53,6.55
+r09,Russian Arctic,1969,-19.47,8.56
+r09,Russian Arctic,1970,-19.39,5.78
+r09,Russian Arctic,1971,-18.12,6.21
+r09,Russian Arctic,1972,-30.5,9.61
+r09,Russian Arctic,1973,-19.63,4.66
+r09,Russian Arctic,1974,-24.19,5.91
+r09,Russian Arctic,1975,-29.44,4.75
+r09,Russian Arctic,1976,-10.46,8.29
+r09,Russian Arctic,1977,-5.38,5.64
+r09,Russian Arctic,1978,-10.33,5.97
+r09,Russian Arctic,1979,-29.46,8.18
+r09,Russian Arctic,1980,2.46,6.67
+r09,Russian Arctic,1981,-12.09,6.13
+r09,Russian Arctic,1982,5.19,5.75
+r09,Russian Arctic,1983,-30.54,6.61
+r09,Russian Arctic,1984,-34.89,5.42
+r09,Russian Arctic,1985,-39.58,6.92
+r09,Russian Arctic,1986,-10.25,4.96
+r09,Russian Arctic,1987,1.09,5.48
+r09,Russian Arctic,1988,-10.1,5.94
+r09,Russian Arctic,1989,-5.39,6.67
+r09,Russian Arctic,1990,-24.35,3.87
+r09,Russian Arctic,1991,-17.92,5.28
+r09,Russian Arctic,1992,0.71,9.1
+r09,Russian Arctic,1993,-20.65,9.18
+r09,Russian Arctic,1994,-7.9,11.27
+r09,Russian Arctic,1995,-15.66,4.72
+r09,Russian Arctic,1996,-9.84,14.78
+r09,Russian Arctic,1997,-5.73,5.61
+r09,Russian Arctic,1998,-20.19,3.98
+r09,Russian Arctic,1999,-13.5,8.49
+r09,Russian Arctic,2000,-13.55,4.6
+r09,Russian Arctic,2001,-18.17,3.73
+r09,Russian Arctic,2002,-10.87,3.52
+r09,Russian Arctic,2003,-4.6,2.81
+r09,Russian Arctic,2004,-24.06,2.16
+r09,Russian Arctic,2005,-16.31,4.97
+r09,Russian Arctic,2006,3.55,3.98
+r09,Russian Arctic,2007,-21.51,5.34
+r09,Russian Arctic,2008,-4.1,4.41
+r09,Russian Arctic,2009,0.13,3.73
+r09,Russian Arctic,2010,6.51,2.92
+r09,Russian Arctic,2011,-23.11,3.79
+r09,Russian Arctic,2012,-15.76,4.83
+r09,Russian Arctic,2013,-21.23,3.02
+r09,Russian Arctic,2014,6.4,6.26
+r09,Russian Arctic,2015,-22.83,3.31
+r09,Russian Arctic,2016,-41.48,4.23
+r09,Russian Arctic,2017,-6.9,4.71
+r09,Russian Arctic,2018,-21.39,3.29
+r09,Russian Arctic,2019,-24.05,4.53
+r09,Russian Arctic,2020,-57.88,5.04
+r09,Russian Arctic,2021,-11.22,5.48
+r09,Russian Arctic,2022,-30.88,4.31
+r09,Russian Arctic,2023,-17.37,4.13
+r09,Russian Arctic,2024,-48.54,7.71
+r09,Russian Arctic,2025,-32.2,5.18
+r10,North Asia,1940,1.65,0.75
+r10,North Asia,1941,-0.9,0.44
+r10,North Asia,1942,-0.58,0.41
+r10,North Asia,1943,-0.92,0.29
+r10,North Asia,1944,-1.79,0.38
+r10,North Asia,1945,-0.68,0.41
+r10,North Asia,1946,-0.45,0.39
+r10,North Asia,1947,0.79,0.41
+r10,North Asia,1948,-0.45,0.3
+r10,North Asia,1949,-0.88,0.26
+r10,North Asia,1950,-0.52,0.36
+r10,North Asia,1951,-1.17,0.34
+r10,North Asia,1952,-1.04,0.24
+r10,North Asia,1953,-1.34,0.32
+r10,North Asia,1954,-0.6,0.32
+r10,North Asia,1955,-0.94,0.27
+r10,North Asia,1956,-0.32,0.68
+r10,North Asia,1957,-0.75,0.4
+r10,North Asia,1958,0.09,0.31
+r10,North Asia,1959,-0.91,0.25
+r10,North Asia,1960,0.45,0.4
+r10,North Asia,1961,0.6,0.33
+r10,North Asia,1962,-0.77,0.19
+r10,North Asia,1963,-0.39,0.59
+r10,North Asia,1964,0.1,0.33
+r10,North Asia,1965,-0.05,0.46
+r10,North Asia,1966,-0.05,0.4
+r10,North Asia,1967,0.46,0.33
+r10,North Asia,1968,-0.16,0.5
+r10,North Asia,1969,0.78,0.43
+r10,North Asia,1970,-0.01,0.41
+r10,North Asia,1971,1.14,0.44
+r10,North Asia,1972,1.12,0.5
+r10,North Asia,1973,0.4,0.36
+r10,North Asia,1974,-0.33,0.34
+r10,North Asia,1975,-0.13,0.36
+r10,North Asia,1976,0.61,0.58
+r10,North Asia,1977,-0.03,0.37
+r10,North Asia,1978,0.26,0.23
+r10,North Asia,1979,0.07,0.41
+r10,North Asia,1980,-0.41,0.31
+r10,North Asia,1981,-0.94,0.16
+r10,North Asia,1982,0.01,0.2
+r10,North Asia,1983,-0.39,0.33
+r10,North Asia,1984,0.88,0.33
+r10,North Asia,1985,0.57,0.37
+r10,North Asia,1986,-0.63,0.23
+r10,North Asia,1987,0.18,0.35
+r10,North Asia,1988,-0.16,0.48
+r10,North Asia,1989,-0.82,0.27
+r10,North Asia,1990,-0.46,0.18
+r10,North Asia,1991,-1.17,0.13
+r10,North Asia,1992,0.24,0.38
+r10,North Asia,1993,-0.23,0.43
+r10,North Asia,1994,-0.39,0.33
+r10,North Asia,1995,-0.76,0.23
+r10,North Asia,1996,-0.33,0.36
+r10,North Asia,1997,-0.38,0.11
+r10,North Asia,1998,-1.78,0.21
+r10,North Asia,1999,-0.94,0.28
+r10,North Asia,2000,-1.08,0.28
+r10,North Asia,2001,-1.31,0.17
+r10,North Asia,2002,-1.61,0.19
+r10,North Asia,2003,-1.37,0.18
+r10,North Asia,2004,-0.81,0.22
+r10,North Asia,2005,-0.87,0.23
+r10,North Asia,2006,-1.07,0.14
+r10,North Asia,2007,-1.1,0.2
+r10,North Asia,2008,-1.85,0.11
+r10,North Asia,2009,-0.31,0.19
+r10,North Asia,2010,-1.18,0.28
+r10,North Asia,2011,-1.57,0.15
+r10,North Asia,2012,-1.74,0.15
+r10,North Asia,2013,-0.34,0.21
+r10,North Asia,2014,-1.02,0.2
+r10,North Asia,2015,-1.88,0.21
+r10,North Asia,2016,-1.55,0.31
+r10,North Asia,2017,-2.05,0.13
+r10,North Asia,2018,-1.17,0.16
+r10,North Asia,2019,-1.04,0.17
+r10,North Asia,2020,-1.22,0.22
+r10,North Asia,2021,-1.62,0.22
+r10,North Asia,2022,-1.47,0.33
+r10,North Asia,2023,-1.86,0.17
+r10,North Asia,2024,-1.68,0.23
+r10,North Asia,2025,-1.65,0.2
+r11,Central Europe,1940,1.16,0.87
+r11,Central Europe,1941,0.65,0.32
+r11,Central Europe,1942,-2.26,0.48
+r11,Central Europe,1943,-1.93,0.39
+r11,Central Europe,1944,-1.93,0.39
+r11,Central Europe,1945,-0.9,0.34
+r11,Central Europe,1946,-1.67,0.24
+r11,Central Europe,1947,-3.09,0.34
+r11,Central Europe,1948,1.0,0.25
+r11,Central Europe,1949,-2.73,0.28
+r11,Central Europe,1950,-1.76,0.25
+r11,Central Europe,1951,0.32,0.32
+r11,Central Europe,1952,-0.6,0.36
+r11,Central Europe,1953,-1.42,0.19
+r11,Central Europe,1954,0.11,0.9
+r11,Central Europe,1955,-0.51,0.55
+r11,Central Europe,1956,-0.86,0.52
+r11,Central Europe,1957,-0.89,0.58
+r11,Central Europe,1958,-0.86,0.11
+r11,Central Europe,1959,-0.81,0.2
+r11,Central Europe,1960,0.64,0.56
+r11,Central Europe,1961,-0.37,0.22
+r11,Central Europe,1962,0.32,0.45
+r11,Central Europe,1963,0.49,0.65
+r11,Central Europe,1964,-1.28,0.22
+r11,Central Europe,1965,1.28,1.14
+r11,Central Europe,1966,1.09,0.29
+r11,Central Europe,1967,1.19,0.28
+r11,Central Europe,1968,1.45,0.74
+r11,Central Europe,1969,0.7,0.49
+r11,Central Europe,1970,1.04,0.38
+r11,Central Europe,1971,-1.0,0.32
+r11,Central Europe,1972,1.11,0.99
+r11,Central Europe,1973,-0.87,0.39
+r11,Central Europe,1974,0.61,0.85
+r11,Central Europe,1975,0.43,0.59
+r11,Central Europe,1976,-0.66,1.02
+r11,Central Europe,1977,3.43,0.31
+r11,Central Europe,1978,2.3,0.34
+r11,Central Europe,1979,0.43,0.67
+r11,Central Europe,1980,0.75,0.38
+r11,Central Europe,1981,0.48,0.66
+r11,Central Europe,1982,-1.1,0.44
+r11,Central Europe,1983,-0.4,0.34
+r11,Central Europe,1984,0.75,0.54
+r11,Central Europe,1985,-1.09,0.14
+r11,Central Europe,1986,0.28,0.52
+r11,Central Europe,1987,-0.7,0.23
+r11,Central Europe,1988,0.73,0.25
+r11,Central Europe,1989,-0.2,0.21
+r11,Central Europe,1990,-1.67,0.29
+r11,Central Europe,1991,-0.94,0.36
+r11,Central Europe,1992,-1.17,0.21
+r11,Central Europe,1993,-0.13,0.36
+r11,Central Europe,1994,-1.05,0.13
+r11,Central Europe,1995,0.77,0.3
+r11,Central Europe,1996,-0.61,0.47
+r11,Central Europe,1997,-1.9,0.16
+r11,Central Europe,1998,-1.83,0.16
+r11,Central Europe,1999,-0.25,0.36
+r11,Central Europe,2000,-0.96,0.19
+r11,Central Europe,2001,0.41,0.12
+r11,Central Europe,2002,-0.73,0.12
+r11,Central Europe,2003,-4.2,0.08
+r11,Central Europe,2004,-1.24,0.12
+r11,Central Europe,2005,-2.02,0.09
+r11,Central Europe,2006,-2.28,0.13
+r11,Central Europe,2007,-1.89,0.18
+r11,Central Europe,2008,-1.43,0.1
+r11,Central Europe,2009,-1.88,0.13
+r11,Central Europe,2010,-1.15,0.1
+r11,Central Europe,2011,-2.87,0.13
+r11,Central Europe,2012,-2.7,0.12
+r11,Central Europe,2013,-0.67,0.15
+r11,Central Europe,2014,0.1,0.12
+r11,Central Europe,2015,-2.75,0.13
+r11,Central Europe,2016,-1.65,0.22
+r11,Central Europe,2017,-3.05,0.13
+r11,Central Europe,2018,-2.89,0.16
+r11,Central Europe,2019,-2.48,0.12
+r11,Central Europe,2020,-2.43,0.26
+r11,Central Europe,2021,-2.54,0.23
+r11,Central Europe,2022,-4.32,0.43
+r11,Central Europe,2023,-2.91,0.22
+r11,Central Europe,2024,-1.4,0.56
+r11,Central Europe,2025,-2.91,0.16
+r12,Caucasus & Middle East,1940,-0.57,1.59
+r12,Caucasus & Middle East,1941,0.57,0.47
+r12,Caucasus & Middle East,1942,-0.63,0.43
+r12,Caucasus & Middle East,1943,-0.8,0.38
+r12,Caucasus & Middle East,1944,0.32,0.23
+r12,Caucasus & Middle East,1945,-0.21,0.31
+r12,Caucasus & Middle East,1946,0.36,0.34
+r12,Caucasus & Middle East,1947,-0.13,0.21
+r12,Caucasus & Middle East,1948,-0.43,0.19
+r12,Caucasus & Middle East,1949,-0.88,0.21
+r12,Caucasus & Middle East,1950,-0.32,0.48
+r12,Caucasus & Middle East,1951,-0.5,0.3
+r12,Caucasus & Middle East,1952,-0.58,0.27
+r12,Caucasus & Middle East,1953,-0.12,0.15
+r12,Caucasus & Middle East,1954,-1.14,0.32
+r12,Caucasus & Middle East,1955,-0.19,0.42
+r12,Caucasus & Middle East,1956,-0.29,1.02
+r12,Caucasus & Middle East,1957,-1.13,0.3
+r12,Caucasus & Middle East,1958,1.04,0.56
+r12,Caucasus & Middle East,1959,-0.4,0.41
+r12,Caucasus & Middle East,1960,0.86,0.67
+r12,Caucasus & Middle East,1961,-0.22,0.14
+r12,Caucasus & Middle East,1962,-0.42,0.43
+r12,Caucasus & Middle East,1963,1.01,0.35
+r12,Caucasus & Middle East,1964,0.17,0.17
+r12,Caucasus & Middle East,1965,-0.01,0.19
+r12,Caucasus & Middle East,1966,-0.13,0.56
+r12,Caucasus & Middle East,1967,0.69,0.37
+r12,Caucasus & Middle East,1968,0.35,0.22
+r12,Caucasus & Middle East,1969,-0.14,0.16
+r12,Caucasus & Middle East,1970,0.85,0.59
+r12,Caucasus & Middle East,1971,0.06,0.2
+r12,Caucasus & Middle East,1972,-0.46,0.35
+r12,Caucasus & Middle East,1973,0.58,0.24
+r12,Caucasus & Middle East,1974,0.22,0.11
+r12,Caucasus & Middle East,1975,0.03,0.28
+r12,Caucasus & Middle East,1976,0.38,0.41
+r12,Caucasus & Middle East,1977,-0.09,0.18
+r12,Caucasus & Middle East,1978,0.81,0.54
+r12,Caucasus & Middle East,1979,0.21,0.13
+r12,Caucasus & Middle East,1980,-0.03,0.35
+r12,Caucasus & Middle East,1981,0.06,0.25
+r12,Caucasus & Middle East,1982,0.05,0.21
+r12,Caucasus & Middle East,1983,0.13,0.28
+r12,Caucasus & Middle East,1984,-0.08,0.12
+r12,Caucasus & Middle East,1985,-0.17,0.19
+r12,Caucasus & Middle East,1986,-0.99,0.27
+r12,Caucasus & Middle East,1987,1.09,0.48
+r12,Caucasus & Middle East,1988,0.13,0.38
+r12,Caucasus & Middle East,1989,-0.09,0.15
+r12,Caucasus & Middle East,1990,0.22,0.13
+r12,Caucasus & Middle East,1991,-0.95,0.18
+r12,Caucasus & Middle East,1992,0.46,0.39
+r12,Caucasus & Middle East,1993,0.42,0.21
+r12,Caucasus & Middle East,1994,-0.68,0.19
+r12,Caucasus & Middle East,1995,-0.2,0.14
+r12,Caucasus & Middle East,1996,-0.05,0.25
+r12,Caucasus & Middle East,1997,0.22,0.11
+r12,Caucasus & Middle East,1998,-1.23,0.26
+r12,Caucasus & Middle East,1999,-1.1,0.46
+r12,Caucasus & Middle East,2000,-1.26,0.26
+r12,Caucasus & Middle East,2001,-0.72,0.09
+r12,Caucasus & Middle East,2002,0.23,0.13
+r12,Caucasus & Middle East,2003,0.22,0.09
+r12,Caucasus & Middle East,2004,0.31,0.16
+r12,Caucasus & Middle East,2005,0.34,0.13
+r12,Caucasus & Middle East,2006,-0.89,0.09
+r12,Caucasus & Middle East,2007,-1.5,0.25
+r12,Caucasus & Middle East,2008,-0.55,0.07
+r12,Caucasus & Middle East,2009,-0.1,0.19
+r12,Caucasus & Middle East,2010,-1.2,0.12
+r12,Caucasus & Middle East,2011,-0.79,0.17
+r12,Caucasus & Middle East,2012,-1.69,0.09
+r12,Caucasus & Middle East,2013,-0.18,0.14
+r12,Caucasus & Middle East,2014,-1.29,0.12
+r12,Caucasus & Middle East,2015,-1.41,0.12
+r12,Caucasus & Middle East,2016,-0.73,0.24
+r12,Caucasus & Middle East,2017,-1.29,0.1
+r12,Caucasus & Middle East,2018,-0.68,0.2
+r12,Caucasus & Middle East,2019,-1.11,0.11
+r12,Caucasus & Middle East,2020,-1.39,0.14
+r12,Caucasus & Middle East,2021,-0.27,0.16
+r12,Caucasus & Middle East,2022,-1.02,0.13
+r12,Caucasus & Middle East,2023,-0.83,0.22
+r12,Caucasus & Middle East,2024,-0.54,0.37
+r12,Caucasus & Middle East,2025,-0.78,0.27
+r13,Central Asia,1940,28.98,26.1
+r13,Central Asia,1941,-13.83,6.67
+r13,Central Asia,1942,-5.93,6.71
+r13,Central Asia,1943,-9.86,6.93
+r13,Central Asia,1944,-27.91,11.65
+r13,Central Asia,1945,-12.18,6.04
+r13,Central Asia,1946,-21.25,9.35
+r13,Central Asia,1947,-21.48,12.02
+r13,Central Asia,1948,-20.47,10.88
+r13,Central Asia,1949,-10.45,8.47
+r13,Central Asia,1950,-12.55,8.05
+r13,Central Asia,1951,-6.96,6.52
+r13,Central Asia,1952,-5.11,7.06
+r13,Central Asia,1953,-14.57,8.85
+r13,Central Asia,1954,3.17,7.3
+r13,Central Asia,1955,-9.35,5.92
+r13,Central Asia,1956,-8.28,7.17
+r13,Central Asia,1957,3.55,8.46
+r13,Central Asia,1958,10.49,9.69
+r13,Central Asia,1959,-1.55,5.98
+r13,Central Asia,1960,4.7,6.53
+r13,Central Asia,1961,-7.57,8.25
+r13,Central Asia,1962,1.22,6.72
+r13,Central Asia,1963,5.07,9.7
+r13,Central Asia,1964,11.5,10.51
+r13,Central Asia,1965,13.32,9.15
+r13,Central Asia,1966,1.25,6.31
+r13,Central Asia,1967,3.07,12.07
+r13,Central Asia,1968,2.98,8.05
+r13,Central Asia,1969,16.23,11.06
+r13,Central Asia,1970,7.92,8.44
+r13,Central Asia,1971,0.13,7.88
+r13,Central Asia,1972,12.61,12.97
+r13,Central Asia,1973,-5.58,6.18
+r13,Central Asia,1974,6.22,9.45
+r13,Central Asia,1975,-1.08,5.76
+r13,Central Asia,1976,11.04,8.47
+r13,Central Asia,1977,-4.89,6.89
+r13,Central Asia,1978,-9.05,5.56
+r13,Central Asia,1979,9.46,6.22
+r13,Central Asia,1980,6.35,7.21
+r13,Central Asia,1981,5.2,7.84
+r13,Central Asia,1982,2.13,8.94
+r13,Central Asia,1983,-0.2,5.91
+r13,Central Asia,1984,-10.13,8.91
+r13,Central Asia,1985,-3.07,5.79
+r13,Central Asia,1986,0.45,8.04
+r13,Central Asia,1987,10.3,10.45
+r13,Central Asia,1988,-3.02,5.96
+r13,Central Asia,1989,6.42,10.44
+r13,Central Asia,1990,-1.91,7.25
+r13,Central Asia,1991,3.03,7.82
+r13,Central Asia,1992,8.95,8.48
+r13,Central Asia,1993,10.15,9.5
+r13,Central Asia,1994,-19.21,10.94
+r13,Central Asia,1995,-8.12,6.76
+r13,Central Asia,1996,-3.75,7.05
+r13,Central Asia,1997,-14.04,5.92
+r13,Central Asia,1998,-12.8,6.33
+r13,Central Asia,1999,-0.97,5.36
+r13,Central Asia,2000,-6.49,6.54
+r13,Central Asia,2001,-8.67,5.48
+r13,Central Asia,2002,-4.75,5.47
+r13,Central Asia,2003,1.3,7.49
+r13,Central Asia,2004,5.5,5.41
+r13,Central Asia,2005,-4.66,6.48
+r13,Central Asia,2006,-15.03,6.3
+r13,Central Asia,2007,-4.65,6.51
+r13,Central Asia,2008,-14.94,8.33
+r13,Central Asia,2009,9.76,7.14
+r13,Central Asia,2010,-8.05,5.81
+r13,Central Asia,2011,-6.95,5.89
+r13,Central Asia,2012,-6.96,6.41
+r13,Central Asia,2013,-16.56,6.03
+r13,Central Asia,2014,-3.28,7.2
+r13,Central Asia,2015,-10.14,7.39
+r13,Central Asia,2016,-13.29,7.12
+r13,Central Asia,2017,-0.09,9.81
+r13,Central Asia,2018,-18.09,10.05
+r13,Central Asia,2019,-13.15,6.09
+r13,Central Asia,2020,-8.67,5.19
+r13,Central Asia,2021,-8.47,7.25
+r13,Central Asia,2022,-15.5,6.37
+r13,Central Asia,2023,-22.51,8.96
+r13,Central Asia,2024,-17.52,6.03
+r13,Central Asia,2025,-18.96,7.25
+r14,S. Asia West,1940,39.59,59.92
+r14,S. Asia West,1941,-9.41,4.83
+r14,S. Asia West,1942,-3.45,4.39
+r14,S. Asia West,1943,8.51,4.91
+r14,S. Asia West,1944,-15.38,3.84
+r14,S. Asia West,1945,-6.16,4.95
+r14,S. Asia West,1946,-17.63,3.81
+r14,S. Asia West,1947,-11.8,7.49
+r14,S. Asia West,1948,-3.62,5.88
+r14,S. Asia West,1949,-1.34,3.31
+r14,S. Asia West,1950,-3.41,6.29
+r14,S. Asia West,1951,7.98,2.91
+r14,S. Asia West,1952,-1.19,3.53
+r14,S. Asia West,1953,-5.53,5.79
+r14,S. Asia West,1954,8.53,4.7
+r14,S. Asia West,1955,-0.48,9.68
+r14,S. Asia West,1956,-5.54,4.59
+r14,S. Asia West,1957,17.64,13.87
+r14,S. Asia West,1958,12.81,7.61
+r14,S. Asia West,1959,-1.93,12.09
+r14,S. Asia West,1960,8.3,4.09
+r14,S. Asia West,1961,-15.56,2.79
+r14,S. Asia West,1962,3.98,6.93
+r14,S. Asia West,1963,-6.69,3.83
+r14,S. Asia West,1964,19.93,7.83
+r14,S. Asia West,1965,16.85,7.44
+r14,S. Asia West,1966,12.84,5.72
+r14,S. Asia West,1967,-2.6,5.69
+r14,S. Asia West,1968,-4.68,5.37
+r14,S. Asia West,1969,14.18,5.97
+r14,S. Asia West,1970,-8.37,4.3
+r14,S. Asia West,1971,-13.72,4.66
+r14,S. Asia West,1972,13.1,8.62
+r14,S. Asia West,1973,4.08,5.71
+r14,S. Asia West,1974,4.31,8.02
+r14,S. Asia West,1975,9.28,7.03
+r14,S. Asia West,1976,-1.34,3.95
+r14,S. Asia West,1977,-14.0,3.22
+r14,S. Asia West,1978,-13.84,3.26
+r14,S. Asia West,1979,3.47,7.79
+r14,S. Asia West,1980,-3.98,2.85
+r14,S. Asia West,1981,-0.98,3.37
+r14,S. Asia West,1982,2.98,5.99
+r14,S. Asia West,1983,-1.72,3.39
+r14,S. Asia West,1984,-8.47,2.34
+r14,S. Asia West,1985,-10.34,2.44
+r14,S. Asia West,1986,2.17,3.69
+r14,S. Asia West,1987,12.9,5.35
+r14,S. Asia West,1988,1.01,2.06
+r14,S. Asia West,1989,15.64,10.52
+r14,S. Asia West,1990,-8.33,5.31
+r14,S. Asia West,1991,3.69,4.16
+r14,S. Asia West,1992,8.4,3.64
+r14,S. Asia West,1993,2.52,8.25
+r14,S. Asia West,1994,-3.95,4.95
+r14,S. Asia West,1995,-1.95,3.06
+r14,S. Asia West,1996,2.34,4.64
+r14,S. Asia West,1997,-9.42,6.01
+r14,S. Asia West,1998,-8.99,7.63
+r14,S. Asia West,1999,-4.12,3.01
+r14,S. Asia West,2000,-3.87,9.29
+r14,S. Asia West,2001,-14.06,3.99
+r14,S. Asia West,2002,-4.05,2.53
+r14,S. Asia West,2003,-5.86,6.53
+r14,S. Asia West,2004,-7.23,3.71
+r14,S. Asia West,2005,5.8,3.91
+r14,S. Asia West,2006,-16.52,6.03
+r14,S. Asia West,2007,-14.71,3.55
+r14,S. Asia West,2008,-17.82,2.1
+r14,S. Asia West,2009,13.29,2.51
+r14,S. Asia West,2010,9.44,1.59
+r14,S. Asia West,2011,-5.77,5.28
+r14,S. Asia West,2012,0.03,1.59
+r14,S. Asia West,2013,-13.74,3.67
+r14,S. Asia West,2014,2.63,1.71
+r14,S. Asia West,2015,1.95,1.44
+r14,S. Asia West,2016,-17.92,4.87
+r14,S. Asia West,2017,-1.48,3.19
+r14,S. Asia West,2018,-10.15,1.8
+r14,S. Asia West,2019,-1.36,3.04
+r14,S. Asia West,2020,-14.93,4.19
+r14,S. Asia West,2021,-12.45,3.05
+r14,S. Asia West,2022,-11.48,6.35
+r14,S. Asia West,2023,-7.91,2.56
+r14,S. Asia West,2024,-13.26,4.59
+r14,S. Asia West,2025,-19.49,4.44
+r15,S. Asia East,1940,13.77,40.71
+r15,S. Asia East,1941,2.57,4.57
+r15,S. Asia East,1942,1.09,5.69
+r15,S. Asia East,1943,7.36,7.13
+r15,S. Asia East,1944,-1.91,3.73
+r15,S. Asia East,1945,0.29,3.13
+r15,S. Asia East,1946,-3.85,3.69
+r15,S. Asia East,1947,-4.07,2.82
+r15,S. Asia East,1948,-2.28,3.11
+r15,S. Asia East,1949,1.66,3.58
+r15,S. Asia East,1950,8.1,7.75
+r15,S. Asia East,1951,13.85,6.23
+r15,S. Asia East,1952,2.1,6.13
+r15,S. Asia East,1953,4.47,3.98
+r15,S. Asia East,1954,5.24,5.81
+r15,S. Asia East,1955,8.42,6.0
+r15,S. Asia East,1956,1.53,3.7
+r15,S. Asia East,1957,6.78,4.61
+r15,S. Asia East,1958,2.52,5.13
+r15,S. Asia East,1959,-1.03,5.52
+r15,S. Asia East,1960,-1.73,2.75
+r15,S. Asia East,1961,-0.69,2.55
+r15,S. Asia East,1962,1.95,4.62
+r15,S. Asia East,1963,0.92,3.33
+r15,S. Asia East,1964,0.1,5.4
+r15,S. Asia East,1965,3.13,6.95
+r15,S. Asia East,1966,5.26,6.5
+r15,S. Asia East,1967,1.66,5.19
+r15,S. Asia East,1968,1.6,4.92
+r15,S. Asia East,1969,-1.75,3.44
+r15,S. Asia East,1970,3.81,4.55
+r15,S. Asia East,1971,-2.89,4.42
+r15,S. Asia East,1972,0.2,4.4
+r15,S. Asia East,1973,3.14,4.09
+r15,S. Asia East,1974,-0.86,3.27
+r15,S. Asia East,1975,2.62,2.33
+r15,S. Asia East,1976,-0.3,4.68
+r15,S. Asia East,1977,0.1,4.63
+r15,S. Asia East,1978,-6.3,1.04
+r15,S. Asia East,1979,-2.65,3.29
+r15,S. Asia East,1980,-4.0,1.99
+r15,S. Asia East,1981,-7.01,1.38
+r15,S. Asia East,1982,-4.5,2.85
+r15,S. Asia East,1983,-2.82,2.89
+r15,S. Asia East,1984,-1.33,2.34
+r15,S. Asia East,1985,-3.91,2.71
+r15,S. Asia East,1986,-3.46,2.65
+r15,S. Asia East,1987,-4.25,1.17
+r15,S. Asia East,1988,-4.32,1.98
+r15,S. Asia East,1989,0.65,2.63
+r15,S. Asia East,1990,-3.96,1.8
+r15,S. Asia East,1991,-2.86,2.03
+r15,S. Asia East,1992,-3.41,2.22
+r15,S. Asia East,1993,-7.45,1.01
+r15,S. Asia East,1994,-12.78,2.68
+r15,S. Asia East,1995,-5.85,1.62
+r15,S. Asia East,1996,-3.22,1.82
+r15,S. Asia East,1997,-2.82,2.17
+r15,S. Asia East,1998,-11.72,2.18
+r15,S. Asia East,1999,-8.71,2.5
+r15,S. Asia East,2000,-2.71,1.12
+r15,S. Asia East,2001,-8.58,0.77
+r15,S. Asia East,2002,-6.16,0.94
+r15,S. Asia East,2003,-6.67,1.09
+r15,S. Asia East,2004,-9.22,1.36
+r15,S. Asia East,2005,-5.28,0.87
+r15,S. Asia East,2006,-10.34,1.46
+r15,S. Asia East,2007,-6.43,0.88
+r15,S. Asia East,2008,-5.96,0.91
+r15,S. Asia East,2009,-5.85,0.94
+r15,S. Asia East,2010,-5.08,1.16
+r15,S. Asia East,2011,1.29,1.58
+r15,S. Asia East,2012,-3.35,1.32
+r15,S. Asia East,2013,-8.77,2.15
+r15,S. Asia East,2014,-7.29,0.81
+r15,S. Asia East,2015,-8.01,0.82
+r15,S. Asia East,2016,-3.82,1.64
+r15,S. Asia East,2017,-17.64,7.02
+r15,S. Asia East,2018,2.08,4.6
+r15,S. Asia East,2019,-9.34,0.87
+r15,S. Asia East,2020,-9.95,5.39
+r15,S. Asia East,2021,2.15,4.39
+r15,S. Asia East,2022,-7.31,2.21
+r15,S. Asia East,2023,-4.95,4.23
+r15,S. Asia East,2024,-5.28,3.98
+r15,S. Asia East,2025,-5.34,2.53
+r16,Low Latitudes,1940,3.78,2.22
+r16,Low Latitudes,1941,0.73,1.1
+r16,Low Latitudes,1942,3.09,0.5
+r16,Low Latitudes,1943,1.79,0.54
+r16,Low Latitudes,1944,1.89,0.64
+r16,Low Latitudes,1945,1.5,0.47
+r16,Low Latitudes,1946,2.23,0.56
+r16,Low Latitudes,1947,1.19,0.21
+r16,Low Latitudes,1948,-0.13,0.35
+r16,Low Latitudes,1949,2.04,0.47
+r16,Low Latitudes,1950,2.95,0.68
+r16,Low Latitudes,1951,2.28,0.51
+r16,Low Latitudes,1952,1.92,0.67
+r16,Low Latitudes,1953,1.3,0.39
+r16,Low Latitudes,1954,2.44,0.72
+r16,Low Latitudes,1955,2.69,0.75
+r16,Low Latitudes,1956,3.11,0.43
+r16,Low Latitudes,1957,1.88,0.56
+r16,Low Latitudes,1958,0.96,0.52
+r16,Low Latitudes,1959,1.32,0.58
+r16,Low Latitudes,1960,1.16,0.64
+r16,Low Latitudes,1961,0.43,0.67
+r16,Low Latitudes,1962,1.73,1.0
+r16,Low Latitudes,1963,2.04,0.77
+r16,Low Latitudes,1964,0.63,0.8
+r16,Low Latitudes,1965,2.09,0.51
+r16,Low Latitudes,1966,0.67,0.71
+r16,Low Latitudes,1967,2.2,0.65
+r16,Low Latitudes,1968,2.03,0.81
+r16,Low Latitudes,1969,-0.09,0.36
+r16,Low Latitudes,1970,0.92,0.5
+r16,Low Latitudes,1971,2.48,0.67
+r16,Low Latitudes,1972,1.01,0.37
+r16,Low Latitudes,1973,0.97,0.54
+r16,Low Latitudes,1974,3.06,0.67
+r16,Low Latitudes,1975,2.18,0.79
+r16,Low Latitudes,1976,1.72,0.77
+r16,Low Latitudes,1977,1.14,0.61
+r16,Low Latitudes,1978,1.4,0.71
+r16,Low Latitudes,1979,0.11,0.37
+r16,Low Latitudes,1980,0.52,0.4
+r16,Low Latitudes,1981,0.9,0.6
+r16,Low Latitudes,1982,0.89,0.54
+r16,Low Latitudes,1983,-1.75,0.53
+r16,Low Latitudes,1984,2.66,0.44
+r16,Low Latitudes,1985,1.99,0.61
+r16,Low Latitudes,1986,2.12,0.59
+r16,Low Latitudes,1987,-0.29,0.28
+r16,Low Latitudes,1988,0.02,0.32
+r16,Low Latitudes,1989,2.63,0.4
+r16,Low Latitudes,1990,0.14,0.23
+r16,Low Latitudes,1991,-0.69,0.17
+r16,Low Latitudes,1992,-1.3,0.43
+r16,Low Latitudes,1993,0.87,0.13
+r16,Low Latitudes,1994,0.93,0.35
+r16,Low Latitudes,1995,-1.03,0.25
+r16,Low Latitudes,1996,0.41,0.28
+r16,Low Latitudes,1997,-0.67,0.36
+r16,Low Latitudes,1998,-3.47,0.59
+r16,Low Latitudes,1999,0.84,0.58
+r16,Low Latitudes,2000,0.42,0.17
+r16,Low Latitudes,2001,0.26,0.34
+r16,Low Latitudes,2002,-1.01,0.19
+r16,Low Latitudes,2003,-1.32,0.25
+r16,Low Latitudes,2004,-1.4,0.21
+r16,Low Latitudes,2005,-1.94,0.23
+r16,Low Latitudes,2006,-0.7,0.17
+r16,Low Latitudes,2007,-0.78,0.15
+r16,Low Latitudes,2008,-0.26,0.17
+r16,Low Latitudes,2009,-0.73,0.26
+r16,Low Latitudes,2010,-2.52,0.28
+r16,Low Latitudes,2011,0.62,0.18
+r16,Low Latitudes,2012,-0.27,0.13
+r16,Low Latitudes,2013,-1.06,0.15
+r16,Low Latitudes,2014,-0.91,0.15
+r16,Low Latitudes,2015,-1.23,0.26
+r16,Low Latitudes,2016,-2.76,0.33
+r16,Low Latitudes,2017,-1.0,0.19
+r16,Low Latitudes,2018,-0.49,0.21
+r16,Low Latitudes,2019,-1.76,0.24
+r16,Low Latitudes,2020,-2.48,0.36
+r16,Low Latitudes,2021,-0.65,0.21
+r16,Low Latitudes,2022,-1.34,0.22
+r16,Low Latitudes,2023,-1.52,0.25
+r16,Low Latitudes,2024,-3.52,0.4
+r16,Low Latitudes,2025,-0.72,0.32
+r17,Southern Andes,1940,20.36,29.78
+r17,Southern Andes,1941,-3.37,17.99
+r17,Southern Andes,1942,6.9,12.92
+r17,Southern Andes,1943,-15.65,7.85
+r17,Southern Andes,1944,0.63,15.98
+r17,Southern Andes,1945,-15.51,12.67
+r17,Southern Andes,1946,-7.45,15.56
+r17,Southern Andes,1947,21.71,18.53
+r17,Southern Andes,1948,1.39,20.28
+r17,Southern Andes,1949,1.78,14.55
+r17,Southern Andes,1950,11.25,21.09
+r17,Southern Andes,1951,9.54,14.22
+r17,Southern Andes,1952,1.67,10.73
+r17,Southern Andes,1953,-14.11,14.35
+r17,Southern Andes,1954,-8.62,18.99
+r17,Southern Andes,1955,7.49,16.5
+r17,Southern Andes,1956,32.18,21.05
+r17,Southern Andes,1957,-8.29,9.54
+r17,Southern Andes,1958,-19.9,16.74
+r17,Southern Andes,1959,-0.22,19.04
+r17,Southern Andes,1960,-27.78,9.82
+r17,Southern Andes,1961,8.6,14.35
+r17,Southern Andes,1962,-12.06,6.74
+r17,Southern Andes,1963,-12.22,11.2
+r17,Southern Andes,1964,-11.34,8.82
+r17,Southern Andes,1965,-24.4,19.23
+r17,Southern Andes,1966,-1.59,9.61
+r17,Southern Andes,1967,-14.59,11.55
+r17,Southern Andes,1968,-15.06,7.9
+r17,Southern Andes,1969,-12.04,15.84
+r17,Southern Andes,1970,-31.98,13.69
+r17,Southern Andes,1971,6.12,15.59
+r17,Southern Andes,1972,4.41,10.04
+r17,Southern Andes,1973,-14.03,13.82
+r17,Southern Andes,1974,-22.69,16.92
+r17,Southern Andes,1975,-33.99,21.34
+r17,Southern Andes,1976,-4.98,16.48
+r17,Southern Andes,1977,-16.9,13.96
+r17,Southern Andes,1978,-26.74,9.9
+r17,Southern Andes,1979,-32.62,8.58
+r17,Southern Andes,1980,-22.55,7.13
+r17,Southern Andes,1981,-7.86,7.38
+r17,Southern Andes,1982,-6.21,23.58
+r17,Southern Andes,1983,-26.85,9.7
+r17,Southern Andes,1984,-16.13,8.73
+r17,Southern Andes,1985,-28.46,9.33
+r17,Southern Andes,1986,6.77,13.42
+r17,Southern Andes,1987,-21.57,16.39
+r17,Southern Andes,1988,-31.12,6.25
+r17,Southern Andes,1989,-22.62,7.13
+r17,Southern Andes,1990,-25.84,12.43
+r17,Southern Andes,1991,-5.97,10.61
+r17,Southern Andes,1992,-6.69,12.97
+r17,Southern Andes,1993,-28.58,8.16
+r17,Southern Andes,1994,-31.47,7.22
+r17,Southern Andes,1995,-5.08,16.79
+r17,Southern Andes,1996,-23.6,7.29
+r17,Southern Andes,1997,-4.27,10.27
+r17,Southern Andes,1998,-38.26,11.94
+r17,Southern Andes,1999,-27.39,7.92
+r17,Southern Andes,2000,-9.77,11.26
+r17,Southern Andes,2001,16.67,16.44
+r17,Southern Andes,2002,4.79,15.43
+r17,Southern Andes,2003,-10.1,6.67
+r17,Southern Andes,2004,-38.6,6.78
+r17,Southern Andes,2005,-42.48,9.24
+r17,Southern Andes,2006,-25.69,7.41
+r17,Southern Andes,2007,-24.52,6.73
+r17,Southern Andes,2008,-49.72,11.14
+r17,Southern Andes,2009,-23.25,7.99
+r17,Southern Andes,2010,5.97,20.82
+r17,Southern Andes,2011,-26.95,11.45
+r17,Southern Andes,2012,-57.12,18.21
+r17,Southern Andes,2013,-18.55,11.14
+r17,Southern Andes,2014,-10.14,6.22
+r17,Southern Andes,2015,-23.2,7.06
+r17,Southern Andes,2016,-47.73,5.47
+r17,Southern Andes,2017,-51.06,15.54
+r17,Southern Andes,2018,-30.85,5.5
+r17,Southern Andes,2019,-37.44,6.58
+r17,Southern Andes,2020,-39.63,16.04
+r17,Southern Andes,2021,-46.02,12.19
+r17,Southern Andes,2022,-31.56,10.05
+r17,Southern Andes,2023,-38.34,8.66
+r17,Southern Andes,2024,-17.37,11.37
+r17,Southern Andes,2025,-33.58,5.86
+r18,New Zealand,1940,-1.23,1.41
+r18,New Zealand,1941,-0.97,1.55
+r18,New Zealand,1942,0.25,0.7
+r18,New Zealand,1943,-0.88,0.87
+r18,New Zealand,1944,-1.11,0.78
+r18,New Zealand,1945,-0.39,1.2
+r18,New Zealand,1946,-1.46,1.04
+r18,New Zealand,1947,-0.88,0.46
+r18,New Zealand,1948,-1.26,0.81
+r18,New Zealand,1949,-0.79,0.99
+r18,New Zealand,1950,0.05,0.53
+r18,New Zealand,1951,-0.98,0.72
+r18,New Zealand,1952,0.65,1.14
+r18,New Zealand,1953,-0.12,0.52
+r18,New Zealand,1954,-1.46,0.93
+r18,New Zealand,1955,-0.59,0.88
+r18,New Zealand,1956,0.21,0.79
+r18,New Zealand,1957,-0.69,1.23
+r18,New Zealand,1958,-0.74,2.32
+r18,New Zealand,1959,-0.94,0.53
+r18,New Zealand,1960,-1.22,0.71
+r18,New Zealand,1961,-0.33,0.44
+r18,New Zealand,1962,-0.85,0.34
+r18,New Zealand,1963,-1.52,0.94
+r18,New Zealand,1964,-0.17,0.9
+r18,New Zealand,1965,-1.12,1.04
+r18,New Zealand,1966,-0.95,2.24
+r18,New Zealand,1967,-0.97,1.02
+r18,New Zealand,1968,-0.29,1.2
+r18,New Zealand,1969,-0.3,0.39
+r18,New Zealand,1970,-0.71,0.74
+r18,New Zealand,1971,-1.58,0.66
+r18,New Zealand,1972,-0.7,0.26
+r18,New Zealand,1973,-0.59,0.41
+r18,New Zealand,1974,-0.94,1.15
+r18,New Zealand,1975,-0.88,0.39
+r18,New Zealand,1976,-0.18,0.53
+r18,New Zealand,1977,-1.69,0.77
+r18,New Zealand,1978,0.64,1.07
+r18,New Zealand,1979,-1.01,0.65
+r18,New Zealand,1980,-0.24,0.74
+r18,New Zealand,1981,-0.8,0.44
+r18,New Zealand,1982,-1.2,0.83
+r18,New Zealand,1983,0.78,1.35
+r18,New Zealand,1984,-1.41,0.72
+r18,New Zealand,1985,-2.48,0.58
+r18,New Zealand,1986,-1.43,0.4
+r18,New Zealand,1987,-0.9,0.55
+r18,New Zealand,1988,0.46,0.45
+r18,New Zealand,1989,-2.16,0.85
+r18,New Zealand,1990,-1.21,0.53
+r18,New Zealand,1991,-0.86,0.92
+r18,New Zealand,1992,-0.46,0.81
+r18,New Zealand,1993,0.04,0.56
+r18,New Zealand,1994,-1.1,0.81
+r18,New Zealand,1995,0.87,0.91
+r18,New Zealand,1996,-0.65,0.57
+r18,New Zealand,1997,0.41,0.68
+r18,New Zealand,1998,-0.43,0.83
+r18,New Zealand,1999,-1.61,0.49
+r18,New Zealand,2000,0.16,0.32
+r18,New Zealand,2001,-0.07,0.47
+r18,New Zealand,2002,-1.06,0.37
+r18,New Zealand,2003,-0.38,0.46
+r18,New Zealand,2004,-0.82,0.74
+r18,New Zealand,2005,-0.12,0.69
+r18,New Zealand,2006,-0.0,0.23
+r18,New Zealand,2007,0.04,0.38
+r18,New Zealand,2008,-1.87,0.4
+r18,New Zealand,2009,-0.89,0.34
+r18,New Zealand,2010,-0.59,0.33
+r18,New Zealand,2011,-2.32,0.54
+r18,New Zealand,2012,-0.78,0.42
+r18,New Zealand,2013,-0.71,0.47
+r18,New Zealand,2014,0.11,0.25
+r18,New Zealand,2015,-0.12,0.33
+r18,New Zealand,2016,-1.26,0.4
+r18,New Zealand,2017,-0.55,0.5
+r18,New Zealand,2018,-2.96,0.45
+r18,New Zealand,2019,-2.18,0.38
+r18,New Zealand,2020,-1.98,0.55
+r18,New Zealand,2021,0.21,0.46
+r18,New Zealand,2022,-1.35,0.38
+r18,New Zealand,2023,-1.61,0.55
+r18,New Zealand,2024,-0.68,0.42
+r18,New Zealand,2025,-0.21,0.63
+r19,Antarctic & Subantarctic,1940,5.51,46.75
+r19,Antarctic & Subantarctic,1941,1.96,21.71
+r19,Antarctic & Subantarctic,1942,27.06,22.43
+r19,Antarctic & Subantarctic,1943,-36.13,37.63
+r19,Antarctic & Subantarctic,1944,-5.26,18.86
+r19,Antarctic & Subantarctic,1945,-33.93,37.01
+r19,Antarctic & Subantarctic,1946,43.08,21.32
+r19,Antarctic & Subantarctic,1947,21.67,16.37
+r19,Antarctic & Subantarctic,1948,17.52,21.96
+r19,Antarctic & Subantarctic,1949,-1.59,20.82
+r19,Antarctic & Subantarctic,1950,-9.02,25.51
+r19,Antarctic & Subantarctic,1951,15.76,17.11
+r19,Antarctic & Subantarctic,1952,-5.74,21.05
+r19,Antarctic & Subantarctic,1953,-5.3,19.4
+r19,Antarctic & Subantarctic,1954,15.04,15.19
+r19,Antarctic & Subantarctic,1955,-22.71,21.9
+r19,Antarctic & Subantarctic,1956,-15.31,24.26
+r19,Antarctic & Subantarctic,1957,6.92,15.57
+r19,Antarctic & Subantarctic,1958,22.34,18.27
+r19,Antarctic & Subantarctic,1959,16.32,14.94
+r19,Antarctic & Subantarctic,1960,-16.23,22.3
+r19,Antarctic & Subantarctic,1961,-30.39,26.24
+r19,Antarctic & Subantarctic,1962,-7.95,17.27
+r19,Antarctic & Subantarctic,1963,-5.34,20.72
+r19,Antarctic & Subantarctic,1964,32.05,21.51
+r19,Antarctic & Subantarctic,1965,-6.88,26.97
+r19,Antarctic & Subantarctic,1966,-2.79,19.6
+r19,Antarctic & Subantarctic,1967,-8.81,17.48
+r19,Antarctic & Subantarctic,1968,-11.24,22.02
+r19,Antarctic & Subantarctic,1969,-11.28,18.53
+r19,Antarctic & Subantarctic,1970,3.73,16.1
+r19,Antarctic & Subantarctic,1971,-40.84,27.24
+r19,Antarctic & Subantarctic,1972,-10.3,16.63
+r19,Antarctic & Subantarctic,1973,-17.35,27.22
+r19,Antarctic & Subantarctic,1974,-22.62,24.91
+r19,Antarctic & Subantarctic,1975,-15.99,15.27
+r19,Antarctic & Subantarctic,1976,34.83,24.58
+r19,Antarctic & Subantarctic,1977,-6.97,17.06
+r19,Antarctic & Subantarctic,1978,-9.56,25.3
+r19,Antarctic & Subantarctic,1979,2.95,19.86
+r19,Antarctic & Subantarctic,1980,-25.39,22.92
+r19,Antarctic & Subantarctic,1981,-7.3,26.17
+r19,Antarctic & Subantarctic,1982,-15.89,20.59
+r19,Antarctic & Subantarctic,1983,-9.52,31.73
+r19,Antarctic & Subantarctic,1984,25.2,17.01
+r19,Antarctic & Subantarctic,1985,-11.38,22.69
+r19,Antarctic & Subantarctic,1986,21.82,16.78
+r19,Antarctic & Subantarctic,1987,-3.01,14.6
+r19,Antarctic & Subantarctic,1988,-29.08,21.42
+r19,Antarctic & Subantarctic,1989,-11.22,16.38
+r19,Antarctic & Subantarctic,1990,-66.05,41.0
+r19,Antarctic & Subantarctic,1991,-30.36,29.06
+r19,Antarctic & Subantarctic,1992,-23.83,16.98
+r19,Antarctic & Subantarctic,1993,-41.46,27.96
+r19,Antarctic & Subantarctic,1994,24.0,24.35
+r19,Antarctic & Subantarctic,1995,-36.87,20.65
+r19,Antarctic & Subantarctic,1996,-28.77,22.93
+r19,Antarctic & Subantarctic,1997,-10.25,17.6
+r19,Antarctic & Subantarctic,1998,-51.8,36.28
+r19,Antarctic & Subantarctic,1999,10.13,20.83
+r19,Antarctic & Subantarctic,2000,5.21,20.47
+r19,Antarctic & Subantarctic,2001,24.0,22.89
+r19,Antarctic & Subantarctic,2002,-35.04,22.09
+r19,Antarctic & Subantarctic,2003,-35.64,26.08
+r19,Antarctic & Subantarctic,2004,15.07,15.94
+r19,Antarctic & Subantarctic,2005,9.96,16.77
+r19,Antarctic & Subantarctic,2006,-33.9,17.69
+r19,Antarctic & Subantarctic,2007,-16.73,12.98
+r19,Antarctic & Subantarctic,2008,2.67,17.24
+r19,Antarctic & Subantarctic,2009,-11.12,11.82
+r19,Antarctic & Subantarctic,2010,20.04,24.2
+r19,Antarctic & Subantarctic,2011,-1.17,11.74
+r19,Antarctic & Subantarctic,2012,-4.6,13.08
+r19,Antarctic & Subantarctic,2013,0.02,14.46
+r19,Antarctic & Subantarctic,2014,-48.21,41.62
+r19,Antarctic & Subantarctic,2015,-0.68,13.95
+r19,Antarctic & Subantarctic,2016,15.01,22.83
+r19,Antarctic & Subantarctic,2017,29.06,28.31
+r19,Antarctic & Subantarctic,2018,-45.67,27.48
+r19,Antarctic & Subantarctic,2019,3.96,11.74
+r19,Antarctic & Subantarctic,2020,-56.71,34.54
+r19,Antarctic & Subantarctic,2021,-38.33,30.98
+r19,Antarctic & Subantarctic,2022,-16.84,22.13
+r19,Antarctic & Subantarctic,2023,-34.67,23.27
+r19,Antarctic & Subantarctic,2024,-32.19,34.9
+r19,Antarctic & Subantarctic,2025,-26.87,22.44

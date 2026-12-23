@@ -1500,6 +1500,21 @@ content:
             label: "Leyendas del mapa a medida (una por capa)"
             type: object
             fields:
+              - name: plantas
+                label: "Capa: Chimeneas"
+                type: string
+              - name: petroleo
+                label: "Capa: Petróleo"
+                type: string
+              - name: hielo
+                label: "Capa: Hielo"
+                type: string
+              - name: nino
+                label: "Capa: El Niño"
+                type: string
+              - name: calor
+                label: "Capa: Calentamiento"
+                type: text
               - name: obreros
                 label: "Capa: obreros"
                 type: string
@@ -2106,6 +2121,428 @@ content:
               - name: panel_cuencas_texto
                 label: "Panel, agua: explicación de las cuencas"
                 type: text
+          - name: clima
+            label: "Escena: Clima"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: foco_0
+                label: "Calentamiento: botón"
+                type: string
+              - name: foco_1
+                label: "El Niño: botón"
+                type: string
+              - name: foco_2
+                label: "Hielo: botón"
+                type: string
+              - name: foco_3
+                label: "Petróleo: botón"
+                type: string
+              - name: foco_4
+                label: "Chimeneas: botón"
+                type: string
+              - name: titulo
+                label: "Calentamiento: título"
+                type: string
+              - name: valor
+                label: "Calentamiento: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Calentamiento: qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Calentamiento: texto breve"
+                type: text
+              - name: nota
+                label: "Calentamiento: nota de la leyenda"
+                type: text
+              - name: titulo_1
+                label: "El Niño: título"
+                type: string
+              - name: valor_1
+                label: "El Niño: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra_1
+                label: "El Niño: qué mide la cifra"
+                type: string
+              - name: glosa_1
+                label: "El Niño: texto breve"
+                type: text
+              - name: clave_hambre
+                label: "Leyenda: hambre"
+                type: text
+              - name: nota_1
+                label: "El Niño: nota de la leyenda"
+                type: text
+              - name: titulo_2
+                label: "Hielo: título"
+                type: string
+              - name: valor_2
+                label: "Hielo: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra_2
+                label: "Hielo: qué mide la cifra"
+                type: text
+              - name: glosa_2
+                label: "Hielo: texto breve"
+                type: text
+              - name: clave_mar
+                label: "Leyenda: mar helado"
+                type: string
+              - name: clave_linea
+                label: "Leyenda: borde del hielo"
+                type: string
+              - name: clave_glaciar
+                label: "Leyenda: glaciares"
+                type: string
+              - name: nota_2
+                label: "Hielo: nota de la leyenda"
+                type: text
+              - name: titulo_3
+                label: "Petróleo: título"
+                type: string
+              - name: valor_3
+                label: "Petróleo: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra_3
+                label: "Petróleo: qué mide la cifra"
+                type: string
+              - name: glosa_3
+                label: "Petróleo: texto breve"
+                type: text
+              - name: clave_petroleo
+                label: "Leyenda: petróleo"
+                type: string
+              - name: clave_quema
+                label: "Leyenda: gas quemado"
+                type: string
+              - name: nota_3
+                label: "Petróleo: nota de la leyenda"
+                type: text
+              - name: titulo_4
+                label: "Chimeneas: título"
+                type: string
+              - name: valor_4
+                label: "Chimeneas: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra_4
+                label: "Chimeneas: qué mide la cifra"
+                type: string
+              - name: glosa_4
+                label: "Chimeneas: texto breve"
+                type: text
+              - name: nota_4
+                label: "Chimeneas: nota de la leyenda"
+                type: string
+              - name: fijo_4
+                label: "Chimeneas: fecha de los datos"
+                type: string
+              - name: clase_carbon
+                label: "Tipo de instalación: Centrales de carbón"
+                type: string
+              - name: clase_acero
+                label: "Tipo de instalación: Acerías"
+                type: string
+              - name: clase_gas
+                label: "Tipo de instalación: Centrales de gas"
+                type: string
+              - name: clase_cemento
+                label: "Tipo de instalación: Cementeras"
+                type: string
+              - name: clase_petroleo
+                label: "Tipo de instalación: Centrales de petróleo"
+                type: string
+              - name: clase_biomasa
+                label: "Tipo de instalación: Centrales de biomasa"
+                type: string
+              - name: clase_residuos
+                label: "Tipo de instalación: Quema de residuos"
+                type: string
+              - name: tip_hambre
+                label: "Al pasar el cursor: hambre"
+                type: string
+              - name: panel_calor
+                label: "Panel, Calentamiento: título"
+                type: string
+              - name: panel_calor_texto
+                label: "Panel, Calentamiento: texto"
+                type: string
+              - name: decada
+                label: "Panel: nombre de cada década"
+                type: string
+              - name: al_dia
+                label: "Aviso de actualización diaria"
+                type: string
+              - name: panel_origen
+                label: "Panel, Calentamiento, origen: título"
+                type: string
+              - name: panel_origen_texto
+                label: "Panel, Calentamiento, origen: texto"
+                type: text
+              - name: calor_como
+                label: "Calentamiento: ¿Cómo se calcula?"
+                type: text
+              - name: calor_fuente
+                label: "Calentamiento: fuentes"
+                type: text
+              - name: panel_nino
+                label: "Panel, El Niño: título"
+                type: string
+              - name: panel_nino_texto
+                label: "Panel, El Niño: texto"
+                type: text
+              - name: panel_relativo
+                label: "Panel, El Niño, índice relativo: título"
+                type: string
+              - name: panel_relativo_texto
+                label: "Panel, El Niño, índice relativo: texto"
+                type: text
+              - name: panel_hambre
+                label: "Panel, El Niño y hambre: título"
+                type: string
+              - name: panel_hambre_texto
+                label: "Panel, El Niño y hambre: texto"
+                type: text
+              - name: nino_como
+                label: "El Niño: ¿Cómo se calcula?"
+                type: text
+              - name: nino_fuente
+                label: "El Niño: fuentes"
+                type: text
+              - name: panel_glaciares
+                label: "Panel, Glaciares: título"
+                type: string
+              - name: panel_glaciares_texto
+                label: "Panel, Glaciares: texto"
+                type: string
+              - name: panel_casquetes
+                label: "Panel, Groenlandia y Antártida: título"
+                type: string
+              - name: panel_casquetes_texto
+                label: "Panel, Groenlandia y Antártida: texto"
+                type: text
+              - name: panel_hoy
+                label: "Panel, el mar helado de hoy: título"
+                type: string
+              - name: panel_hoy_texto
+                label: "Panel, el mar helado de hoy: texto"
+                type: text
+              - name: hoy_artico
+                label: "Panel, el mar helado de hoy: Ártico"
+                type: string
+              - name: hoy_antartida
+                label: "Panel, el mar helado de hoy: Antártida"
+                type: string
+              - name: hoy_media
+                label: "Panel, el mar helado de hoy: rótulo del promedio"
+                type: string
+              - name: hielo_como
+                label: "Hielo: ¿Cómo se calcula?"
+                type: text
+              - name: hielo_fuente
+                label: "Hielo: fuentes"
+                type: text
+              - name: panel_petroleo
+                label: "Panel, Petróleo: título"
+                type: string
+              - name: panel_petroleo_texto
+                label: "Panel, Petróleo: texto"
+                type: string
+              - name: panel_quema
+                label: "Panel, Gas quemado: título"
+                type: string
+              - name: panel_quema_texto
+                label: "Panel, Gas quemado: texto"
+                type: string
+              - name: petroleo_como
+                label: "Petróleo: ¿Cómo se calcula?"
+                type: text
+              - name: petroleo_fuente
+                label: "Petróleo: fuentes"
+                type: text
+              - name: panel_clases
+                label: "Panel, Tipos de instalación: título"
+                type: string
+              - name: panel_clases_texto
+                label: "Panel, Tipos de instalación: texto"
+                type: text
+              - name: panel_mayores
+                label: "Panel, Mayores instalaciones: título"
+                type: string
+              - name: panel_mayores_texto
+                label: "Panel, Mayores instalaciones: texto"
+                type: string
+              - name: plantas_como
+                label: "Chimeneas: ¿Cómo se calcula?"
+                type: text
+              - name: plantas_fuente
+                label: "Chimeneas: fuentes"
+                type: text
+              - name: r01
+                label: "Región de glaciares: Alaska"
+                type: string
+              - name: r02
+                label: "Región de glaciares: Oeste de Canadá y EE.UU."
+                type: string
+              - name: r03
+                label: "Región de glaciares: Ártico canadiense, norte"
+                type: string
+              - name: r04
+                label: "Región de glaciares: Ártico canadiense, sur"
+                type: string
+              - name: r05
+                label: "Región de glaciares: Orillas de Groenlandia"
+                type: string
+              - name: r06
+                label: "Región de glaciares: Islandia"
+                type: string
+              - name: r07
+                label: "Región de glaciares: Svalbard"
+                type: string
+              - name: r08
+                label: "Región de glaciares: Escandinavia"
+                type: string
+              - name: r09
+                label: "Región de glaciares: Ártico ruso"
+                type: string
+              - name: r10
+                label: "Región de glaciares: Asia del Norte"
+                type: string
+              - name: r11
+                label: "Región de glaciares: Alpes"
+                type: string
+              - name: r12
+                label: "Región de glaciares: Cáucaso"
+                type: string
+              - name: r13
+                label: "Región de glaciares: Asia Central"
+                type: string
+              - name: r14
+                label: "Región de glaciares: Karakórum e Himalaya occidental"
+                type: string
+              - name: r15
+                label: "Región de glaciares: Himalaya oriental"
+                type: string
+              - name: r16
+                label: "Región de glaciares: Zonas tropicales"
+                type: string
+              - name: r17
+                label: "Región de glaciares: Andes del Sur"
+                type: string
+              - name: r18
+                label: "Región de glaciares: Nueva Zelanda"
+                type: string
+              - name: r19
+                label: "Región de glaciares: Islas antárticas"
+                type: string
+          - name: aceleracion
+            label: "Escena: Aceleración"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: text
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: ola_ferrocarril
+                label: "Leyenda: ferrocarril"
+                type: string
+              - name: ola_telefono
+                label: "Leyenda: teléfono"
+                type: string
+              - name: ola_automovil
+                label: "Leyenda: automóvil"
+                type: string
+              - name: ola_internet
+                label: "Leyenda: internet"
+                type: string
+              - name: ola_ia
+                label: "Leyenda: IA"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: tec_ferrocarril
+                label: "En la cifra: ferrocarril"
+                type: string
+              - name: tec_telefono
+                label: "En la cifra: teléfono"
+                type: string
+              - name: tec_automovil
+                label: "En la cifra: automóvil"
+                type: string
+              - name: tec_television
+                label: "En la cifra: televisor"
+                type: string
+              - name: tec_movil
+                label: "En la cifra: teléfono móvil"
+                type: string
+              - name: tec_internet
+                label: "En la cifra: internet"
+                type: string
+              - name: tec_ia
+                label: "En la cifra: IA"
+                type: string
+              - name: nom_ferrocarril
+                label: "En el panel: ferrocarril"
+                type: string
+              - name: nom_telefono
+                label: "En el panel: teléfono"
+                type: string
+              - name: nom_automovil
+                label: "En el panel: automóvil"
+                type: string
+              - name: nom_television
+                label: "En el panel: televisor"
+                type: string
+              - name: nom_movil
+                label: "En el panel: teléfono móvil"
+                type: string
+              - name: nom_internet
+                label: "En el panel: internet"
+                type: string
+              - name: nom_ia
+                label: "En el panel: IA"
+                type: string
+              - name: menos
+                label: "Panel: «menos de»"
+                type: string
+              - name: panel_olas
+                label: "Panel, años por técnica: título"
+                type: string
+              - name: panel_olas_texto
+                label: "Panel, años por técnica: texto"
+                type: text
+              - name: panel_vapor
+                label: "Panel, potencia: título"
+                type: string
+              - name: panel_vapor_texto
+                label: "Panel, potencia: texto"
+                type: text
+              - name: panel_estadios
+                label: "Panel, estadios: título"
+                type: string
+              - name: panel_estadios_texto
+                label: "Panel, estadios: texto"
+                type: text
+              - name: como
+                label: "¿Cómo se calcula?"
+                type: text
+              - name: fuente
+                label: "Fuentes"
+                type: text
           - name: robots
             label: "Escena: Robots"
             type: object
@@ -2679,6 +3116,92 @@ content:
                   - name: texto_5
                     label: "Agua: texto"
                     type: text
+              - name: clima
+                label: "El calor"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra de escenas"
+                    type: string
+                  - name: titulo
+                    label: "Calentamiento: título"
+                    type: string
+                  - name: cifra
+                    label: "Calentamiento: qué mide la cifra"
+                    type: string
+                  - name: texto
+                    label: "Calentamiento: texto"
+                    type: text
+                  - name: pista
+                    label: "Pista"
+                    type: string
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+                  - name: titulo_1
+                    label: "El Niño: título"
+                    type: string
+                  - name: cifra_1
+                    label: "El Niño: qué mide la cifra"
+                    type: string
+                  - name: texto_1
+                    label: "El Niño: texto"
+                    type: text
+                  - name: titulo_2
+                    label: "Hielo: título"
+                    type: string
+                  - name: cifra_2
+                    label: "Hielo: qué mide la cifra"
+                    type: text
+                  - name: texto_2
+                    label: "Hielo: texto"
+                    type: text
+                  - name: titulo_3
+                    label: "Petróleo: título"
+                    type: string
+                  - name: cifra_3
+                    label: "Petróleo: qué mide la cifra"
+                    type: string
+                  - name: texto_3
+                    label: "Petróleo: texto"
+                    type: text
+                  - name: titulo_4
+                    label: "Chimeneas: título"
+                    type: string
+                  - name: cifra_4
+                    label: "Chimeneas: qué mide la cifra"
+                    type: string
+                  - name: texto_4
+                    label: "Chimeneas: texto"
+                    type: text
+              - name: aceleracion
+                label: "Las máquinas"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra de escenas"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista"
+                    type: string
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
               - name: robots
                 label: "Los robots"
                 type: object
@@ -3199,6 +3722,21 @@ content:
             type: string
           - name: flujos_bosques
             label: "Capa en los mandos: Bosque perdido"
+            type: string
+          - name: flujos_calor
+            label: "Capa en los mandos: Calentamiento desde 1850"
+            type: string
+          - name: flujos_nino
+            label: "Capa en los mandos: El Niño de 2026"
+            type: string
+          - name: flujos_hielo
+            label: "Capa en los mandos: Hielo perdido"
+            type: string
+          - name: flujos_petroleo
+            label: "Capa en los mandos: Extracción de petróleo"
+            type: string
+          - name: flujos_plantas
+            label: "Capa en los mandos: Centrales, acerías y cementeras"
             type: string
           - name: flujos_agua
             label: "Capa en los mandos: Estrés hídrico"

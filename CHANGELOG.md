@@ -30,6 +30,9 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Metabolismo**: emisiones de CO₂ por país desde 1850, emisiones que cambian de país por el comercio, y el derrame de Los Bronces en el río Mapocho.
 - Cuatro miradas más en «Metabolismo»: el lodo de Mariana día a día hasta el mar, con Brumadinho; 60 rupturas de relaves desde 1960, con un punto de luz por cada persona muerta o desaparecida; el bosque perdido por cambio permanente del uso del suelo, 2001–2024; y el agua dulce extraída sobre la disponible.
 - El bosque perdido se ve ahora donde se perdió (causas a 1 km, repartidas según el bosque que había en 2000), y el estrés hídrico, cuenca por cuenca (Aqueduct 4.0).
+- **Escena «Clima»**: el calentamiento desde 1850, año por año; El Niño de 2026, semana por semana; el hielo marino desde 1979 y el que pierden los glaciares; el petróleo extraído desde 1900, con el gas que se quema en los pozos; y las 17.227 centrales, acerías y cementeras de donde sale más de la mitad del CO₂ fósil. Siete descargas más.
+- **Datos al día**: una tarea de GitHub (`clima-diario.yml`) busca todos los días lo último de El Niño, del hielo marino y de la temperatura y lo deja en la rama `datos-diarios`, que la escena «Clima» lee directamente. Si esa rama no responde, se usa la copia incluida en el sitio.
+- **Escena «Aceleración»**: del ferrocarril a la IA generativa, qué técnica ha llegado a cada país año por año desde 1825, y cuántos años tarda cada una en dar la vuelta al mundo.
 - Siete descargas nuevas. Todo en español e inglés, con versión pedagógica; cada mirada tiene su propio texto pedagógico.
 - **Los Bronces y Río Doce, de cerca**: la superficie se ve a 500 metros por píxel (NASA, Blue Marble Next Generation).
 

@@ -105,6 +105,20 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Sims, M. J. et al. (2025). Global drivers of forest loss at 1 km resolution. *Environmental Research Letters*, 20. https://doi.org/10.1088/1748-9326/add606 (data: v1.3, https://doi.org/10.5281/zenodo.19485190)
 - Singh, C. et al. (2026). *Deforestation embedded in trade* (via Our World in Data). https://ourworldindata.org/grapher/net-deforestation-in-trade
 - WISE Uranium Project (2026). *Chronology of major tailings dam failures* (accessed 22 December 2026). https://www.wise-uranium.org/mdaf.html
+- Epoch AI (2026). *Trends in AI* (updated 5 November 2026). https://epoch.ai/trends
+- Microsoft AI Economy Institute (2026, January). *Global AI Adoption in 2025: A Widening Digital Divide*. https://www.microsoft.com/en-us/research
+- Nemet, G., Greene, J., Müller-Hansen, F. et al. (2023). Dataset on the adoption of historical technologies informs the scale-up of emerging carbon dioxide removal measures. *Communications Earth & Environment*, 4, 397. https://doi.org/10.1038/s43247-023-01056-1 (data: HATCH v1.5, https://doi.org/10.5281/zenodo.10231865)
+- Anilkumar, R., Bamber, J., Maussion, F. and Zemp, M. (2026). *BayesGlaM: global glacier mass balance estimates from 1940 to 2025* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24944065
+- Copernicus Climate Change Service (2026, 10 December). *November 2026: the first month over 2°C above pre-industrial levels*. https://climate.copernicus.eu
+- FAO and WFP (2026, 26 November). *El Niño adds new hunger hotspots as conflict continues to drive risk of famine*. Rome. https://www.wfp.org/news
+- Fetterer, F. et al. (2026). *Sea Ice Index* (v4, G02135). Boulder: National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50
+- Guevara, M. et al. (2026). *Improved global point source emissions dataset* (CORSO, v2.6.1). Zenodo. https://doi.org/10.5281/zenodo.24501216
+- Huang, B. et al. (2021). Improvements of the Daily Optimum Interpolation Sea Surface Temperature (DOISST) Version 2.1. *Journal of Climate*, 34(8), 2923–2939. https://doi.org/10.1175/JCLI-D-20-0166.1
+- NASA (2026). *Greenland Ice Mass Loss 2002–2025* and *Antarctic Ice Mass Loss 2002–2025*. Scientific Visualization Studio. https://svs.gsfc.nasa.gov/31156
+- NOAA (2026). *NOAA Global Surface Temperature Dataset (NOAAGlobalTemp)*, v6, and weekly indices of the Climate Prediction Center. https://psl.noaa.gov/data/gridded/data.noaaglobaltemp.html
+- O'Brien, M. et al. (2026). *Oil and Gas Infrastructure Mapping (OGIM) database* (v3.1). Zenodo. https://doi.org/10.5281/zenodo.24505991
+- World Meteorological Organization (2026, 9 November). *State of the Climate Update 2026*. Geneva. https://wmo.int
+- Our World in Data (2026). *Energy Data* (Energy Institute and The Shift Data Portal). https://github.com/owid/energy-data
 - International Federation of Robotics (2025 and 2026). *World Robotics: Industrial Robots*. Frankfurt am Main: IFR (installations by country, via Our World in Data; robots in use by country, via Businesses Enclave).
 - Knatz, G., Notteboom, T. and Pallis, A. A. (2022). Container terminal automation: revealing distinctive terminal characteristics and operating parameters. *Maritime Economics & Logistics*. https://pmc.ncbi.nlm.nih.gov/articles/PMC9331010/
 - Oak Ridge National Laboratory (2000). *Global Shipping Lane Network*, in the version by Eurostat (SeaRoute) and the searoute 1.7.1 Python package.

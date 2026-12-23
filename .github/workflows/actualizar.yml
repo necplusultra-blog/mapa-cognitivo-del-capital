@@ -31,6 +31,12 @@ jobs:
         run: |
           for u in https://apps.bea.gov/national/Release/TXT/TablesRegister.txt https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUMFNS https://dataverse.nl/api/access/datafile/554031; do
             echo "$u -> $(curl -s -L -o /dev/null -m 40 -A 'Mozilla/5.0' -w '%{http_code} %{time_total}s' "$u" || echo fallo)"; done
+      - name: Incorporar los últimos datos diarios del clima
+        run: |
+          if git fetch --depth 1 origin datos-diarios; then
+            mkdir -p "$RUNNER_TEMP/dia" && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/dia"
+            cp "$RUNNER_TEMP"/dia/datos/* datos_cache/clima/ && cp "$RUNNER_TEMP"/dia/globo/clima_*.webp site/globo/
+          fi
       - name: Descargar datos y recalcular el multiverso
         timeout-minutes: 110
         env:
@@ -40,7 +46,7 @@ jobs:
         run: |
           git config user.name "mapa-cognitivo-bot"
           git config user.email "mapa-cognitivo-bot@users.noreply.github.com"
-          git add resultados site/data site/descargas site/index.html site/lectura.html site/metodologia.html site/glosario.html site/mapa.html site/mapa-textos.js site/globo-textos.js site/en datos_cache
+          git add resultados site/data site/descargas site/index.html site/lectura.html site/metodologia.html site/glosario.html site/mapa.html site/mapa-textos.js site/globo-textos.js site/en site/globo/clima_*.webp datos_cache
           if git diff --cached --quiet; then echo "Sin cambios en los datos"; else
             git commit -m "Actualización automática de datos ($(date -u +%Y-%m-%d))"
             # si entretanto hubo otro push (Pages CMS, otra corrida), se integra y se reintenta;

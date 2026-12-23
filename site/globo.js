@@ -47,9 +47,9 @@ async function iniciar() {
   const motor = { actualizar: () => alCambiarDatos(), leyenda: () => pintarLeyenda(), seleccionar: (k, v) => elegir(k, v) };
   const C = crearContenido({ TX, LANG, BASE, d3: window.d3, motor }), S = C.S, T = C.T, X = (k, v) => T('escenas.' + k, v);
   const listo = C.cargar();
-  const est = { foco: 0, mesR: 2026 + 10 / 12, anioA: 2025, diaD: 63, anioR: 2026, anioB: 2024, escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, libre: null, paso: null, cajon: '', corre: false, foto: null, guia: true, ped: false };
+  const est = { foco: 0, mesR: 2026 + 10 / 12, anioA: 2025, diaD: 63, anioR: 2026, anioB: 2024, anioT: 2026, semana: 48, anioH: 2026, anioP: 2024, anioO: 2026, arranca: false, escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, libre: null, paso: null, cajon: '', corre: false, foto: null, guia: true, ped: false };
   // capas que se cargan sólo al abrirlas (globo-capas.js): rutas marítimas, robots, competencia por la IA y emisiones
-  let N = null, pideN = null; const NUEVAS = ['rutas', 'robots', 'haces', 'emisiones', 'relaves', 'bosques', 'agua', 'm_desastres'];
+  const CLIMA = ['calor', 'nino', 'hielo', 'petroleo', 'plantas']; let N = null, pideN = null; const NUEVAS = ['rutas', 'robots', 'haces', 'emisiones', 'relaves', 'bosques', 'agua', 'm_desastres', 'olas', ...CLIMA];
 
   // ---------- escena de three.js
   const lienzo = $('lienzo');
@@ -282,7 +282,7 @@ async function iniciar() {
   const COLOR = {
     S: k => { const p = hayC && C.D.paises[k]; if (S.color === 'ninguno') return COLOR.base(k); if (!p) return null; const x = C.val(p, S.color, S.anio); if (x == null) return null; const e = C.ESC[S.color], c = window.d3.rgb(e.f(e.log ? Math.max(x, e.d[0]) : x)); return [c.r, c.g, c.b]; },
     robots: k => { const v = N && N.dens(k); return v == null ? null : mezcla(R_B, Math.sqrt(v / 290)); }, carbono: k => { const v = N && N.acum[k]; return v ? mezcla(R_F, Math.sqrt(v[N.anA(est.anioA)] / 440)) : null; },
-    bosque: () => null, agua: () => null,   // el color lo ponen las imágenes por celda y por cuenca; el país sólo se hunde
+    olas: k => N ? N.olaColor(k) : null, bosque: () => null, agua: () => null,   // el color lo ponen las imágenes por celda y por cuenca; el país sólo se hunde
     base: () => [40, 50, 62], e: k => P[k].e[iy()] == null ? null : mezcla(R_E, (P[k].e[iy()] - .8) / 3.2),
     renta: k => P[k].r == null ? null : mezcla(R_M, Math.sqrt(P[k].r / 35)),
     pobreza: k => { const v = D.pob[k]; return v ? mezcla(R_V, v[1][Math.max(0, Math.min(24, est.anio - 2000))] / 100) : null; },
@@ -321,7 +321,7 @@ async function iniciar() {
     levantar(modo, suave);
     const a = LA.image.data, b = LB.image.data;
     if (suave) { for (let i = 0; i < a.length; i++) a[i] = a[i] + (b[i] - a[i]) * Math.min(1, fundido); fundido = 0; LA.needsUpdate = true; }
-    IDS.forEach((k, j) => { const c = P[k] && modo !== 'base' && !(modo === 'S' && S.color === 'ninguno') ? COLOR[modo](k) : null; b.set(c && c !== SIN ? [...c.map(Math.round), 255] : [...(c || SIN), 0], (j + 1) * 4); });
+    IDS.forEach((k, j) => { const c = P[k] && modo !== 'base' && !(modo === 'S' && S.color === 'ninguno') ? COLOR[modo](k) : null; b.set(c && c !== SIN ? [...c.slice(0, 3).map(Math.round), c[3] ?? 255] : [...(c || SIN), 0], (j + 1) * 4); });
     LB.needsUpdate = true; if (!suave) { a.set(b); LA.needsUpdate = true; fundido = 1; }
   }
   function ponerLuces() { const f = LN.image.data; for (const k in P) f[P[k].i * 4] = Math.max(1, P[k].o[iy()] * 100); LN.needsUpdate = true;
@@ -360,6 +360,12 @@ async function iniciar() {
       clave: () => { const x = k => X('metabolismo.' + k); return [() => claves('metabolismo', ['#ff9a55'], rampa(R_F, '0', '110', '440')), () => pto('#ff6a45', x('bronces')) + nota(x('nota_1')), () => pto('#b5622a', x('clave_lodo')) + pto('#ffdcb8', x('clave_muertos')) + nota(x('nota_2')), () => pto('#b5622a', x('clave_mancha')) + pto('#ffdcb8', x('clave_muertos')) + nota(x('nota_3')),
         () => pto('#2f6a3c', x('clave_bosque')) + pto('#c8622a', x('clave_agro')) + pto('#ffd68a', x('clave_minas')) + nota(x('nota_4')), () => rampa(R_A, '0', pct('20'), pct('80') + ' +') + nota(x('nota_5')) + pto('#8d877c', x('clave_desierto'))][FO()](); },
       get reloj() { return RELOJES[FO()]; }, get fijo() { return FO() === 5 || FO() === 1; } },
+    { id: 'clima', s: () => ({ flujos: [CLIMA[est.foco]], panel: ['flujo:' + CLIMA[est.foco]] }), color: 'base', get tinte() { return [1, 1, 1, .8, .7][FC()]; }, ver: [44, 48, .92, 8, 0], sol: [84, 22], noche: .16, rot: [],
+      focos: [[0, 44, 48, .92], [1, -4, -128, .84, [-158, 16], .17, [4, 0]], [2, 77, -46, .82, [-128, 26], .19, [0, 0]], [3, 27, 49, .74, [96, 20], .12], [4, 32, 110, .74, [160, 20], .09]],
+      valor: () => ({ n: KL() ? KL().valor[FC()]() : '+' + fmt(1.41, 2) }), cifra: () => KL() ? KL().cifra(FC()) : { anio: '', fecha: '', ref: '', n: '' }, glosa: () => KL() ? KL().glosa : {},
+      clave: () => { const x = k => KL() ? X('clima.' + k, KL().glosa) : '', B = [], C = [[84, 18, 14], [146, 34, 20], [214, 78, 26], [246, 140, 48], [255, 196, 112], [255, 238, 208]]; return [() => rampa([[70, 140, 205], [30, 70, 112], ...C], '−3', '+1,5'.replace(',', LANG === 'es' ? ',' : '.'), '+6 °C') + nota(x('nota')), () => rampa([[70, 140, 205], [30, 70, 112], ...C], '−3', '+2', '+7 °C') + pto('#ffb0ac', x('clave_hambre')) + nota(x('nota_1')),
+        () => pto('#dfe9ef', x('clave_mar')) + pto('#ff7a45', x('clave_linea')) + pto('#7fd2f5', x('clave_glaciar')) + nota(x('nota_2')), () => pto('#ffc06a', x('clave_petroleo')) + pto('#ff5a2a', x('clave_quema')) + nota(x('nota_3')), () => (KL() ? ['carbon', 'acero', 'gas', 'cemento', 'petroleo', 'biomasa'].map(k => pto(KL().TONO[k], x('clase_' + k))).join('') : '') + nota(x('nota_4'))][FC()](); },
+      get reloj() { return RELOJES_C[FC()]; }, get fijo() { return FC() === 4; } },
     { id: 'guerra', s: { guerra: true }, sin: ['m_industria'], color: 'base', ver: [-13, 33, .79, 13, -2], sol: [120, 30], noche: .09, rot: ['UKR', 'SDN', 'ETH', 'COD', 'MMR', 'MEX', 'SYR', 'AFG', 'NGA'], valor: () => ({ n: fmt(D.muertes[est.anio]) }), cifra: () => ({ anio: est.anio }), clave: () => pto('#ff4a2c', X('guerra.clave_1')), serie: () => D.muertes },
     { id: 'armas', s: { flujos: ['armas'], guerra: true }, sin: ['guerra'], color: 'base', tinte: .85, ver: [22, 24, .92, 8, 0], sol: [112, 34], noche: .09, rot: ['USA', 'RUS', 'CHN', 'FRA', 'DEU', 'UKR', 'IND', 'SAU', 'KOR'], valor: () => ({ n: fmt(D.armas_eeuu[est.anio]) }), cifra: () => ({ anio: est.anio }),
       glosa: () => { const f = D.armas[est.anio].filter(hay)[0], y = anioDe(D.top100, est.anio); return { a: nom(f[0]), b: nom(f[1]), n: fmt(D.top100[y] / 1000), y }; }, clave: () => claves('armas', POT) + pto('#c9ced6', X('leyenda.industria')), serie: () => D.armas_eeuu },
@@ -368,6 +374,10 @@ async function iniciar() {
       valor: () => ({ n: fmt(D.hambre_mundo[anioDe(D.hambre_mundo, est.anio)]) }), cifra: () => ({ anio: anioDe(D.hambre_mundo, est.anio) }), glosa: () => ({ kcal: fmt(D.granero_res.prod_veg_kcal_pc), ader: fmt(D.granero_res.ader) }), clave: () => claves('hambre', ['#ff6a52', '#ffcf70'], rampa(R_H, pct('0'), pct('11'), pct('45'))), serie: () => D.hambre_mundo },
     { id: 'pobreza', s: { vivienda: true, color: 'pobreza830' }, color: 'pobreza', tinte: .80, ver: [-4, 42, .88, 9, 0], sol: [112, 24], noche: .22, rot: ['NGA', 'COD', 'IND', 'CHN', 'ETH', 'TZA', 'PAK', 'BRA', 'YEM'], hasta: 2024, valor: () => ({ n: fmt(D.pob_m[anioDe(D.pob_m, est.anio)][0]) }), cifra: () => ({ anio: anioDe(D.pob_m, est.anio) }),
       glosa: () => { const v = D.pob_m[anioDe(D.pob_m, est.anio)]; return { n: fmt(v[1] / 1000, 1), p: fmt(v[2]), h: fmt(D.sinhogar / 1e6, 1) }; }, clave: () => claves('pobreza', ['#a9dcf7'], rampa(R_V, pct('0'), pct('50'), pct('100'))), serie: () => D.pob_m },
+    { id: 'aceleracion', s: { flujos: ['olas'], panel: ['flujo:olas'] }, color: 'olas', tinte: 1, ver: [26, 30, .95, 8, 0], sol: [70, 24], noche: .16, rot: ['GBR', 'USA', 'DEU', 'RUS', 'IND', 'CHN', 'JPN', 'BRA', 'CHL', 'MEX', 'ZAF', 'ETH', 'NGA', 'EGY', 'AUS', 'IRN', 'IDN', 'COD', 'SAU', 'ARG'],
+      valor: () => ({ n: fmt(N ? N.parteOla(N.olaEn(est.anioO), est.anioO) : 99) }), cifra: () => ({ anio: Math.round(est.anioO), tecnica: N ? X('aceleracion.tec_' + N.OL.orden[N.olaEn(est.anioO)]) : '' }), glosa: () => N ? { a: fmt(N.aniosOla(0)), b: fmt(N.aniosOla(5)) } : { a: '', b: '' },
+      clave: () => (N ? N.OL.mapa.map(i => N.OL.orden[i]).map(k => pto(`rgb(${N.TINTA[k]})`, X('aceleracion.ola_' + k))).join('') : '') + nota(X('aceleracion.nota')),
+      reloj: { min: 1825, max: 2026, paso: 1, ms: 120, lee: () => est.anioO, pon: y => { est.anioO = y; if (N) N.ponerOlas(); colorear('olas', false); textos(); rotulosVivos(); if (est.cajon) pintarPanel(); }, txt: () => String(Math.round(est.anioO)), dib: () => { if (!N) return; const v = Array.from({ length: 202 }, (_, i) => [1825 + i, N.parteOla(N.olaEn(1825 + i), 1825 + i)]); barras(v, Math.round(est.anioO), 1825, 2026, [1825, 1850, 1881, 1906, 1950, 1990, 2026]); } } },
     { id: 'robots', s: { flujos: ['robots'] }, color: 'robots', tinte: .74, ver: [30, 112, .84, 9, -4], sol: [124, 30], noche: .10, rot: ['CHN', 'JPN', 'KOR', 'USA', 'DEU', 'ITA', 'FRA', 'MEX', 'IND'], fijo: true, valor: () => ({ n: fmt(5.08, 2) }), clave: () => claves('robots', ['#cfe2ff', '#a9cdf5'], rampa(R_B, '0', '70', '290')) },
     { id: 'ia', s: () => ({ flujos: est.foco ? ['ia_comp'] : ['ia'], panel: est.foco ? ['flujo:ia_comp'] : ['flujo:ia'] }), focos: [[0, 22, -88, .92], [1, 56, 178, 1.04, [150, 26], .11], [2, 56, 178, 1.04, [150, 26], .11]], color: 'base', tinte: .8, ver: [22, -88, .92, 9, 0], sol: [122, 34], noche: .09, rot: ['CHN', 'DEU', 'GBR', 'JPN', 'IND', 'FRA', 'BRA', 'CAN', 'USA'], fijo: true, valor: () => ({ n: fmt(D.ia_emp.reduce((a, e) => a + e[3], 0) / 1000) }), clave: () => est.foco ? pto('#9fbcff', X('ia.eeuu')) + pto('#ffa45e', X('ia.china')) + nota(X('ia.nota_' + est.foco)) : claves('ia', ['#ffa868', '#adc6ff']) },
     { id: 'criminal', s: { flujos: ['cocaina', 'oro'], criminal: true }, color: 'crimen', tinte: .60, ver: [0, -42, .90, 8, 0], sol: [-98, 20], noche: .17, rot: ['COL', 'MEX', 'BRA', 'USA', 'SDN', 'ARE', 'CHE', 'IND', 'ESP'], fijo: true, valor: () => ({ a: fmt(D.crim_tot.total_criminal_bajo[1], 1), b: fmt(D.crim_tot.total_criminal_alto[1], 1) }), clave: () => claves('criminal', ['#dfe8ff', '#ffb648']) },
@@ -381,6 +391,10 @@ async function iniciar() {
   const actual = () => est.libre || ESCENAS[est.escena];
   // el metabolismo tiene un reloj por mirada: años de emisiones, días del lodo hasta el mar, años de rupturas y años de bosque perdido
   function FO() { const e = ESCENAS[est.escena]; return e && e.id === 'metabolismo' ? est.foco : 0; }
+  // el clima, también: años de calentamiento, semanas de El Niño, años de hielo y años de petróleo
+  function FC() { const e = ESCENAS[est.escena]; return e && e.id === 'clima' ? est.foco : 0; }
+  const KL = () => N && N.K, relojC = (i, k, min, max, ms, txt) => ({ min, get max() { return max(); }, paso: 1, ms, lee: () => est[k], pon: y => { est[k] = y; alMover(); }, txt: txt || (() => String(Math.round(est[k]))), dib: () => { if (KL()) KL().barras[i](barras); } });
+  const RELOJES_C = [relojC(0, 'anioT', 1850, () => KL() ? KL().FA : 2026, 100), relojC(1, 'semana', 0, () => KL() ? KL().NS : 48, 150, () => KL() ? KL().fecha(est.semana) : ''), relojC(2, 'anioH', 1979, () => KL() ? KL().FH : 2026, 190), relojC(3, 'anioP', 1900, () => KL() ? KL().FP : 2024, 110)]; RELOJES_C[4] = RELOJES_C[3];
   const alMover = () => { if (N) N.relojes(); textos(); rotulosVivos(); if (est.cajon) pintarPanel(); }, anual = (k, min, max, ms, dib, color) => ({ min, max, paso: 1, ms, lee: () => est[k], pon: y => { est[k] = y; if (N && k === 'anioA') N.ponerAnioA(y); if (N && color) colorear(color, false); alMover(); }, txt: () => String(Math.round(est[k])), dib });
   const diaTxt = (d, largo) => new Date(Date.UTC(2015, 10, 5 + Math.floor(d + 1e-6))).toLocaleDateString(LANG === 'es' ? 'es' : 'en-GB', { day: 'numeric', month: largo ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' });
   const RELOJES = [anual('anioA', 1850, 2025, 95, () => { if (N) barras(N.AM.mundo.map((v, i) => [N.AM.ini + i, v]), Math.round(est.anioA), 1850, 2025, [1850, 1900, 1950, 1975, 2000, 2025]); }, 'carbono'), null,
@@ -397,12 +411,12 @@ async function iniciar() {
   const compone = (s, k) => { const v = s[k] ? s[k]() : {}, kf = deFoco(s, k); if (kf !== k) return X(s.id + '.' + kf, { ...(typeof v === 'object' ? v : {}), ...totalIA() }).replace(/ %/g, '\u00a0%'); return (typeof v === 'string' ? v : X(s.id + '.' + k, v)).replace(/ %/g, '\u00a0%'); };
 
   // ---------- estado de las capas: el mismo de los paneles (S), que cada escena fija y el mapa a medida combina
-  const FL = { icio: 'icio', mineria: 'mina', granero: 'granero', ia: 'ia', armas: 'armas', bases: 'bases', redes: 'redes', muros: 'muros', cocaina: 'cocaina', oro: 'oro', rutas: 'rutas', robots: 'robots', emisiones: 'emisiones', relaves: 'relaves', bosques: 'bosques', agua: 'agua', ia_comp: 'haces' };
+  const FL = { icio: 'icio', mineria: 'mina', granero: 'granero', ia: 'ia', armas: 'armas', bases: 'bases', redes: 'redes', muros: 'muros', cocaina: 'cocaina', oro: 'oro', rutas: 'rutas', robots: 'robots', emisiones: 'emisiones', relaves: 'relaves', bosques: 'bosques', agua: 'agua', ia_comp: 'haces', calor: 'calor', nino: 'nino', hielo: 'hielo', petroleo: 'petroleo', plantas: 'plantas', olas: 'olas' };
   const MARCA = { criminal: ['m_criminal'], guerra: ['guerra', 'm_industria'], antag: ['clase', 'm_focos'], hambre: ['hambre', 'm_hambruna'], vivienda: ['pobreza'], riqueza: ['m_riqueza'], salud: ['m_salud'], mujeres: ['mujeres', 'm_mujeres'], imperialismo: ['m_territorios'], reaccion: ['m_posicion'] };
   const PUNTOS = { obreros: 'luces', plus: 'plus', plus_neto: 'plus', ninguno: null };
   function capasDe(s) {
     const v = [PUNTOS[S.columnas], ...S.flujos.map(f => FL[f]), ...Object.keys(MARCA).filter(k => S[k]).flatMap(k => MARCA[k])];
-    if (S.flujos.includes('mineria')) v.push('m_minas'); if (S.flujos.includes('granero')) v.push('m_nucleos'); if (S.flujos.includes('rutas')) v.push('m_estrechos'); if (S.flujos.includes('robots')) v.push('m_puertos'); if (S.flujos.includes('emisiones')) v.push('m_desastres');
+    if (S.flujos.includes('mineria')) v.push('m_minas'); if (S.flujos.includes('granero')) v.push('m_nucleos'); if (S.flujos.includes('rutas')) v.push('m_estrechos'); if (S.flujos.includes('robots')) v.push('m_puertos'); if (S.flujos.includes('emisiones')) v.push('m_desastres'); if (S.flujos.includes('nino')) v.push('m_nino');
     return v.filter(k => k && !(s.sin || []).includes(k));
   }
   function fijarS(o) { Object.keys(MARCA).forEach(k => { S[k] = false; }); Object.assign(S, { columnas: 'ninguno', color: 'ninguno', flujos: [], linea: null, panel: null }, o); S.flujos = S.flujos.slice(); S.anio = est.anio; S.sel = est.pais; }
@@ -416,7 +430,7 @@ async function iniciar() {
   function nuevas(v) {
     pideN = pideN || import('./globo-capas.js' + new URL(import.meta.url).search).then(m => m.crear({ BASE, mat, capa, capas, suma, U, P, D, IDS, LUG, nube, puntos, numeros, marcas, uni, cinta, R, fmt, esc, X, LANG, nom, pct, est, altoJS, quieto, movil, normal, md, sg, mesTxt, pintarCapa, tocar: (k, l) => { tocables[k] = l; }, mirada: () => est.libre ? -1 : FO(), enBronces: () => actual().id === 'metabolismo' && est.foco === 1, papel: () => est.foco === 2 ? 'laboratorio' : 'nube' }))
       .then(n => { N = n; motor.seccion = n.SEC; N.ponerMes(est.mesR); N.relojes(); });
-    pideN.then(() => N.pedir(v)).then(() => { const a = capasDe(actual()); for (const k in capas) capas[k].m = a.includes(k) ? 1 : 0; colorear(actual().color); textos(); pista(); rotular(actual()); if (est.cajon) pintarPanel(); }).catch(e => console.error(e));
+    pideN.then(() => N.pedir(v)).then(() => { const a = capasDe(actual()); for (const k in capas) capas[k].m = a.includes(k) ? 1 : 0; colorear(actual().color); textos(); pista(); rotular(actual()); if (est.cajon) pintarPanel(); if (est.arranca) { est.arranca = false; if (['clima', 'aceleracion'].includes(actual().id)) correrClima(); } }).catch(e => console.error(e));
   }
   const totalIA = () => { if (!N) return { a: '—', b: '—', v: '—', la: '—', lb: '—' }; const f = (p, k) => N.IA.empresas.filter(e => e.p === p && e[k]).reduce((a, e) => a + e[k], 0) / 1000; return { a: fmt(f('USA', 'inv')), b: fmt(f('CHN', 'inv')), v: fmt(f('USA', 'inv') / f('CHN', 'inv'), 1), la: fmt(f('USA', 'val') / 1000, 1), lb: fmt(f('CHN', 'val')) }; };
   // cuando llega un archivo de datos o cambia una línea del panel
@@ -424,7 +438,7 @@ async function iniciar() {
   function alCambiarDatos() { cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(() => { marcasActivas(); if (actual().color === 'S') colorear('S', false); rotular(actual()); if (est.cajon) pintarPanel(); }); }
 
   // ---------- leyenda del mapa a medida
-  const COLL = { rutas: '#a9d6ff', robots: '#cfe2ff', emisiones: '#ff9a55', relaves: '#c8743a', bosques: '#c8622a', agua: '#cf8347', ia_comp: '#9fbcff', icio: '#ff9b52', mineria: '#ff9a62', granero: '#ffcf70', ia: '#adc6ff', armas: '#ff8f5e', bases: '#ff8f5e', redes: '#ffc46b', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
+  const COLL = { rutas: '#a9d6ff', robots: '#cfe2ff', emisiones: '#ff9a55', relaves: '#c8743a', bosques: '#c8622a', agua: '#cf8347', calor: '#e2702c', nino: '#ffb35a', hielo: '#bfe3f2', petroleo: '#ffc06a', plantas: '#ff6a2c', ia_comp: '#9fbcff', icio: '#ff9b52', mineria: '#ff9a62', granero: '#ffcf70', ia: '#adc6ff', armas: '#ff8f5e', bases: '#ff8f5e', redes: '#ffc46b', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
   const MAS = { mineria: ['minas', '#e08a4a'], granero: ['nucleos', '#c4cc5c'], guerra: ['industria', '#c9ced6'], antag: ['focos', '#ffd6ba'], hambre: ['hambruna', '#ffb0ac'], mujeres: ['mujeres2', '#ff9ccc'] };
   function leyendaS() {
     let h = S.columnas !== 'ninguno' ? pto(S.columnas === 'obreros' ? '#ffd48f' : '#a9e0d6', X('leyenda.' + S.columnas)) : '';
@@ -442,6 +456,7 @@ async function iniciar() {
   const UM = LANG === 'es' ? [' M', ' mil M h'] : ['m', 'bn h'], sg = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), d), n1 = x => fmt(x, x < 10 ? 1 : 0);
   let BIL = null; const billonarios = () => { if (BIL) return; BIL = {}; json(BASE + 'data/riqueza.json').then(j => { BIL = j.billonarios; rotular(actual()); }); };
   const DATO = {
+    aceleracion: k => { const m = N && N.olaDe(k, est.anioO); return m ? ((N.OL.tope[k] || []).includes(m[0]) ? '< ' : '') + m[1] : ''; },
     robots: k => N && N.RO.uso[k] ? fmt(N.RO.uso[k] / 1000) + (LANG === 'es' ? ' mil' : 'k') : '', metabolismo: k => !N ? '' : FO() === 4 ? (v => v == null ? '' : n1(v) + ' M ha')(N.bosque(k, est.anioB)) : FO() === 5 ? (v => v == null ? '' : pct(fmt(v)))(N.AM.agua.paises[k]) : N.AM.paises[k] ? fmt(N.emi(k, est.anioA)) + ' Mt' : '',
     proletariado: k => n1(P[k].o[iy()]) + UM[0], plustrabajo: k => est.forma === 2 ? BIL[k] ? fmt(BIL[k][0]) : '' : n1(P[k].pl[iy()]) + UM[1],
     transferencias: k => { const n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)]; return n ? sg(n[0], 0) + UM[1] : ''; },
@@ -461,8 +476,12 @@ async function iniciar() {
     if (N && v.includes('haces') && N.haces.l) N.haces.l.slice().sort((a, b) => (b.inv || b.val) - (a.inv || a.val)).forEach(e => pon(null, `${esc(e.n)}<em>${fmt((e.inv || e.val) / 1000, (e.inv || e.val) < 1e4 ? 1 : 0)}</em>`, e.g));
     if (N && v.includes('m_desastres')) { pon(null, esc(X('metabolismo.bronces')), [FO() === 1 && !est.libre ? -32.35 : -34.5, -70.0], 'lugar'); if (FO() === 1 && !est.libre) pon(null, 'Santiago', [-34.0, -70.9], 'lugar'); }
     if (N && v.includes('relaves')) { if (FO() === 2) [[-20.206, -43.465, 'Mariana', 2015], [-20.119, -44.121, 'Brumadinho', 2019], [-19.64, -39.80, 'Regência', '']].forEach(([a, b, t, y], i) => { pon(null, `${t}<em>${y}</em>`, [a, b]); rot[rot.length - 1].izq = i === 1; }); else N.AM.relaves.filter(x => x[6] >= 80 || x[5] >= 12).sort((a, b) => (b[2] === 'BRA') - (a[2] === 'BRA') || b[6] - a[6]).forEach(x => { pon(null, `${esc(x[1].replace(/ \(.*/, ''))}, ${Math.floor(x[0])}<em>${x[6] ? fmt(x[6]) + ' ' + esc(X('metabolismo.muertos')) : fmt(x[5]) + ' M m³'}</em>`, [x[3], x[4]]); if (!est.libre) rot[rot.length - 1].si = () => x[0] <= est.anioR + 1; }); }
+    if (KL() && !est.libre && s.id === 'clima') { const f = FC(), K = KL(), u = LANG === 'es' ? ' M' : 'm';
+      if (f === 1) { pon(null, 'Niño 3.4<em></em>', [0, -145]); rot[rot.length - 1].vivo = () => K.valor[1]() + ' °C'; K.hambre.forEach(([k, n]) => { if (P[k]) pon(null, `${esc(nom(k))}<em>${fmt(n, 1)}${u}</em>`, P[k].c); }); }
+      if (f === 2) [['r01', 61, -148], ['r05', 62.5, -38], ['r03', 75.5, -66], ['r06', 64.8, -18], ['r07', 78.5, 18], ['r09', 76, 60], ['r14', 35.5, 76], ['r17', -49, -73.4], ['r19', -66, -63]].forEach(([r, a, b]) => { const g = K.regiones.find(x => x[0] === r); if (g) pon(null, `${esc(X('clima.' + r))}<em>−${fmt(g[1])} Gt</em>`, [a, b]); });
+      if (f === 3) ['USA', 'SAU', 'RUS', 'IRN', 'IRQ', 'ARE', 'KWT', 'CHN', 'VEN', 'NOR', 'NGA', 'BRA', 'KAZ', 'LBY', 'MEX', 'AZE', 'CAN', 'DZA', 'AGO', 'IDN', 'GBR'].forEach(k => { if (!P[k]) return; pon(k, esc(nom(k)) + '<em></em>'); const z = rot[rot.length - 1]; z.vivo = () => { const v = K.petroleoDe(k); return v ? fmt(v, v < 10 ? 1 : 0) + ' Mt' : '—'; }; z.si = () => K.petroleoDe(k) > 0; }); }
     if (v.includes('ia')) D.ia_emp.forEach(e => pon(null, esc(e[0]), [e[1], e[2]], 'lugar'));
-    if (!s.minerales && !(s.id === 'ia' && est.foco)) (s.formas && est.forma === 2 ? ['USA', 'CHN', 'IND', 'DEU', 'RUS', 'ITA', 'CAN', 'BRA', 'GBR', 'FRA', 'MEX'] : s.rot || PAISES_R).forEach(k => { if (!P[k]) return; const d = DATO[s.id] ? DATO[s.id](k) : ''; pon(k, esc(nom(k)) + (d ? `<em>${esc(d)}</em>` : '')); if (s.id === 'metabolismo') rot[rot.length - 1].vivo = () => DATO.metabolismo(k); });
+    if (!s.minerales && !(s.id === 'ia' && est.foco)) (s.formas && est.forma === 2 ? ['USA', 'CHN', 'IND', 'DEU', 'RUS', 'ITA', 'CAN', 'BRA', 'GBR', 'FRA', 'MEX'] : s.rot || PAISES_R).forEach(k => { if (!P[k]) return; const d = DATO[s.id] ? DATO[s.id](k) : ''; pon(k, esc(nom(k)) + (d ? `<em>${esc(d)}</em>` : '')); if (s.id === 'metabolismo' || s.id === 'aceleracion') rot[rot.length - 1].vivo = () => DATO[s.id](k); });
     rotulosVivos();
   }
   // rótulos cuya cifra cambia con el reloj de la escena
@@ -528,7 +547,9 @@ async function iniciar() {
   // los botones de la escena: las tres superficies del plustrabajo, o los lugares y miradas de las que tienen focos
   function botones(s) { const k = s.focos ? s.id : 'formas'; if (botones.k === k) return; botones.k = k; const f = $('formas'); f.classList.toggle('focos', !!s.focos);
     f.innerHTML = (s.focos || [0, 1, 2]).map((x, i) => `<button type="button">${esc(s.focos ? X(`${s.id}.foco_${i}`) : X('interfaz.forma_' + i))}</button>`).join(''); f.querySelectorAll('button').forEach((b, i) => { b.onclick = () => s.focos ? foco(i) : forma(i); }); }
-  function foco(i) { const s = ESCENAS[est.escena], f = s.focos[i]; if (reloj) parar(); est.foco = i; if (typeof s.s === 'function') { fijarS(s.s()); aplicarCapas(); } if (s.id === 'metabolismo') { if (i === 1) est.anioA = 2025; if (N) { N.ponerAnioA(est.anioA); N.relojes(); } } pista(); textos(); rotular(s); if (est.cajon) pintarPanel(true); O.autoRotate = !quieto && f[3] > .8; O.minDistance = f[3] < .5 ? 1.26 : 1.42; volar(f[1], f[2], Math.max(O.minDistance, f[3] < .5 && innerWidth < 860 ? 1.95 : DIST() * f[3])); if (s.id === 'metabolismo' && i === 2 && !quieto) $('tocar').onclick(); }
+  function foco(i) { const s = ESCENAS[est.escena], f = s.focos[i]; if (reloj) parar(); est.foco = i; est.arranca = s.id === 'clima'; if (typeof s.s === 'function') { fijarS(s.s()); aplicarCapas(); } if (s.id === 'metabolismo') { if (i === 1) est.anioA = 2025; if (N) { N.ponerAnioA(est.anioA); N.relojes(); } } pista(); textos(); rotular(s); if (est.cajon) pintarPanel(true); O.autoRotate = !quieto && f[3] > .8; O.minDistance = f[3] < .5 ? 1.26 : 1.42; volar(f[1], f[2], Math.max(O.minDistance, f[3] < .5 && innerWidth < 860 ? 1.95 : DIST() * f[3])); if (s.id === 'metabolismo' && i === 2 && !quieto) $('tocar').onclick(); }
+  // cada mirada del clima recorre su historia al abrirse, desde el primer dato hasta el último
+  function correrClima() { const q = actual().reloj; if (quieto || actual().fijo || est.paso != null) return; q.pon(q.min); pista(); $('tocar').onclick(); }
   function pista() {   // qué recorre el reloj en cada escena: años, meses o nada
     const s = actual(), r = $('regla'); $('tiempo').className = s.fijo ? 'fijo' : s.meses || s.reloj && s.reloj.paso < 1 ? s.reloj && s.reloj.paso === .5 ? 'meses dias' : 'meses' : 'serie'; $('fijo').textContent = s.fijo ? X(s.id + '.' + deFoco(s, 'fijo')) : '';
     if (s.reloj) { r.min = s.reloj.min; r.max = s.reloj.max + 1e-6; r.step = s.reloj.paso; r.value = s.reloj.lee(); }
@@ -630,7 +651,7 @@ async function iniciar() {
   const nombres = () => ESCENAS.forEach(s => { $('t-' + s.id).textContent = est.ped ? TX.escenas.pedagogica[s.id].nombre : X(s.id + '.nombre'); });
   function pedagogica(si) { est.ped = si; nombres(); if (si && est.cajon) cajon(est.cajon); escena(est.escena); }
   function escena(i, mover = true) {
-    if (reloj || est.corre) parar(); if (est.foto) abrir(null); est.foco = 0; O.minDistance = 1.42; if (actual().meses && !ESCENAS[i].meses) est.anio = 0; est.libre = null; est.paso = null; est.escena = i; est.forma = ESCENAS[i].formas ? est.forma : 0;
+    if (reloj || est.corre) parar(); if (est.foto) abrir(null); est.foco = 0; O.minDistance = 1.42; if (actual().meses && !ESCENAS[i].meses) est.anio = 0; est.libre = null; est.paso = null; est.escena = i; est.arranca = ['clima', 'aceleracion'].includes(ESCENAS[i].id); est.forma = ESCENAS[i].formas ? est.forma : 0;
     const s = ESCENAS[i]; fijarS(typeof s.s === 'function' ? s.s() : s.s); if (!est.anio) ponerAnio(2025);
     if (est.vuelta) { const y = est.vuelta; est.vuelta = 0; ponerAnio(y); }
     mostrar(mover); if (Q0.f) Q0.f(2700); const h = '#' + (est.ped ? 'ped/' : '') + s.id; if (!MARCO && location.hash !== h) try { history.replaceState(null, '', h); } catch (e) { /* sin historial */ }

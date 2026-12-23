@@ -13,3 +13,11 @@ menu: Logística, robots y metabolismo
 - [[archivo bosques_perdidos_paises.csv]] Pérdida de cobertura arbórea por país y causa dominante, 2001–2024 (Global Forest Watch).
 - [[archivo agua_estres_paises.csv]] Agua dulce extraída sobre la disponible, por país, 2000–2023 (FAO).
 - [[archivo agua_cuencas_paises.csv]] Superficie de cada país en estrés hídrico extremo (demanda por encima del 80 % del agua renovable disponible) y en desierto con poco uso de agua (Aqueduct 4.0).
+- [[archivo clima_temperatura_anual.csv]] Temperatura media del planeta por año desde 1850, sobre el promedio de 1850–1900 (NOAAGlobalTemp v6; de 2026, enero a noviembre).
+- [[archivo clima_nino_semanal.csv]] Temperatura del Pacífico ecuatorial por semana desde 1981: región Niño 3.4, su anomalía y su índice relativo, y región Niño 1+2 (NOAA).
+- [[archivo clima_hielo_marino.csv]] Extensión y área del hielo marino desde 1979, en millones de km²: septiembre en el Ártico y febrero en la Antártida (NSIDC).
+- [[archivo clima_glaciares_regiones.csv]] Balance de masa de los glaciares por región desde 1940, en gigatoneladas, con su incertidumbre (Anilkumar et al., 2026).
+- [[archivo clima_petroleo_paises.csv]] Petróleo extraído por país desde 1900, en millones de toneladas; la producción de la URSS, repartida entre sus repúblicas (Energy Institute, vía Our World in Data).
+- [[archivo clima_quema_gas.csv]] Antorchas de gas detectadas por satélite: lugar y volumen quemado en 2024 y 2025, en miles de millones de m³ (OGIM v3.1).
+- [[archivo clima_instalaciones_co2.csv]] Centrales eléctricas, acerías y cementeras que emitieron 20.000 toneladas de CO₂ o más en 2021 (catálogo CORSO).
+- [[archivo olas_tecnicas.csv]] Año en que el ferrocarril, el teléfono, el automóvil, el televisor, el teléfono móvil, internet y la IA generativa llegaron a cada país (Nemet et al., 2023; UIT; Microsoft AI Economy Institute).

@@ -6,12 +6,13 @@ naturaleza. Reúne archivos de datos_cache/ (rutas, robots, ambiente, ia_compete
   robots    robots industriales en uso (IFR) en los diez países con cifra pública, y robots por 10.000 proletarios
             productivos (cálculo del proyecto: IFR / estimación central).
   ia        inversión trimestral de las grandes corporaciones de la nube de EE.UU. y China, e ingresos y valor de los laboratorios.
+  olas      año en que cada técnica, del ferrocarril a la IA generativa, llega a cada país (herramientas/olas.py).
   ambiente  emisiones de CO2 de combustibles fósiles e industria por país desde 1850 (Global Carbon Budget, vía Our World in Data);
             rupturas y derrames de relaves desde 1960 (WISE Uranium Project: 10 o más muertos, o 1 millón de m3 o de toneladas) y
             camino del lodo de Mariana hasta el mar; bosque perdido por cambio permanente del uso del suelo, 2001–2024 (Global
             Forest Watch, vía Our World in Data); extracción de agua dulce sobre la disponible (FAO, ODS 6.4.2).
 """
-import csv, gzip, json, os
+import csv, gzip, json, math, os
 from collections import defaultdict
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); CACHE = os.path.join(RAIZ, 'datos_cache')
@@ -78,7 +79,19 @@ def construir(dir_site=None, dir_res=None):
     csv_('agua_estres_paises.csv', ['pais', 'anio', 'extraccion_sobre_agua_disponible_pct'], [[k, y, v] for k in sorted(W) for y, v in sorted(W[k].items())])
     csv_('agua_cuencas_paises.csv', list(cu[0]), [list(x.values()) for x in cu])
     with open(os.path.join(dat, 'ia_competencia.json'), 'w', encoding='utf-8') as f: json.dump(dict(mu=mu, empresas=[{k: e[k] for k in ('n', 'p', 'papel', 'inv', 'est', 'ing', 'val')} for e in I]), f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
-    O = dict(rutas=R, robots=B, ia=dict(mu=mu, empresas=I), ambiente=E)
+    # ---- olas técnicas: año en que cada técnica llega a cada país y parte de la población mundial (la de 2000) que vive en los países alcanzados
+    ot = lee('olas_tecnicas.csv'); po = {x['pais']: float(x['poblacion_2000']) for x in lee('olas_poblacion.csv')}; pt = sum(po.values()); orden = ['ferrocarril', 'telefono', 'automovil', 'television', 'movil', 'internet', 'ia']; Q = dict(orden=orden, mapa=[0, 1, 2, 5, 6], tec=[], paises={}, curva={}, pob={k: round(x / 1e6, 1) for k, x in po.items() if x >= 5e5 and k in G['paises']})
+    for i, k in enumerate(orden):
+        l = sorted((int(x['anio']), x['pais']) for x in ot if x['tecnica'] == k); ac, cur = 0, {}
+        for a, q in l: ac += po.get(q, 0) / pt; cur[a] = round(ac * 100, 1); Q['paises'].setdefault(q, [0] * len(orden))[i] = a
+        ini = 2022 if k == 'ia' else l[0][0]; Q['curva'][k] = sorted(cur.items()); Q['tec'].append([ini, next(a for a in sorted(cur) if cur[a] >= 50), len(l)])
+    v = defaultdict(list)
+    for x in lee('olas_potencia.csv'): v[x['serie']].append((int(x['anio']), float(x['valor'])))
+    Q['duplica'] = {k: round((w[-1][0] - w[0][0]) / math.log2(w[-1][1] / w[0][1]), 1) for k, w in v.items()}
+    for x in ot:
+        if x['serie_empieza_despues'] == '1': Q.setdefault('tope', {}).setdefault(x['pais'], []).append(orden.index(x['tecnica']))
+    csv_('olas_tecnicas.csv', list(ot[0]), [list(x.values()) for x in ot])
+    O = dict(rutas=R, robots=B, ia=dict(mu=mu, empresas=I), ambiente=E, olas=Q)
     with open(os.path.join(dat, 'globo_capas.json'), 'w', encoding='utf-8') as f: json.dump(O, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     print('Capas nuevas del globo:', len(R['estrechos']), 'estrechos,', R['n'], 'meses hasta', meses[-1], '| robots por 10.000:', B['dens'], B['dens_mundo'], '| CO2', E['mundo'][-1], len(E['paises']),
           '| relaves', len(E['relaves']), 'muertos', sum(x[6] for x in E['relaves']), '| bosque', E['bosque']['mundo'][-1], E['bosque']['causas'], '| agua >100 %:', sum(v > 100 for v in E['agua']['paises'].values()), 'en', ya)

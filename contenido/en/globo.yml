@@ -66,6 +66,11 @@ escenas:
     forma_2: Billionaires
     escenas: Scenes
   leyenda:
+    calor: 'Warming: difference from 1850–1900, from blue (cooler) to ember (hotter)'
+    nino: Sea temperature in December 2026, difference from 1991–2020
+    hielo: Frozen sea of the last summer and ice lost by glaciers
+    petroleo: 1 million tonnes of oil a year; the flames, gas burnt off
+    plantas: 'Power stations, steelworks and cement works: the light grows with the CO₂ they emit'
     relaves: 'Mud stain: tailings failure; each point, one person dead'
     bosques: 'Green, forest in 2000; reddish, land cleared for farming and livestock'
     agua: 'Water stress by basin: from blue (low) to red (80% or more)'
@@ -364,6 +369,193 @@ escenas:
       the water.'
     agua_fuente: 'Sources: FAO, AQUASTAT (2026), via Our World in Data; Kuzma et al. (2023), *Aqueduct 4.0*,
       World Resources Institute.'
+  clima:
+    nombre: Climate
+    foco_0: Warming
+    foco_1: El Niño
+    foco_2: Ice
+    foco_3: Oil
+    foco_4: Smokestacks
+    titulo: The warming of the planet
+    valor: '{n} °C'
+    cifra: relative to the 1850–1900 average, in {anio}
+    glosa: 'The steam engine tied the accumulation of capital to the burning of coal: up to 1800, {uk} of the world’s
+      fossil CO₂ came from Great Britain. November 2026 was the first month more than 2 °C above the pre-industrial
+      level (Copernicus).'
+    nota: 'Colour: difference from the 1850–1900 average in each place. For {ult}, January to {mes}'
+    titulo_1: The El Niño of 2026
+    valor_1: '{n} °C'
+    cifra_1: relative to normal in the equatorial Pacific, week of {fecha}
+    glosa_1: El Niño is a natural oscillation. What has changed is the ocean in which it takes place. The {n34} °C of the week of {fecha_p} is the largest weekly anomaly NOAA has recorded since 1981; once the warming of the whole tropics is discounted, {rel} remain.
+    clave_hambre: People at risk of acute hunger that FAO and WFP link to El Niño
+    nota_1: 'Colour: difference from the 1991–2020 sea temperature on the same date. The box is the region where El
+      Niño is measured'
+    titulo_2: The ice that is being lost
+    valor_2: '{n}m'
+    cifra_2: square kilometres of frozen sea in the Arctic in September {anio}; in 1979–1990 there were {ref}m
+    glosa_2: 'Each point stands for 2 gigatonnes of ice lost by glaciers since 1979; {gl} in all. The thaw also opens
+      up sea routes and deposits: the damage becomes an occasion for new profits.'
+    clave_mar: 'Frozen sea: September in the Arctic, February in the Antarctic'
+    clave_linea: Average ice edge in 1979–1990
+    clave_glaciar: 2 gigatonnes lost by glaciers
+    nota_2: 'Labels: gigatonnes lost since 1979. The points are scattered at random over the glaciated areas of each
+      region'
+    titulo_3: The oil extracted since 1900
+    valor_3: '{n}m'
+    cifra_3: tonnes of oil extracted in {anio}
+    glosa_3: 'Half of all the oil extracted since 1900 came out of the ground after {mitad}. The flames are gas burnt
+      off at the well because using it does not yield the expected profit: {quema} billion cubic metres in {anioq}.'
+    clave_petroleo: 'One point of light: 1 million tonnes of oil a year'
+    clave_quema: Gas burnt off during extraction
+    nota_3: The points are spread over the known fields and wells of each country; they do not show when each one was
+      opened
+    titulo_4: Where the smoke comes from
+    valor_4: '{n}%'
+    cifra_4: of the world’s fossil CO₂ comes from {n} facilities
+    glosa_4: 'Power stations, steelworks and cement works. The 1,000 largest account for {mil} of what this group emits.
+      It is not ‘humanity’ in general that emits: determinate capitals do, in determinate places, in order to produce
+      commodities.'
+    nota_4: The light grows with annual emissions. The smoke is illustrative
+    fijo_4: Emissions in 2021
+    clase_carbon: Coal-fired power stations
+    clase_acero: Steelworks
+    clase_gas: Gas-fired power stations
+    clase_cemento: Cement works
+    clase_petroleo: Oil-fired power stations
+    clase_biomasa: Biomass power stations
+    clase_residuos: Waste incineration
+    tip_hambre: '{n} million people at risk of acute hunger'
+    panel_calor: Decade by decade
+    panel_calor_texto: Difference from the 1850–1900 average.
+    decada: '{a}s'
+    al_dia: 'The site looks for new data every day. Last checked: {dia}.'
+    panel_origen: From the steam engine to {ppm} parts per million
+    panel_origen_texto: |-
+      In 1750, all the fossil CO₂ on record came from Great Britain. Up to 1850, when industry was already spreading across Europe and the United States, it still accounted for {uk50} of the cumulative total.
+      The air then held some 280 parts per million of CO₂. In {mes_ppm} it holds {ppm}.
+      This is not the work of the human species in the abstract, but of a social form in which the aim of production is not needs but the valorisation of capital, and in which nature figures as a free gift.
+    calor_como: 'Annual average of air temperature over land and of water temperature at the sea surface, in 5-degree cells. The 1850–1900 average of each cell and month is subtracted. Where early measurements are missing, NOAA reconstructs them: the nineteenth-century maps are less certain than the recent ones. Data for {ult} run from January to {mes}. Other series give slightly higher figures: the World Meteorological Organization calculates 1.47 °C, with a margin of 0.13, for January–September 2026.'
+    calor_fuente: 'Sources: NOAA (NOAAGlobalTemp v6 and Mauna Loa CO₂); Global Carbon Budget, via Our World in Data;
+      World Meteorological Organization (November 2026); Copernicus (December 2026).'
+    panel_nino: The strongest El Niños
+    panel_nino_texto: Weekly maximum of each season in the Niño 3.4 region, relative to the 1991–2020 average.
+    panel_relativo: Without the warming of the tropics
+    panel_relativo_texto: NOAA’s relative index discounts the average anomaly of the whole tropics. Measured in this
+      way, the 2026 El Niño is not, so far, the strongest. The difference between the two lists shows, in good part,
+      how much the ocean has warmed.
+    panel_hambre: El Niño and hunger
+    panel_hambre_texto: |-
+      Millions of people at risk of acute food insecurity between late 2026 and early 2027. In August the World Food Programme calculated that this season could push 49 million more people into acute hunger.
+      The drought belongs to the climate. Whether a bad harvest turns into hunger depends on prices, on debts and on who owns the land and the grain.
+    nino_como: 'The map shows sea surface temperature, since January 2026, minus the 1991–2020 average for the same date, in half-degree cells, with one image every two weeks and a transition between them. The figure is the weekly anomaly of the Niño 3.4 region: from 5° N to 5° S and from 120° to 170° W.'
+    nino_fuente: 'Sources: NOAA (OISST v2.1 and Climate Prediction Center indices, week of {fecha_n}); FAO and WFP (26 November 2026); WFP (5 August 2026).'
+    panel_glaciares: Ice lost by glaciers, 1979–2025
+    panel_glaciares_texto: Gigatonnes by region. In all, {gl}.
+    panel_casquetes: Greenland and Antarctica
+    panel_casquetes_texto: The two great ice sheets are not among those points. Between 2002 and 2025, according to
+      NASA’s satellites, Greenland lost some 264 gigatonnes a year and Antarctica some 135.
+    panel_hoy: The frozen sea, today
+    panel_hoy_texto: Millions of square kilometres, average of the five days to {fecha_h}, beside the 1981–2010 average for the same dates.
+    hoy_artico: Arctic
+    hoy_antartida: Antarctica
+    hoy_media: 1981–2010 average
+    hielo_como: The frozen sea is the average ice concentration in the month of each hemisphere’s minimum, measured
+      by satellites in 25-kilometre cells. The circle around the pole that the satellites cannot reach is taken as covered.
+      Extent counts the area with at least 15% ice. The line joins the points where the average concentration in 1979–1990
+      was 30%. Glacier loss is estimated with a model calibrated on height and gravity measurements; each point lights
+      up in the year in which its region loses another 2 gigatonnes.
+    hielo_fuente: 'Sources: NSIDC (Sea Ice Index v4); Anilkumar, Bamber, Maussion and Zemp (2026); NASA (GRACE and GRACE-FO);
+      Natural Earth.'
+    panel_petroleo: Who extracts oil, {anio}
+    panel_petroleo_texto: Millions of tonnes.
+    panel_quema: Gas burnt off at the wells, {anio}
+    panel_quema_texto: Billions of cubic metres.
+    petroleo_como: Oil production of each country, converted from energy to tonnes. The production of the USSR is divided
+      among its republics according to what each one produced in 1985. The places come from a world catalogue of wells,
+      fields, platforms and flares. Each country has as many points as millions of tonnes, scattered at random with
+      more weight where there is more production or more flaring. Flaring has been measured by satellite since 2012;
+      the flames on the map are those of 2025.
+    petroleo_fuente: 'Sources: Energy Institute and The Shift Data Portal, via Our World in Data (to 2024); OGIM v3.1
+      (Environmental Defense Fund and MethaneSAT, 2026).'
+    panel_clases: By type of facility
+    panel_clases_texto: Millions of tonnes of CO₂ in 2021; in brackets, the number of facilities.
+    panel_mayores: The largest
+    panel_mayores_texto: Millions of tonnes of CO₂ in 2021.
+    plantas_como: 'Catalogue of power stations, steelworks and cement works from the European CORSO project, with their
+      emissions in 2021: {gt} billion tonnes. It does not include refineries, petrochemicals, transport or housing.
+      The percentage compares that sum, without biomass, with the world’s fossil emissions in the same year. For many
+      facilities the emission is an estimate.'
+    plantas_fuente: 'Sources: Guevara et al. (2026), CORSO catalogue v2.6.1; Global Carbon Budget, via Our World in
+      Data.'
+    r01: Alaska
+    r02: Western Canada and US
+    r03: Canadian Arctic, north
+    r04: Canadian Arctic, south
+    r05: Edges of Greenland
+    r06: Iceland
+    r07: Svalbard
+    r08: Scandinavia
+    r09: Russian Arctic
+    r10: North Asia
+    r11: Alps
+    r12: Caucasus
+    r13: Central Asia
+    r14: Karakoram and western Himalayas
+    r15: Eastern Himalayas
+    r16: Tropical zones
+    r17: Southern Andes
+    r18: New Zealand
+    r19: Antarctic islands
+  aceleracion:
+    nombre: Acceleration
+    titulo: From the steam engine to artificial intelligence
+    valor: '{n}%'
+    cifra: of the world’s population lives in countries already reached by {tecnica} ({anio})
+    glosa: Each capital introduces the new technique to obtain an extra surplus value; once they all have it, the advantage
+      disappears and the race starts again from higher up. The railway took {a} years to reach half of the world’s population;
+      the internet, {b}; generative AI, less than three.
+    ola_ferrocarril: 'Steam: the railway'
+    ola_telefono: 'Electricity: the telephone'
+    ola_automovil: 'Assembly line: the motor car'
+    ola_internet: 'Microelectronics: the internet'
+    ola_ia: Generative artificial intelligence
+    nota: 'Colour: latest technique to reach each country; under its name, the year. To arrive is not to become widespread:
+      the first railway line is enough, or 1 user per 1,000 inhabitants. The sign ‘<’ means that the series begins when
+      the technique had already arrived'
+    tec_ferrocarril: the railway
+    tec_telefono: the telephone
+    tec_automovil: the motor car
+    tec_television: television
+    tec_movil: the mobile phone
+    tec_internet: the internet
+    tec_ia: generative AI
+    nom_ferrocarril: Railway
+    nom_telefono: Telephone
+    nom_automovil: Motor car
+    nom_television: Television
+    nom_movil: Mobile phone
+    nom_internet: Internet
+    nom_ia: Generative AI
+    menos: less than {n}
+    panel_olas: Years each technique takes to go around the world
+    panel_olas_texto: From the first country until the countries reached add up to half of the world’s population.
+    panel_vapor: Power accelerates too
+    panel_vapor_texto: Between 1720 and 1920, the power of the world’s steam engines doubled every {vapor} years. Between
+      1971 and 2003, the transistors on a microprocessor doubled every {chip} years. The computation used to train the
+      most advanced language models has doubled every five months since 2020.
+    panel_estadios: Waves and stages
+    panel_estadios_texto: |-
+      That technology spreads faster is not enough to separate stages of real subsumption. A new stage begins when a crisis can only be overcome by restructuring the capital relation and the world division of labour.
+      That break does not happen everywhere at the same time. The map shows why it does not fit into a single date: when electricity is already driving the factories of some countries, steam has not yet reached others.
+    como: 'Railway: first year with track in service in the country’s present territory. Telephone, motor car, television,
+      mobile phone and internet: first year with 1 or more per 1,000 inhabitants. The population used for the percentage
+      is that of 2000, so that only the countries reached change. Countries and years are missing from the older series.
+      There is no annual series for generative AI: Microsoft’s report for the first half of 2025 already gives, in the
+      147 economies it measures, use by 4.6% or more of the working-age population; it is counted from November 2022,
+      when ChatGPT appeared. These techniques are chosen because there are data by country: they are an indication of
+      each technical epoch, not its definition.'
+    fuente: 'Sources: Nemet et al. (2023), *Historical Adoption of Technologies* v1.5; ITU, via Our World in Data; Microsoft
+      AI Economy Institute (January 2026); Epoch AI (November 2026).'
   robots:
     nombre: Robots
     altura: 'Height: the same density'
@@ -599,6 +791,44 @@ escenas:
       cifra_5: countries take out more water than they have for a year
       texto_5: Out of every ten litres of fresh water used in the world, seven go to crops and livestock. Some
         countries take water that was left underground thousands of years ago. That water does not come back.
+    clima:
+      nombre: The heat
+      titulo: How much has the Earth warmed up?
+      cifra: more than 150 years ago, in {anio}
+      texto: Watch the colours change from blue to orange. It all began when the factories of England burnt coal to drive
+        their machines. The smoke stays in the air and keeps the heat in, like a blanket.
+      pista: Press ‘El Niño’ and you will see the sea that warmed up in 2026.
+      pensar: If we have known for so long that burning coal and oil heats the Earth, why is more and more of it burnt?
+      lejos: 'A company makes a profit if it sells more cheaply than the others, and for that it needs a lot of energy.
+        The damage to the climate does not appear in its accounts. That is why it is not enough for each person to behave
+        well: we have to ask who decides what is produced, and what for. That is what the critique of **capital** studies.'
+      titulo_1: What is El Niño?
+      cifra_1: 'more than normal: that was the sea in the week of {fecha}'
+      texto_1: 'Every few years, the water of the Pacific warms up and changes the weather in half the world: in some
+        places it rains too much and in others it does not rain at all. It has always happened. What is new is that the
+        sea was already warm beforehand.'
+      titulo_2: Where is the ice?
+      cifra_2: square kilometres of frozen sea were left around the North Pole in September {anio}
+      texto_2: 'The orange line shows how far the ice reached about 40 years ago. Each light blue point is ice lost by
+        the mountains: just one weighs the same as 2 billion cars.'
+      titulo_3: Where does oil come from?
+      cifra_3: tonnes of oil were taken out of the ground in {anio}
+      texto_3: Each point is a million tonnes. In 1900 almost all of it came from the United States and from Baku, beside
+        the Caspian Sea. The flames are gas burnt off at the wells because it does not suit the companies to use it.
+      titulo_4: Who makes the most smoke?
+      cifra_4: of the smoke that heats the planet comes from {n} places
+      texto_4: They are power stations, steelworks and cement works. The bigger the light, the more smoke they give off.
+    aceleracion:
+      nombre: The machines
+      titulo: Why does everything change faster and faster?
+      cifra: of the world’s people live in countries already reached by {tecnica} ({anio})
+      texto: Each colour is an invention going around the world. The train took {a} years to reach half of the people.
+        The internet took {b}. Artificial intelligence, less than three.
+      pista: Press the button and watch each wave run faster than the one before.
+      pensar: If machines do so much work for us, why don’t we have more free time?
+      lejos: A company buys a new machine to produce more cheaply than the others. It earns a lot, until the others buy
+        the same one. Then a better one has to be found. Marx gave the name **relative surplus value** to what capital
+        gains when machines shorten the part of the day in which each worker produces what they need to live.
     robots:
       nombre: The robots
       titulo: Where do robots work?
@@ -1054,6 +1284,11 @@ escenas:
   - clave: LBY-2026-09
     nombre: Teachers' strike
 mandos:
+  flujos_calor: Warming since 1850
+  flujos_nino: The El Niño of 2026
+  flujos_hielo: Ice lost
+  flujos_petroleo: Oil extraction
+  flujos_plantas: Power stations, steelworks and cement works
   flujos_relaves: Tailings failures
   flujos_bosques: Forest lost
   flujos_agua: Water stress
