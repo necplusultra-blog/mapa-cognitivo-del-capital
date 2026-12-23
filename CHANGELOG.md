@@ -28,7 +28,12 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Robots**: robots industriales en uso y por cada 10.000 proletarios productivos, y puertos con terminales automatizadas.
 - **IA**: inversión trimestral de las corporaciones de EE.UU. y de China, y valor de los laboratorios, Anthropic incluida; gráfico nuevo en el capítulo «Inteligencia artificial».
 - **Metabolismo**: emisiones de CO₂ por país desde 1850, emisiones que cambian de país por el comercio, y el derrame de Los Bronces en el río Mapocho.
-- Cuatro descargas nuevas. Todo en español e inglés, con versión pedagógica.
+- Cuatro miradas más en «Metabolismo»: el lodo de Mariana día a día hasta el mar, con Brumadinho; 60 rupturas de relaves desde 1960, con un punto de luz por cada persona muerta o desaparecida; el bosque perdido por cambio permanente del uso del suelo, 2001–2024; y el agua dulce extraída sobre la disponible.
+- Siete descargas nuevas. Todo en español e inglés, con versión pedagógica; cada mirada tiene su propio texto pedagógico.
+
+**Lectura completa** (23 de diciembre)
+
+- Tres secciones nuevas, «La reproducción de la vida», «Apropiación y violencia» y «China: la barrera repuesta en la escala más grande», y la conclusión, «Lo que el mapa permite decir». El antagonismo de clase queda justo antes de la conclusión.
 
 **Billonarios y nuevas formas de reacción** (22 de diciembre, decisiones de Pablo Jiménez Cea)
 

@@ -96,6 +96,11 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco Mundial y FMI (2021). *Global Shipping Traffic Density* (señales AIS, enero de 2015 a febrero de 2021). World Bank Data Catalog. https://datacatalog.worldbank.org/search/dataset/0037580
 - FMI y Universidad de Oxford (2026). *PortWatch: Daily Chokepoints Data* (tabla mensual de DataHub, hasta noviembre de 2026). https://portwatch.imf.org
 - Global Carbon Project (2026). *Global Carbon Budget* (vía Our World in Data, «CO₂ emissions»). https://ourworldindata.org/co2-emissions
+- Global Forest Watch (2025). *Tree Cover Loss by Dominant Driver* (University of Maryland, WRI & Google DeepMind; vía Our World in Data). https://ourworldindata.org/grapher/tree-cover-loss-by-dominant-driver
+- FAO (2026). *AQUASTAT*, indicador 6.4.2 (vía Our World in Data). https://ourworldindata.org/water-use-stress
+- IBAMA (2016). *Nota Técnica nº 001/2016* (desastre de Mariana). Brasília. https://www.ibama.gov.br
+- Singh, C. et al. (2026). *Deforestation embedded in trade* (vía Our World in Data). https://ourworldindata.org/grapher/net-deforestation-in-trade
+- WISE Uranium Project (2026). *Chronology of major tailings dam failures* (consultada el 22 de diciembre de 2026). https://www.wise-uranium.org/mdaf.html
 - International Federation of Robotics (2025 y 2026). *World Robotics: Industrial Robots*. Fráncfort del Meno: IFR (instalaciones por país, vía Our World in Data; robots en uso por país, vía Businesses Enclave).
 - Knatz, G., Notteboom, T. y Pallis, A. A. (2022). Container terminal automation: revealing distinctive terminal characteristics and operating parameters. *Maritime Economics & Logistics*. https://pmc.ncbi.nlm.nih.gov/articles/PMC9331010/
 - Oak Ridge National Laboratory (2000). *Global Shipping Lane Network*, en la versión de Eurostat (SeaRoute) y del paquete searoute 1.7.1 para Python.

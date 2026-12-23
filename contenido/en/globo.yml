@@ -66,6 +66,7 @@ escenas:
     forma_2: Billionaires
     escenas: Scenes
   leyenda:
+    relaves: 'Mud stain: tailings failure; each point, one person dead'
     rutas: 'Ships under way: one wake per ship; amber oil and gas, pale green dry bulk, blue containers'
     emisiones: 1 million tonnes of CO₂ per year
     robots: 100 industrial robots in use
@@ -246,6 +247,104 @@ escenas:
       **19–22 December.** A new spill turns the river green and the company admits that it cannot contain it. The environmental regulator (SMA) contradicts the company and files its third criminal complaint.
     bronces_fuente: 'Sources: BioBioChile (8 and 21 Dec 2026), Interferencia (20 Dec), La Tercera (3 Dec), Publimetro
       and El Mostrador (22 Dec), mapochoverde.cl. Ongoing emergency: figures as of 22 December 2026.'
+    foco_2: Doce River
+    foco_3: Tailings
+    foco_4: Forests
+    foco_5: Water
+    titulo_2: 'Mariana: from the dam to the sea'
+    valor_2: '{n} km'
+    cifra_2: of rivers covered in mud by {dia}
+    glosa_2: 'On 5 November 2015 the Fundão dam gave way in Minas Gerais. It belonged to Samarco, a company
+      owned by Vale and BHP. Nineteen people died, and the mud from the iron mine ran down the Doce River
+      to the Atlantic. Three years later, some 70 kilometres away, another Vale dam gave way in Brumadinho:
+      270 dead, most of them mine workers.'
+    titulo_3: Tailings failures since 1960
+    valor_3: '{n}'
+    cifra_3: dead and missing in {casos} failures, from 1960 to {anio}
+    glosa_3: 'Saving on the dam is economising on constant capital at the expense of those who work in the
+      mine and live downstream. Capitalist production develops only by ‘undermining, at the same time, the
+      two springs of all wealth: the earth and the worker’ (Marx, 2018, pp. 612–613).'
+    titulo_4: The forest that does not come back
+    valor_4: '{n}m'
+    cifra_4: hectares lost to permanent land-use change, from 2001 to {anio}
+    glosa_4: '{agr} went to farming and livestock. Brazil and Indonesia account for {dos}. The cleared land
+      enters circulation as a commodity; the time the forest took to grow appears in no account.'
+    titulo_5: Not enough water
+    valor_5: '{n}'
+    cifra_5: countries withdraw more fresh water in a year than they have available ({anio})
+    glosa_5: 'Seven out of every ten litres go to irrigation and livestock. The national average hides the
+      river basins: Chile appears with only {chl}, because the rivers of the south conceal the drought of
+      the mining north and of the export valleys.'
+    clave_lodo: Rivers and sea covered by the mud
+    clave_mancha: 'Mud stain: volume released (proportional area, not the real one)'
+    clave_muertos: 'One point of light: one person dead or missing'
+    nota_2: The failure, the arrival at Candonga after 18 hours and the arrival at the sea on 21 November
+      are documented; between those points the advance is interpolated. The shape of the plume at sea is illustrative
+    nota_3: Failures with 10 or more deaths, or 1 million cubic metres or more. The record is not exhaustive
+    nota_4: 'Colour and sinking: millions of hectares lost since 2001'
+    nota_5: 'Colour and sinking: fresh water withdrawn as a share of what is available'
+    fijo_5: Data for 2023
+    muertos: dead
+    tip_muertos: '{n} dead and missing'
+    tip_volumen: '{n} million m³ released'
+    panel_muertos: Deadliest failures, 1960–{anio}
+    panel_muertos_texto: '{casos} failures; {n} dead and missing in total.'
+    relaves_marx: '‘Capitalist production, therefore, develops the technique and the combination of the social
+      process of production only by undermining, at the same time, the two springs of all wealth: the earth
+      and the worker’ (Marx, 2018, pp. 612–613).'
+    panel_volumen: Largest releases, 1960–{anio}
+    panel_volumen_texto: Millions of cubic metres; in some cases the source gives tonnes.
+    relaves_como: 'Failures and spills in the WISE Uranium Project chronology that caused 10 or more deaths,
+      counting the missing, or released at least 1 million cubic metres or tonnes: 60 cases between 1960 and
+      2025. Collapses of waste heaps with 10 or more deaths are included, such as those at the Hpakant jade
+      mines in Myanmar; those at the Mae Moh lignite mine in Thailand, which are not tailings, are left out.
+      The Longjiaoshan case, which the chronology lists twice, is counted once. For Brumadinho the official
+      count is used. Locations are approximate. Missing are the failures nobody recorded and the slow damage:
+      the water, the soil and the health of those who went on living there.'
+    relaves_fuente: 'Source: WISE Uranium Project, *Chronology of major tailings dam failures* (accessed 22
+      December 2026). Doce River: Natural Earth and IBAMA.'
+    doce: Mariana, 5 November 2015
+    doce_texto: |-
+      **The failure.** At about 3.30 pm the Fundão dam gives way. It belongs to Samarco, a company owned by Vale and BHP. The mud buries the village of Bento Rodrigues. Nineteen people die.
+      **The river.** In 18 hours the mud reaches the Candonga reservoir; on 21 November, the Atlantic, after 663 kilometres of rivers. The water supply is cut off in cities such as Governador Valadares and Colatina.
+      **The sea.** The plume reaches at least 170 kilometres of coast, according to the environmental agency IBAMA.
+      **The trial.** In November 2025 the High Court in London finds BHP liable, in a claim brought by about 610,000 people, companies and municipalities. In May 2026 the Court of Appeal refuses it permission to appeal.
+    doce_fuente: 'Sources: IBAMA, technical note 001/2016; Unicamp (2018); *Município de Mariana v BHP Group*
+      (2025); Vale, Form 6-K, second quarter of 2026.'
+    brumadinho: Brumadinho, 25 January 2019
+    brumadinho_texto: Dam B1 of Vale’s Córrego do Feijão mine gives way and the mud runs down to the Paraopeba
+      River. 270 people die, most of them employees of Vale and its contractors; the families count 272, because
+      two women were pregnant. The criminal trial, with 17 defendants, among them Vale and the certifier TÜV
+      SÜD, began on 23 February 2026 and has hearings until May 2027.
+    brumadinho_fuente: 'Sources: Folha de Pernambuco (January 2024), Jovem Pan (February 2025), SBT News and
+      TRF6 (February 2026).'
+    panel_bosque: Forest lost, 2001–{anio}
+    panel_bosque_texto: Millions of hectares.
+    panel_causas: What it was turned into, 2001–2024
+    causa_agricultura: Farming and livestock
+    causa_mineria: Mining and energy
+    causa_urbanizacion: Cities and infrastructure
+    panel_bosque_saldo: Deforestation that changes country, {a}–{b}
+    panel_bosque_saldo_texto: Millions of hectares. With a minus sign, countries that lose forest to produce
+      what others consume; with a plus sign, those that consume what cost forest elsewhere.
+    bosque_como: 'Tree cover loss measured by the University of Maryland from satellite images, broken down
+      by its dominant driver. Only the three drivers that permanently change land use are counted: farming
+      and livestock, mining and energy, and urbanisation. Wildfires, logging and shifting cultivation are
+      left out; they add up to another 338 million hectares. Tree cover includes plantations. The balance
+      between countries comes from another source, with its own method, and covers only what is lost to agriculture
+      and forest plantations.'
+    bosque_fuente: 'Sources: Global Forest Watch (2025) and Singh et al. (2026), via Our World in Data.'
+    panel_agua: Countries that withdraw more than is available, {anio}
+    panel_agua_texto: 'Fresh water withdrawn as a share of available renewable water, net of what ecosystems
+      need. World average: {mundo}.'
+    panel_agua_escala: Bars on a logarithmic scale.
+    panel_agua_otros: Other countries
+    agua_como: 'Indicator 6.4.2 of the Sustainable Development Goals: fresh water withdrawn by agriculture,
+      industry and services, divided by the country’s renewable water once what ecosystems need has been subtracted.
+      It can exceed 100% because fossil aquifers are pumped, or water is desalinated or reused. It is a national,
+      annual average: it does not show the dry basins inside a country with water, as in Chile, or who receives
+      it.'
+    agua_fuente: 'Source: FAO, AQUASTAT (2026), via Our World in Data.'
   robots:
     nombre: Robots
     altura: 'Height: the same density'
@@ -460,6 +559,27 @@ escenas:
       pensar: If a factory makes a river dirty, who pays to clean it?
       lejos: Marx called the exchange between human beings and nature a **metabolism**. Every society needs it. Under
         capitalism it is ruled by profit, and profit does not count the damage.
+      titulo_1: What happened in the Mapocho River?
+      cifra_1: litres of water from a mine went into the river in ten days
+      texto_1: In the mountains near Santiago, Chile, there is a copper mine. At the end of November 2026 it
+        began to spill dirty water. Six plants that clean the water for people’s homes had to stop.
+      titulo_2: How far did the mud go?
+      cifra_2: of rivers with mud on {dia}
+      texto_2: Mines keep their waste behind a wall. In Mariana, Brazil, the wall broke. The mud buried a village
+        and ran down the river for 16 days, all the way to the sea.
+      titulo_3: How many times has the wall broken?
+      cifra_3: people died or went missing in {casos} failures, up to {anio}
+      texto_3: Each stain is a wall that broke. Each point of light is a person. Many of them worked in the
+        mine or lived downstream.
+      titulo_4: Where did the forest go?
+      cifra_4: hectares of forest were lost up to {anio}
+      texto_4: A hectare is a little bigger than a football pitch. Almost all of that forest was cut down to
+        raise cattle or grow things to sell. The countries that have sunk the most are the ones that lost the
+        most.
+      titulo_5: Which countries are running out of water?
+      cifra_5: countries take out more water than they have for a year
+      texto_5: Out of every ten litres of fresh water used in the world, seven go to crops and livestock. Some
+        countries take water that was left underground thousands of years ago. That water does not come back.
     robots:
       nombre: The robots
       titulo: Where do robots work?
@@ -607,6 +727,15 @@ escenas:
         chips, data centres, search engines. Marx distinguishes between producing surplus value and appropriating
         it. In competition, part of the surplus value of the whole society ends up with those who hold that
         advantage.'
+      titulo_1: Who is winning the race?
+      cifra_1: is how far US companies are ahead of Chinese ones in money invested
+      texto_1: 'Each point of light is 100 million dollars spent in three months, mostly on computers and buildings.
+        Blue: the United States. Amber: China. No company wants to stop, because the one that does not invest
+        is left behind.'
+      titulo_2: How much are the companies that make AI worth?
+      cifra_2: 'dollars is what two companies are worth: Anthropic and OpenAI'
+      texto_2: Each point is one billion dollars. That price is not what they earn today. It is what investors
+        believe they will earn some day.
     criminal:
       nombre: The illegal
       titulo: Is the illegal capitalism too?
@@ -906,6 +1035,7 @@ escenas:
   - clave: LBY-2026-09
     nombre: Teachers' strike
 mandos:
+  flujos_relaves: Tailings failures
   flujos_rutas: Shipping routes
   flujos_emisiones: CO₂ emissions
   flujos_robots: Industrial robots

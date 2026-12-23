@@ -33,7 +33,7 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
 
   // flujos activos: varios a la vez (desde el 11 dic. 2026 las capas se combinan libremente)
   function fl(m) { return S.flujos.indexOf(m) >= 0; }
-  var FLUJOS = ['icio', 'mineria', 'rutas', 'emisiones', 'robots', 'ia_comp', 'granero', 'ia', 'armas', 'bases', 'redes', 'muros', 'cocaina', 'oro'];
+  var FLUJOS = ['icio', 'mineria', 'rutas', 'emisiones', 'relaves', 'robots', 'ia_comp', 'granero', 'ia', 'armas', 'bases', 'redes', 'muros', 'cocaina', 'oro'];
 
   // ------------------------------------------------------------------ magnitudes por país y año
   function i(anio) { return D.anios.indexOf(anio); }
@@ -846,7 +846,7 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
         h += '<div class="kicker">' + esc(T('panel.antetitulo_mundo', { anio: S.anio })) + '</div><h2>' + titMundo + '</h2>' + resumenMundo;
         resumenMundo = '';
       } else {
-        h += '<div class="kicker">' + esc(T('panel.antetitulo_capas', { anio: S.anio })) + '</div>';
+        h += '<div class="kicker">' + esc(T('panel.antetitulo_capas', { anio: S.rotulo || S.anio }).replace(S.rotulo === '' ? / · .*$/ : /^$/, '')) + '</div>';
         resumenMundo = '<details class="resumen-mundo"><summary>' + esc(T('panel.antetitulo_mundo', { anio: S.anio })) + ' · ' + titMundo + '</summary>' + resumenMundo + '</details>';
       }
     }
@@ -873,7 +873,7 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
   function seccionFlujos() { return S.flujos.map(seccionFlujo).join(''); }
   function seccionFlujo(m) {
     var h = '';
-    if (['rutas', 'emisiones', 'robots', 'ia_comp'].indexOf(m) >= 0) return motor.seccion ? motor.seccion[m]() : '';
+    if (['rutas', 'emisiones', 'relaves', 'bosques', 'agua', 'robots', 'ia_comp'].indexOf(m) >= 0) return motor.seccion ? motor.seccion[m]() : '';
     if (m === 'granero') return seccionGranero();
     if (m === 'icio' && D.flujos.icio_bilateral) {
       var y = anioBil(S.anio), L = (D.flujos.icio_bilateral.flujos[String(y)] || []);

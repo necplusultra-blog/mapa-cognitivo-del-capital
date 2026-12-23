@@ -1,0 +1,18 @@
+---
+seccion: "08c Conclusion"
+id: conclusion
+menu: "Conclusion: what the map allows us to say"
+---
+## Conclusion: what the map allows us to say
+
+**What it allows us to rule out.** The world mass of surplus labour is not shrinking, and the rate of profit does not recover its post-war level in the broad measures. Neither of the two usual images of the crisis comes out unscathed. That of the breakdown takes for extinction what is displacement and reinstatement. That of endless restructuring takes each displacement as proof that there is no limit. They share an error: they confuse what capital can displace with what no displacement can abolish.
+
+**What it allows us to determine.** The map does not say how much time capital has left. It shows how the field of its countertendencies is articulated today. Exploitation strains a working day whose form limits what each compression of necessary labour yields; this is a property of that form, and the series do not show it decade by decade. The mass is sustained by reabsorbing population with more capital per worker, first in China and now elsewhere. And appropriation grows more than production: through trade, through monopolies, through the titles that put a price on future labour.
+
+**What that articulation does to life.** Hunger amid abundance, unpaid care, past surplus labour turned into power over future labour, populations treated as surplus, permanent war. They are different manifestations and cannot be deduced from one another. What they have in common is that in all of them the reproduction of capital presses on the reproduction of life. The perpetuation of the capital relation and the undermining of its conditions appear as simultaneous moments of one and the same movement, and it becomes increasingly difficult to distinguish the reconstitution of capital from catastrophe.
+
+**A hypothesis, put to the test.** It is to this growing indistinguishability that the hypothesis of borderline capitalism refers: a stage in which capital manages to reproduce itself only by straining its immanent limits to the utmost and reinstating them at a higher degree of productivity and destructiveness. The map does not demonstrate it. It brings into view its phenomenal manifestation and the conditions under which it could prove mistaken: if the rate were to recover its former level in a sustained way without new populations to absorb, if appropriation were to stop growing faster than production, if exploitation could be raised without straining the lives of those who produce.
+
+**The threshold.** There are two points that capital cannot reach, and they are not symmetrical. Necessary labour equal to zero would abolish it from its own side, because without workers to reproduce there is no surplus labour to extract. A working day restricted to necessary labour would abolish it from the side of those who produce: it is the minimum barrier that, on the basis of this mode of production, the working day cannot touch (Marx, 2018, p. 278), and only ‘the abolition of the capitalist form of production’ permits it (Marx, 2018, p. 642). Capital approaches the first point without arriving. The second is beyond its reach, because it belongs not to its movement but to a praxis: that of a class that ceases to reproduce itself as capital’s class (Marx, 2016a, p. 249).
+
+Measurement does not announce that praxis. It shows that the time that could be disposable for all already exists, converted into surplus labour, and that revolt interrupts the normality of that conversion time and again without yet having managed to abolish it. A map serves to find one’s bearings. It walks for no one.

@@ -6,7 +6,10 @@ naturaleza. Reúne archivos de datos_cache/ (rutas, robots, ambiente, ia_compete
   robots    robots industriales en uso (IFR) en los diez países con cifra pública, y robots por 10.000 proletarios
             productivos (cálculo del proyecto: IFR / estimación central).
   ia        inversión trimestral de las grandes corporaciones de la nube de EE.UU. y China, e ingresos y valor de los laboratorios.
-  ambiente  emisiones de CO2 de combustibles fósiles e industria por país desde 1850 (Global Carbon Budget, vía Our World in Data).
+  ambiente  emisiones de CO2 de combustibles fósiles e industria por país desde 1850 (Global Carbon Budget, vía Our World in Data);
+            rupturas y derrames de relaves desde 1960 (WISE Uranium Project: 10 o más muertos, o 1 millón de m3 o de toneladas) y
+            camino del lodo de Mariana hasta el mar; bosque perdido por cambio permanente del uso del suelo, 2001–2024 (Global
+            Forest Watch, vía Our World in Data); extracción de agua dulce sobre la disponible (FAO, ODS 6.4.2).
 """
 import csv, gzip, json, os
 from collections import defaultdict
@@ -45,6 +48,22 @@ def construir(dir_site=None, dir_res=None):
     ys = range(1850, max(A['MUNDO']) + 1); red = lambda z: None if z is None else round(z) if z >= 100 else round(z, 1)
     E = dict(ini=1850, mundo=[red(A['MUNDO'].get(y, (0,))[0]) for y in ys], paises={k: [red(d.get(y, (0,))[0]) for y in ys] for k, d in A.items() if k in G['paises']}, acum={k: round(sum(z[0] for z in d.values()) / 1e3, 2) for k, d in A.items() if k in G['paises'] or k == 'MUNDO'})
     c = max(y for y, z in A['CHN'].items() if z[1]); E['consumo_anio'] = c; E['saldo'] = {k: round((z[1] / 1e6) - z[0]) for k, d in A.items() if k in G['paises'] for z in [d.get(c, (0, None))] if z[1]}
+    # ---- relaves: fecha en años con decimales, lugar, volumen en millones de m3 (o de toneladas), muertos y desaparecidos
+    rv = lee('ambiente', 'relaves_wise.csv'); dec = lambda f: round(int(f[:4]) + (int(f[5:7]) - 1) / 12 + (int(f[8:]) - 1) / 365, 3)
+    E['relaves'] = [[dec(x['fecha']), x['lugar'], x['pais'], float(x['lat']), float(x['lon']), num(x['volumen_millones']), int(x['muertos_y_desaparecidos'] or 0), x['empresa'], x['tipo']] for x in rv]
+    rio = lee('ambiente', 'rio_doce.csv'); tot = float(rio[-1]['km_trazado']); E['rio'] = [[float(x['lon']), float(x['lat']), round(float(x['km_trazado']) / tot, 4)] for x in rio]
+    # ---- bosques: pérdida acumulada, en millones de hectáreas, por agricultura permanente, minería y energía, y urbanización
+    F = defaultdict(dict); fr = lee('ambiente', 'bosques_gfw.csv.gz'); CAU = ('agricultura_ha', 'mineria_energia_ha', 'urbanizacion_ha')
+    for x in fr: F[x['pais']][int(x['anio'])] = [int(x[c]) / 1e6 for c in CAU]
+    yb = range(2001, max(F['MUNDO']) + 1); ac = lambda k: [round(sum(sum(F[k].get(z, (0,))) for z in yb if z <= y), 3) for y in yb]
+    cm = lee('ambiente', 'bosques_comercio.csv.gz'); yc = max(int(x['anio']) for x in cm); sal = defaultdict(float)
+    for x in cm:
+        if int(x['anio']) > yc - 10 and x['pais'] in G['paises']: sal[x['pais']] += float(x['deforestacion_neta_comercio_ha']) / 1e6
+    E['bosque'] = dict(ini=2001, mundo=ac('MUNDO'), causas=[round(sum(F['MUNDO'][y][i] for y in yb), 1) for i in range(3)], paises={k: v for k in F if k in G['paises'] for v in [ac(k)] if v[-1] >= .001}, saldo={k: round(v, 3) for k, v in sal.items() if abs(v) >= .001}, saldo_anios=[yc - 9, yc])
+    # ---- agua: último año con dato
+    W = defaultdict(dict)
+    for x in lee('ambiente', 'agua_fao.csv'): W[x['pais']][int(x['anio'])] = float(x['estres_hidrico_pct'])
+    ya = max(W['MUNDO']); E['agua'] = dict(anio=ya, mundo=W['MUNDO'][ya], paises={k: round(d[ya], 1) for k, d in W.items() if k in G['paises'] and ya in d})
     # ---- descargas y datos del gráfico del capítulo «Inteligencia artificial»
     def csv_(n, cab, filas):
         with open(os.path.join(res, n), 'w', encoding='utf-8', newline='') as f: w = csv.writer(f); w.writerow(cab); w.writerows(filas)
@@ -53,10 +72,14 @@ def construir(dir_site=None, dir_res=None):
     csv_('robots_paises.csv', ['pais', 'anio', 'robots_en_uso', 'robots_por_10000_proletarios_productivos'], [[k, 2024, n, B['dens'].get(k, '')] for k, n in B['uso'].items()] + [['MUNDO', 2024, B['mundo']['2024'], B['dens_mundo']], ['MUNDO', 2025, B['mundo']['2025'], '']])
     ia = lee('ia_competencia.csv'); csv_('ia_competencia.csv', list(ia[0]) + ['inversion_mill_h'], [list(x.values()) + [round(float(x['inversion_musd']) / mu) if x['inversion_musd'] else ''] for x in ia])
     csv_('emisiones_co2_paises.csv', ['pais', 'anio', 'emisiones_mt', 'emisiones_consumo_mt'], [[k, y, round(a, 3), '' if c0 is None else round(c0 / 1e6, 3)] for k in sorted(A) for y, (a, c0) in sorted(A[k].items()) if a or c0])
+    csv_('relaves_rupturas.csv', list(rv[0]), [list(x.values()) for x in rv])
+    csv_('bosques_perdidos_paises.csv', list(fr[0]), [list(x.values()) for x in fr])
+    csv_('agua_estres_paises.csv', ['pais', 'anio', 'extraccion_sobre_agua_disponible_pct'], [[k, y, v] for k in sorted(W) for y, v in sorted(W[k].items())])
     with open(os.path.join(dat, 'ia_competencia.json'), 'w', encoding='utf-8') as f: json.dump(dict(mu=mu, empresas=[{k: e[k] for k in ('n', 'p', 'papel', 'inv', 'est', 'ing', 'val')} for e in I]), f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     O = dict(rutas=R, robots=B, ia=dict(mu=mu, empresas=I), ambiente=E)
     with open(os.path.join(dat, 'globo_capas.json'), 'w', encoding='utf-8') as f: json.dump(O, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
-    print('Capas nuevas del globo:', len(R['estrechos']), 'estrechos,', R['n'], 'meses hasta', meses[-1], '| robots por 10.000:', B['dens'], B['dens_mundo'], '| CO2', E['mundo'][-1], len(E['paises']))
+    print('Capas nuevas del globo:', len(R['estrechos']), 'estrechos,', R['n'], 'meses hasta', meses[-1], '| robots por 10.000:', B['dens'], B['dens_mundo'], '| CO2', E['mundo'][-1], len(E['paises']),
+          '| relaves', len(E['relaves']), 'muertos', sum(x[6] for x in E['relaves']), '| bosque', E['bosque']['mundo'][-1], E['bosque']['causas'], '| agua >100 %:', sum(v > 100 for v in E['agua']['paises'].values()), 'en', ya)
     return O
 
 

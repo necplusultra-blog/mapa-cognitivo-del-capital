@@ -167,3 +167,5 @@ header,main,footer,#rotulos,body::before{transition:opacity 1.1s,visibility 1.1s
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 #panel .ranking.doble .barra-r{height:8px;background:none}#panel .ranking.doble .barra-r>span:first-child{bottom:5px}#panel .ranking.doble .barra-r>span:last-child{top:4px}
+#tiempo.dias #anio{font-size:23px;line-height:1.08;white-space:normal}
+@media (max-width:859px){#tiempo.dias #anio{font-size:17px}}

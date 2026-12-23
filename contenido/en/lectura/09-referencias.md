@@ -23,6 +23,7 @@ menu: References
 
 **Readings in the debate**
 
+- Albanese, F. (2025). *From economy of occupation to economy of genocide. Report of the Special Rapporteur on the situation of human rights in the Palestinian territories occupied since 1967* (A/HRC/59/23). United Nations Human Rights Council.
 - World Bank [Datta, N., Rong, C., Singh, S., Stinshoff, C. et al.] (2023). *Working Without Borders: The Promise and Peril of Online Gig Work*. Washington, D.C.: World Bank. http://hdl.handle.net/10986/40066
 - BLS (2018). Electronically mediated work: new questions in the Contingent Worker Supplement. *Monthly Labor Review*, September. Washington, D.C.: U.S. Bureau of Labor Statistics. https://www.bls.gov/opub/mlr/2018/article/electronically-mediated-work-new-questions-in-the-contingent-worker-supplement.htm
 - Carchedi, G. and Roberts, M. (Eds.). (2018). *World in Crisis: A Global Analysis of Marx's Law of Profitability*. Chicago: Haymarket Books.
@@ -34,6 +35,7 @@ menu: References
 - Dyer-Witheford, N., Kjøsen, A. M. and Steinhoff, J. (2024). *Poder inhumano. Inteligencia artificial y el futuro del capitalismo*. Buenos Aires: Prometeo.
 - Eurofound (2007). *Fourth European Working Conditions Survey*. Luxembourg: Publications Office of the European Union.
 - Eurofound (2025). *European Working Conditions Survey 2024: Overview report*. Luxembourg: Publications Office of the European Union.
+- Fortunati, L. (2019). *El arcano de la reproducción. Amas de casa, prostitutas, obreros y capital*. Madrid: Traficantes de Sueños.
 - Heinrich, M. (2013). Crisis Theory, the Law of the Tendency of the Profit Rate to Fall, and Marx's Studies in the 1870s. *Monthly Review*, 64(11).
 - Heinrich, M. (2014). *Die Wissenschaft vom Wert* (6th ed.). Münster: Westfälisches Dampfboot.
 - Kliman, A. (2012). *The Failure of Capitalist Production: Underlying Causes of the Great Recession*. London: Pluto Press.

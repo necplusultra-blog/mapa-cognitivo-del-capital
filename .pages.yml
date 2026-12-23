@@ -1599,6 +1599,9 @@ content:
               - name: ia_comp
                 label: "Capa: ia_comp"
                 type: text
+              - name: relaves
+                label: "Capa: relaves"
+                type: string
           - name: proletariado
             label: "Escena: Proletariado"
             type: object
@@ -1895,6 +1898,186 @@ content:
                 type: text
               - name: bronces_fuente
                 label: "Los Bronces: fuentes"
+                type: text
+              - name: foco_2
+                label: "Río Doce: botón"
+                type: string
+              - name: foco_3
+                label: "Relaves: botón"
+                type: string
+              - name: foco_4
+                label: "Bosques: botón"
+                type: string
+              - name: foco_5
+                label: "Agua: botón"
+                type: string
+              - name: titulo_2
+                label: "Río Doce: título"
+                type: string
+              - name: valor_2
+                label: "Río Doce: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra_2
+                label: "Río Doce: qué mide la cifra"
+                type: string
+              - name: glosa_2
+                label: "Río Doce: texto breve"
+                type: text
+              - name: titulo_3
+                label: "Relaves: título"
+                type: string
+              - name: valor_3
+                label: "Relaves: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra_3
+                label: "Relaves: qué mide la cifra"
+                type: string
+              - name: glosa_3
+                label: "Relaves: texto breve"
+                type: text
+              - name: titulo_4
+                label: "Bosques: título"
+                type: string
+              - name: valor_4
+                label: "Bosques: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra_4
+                label: "Bosques: qué mide la cifra"
+                type: text
+              - name: glosa_4
+                label: "Bosques: texto breve"
+                type: text
+              - name: titulo_5
+                label: "Agua: título"
+                type: string
+              - name: valor_5
+                label: "Agua: cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra_5
+                label: "Agua: qué mide la cifra"
+                type: text
+              - name: glosa_5
+                label: "Agua: texto breve"
+                type: text
+              - name: clave_lodo
+                label: "Leyenda: ríos con lodo"
+                type: string
+              - name: clave_mancha
+                label: "Leyenda: mancha de lodo"
+                type: text
+              - name: clave_muertos
+                label: "Leyenda: puntos de luz"
+                type: string
+              - name: nota_2
+                label: "Río Doce: nota de la leyenda"
+                type: text
+              - name: nota_3
+                label: "Relaves: nota de la leyenda"
+                type: text
+              - name: nota_4
+                label: "Bosques: nota de la leyenda"
+                type: string
+              - name: nota_5
+                label: "Agua: nota de la leyenda"
+                type: string
+              - name: fijo_5
+                label: "Agua: fecha de los datos"
+                type: string
+              - name: muertos
+                label: "Palabra «muertos» en los rótulos"
+                type: string
+              - name: tip_muertos
+                label: "Al pasar el cursor: muertos"
+                type: string
+              - name: tip_volumen
+                label: "Al pasar el cursor: volumen"
+                type: string
+              - name: panel_muertos
+                label: "Panel, relaves: título de los muertos"
+                type: string
+              - name: panel_muertos_texto
+                label: "Panel, relaves: explicación de los muertos"
+                type: string
+              - name: panel_volumen
+                label: "Panel, relaves: título del volumen"
+                type: string
+              - name: panel_volumen_texto
+                label: "Panel, relaves: explicación del volumen"
+                type: string
+              - name: relaves_como
+                label: "Relaves: ¿cómo se calcula?"
+                type: text
+              - name: relaves_fuente
+                label: "Relaves: fuente"
+                type: text
+              - name: doce
+                label: "Mariana: título en el panel"
+                type: string
+              - name: doce_texto
+                label: "Mariana: cronología (un párrafo por línea)"
+                type: text
+              - name: doce_fuente
+                label: "Mariana: fuentes"
+                type: text
+              - name: brumadinho
+                label: "Brumadinho: título en el panel"
+                type: string
+              - name: brumadinho_texto
+                label: "Brumadinho: texto"
+                type: text
+              - name: brumadinho_fuente
+                label: "Brumadinho: fuentes"
+                type: text
+              - name: panel_bosque
+                label: "Panel, bosques: título"
+                type: string
+              - name: panel_bosque_texto
+                label: "Panel, bosques: explicación"
+                type: string
+              - name: panel_causas
+                label: "Panel, bosques: título de las causas"
+                type: string
+              - name: causa_agricultura
+                label: "Causa: agricultura"
+                type: string
+              - name: causa_mineria
+                label: "Causa: minería"
+                type: string
+              - name: causa_urbanizacion
+                label: "Causa: ciudades"
+                type: string
+              - name: panel_bosque_saldo
+                label: "Panel, bosques: título del comercio"
+                type: string
+              - name: panel_bosque_saldo_texto
+                label: "Panel, bosques: explicación del comercio"
+                type: text
+              - name: bosque_como
+                label: "Bosques: ¿cómo se calcula?"
+                type: text
+              - name: bosque_fuente
+                label: "Bosques: fuentes"
+                type: text
+              - name: panel_agua
+                label: "Panel, agua: título"
+                type: string
+              - name: panel_agua_texto
+                label: "Panel, agua: explicación"
+                type: text
+              - name: panel_agua_escala
+                label: "Panel, agua: nota de la escala"
+                type: string
+              - name: panel_agua_otros
+                label: "Panel, agua: otros países"
+                type: string
+              - name: agua_como
+                label: "Agua: ¿cómo se calcula?"
+                type: text
+              - name: agua_fuente
+                label: "Agua: fuente"
+                type: string
+              - name: relaves_marx
+                label: "Relaves: cita de Marx (panel)"
                 type: text
           - name: robots
             label: "Escena: Robots"
@@ -2424,6 +2607,51 @@ content:
                   - name: lejos
                     label: "Para ir más lejos"
                     type: text
+                  - name: titulo_1
+                    label: "Los Bronces: título"
+                    type: string
+                  - name: cifra_1
+                    label: "Los Bronces: qué mide la cifra"
+                    type: string
+                  - name: texto_1
+                    label: "Los Bronces: texto"
+                    type: text
+                  - name: titulo_2
+                    label: "Río Doce: título"
+                    type: string
+                  - name: cifra_2
+                    label: "Río Doce: qué mide la cifra"
+                    type: string
+                  - name: texto_2
+                    label: "Río Doce: texto"
+                    type: text
+                  - name: titulo_3
+                    label: "Relaves: título"
+                    type: string
+                  - name: cifra_3
+                    label: "Relaves: qué mide la cifra"
+                    type: string
+                  - name: texto_3
+                    label: "Relaves: texto"
+                    type: text
+                  - name: titulo_4
+                    label: "Bosques: título"
+                    type: string
+                  - name: cifra_4
+                    label: "Bosques: qué mide la cifra"
+                    type: string
+                  - name: texto_4
+                    label: "Bosques: texto"
+                    type: text
+                  - name: titulo_5
+                    label: "Agua: título"
+                    type: string
+                  - name: cifra_5
+                    label: "Agua: qué mide la cifra"
+                    type: string
+                  - name: texto_5
+                    label: "Agua: texto"
+                    type: text
               - name: robots
                 label: "Los robots"
                 type: object
@@ -2708,6 +2936,24 @@ content:
                   - name: lejos
                     label: "Para ir más lejos"
                     type: text
+                  - name: titulo_1
+                    label: "Inversión: título"
+                    type: string
+                  - name: cifra_1
+                    label: "Inversión: qué mide la cifra"
+                    type: text
+                  - name: texto_1
+                    label: "Inversión: texto"
+                    type: text
+                  - name: titulo_2
+                    label: "Laboratorios: título"
+                    type: string
+                  - name: cifra_2
+                    label: "Laboratorios: qué mide la cifra"
+                    type: string
+                  - name: texto_2
+                    label: "Laboratorios: texto"
+                    type: text
               - name: criminal
                 label: "Lo ilegal"
                 type: object
@@ -2920,6 +3166,9 @@ content:
             type: string
           - name: flujos_emisiones
             label: "Capa en los mandos: Emisiones de CO₂"
+            type: string
+          - name: flujos_relaves
+            label: "Capa en los mandos: Rupturas de relaves"
             type: string
           - name: flujos_robots
             label: "Capa en los mandos: Robots industriales"

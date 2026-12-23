@@ -16,6 +16,7 @@ export async function crear(M) {
   function ponerMes(m) { const i = mesI(m); metaSu = Math.min(1, razon(1, i)); metaHo = Math.min(1, razon(6, i)); if (hechas.rutas) estrechos(i); }
   function cuadro(dt) {   // el tráfico se apaga y se enciende sin saltos
     const x = Math.min(1, dt * 2.4); U.uSu.value += (metaSu - U.uSu.value) * x; U.uHo.value += (metaHo - U.uHo.value) * x;
+    if (U.uAR) U.uAR.value += (metaAR - U.uAR.value) * Math.min(1, dt * 6);
     const v = capas.rutas ? capas.rutas.v : 0; U.uMarV.value = v; if (v > 0) U.uMarK.value.set(U.uSu.value, U.uHo.value);
   }
   function estrechos(i) {
@@ -94,12 +95,61 @@ export async function crear(M) {
     'uniform float op; varying vec2 u; varying float a,f; void main(){ float d=dot(u,u); if(d>1.) discard; float k=exp(-d*3.)*(1.-d)*a*op; gl_FragColor=vec4(mix(vec3(1.25,.47,.13),vec3(.34,.15,.10),sqrt(f))*k*.34,k*.26); }', { op, uQ: { value: LE } })), op);
     marcas('m_desastres', [{ tipo: 'desastre', lat: -33.15, lng: -70.28, px: 7, tip: `<b>${X('metabolismo.bronces')}</b>` }]); ponerAnioA(est.anioA);
   }
-  const HACE = { rutas, robots, emisiones };
+
+  // ---------- relaves: cada ruptura es una mancha de lodo (superficie según el volumen vertido) y un punto de luz por cada muerto;
+  //            el lodo de Mariana baja por el Gualaxo del Norte, el Carmo y el Doce hasta el mar, y allí la pluma sigue la costa
+  const RV = AM.relaves, FR = [[0, 0], [.75, .129], [16, 1]], frente = d => { for (let i = 1; i < 3; i++) if (d <= FR[i][0]) { const [a, b] = [FR[i - 1], FR[i]]; return a[1] + (b[1] - a[1]) * (d - a[0]) / (b[0] - a[0]); } return 1; };
+  U.uAR = { value: 2027 }; U.uDia = { value: 63 }; U.uFre = { value: 1 }; let metaAR = 2027;
+  function relojes() { const m = M.mirada(); metaAR = m === 3 ? est.anioR + .999 : 2027; U.uDia.value = m === 2 ? est.diaD : 63; U.uFre.value = frente(U.uDia.value); if (U.uAR.value > metaAR) U.uAR.value = metaAR; }
+  const RUIDO = `float hz(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float rz(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hz(i),hz(i+vec2(1.,0.)),f.x),mix(hz(i+vec2(0.,1.)),hz(i+vec2(1.,1.)),f.x),f.y); }
+      float fz(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*rz(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return s/.9375; }`, CERCA = 'clamp((length(cameraPosition)-1.12)/1.9,.13,1.)';
+  function relaves() {
+    const op = { value: 0 }, op2 = { value: 0 }, L = RV.filter(x => x[5]), g = new THREE.InstancedBufferGeometry(); g.setIndex([0, 1, 2, 2, 1, 3]); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], 3)); g.instanceCount = L.length;
+    g.setAttribute('q', new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap((x, i) => [x[4], x[3], Math.max(.0035, .0064 * Math.sqrt(x[5])), (i * .618) % 1])), 4)); g.setAttribute('y', new THREE.InstancedBufferAttribute(new Float32Array(L.map(x => x[0])), 1));
+    capa('relaves', new THREE.Mesh(g, mat({ ...M.normal, side: THREE.DoubleSide }, `attribute vec4 q; attribute float y; uniform float uAR; varying vec2 u; varying float f,ed; varying vec3 n0;
+      void main(){ ed=uAR-y; if(ed<=0.){ gl_Position=vec4(2.); return; } vec3 P=sitio(q.xy),e=normalize(cross(vec3(0.,1.,0.),P)),n=cross(P,e); u=position.xy*1.5; f=q.w; n0=P; float k=q.z*${CERCA}*(.25+.75*(1.-exp(-ed*5.)));
+        vec3 p=normalize(P+(e*u.x+n*u.y)*k)*(1.0028+alto(q.xy)); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`, RUIDO + `
+      uniform float op; uniform vec3 uS; varying vec2 u; varying float f,ed; varying vec3 n0;
+      void main(){ float a=atan(u.y,u.x),d=length(u),n=fz(u*2.1+f*31.),m=fz(u*7.+f*57.); float b=d+(n-.5)*1.15+(m-.5)*.28; float x=smoothstep(.96,.70,b); if(x<.01) discard;
+        float h=smoothstep(.95,.15,b); vec3 c=mix(vec3(.17,.070,.028),vec3(.42,.20,.085),h*.55+m*.45); c*=.55+.9*smoothstep(.72,.95,b)*.35+.35*n; c+=vec3(.9,.34,.10)*exp(-ed*3.)*1.6;
+        gl_FragColor=vec4(c*(.42+.95*smoothstep(-.15,.45,dot(n0,uS))),x*.93*op); }`, { op })), op);
+    // los muertos: un punto por persona, alrededor del lugar
+    const N0 = RV.reduce((t, x) => t + x[6], 0), a = new Float32Array(N0 * 3), o = new Float32Array(N0 * 4); let j = 0;
+    for (const x of RV) for (let i = 0; i < x[6]; i++) { const v = Math.sqrt((i + .5) / x[6]) * .00155 * Math.sqrt(x[6]) * (.90 + .2 * Math.random()), t = i * 2.39996; a.set([x[4], x[3], 0], j * 3); o.set([v * Math.cos(t), v * Math.sin(t), x[0], Math.random()], j * 4); j++; }
+    const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.BufferAttribute(a, 3)); h.setAttribute('q', new THREE.BufferAttribute(o, 4));
+    capa('relaves', new THREE.Points(h, mat({ ...suma, depthTest: false }, `attribute vec4 q; uniform float uAR,uPx,uT,op; varying float a;
+      void main(){ float ed=uAR-q.z; if(ed<=0.||op<.003){ gl_Position=vec4(2.); gl_PointSize=0.; return; } vec3 P=sitio(position.xy),e=normalize(cross(vec3(0.,1.,0.),P)),n=cross(P,e); float s=1.-exp(-ed*4.);
+        vec3 p=normalize(P+(e*q.x+n*q.y)*s*max(.42,${CERCA}))*(1.0045+alto(position.xy)+(1.-s)*.05*q.w); vec4 m=modelViewMatrix*vec4(p,1.); a=(.55+.45*sin(uT*1.1+q.w*40.))*.55+.45; a*=smoothstep(.0,.2,dot(P,normalize(cameraPosition-P)))*(1.+3.*exp(-ed*3.));
+        gl_Position=projectionMatrix*m; gl_PointSize=uPx*clamp(4.2/-m.z,1.8,5.); }`, 'uniform float op; varying float a; void main(){ float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard; gl_FragColor=vec4((vec3(1.,.62,.34)*exp(-d*d*3.6)+vec3(.9,.8,.68)*exp(-d*d*16.))*a*op*1.15,.5); }', { op: op2 })), op2);
+    // el río de lodo
+    const C = AM.rio, nR = C.length, pr = new Float32Array(nR * 6), qr = new Float32Array(nR * 8), ix = []; C.forEach(([lo, la, s], i) => { const A = C[Math.max(0, i - 2)], B = C[Math.min(nR - 1, i + 2)], c = Math.cos(la * .01745), dx = (B[0] - A[0]) * c, dy = B[1] - A[1], l = Math.hypot(dx, dy) || 1; for (const z of [0, 1]) { pr.set([lo, la, 0], (i * 2 + z) * 3); qr.set([-dy / l, dx / l, z * 2 - 1, s], (i * 2 + z) * 4); } if (i < nR - 1) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3); });
+    const gr = new THREE.BufferGeometry(); gr.setAttribute('position', new THREE.BufferAttribute(pr, 3)); gr.setAttribute('q', new THREE.BufferAttribute(qr, 4)); gr.setIndex(ix); const op3 = { value: 0 };
+    capa('relaves', new THREE.Mesh(gr, mat({ ...M.normal, side: THREE.DoubleSide }, `attribute vec4 q; varying vec2 u; varying vec3 n0;
+      void main(){ vec3 P=sitio(position.xy),e=normalize(cross(vec3(0.,1.,0.),P)),n=cross(P,e); u=vec2(q.w,q.z); n0=P; float w=clamp((length(cameraPosition)-1.)*.0040,.0009,.0046)*(.55+.6*q.w); vec3 p=normalize(P+(e*q.x+n*q.y)*q.z*w)*(1.0022+alto(position.xy)); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`, RUIDO + `
+      uniform float op,uFre,uT; uniform vec3 uS; varying vec2 u; varying vec3 n0;
+      void main(){ float v=abs(u.y),n=fz(vec2(u.x*130.-uT*.35,u.y*1.3)),l=.45+.95*smoothstep(-.15,.45,dot(n0,uS)),d=uFre-u.x; float ag=smoothstep(.55,.12,v)*.42; vec3 c=vec3(.16,.27,.34); float a=ag;
+        if(d>0.){ float x=smoothstep(1.,.42,v+(n-.5)*.55); c=mix(vec3(.15,.068,.030),vec3(.34,.175,.082),n*.8+.2*(1.-v)); float fr=exp(-d*90.)*step(uFre,.9995); c+=vec3(.42,.20,.08)*fr; a=max(ag*.6,x*(.95+.05*fr)); }
+        if(a<.01) discard; gl_FragColor=vec4(c*l,a*op); }`, { op: op3 })), op3);
+    // la pluma en el mar: 110 km hacia el norte y 60 hacia el sur de la boca (IBAMA); fuera de la costa, sólo ilustra
+    const gp = new THREE.PlaneGeometry(2.0, 3.4, 24, 40), pp = gp.attributes.position; for (let i = 0; i < pp.count; i++) { pp.setX(i, pp.getX(i) - 39.35); pp.setY(i, pp.getY(i) - 19.35); } const op4 = { value: 0 };
+    capa('relaves', new THREE.Mesh(gp, mat({ ...M.normal, side: THREE.DoubleSide }, 'varying vec2 g; void main(){ g=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(sitio(g)*1.0009,1.); }', RUIDO + `
+      uniform sampler2D uTie; uniform float op,uDia,uT; varying vec2 g;
+      void main(){ float t=clamp((uDia-15.7)/47.,0.,1.); if(t<=0.) discard; float km=-(texture2D(uTie,vec2((g.x+180.)/360.,(g.y+90.)/180.)).r*255.-128.)/127.*44.5; vec2 k=(g-vec2(-39.80,-19.65))*vec2(104.8,111.2);
+        float r=sqrt(t),N=mix(7.,122.,r),S=mix(5.,68.,r),W=mix(7.,30.,r),y=k.y>0.?k.y/N:-k.y/S; vec2 w=vec2(fz(k*.045+uT*.01),fz(k*.045+9.-uT*.008))-.5; float n=fz(k*.075+w*3.5+vec2(0.,-uT*.03)); float of=max(0.,km)/(W*mix(1.,.45,clamp(y,0.,1.)));
+        float a=smoothstep(-2.5,1.,km)*exp(-pow(of,1.35)*1.5)*smoothstep(1.05,.35,y+(n-.5)*.7)*(.35+1.1*n); a+=exp(-dot(k,k)/(90.+500.*r))*.9*smoothstep(-2.5,1.,km); a=clamp(a,0.,1.); if(a<.01) discard;
+        gl_FragColor=vec4(mix(vec3(.34,.27,.14),vec3(.40,.205,.09),smoothstep(.15,.85,a))*(.7+.5*n),a*.92*op); }`, { op: op4 })), op4);
+    M.tocar('relaves', RV.map(x => ({ tipo: 'relave', lat: x[3], lng: x[4], r: Math.max(.012, .0064 * Math.sqrt(x[5] || 0)), tip: `<b>${esc(x[1])}, ${Math.floor(x[0])}</b>${x[7] ? '<br>' + esc(x[7]) : ''}<br><span class="n">${[x[6] ? X('metabolismo.tip_muertos', { n: fmt(x[6]) }) : '', x[5] ? X('metabolismo.tip_volumen', { n: fmt(x[5], x[5] < 10 ? 1 : 0) }) : ''].filter(Boolean).join('; ')}</span>` }))); relojes();
+  }
+  const hastaR = y => RV.filter(x => x[0] < Math.round(y) + 1), sumaM = l => l.reduce((t, x) => t + x[6], 0), bosque = (k, y) => { const v = k ? AM.bosque.paises[k] : AM.bosque.mundo; return v ? v[Math.max(0, Math.min(v.length - 1, Math.round(y) - AM.bosque.ini))] : null; };
+  const sB = AM.bosque.paises, uB = k => sB[k][sB[k].length - 1], TB = AM.bosque.mundo[AM.bosque.mundo.length - 1], criticos = Object.values(AM.agua.paises).filter(v => v > 100).length;
+  const cifrasG = { agr: PCT(AM.bosque.causas[0] / TB * 100), dos: PCT((uB('BRA') + uB('IDN')) / TB * 100), chl: PCT(AM.agua.paises.CHL), mundo: PCT(AM.agua.mundo) };
+  const HACE = { rutas, robots, emisiones, relaves };
   const pedir = v => Promise.all(v.map(k => { if (k === 'haces') { const p = M.papel(); if (haces.p !== p) haces(p); return null; } if (!HACE[k] || hechas[k]) return hechas[k]; return hechas[k] = Promise.resolve(HACE[k]()).then(() => { if (k === 'rutas') ponerMes(est.mesR); }); }));
 
   // ---------- secciones del panel de análisis
   let nB = 0; const barra = (t, v, w, c, m = '') => `<li><span class="pos">${++nB}</span><span class="nom">${esc(t)}${m ? ` <span class="muted">(${esc(m)})</span>` : ''}</span><span class="val">${v}</span><span class="barra-r"><span style="width:${w.toFixed(1)}%;background:${c}"></span></span></li>`;
   const comoY = (id, v = {}) => `<details><summary>${esc(X('interfaz.como'))}</summary><p>${M.md(X(id + '.como', v))}</p></details><p class="fuente">${M.md(X(id + '.fuente'))}</p>`;
+  const comoR = id => `<details><summary>${esc(X('interfaz.como'))}</summary><p>${M.md(X('metabolismo.' + id + '_como', cifrasG))}</p></details><p class="fuente">${M.md(X('metabolismo.' + id + '_fuente'))}</p>`;
   const lista = f => { nB = 0; return `<ol class="ranking">${f()}</ol>`; };
   const SEC = {
     rutas() { const i = mesI(est.mesR), l = RU.estrechos.filter(e => e.b[i] != null && ![17, 26].includes(e.id)).sort((a, b) => b.b23 - a.b23).slice(0, 16), mx = Math.max(...l.map(e => Math.max(e.b23, e.b[i])));
@@ -113,7 +163,16 @@ export async function crear(M) {
       const br = `<h3>${esc(X('metabolismo.bronces'))}</h3>${M.md(X('metabolismo.bronces_texto')).split('\n').filter(Boolean).map(p => `<p>${p}</p>`).join('')}<p class="fuente">${M.md(X('metabolismo.bronces_fuente'))}</p>`;
       const em = `<h3>${esc(X('metabolismo.panel_acum', { anio: y }))}</h3><p class="muted">${esc(X('metabolismo.panel_acum_texto'))}</p>` + lista(() => l.map(([k, v]) => barra(nom(k), fmt(v, v < 10 ? 1 : 0), v / l[0][1] * 100, '#d98650')).join('')) +
         `<h3>${esc(X('metabolismo.panel_saldo', { anio: AM.consumo_anio }))}</h3><p class="muted">${esc(X('metabolismo.panel_saldo_texto'))}</p>` + lista(() => t.map(([k, v]) => barra(nom(k), M.sg(v, 0), Math.abs(v) / mx * 100, v < 0 ? '#b9683a' : '#7ea9dc')).join('')) + comoY('metabolismo');
-      return M.enBronces() ? br + em : em + br; }
+      return M.enBronces() ? br + em : em + br; },
+    relaves() { const y = M.mirada() === 3 ? Math.round(est.anioR) : 2026, l = hastaR(y), a = l.filter(x => x[6]).sort((p, q) => q[6] - p[6]).slice(0, 12), b = l.filter(x => x[5]).sort((p, q) => q[5] - p[5]).slice(0, 8), t = (x, u) => `${x[1]}, ${Math.floor(x[0])}`, par = (id, f) => `<h3>${esc(X('metabolismo.' + id))}</h3>${M.md(X('metabolismo.' + id + '_texto')).split('\n').filter(Boolean).map(p => `<p>${p}</p>`).join('')}<p class="fuente">${M.md(X('metabolismo.' + id + '_fuente'))}</p>`;
+      const g = `<h3>${esc(X('metabolismo.panel_muertos', { anio: y }))}</h3><p class="muted">${esc(X('metabolismo.panel_muertos_texto', { casos: fmt(l.length), n: fmt(sumaM(l)) }))}</p>` + lista(() => a.map(x => barra(t(x), fmt(x[6]), x[6] / a[0][6] * 100, '#e3b48c', x[7])).join('')) +
+        `<h3>${esc(X('metabolismo.panel_volumen', { anio: y }))}</h3><p class="muted">${esc(X('metabolismo.panel_volumen_texto'))}</p>` + lista(() => b.map(x => barra(t(x), fmt(x[5], x[5] < 10 ? 1 : 0), x[5] / b[0][5] * 100, '#b5622a', x[7])).join('')) + `<p>${M.md(X('metabolismo.relaves_marx'))}</p>` + comoR('relaves');
+      return M.mirada() === 2 ? par('doce') + par('brumadinho') + g : g + par('doce') + par('brumadinho'); },
+    bosques() { const y = Math.round(est.anioB), l = Object.keys(sB).map(k => [k, bosque(k, y)]).sort((p, q) => q[1] - p[1]).slice(0, 12), sa = Object.entries(AM.bosque.saldo).sort((p, q) => p[1] - q[1]), t = [...sa.slice(0, 6), ...sa.slice(-6)], mx = Math.max(...t.map(x => Math.abs(x[1]))), [a0, a1] = AM.bosque.saldo_anios, n = ['agricultura', 'mineria', 'urbanizacion'];
+      return `<h3>${esc(X('metabolismo.panel_bosque', { anio: y }))}</h3><p class="muted">${esc(X('metabolismo.panel_bosque_texto'))}</p>` + lista(() => l.map(([k, v]) => barra(nom(k), fmt(v, 1), v / l[0][1] * 100, '#c98a4c')).join('')) + `<h3>${esc(X('metabolismo.panel_causas'))}</h3>` + lista(() => AM.bosque.causas.map((v, i) => barra(X('metabolismo.causa_' + n[i]), fmt(v, 1), v / AM.bosque.causas[0] * 100, '#a5703c')).join('')) +
+        `<h3>${esc(X('metabolismo.panel_bosque_saldo', { a: a0, b: a1 }))}</h3><p class="muted">${esc(X('metabolismo.panel_bosque_saldo_texto'))}</p>` + lista(() => t.map(([k, v]) => barra(nom(k), M.sg(v, 1), Math.abs(v) / mx * 100, v < 0 ? '#b9683a' : '#7ea9dc')).join('')) + comoR('bosque'); },
+    agua() { const W = AM.agua.paises, l = Object.entries(W).sort((p, q) => q[1] - p[1]), c = ['PAK', 'IND', 'ZAF', 'MEX', 'ESP', 'CHN', 'USA', 'CHL', 'BRA'].filter(k => W[k] != null && W[k] <= 100).sort((p, q) => W[q] - W[p]);
+      return `<h3>${esc(X('metabolismo.panel_agua', { anio: AM.agua.anio }))}</h3><p class="muted">${esc(X('metabolismo.panel_agua_texto', cifrasG))}</p>` + lista(() => l.filter(x => x[1] > 100).map(([k, v]) => barra(nom(k), PCT(v), Math.log(v / 50) / Math.log(l[0][1] / 50) * 100, '#d9542e')).join('')) + `<p class="fuente">${esc(X('metabolismo.panel_agua_escala'))}</p><h3>${esc(X('metabolismo.panel_agua_otros'))}</h3>` + lista(() => c.map(k => barra(nom(k), PCT(W[k]), W[k], '#b8a273')).join('')) + comoR('agua'); }
   };
-  return { d, estr, mesI, FIN, ponerMes, cuadro, pedir, haces, SEC, acum, anA, emi, ponerAnioA, IA, RO, AM, RU, PCT, BLOQUE, dens: k => RO.dens[k] };
+  return { d, estr, mesI, FIN, ponerMes, cuadro, pedir, haces, SEC, acum, anA, emi, ponerAnioA, relojes, bosque, criticos, cifrasG, kmLodo: d => 663.2 * frente(d), muertosR: y => sumaM(hastaR(y)), casosR: y => hastaR(y).length, muertosEn: y => sumaM(RV.filter(x => Math.floor(x[0]) === y)), bosqueM: y => bosque(null, y), IA, RO, AM, RU, PCT, BLOQUE, dens: k => RO.dens[k] };
 }

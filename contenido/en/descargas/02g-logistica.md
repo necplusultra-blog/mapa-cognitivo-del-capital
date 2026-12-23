@@ -9,3 +9,6 @@ menu: Logistics, robots and metabolism
 - [[archivo robots_paises.csv]] Industrial robots in use (IFR) and robots per 10,000 productive proletarians, in the ten countries with a public figure and in the world.
 - [[archivo ia_competencia.csv]] Quarterly investment of the cloud corporations of the US and China, also in hours, and revenue and value of the AI labs, with the source of each figure.
 - [[archivo emisiones_co2_paises.csv]] Fossil CO₂ emissions by country since 1850, territorial and consumption-based (Global Carbon Budget).
+- [[archivo relaves_rupturas.csv]] Tailings failures and spills from 1960 to 2025 with 10 or more deaths, or 1 million m³ or more: place, company, mineral, volume and deaths (WISE Uranium Project).
+- [[archivo bosques_perdidos_paises.csv]] Tree cover loss by country and dominant driver, 2001–2024 (Global Forest Watch).
+- [[archivo agua_estres_paises.csv]] Fresh water withdrawn as a share of what is available, by country, 2000–2023 (FAO).
