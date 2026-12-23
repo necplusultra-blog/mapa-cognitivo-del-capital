@@ -22,7 +22,7 @@ function foto(f) {
 // ---------- qué ventana se está leyendo
 const ventanas = $$('.ventana[data-vista]').map(e => ({ e, k: e.dataset.vista })), lista = document.getElementById('capitulos'), pasos = lista ? $$('.capitulo', lista) : [];
 let G = null, ahora = '', sobre = null, tVuelo = 0, visible = true, cajas = [];
-const medir = () => { cajas = sobre ? $$('.sobre, .puertas, .contador, .lectura-tierra', sobre).map(e => e.getBoundingClientRect()).filter(r => r.width && r.bottom > 0 && r.top < innerHeight).map(r => [r.left - 10, r.top - 6, r.right + 14, r.bottom + 6]) : []; const b = document.querySelector('.barra'); cajas.push([0, 0, innerWidth, b ? b.offsetHeight + 4 : 60]); };
+const medir = () => { cajas = sobre ? $$('.sobre, .puertas, .contador, .lectura-tierra, .capitulo.activo .dentro', sobre).map(e => e.getBoundingClientRect()).filter(r => r.width && r.bottom > 0 && r.top < innerHeight).map(r => [r.left - 10, r.top - 6, r.right + 14, r.bottom + 6]) : []; const b = document.querySelector('.barra'); cajas.push([0, 0, innerWidth, b ? b.offsetHeight + 4 : 60]); };
 function mirar(k, e, ya) {
   sobre = e || sobre; if (k === ahora || !V[k]) return; const antes = ahora; ahora = k; document.body.dataset.mirada = k; document.body.classList.toggle('con-hilos', !!V[k].hilos);
   if (!G) return foto(k === 'apertura' && viva && !fallo ? 'apertura-noche' : V[k].foto);
@@ -47,7 +47,10 @@ if ('ResizeObserver' in window) new ResizeObserver(pedir).observe(document.body)
 
 // las puertas de la portada cambian lo que se ve detrás
 $$('.puerta').forEach(p => { const si = () => { puerta = p.dataset.puerta; pedir(); }, no = () => { puerta = null; pedir(); }; p.addEventListener('pointerenter', e => e.pointerType === 'mouse' && si()); p.addEventListener('focus', si); p.addEventListener('pointerleave', no); p.addEventListener('blur', no); });
-pasos.forEach((p, i) => { p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { raton = i; pedir(); } }); p.addEventListener('focusin', () => { raton = i; pedir(); }); });
+// el cursor sobre un nombre lo elige; con una espera breve, para poder cruzar la lista hacia los apartados sin cambiar de capítulo
+let espera = 0;
+pasos.forEach((p, i) => { const h = p.querySelector('h3 a'); h.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(espera); espera = setTimeout(() => { raton = i; pedir(); }, 110); } });
+  h.addEventListener('pointerleave', () => clearTimeout(espera)); p.addEventListener('focusin', () => { raton = i; pedir(); }); });
 if (lista) addEventListener('scroll', () => { raton = null; }, { passive: true });
 
 // ---------- la Tierra en vivo

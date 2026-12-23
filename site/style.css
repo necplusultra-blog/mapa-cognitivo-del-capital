@@ -121,22 +121,24 @@ main { min-width: 0; }
 .prosa .sobre > .lede { font-size: clamp(1.5rem, 2.3vw, 2.25rem); line-height: 1.24; font-weight: 300; color: var(--tinta); margin: 1.2em 0 0; }
 .prosa .sobre > .agradecimiento { font: 1rem/1.55 var(--sans); color: var(--texto); padding-top: 18px; border-top: 1px solid var(--filo); }
 .prosa .sobre > .actualizacion { font: .9rem/1.5 var(--sans); color: var(--gris); }
-.prosa + .prosa { padding-top: 0; } .prosa::before { background: linear-gradient(90deg, rgba(5,7,11,.92), rgba(5,7,11,.80) 42%, rgba(5,7,11,.20) 64%, transparent 76%); }
+#presentacion > .prosa:first-child::before { -webkit-mask-image: linear-gradient(transparent, #000 220px); mask-image: linear-gradient(transparent, #000 220px); } .prosa + .prosa { padding-top: 0; } .prosa::before { background: linear-gradient(90deg, rgba(5,7,11,.92), rgba(5,7,11,.80) 42%, rgba(5,7,11,.20) 64%, transparent 76%); }
 
-#capitulos { position: relative; z-index: 1; height: calc(100vh + 9 * 58vh); }
-#capitulos .fijo { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding: calc(var(--barra) + 8px) var(--izq) 16px; }
-#capitulos .fijo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(5,7,11,.86), rgba(5,7,11,.62) 34%, rgba(5,7,11,.12) 58%, transparent 70%); }
-#capitulos .sobre { max-width: min(46rem, 56vw); } #capitulos h2 { font: 400 1.12rem/1.3 var(--sans); letter-spacing: 0; color: var(--gris); margin: 0 0 12px; }
+/* los diez capítulos, en la segunda pantalla: la lista a la izquierda; a la derecha, abajo, lo que contiene el capítulo señalado. Cada
+   paso de la rueda (o el cursor sobre un nombre) pasa al siguiente, y la Tierra gira hasta él */
+#capitulos { position: relative; z-index: 1; height: calc(100vh + 9 * 14vh); }
+#capitulos .fijo { overflow-x: clip; position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding: calc(var(--barra) + 8px) var(--izq) 16px; }
+#capitulos .fijo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(5,7,11,.88), rgba(5,7,11,.66) 32%, rgba(5,7,11,.12) 56%, transparent 68%); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+#capitulos .sobre { max-width: min(58rem, 58vw); } #capitulos h2 { font: 400 1.12rem/1.3 var(--sans); letter-spacing: 0; color: var(--texto); margin: 0 0 14px; }
 #capitulos ol { list-style: none; margin: 0; padding: 0; } .capitulo { margin: 0; }
-.capitulo h3 { margin: 0; max-width: none; font: 300 clamp(1.45rem, min(2.5vw, 4.1vh), 2.5rem)/1.24 var(--serif); letter-spacing: -.015em; }
-.capitulo h3 a { display: inline-grid; grid-template-columns: 2.1rem auto; align-items: baseline; text-decoration: none; color: rgba(241,236,223,.52); transition: color .45s; text-shadow: 0 0 16px rgba(5,7,11,.8); }
-.capitulo .n { font: 400 .95rem var(--sans); color: var(--gris); }
-.capitulo.activo h3 a, .capitulo h3 a:hover { color: var(--tinta); }
-.capitulo .dentro { display: grid; grid-template-rows: 0fr; margin-left: 2.1rem; opacity: 0; visibility: hidden; transition: grid-template-rows .6s var(--suave), opacity .5s, visibility .5s; }
-.capitulo .dentro > * { overflow: hidden; min-height: 0; } .capitulo .dentro { grid-template-columns: 100%; grid-auto-rows: 0fr; }
-.capitulo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; font: 1rem/1.75 var(--sans); max-width: 38rem; } .capitulo ul li { margin: 0; } .capitulo ul a { text-decoration: none; color: var(--texto); } .capitulo ul a:hover { color: var(--estilete); text-decoration: underline; }
-.capitulo .abrir { font: 600 1rem/1 var(--sans); color: var(--estilete); text-decoration: none; }
-.capitulo.activo .dentro { grid-template-rows: 1fr auto; opacity: 1; visibility: visible; } .capitulo.activo .dentro ul { padding: 4px 0 2px; } .capitulo.activo .abrir { padding: 8px 0 16px; }
+.capitulo h3 { margin: 0; max-width: none; font: 300 clamp(1.45rem, min(2.9vw, 4.9vh), 3.2rem)/1.24 var(--serif); letter-spacing: -.018em; }
+.capitulo h3 a { display: inline-grid; grid-template-columns: 2.4rem auto; align-items: baseline; text-decoration: none; color: rgba(241,236,223,.60); transition: color .45s; text-shadow: 0 0 16px rgba(5,7,11,.8); }
+.capitulo .n { font: 400 .95rem var(--sans); letter-spacing: 0; color: var(--gris); }
+.capitulo.activo h3 a, .capitulo h3 a:hover { color: var(--estilete); } .capitulo.activo .n { color: var(--texto); }
+.capitulo .dentro { position: absolute; right: var(--izq); bottom: 8.5vh; width: min(27rem, 33vw); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.capitulo .dentro::before { content: ""; position: absolute; inset: -70px -90px -60px -90px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(5,7,11,.90), rgba(5,7,11,.80) 52%, rgba(5,7,11,.40) 78%, transparent); }
+.capitulo.activo .dentro { opacity: 1; visibility: visible; transition: opacity .6s .12s, visibility 0s .12s; }
+.capitulo ul { list-style: none; margin: 0 0 16px; padding: 0; font: 1.03rem/1.35 var(--sans); } .capitulo ul li { margin: 0; } .capitulo ul a { display: block; padding: 5px 0; text-decoration: none; color: var(--texto); text-shadow: 0 0 10px #05070b, 0 0 4px #05070b; } .capitulo ul a:hover { color: var(--estilete); text-decoration: underline; }
+.capitulo .abrir { font: 600 1.03rem/1 var(--sans); color: var(--estilete); text-decoration: none; } .capitulo .abrir:hover { text-decoration: underline; }
 
 /* ---------- capítulos */
 .cap .apertura { align-items: flex-end; padding-bottom: 8vh; }
@@ -304,10 +306,8 @@ article.lectura .ver-grafico { display: none; margin: 0 0 10px; padding: 6px 12p
   .inicio #apertura { display: flex; padding: 25vh var(--margen) 26px; row-gap: 0; } #apertura .lectura-tierra { order: 3; } .contador .nota { display: none; } .inicio #apertura .sobre { max-width: none; align-self: auto; } .contador { margin-top: 22px; }
   .puertas { grid-template-columns: 1fr; gap: 0; margin-top: 26px; } .puerta { min-height: 0; padding: 14px 0 16px; }
   .prosa { padding-top: 40vh; } .prosa + .prosa { padding-top: 24px; } .prosa + .prosa::before { background: rgba(5,7,11,.92); }
-  #capitulos { height: auto; } #capitulos .fijo { position: static; height: auto; padding: 0; display: block; } #capitulos .fijo::before { display: none; } #capitulos .sobre { max-width: none; }
-  #capitulos h2 { background: var(--papel); padding: 40px var(--margen) 10px; margin: 0; max-width: none; }
-  .capitulo { min-height: 74vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--margen) 30px; background: linear-gradient(transparent 34%, rgba(5,7,11,.86) 78%, #05070b); }
-  .capitulo h3 { font-size: 2.1rem; line-height: 1.06; } .capitulo h3 a { color: var(--tinta); grid-template-columns: 1fr; } .capitulo .dentro { opacity: 1; visibility: visible; grid-template-rows: auto auto; margin: 12px 0 0; } .capitulo ul { display: block; line-height: 2.3; } .capitulo .abrir { padding: 12px 0; }
+  #capitulos { height: auto; } #capitulos .fijo { position: static; height: auto; padding: 30vh var(--margen) 34px; display: block; } #capitulos .fijo::before { background: linear-gradient(transparent, rgba(5,7,11,.84) 32vh, #05070b 52vh); } #capitulos .sobre { max-width: none; }
+  #capitulos h2 { margin: 0 0 10px; } .capitulo .dentro { display: none; } .capitulo h3 { font-size: 1.62rem; line-height: 1.15; } .capitulo h3 a, .capitulo.activo h3 a { display: grid; padding: 11px 0; border-top: 1px solid var(--filo); color: var(--tinta); }
   .cap-eeuu .lista { columns: 1; } .partes { gap: 16px; padding: 0 var(--margen); } .partes p { display: none; }
   .cifras { gap: 28px; } .cifra .valor { font-size: clamp(3rem, 15vw, 4.4rem); } .legend { margin-bottom: 0; }
   body.doc .ventana { min-height: 86vh; }
