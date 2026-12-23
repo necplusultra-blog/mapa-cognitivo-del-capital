@@ -2090,6 +2090,28 @@ content:
               - name: como
                 label: "Rótulo del desplegable «¿Cómo se calcula?»"
                 type: string
+          - name: grupos
+            label: "Temas que agrupan las escenas"
+            type: object
+            fields:
+              - name: trabajo
+                label: "Tema: trabajo"
+                type: string
+              - name: circulacion
+                label: "Tema: circulación y extracción"
+                type: string
+              - name: tecnica
+                label: "Tema: técnica"
+                type: string
+              - name: naturaleza
+                label: "Tema: naturaleza"
+                type: string
+              - name: guerra
+                label: "Tema: guerra y poder"
+                type: string
+              - name: vida
+                label: "Tema: vida"
+                type: string
           - name: leyenda
             label: "Leyendas del mapa a medida (una por capa)"
             type: object

@@ -339,6 +339,9 @@ async function iniciar() {
   const claves = (id, cols, cola = '') => cols.map((c, i) => pto(c, X(`${id}.clave_${i + 1}`))).join('') + nota(X(id + '.nota')) + cola + (TX.escenas[id].altura && !(id === 'plustrabajo' && est.forma) ? nota(X(id + '.altura')) : '');
   const mayor = (y, k) => Object.entries(P).map(([i, p]) => [i, p[k][y]]).sort((a, b) => b[1] - a[1]);
   const PAISES_R = ['CHN', 'IND', 'USA', 'BRA', 'IDN', 'DEU', 'MEX', 'NGA', 'RUS'], POT = ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee'], RE_E = () => rampa(R_E, dec('0,8'), dec('2,4'), '4');
+  // las escenas, por temas: es el orden del tablero, del teclado y de la versión pedagógica. Los nombres, en contenido/globo.yml (escenas.grupos)
+  const TEMARIO = [['trabajo', ['proletariado', 'plustrabajo', 'antagonismo']], ['circulacion', ['transferencias', 'rutas', 'mina', 'criminal']], ['tecnica', ['aceleracion', 'robots', 'ia']], ['naturaleza', ['metabolismo', 'clima']],
+    ['guerra', ['imperialismo', 'guerra', 'armas', 'reaccion']], ['vida', ['hambre', 'pobreza', 'mujeres', 'malestar']]], ORDEN = TEMARIO.flatMap(g => g[1]);
   const ESCENAS = [
     { id: 'proletariado', s: { columnas: 'obreros' }, color: 'base', ver: [8, 88, .80, 9, -5], sol: [128, 34], noche: .065, rot: PAISES_R, valor: () => ({ n: fmt(enMundo('obreros')) }), cifra: () => ({ anio: est.anio }),
       glosa: () => { const m = mayor(iy(), 'o'); return { a: nom(m[0][0]), na: fmt(m[0][1]), b: nom(m[1][0]), nb: fmt(m[1][1]) }; }, clave: () => claves('proletariado', ['#ffd48f']), serie: () => D.mundo.obreros },
@@ -387,7 +390,7 @@ async function iniciar() {
     { id: 'mujeres', s: { mujeres: true, color: 'cuidados_m' }, sin: ['m_mujeres'], color: 'cuidados', tinte: .80, ver: [2, -70, .92, 9, 0], sol: [-102, 22], noche: .24, rot: ['MEX', 'USA', 'BRA', 'COL', 'ARG', 'ESP', 'IND', 'ZAF', 'TUR'], fijo: true, valor: () => ({ n: fmt(D.muj_res.cuidados_horas_dia_mm, 1) }), cifra: () => ({ p: fmt(D.muj_res.cuidados_parte_mujeres) }), clave: () => claves('mujeres', ['#ff8cc8'], rampa(R_C, '2 h', '4 h', '6 h')) },
     { id: 'malestar', s: { salud: true, color: 'suicidio' }, sin: ['m_salud'], color: 'suicidio', tinte: .86, ver: [12, 96, .92, 9, 0], sol: [-80, 14], noche: .12, rot: ['KOR', 'IND', 'CHN', 'JPN', 'RUS', 'MNG', 'IDN', 'KAZ', 'AUS'], hasta: 2021, valor: () => ({ n: fmt(D.sui_m[Math.min(21, iy())], 1) }), cifra: () => ({ anio: Math.min(2021, est.anio) }),
       glosa: () => ({ n: fmt(D.jorn_mill) }), clave: () => claves('malestar', [], rampa(R_S, '0', dec('7,5'), '30')), serie: () => D.sui_m }
-  ];
+  ].sort((a, b) => ORDEN.indexOf(a.id) - ORDEN.indexOf(b.id));
   const actual = () => est.libre || ESCENAS[est.escena];
   // el metabolismo tiene un reloj por mirada: años de emisiones, días del lodo hasta el mar, años de rupturas y años de bosque perdido
   function FO() { const e = ESCENAS[est.escena]; return e && e.id === 'metabolismo' ? est.foco : 0; }
@@ -640,7 +643,7 @@ async function iniciar() {
   let franja = null;
   function mostrar(mover, suave = true) {   // dibuja la escena, el mapa a medida o el paso del recorrido
     const s = actual(), tx = $('texto'); tx.classList.remove('cambia'); void tx.offsetWidth; if (mover) tx.classList.add('cambia'); document.body.classList.toggle('paso', est.paso != null); document.body.classList.toggle('libre', !!est.libre); document.body.classList.toggle('ped', !!ped()); $('b-ped').setAttribute('aria-pressed', est.ped); guiar(); $('volver').hidden = !est.libre || est.paso != null;
-    RAIZ.querySelectorAll('#escenas button').forEach((b, j) => { const si = j === est.escena && !est.libre; b.setAttribute('aria-current', si); if (si && franja) franja.ver(b); });
+    ESCENAS.forEach((e, j) => { const b = $('e-' + e.id), si = j === est.escena && !est.libre; if (!b) return; b.setAttribute('aria-current', si); if (si) { const g = b.closest('.grupo'); RAIZ.querySelectorAll('#escenas .grupo').forEach(x => x.classList.toggle('aqui', x === g)); if (franja) franja.ver(b); } });
     ponerLuces(); aplicarCapas(suave); pista(); textos(); rotular(s); if (est.cajon) { mandos(); pintarPanel(true); }
     if (s.meses) { cargarFotos(); mesV = -1; if (quieto) ponerMes(FIN); else { ponerMes(est.mes >= FIN ? 2018 : est.mes); correr(); } }
     if (mover && s.ver) volar(s.ver[0], s.ver[1], DIST() * (s.ver[2] || 1));
@@ -660,7 +663,8 @@ async function iniciar() {
   }
   function forma(i) { est.forma = i; if (i === 2) billonarios(); const s = ESCENAS[est.escena]; fijarS(typeof s.s === 'function' ? s.s() : s.s); textos(); rotular(s); if (est.cajon) pintarPanel(true); if (i === 0) volar(s.ver[0], s.ver[1], DIST() * s.ver[2]); if (i === 2) volar(16, -52); if (i === 1) volar(22, 82); }
 
-  $('escenas').innerHTML = ESCENAS.map(s => `<button type="button" id="e-${s.id}"><span id="t-${s.id}"></span><span class="n" id="n-${s.id}"></span></button>`).join('');
+  $('escenas').innerHTML = TEMARIO.map(([g, l]) => `<div class="grupo" role="group" aria-labelledby="g-${g}"><button type="button" class="tema" id="g-${g}" data-ir="${l[0]}">${esc(X('grupos.' + g))}</button><div class="fila">${l.map(k => `<button type="button" id="e-${k}"><span id="t-${k}"></span><span class="n" id="n-${k}"></span></button>`).join('')}</div></div>`).join('');
+  $('escenas').querySelectorAll('.tema').forEach(b => { b.onclick = () => escena(ORDEN.indexOf(b.dataset.ir)); });
   ESCENAS.forEach((s, i) => { $('e-' + s.id).onclick = () => escena(i); });
   if (!MARCO && window.deslizar) franja = window.deslizar($('escenas'), { rueda: true });   // se toma con el mouse y se lleva de la primera escena a la última
 

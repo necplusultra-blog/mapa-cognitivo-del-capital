@@ -64,6 +64,14 @@ window.GLOBO_TEXTOS = {
    "forma_2": "Billonarios",
    "escenas": "Escenas"
   },
+  "grupos": {
+   "trabajo": "Trabajo",
+   "circulacion": "Circulación y extracción",
+   "tecnica": "Técnica",
+   "naturaleza": "Naturaleza",
+   "guerra": "Guerra y poder",
+   "vida": "Vida"
+  },
   "leyenda": {
    "calor": "Calentamiento: diferencia con 1850–1900, de azul (más frío) a brasa (más caliente)",
    "nino": "Temperatura del mar en la última quincena, diferencia con 1991–2020",
@@ -193,7 +201,7 @@ window.GLOBO_TEXTOS = {
    "valor_1": "241,6 M",
    "cifra": "de toneladas de CO₂ de origen fósil en {anio}",
    "cifra_1": "de litros de agua de la mina vertidos al río entre el 30 de noviembre y el 9 de diciembre, según los partes de Anglo American",
-   "glosa": "El capital toma las fuerzas de la naturaleza como si fueran gratuitas y le devuelve sus desechos: 1,9 billones de toneladas de CO₂ desde 1850, la mitad desde 1997. Mueve el tiempo: la historia empieza en Inglaterra.",
+   "glosa": "El capital toma las fuerzas de la naturaleza como si fueran gratuitas y le devuelve sus desechos: 1,9 billones de toneladas de CO₂ desde 1850, la mitad a partir de 1997. Mueve el tiempo: la historia empieza en Inglaterra.",
    "glosa_1": "La mina planetaria no sólo extrae cobre: usa el agua como insumo y el río como vertedero. Seis plantas de agua potable de Santiago dejaron de captar agua del Mapocho. La emergencia sigue abierta (22 de diciembre de 2026).",
    "clave_1": "Un punto de luz: 1 millón de toneladas de CO₂ al año",
    "nota": "Color: miles de millones de toneladas emitidas desde 1850. El humo sigue de manera ilustrativa los vientos dominantes; no es una medición",
@@ -307,7 +315,7 @@ window.GLOBO_TEXTOS = {
    "titulo_3": "El petróleo extraído desde 1900",
    "valor_3": "{n} M",
    "cifra_3": "de toneladas de petróleo extraídas en {anio}",
-   "glosa_3": "La mitad de todo el petróleo extraído desde 1900 salió de la tierra desde {mitad}. Las llamas son gas que se quema en el pozo porque aprovecharlo no rinde la ganancia esperada: {quema} mil millones de metros cúbicos en {anioq}.",
+   "glosa_3": "La mitad del petróleo extraído desde 1900 salió de la tierra a partir de {mitad}. Las llamas son gas que se quema en el pozo porque aprovecharlo no rinde la ganancia esperada: {quema} mil millones de metros cúbicos en {anioq}.",
    "clave_petroleo": "Un punto de luz: 1 millón de toneladas de petróleo al año",
    "clave_quema": "Gas quemado en la extracción",
    "nota_3": "Los puntos se reparten entre los yacimientos y pozos conocidos de cada país; no indican cuándo se abrió cada uno",

@@ -12,7 +12,8 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Gráficos**: líneas de luz con su nombre y su cifra al final, que muestran el año señalado con el cursor o con las flechas del teclado; el mismo color significa lo mismo en todos (EE.UU., China, India, plustrabajo, trabajo necesario, mujeres, hombres).
 - **Pestañas a la vista** en todas las páginas, también en el Mapa y el Globo: Globo va primero y siempre a un clic; las que no caben quedan en «Secciones». Los nombres se editan en `contenido/capitulos.yml`.
 - **Franjas que se deslizan** (`site/menu.js`): las escenas del Globo y las secciones de cada capítulo se toman con el mouse y se llevan de la primera a la última; también con la rueda (en el Globo) y con las flechas de los extremos.
-- **Mapa**: los hilos se dibujan con luz de alto rango, tienen fondo y se ven sobre la Tierra de noche.
+- **El tablero del Globo, por temas**: las veinte escenas se agrupan en Trabajo, Circulación y extracción, Técnica, Naturaleza, Guerra y poder y Vida; pulsar el nombre del tema lleva a su primera escena. El teclado y la versión pedagógica siguen el mismo orden. Los nombres se editan en `contenido/globo.yml`.
+- **Mapa**: los hilos se dibujan con luz de alto rango, tienen fondo y se ven sobre la Tierra de noche. Los rótulos de las decisiones caben en su columna o van en dos alturas.
 - El Globo y la Tierra de la portada cronometran la tarjeta gráfica y eligen la calidad que da un movimiento parejo.
 - Las páginas de texto tienen cada una su propia apertura. Al imprimir, tinta sobre blanco.
 

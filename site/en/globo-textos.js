@@ -64,6 +64,14 @@ window.GLOBO_TEXTOS = {
    "forma_2": "Billionaires",
    "escenas": "Scenes"
   },
+  "grupos": {
+   "trabajo": "Labour",
+   "circulacion": "Circulation and extraction",
+   "tecnica": "Technology",
+   "naturaleza": "Nature",
+   "guerra": "War and power",
+   "vida": "Life"
+  },
   "leyenda": {
    "calor": "Warming: difference from 1850–1900, from blue (cooler) to ember (hotter)",
    "nino": "Sea temperature in the latest fortnight, difference from 1991–2020",
