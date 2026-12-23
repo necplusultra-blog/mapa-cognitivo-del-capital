@@ -6,7 +6,7 @@
 <title>Descargas — Mapa cognitivo del capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="../en/downloads.html">
-<link rel="stylesheet" href="../style.css?v=f0882762612230628">
+<link rel="stylesheet" href="../style.css?v=41d56772612230701">
 <meta name="description" content="Todos los resultados del mapa cognitivo del capital en archivos CSV, bajo licencia CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -226,7 +226,15 @@
 <li><a href="relaves_rupturas.csv" download><code>relaves_rupturas.csv</code></a> <span class="muted">(6 KB)</span> — Rupturas y derrames de relaves de 1960 a 2025 con 10 o más muertos, o con 1 millón de m³ o más: lugar, empresa, mineral, volumen y muertos (WISE Uranium Project).</li>
 <li><a href="bosques_perdidos_paises.csv" download><code>bosques_perdidos_paises.csv</code></a> <span class="muted">(154 KB)</span> — Pérdida de cobertura arbórea por país y causa dominante, 2001–2024 (Global Forest Watch).</li>
 <li><a href="agua_estres_paises.csv" download><code>agua_estres_paises.csv</code></a> <span class="muted">(66 KB)</span> — Agua dulce extraída sobre la disponible, por país, 2000–2023 (FAO).</li>
-<li><a href="agua_cuencas_paises.csv" download><code>agua_cuencas_paises.csv</code></a> — Superficie de cada país en estrés hídrico extremo (demanda por encima del 80 % del agua renovable disponible) y en desierto con poco uso de agua (Aqueduct 4.0).</li>
+<li><a href="agua_cuencas_paises.csv" download><code>agua_cuencas_paises.csv</code></a> <span class="muted">(4 KB)</span> — Superficie de cada país en estrés hídrico extremo (demanda por encima del 80 % del agua renovable disponible) y en desierto con poco uso de agua (Aqueduct 4.0).</li>
+<li><a href="clima_temperatura_anual.csv" download><code>clima_temperatura_anual.csv</code></a> — Temperatura media del planeta por año desde 1850, sobre el promedio de 1850–1900 (NOAAGlobalTemp v6; de 2026, enero a noviembre).</li>
+<li><a href="clima_nino_semanal.csv" download><code>clima_nino_semanal.csv</code></a> — Temperatura del Pacífico ecuatorial por semana desde 1981: región Niño 3.4, su anomalía y su índice relativo, y región Niño 1+2 (NOAA).</li>
+<li><a href="clima_hielo_marino.csv" download><code>clima_hielo_marino.csv</code></a> — Extensión y área del hielo marino desde 1979, en millones de km²: septiembre en el Ártico y febrero en la Antártida (NSIDC).</li>
+<li><a href="clima_glaciares_regiones.csv" download><code>clima_glaciares_regiones.csv</code></a> — Balance de masa de los glaciares por región desde 1940, en gigatoneladas, con su incertidumbre (Anilkumar et al., 2026).</li>
+<li><a href="clima_petroleo_paises.csv" download><code>clima_petroleo_paises.csv</code></a> — Petróleo extraído por país desde 1900, en millones de toneladas; la producción de la URSS, repartida entre sus repúblicas (Energy Institute, vía Our World in Data).</li>
+<li><a href="clima_quema_gas.csv" download><code>clima_quema_gas.csv</code></a> — Antorchas de gas detectadas por satélite: lugar y volumen quemado en 2024 y 2025, en miles de millones de m³ (OGIM v3.1).</li>
+<li><a href="clima_instalaciones_co2.csv" download><code>clima_instalaciones_co2.csv</code></a> — Centrales eléctricas, acerías y cementeras que emitieron 20.000 toneladas de CO₂ o más en 2021 (catálogo CORSO).</li>
+<li><a href="olas_tecnicas.csv" download><code>olas_tecnicas.csv</code></a> — Año en que el ferrocarril, el teléfono, el automóvil, el televisor, el teléfono móvil, internet y la IA generativa llegaron a cada país (Nemet et al., 2023; UIT; Microsoft AI Economy Institute).</li>
 </ul>
 </section>
 <section id="transformacion" class="seccion">
@@ -260,9 +268,9 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=f0882762612230628", "globo-luz": "../globo-luz.js?v=f0882762612230628"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "f0882762612230628", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=f0882762612230628"></script>
-<script src="../sitio.js?v=f0882762612230628"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=41d56772612230701", "globo-luz": "../globo-luz.js?v=41d56772612230701"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "41d56772612230701", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=41d56772612230701"></script>
+<script src="../sitio.js?v=41d56772612230701"></script>
 </body>
 </html>
