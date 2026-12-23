@@ -11,6 +11,17 @@ portada:
   puerta_pedagogica: Learning version
   puerta_pedagogica_texto: 'The same figures, explained step by step for beginners.'
   capitulos_titulo: Ten chapters
+pestanas:
+  secciones: Sections
+  globo: Globe
+  mapa: Map
+  lectura: Reading
+  metodologia: Methodology
+  glosario: Glossary
+  descargas: Downloads
+  codigo: Code
+  antes: See the previous ones
+  despues: See the next ones
 interfaz:
   capitulos: Chapters
   capitulo: Chapter {n}

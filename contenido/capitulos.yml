@@ -11,6 +11,17 @@ portada:
   puerta_pedagogica: Versión pedagógica
   puerta_pedagogica_texto: 'Las mismas cifras, explicadas paso a paso para quien empieza.'
   capitulos_titulo: Diez capítulos
+pestanas:
+  secciones: Secciones
+  globo: Globo
+  mapa: Mapa
+  lectura: Lectura
+  metodologia: Metodología
+  glosario: Glosario
+  descargas: Descargas
+  codigo: Código
+  antes: Ver las anteriores
+  despues: Ver las siguientes
 interfaz:
   capitulos: Capítulos
   capitulo: Capítulo {n}

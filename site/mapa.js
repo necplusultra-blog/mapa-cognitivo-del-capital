@@ -233,8 +233,7 @@ async function iniciar() {
   }
   const vai = [0, 0], vaiM = [0, 0]; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { vaiM[0] = e.clientX / innerWidth * 2 - 1; vaiM[1] = e.clientY / innerHeight * 2 - 1; } });
   // ---------- arranque
-  $('b-ped').textContent = U_('ped'); $('b-enc').textContent = U_('restablecer'); $('b-sim').textContent = U_('simbolos'); $('b-menu').textContent = U_('paginas'); $('ant').textContent = U_('anterior'); $('l-dec').textContent = U_('color');
-  $('b-menu').onclick = () => { $('b-menu').setAttribute('aria-expanded', $('sitio').classList.toggle('abierto')); };
+  $('b-ped').textContent = U_('ped'); $('b-enc').textContent = U_('restablecer'); $('b-sim').textContent = U_('simbolos'); $('ant').textContent = U_('anterior'); $('l-dec').textContent = U_('color');
   const idioma = document.querySelector('.cambiar-idioma'), hrefI = idioma.getAttribute('href'); idioma.addEventListener('click', () => { idioma.href = hrefI + location.hash; });
   // símbolos, cita y enlaces
   const caj = $('cajon'), abrir = si => { caj.hidden = !si; $('b-sim').setAttribute('aria-expanded', si); if (si) $('cierra').focus(); };

@@ -182,8 +182,8 @@ def _cabeza(salida, lang, pagina, tx):
 
 # ---------------------------------------------------------------- barra, portada y capítulos
 PARTES = {'es': {}, 'en': {}}      # nombres de las secciones de cada capítulo, para las descripciones
-PAGINAS = [('globo', 'Globo', 'Globe'), ('mapa', 'Mapa', 'Map'), ('lectura', 'Lectura', 'Reading'), ('metodologia', 'Metodología', 'Methodology'),
-           ('glosario', 'Glosario', 'Glossary'), ('descargas', 'Descargas', 'Downloads')]
+# las pestañas, en el orden en que se ven; las últimas son las primeras en pasar al menú «Secciones» cuando no caben (site/menu.js)
+PAGINAS = ['globo', 'mapa', 'capitulos', 'lectura', 'metodologia', 'glosario', 'descargas', 'codigo']
 CODIGO = 'https://github.com/necplusultra-blog/mapa-cognitivo-del-capital'
 
 
@@ -194,21 +194,30 @@ def _ir(lang, pagina, desde=''):
     return (sube + re.sub(r'(^|/)index\.html$', r'\1', n)) or './'
 
 
-def _barra(lang, pagina, tc):
-    """La misma barra superior en todas las páginas de texto."""
-    es, i, q = lang == 'es', tc['interfaz'], html.escape
+def _pestanas(lang, pagina, tc):
+    """Las pestañas del sitio y el menú «Secciones», iguales en todas las páginas (también en el Mapa y el Globo). Nombres: contenido/capitulos.yml."""
+    i, p, q = tc['interfaz'], tc['pestanas'], html.escape
     caps = ''.join(f'<li><a href="{_ir(lang, "cap-" + c["clave"], pagina)}"' + (' aria-current="page"' if pagina == 'cap-' + c['clave'] else '') + f'><span>{n}</span>{q(tc["capitulos"][c["clave"]])}</a></li>'
                    for n, c in enumerate(CAPITULOS, 1))
-    enl = ''.join(f'<a href="{_ir(lang, k, pagina)}"' + (' aria-current="page"' if k == pagina else '') + f'>{a if es else b}</a>' for k, a, b in PAGINAS)
+
+    def una(k):
+        if k == 'capitulos': return f'<details class="caps"><summary>{q(i["capitulos"])}</summary><ol>{caps}</ol></details>'
+        if k == 'codigo': return f'<a href="{CODIGO}">{q(p[k])}</a>'
+        return f'<a href="{_ir(lang, k, pagina)}"' + (' aria-current="page"' if k == pagina else '') + f'>{q(p[k])}</a>'
+    return (f'<nav class="pestanas" aria-label="{q(p["secciones"])}" data-antes="{q(p["antes"])}" data-despues="{q(p["despues"])}">' + ''.join(map(una, PAGINAS)) + '</nav>'
+            f'<div class="otras"><button class="menu" type="button" aria-expanded="false" hidden>{q(p["secciones"])}</button><nav class="desplegable" aria-label="{q(p["secciones"])}" hidden></nav></div>')
+
+
+def _barra(lang, pagina, tc):
+    """La misma barra superior en todas las páginas de texto."""
+    es, q = lang == 'es', html.escape
     otro = 'en' if es else 'es'
     dest = NOMBRES[otro][pagina].replace(os.sep, '/')
     dest = ('../' if pagina == 'descargas' and es else '') + ('en/' if es else '../') + re.sub(r'(^|/)index\.html$', r'\1', dest)
     cambio = (f'<a class="cambiar-idioma" href="{dest}" hreflang="{otro}" lang="{otro}" title="' + ('Read this page in English' if es else 'Leer esta página en español') + f'">{otro.upper()}</a>')
     aqui = f'<span class="activo" aria-current="true">{lang.upper()}</span>'
     return (f'<header class="barra"><a class="marca" href="{_ir(lang, "inicio", pagina)}">' + ('Mapa cognitivo del capital' if es else 'Cognitive Map of Capital') + '</a>'
-            f'<button class="menu" type="button" aria-expanded="false">{"Páginas" if es else "Pages"}</button><nav aria-label="{"Páginas" if es else "Pages"}">'
-            f'<details class="caps"><summary>{q(i["capitulos"])}</summary><ol>{caps}</ol></details>{enl}<a href="{CODIGO}">{"Código" if es else "Code"}</a></nav>'
-            f'<a class="ped" href="{_ir(lang, "mapa", pagina)}#ped">{q(tc["portada"]["puerta_pedagogica"])}</a>'
+            + _pestanas(lang, pagina, tc) + f'<a class="ped" href="{_ir(lang, "mapa", pagina)}#ped">{q(tc["portada"]["puerta_pedagogica"])}</a>'
             f'<span class="idioma" role="group" aria-label="Idioma / Language">{aqui + cambio if es else cambio + aqui}</span></header>')
 
 
@@ -469,6 +478,7 @@ def _mapa(lang, base_c, base_p, destino, version, pagina='mapa', plantilla=None)
     salida = open(fn_p, encoding='utf-8').read().replace('{{version}}', version)
     salida = re.sub(r'\{\{cabecera\.(\w+)\}\}', campo, salida)
     if lang == 'en': salida = _enlaces_en(salida)
+    salida = salida.replace('{{pestanas}}', _pestanas(lang, plantilla, textos_mapa(lang, 'capitulos')))
     salida = _cabeza(salida, lang, plantilla, textos_mapa(lang, 'sitio'))
     open(os.path.join(destino, NOMBRES[lang][plantilla]), 'w', encoding='utf-8').write(salida)
 

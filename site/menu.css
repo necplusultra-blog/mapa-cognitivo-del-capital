@@ -1,0 +1,36 @@
+/* Las pestañas del sitio y las franjas que se deslizan: lo común a la portada, los capítulos, las páginas de texto, el Mapa y el
+   Globo (site/menu.js). Los colores salen de la hoja de cada página. */
+.pestanas { display: flex; align-items: center; gap: clamp(13px, 1.35vw, 20px); font-size: 15px; }
+header:has(> .pestanas) { justify-content: flex-start; gap: clamp(12px, 2vw, 30px); } header:has(> .pestanas) > * { flex: none; margin-left: 0; margin-right: 0; }
+header > .otras { position: relative; margin-right: auto !important; margin-left: calc(clamp(13px, 1.35vw, 20px) - clamp(12px, 2vw, 30px)) !important; }
+.pestanas > a, .pestanas summary, .desplegable a, .desplegable summary, .menu { color: var(--gris); text-decoration: none; white-space: nowrap; cursor: pointer; line-height: 44px; transition: color .2s; }
+.pestanas > a:hover, .pestanas > a[aria-current], .pestanas summary:hover, .pestanas .caps[open] summary, .desplegable a:hover, .desplegable [aria-current], .desplegable summary:hover, .menu:hover, .menu[aria-expanded=true], .menu.aqui { color: var(--tinta); }
+.pestanas > a[aria-current] { font-weight: 600; box-shadow: inset 0 -2px #e9cf9b; }
+.menu { font: inherit; font-size: 15px; background: none; border: 0; padding: 0; min-height: 44px; }
+.menu::after, .caps summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.caps { position: relative; } .caps summary { list-style: none; } .caps summary::-webkit-details-marker { display: none; }
+.pestanas .caps ol, .desplegable { position: absolute; top: 50px; left: -20px; z-index: 9; margin: 0; background: #0a0e15; border: 1px solid rgba(206,222,245,.16); border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+.pestanas .caps ol { width: 21rem; padding: 10px 0; }
+.caps ol { list-style: none; margin: 0; padding: 0; } .caps li { margin: 0; } .caps li a { display: grid; grid-template-columns: 1.5rem 1fr; padding: 8px 20px; text-decoration: none; color: var(--texto, #dcd7c9); font-size: 16px; line-height: 1.3; white-space: normal; }
+.caps li span { color: var(--gris); font-variant-numeric: tabular-nums; } .caps li a:hover, .caps li a[aria-current] { color: var(--tinta); background: rgba(206,222,245,.08); }
+.desplegable { min-width: 15rem; max-height: calc(100vh - 80px); overflow: auto; padding: 8px 0; font-size: 16px; } .desplegable[hidden] { display: none; }
+.desplegable > a, .desplegable summary { display: block; padding: 0 20px; } .desplegable > a:hover, .desplegable summary:hover { background: rgba(206,222,245,.08); } .desplegable .caps ol { padding-bottom: 8px; }
+
+.franja { position: relative; min-width: 0; } .partes .franja { flex: 1 1 auto; }
+.deslizable { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; -webkit-user-select: none; user-select: none; } .deslizable::-webkit-scrollbar { display: none; }
+.deslizable button, .deslizable a { cursor: inherit; } .deslizable.cabe { cursor: auto; } .deslizable.cabe button, .deslizable.cabe a { cursor: pointer; } .deslizable.tomada { cursor: grabbing; }
+.hay-antes > .deslizable { -webkit-mask-image: linear-gradient(90deg, transparent 26px, #000 74px); mask-image: linear-gradient(90deg, transparent 26px, #000 74px); }
+.hay-despues > .deslizable { -webkit-mask-image: linear-gradient(270deg, transparent 26px, #000 74px); mask-image: linear-gradient(270deg, transparent 26px, #000 74px); }
+.hay-antes.hay-despues > .deslizable { -webkit-mask-image: linear-gradient(90deg, transparent 26px, #000 74px, #000 calc(100% - 74px), transparent calc(100% - 26px)); mask-image: linear-gradient(90deg, transparent 26px, #000 74px, #000 calc(100% - 74px), transparent calc(100% - 26px)); }
+.flecha { position: absolute; top: 0; bottom: 0; width: 34px; min-height: 0; padding: 0; border: 0; background: none; cursor: pointer; color: #e9cf9b; } .flecha[hidden] { display: none; }
+.flecha.antes { left: -6px; } .flecha.despues { right: -6px; } .flecha::before { content: ""; position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translate(-70%, -50%) rotate(-45deg); }
+.flecha.antes::before { transform: translate(-30%, -50%) rotate(135deg); } .flecha:hover { color: #fff3d6; }
+@media (max-width: 860px) { header:has(> .pestanas) { gap: 12px; } header > .otras { margin-left: 0 !important; } .desplegable { position: fixed; top: 58px; left: 12px; right: 12px; } }
+/* en el teléfono: marca, Globo, «Secciones», versión pedagógica e idioma. «Capas» queda en el cajón del Globo, junto a «Análisis» */
+@media (max-width: 520px) { header:has(> .pestanas) { gap: 9px; } header.barra { padding: 0 14px; } header:has(> .pestanas) .marca { font-size: 13px; line-height: 1.15; white-space: normal; max-width: 92px; }
+  .menu::after { display: none; } #barra .ped, #barra #b-ped, header.barra .ped { width: min-content; max-width: none; min-height: 38px; padding: 4px 8px; font-size: 13.5px; line-height: 1.12; white-space: normal; text-align: center; }
+  header.barra .idioma a, #idioma a { padding: 0 5px; } }
+@media (max-width: 430px) { .pagina-globo #b-capas { display: none; } }
+@media (max-width: 380px) { .pagina-globo #barra button { padding-left: 5px; padding-right: 5px; } }
+@media print { .otras, .flecha { display: none; } .deslizable { -webkit-mask-image: none !important; mask-image: none !important; } }
+@media (prefers-reduced-motion: reduce) { .pestanas *, .menu { transition: none; } }

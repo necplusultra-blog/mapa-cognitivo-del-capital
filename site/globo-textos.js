@@ -43,7 +43,6 @@ window.GLOBO_TEXTOS = {
    "al_principio": "Volver al principio",
    "pensar": "Para pensar",
    "lejos": "Para ir más lejos",
-   "paginas": "Páginas",
    "meses": [
     "enero",
     "febrero",

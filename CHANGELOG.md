@@ -10,6 +10,8 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Capítulos** en páginas propias: Estados Unidos; Mundo; Contratendencias y rama criminal; Guerra e imperialismo; Antagonismo y reacción; Reproducción de la vida; China; Aceleración y subsunción real; Inteligencia artificial; Valores y precios. Las 29 secciones conservan su texto; las direcciones antiguas (`index.html#guerra`) llevan al capítulo. El reparto está en `plantillas/capitulos.yml` y los nombres, en `contenido/capitulos.yml`.
 - La Tierra detrás de los títulos (`site/tierra.js`) es la misma del Globo, con los mismos datos. En el teléfono, o donde no se puede dibujar en vivo, se ven fotografías de esas miradas (`herramientas/tierra/fotos.py`).
 - **Gráficos**: líneas de luz con su nombre y su cifra al final, que muestran el año señalado con el cursor o con las flechas del teclado; el mismo color significa lo mismo en todos (EE.UU., China, India, plustrabajo, trabajo necesario, mujeres, hombres).
+- **Pestañas a la vista** en todas las páginas, también en el Mapa y el Globo: Globo va primero y siempre a un clic; las que no caben quedan en «Secciones». Los nombres se editan en `contenido/capitulos.yml`.
+- **Franjas que se deslizan** (`site/menu.js`): las escenas del Globo y las secciones de cada capítulo se toman con el mouse y se llevan de la primera a la última; también con la rueda (en el Globo) y con las flechas de los extremos.
 - **Mapa**: los hilos se dibujan con luz de alto rango, tienen fondo y se ven sobre la Tierra de noche.
 - El Globo y la Tierra de la portada cronometran la tarjeta gráfica y eligen la calidad que da un movimiento parejo.
 - Las páginas de texto tienen cada una su propia apertura. Al imprimir, tinta sobre blanco.
@@ -40,6 +42,7 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 **Capítulo nuevo: «Aceleración y subsunción real»** (23 de diciembre)
 
 - Los estadios de la subsunción real como franjas que se superponen, sin fechas de corte, sobre seis series de 1750 a hoy: la llegada de cada técnica al mundo, el producto por hora, la jornada, la explotación, la industria mundial y el CO₂. Los nombres, los textos y los años de los estadios se editan en el CMS (`contenido/aceleracion.yml`).
+- Cada estadio dice qué contratendencias lo sostienen (texto aprobado por Pablo Jiménez Cea).
 - Cuánto tardan en duplicarse la técnica y el producto por hora en seis países; por qué cada duplicación rinde menos plustrabajo; la jornada y el salario en Gran Bretaña desde 1760; y la parte de la industria en el empleo de siete países. Cuatro descargas nuevas. El sitio pasa a tener diez capítulos.
 
 **Lectura completa** (23 de diciembre)

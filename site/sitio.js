@@ -5,10 +5,6 @@
 (function () {
   'use strict';
   var RAIZ = document.currentScript.src.replace(/[^/]*$/, ''), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var m = document.querySelector('.menu'); if (m) m.onclick = function () { m.setAttribute('aria-expanded', m.nextElementSibling.classList.toggle('abierto')); };
-
-  var caps = document.querySelector('.caps');
-  if (caps) { document.addEventListener('click', function (e) { if (!caps.contains(e.target)) caps.open = false; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') caps.open = false; }); }
   /* el botón ES | EN conserva la sección: las anclas son iguales en las dos versiones */
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.cambiar-idioma'); if (a && location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash; });
 

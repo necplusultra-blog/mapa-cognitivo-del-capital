@@ -7,7 +7,7 @@ estadios:
     sale_desde: 1873
     sale_hasta: 1945
     abarata: Cheap textiles and, later, grain and raw materials carried by the railway and the steamship.
-    sostiene: ''
+    sostiene: 'At the start, the lengthened working day and the squeezed wage. Once the law limits the working day, the world market: cheap food and raw materials, emigration and exported capital.'
     traba: The machine lengthens the working day until it exhausts the working class, and the law limits it. Large-scale industry produces more means of production than capital manages to valorise.
     crisis: 1873 and 1929
   - nombre: Second stage
@@ -17,7 +17,7 @@ estadios:
     sale_desde: 1973
     sale_hasta: 2005
     abarata: Mass-produced housing, food, cars and household appliances. The reproduction of the working class enters entirely into the circulation of capital.
-    sostiene: ''
+    sostiene: 'The rural population absorbed by new industries, on top of a capital that crisis and war had devalued. Exploitation hardly rises, because wages grow with productivity.'
     traba: Fixed capital grows faster than the living labour that sets it in motion, and full employment lends strength to workers’ struggles. The rate of profit falls.
     crisis: '1973'
   - nombre: Third stage
@@ -27,7 +27,7 @@ estadios:
     sale_desde: 2008
     sale_hasta: 2040
     abarata: Global chains take industry to wherever labour-power costs less. China is proletarianised.
-    sostiene: ''
+    sostiene: 'All of them push at once and on a world scale: squeezed wages, cheaper machines, hundreds of millions of new proletarians, global chains and credit that anticipates surplus value.'
     traba: The population still to be incorporated shrinks, and debt anticipates a surplus value that never comes to be produced.
     crisis: '2008'
   - nombre: A fourth stage?
@@ -37,7 +37,7 @@ estadios:
     sale_desde: ''
     sale_hasta: ''
     abarata: Intellectual labour and services.
-    sostiene: ''
+    sostiene: 'All of them are still at work and none is exhausted. Can they be articulated in another way, or does capital only strain the same ones further?'
     traba: Can capital use this technology to restore the basis it undermines? Technology accelerates, general productive power does not, and industry absorbs less living labour.
     crisis: Open question
 crisis:

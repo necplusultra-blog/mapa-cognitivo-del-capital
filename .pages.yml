@@ -177,6 +177,40 @@ content:
           - name: capitulos_titulo
             label: "Título del índice de capítulos"
             type: string
+      - name: pestanas
+        label: "Pestañas del sitio y menú «Secciones»"
+        type: object
+        fields:
+          - name: secciones
+            label: "Menú con las pestañas que no caben"
+            type: string
+          - name: globo
+            label: "Pestaña Globo"
+            type: string
+          - name: mapa
+            label: "Pestaña Mapa"
+            type: string
+          - name: lectura
+            label: "Pestaña Lectura"
+            type: string
+          - name: metodologia
+            label: "Pestaña Metodología"
+            type: string
+          - name: glosario
+            label: "Pestaña Glosario"
+            type: string
+          - name: descargas
+            label: "Pestaña Descargas"
+            type: string
+          - name: codigo
+            label: "Pestaña Código"
+            type: string
+          - name: antes
+            label: "Flecha izquierda de las franjas (se lee en voz)"
+            type: string
+          - name: despues
+            label: "Flecha derecha de las franjas (se lee en voz)"
+            type: string
       - name: interfaz
         label: "Rótulos de los capítulos"
         type: object
@@ -282,6 +316,40 @@ content:
             type: string
           - name: capitulos_titulo
             label: "Title of the list of chapters"
+            type: string
+      - name: pestanas
+        label: "Site tabs and the 'Sections' menu"
+        type: object
+        fields:
+          - name: secciones
+            label: "Menu with the tabs that do not fit"
+            type: string
+          - name: globo
+            label: "Globe tab"
+            type: string
+          - name: mapa
+            label: "Map tab"
+            type: string
+          - name: lectura
+            label: "Reading tab"
+            type: string
+          - name: metodologia
+            label: "Methodology tab"
+            type: string
+          - name: glosario
+            label: "Glossary tab"
+            type: string
+          - name: descargas
+            label: "Downloads tab"
+            type: string
+          - name: codigo
+            label: "Code tab"
+            type: string
+          - name: antes
+            label: "Left arrow of the sliding strips (read aloud)"
+            type: string
+          - name: despues
+            label: "Right arrow of the sliding strips (read aloud)"
             type: string
       - name: interfaz
         label: "Labels of the chapters"
@@ -1004,9 +1072,6 @@ content:
             fields:
               - name: ped
                 label: "Versión pedagógica"
-                type: string
-              - name: paginas
-                label: "Páginas"
                 type: string
               - name: reproducir
                 label: "Reproducir"
@@ -1999,9 +2064,6 @@ content:
                 type: string
               - name: lejos
                 label: "Para ir más lejos"
-                type: string
-              - name: paginas
-                label: "Paginas (botón del menú en pantallas angostas)"
                 type: string
               - name: meses
                 label: "Meses (doce, en orden)"

@@ -16,7 +16,6 @@ window.MAPA_TEXTOS = {
  "escenas": {
   "interfaz": {
    "ped": "Versión pedagógica",
-   "paginas": "Páginas",
    "reproducir": "Reproducir",
    "pausar": "Pausar",
    "anterior": "Anterior",

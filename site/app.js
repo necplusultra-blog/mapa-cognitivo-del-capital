@@ -171,6 +171,7 @@ function indiceActivo() {
   const links = [...document.querySelectorAll('.indice a, .partes li a')]; if (!links.length || !('IntersectionObserver' in window)) return;
   const nav = document.querySelector('.indice, .partes ul');
   const seguir = (a) => { // mantiene a la vista, dentro del índice, la sección activa
+    if (nav && nav.parentNode.ver) return nav.parentNode.ver(a);   // franja que se desliza (menu.js)
     if (nav && nav.scrollWidth > nav.clientWidth + 4) nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 40, behavior: 'smooth' });
     if (!nav || nav.scrollHeight <= nav.clientHeight) return;
     const t = a.offsetTop - nav.offsetTop;

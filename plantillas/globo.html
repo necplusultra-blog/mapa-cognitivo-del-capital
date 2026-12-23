@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="en/globe.html">
 <link rel="stylesheet" href="globo.css?v={{version}}">
+<link rel="stylesheet" href="menu.css?v={{version}}">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","orbita":"./vendor/three/OrbitControls.js","globo-contenido":"./globo-contenido.js?v={{version}}","globo-luz":"./globo-luz.js?v={{version}}"}}</script>
 </head>
 <body class="pagina-globo entrada" data-base="" data-lang="es">
@@ -22,13 +23,12 @@
 <div id="tip" hidden></div>
 <header>
   <a class="marca" href="./">Mapa cognitivo del capital</a>
-  <nav id="sitio" aria-label="Páginas"><a href="./#capitulos">Capítulos</a><a href="mapa.html">Mapa</a><a href="globo.html" aria-current="page">Globo</a><a href="lectura.html">Lectura</a><a href="metodologia.html">Metodología</a><a href="glosario.html">Glosario</a><a href="descargas/">Descargas</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Código</a></nav>
+  {{pestanas}}
   <div id="barra">
     <button id="b-ped" class="ped" type="button" aria-pressed="false"></button>
     <button id="b-recorrer" type="button"></button>
     <button id="b-panel" type="button" aria-expanded="false" aria-controls="cajon"></button>
     <button id="b-capas" type="button" aria-expanded="false" aria-controls="cajon"></button>
-    <button id="b-menu" type="button" aria-expanded="false" aria-controls="sitio"></button>
     <span id="idioma" role="group" aria-label="Idioma / Language"><span aria-current="true">ES</span><a class="cambiar-idioma" href="en/globe.html" hreflang="en" lang="en" title="Read this page in English">EN</a></span>
   </div>
 </header>
@@ -59,6 +59,7 @@
 <p id="carga">Cargando los datos del globo<span></span></p>
 <script src="globo-textos.js?v={{version}}"></script>
 <script src="vendor/d3.min.js?v={{version}}"></script>
+<script src="menu.js?v={{version}}"></script>
 <script type="module" src="globo.js?v={{version}}"></script>
 </body>
 </html>

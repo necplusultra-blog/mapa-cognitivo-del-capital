@@ -637,9 +637,10 @@ async function iniciar() {
     const f = !MARCO && F.find(f => f.ini > ultMes + 1e-6 && f.ini <= est.mes + 1e-6); if (f && !(est.pausaFoto === f)) { ponerMes(f.ini); return abrir(f); }
     if (est.mes >= FIN) { parar(); if (!MARCO) volar(14, 8); }
   }
+  let franja = null;
   function mostrar(mover, suave = true) {   // dibuja la escena, el mapa a medida o el paso del recorrido
     const s = actual(), tx = $('texto'); tx.classList.remove('cambia'); void tx.offsetWidth; if (mover) tx.classList.add('cambia'); document.body.classList.toggle('paso', est.paso != null); document.body.classList.toggle('libre', !!est.libre); document.body.classList.toggle('ped', !!ped()); $('b-ped').setAttribute('aria-pressed', est.ped); guiar(); $('volver').hidden = !est.libre || est.paso != null;
-    RAIZ.querySelectorAll('#escenas button').forEach((b, j) => { const si = j === est.escena && !est.libre; b.setAttribute('aria-current', si); if (si && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 40, behavior: quieto ? 'auto' : 'smooth' }); });
+    RAIZ.querySelectorAll('#escenas button').forEach((b, j) => { const si = j === est.escena && !est.libre; b.setAttribute('aria-current', si); if (si && franja) franja.ver(b); });
     ponerLuces(); aplicarCapas(suave); pista(); textos(); rotular(s); if (est.cajon) { mandos(); pintarPanel(true); }
     if (s.meses) { cargarFotos(); mesV = -1; if (quieto) ponerMes(FIN); else { ponerMes(est.mes >= FIN ? 2018 : est.mes); correr(); } }
     if (mover && s.ver) volar(s.ver[0], s.ver[1], DIST() * (s.ver[2] || 1));
@@ -661,6 +662,7 @@ async function iniciar() {
 
   $('escenas').innerHTML = ESCENAS.map(s => `<button type="button" id="e-${s.id}"><span id="t-${s.id}"></span><span class="n" id="n-${s.id}"></span></button>`).join('');
   ESCENAS.forEach((s, i) => { $('e-' + s.id).onclick = () => escena(i); });
+  if (!MARCO && window.deslizar) franja = window.deslizar($('escenas'), { rueda: true });   // se toma con el mouse y se lleva de la primera escena a la última
 
   // ---------- mapa a medida: cualquier combinación de flujos, marcas, puntos y colores
   function libre(o = {}) {
@@ -796,7 +798,6 @@ async function iniciar() {
   if (MARCO) { entrada.d = 0; if (!MARCO.encender) entrada.t = 9; } else { let vista = false; try { vista = sessionStorage.getItem('globo') === '1'; sessionStorage.setItem('globo', '1'); } catch (e) { /* sin almacenamiento */ } if (vista) entrada.d = 1.1; $('apertura').hidden = vista; $('ap-1').textContent = document.querySelector('.marca').textContent; $('ap-2').textContent = X('interfaz.apertura'); }
   if (quieto) document.body.classList.remove('entrada');
   [['b-panel', 'analisis'], ['b-capas', 'capas'], ['b-recorrer', 'recorrer'], ['p-panel', 'analisis'], ['p-capas', 'capas'], ['volver', 'escena']].forEach(([a, b]) => { $(a).textContent = X('interfaz.' + b); }); $('cierra-cajon').setAttribute('aria-label', X('interfaz.cerrar')); $('escenas').setAttribute('aria-label', X('interfaz.escenas'));
-  $('b-menu').textContent = X('interfaz.paginas'); $('b-menu').onclick = () => { const a = $('sitio').classList.toggle('abierto'); $('b-menu').setAttribute('aria-expanded', a); };
   // el otro idioma se abre en la misma escena
   const idioma = document.querySelector('.cambiar-idioma'), hrefI = idioma.getAttribute('href'); if (!MARCO) idioma.addEventListener('click', () => { idioma.href = hrefI + '#' + (est.ped ? 'ped/' : '') + ESCENAS[est.escena].id; }); rotulo();
   fijarS({ columnas: 'obreros' }); encuadre(); const [ped0, j0] = deHash(), i0 = Math.max(0, j0); est.ped = ped0; nombres(); $('b-ped').textContent = X('interfaz.ped');
