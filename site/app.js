@@ -63,7 +63,7 @@ const LEY = {};
 const leyendaDe = (el, n) => { if (el.previousElementSibling && el.previousElementSibling.classList.contains('llano-mini')) return null; const L = [...document.querySelectorAll('.legend')].filter((l) => l.compareDocumentPosition(el) & 4).pop(), d = L && LEY[L.id]; return d && d.labels.length === n && el.closest('section') === L.closest('section') ? { ...d, el: L } : null; };
 function legend(id, labels) {
   const el = $(id), cols = tonos(labels); el.replaceChildren(); el.classList.remove('en-linea'); LEY[id] = { labels, cols };
-  labels.forEach((l, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = cols[i]; s.append(sw, tr(l)); el.append(s); });
+  labels.forEach((l, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = cols[i]; if (!/^▲/.test(l)) s.append(sw); s.append(tr(l)); el.append(s); });
 }
 
 // Gráfico de líneas. En pantallas anchas cada serie lleva su nombre y su cifra al final de la línea; al pasar el cursor (o con
@@ -72,12 +72,13 @@ function lineChart(id, rows, series, o = {}) {
   const el = $(id); if (!el.isConnected) return; el.replaceChildren(); el.classList.add('chart');   // también los que inserta el código
   rows = rows.map((r) => ({ ...r, anio: +r.anio }));
   const L = leyendaDe(el, series.length), nombres = series.map((s, i) => tr(L ? L.labels[i] : s.label)), cols = L ? L.cols : tonos(series.map((s) => s.label));
-  const W = el.clientWidth || 640, ancho = W >= 820, H = ancho ? Math.max(o.height ? o.height * 1.35 : 0, Math.min(500, W * .34), o.height ? 0 : 340, series.length * 58) : (o.height || 270), mt = 16, mb = 30, mr = ancho ? 262 : 14;
+  const W = el.clientWidth || 640, ancho = W >= 820, H = ancho ? Math.max(o.height ? o.height * 1.35 : 0, Math.min(500, W * .34), o.height ? 0 : 340, series.length * (W < 1100 ? 70 : 58)) : (o.height || 270), mt = 16, mb = 30, mr = ancho ? 262 : 14;
   if (L && !el.classList.contains('repite')) L.el.classList.toggle('en-linea', ancho);
   const ext = [];
   series.forEach((s) => rows.forEach((r) => { if (r[s.key] != null) ext.push(+r[s.key]); }));
   (o.bands || []).forEach((b) => rows.forEach((r) => ext.push(+r[b[0]], +r[b[1]])));
-  if (o.ref != null) ext.push(o.ref);
+  (o.haz || []).forEach((r) => r.forEach((q) => { if (q[1] != null) ext.push(q[1]); }));
+  if (o.ref != null) ext.push(o.ref); if (o.cero) ext.push(0);
   const y = d3.scaleLinear().domain(d3.extent(ext)).nice().range([H - mb, mt]);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria ? tr(o.aria) : series.map((s) => tr(s.label)).join('; '));   // sin título propio, el lector de pantalla nombra las series
   const gy = svg.append('g').attr('class', 'eje-y').call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat(o.yfmt || d3.format(',.0f')));
@@ -87,12 +88,14 @@ function lineChart(id, rows, series, o = {}) {
   svg.append('g').attr('class', 'eje-x').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickSize(6).ticks(Math.min(Math.max(3, Math.floor((W - ml - mr) / 80)), Math.max(1, Math.round(x.domain()[1] - x.domain()[0])))).tickFormat(o.xlab ? (v) => (o.xlab(v) || '').slice(0, 4) : d3.format('d')));
   const defs = svg.append('defs'), luz = (i, c, a, b) => { const g = defs.append('linearGradient').attr('id', `${id}-g${i}`).attr('gradientUnits', 'userSpaceOnUse').attr('x1', ml).attr('x2', W - mr); [[0, a], [.55, (a + b) / 2 + .1], [1, b]].forEach(([p, q]) => g.append('stop').attr('offset', p).attr('stop-color', c).attr('stop-opacity', Math.min(1, q))); return `url(#${id}-g${i})`; };
   (o.bands || []).forEach((b, i) => svg.append('path').datum(rows).attr('class', 'banda').attr('d', d3.area().x((r) => x(r.anio)).y0((r) => y(+r[b[0]])).y1((r) => y(+r[b[1]]))).style('fill', luz('b' + i, '#ffd9a0', i ? .14 : .05, i ? .30 : .13)));
+  // o.haz: muchas líneas tenues detrás de la serie (las especificaciones, en la Lectura)
+  if (o.haz) { const l = d3.line().defined((q) => q[1] != null).x((q) => x(q[0])).y((q) => y(q[1])); svg.append('g').attr('class', 'haz').selectAll('path').data(o.haz).join('path').attr('d', l); }
   if (o.ref != null) svg.append('line').attr('class', 'ref').attr('x1', ml).attr('x2', W - mr).attr('y1', y(o.ref)).attr('y2', y(o.ref));
   series.forEach((s, i) => {
     // o.cortes: los años sin dato interrumpen la línea en vez de unir los extremos
     const pts = o.cortes ? rows : rows.filter((r) => r[s.key] != null); const cut = o.prov != null && o.prov >= 0 ? o.prov : Infinity;
     const ln = d3.line().defined((r) => r[s.key] != null).x((r) => x(r.anio)).y((r) => y(+r[s.key])), col = cols[i];
-    if (series.length === 1 && !o.bands) { const g = defs.append('linearGradient').attr('id', `${id}-a`).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1); [[0, .26], [1, 0]].forEach(([p, q]) => g.append('stop').attr('offset', p).attr('stop-color', col).attr('stop-opacity', q));
+    if (series.length === 1 && !o.bands && y.domain()[0] === 0) { const g = defs.append('linearGradient').attr('id', `${id}-a`).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1); [[0, .26], [1, 0]].forEach(([p, q]) => g.append('stop').attr('offset', p).attr('stop-color', col).attr('stop-opacity', q));
       svg.append('path').datum(pts).attr('d', d3.area().defined((r) => r[s.key] != null).x((r) => x(r.anio)).y0(H - mb).y1((r) => y(+r[s.key]))).style('fill', `url(#${id}-a)`); }
     const g = svg.append('g').attr('class', 'serie').attr('data-key', s.key), t1 = pts.filter((r) => r.anio < cut);
     [[11, .06], [5, .13]].forEach(([w, a]) => g.append('path').datum(t1).attr('d', ln).attr('class', 'halo').style('stroke', col).style('stroke-width', w).style('stroke-opacity', a));
@@ -114,6 +117,10 @@ function lineChart(id, rows, series, o = {}) {
     or.forEach((r) => { r.d.style.transform = `translateY(${Math.round(r.y)}px)`; });
     const k = svg.append('g').attr('class', 'guias'); rot.forEach((r, i) => { if (ult[i]) k.append('path').attr('d', `M${x(ult[i].anio) + 7},${r.y0}H${W - mr + 10}L${W - mr + 22},${r.y + 17}h6`).style('stroke', cols[i]); });
   }
+  // o.cabos: en los gráficos angostos, la cifra de esos años y la del último, escrita junto a la línea
+  if (!ancho && o.cabos) series.forEach((s, i) => o.cabos.map((a) => rows.find((r) => r.anio === a)).concat(ult[i]).forEach((q) => { if (!q || q[s.key] == null) return; const px = x(q.anio), g = svg.append('g').attr('class', 'cabo');
+    if (q !== ult[i]) g.append('circle').attr('cx', px).attr('cy', y(+q[s.key])).attr('r', 2.6).style('fill', cols[i]);
+    const ini = px < ml + 30, fin = px > W - 60; g.append('text').attr('x', px + (ini ? 6 : 0)).attr('y', y(+q[s.key]) + (ini || fin ? -13 : 25)).attr('text-anchor', ini ? 'start' : fin ? 'end' : 'middle').style('fill', cols[i]).text(tr(vf(+q[s.key]))); }));
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
   const poner = (r) => {   // sitúa las cabezas y las cifras en un año, o en el último dato si r es nulo
     series.forEach((s, i) => { const q = r || ult[i], v = q && q[s.key]; cab[i].style('display', v == null ? 'none' : null); if (v != null) cab[i].attr('transform', `translate(${x(q.anio)},${y(+v)})`); if (rot) rot[i].b.textContent = v == null ? '—' : tr(vf(+v)); });
@@ -134,12 +141,12 @@ function bars(id, rows) {
   const W = el.clientWidth || 640, H = W > 820 ? 280 : 210, mb = 24, mt = 10, ml = 34, mr = 8;
   const x = d3.scaleBand().domain(rows.map((r) => r.anio)).range([ml, W - mr]).padding(0.15);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.n)]).nice().range([H - mb, mt]);
-  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Quiebres por año');
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', tr('Quiebres por año'));
   svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(4));
   svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.anio).filter((a) => a % 10 === 0)));
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
   svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.anio)).attr('width', x.bandwidth()).attr('y', (r) => y(r.n)).attr('height', (r) => y(0) - y(r.n)).attr('rx', 1.5).style('fill', '#ff8f5e')
-    .on('pointermove', (ev, r) => tip.style('display', null).text(`${r.anio}: ${r.n} especificaciones`).style('left', Math.min(x(r.anio) + 8, W - 190) + 'px').style('top', '8px'))
+    .on('pointermove', (ev, r) => tip.style('display', null).text(`${r.anio}: ${r.n} ${tr('especificaciones')}`).style('left', Math.min(x(r.anio) + 8, W - 190) + 'px').style('top', '8px'))
     .on('pointerleave', () => tip.style('display', 'none'));
 }
 
@@ -186,13 +193,14 @@ function barrasFases(id, rows, series) {
   const etiquetas = rows.map((r) => `${r.desde}–${r.hasta}`);
   const vals = rows.flatMap((r) => series.map((s) => r[s.key] ?? 0));
   const y = d3.scaleLinear().domain(d3.extent([0, ...vals])).nice().range([H - mb, mt]);
-  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Descomposición de la tasa de ganancia por fases');
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', tr('Descomposición de la tasa de ganancia por fases'));
   const gy = svg.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('+.2f')));
   let ml = 0; gy.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength()); }); ml += 12;
   gy.attr('transform', `translate(${ml},0)`); gy.selectAll('.tick line').attr('x2', W - ml - mr);
   const x0 = d3.scaleBand().domain(etiquetas).range([ml, W - mr]).padding(0.22);
   const x1 = d3.scaleBand().domain(series.map((s) => s.key)).range([0, x0.bandwidth()]).padding(0.08);
-  svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x0));
+  svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x0)).selectAll('text').each(function (t) {   // en columnas angostas, los años en dos líneas
+    if (x0.step() < 84) { const e = d3.select(this).text(''), [a, b] = t.split('–'); e.append('tspan').attr('x', 0).text(a + '–'); e.append('tspan').attr('x', 0).attr('dy', '1.15em').text(b); } });
   svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--tinta)');
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
   const cf = (leyendaDe(el, series.length) || { cols: tonos(series.map((s) => s.label)) }).cols;
@@ -775,7 +783,7 @@ function barrasApiladas(id, rows, series, o = {}) {
     let acc = 0;
     series.forEach((s, j) => { const v = r[s.key] || 0; if (!v) return;
       svg.append('rect').attr('x', x(r.anio)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(1, y(acc) - y(acc + v) - 1)).attr('rx', 1.5).style('fill', ca[j]); acc += v; });
-    if (o.marca && r[o.marca]) svg.append('text').attr('x', x(r.anio) + x.bandwidth() / 2).attr('y', y(acc) - 4).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--tinta)').text('▲'.repeat(Math.min(r[o.marca], 5)));
+    if (o.marca && r[o.marca]) svg.append('text').attr('x', x(r.anio) + x.bandwidth() / 2).attr('y', y(acc) - 4).attr('text-anchor', 'middle').style('font-size', Math.min(11, x.step() / Math.min(r[o.marca], 5) * .92) + 'px').style('fill', 'var(--tinta)').text('▲'.repeat(Math.min(r[o.marca], 5)));
     svg.append('rect').attr('x', x(r.anio)).attr('width', x.bandwidth()).attr('y', mt).attr('height', H - mb - mt).style('fill', 'transparent')
       .on('pointermove', () => { tip.style('display', null).text(''); tip.append('div').text(r.anio).style('font-weight', 600);
         series.forEach((s) => tip.append('div').text(`${tr(s.label)}: ${r[s.key] || 0}`)); (o.extra ? o.extra(r) : []).forEach((t) => tip.append('div').text(tr(t)));
@@ -828,7 +836,7 @@ function drawAntag(A) {
 
 // El granero planetario y el hambre (inicio §10g): sismografo/granero.py → data/granero.json
 function drawGranero(G) {
-  if (!G || !G.resumen || !hay('granero')) return;
+  if (!G || !G.resumen || !hay('granero', 'c-granero')) return;
   $('granero').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = G.resumen, c = R.cereales, A = G.agudo || {};
@@ -853,7 +861,7 @@ function drawGranero(G) {
 
 // Billonarios, monopolios y concentración de la riqueza (inicio §10h): sismografo/riqueza.py → data/riqueza.json
 function drawRiqueza(Q) {
-  if (!Q || !Q.resumen || !hay('riqueza')) return;
+  if (!Q || !Q.resumen || !hay('riqueza', 'c-riqueza')) return;
   $('riqueza').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = Q.resumen;
@@ -916,7 +924,7 @@ function drawReaccion(M) {
 }
 
 function drawMujeres(M) {
-  if (!M || !M.resumen || !hay('mujeres')) return;
+  if (!M || !M.resumen || !hay('mujeres', 'c-mujeres')) return;
   $('mujeres').hidden = false;
   const sc = (id, v) => document.querySelectorAll('.' + id).forEach((e) => { e.textContent = v; });
   const R = M.resumen, EN = LANG === 'en', O = (M.plataformas || []).filter((p) => p.anio_fiscal === 2025)[0];
@@ -927,12 +935,12 @@ function drawMujeres(M) {
   const lab = [tr('Mujeres'), tr('Hombres')];
   legend('l-mujeres', lab, [3, 1]);
   const el = $('c-mujeres'); if (!el.isConnected) return; el.replaceChildren();
-  const rows = M.cuidados_top || [], W = el.clientWidth || 640, fila = W > 820 ? 27 : 22, mt = 6, mb = 24, ml = Math.min(130, W * 0.3), mr = 40, H = mt + mb + rows.length * fila;
+  const rows = M.cuidados_top || [], W = el.clientWidth || 640, fila = W > 820 ? 27 : 22, mt = 6, mb = 24, mr = 40, H = mt + mb + rows.length * fila, nm = (r) => (EN ? r.en : r.es) + ' (' + r.anio + ')';
+  const lz = document.createElement('canvas').getContext('2d'); lz.font = '13px ' + getComputedStyle(document.documentElement).getPropertyValue('--sans'); const ml = Math.ceil(d3.max(rows, (r) => lz.measureText(nm(r)).width) || 110) + 10;
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.mujeres) * 1.08]).nice().range([ml, W - mr]);
   const y = d3.scaleBand().domain(rows.map((r) => r.iso3)).range([mt, H - mb]).padding(0.18);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', tr('Horas diarias de trabajo doméstico y de cuidados no pagado, mujeres y hombres de 15 años o más'));
   const gx = svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => v + ' h')); gx.selectAll('.tick line').attr('y2', -(H - mb - mt)).style('opacity', 0.15);
-  const nm = (r) => (EN ? r.en : r.es) + ' (' + r.anio + ')';
   svg.selectAll('text.nom').data(rows).join('text').attr('class', 'eje').attr('x', ml - 6).attr('y', (r) => y(r.iso3) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text(nm);
   const h2 = y.bandwidth() / 2;
   svg.selectAll('rect.m').data(rows).join('rect').attr('x', ml).attr('y', (r) => y(r.iso3)).attr('height', h2).attr('width', (r) => x(r.mujeres) - ml).attr('rx', 1.5).style('fill', '#ff8cc8');
@@ -1154,24 +1162,24 @@ function drawTiempo(T, Dc) {
 
 Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_decadas', 'eeuu_masa', 'mundo_tasas', 'mundo_masa', 'eeuu_trimestral', 'eeuu_sensibilidad'].map(get)).then(([meta, bandas, ref, quiebres, decadas, masa, mtasas, mmasa, trim, sens]) => {
   D = { meta, bandas, ref, quiebres, decadas, masa, mtasas, mmasa, trim, sens }; draw(); drawSismo(bandas, quiebres); indiceActivo();
-  if (hay('tiempo')) Promise.all([get('eeuu_tiempo'), get('eeuu_descomposicion')]).then(([T, Dc]) => { D.T = T; D.Dc = Dc; drawTiempo(T, Dc); });
+  if (hay('tiempo', 'c-sem')) Promise.all([get('eeuu_tiempo'), get('eeuu_descomposicion')]).then(([T, Dc]) => { D.T = T; D.Dc = Dc; drawTiempo(T, Dc); });
   if (meta.mundo_horas) Promise.all([get('mundo_horas'), get('mundo_horas_paises')]).then(([H, Pz]) => { D.H = H; D.Pz = Pz; drawHM(H, Pz, meta); });
   if (meta.mundo_horas && hay('horas-mundo')) get('mundo_horas_ampliado').then((M) => { D.AMP = M; drawAMP(M); }).catch(() => {});
-  if (meta.contratendencias && hay('contratendencias')) get('contratendencias').then((CT) => { D.CT = CT; $('contratendencias').hidden = false; drawCT(CT); });
-  if (meta.transformacion && hay('transformacion')) get('transformacion').then((TF) => { D.TF = TF; drawTF(TF); });
-  if (meta.robustez_neta && hay('horas-mundo')) get('robustez_neta').then((RN) => { D.RN = RN; drawRN(RN); });
+  if (meta.contratendencias && hay('contratendencias', 'c-ct-fases-i')) get('contratendencias').then((CT) => { D.CT = CT; $('contratendencias').hidden = false; drawCT(CT); });
+  if (meta.transformacion && hay('transformacion', 'c-tf-icom')) get('transformacion').then((TF) => { D.TF = TF; drawTF(TF); });
+  if (meta.robustez_neta && hay('horas-mundo', 'c-rn')) get('robustez_neta').then((RN) => { D.RN = RN; drawRN(RN); });
   if (meta.replicacion && hay('replicacion')) get('replicacion').then((RP) => { D.RP = RP; drawRP(RP); });
   if (meta.bloque_b && hay('supuestos')) get('bloque_b').then((BB) => { D.BB = BB; drawBB(BB); });
-  if (meta.fuerzas && hay('fuerzas')) get('fuerzas').then((FZ) => { D.FZ = FZ; drawFZ(FZ); });
+  if (meta.fuerzas && hay('fuerzas', 'c-fz')) get('fuerzas').then((FZ) => { D.FZ = FZ; drawFZ(FZ); });
   if (meta.ia && hay('ia')) Promise.all([get('ia_agregado'), get('ia_empresas')]).then(([A, E]) => { D.iaA = A; D.iaE = E; drawIA(A, E); });
   if (hay('ia')) get('ia_competencia').then((I) => { D.iaC = I; drawIAComp(I); }).catch(() => {});
   if (hay('guerra')) get('guerra').then((GU) => { D.GU = GU; drawGuerra(GU); }).catch(() => {});
   if (hay('guerra')) get('guerra_globo').then(drawGuerraDetalle).catch(() => {});
   if (hay('antagonismo')) get('antagonismo').then((AN) => { D.AN = AN; drawAntag(AN); }).catch(() => {});
-  if (hay('granero')) get('granero').then((GR) => { D.GR = GR; drawGranero(GR); }).catch(() => {});
-  if (hay('riqueza')) get('riqueza').then((RQ) => { D.RQ = RQ; drawRiqueza(RQ); }).catch(() => {});
+  if (hay('granero', 'c-granero')) get('granero').then((GR) => { D.GR = GR; drawGranero(GR); }).catch(() => {});
+  if (hay('riqueza', 'c-riqueza')) get('riqueza').then((RQ) => { D.RQ = RQ; drawRiqueza(RQ); }).catch(() => {});
   if (hay('salud-mental')) get('salud_mental').then((SMd) => { D.SM = SMd; drawSalud(SMd); }).catch(() => {});
-  if (hay('mujeres')) get('mujeres').then((MJd) => { D.MJ = MJd; drawMujeres(MJd); }).catch(() => {});
+  if (hay('mujeres', 'c-mujeres')) get('mujeres').then((MJd) => { D.MJ = MJd; drawMujeres(MJd); }).catch(() => {});
   if (hay('imperialismo')) get('imperialismo').then((IMd) => { D.IM = IMd; drawImperialismo(IMd); }).catch(() => {});
   if (hay('reaccion')) get('reaccion').then((RXd) => { D.RX = RXd; drawReaccion(RXd); }).catch(() => {});
   if (hay('china')) get('china').then((CNd) => { D.CN = CNd; drawChina(CNd); }).catch(() => {});
