@@ -98,7 +98,11 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Global Carbon Project (2026). *Global Carbon Budget* (via Our World in Data, “CO₂ emissions”). https://ourworldindata.org/co2-emissions
 - Global Forest Watch (2025). *Tree Cover Loss by Dominant Driver* (University of Maryland, WRI & Google DeepMind; via Our World in Data). https://ourworldindata.org/grapher/tree-cover-loss-by-dominant-driver
 - FAO (2026). *AQUASTAT*, indicator 6.4.2 (via Our World in Data). https://ourworldindata.org/water-use-stress
+- Hansen, M. C. et al. (2013). High-Resolution Global Maps of 21st-Century Forest Cover Change. *Science*, 342(6160), 850–853. https://doi.org/10.1126/science.1244693
 - IBAMA (2016). *Nota Técnica nº 001/2016* (Mariana disaster). Brasília. https://www.ibama.gov.br
+- Kim, J., Ng, C.-P. and Wallace, J. (2026). *Global Forest Extent in 2000 and 2020 with Annual Fire-Related Forest Loss (2001–2025) at 0.25° Resolution*. Zenodo. https://doi.org/10.5281/zenodo.21921989
+- Kuzma, S. et al. (2023). *Aqueduct 4.0: Updated decision-relevant global water risk indicators*. Washington, D.C.: World Resources Institute. https://doi.org/10.46830/writn.23.00061
+- Sims, M. J. et al. (2025). Global drivers of forest loss at 1 km resolution. *Environmental Research Letters*, 20. https://doi.org/10.1088/1748-9326/add606 (data: v1.3, https://doi.org/10.5281/zenodo.19485190)
 - Singh, C. et al. (2026). *Deforestation embedded in trade* (via Our World in Data). https://ourworldindata.org/grapher/net-deforestation-in-trade
 - WISE Uranium Project (2026). *Chronology of major tailings dam failures* (accessed 22 December 2026). https://www.wise-uranium.org/mdaf.html
 - International Federation of Robotics (2025 and 2026). *World Robotics: Industrial Robots*. Frankfurt am Main: IFR (installations by country, via Our World in Data; robots in use by country, via Businesses Enclave).

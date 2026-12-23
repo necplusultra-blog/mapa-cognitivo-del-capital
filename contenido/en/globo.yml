@@ -67,6 +67,8 @@ escenas:
     escenas: Scenes
   leyenda:
     relaves: 'Mud stain: tailings failure; each point, one person dead'
+    bosques: 'Green, forest in 2000; reddish, land cleared for farming and livestock'
+    agua: 'Water stress by basin: from blue (low) to red (80% or more)'
     rutas: 'Ships under way: one wake per ship; amber oil and gas, pale green dry bulk, blue containers'
     emisiones: 1 million tonnes of CO₂ per year
     robots: 100 industrial robots in use
@@ -273,17 +275,24 @@ escenas:
     valor_5: '{n}'
     cifra_5: countries withdraw more fresh water in a year than they have available ({anio})
     glosa_5: 'Seven out of every ten litres go to irrigation and livestock. The national average hides the
-      river basins: Chile appears with only {chl}, because the rivers of the south conceal the drought of
-      the mining north and of the export valleys.'
+      river basins: Chile appears with only {chl}, but in {chlx} of its territory demand exceeds 80% of the
+      water available, and another {chld} is desert.'
     clave_lodo: Rivers and sea covered by the mud
     clave_mancha: 'Mud stain: volume released (proportional area, not the real one)'
     clave_muertos: 'One point of light: one person dead or missing'
     nota_2: The failure, the arrival at Candonga after 18 hours and the arrival at the sea on 21 November
       are documented; between those points the advance is interpolated. The shape of the plume at sea is illustrative
     nota_3: Failures with 10 or more deaths, or 1 million cubic metres or more. The record is not exhaustive
-    nota_4: 'Colour and sinking: millions of hectares lost since 2001'
-    nota_5: 'Colour and sinking: fresh water withdrawn as a share of what is available'
-    fijo_5: Data for 2023
+    clave_bosque: Forest in 2000
+    clave_agro: Land cleared for farming and livestock
+    clave_minas: Mining, energy and cities
+    clave_desierto: Desert where hardly any water is used
+    nota_4: 'Sinking: millions of hectares lost in the country since 2001. The distribution within each country
+      is calculated'
+    nota_5: 'Colour: water demand as a share of what is available in each basin. Sinking: fresh water withdrawn
+      as a share of what is available in the country'
+    fijo_1: 'Satellite image: NASA, 500 metres per pixel'
+    fijo_5: 'Basins: 1979–2019 average. Countries: 2023'
     muertos: dead
     tip_muertos: '{n} dead and missing'
     tip_volumen: '{n} million m³ released'
@@ -330,21 +339,31 @@ escenas:
     bosque_como: 'Tree cover loss measured by the University of Maryland from satellite images, broken down
       by its dominant driver. Only the three drivers that permanently change land use are counted: farming
       and livestock, mining and energy, and urbanisation. Wildfires, logging and shifting cultivation are
-      left out; they add up to another 338 million hectares. Tree cover includes plantations. The balance
+      left out; they add up to another 338 million hectares. Tree cover includes plantations. Each country’s
+      total is observed; its distribution on the map is calculated: it follows the 1 km cells where those
+      drivers dominated between 2001 and 2025, in proportion to the forest that stood there in 2000. The balance
       between countries comes from another source, with its own method, and covers only what is lost to agriculture
       and forest plantations.'
-    bosque_fuente: 'Sources: Global Forest Watch (2025) and Singh et al. (2026), via Our World in Data.'
+    bosque_fuente: 'Sources: Global Forest Watch (2025) and Singh et al. (2026), via Our World in Data; Sims
+      et al. (2025), drivers of forest loss at 1 km, version 1.3; Hansen et al. (2013), forest in 2000, on
+      the grid of Kim et al. (2026).'
     panel_agua: Countries that withdraw more than is available, {anio}
     panel_agua_texto: 'Fresh water withdrawn as a share of available renewable water, net of what ecosystems
       need. World average: {mundo}.'
     panel_agua_escala: Bars on a logarithmic scale.
     panel_agua_otros: Other countries
+    panel_cuencas: Territory under extreme water stress
+    panel_cuencas_texto: Share of the territory where demand exceeds 80% of available renewable water. Countries
+      larger than 500,000 km², plus Chile and Spain.
     agua_como: 'Indicator 6.4.2 of the Sustainable Development Goals: fresh water withdrawn by agriculture,
       industry and services, divided by the country’s renewable water once what ecosystems need has been subtracted.
       It can exceed 100% because fossil aquifers are pumped, or water is desalinated or reused. It is a national,
-      annual average: it does not show the dry basins inside a country with water, as in Chile, or who receives
-      it.'
-    agua_fuente: 'Source: FAO, AQUASTAT (2026), via Our World in Data.'
+      annual average. The colour of the map shows what that average hides: in each basin, water demand as
+      a share of available renewable water, according to the World Resources Institute model. The two measures
+      are not calculated in the same way and should not be compared figure by figure. Neither says who receives
+      the water.'
+    agua_fuente: 'Sources: FAO, AQUASTAT (2026), via Our World in Data; Kuzma et al. (2023), *Aqueduct 4.0*,
+      World Resources Institute.'
   robots:
     nombre: Robots
     altura: 'Height: the same density'
@@ -1036,6 +1055,8 @@ escenas:
     nombre: Teachers' strike
 mandos:
   flujos_relaves: Tailings failures
+  flujos_bosques: Forest lost
+  flujos_agua: Water stress
   flujos_rutas: Shipping routes
   flujos_emisiones: CO₂ emissions
   flujos_robots: Industrial robots

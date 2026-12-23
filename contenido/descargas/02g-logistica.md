@@ -12,3 +12,4 @@ menu: Logística, robots y metabolismo
 - [[archivo relaves_rupturas.csv]] Rupturas y derrames de relaves de 1960 a 2025 con 10 o más muertos, o con 1 millón de m³ o más: lugar, empresa, mineral, volumen y muertos (WISE Uranium Project).
 - [[archivo bosques_perdidos_paises.csv]] Pérdida de cobertura arbórea por país y causa dominante, 2001–2024 (Global Forest Watch).
 - [[archivo agua_estres_paises.csv]] Agua dulce extraída sobre la disponible, por país, 2000–2023 (FAO).
+- [[archivo agua_cuencas_paises.csv]] Superficie de cada país en estrés hídrico extremo (demanda por encima del 80 % del agua renovable disponible) y en desierto con poco uso de agua (Aqueduct 4.0).

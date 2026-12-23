@@ -12,3 +12,4 @@ menu: Logistics, robots and metabolism
 - [[archivo relaves_rupturas.csv]] Tailings failures and spills from 1960 to 2025 with 10 or more deaths, or 1 million m³ or more: place, company, mineral, volume and deaths (WISE Uranium Project).
 - [[archivo bosques_perdidos_paises.csv]] Tree cover loss by country and dominant driver, 2001–2024 (Global Forest Watch).
 - [[archivo agua_estres_paises.csv]] Fresh water withdrawn as a share of what is available, by country, 2000–2023 (FAO).
+- [[archivo agua_cuencas_paises.csv]] Area of each country under extreme water stress (demand above 80% of available renewable water) and in desert with low water use (Aqueduct 4.0).

@@ -35,7 +35,7 @@ const CIELO = `
     return (sR*BR*pR+sM*BM*pM)*uAire; }`;
 
 const LUZ = `
-  uniform sampler2D uA,uB,uBor,uSat; uniform float uF,uSel,uSob,uTinte,uNoche,uT,uRet; uniform vec3 uSolC; uniform sampler2D uMar,uMarC; uniform vec2 uMarK; uniform float uMarV,uMarL;
+  uniform sampler2D uA,uB,uBor,uSat; uniform float uF,uSel,uSob,uTinte,uNoche,uT,uRet; uniform vec3 uSolC; uniform sampler2D uMar,uMarC; uniform vec2 uMarK; uniform float uMarV,uMarL; uniform sampler2D uBos,uBoR,uAgu; uniform float uBosV,uAguV; uniform sampler2D uZon; uniform vec4 uZonR; uniform float uZonV,uZonK;
   const float GR=57.29578;
   float borde(vec2 u,float l){ float v=textureLod(uBor,u,l).r; return v*v*1.6; }                 // grados hasta el límite más cercano
   float costa(vec2 u,float l){ return (textureLod(uTie,u,l).r*255.-128.)/127.*.4; }              // grados hasta la costa, tierra > 0
@@ -47,6 +47,7 @@ const LUZ = `
     vec3 amb=mix(vec3(.022,.027,.038),vec3(.11,.135,.17),dia)*ao;
     vec2 q=abs(fract((u*vec2(36.,18.))-.5)-.5)*10./max(vec2(pix/max(.08,sqrt(1.-P.y*P.y)),pix),1e-4); float ret=(1.-clamp(min(q.x,q.y)-.2,0.,1.))*uRet;
     const vec3 Y=vec3(.2126,.7152,.0722); vec3 sat=pow(textureLod(uSat,u,max(0.,l-.4)).rgb,vec3(2.2));
+    if(uZonV>.002){ vec2 z=(u-uZonR.xy)/uZonR.zw,b=min(z,1.-z); float k=min(b.x,b.y); if(k>0.) sat=mix(sat,pow(textureLod(uZon,z,max(0.,log2(pix*uZonK)-.35)).rgb,vec3(2.2)),smoothstep(0.,.12,k)*uZonV); }   // recorte de la misma imagen a 500 metros por píxel, para las miradas de cerca
     if(cs<=0.){                                                                                   // mar: fondo marino de la imagen de satélite, cielo reflejado y brillo rasante del Sol
       if(pared){ float z=clamp((1.-r)/max(.004,1.-techo),0.,1.); return mix(vec3(.018,.040,.062),vec3(.003,.007,.012),sqrt(z))*(.4+.8*dia); }
       float F=.02+.60*pow(1.-nv,5.); vec3 o=(mix(vec3(dot(sat,Y)),sat,.78)*vec3(.70,.80,.84)+vec3(.0010,.0026,.0044))*(uSolC*max(0.,pl)*som*1.05+amb*.9+uNoche*.55);
@@ -60,6 +61,11 @@ const LUZ = `
     vec4 da=mix(textureLod(uA,c,0.),textureLod(uB,c,0.),uF); vec3 dato=pow(da.rgb,vec3(2.2))*uTinte;
     float lu=dot(sat,Y),lm=dot(pow(textureLod(uSat,u,5.5).rgb,vec3(2.2)),Y),gr=clamp((lu+.012)/(lm+.012),.35,2.1);
     dato=mix(vec3(dot(dato,Y)),dato,.80); vec3 pelo=mix(vec3(lu),sat,.70)*.80+.0025, alb=mix(pelo,dato*mix(1.,gr,.88)+(sat-lu)*.20,da.a);
+    if(uBosV>.002&&!pared){ vec3 z=textureLod(uBos,u,l).rgb; float q=textureLod(uBoR,c,0.).r,a=pow(smoothstep(.012,.36,z.r*z.r*q),.85),m=smoothstep(.004,.13,z.b*z.b*q)*.85;   // bosque de 2000 y suelo despejado hasta el año a la vista
+      alb=mix(alb,vec3(.013,.046,.017)*mix(1.,gr,.6)+sat*.35,z.g*.72*uBosV); alb=mix(alb,vec3(.56,.185,.052)*mix(1.,gr,.45),a*uBosV); alb=mix(alb,vec3(.92,.62,.27),m*uBosV); }
+    if(uAguV>.002&&!pared){ vec2 z=textureLod(uAgu,u,l).rg; float t=clamp(z.r*1.275,0.,1.)*4.,v=smoothstep(.72,1.,z.g),ar=smoothstep(.2,.5,z.g)*(1.-v);                 // estrés hídrico por cuenca: 80 % o más en el extremo
+      vec3 k=t<1.?mix(vec3(.047,.212,.332),vec3(.159,.323,.332),t):t<2.?mix(vec3(.159,.323,.332),vec3(.479,.361,.171),t-1.):t<3.?mix(vec3(.479,.361,.171),vec3(.624,.227,.063),t-2.):mix(vec3(.624,.227,.063),vec3(.694,.089,.027),t-3.);
+      k*=.82; alb=mix(alb,k*mix(1.,gr,.88)+(sat-lu)*.20,v*.88*uAguV); alb=mix(alb,vec3(dot(alb,Y))*vec3(1.05,.98,.90)*.62,ar*.8*uAguV); }
     if(uSel>.5) alb*=abs(id-uSel)<.5?1.2:.42; if(uSob>.5&&abs(id-uSob)<.5) alb=alb*1.3+.008;
     float H0=altoPais(id),d=borde(u,l); vec3 o;
     if(pared){ float z=clamp((r-techo)/max(.0015,1.+H0-techo),0.,1.);                              // corte: roca en estratos, más oscura hacia el fondo
@@ -76,7 +82,7 @@ const LUZ = `
 export function crearLuz({ R, E, cam, U, movil, quieto, nx }) {
   const tel = movil, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   const negra = new THREE.DataTexture(new Uint8Array(4), 1, 1); negra.needsUpdate = true;
-  Object.assign(U, { uMar: { value: negra }, uMarC: { value: negra }, uMarK: { value: new THREE.Vector2(1, 1) }, uMarV: { value: 0 }, uMarL: { value: 0 }, uS: { value: V3(.5, .4, .7) }, uAire: { value: 11 }, uSolC: { value: V3(.94, .89, .82) }, uNoche: { value: .16 }, uRet: { value: 1 }, uTer: { value: .021 }, uEx: { value: 1 }, uHF: { value: 1 },
+  Object.assign(U, { uMar: { value: negra }, uMarC: { value: negra }, uMarK: { value: new THREE.Vector2(1, 1) }, uMarV: { value: 0 }, uMarL: { value: 0 }, uBos: { value: negra }, uBoR: { value: negra }, uAgu: { value: negra }, uBosV: { value: 0 }, uAguV: { value: 0 }, uZon: { value: negra }, uZonR: { value: new THREE.Vector4(0, 0, 1, 1) }, uZonV: { value: 0 }, uZonK: { value: 0 }, uS: { value: V3(.5, .4, .7) }, uAire: { value: 11 }, uSolC: { value: V3(.94, .89, .82) }, uNoche: { value: .16 }, uRet: { value: 1 }, uTer: { value: .021 }, uEx: { value: 1 }, uHF: { value: 1 },
     uRe: { value: 1.03 }, uRb: { value: 1 }, uAng: { value: .001 }, uPas: { value: tel ? 34 : 60 }, uSom: { value: tel ? 0 : 16 }, uCie: { value: tel ? 5 : 8 } });
 
   // ---------- la Tierra trazada: cada píxel busca dónde su rayo toca la superficie

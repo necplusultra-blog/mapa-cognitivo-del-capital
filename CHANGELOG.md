@@ -29,7 +29,9 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **IA**: inversión trimestral de las corporaciones de EE.UU. y de China, y valor de los laboratorios, Anthropic incluida; gráfico nuevo en el capítulo «Inteligencia artificial».
 - **Metabolismo**: emisiones de CO₂ por país desde 1850, emisiones que cambian de país por el comercio, y el derrame de Los Bronces en el río Mapocho.
 - Cuatro miradas más en «Metabolismo»: el lodo de Mariana día a día hasta el mar, con Brumadinho; 60 rupturas de relaves desde 1960, con un punto de luz por cada persona muerta o desaparecida; el bosque perdido por cambio permanente del uso del suelo, 2001–2024; y el agua dulce extraída sobre la disponible.
+- El bosque perdido se ve ahora donde se perdió (causas a 1 km, repartidas según el bosque que había en 2000), y el estrés hídrico, cuenca por cuenca (Aqueduct 4.0).
 - Siete descargas nuevas. Todo en español e inglés, con versión pedagógica; cada mirada tiene su propio texto pedagógico.
+- **Los Bronces y Río Doce, de cerca**: la superficie se ve a 500 metros por píxel (NASA, Blue Marble Next Generation).
 
 **Lectura completa** (23 de diciembre)
 

@@ -64,6 +64,7 @@ def construir(dir_site=None, dir_res=None):
     W = defaultdict(dict)
     for x in lee('ambiente', 'agua_fao.csv'): W[x['pais']][int(x['anio'])] = float(x['estres_hidrico_pct'])
     ya = max(W['MUNDO']); E['agua'] = dict(anio=ya, mundo=W['MUNDO'][ya], paises={k: round(d[ya], 1) for k, d in W.items() if k in G['paises'] and ya in d})
+    cu = lee('ambiente', 'agua_cuencas.csv'); E['agua']['cuencas'] = {x['pais']: [round(float(x['extremo_km2']) / float(x['area_km2']) * 100, 1), round(float(x['desierto_km2']) / float(x['area_km2']) * 100, 1), round(float(x['area_km2']))] for x in cu if x['pais'] in G['paises'] and float(x['area_km2'])}
     # ---- descargas y datos del gráfico del capítulo «Inteligencia artificial»
     def csv_(n, cab, filas):
         with open(os.path.join(res, n), 'w', encoding='utf-8', newline='') as f: w = csv.writer(f); w.writerow(cab); w.writerows(filas)
@@ -75,6 +76,7 @@ def construir(dir_site=None, dir_res=None):
     csv_('relaves_rupturas.csv', list(rv[0]), [list(x.values()) for x in rv])
     csv_('bosques_perdidos_paises.csv', list(fr[0]), [list(x.values()) for x in fr])
     csv_('agua_estres_paises.csv', ['pais', 'anio', 'extraccion_sobre_agua_disponible_pct'], [[k, y, v] for k in sorted(W) for y, v in sorted(W[k].items())])
+    csv_('agua_cuencas_paises.csv', list(cu[0]), [list(x.values()) for x in cu])
     with open(os.path.join(dat, 'ia_competencia.json'), 'w', encoding='utf-8') as f: json.dump(dict(mu=mu, empresas=[{k: e[k] for k in ('n', 'p', 'papel', 'inv', 'est', 'ing', 'val')} for e in I]), f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     O = dict(rutas=R, robots=B, ia=dict(mu=mu, empresas=I), ambiente=E)
     with open(os.path.join(dat, 'globo_capas.json'), 'w', encoding='utf-8') as f: json.dump(O, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)

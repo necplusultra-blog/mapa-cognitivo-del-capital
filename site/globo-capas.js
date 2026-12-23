@@ -17,12 +17,17 @@ export async function crear(M) {
   function cuadro(dt) {   // el tráfico se apaga y se enciende sin saltos
     const x = Math.min(1, dt * 2.4); U.uSu.value += (metaSu - U.uSu.value) * x; U.uHo.value += (metaHo - U.uHo.value) * x;
     if (U.uAR) U.uAR.value += (metaAR - U.uAR.value) * Math.min(1, dt * 6);
+    U.uBosV.value = capas.bosques ? capas.bosques.v : 0; U.uAguV.value = capas.agua ? capas.agua.v : 0;
+    const mz = M.mirada(), z = mz === 1 ? 'bronces' : mz === 2 ? 'mariana' : null; if (z !== zona.p) acercar(z); U.uZonV.value += ((zona.a && zona.a === zona.p ? 1 : 0) - U.uZonV.value) * (quieto ? 1 : Math.min(1, dt * 2.6)); if (zona.p !== zona.a && U.uZonV.value < .02 && zona.t[zona.p]) { zona.a = zona.p; const [x0, x1, y0, y1] = ZONAS[zona.a], t = zona.t[zona.a]; U.uZon.value = t; U.uZonR.value.set((x0 + 180) / 360, (y0 + 90) / 180, (x1 - x0) / 360, (y1 - y0) / 180); U.uZonK.value = t.image.width / (x1 - x0); if (quieto) U.uZonV.value = 1; }
     const v = capas.rutas ? capas.rutas.v : 0; U.uMarV.value = v; if (v > 0) U.uMarK.value.set(U.uSu.value, U.uHo.value);
   }
   function estrechos(i) {
     marcas('m_estrechos', RU.estrechos.filter(e => e.b[i] != null && ![17, 26].includes(e.id)).map(e => ({ tipo: 'estrecho', lat: e.la, lng: e.lo, px: 2.6 + Math.sqrt(e.b[i]) * .72, tip: `<b>${esc(e[LANG] || e.es)}</b><br><span class="n">${X('rutas.tip', { n: fmt(e.b[i]), a: fmt(e.b23) })}</span>` })));
   }
   const img = f => new Promise((s, n) => { const i = new Image(); i.onload = () => s(i); i.onerror = n; i.src = BASE + 'globo/' + f; });
+  // recortes de la imagen de satélite a 500 metros por píxel (herramientas/ambiente/zonas.py), para mirar de cerca Los Bronces y el río Doce
+  const ZONAS = { bronces: [-84, -58, -42, -24], mariana: [-57, -31, -29, -10] }, zona = { t: {}, p: null, a: null };
+  function acercar(z) { zona.p = z; if (z && zona.t[z] === undefined) { zona.t[z] = null; img('zona_' + z + '.webp').then(i => { const t = new THREE.Texture(i); Object.assign(t, { colorSpace: THREE.NoColorSpace, anisotropy: 8, needsUpdate: true }); zona.t[z] = t; }).catch(() => {}); } }
   async function rutas() {
     const [b, m1, m2] = await Promise.all([fetch(BASE + 'data/globo_rutas.bin').then(r => r.arrayBuffer()), img('mar.webp'), img('mar_cambio.webp')]);
     const tx = (i, f) => { const t = new THREE.Texture(i); Object.assign(t, { wrapS: THREE.RepeatWrapping, format: f, colorSpace: THREE.NoColorSpace, needsUpdate: true }); return t; };
@@ -93,14 +98,14 @@ export async function crear(M) {
         vec3 P=sitio(g),e=normalize(cross(vec3(0.,1.,0.),P)),n=cross(P,e); float r=.003+.023*pow(x,.8); u=position.xy; f=x; vec2 w=normalize((g-g0)*vec2(cos(radians(g.y)),1.)+1e-4),o=w*u.x*(1.+1.9*min(1.,x*4.))+vec2(-w.y,w.x)*u.y*.8;
         a*=smoothstep(0.,.04,x)*pow(1.-x,1.4)*(.35+.9*z.y*z.y)/(1.+x*2.4); vec3 p=normalize(P+(e*o.x+n*o.y)*r)*(1.004+.012*x); a*=smoothstep(.0,.3,dot(P,normalize(cameraPosition-P))); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
     'uniform float op; varying vec2 u; varying float a,f; void main(){ float d=dot(u,u); if(d>1.) discard; float k=exp(-d*3.)*(1.-d)*a*op; gl_FragColor=vec4(mix(vec3(1.25,.47,.13),vec3(.34,.15,.10),sqrt(f))*k*.34,k*.26); }', { op, uQ: { value: LE } })), op);
-    marcas('m_desastres', [{ tipo: 'desastre', lat: -33.15, lng: -70.28, px: 7, tip: `<b>${X('metabolismo.bronces')}</b>` }]); ponerAnioA(est.anioA);
+    ponerAnioA(est.anioA);
   }
 
   // ---------- relaves: cada ruptura es una mancha de lodo (superficie según el volumen vertido) y un punto de luz por cada muerto;
   //            el lodo de Mariana baja por el Gualaxo del Norte, el Carmo y el Doce hasta el mar, y allí la pluma sigue la costa
   const RV = AM.relaves, FR = [[0, 0], [.75, .129], [16, 1]], frente = d => { for (let i = 1; i < 3; i++) if (d <= FR[i][0]) { const [a, b] = [FR[i - 1], FR[i]]; return a[1] + (b[1] - a[1]) * (d - a[0]) / (b[0] - a[0]); } return 1; };
   U.uAR = { value: 2027 }; U.uDia = { value: 63 }; U.uFre = { value: 1 }; let metaAR = 2027;
-  function relojes() { const m = M.mirada(); metaAR = m === 3 ? est.anioR + .999 : 2027; U.uDia.value = m === 2 ? est.diaD : 63; U.uFre.value = frente(U.uDia.value); if (U.uAR.value > metaAR) U.uAR.value = metaAR; }
+  function relojes() { const m = M.mirada(); if (hechas.m_desastres && (m === 1) !== (m_desastres.k < 7)) { m_desastres(); M.pintarCapa('m_desastres'); } metaAR = m === 3 ? est.anioR + .999 : 2027; U.uDia.value = m === 2 ? est.diaD : 63; U.uFre.value = frente(U.uDia.value); if (U.uAR.value > metaAR) U.uAR.value = metaAR; relojBosque(); }
   const RUIDO = `float hz(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float rz(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hz(i),hz(i+vec2(1.,0.)),f.x),mix(hz(i+vec2(0.,1.)),hz(i+vec2(1.,1.)),f.x),f.y); }
       float fz(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*rz(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return s/.9375; }`, CERCA = 'clamp((length(cameraPosition)-1.12)/1.9,.13,1.)';
   function relaves() {
@@ -140,10 +145,17 @@ export async function crear(M) {
         gl_FragColor=vec4(mix(vec3(.34,.27,.14),vec3(.40,.205,.09),smoothstep(.15,.85,a))*(.7+.5*n),a*.92*op); }`, { op: op4 })), op4);
     M.tocar('relaves', RV.map(x => ({ tipo: 'relave', lat: x[3], lng: x[4], r: Math.max(.012, .0064 * Math.sqrt(x[5] || 0)), tip: `<b>${esc(x[1])}, ${Math.floor(x[0])}</b>${x[7] ? '<br>' + esc(x[7]) : ''}<br><span class="n">${[x[6] ? X('metabolismo.tip_muertos', { n: fmt(x[6]) }) : '', x[5] ? X('metabolismo.tip_volumen', { n: fmt(x[5], x[5] < 10 ? 1 : 0) }) : ''].filter(Boolean).join('; ')}</span>` }))); relojes();
   }
+  // bosques y agua: imágenes sobre la superficie (globo/bosque.webp y agua.webp, herramientas/ambiente/)
+  const suelo = (f, u) => img(f).then(i => { const t = new THREE.Texture(i); Object.assign(t, { wrapS: THREE.RepeatWrapping, format: THREE.RGBAFormat, colorSpace: THREE.NoColorSpace, needsUpdate: true }); U[u].value = t; });
+  const LBo = numeros(); U.uBoR.value = LBo;
+  function relojBosque() { const f = LBo.image.data; for (const k in sB) if (P[k]) f[P[k].i * 4] = bosque(k, est.anioB) / uB(k); LBo.needsUpdate = true; }
+  function bosques() { capa('bosques', new THREE.Group(), { value: 0 }); relojBosque(); return suelo('bosque.webp', 'uBos'); }
+  function agua() { capa('agua', new THREE.Group(), { value: 0 }); return suelo('agua.webp', 'uAgu'); }
   const hastaR = y => RV.filter(x => x[0] < Math.round(y) + 1), sumaM = l => l.reduce((t, x) => t + x[6], 0), bosque = (k, y) => { const v = k ? AM.bosque.paises[k] : AM.bosque.mundo; return v ? v[Math.max(0, Math.min(v.length - 1, Math.round(y) - AM.bosque.ini))] : null; };
   const sB = AM.bosque.paises, uB = k => sB[k][sB[k].length - 1], TB = AM.bosque.mundo[AM.bosque.mundo.length - 1], criticos = Object.values(AM.agua.paises).filter(v => v > 100).length;
-  const cifrasG = { agr: PCT(AM.bosque.causas[0] / TB * 100), dos: PCT((uB('BRA') + uB('IDN')) / TB * 100), chl: PCT(AM.agua.paises.CHL), mundo: PCT(AM.agua.mundo) };
-  const HACE = { rutas, robots, emisiones, relaves };
+  const cifrasG = { agr: PCT(AM.bosque.causas[0] / TB * 100), dos: PCT((uB('BRA') + uB('IDN')) / TB * 100), chl: PCT(AM.agua.paises.CHL), mundo: PCT(AM.agua.mundo), chlx: PCT(AM.agua.cuencas.CHL[0]), chld: PCT(AM.agua.cuencas.CHL[1]) };
+  const m_desastres = (k = m_desastres.k = M.mirada() === 1 ? 2.4 : 7) => marcas('m_desastres', [{ tipo: 'desastre', lat: -33.15, lng: -70.28, px: k, tip: `<b>${X('metabolismo.bronces')}</b>` }]);
+  const HACE = { m_desastres, rutas, robots, emisiones, relaves, bosques, agua };
   const pedir = v => Promise.all(v.map(k => { if (k === 'haces') { const p = M.papel(); if (haces.p !== p) haces(p); return null; } if (!HACE[k] || hechas[k]) return hechas[k]; return hechas[k] = Promise.resolve(HACE[k]()).then(() => { if (k === 'rutas') ponerMes(est.mesR); }); }));
 
   // ---------- secciones del panel de análisis
@@ -171,8 +183,9 @@ export async function crear(M) {
     bosques() { const y = Math.round(est.anioB), l = Object.keys(sB).map(k => [k, bosque(k, y)]).sort((p, q) => q[1] - p[1]).slice(0, 12), sa = Object.entries(AM.bosque.saldo).sort((p, q) => p[1] - q[1]), t = [...sa.slice(0, 6), ...sa.slice(-6)], mx = Math.max(...t.map(x => Math.abs(x[1]))), [a0, a1] = AM.bosque.saldo_anios, n = ['agricultura', 'mineria', 'urbanizacion'];
       return `<h3>${esc(X('metabolismo.panel_bosque', { anio: y }))}</h3><p class="muted">${esc(X('metabolismo.panel_bosque_texto'))}</p>` + lista(() => l.map(([k, v]) => barra(nom(k), fmt(v, 1), v / l[0][1] * 100, '#c98a4c')).join('')) + `<h3>${esc(X('metabolismo.panel_causas'))}</h3>` + lista(() => AM.bosque.causas.map((v, i) => barra(X('metabolismo.causa_' + n[i]), fmt(v, 1), v / AM.bosque.causas[0] * 100, '#a5703c')).join('')) +
         `<h3>${esc(X('metabolismo.panel_bosque_saldo', { a: a0, b: a1 }))}</h3><p class="muted">${esc(X('metabolismo.panel_bosque_saldo_texto'))}</p>` + lista(() => t.map(([k, v]) => barra(nom(k), M.sg(v, 1), Math.abs(v) / mx * 100, v < 0 ? '#b9683a' : '#7ea9dc')).join('')) + comoR('bosque'); },
-    agua() { const W = AM.agua.paises, l = Object.entries(W).sort((p, q) => q[1] - p[1]), c = ['PAK', 'IND', 'ZAF', 'MEX', 'ESP', 'CHN', 'USA', 'CHL', 'BRA'].filter(k => W[k] != null && W[k] <= 100).sort((p, q) => W[q] - W[p]);
-      return `<h3>${esc(X('metabolismo.panel_agua', { anio: AM.agua.anio }))}</h3><p class="muted">${esc(X('metabolismo.panel_agua_texto', cifrasG))}</p>` + lista(() => l.filter(x => x[1] > 100).map(([k, v]) => barra(nom(k), PCT(v), Math.log(v / 50) / Math.log(l[0][1] / 50) * 100, '#d9542e')).join('')) + `<p class="fuente">${esc(X('metabolismo.panel_agua_escala'))}</p><h3>${esc(X('metabolismo.panel_agua_otros'))}</h3>` + lista(() => c.map(k => barra(nom(k), PCT(W[k]), W[k], '#b8a273')).join('')) + comoR('agua'); }
+    agua() { const CU = Object.entries(AM.agua.cuencas).filter(([k, v]) => P[k] && (v[2] >= 5e5 && v[0] >= 20 || k === 'CHL' || k === 'ESP')).sort((p, q) => q[1][0] - p[1][0]).slice(0, 16), W = AM.agua.paises, l = Object.entries(W).sort((p, q) => q[1] - p[1]), c = ['PAK', 'IND', 'ZAF', 'MEX', 'ESP', 'CHN', 'USA', 'CHL', 'BRA'].filter(k => W[k] != null && W[k] <= 100).sort((p, q) => W[q] - W[p]);
+      return `<h3>${esc(X('metabolismo.panel_agua', { anio: AM.agua.anio }))}</h3><p class="muted">${esc(X('metabolismo.panel_agua_texto', cifrasG))}</p>` + lista(() => l.filter(x => x[1] > 100).map(([k, v]) => barra(nom(k), PCT(v), Math.log(v / 50) / Math.log(l[0][1] / 50) * 100, '#d9542e')).join('')) + `<p class="fuente">${esc(X('metabolismo.panel_agua_escala'))}</p><h3>${esc(X('metabolismo.panel_agua_otros'))}</h3>` + lista(() => c.map(k => barra(nom(k), PCT(W[k]), W[k], '#b8a273')).join('')) +
+        `<h3>${esc(X('metabolismo.panel_cuencas'))}</h3><p class="muted">${esc(X('metabolismo.panel_cuencas_texto'))}</p>` + lista(() => CU.map(([k, v]) => barra(nom(k), PCT(v[0]), v[0], '#d9542e')).join('')) + comoR('agua'); }
   };
   return { d, estr, mesI, FIN, ponerMes, cuadro, pedir, haces, SEC, acum, anA, emi, ponerAnioA, relojes, bosque, criticos, cifrasG, kmLodo: d => 663.2 * frente(d), muertosR: y => sumaM(hastaR(y)), casosR: y => hastaR(y).length, muertosEn: y => sumaM(RV.filter(x => Math.floor(x[0]) === y)), bosqueM: y => bosque(null, y), IA, RO, AM, RU, PCT, BLOQUE, dens: k => RO.dens[k] };
 }

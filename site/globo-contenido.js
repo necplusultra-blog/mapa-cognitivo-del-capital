@@ -33,7 +33,7 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
 
   // flujos activos: varios a la vez (desde el 11 dic. 2026 las capas se combinan libremente)
   function fl(m) { return S.flujos.indexOf(m) >= 0; }
-  var FLUJOS = ['icio', 'mineria', 'rutas', 'emisiones', 'relaves', 'robots', 'ia_comp', 'granero', 'ia', 'armas', 'bases', 'redes', 'muros', 'cocaina', 'oro'];
+  var FLUJOS = ['icio', 'mineria', 'rutas', 'emisiones', 'relaves', 'bosques', 'agua', 'robots', 'ia_comp', 'granero', 'ia', 'armas', 'bases', 'redes', 'muros', 'cocaina', 'oro'];
 
   // ------------------------------------------------------------------ magnitudes por país y año
   function i(anio) { return D.anios.indexOf(anio); }

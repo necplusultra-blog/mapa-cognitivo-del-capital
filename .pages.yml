@@ -1602,6 +1602,12 @@ content:
               - name: relaves
                 label: "Capa: relaves"
                 type: string
+              - name: bosques
+                label: "Capa: bosques"
+                type: text
+              - name: agua
+                label: "Capa: agua"
+                type: string
           - name: proletariado
             label: "Escena: Proletariado"
             type: object
@@ -1980,6 +1986,9 @@ content:
               - name: nota_5
                 label: "Agua: nota de la leyenda"
                 type: string
+              - name: fijo_1
+                label: Los Bronces - Nota bajo el globo
+                type: string
               - name: fijo_5
                 label: "Agua: fecha de los datos"
                 type: string
@@ -2078,6 +2087,24 @@ content:
                 type: string
               - name: relaves_marx
                 label: "Relaves: cita de Marx (panel)"
+                type: text
+              - name: clave_bosque
+                label: "Leyenda: bosque"
+                type: string
+              - name: clave_agro
+                label: "Leyenda: agricultura y ganadería"
+                type: string
+              - name: clave_minas
+                label: "Leyenda: minería, energía y ciudades"
+                type: string
+              - name: clave_desierto
+                label: "Leyenda: desierto"
+                type: string
+              - name: panel_cuencas
+                label: "Panel, agua: título de las cuencas"
+                type: string
+              - name: panel_cuencas_texto
+                label: "Panel, agua: explicación de las cuencas"
                 type: text
           - name: robots
             label: "Escena: Robots"
@@ -3169,6 +3196,12 @@ content:
             type: string
           - name: flujos_relaves
             label: "Capa en los mandos: Rupturas de relaves"
+            type: string
+          - name: flujos_bosques
+            label: "Capa en los mandos: Bosque perdido"
+            type: string
+          - name: flujos_agua
+            label: "Capa en los mandos: Estrés hídrico"
             type: string
           - name: flujos_robots
             label: "Capa en los mandos: Robots industriales"

@@ -49,7 +49,7 @@ async function iniciar() {
   const listo = C.cargar();
   const est = { foco: 0, mesR: 2026 + 10 / 12, anioA: 2025, diaD: 63, anioR: 2026, anioB: 2024, escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, libre: null, paso: null, cajon: '', corre: false, foto: null, guia: true, ped: false };
   // capas que se cargan sólo al abrirlas (globo-capas.js): rutas marítimas, robots, competencia por la IA y emisiones
-  let N = null, pideN = null; const NUEVAS = ['rutas', 'robots', 'haces', 'emisiones', 'relaves'];
+  let N = null, pideN = null; const NUEVAS = ['rutas', 'robots', 'haces', 'emisiones', 'relaves', 'bosques', 'agua', 'm_desastres'];
 
   // ---------- escena de three.js
   const lienzo = $('lienzo');
@@ -276,13 +276,13 @@ async function iniciar() {
   const NEUTRO = [44, 56, 68], SIN = [30, 37, 46];
   const mezcla = (cs, t) => { t = Math.max(0, Math.min(1, t)) * (cs.length - 1); const i = Math.min(cs.length - 2, Math.floor(t)), f = t - i; return cs[i].map((x, j) => x + (cs[i + 1][j] - x) * f); };
   const hex = c => c.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-  const R_B = hex(['#2b3642', '#3d5068', '#5b79a3', '#a5c0ea']), R_F = hex(['#2b3238', '#54413a', '#8a5236', '#e08a4a']), R_G = hex(['#2f4637', '#5f5f3c', '#85501c', '#b45a0a']), R_A = hex(['#3d7f9c', '#6f9a9c', '#b8a273', '#cf8347', '#d9542e']);
+  const R_B = hex(['#2b3642', '#3d5068', '#5b79a3', '#a5c0ea']), R_F = hex(['#2b3238', '#54413a', '#8a5236', '#e08a4a']), R_A = hex(['#3d7f9c', '#6f9a9c', '#b8a273', '#cf8347', '#d9542e']);
   const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#b9683a', '#76543f', '#3a434d', '#466387', '#7ea9dc']), R_V = hex(['#26323c', '#2f4658', '#3f6480', '#5f8cab']), R_H = hex(['#2b3238', '#4b3d3a', '#74463b', '#9a5040']), R_C = hex(['#34353f', '#56455c', '#80607f', '#bd9ab3']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
   const iy = () => est.anio - 2000;
   const COLOR = {
     S: k => { const p = hayC && C.D.paises[k]; if (S.color === 'ninguno') return COLOR.base(k); if (!p) return null; const x = C.val(p, S.color, S.anio); if (x == null) return null; const e = C.ESC[S.color], c = window.d3.rgb(e.f(e.log ? Math.max(x, e.d[0]) : x)); return [c.r, c.g, c.b]; },
     robots: k => { const v = N && N.dens(k); return v == null ? null : mezcla(R_B, Math.sqrt(v / 290)); }, carbono: k => { const v = N && N.acum[k]; return v ? mezcla(R_F, Math.sqrt(v[N.anA(est.anioA)] / 440)) : null; },
-    bosque: k => { const v = N && N.bosque(k, est.anioB); return v == null ? null : mezcla(R_G, Math.sqrt(v / 55)); }, agua: k => { const v = N && N.AM.agua.paises[k]; return v == null ? null : mezcla(R_A, v > 100 ? 1 : v / 125); },
+    bosque: () => null, agua: () => null,   // el color lo ponen las imágenes por celda y por cuenca; el país sólo se hunde
     base: () => [40, 50, 62], e: k => P[k].e[iy()] == null ? null : mezcla(R_E, (P[k].e[iy()] - .8) / 3.2),
     renta: k => P[k].r == null ? null : mezcla(R_M, Math.sqrt(P[k].r / 35)),
     pobreza: k => { const v = D.pob[k]; return v ? mezcla(R_V, v[1][Math.max(0, Math.min(24, est.anio - 2000))] / 100) : null; },
@@ -297,7 +297,7 @@ async function iniciar() {
   // Lo que falta o se entrega (hambre, pobreza, valor cedido) hunde; lo que se acumula, levanta.
   const cap = (x, m) => Math.max(-m, Math.min(m, x)), ALTO = {
     robots: k => { const v = N && N.dens(k); return v ? cap(Math.sqrt(v / 290), 1) * .034 : 0; }, carbono: k => { const v = N && N.acum[k]; return v ? cap(v[N.anA(est.anioA)] / 440, 1) * .030 : 0; },
-    bosque: k => { const v = N && N.bosque(k, est.anioB); return v ? -Math.sqrt(cap(v / 55, 1)) * .036 : 0; }, agua: k => { const v = N && N.AM.agua.paises[k]; return v ? -cap(v / 100, 1) * .030 : 0; },
+    bosque: k => { const v = N && N.bosque(k, est.anioB); return v ? -Math.sqrt(cap(v / 55, 1)) * .020 : 0; }, agua: k => { const v = N && N.AM.agua.paises[k]; return v ? -cap(v / 100, 1) * .022 : 0; },
     e: k => est.forma ? 0 : P[k].pl[iy()] / 500 * .066,
     neto: k => { const n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)]; return n ? cap(n[0] / 110, 1.15) * .040 : 0; },
     renta: k => cap((P[k].r || 0) / 40, 1) * .034, crimen: k => D.crim.filter(c => c.includes(k)).length / 6 * .026,
@@ -352,14 +352,14 @@ async function iniciar() {
     { id: 'rutas', s: { flujos: ['rutas'] }, color: 'base', tinte: .8, ver: [14, 62, .86, 8, -3], sol: [112, 30], noche: .10, rot: [], focos: [[6, 24, 58, .62], [1, 24, 40, .70], [7, -24, 22, .92], [5, 4, 101, .62], [2, 10, -80, .62]],
       valor: () => { const e = estrecho(); return e ? { n: fmt(e.b[N.mesI(est.mesR)]) } : { n: '—' }; }, cifra: () => { const e = estrecho(); return { mes: mesTxt(est.mesR), lugar: e ? X('rutas.por_' + (s0 => s0 === ESCENAS[est.escena] ? est.foco : 0)(ESCENAS.find(s => s.id === 'rutas'))) : '', p: e ? sg((e.b[N.mesI(est.mesR)] / e.b23 - 1) * 100, 0) : '' }; }, clave: () => claves('rutas', ['#ffa94d', '#cdd79e', '#a9d6ff']),
       reloj: { min: 2019, max: 2026 + 10 / 12, paso: 1 / 12, ms: 170, lee: () => est.mesR, pon: m => { est.mesR = m; if (N) N.ponerMes(m); textos(); rotulosVivos(); if (est.cajon) pintarPanel(); }, txt: () => mesTxt(est.mesR, true), dib: () => dibujarEstrecho() } },
-    { id: 'metabolismo', s: () => ({ flujos: [['emisiones'], ['emisiones'], ['relaves'], ['relaves'], [], []][est.foco], panel: ['flujo:' + ['emisiones', 'emisiones', 'relaves', 'relaves', 'bosques', 'agua'][est.foco]] }), get color() { return ['carbono', 'carbono', 'base', 'base', 'bosque', 'agua'][FO()]; }, get tinte() { return [.50, .50, 1, 1, .72, .72][FO()]; }, ver: [30, 66, .90, 8, 0], sol: [104, 24], noche: .13,
-      get rot() { return [['CHN', 'USA', 'IND', 'RUS', 'JPN', 'IRN', 'IDN', 'SAU', 'DEU', 'GBR', 'CHL'], ['CHN', 'USA', 'IND', 'RUS', 'JPN', 'IRN', 'IDN', 'SAU', 'DEU', 'GBR', 'CHL'], [], [], ['BRA', 'IDN', 'MYS', 'PRY', 'ARG', 'BOL', 'COL', 'MEX', 'USA', 'CIV', 'MOZ', 'COD', 'PER', 'MDG', 'CHL'], ['SAU', 'LBY', 'EGY', 'PAK', 'IND', 'CHN', 'ESP', 'ZAF', 'MEX', 'USA', 'CHL', 'BRA', 'YEM', 'UZB']][FO()]; },
-      focos: [[0, 30, 66, .90], [1, -33.0, -68.6, .64, [38, 34], .20], [2, -19.9, -41.6, .40, [-4, 26], .26, [0, 0]], [3, -9, -50, .88, [-20, 20], .22, [3, 0]], [4, -13, -58, .80, [-24, 14], .22], [5, 22, 42, .86, [84, 26], .20]],
+    { id: 'metabolismo', s: () => ({ flujos: [['emisiones'], ['emisiones'], ['relaves'], ['relaves'], ['bosques'], ['agua']][est.foco], panel: ['flujo:' + ['emisiones', 'emisiones', 'relaves', 'relaves', 'bosques', 'agua'][est.foco]] }), get sin() { return FO() === 1 ? ['emisiones'] : []; }, get color() { return ['carbono', 'base', 'base', 'base', 'bosque', 'agua'][FO()]; }, get tinte() { return [.50, 1, 1, 1, .72, .72][FO()]; }, ver: [30, 66, .90, 8, 0], sol: [104, 24], noche: .13,
+      get rot() { return [['CHN', 'USA', 'IND', 'RUS', 'JPN', 'IRN', 'IDN', 'SAU', 'DEU', 'GBR', 'CHL'], [], [], [], ['BRA', 'IDN', 'MYS', 'PRY', 'ARG', 'BOL', 'COL', 'MEX', 'USA', 'CIV', 'MOZ', 'COD', 'PER', 'MDG', 'CHL'], ['SAU', 'LBY', 'EGY', 'PAK', 'IND', 'CHN', 'ESP', 'ZAF', 'MEX', 'USA', 'CHL', 'BRA', 'YEM', 'UZB']][FO()]; },
+      focos: [[0, 30, 66, .90], [1, -33.3, -69.7, .40, [-34, 24], .24, [0, 0]], [2, -19.9, -41.6, .40, [-4, 26], .26, [0, 0]], [3, -9, -50, .88, [-20, 20], .22, [3, 0]], [4, -13, -58, .80, [-24, 14], .22], [5, 22, 42, .86, [84, 26], .20]],
       valor: () => ({ n: [() => fmt(N ? N.AM.mundo[N.anA(est.anioA)] / 1000 : 39, N && N.AM.mundo[N.anA(est.anioA)] < 1e4 ? 1 : 0), () => '', () => N ? fmt(N.kmLodo(est.diaD)) : '663', () => N ? fmt(N.muertosR(est.anioR)) : '—', () => N ? fmt(N.bosqueM(est.anioB)) : '—', () => N ? fmt(N.criticos) : '—'][FO()]() }),
       cifra: () => ({ anio: [est.anioA, est.anioA, 0, est.anioR, est.anioB, N ? N.AM.agua.anio : 2023][FO()].toFixed(0), dia: diaTxt(est.diaD, true), casos: N ? fmt(N.casosR(est.anioR)) : '—' }), glosa: () => N ? N.cifrasG : {},
       clave: () => { const x = k => X('metabolismo.' + k); return [() => claves('metabolismo', ['#ff9a55'], rampa(R_F, '0', '110', '440')), () => pto('#ff6a45', x('bronces')) + nota(x('nota_1')), () => pto('#b5622a', x('clave_lodo')) + pto('#ffdcb8', x('clave_muertos')) + nota(x('nota_2')), () => pto('#b5622a', x('clave_mancha')) + pto('#ffdcb8', x('clave_muertos')) + nota(x('nota_3')),
-        () => nota(x('nota_4')) + rampa(R_G, '0', '14', '55'), () => nota(x('nota_5')) + rampa(R_A, '0', pct('60'), pct('100') + ' +')][FO()](); },
-      get reloj() { return RELOJES[FO()]; }, get fijo() { return FO() === 5; } },
+        () => pto('#2f6a3c', x('clave_bosque')) + pto('#c8622a', x('clave_agro')) + pto('#ffd68a', x('clave_minas')) + nota(x('nota_4')), () => rampa(R_A, '0', pct('20'), pct('80') + ' +') + nota(x('nota_5')) + pto('#8d877c', x('clave_desierto'))][FO()](); },
+      get reloj() { return RELOJES[FO()]; }, get fijo() { return FO() === 5 || FO() === 1; } },
     { id: 'guerra', s: { guerra: true }, sin: ['m_industria'], color: 'base', ver: [-13, 33, .79, 13, -2], sol: [120, 30], noche: .09, rot: ['UKR', 'SDN', 'ETH', 'COD', 'MMR', 'MEX', 'SYR', 'AFG', 'NGA'], valor: () => ({ n: fmt(D.muertes[est.anio]) }), cifra: () => ({ anio: est.anio }), clave: () => pto('#ff4a2c', X('guerra.clave_1')), serie: () => D.muertes },
     { id: 'armas', s: { flujos: ['armas'], guerra: true }, sin: ['guerra'], color: 'base', tinte: .85, ver: [22, 24, .92, 8, 0], sol: [112, 34], noche: .09, rot: ['USA', 'RUS', 'CHN', 'FRA', 'DEU', 'UKR', 'IND', 'SAU', 'KOR'], valor: () => ({ n: fmt(D.armas_eeuu[est.anio]) }), cifra: () => ({ anio: est.anio }),
       glosa: () => { const f = D.armas[est.anio].filter(hay)[0], y = anioDe(D.top100, est.anio); return { a: nom(f[0]), b: nom(f[1]), n: fmt(D.top100[y] / 1000), y }; }, clave: () => claves('armas', POT) + pto('#c9ced6', X('leyenda.industria')), serie: () => D.armas_eeuu },
@@ -397,7 +397,7 @@ async function iniciar() {
   const compone = (s, k) => { const v = s[k] ? s[k]() : {}, kf = deFoco(s, k); if (kf !== k) return X(s.id + '.' + kf, { ...(typeof v === 'object' ? v : {}), ...totalIA() }).replace(/ %/g, '\u00a0%'); return (typeof v === 'string' ? v : X(s.id + '.' + k, v)).replace(/ %/g, '\u00a0%'); };
 
   // ---------- estado de las capas: el mismo de los paneles (S), que cada escena fija y el mapa a medida combina
-  const FL = { icio: 'icio', mineria: 'mina', granero: 'granero', ia: 'ia', armas: 'armas', bases: 'bases', redes: 'redes', muros: 'muros', cocaina: 'cocaina', oro: 'oro', rutas: 'rutas', robots: 'robots', emisiones: 'emisiones', relaves: 'relaves', ia_comp: 'haces' };
+  const FL = { icio: 'icio', mineria: 'mina', granero: 'granero', ia: 'ia', armas: 'armas', bases: 'bases', redes: 'redes', muros: 'muros', cocaina: 'cocaina', oro: 'oro', rutas: 'rutas', robots: 'robots', emisiones: 'emisiones', relaves: 'relaves', bosques: 'bosques', agua: 'agua', ia_comp: 'haces' };
   const MARCA = { criminal: ['m_criminal'], guerra: ['guerra', 'm_industria'], antag: ['clase', 'm_focos'], hambre: ['hambre', 'm_hambruna'], vivienda: ['pobreza'], riqueza: ['m_riqueza'], salud: ['m_salud'], mujeres: ['mujeres', 'm_mujeres'], imperialismo: ['m_territorios'], reaccion: ['m_posicion'] };
   const PUNTOS = { obreros: 'luces', plus: 'plus', plus_neto: 'plus', ninguno: null };
   function capasDe(s) {
@@ -424,7 +424,7 @@ async function iniciar() {
   function alCambiarDatos() { cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(() => { marcasActivas(); if (actual().color === 'S') colorear('S', false); rotular(actual()); if (est.cajon) pintarPanel(); }); }
 
   // ---------- leyenda del mapa a medida
-  const COLL = { rutas: '#a9d6ff', robots: '#cfe2ff', emisiones: '#ff9a55', relaves: '#c8743a', ia_comp: '#9fbcff', icio: '#ff9b52', mineria: '#ff9a62', granero: '#ffcf70', ia: '#adc6ff', armas: '#ff8f5e', bases: '#ff8f5e', redes: '#ffc46b', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
+  const COLL = { rutas: '#a9d6ff', robots: '#cfe2ff', emisiones: '#ff9a55', relaves: '#c8743a', bosques: '#c8622a', agua: '#cf8347', ia_comp: '#9fbcff', icio: '#ff9b52', mineria: '#ff9a62', granero: '#ffcf70', ia: '#adc6ff', armas: '#ff8f5e', bases: '#ff8f5e', redes: '#ffc46b', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
   const MAS = { mineria: ['minas', '#e08a4a'], granero: ['nucleos', '#c4cc5c'], guerra: ['industria', '#c9ced6'], antag: ['focos', '#ffd6ba'], hambre: ['hambruna', '#ffb0ac'], mujeres: ['mujeres2', '#ff9ccc'] };
   function leyendaS() {
     let h = S.columnas !== 'ninguno' ? pto(S.columnas === 'obreros' ? '#ffd48f' : '#a9e0d6', X('leyenda.' + S.columnas)) : '';
@@ -459,7 +459,7 @@ async function iniciar() {
     if (hayC) ['m_territorios', 'm_hambruna', 'm_focos'].forEach(k => { if (v.includes(k)) (tocables[k] || []).forEach(d => { const t = d.tipo === 'territorio' ? d.t[LANG === 'es' ? 'nombre_es' : 'nombre_en'] : d.tipo === 'hambruna' ? 'IPC 5' : d.tipo === 'china' ? 'CDM' : ''; if (t) pon(null, esc(t), [d.lat - 3, d.lng], 'lugar'); }); });
     if (N && v.includes('rutas')) [6, 4, 1, 7, 5, 2, 11, 8, 9, 12, 3].forEach(i => { const e = N.estr[i]; pon(null, `${esc(e[LANG] || e.es)}<em></em>`, [e.la, e.lo]); rot[rot.length - 1].vivo = () => fmt(e.b[N.mesI(est.mesR)]); });
     if (N && v.includes('haces') && N.haces.l) N.haces.l.slice().sort((a, b) => (b.inv || b.val) - (a.inv || a.val)).forEach(e => pon(null, `${esc(e.n)}<em>${fmt((e.inv || e.val) / 1000, (e.inv || e.val) < 1e4 ? 1 : 0)}</em>`, e.g));
-    if (N && v.includes('m_desastres')) pon(null, esc(X('metabolismo.bronces')), [-34.5, -70.28], 'lugar');
+    if (N && v.includes('m_desastres')) { pon(null, esc(X('metabolismo.bronces')), [FO() === 1 && !est.libre ? -32.35 : -34.5, -70.0], 'lugar'); if (FO() === 1 && !est.libre) pon(null, 'Santiago', [-34.0, -70.9], 'lugar'); }
     if (N && v.includes('relaves')) { if (FO() === 2) [[-20.206, -43.465, 'Mariana', 2015], [-20.119, -44.121, 'Brumadinho', 2019], [-19.64, -39.80, 'Regência', '']].forEach(([a, b, t, y], i) => { pon(null, `${t}<em>${y}</em>`, [a, b]); rot[rot.length - 1].izq = i === 1; }); else N.AM.relaves.filter(x => x[6] >= 80 || x[5] >= 12).sort((a, b) => (b[2] === 'BRA') - (a[2] === 'BRA') || b[6] - a[6]).forEach(x => { pon(null, `${esc(x[1].replace(/ \(.*/, ''))}, ${Math.floor(x[0])}<em>${x[6] ? fmt(x[6]) + ' ' + esc(X('metabolismo.muertos')) : fmt(x[5]) + ' M m³'}</em>`, [x[3], x[4]]); if (!est.libre) rot[rot.length - 1].si = () => x[0] <= est.anioR + 1; }); }
     if (v.includes('ia')) D.ia_emp.forEach(e => pon(null, esc(e[0]), [e[1], e[2]], 'lugar'));
     if (!s.minerales && !(s.id === 'ia' && est.foco)) (s.formas && est.forma === 2 ? ['USA', 'CHN', 'IND', 'DEU', 'RUS', 'ITA', 'CAN', 'BRA', 'GBR', 'FRA', 'MEX'] : s.rot || PAISES_R).forEach(k => { if (!P[k]) return; const d = DATO[s.id] ? DATO[s.id](k) : ''; pon(k, esc(nom(k)) + (d ? `<em>${esc(d)}</em>` : '')); if (s.id === 'metabolismo') rot[rot.length - 1].vivo = () => DATO.metabolismo(k); });
