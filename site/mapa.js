@@ -156,7 +156,12 @@ async function iniciar() {
     if (k === 'ganancia') { rotulo(U_('capital'), [-1.6, -2.85, 0], 'parte a'); rotulo(`${fmt(D.eeuu.tasas[iG][iy(est.anio)])}<small>${U_('ganancia')}</small>`, [4.15, -2.85, 0], 'parte b'); }
   }
   const v3 = new THREE.Vector3();
-  function colocar() { const W = innerWidth, H = innerHeight, puestos = []; for (const r of rot) { let x, y, ok; for (const q of [r.p, r.p2]) { if (!q) continue; v3.copy(q).project(cam); x = (v3.x + 1) / 2 * W; y = (1 - v3.y) / 2 * H - r.h / 2; x += r.al === 'izq' ? -r.w - 8 : r.al === 'der' ? 8 : r.al === 'dim' ? 0 : -r.w / 2; if (r.al === 'aba') y += r.h / 2 + 10; if (r.al === 'arr') y -= r.h / 2 + 10; if (r.al === 'dim') y = Math.max(76, y - r.h / 2);
+  /* rótulos de las decisiones: cada uno ocupa el ancho de su columna; si las columnas son muy angostas, van en dos alturas, con el doble de ancho */
+  let paso = 0; function columnas(W) {
+    const d = rot.filter(r => r.al === 'dim'); if (d.length < 2 || innerWidth < 860) return; const px = r => (v3.copy(r.p).project(cam).x + 1) / 2 * W, p = Math.round(px(d[1]) - px(d[0])), dos = p < 74;
+    if (p === paso && d[0].listo) return; paso = p; let bajo = 0; d.forEach((r, j) => { r.listo = true; r.e.classList.toggle('dos', dos); r.e.style.width = (j === d.length - 1 ? 92 : dos ? 2 * p - 12 : Math.min(150, p - 9)) + 'px'; r.w = r.e.offsetWidth; r.h = r.e.offsetHeight; if (dos && j % 2 === 0) bajo = Math.max(bajo, r.h); }); d.forEach((r, j) => { r.sube = dos && j % 2 ? bajo + 2 : 0; });
+  }
+  function colocar() { const W = innerWidth, H = innerHeight, puestos = []; columnas(W); for (const r of rot) { let x, y, ok; for (const q of [r.p, r.p2]) { if (!q) continue; v3.copy(q).project(cam); x = (v3.x + 1) / 2 * W; y = (1 - v3.y) / 2 * H - r.h / 2; x += r.al === 'izq' ? -r.w - 8 : r.al === 'der' ? 8 : r.al === 'dim' ? 0 : -r.w / 2; if (r.al === 'aba') y += r.h / 2 + 10; if (r.al === 'arr') y -= r.h / 2 + 10; if (r.al === 'dim') { y = Math.max(76, y - r.h / 2 - (r.sube || 0)); x = Math.min(x, W - r.w - 4); }
       const c = [x - 3, y - 1, x + r.w + 3, y + r.h + 1]; ok = v3.z < 1 && U.uF.value > .7 && (r.al === 'dim' || !puestos.some(p => c[0] < p[2] && c[2] > p[0] && c[1] < p[3] && c[3] > p[1])); if (ok) { puestos.push(c); break; } }
       r.e.style.opacity = ok ? 1 : 0; r.e.style.pointerEvents = ok && r.e.onclick ? 'auto' : 'none'; r.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; } }
 
