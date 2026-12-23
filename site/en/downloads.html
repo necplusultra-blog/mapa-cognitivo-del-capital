@@ -6,7 +6,7 @@
 <title>Downloads — Cognitive Map of Capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="es" href="../descargas/">
-<link rel="stylesheet" href="../style.css?v=0fa35102612230447">
+<link rel="stylesheet" href="../style.css?v=a97beb92612230554">
 <meta name="description" content="All the results of the Cognitive Map of Capital as CSV files, under licence CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -223,6 +223,9 @@
 <li><a href="../descargas/robots_paises.csv" download><code>robots_paises.csv</code></a> <span class="muted">(1 KB)</span> — Industrial robots in use (IFR) and robots per 10,000 productive proletarians, in the ten countries with a public figure and in the world.</li>
 <li><a href="../descargas/ia_competencia.csv" download><code>ia_competencia.csv</code></a> <span class="muted">(2 KB)</span> — Quarterly investment of the cloud corporations of the US and China, also in hours, and revenue and value of the AI labs, with the source of each figure.</li>
 <li><a href="../descargas/emisiones_co2_paises.csv" download><code>emisiones_co2_paises.csv</code></a> <span class="muted">(424 KB)</span> — Fossil CO₂ emissions by country since 1850, territorial and consumption-based (Global Carbon Budget).</li>
+<li><a href="../descargas/relaves_rupturas.csv" download><code>relaves_rupturas.csv</code></a> <span class="muted">(6 KB)</span> — Tailings failures and spills from 1960 to 2025 with 10 or more deaths, or 1 million m³ or more: place, company, mineral, volume and deaths (WISE Uranium Project).</li>
+<li><a href="../descargas/bosques_perdidos_paises.csv" download><code>bosques_perdidos_paises.csv</code></a> <span class="muted">(154 KB)</span> — Tree cover loss by country and dominant driver, 2001–2024 (Global Forest Watch).</li>
+<li><a href="../descargas/agua_estres_paises.csv" download><code>agua_estres_paises.csv</code></a> <span class="muted">(66 KB)</span> — Fresh water withdrawn as a share of what is available, by country, 2000–2023 (FAO).</li>
 </ul>
 </section>
 <section id="transformacion" class="seccion">
@@ -256,9 +259,9 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=0fa35102612230447", "globo-luz": "../globo-luz.js?v=0fa35102612230447"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "0fa35102612230447", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=0fa35102612230447"></script>
-<script src="../sitio.js?v=0fa35102612230447"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=a97beb92612230554", "globo-luz": "../globo-luz.js?v=a97beb92612230554"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "a97beb92612230554", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=a97beb92612230554"></script>
+<script src="../sitio.js?v=a97beb92612230554"></script>
 </body>
 </html>
