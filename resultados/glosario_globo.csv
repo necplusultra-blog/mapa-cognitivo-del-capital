@@ -12,6 +12,8 @@ Transferencias de valor y mina planetaria,flujos_ia_comp,flujo,Competencia por l
 "Logística, automatización y metabolismo con la naturaleza",flujos_robots,flujo,Robots industriales,Industrial robots
 "Logística, automatización y metabolismo con la naturaleza",flujos_emisiones,flujo,Emisiones de CO₂,CO₂ emissions
 "Logística, automatización y metabolismo con la naturaleza",flujos_relaves,flujo,Rupturas de relaves,Tailings failures
+"Logística, automatización y metabolismo con la naturaleza",flujos_bosques,flujo,Bosque perdido,Forest lost
+"Logística, automatización y metabolismo con la naturaleza",flujos_agua,flujo,Estrés hídrico,Water stress
 "Guerra, armas y rama criminal",color_gasto,color,Gasto militar (% del PIB),Military expenditure (% of GDP)
 "Guerra, armas y rama criminal",flujos_armas,flujo,Transferencias de armas (SIPRI),Arms transfers (SIPRI)
 "Guerra, armas y rama criminal",flujos_cocaina,flujo,Rutas de la cocaína,Cocaine routes

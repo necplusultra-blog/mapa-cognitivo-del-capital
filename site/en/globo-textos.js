@@ -236,6 +236,7 @@ window.GLOBO_TEXTOS = {
    "clave_desierto": "Desert where hardly any water is used",
    "nota_4": "Sinking: millions of hectares lost in the country since 2001. The distribution within each country is calculated",
    "nota_5": "Colour: water demand as a share of what is available in each basin. Sinking: fresh water withdrawn as a share of what is available in the country",
+   "fijo_1": "Satellite image: NASA, 500 metres per pixel",
    "fijo_5": "Basins: 1979–2019 average. Countries: 2023",
    "muertos": "dead",
    "tip_muertos": "{n} dead and missing",
