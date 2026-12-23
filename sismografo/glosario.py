@@ -451,7 +451,8 @@ def entrada(codigo):
 # contenido/globo.yml y contenido/en/globo.yml (grupo «mandos»), para que el glosario y el globo no puedan diferir.
 GLOBO_GRUPOS = [
     ('Explotación y masa de plustrabajo', 'Exploitation and mass of surplus labour', ['e', 'densidad', 'minutos'], []),
-    ('Transferencias de valor y mina planetaria', 'Value transfers and the planetary mine', ['icio', 'renta'], ['icio', 'mineria', 'ia']),
+    ('Transferencias de valor y mina planetaria', 'Value transfers and the planetary mine', ['icio', 'renta'], ['icio', 'mineria', 'ia', 'ia_comp']),
+    ('Logística, automatización y metabolismo con la naturaleza', 'Logistics, automation and metabolism with nature', [], ['rutas', 'robots', 'emisiones']),
     ('Guerra, armas y rama criminal', 'War, arms and the criminal branch', ['gasto'], ['armas', 'cocaina', 'oro']),
     ('Antagonismo de clase', 'Class antagonism', ['huelgas', 'protestas', 'revueltas'], []),
     ('Granero planetario y hambre', 'Planetary granary and hunger', ['kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion'], ['granero']),

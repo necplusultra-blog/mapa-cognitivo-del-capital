@@ -89,6 +89,20 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - LBMA (2024). Facing facts: gold rush or environmental bust? *Alchemist*, 114.
 - Pardo-Herrera, C. (2022). *Illegal Trade in Gold from Peru and Colombia: Understanding the Dynamics, Routes, and U.S. Linkages*. Arlington: TraCCC, George Mason University.
 
+**Shipping routes, robots, the AI race and metabolism with nature (Globe tab and “Artificial intelligence” chapter)**
+
+- Arslanalp, S., Koepke, R. and Verschuur, J. (2021). *Tracking Trade from Space: An Application to Pacific Island Countries*. IMF Working Paper 2021/225. Washington, D.C.: International Monetary Fund.
+- Cerdeiro, D. A., Komaromi, A., Liu, Y. and Saeed, M. (2020). *World Seaborne Trade in Real Time: A Proof of Concept for Building AIS-based Nowcasts from Scratch*. IMF Working Paper 2020/57. Washington, D.C.: International Monetary Fund.
+- World Bank and IMF (2021). *Global Shipping Traffic Density* (AIS signals, January 2015 to February 2021). World Bank Data Catalog. https://datacatalog.worldbank.org/search/dataset/0037580
+- IMF and University of Oxford (2026). *PortWatch: Daily Chokepoints Data* (monthly table by DataHub, up to November 2026). https://portwatch.imf.org
+- Global Carbon Project (2026). *Global Carbon Budget* (via Our World in Data, “CO₂ emissions”). https://ourworldindata.org/co2-emissions
+- International Federation of Robotics (2025 and 2026). *World Robotics: Industrial Robots*. Frankfurt am Main: IFR (installations by country, via Our World in Data; robots in use by country, via Businesses Enclave).
+- Knatz, G., Notteboom, T. and Pallis, A. A. (2022). Container terminal automation: revealing distinctive terminal characteristics and operating parameters. *Maritime Economics & Logistics*. https://pmc.ncbi.nlm.nih.gov/articles/PMC9331010/
+- Oak Ridge National Laboratory (2000). *Global Shipping Lane Network*, in the version by Eurostat (SeaRoute) and the searoute 1.7.1 Python package.
+- Rhodium Group [Tian, E.] (2026, 17 September). *Examining China's AI Financing*. https://rhg.com/research/examining-chinas-ai-financing/
+- UNCTAD (2026). *Review of Maritime Transport 2026*. Geneva: United Nations.
+- On Los Bronces and the Mapocho River (December 2026): BioBioChile (8 and 21 December), Interferencia (20), La Tercera (3), Publimetro and El Mostrador (22); mapochoverde.cl.
+
 **Location of the productive proletariat (Globe tab)**
 
 - Gastner, M. T. and Newman, M. E. J. (2004). Diffusion-based method for producing density-equalizing maps. *Proceedings of the National Academy of Sciences*, 101(20), 7499-7504. https://doi.org/10.1073/pnas.0400280101

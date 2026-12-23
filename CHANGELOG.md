@@ -22,6 +22,14 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Teléfono**: las tablas anchas avisan que se deslizan y dejan fija la primera columna; la lámina para imprimir ya no se desborda.
 - Imagen para compartir, icono, dirección canónica y descripción en todas las páginas (`contenido/sitio.yml`, editable en Pages CMS). Los gráficos de contratendencias tienen nombre para los lectores de pantalla.
 
+**Globo: rutas marítimas, robots, competencia por la IA y metabolismo con la naturaleza** (23 de diciembre)
+
+- **Rutas marítimas**: el tráfico real de los barcos comerciales (señales AIS, FMI y Banco Mundial), unos 10.000 barcos en rutas calculadas con el comercio de 2024, y el paso por 28 estrechos mes a mes desde 2019 (FMI PortWatch).
+- **Robots**: robots industriales en uso y por cada 10.000 proletarios productivos, y puertos con terminales automatizadas.
+- **IA**: inversión trimestral de las corporaciones de EE.UU. y de China, y valor de los laboratorios, Anthropic incluida; gráfico nuevo en el capítulo «Inteligencia artificial».
+- **Metabolismo**: emisiones de CO₂ por país desde 1850, emisiones que cambian de país por el comercio, y el derrame de Los Bronces en el río Mapocho.
+- Cuatro descargas nuevas. Todo en español e inglés, con versión pedagógica.
+
 **Billonarios y nuevas formas de reacción** (22 de diciembre, decisiones de Pablo Jiménez Cea)
 
 - La fortuna de los billonarios resulta de la concentración y monopolización de las condiciones sociales de la producción y de enormes masas de plustrabajo ya realizado; en la forma de títulos anticipa además plusvalor futuro. Antes el sitio la reducía a esa anticipación. Dato nuevo: qué parte del precio de las acciones de las corporaciones no financieras de EE.UU. tiene detrás capital acumulado (`riqueza_patrimonio_acciones.csv`, Reserva Federal, 1948–2026).

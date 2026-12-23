@@ -1493,6 +1493,9 @@ content:
               - name: escenas
                 label: "Escenas"
                 type: string
+              - name: como
+                label: "Rótulo del desplegable «¿Cómo se calcula?»"
+                type: string
           - name: leyenda
             label: "Leyendas del mapa a medida (una por capa)"
             type: object
@@ -1583,6 +1586,18 @@ content:
                 type: text
               - name: reaccion
                 label: "Capa: reaccion"
+                type: text
+              - name: rutas
+                label: "Capa: rutas"
+                type: text
+              - name: emisiones
+                label: "Capa: emisiones"
+                type: string
+              - name: robots
+                label: "Capa: robots"
+                type: string
+              - name: ia_comp
+                label: "Capa: ia_comp"
                 type: text
           - name: proletariado
             label: "Escena: Proletariado"
@@ -1716,6 +1731,222 @@ content:
                 type: string
               - name: nota
                 label: "Nota de la leyenda"
+                type: text
+          - name: rutas
+            label: "Escena: Rutas marítimas"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({…} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: clave_3
+                label: "Leyenda 3"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: glosa_1
+                label: "Texto breve (botón 2)"
+                type: text
+              - name: glosa_2
+                label: "Texto breve (botón 3)"
+                type: text
+              - name: glosa_3
+                label: "Texto breve (botón 4)"
+                type: text
+              - name: glosa_4
+                label: "Texto breve (botón 5)"
+                type: text
+              - name: por_0
+                label: "Lugar en la frase de la cifra, botón 1"
+                type: string
+              - name: por_1
+                label: "Lugar en la frase de la cifra, botón 2"
+                type: string
+              - name: por_2
+                label: "Lugar en la frase de la cifra, botón 3"
+                type: string
+              - name: por_3
+                label: "Lugar en la frase de la cifra, botón 4"
+                type: string
+              - name: por_4
+                label: "Lugar en la frase de la cifra, botón 5"
+                type: string
+              - name: foco_0
+                label: "Botón 1"
+                type: string
+              - name: foco_1
+                label: "Botón 2"
+                type: string
+              - name: foco_2
+                label: "Botón 3"
+                type: string
+              - name: foco_3
+                label: "Botón 4"
+                type: string
+              - name: foco_4
+                label: "Botón 5"
+                type: string
+              - name: tip
+                label: "Texto al pasar el cursor"
+                type: string
+              - name: panel
+                label: "Panel: título"
+                type: string
+              - name: panel_texto
+                label: "Panel: explicación"
+                type: string
+              - name: como
+                label: "¿Cómo se calcula? (panel)"
+                type: text
+              - name: fuente
+                label: "Fuentes (panel)"
+                type: text
+          - name: metabolismo
+            label: "Escena: Metabolismo"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: titulo_1
+                label: "Título (botón 2)"
+                type: string
+              - name: valor
+                label: "Cifra principal ({…} es el dato)"
+                type: string
+              - name: valor_1
+                label: "Cifra principal ({…} es el dato) (botón 2)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: cifra_1
+                label: "Qué mide la cifra (botón 2)"
+                type: text
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: glosa_1
+                label: "Texto breve (botón 2)"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: nota_1
+                label: "Nota de la leyenda (botón 2)"
+                type: string
+              - name: foco_0
+                label: "Botón 1"
+                type: string
+              - name: foco_1
+                label: "Botón 2"
+                type: string
+              - name: bronces
+                label: "Los Bronces: nombre"
+                type: string
+              - name: panel_acum
+                label: "Panel: acum"
+                type: string
+              - name: panel_acum_texto
+                label: "Panel: acum texto"
+                type: string
+              - name: panel_saldo
+                label: "Panel: saldo"
+                type: string
+              - name: panel_saldo_texto
+                label: "Panel: saldo texto"
+                type: text
+              - name: como
+                label: "¿Cómo se calcula? (panel)"
+                type: text
+              - name: fuente
+                label: "Fuentes (panel)"
+                type: text
+              - name: bronces_texto
+                label: "Los Bronces: cronología (un párrafo por línea)"
+                type: text
+              - name: bronces_fuente
+                label: "Los Bronces: fuentes"
+                type: text
+          - name: robots
+            label: "Escena: Robots"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({…} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: fijo
+                label: "Fecha de los datos (abajo)"
+                type: string
+              - name: tip
+                label: "Texto al pasar el cursor"
+                type: string
+              - name: panel_uso
+                label: "Panel: uso"
+                type: string
+              - name: panel_dens
+                label: "Panel: dens"
+                type: string
+              - name: panel_dens_texto
+                label: "Panel: dens texto"
+                type: string
+              - name: como
+                label: "¿Cómo se calcula? (panel)"
+                type: text
+              - name: fuente
+                label: "Fuentes (panel)"
                 type: text
           - name: guerra
             label: "Escena: Guerra"
@@ -1894,6 +2125,81 @@ content:
               - name: fijo
                 label: "Fecha de los datos (abajo)"
                 type: string
+              - name: foco_0
+                label: "Botón 1"
+                type: string
+              - name: foco_1
+                label: "Botón 2"
+                type: string
+              - name: foco_2
+                label: "Botón 3"
+                type: string
+              - name: titulo_1
+                label: "Título (botón 2)"
+                type: string
+              - name: valor_1
+                label: "Cifra principal ({…} es el dato) (botón 2)"
+                type: string
+              - name: cifra_1
+                label: "Qué mide la cifra (botón 2)"
+                type: text
+              - name: glosa_1
+                label: "Texto breve (botón 2)"
+                type: text
+              - name: titulo_2
+                label: "Título (botón 3)"
+                type: string
+              - name: valor_2
+                label: "Cifra principal ({…} es el dato) (botón 3)"
+                type: string
+              - name: cifra_2
+                label: "Qué mide la cifra (botón 3)"
+                type: text
+              - name: glosa_2
+                label: "Texto breve (botón 3)"
+                type: text
+              - name: eeuu
+                label: "Leyenda: EE.UU."
+                type: string
+              - name: china
+                label: "Leyenda: China"
+                type: string
+              - name: nota_1
+                label: "Nota de la leyenda (botón 2)"
+                type: text
+              - name: nota_2
+                label: "Nota de la leyenda (botón 3)"
+                type: string
+              - name: fijo_1
+                label: "Fecha de los datos (abajo) (botón 2)"
+                type: string
+              - name: fijo_2
+                label: "Fecha de los datos (abajo) (botón 3)"
+                type: string
+              - name: ingresos
+                label: "Panel: ingresos entre paréntesis"
+                type: string
+              - name: panel_inv
+                label: "Panel: inv"
+                type: string
+              - name: panel_inv_texto
+                label: "Panel: inv texto"
+                type: text
+              - name: panel_est
+                label: "Panel: est"
+                type: text
+              - name: panel_lab
+                label: "Panel: lab"
+                type: string
+              - name: panel_lab_texto
+                label: "Panel: lab texto"
+                type: text
+              - name: como
+                label: "¿Cómo se calcula? (panel)"
+                type: text
+              - name: fuente
+                label: "Fuentes (panel)"
+                type: text
           - name: criminal
             label: "Escena: Cocaína y oro"
             type: object
@@ -2065,9 +2371,84 @@ content:
                 label: "Nota de la leyenda"
                 type: string
           - name: pedagogica
-            label: "Versión pedagógica (quince pasos)"
+            label: "Versión pedagógica (dieciocho pasos)"
             type: object
             fields:
+              - name: rutas
+                label: "Los barcos"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: metabolismo
+                label: "El humo"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+              - name: robots
+                label: "Los robots"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista (qué probar)"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
               - name: proletariado
                 label: "Quién trabaja"
                 type: object
@@ -2533,6 +2914,18 @@ content:
             type: string
           - name: flujos_icio
             label: "flujos icio"
+            type: string
+          - name: flujos_rutas
+            label: "Capa en los mandos: Rutas marítimas"
+            type: string
+          - name: flujos_emisiones
+            label: "Capa en los mandos: Emisiones de CO₂"
+            type: string
+          - name: flujos_robots
+            label: "Capa en los mandos: Robots industriales"
+            type: string
+          - name: flujos_ia_comp
+            label: "Capa en los mandos: Competencia por la IA: EE.UU. y China"
             type: string
           - name: flujos_mineria
             label: "flujos mineria"

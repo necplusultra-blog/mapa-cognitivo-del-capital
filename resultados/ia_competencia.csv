@@ -1,0 +1,15 @@
+empresa,pais,lat,lon,papel,inversion_musd,inversion_periodo,inversion_nota,ingresos_anualizados_musd,ingresos_periodo,valor_musd,valor_fecha,fuente,inversion_mill_h
+Amazon,USA,47.62,-122.34,nube,77300,jul-sep 2026,,,,,,informe trimestral (29 oct. 2026),4372
+Alphabet,USA,37.42,-122.08,nube,51400,jul-sep 2026,,,,,,informe trimestral (oct. 2026),2907
+Microsoft,USA,47.64,-122.13,nube,45200,jul-sep 2026,incluye arrendamientos financieros,,,,,informe trimestral (oct. 2026),2557
+Meta,USA,37.48,-122.15,nube,34900,jul-sep 2026,,,,,,informe trimestral (21 oct. 2026),1974
+Oracle,USA,30.24,-97.72,nube,28500,jun-ago 2026,trimestre fiscal,,,,,informe trimestral (sep. 2026),1612
+ByteDance,CHN,39.96,116.34,nube,16800,estimado,un cuarto de los 450 mil millones de yuanes que 21st Century Business Herald estima para 2026; no publica cuentas,,,,,21st Century Business Herald vía AIBase (dic. 2026),950
+Tencent,CHN,22.54,113.93,nube,12100,jul-sep 2026,81.400 millones de yuanes,,,,,informe trimestral (nov. 2026),684
+Alibaba,CHN,30.28,120.03,nube,7529,jul-sep 2026,50.477 millones de yuanes,,,,,informe trimestral (19 nov. 2026),426
+Baidu,CHN,40.05,116.31,nube,1100,jul-sep 2026,7.300 millones de yuanes,,,,,informe trimestral (nov. 2026),62
+Anthropic,USA,37.79,-122.40,laboratorio,,,,81000,ritmo anual al 31 oct. 2026,2070000,18 dic. 2026 (bolsa),folleto de emisión y cotización,
+OpenAI,USA,37.76,-122.41,laboratorio,,,,40000,cuatro veces el tercer trimestre de 2026 (unos 10.000 millones),1250000,nov. 2026 (ronda),Bloomberg y otros (nov. 2026),
+Moonshot (Kimi),CHN,39.98,116.31,laboratorio,,,,1000,valor entre 50 (Rhodium; ago. 2026),50000,ago. 2026 (ronda),Rhodium Group (sep. 2026),
+DeepSeek,CHN,30.27,120.15,laboratorio,,,,320,valor entre 163 (Rhodium; jun. 2026),52000,jun. 2026 (ronda; 350.000 millones de yuanes),Rhodium Group (sep. 2026),
+Zhipu,CHN,39.99,116.33,laboratorio,,,,1600,ritmo anual de ago. 2026,73600,ago. 2026 (46 veces los ingresos),Rhodium Group (sep. 2026),

@@ -295,6 +295,7 @@ article.lectura .ver-grafico { display: none; margin: 0 0 10px; padding: 6px 12p
 .chart.espera .via i { width: 0; } .escanos li:hover .pais, .escanos li:focus-visible .pais { color: var(--tinta); } .escanos li:focus { outline: none; } .escanos li:focus-visible { outline: 1px solid var(--estilete); outline-offset: 3px; }
 #l-reaccion .sin-dato .sw, .escanos .sin-dato .via i { background: repeating-linear-gradient(90deg, #a9b2bf 0 3px, transparent 3px 6px) !important; box-shadow: none; } #l-reaccion .mitad i { display: inline-block; width: 1px; height: 13px; background: rgba(206,222,245,.6); margin: 0 9px 0 4px; vertical-align: -2px; }
 @container (max-width: 760px) { .escanos ol { grid: none; } }
+.escanos.sin-mitad .via::after { display: none; } .escanos.sin-mitad .sin-dato .via i { background: repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 6px) !important; } .escanos.sin-mitad ol { grid: none; } .escanos.sin-mitad li { grid-template-columns: 9.4em 1fr 4.2em; } .escanos.sin-mitad b { text-align: right; }
 /* al entrar en pantalla, cada gráfico se traza de izquierda a derecha (sitio.js) */
 @keyframes trazar { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px -20px -20px 0); } } @keyframes aparecer { from { opacity: 0; } }
 .chart.espera > svg { clip-path: inset(0 100% 0 0); } .chart.espera > .finales { opacity: 0; } .chart.traza > svg { animation: trazar 1.5s cubic-bezier(.3,.1,.2,1); } .chart.traza > .finales { animation: aparecer .7s .9s backwards; }

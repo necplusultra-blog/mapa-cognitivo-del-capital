@@ -1,0 +1,44 @@
+puerto,pais,lat,lon,automatizadas,semiautomatizadas
+Amberes,BEL,51.33,4.28,0,1
+Xiamen,CHN,24.45,118.03,1,0
+Qingdao,CHN,36.02,120.21,1,0
+Tianjin,CHN,38.97,117.78,2,0
+Shanghái (Yangshan),CHN,30.61,122.06,1,0
+Hong Kong,HKG,22.34,114.12,0,1
+London Gateway,GBR,51.50,0.49,0,1
+Liverpool,GBR,53.46,-3.03,0,1
+Hamburgo,DEU,53.51,9.93,1,1
+Dublín,IRL,53.35,-6.20,0,1
+Belfast,GBR,54.62,-5.88,0,1
+Haifa,ISR,32.83,35.03,0,1
+Asdod,ISR,31.84,34.63,0,1
+Vado Ligure,ITA,44.27,8.45,0,1
+Nagoya,JPN,35.04,136.85,1,0
+Tokio,JPN,35.60,139.77,0,1
+Busan,KOR,35.08,128.80,0,5
+Incheon,KOR,37.45,126.60,0,1
+Semarang,IDN,-6.94,110.42,0,1
+Surabaya,IDN,-7.20,112.66,0,1
+Tuxpan,MEX,20.96,-97.33,0,1
+Lázaro Cárdenas,MEX,17.93,-102.18,0,1
+Veracruz,MEX,19.23,-96.17,0,1
+Róterdam,NLD,51.95,4.03,3,0
+Colón,PAN,9.37,-79.88,0,1
+Singapur,SGP,1.27,103.70,1,2
+Barcelona,ESP,41.34,2.15,0,1
+Algeciras,ESP,36.14,-5.43,0,1
+Dubái (Jebel Ali),ARE,25.01,55.06,0,1
+Abu Dabi (Jalifa),ARE,24.81,54.65,0,2
+Long Beach,USA,33.76,-118.21,1,0
+Los Ángeles,USA,33.74,-118.26,2,0
+Norfolk,USA,36.92,-76.33,0,2
+Nueva York y Nueva Jersey,USA,40.66,-74.08,0,1
+Tánger Med,MAR,35.88,-5.50,0,1
+Brisbane,AUS,-27.38,153.17,2,1
+Melbourne,AUS,-37.82,144.91,1,0
+Sídney,AUS,-33.97,151.21,1,1
+Auckland,NZL,-36.84,174.78,0,1
+Kaohsiung,TWN,22.56,120.32,0,2
+Taipéi,TWN,25.16,121.38,0,1
+Yeda,SAU,21.46,39.17,0,1
+Vizhinjam,IND,8.37,77.00,0,1

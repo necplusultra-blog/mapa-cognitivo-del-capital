@@ -1,4 +1,4 @@
-// Pestaña Globo del Mapa cognitivo del capital: la Tierra en three.js, con quince escenas, mapa a medida y recorrido.
+// Pestaña Globo del Mapa cognitivo del capital: la Tierra en three.js, con dieciocho escenas, mapa a medida y recorrido.
 // Tres principios:
 //  1. cada marca es una cantidad (un punto = 10.000 obreros; un grano de los flujos = 10 millones de horas);
 //  2. todo se coloca por latitud y longitud y pasa por la misma función sitio(), de modo que luces, flujos y
@@ -47,7 +47,9 @@ async function iniciar() {
   const motor = { actualizar: () => alCambiarDatos(), leyenda: () => pintarLeyenda(), seleccionar: (k, v) => elegir(k, v) };
   const C = crearContenido({ TX, LANG, BASE, d3: window.d3, motor }), S = C.S, T = C.T, X = (k, v) => T('escenas.' + k, v);
   const listo = C.cargar();
-  const est = { escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, libre: null, paso: null, cajon: '', corre: false, foto: null, guia: true, ped: false };
+  const est = { foco: 0, mesR: 2026 + 10 / 12, anioA: 2025, escena: 0, anio: 2025, pais: null, bajo: 0, forma: 0, mes: 2018, libre: null, paso: null, cajon: '', corre: false, foto: null, guia: true, ped: false };
+  // capas que se cargan sólo al abrirlas (globo-capas.js): rutas marítimas, robots, competencia por la IA y emisiones
+  let N = null, pideN = null; const NUEVAS = ['rutas', 'robots', 'haces', 'emisiones'];
 
   // ---------- escena de three.js
   const lienzo = $('lienzo');
@@ -244,7 +246,7 @@ async function iniciar() {
   const tono = h => new THREE.Color(h);
   const EJE = { genocidio: '#ff5a5a', mina: '#e0a030', cadena: '#5bc0d9', guerra: '#ff8a3d', bases: '#b796ff' }, POS = { encabeza: '#ff5a43', gobierno: '#f09040', apoyo: '#f0cc55' };
   const FORMA = { anillo: 0, cuadrado: 1, triangulo: 2, rombo: 3, punteado: 4, disco: 5 };
-  const ESTILO = { crimen: ['#ff4d5e', 'anillo', 1], industria: ['#c9ced6', 'cuadrado'], mina: ['#e08a4a', 'cuadrado'], granero: ['#c4cc5c', 'anillo'], hambruna: ['#ffb0ac', 'anillo', 1], billonarios: ['#f2d98a', 'disco'], monopolio: ['#9fc0ee', 'cuadrado'],
+  const ESTILO = { estrecho: ['#f3e6c8', 'anillo'], puerto: ['#a9cdf5', 'cuadrado'], desastre: ['#ff6a45', 'rombo', 1], crimen: ['#ff4d5e', 'anillo', 1], industria: ['#c9ced6', 'cuadrado'], mina: ['#e08a4a', 'cuadrado'], granero: ['#c4cc5c', 'anillo'], hambruna: ['#ffb0ac', 'anillo', 1], billonarios: ['#f2d98a', 'disco'], monopolio: ['#9fc0ee', 'cuadrado'],
     suicidio: ['#9cc8f0', 'anillo'], feminicidio: ['#ff9ccc', 'anillo'], foco: ['#ffd6ba', 'rombo'], china: ['#ff7a55', 'punteado'], territorio: ['#fff', 'rombo', 1], reaccion: ['#fff', 'triangulo'] };
   const tocables = {};
   function marcas(k, lista) {
@@ -274,10 +276,12 @@ async function iniciar() {
   const NEUTRO = [44, 56, 68], SIN = [30, 37, 46];
   const mezcla = (cs, t) => { t = Math.max(0, Math.min(1, t)) * (cs.length - 1); const i = Math.min(cs.length - 2, Math.floor(t)), f = t - i; return cs[i].map((x, j) => x + (cs[i + 1][j] - x) * f); };
   const hex = c => c.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const R_B = hex(['#2b3642', '#3d5068', '#5b79a3', '#a5c0ea']), R_F = hex(['#2b3238', '#54413a', '#8a5236', '#e08a4a']);
   const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#b9683a', '#76543f', '#3a434d', '#466387', '#7ea9dc']), R_V = hex(['#26323c', '#2f4658', '#3f6480', '#5f8cab']), R_H = hex(['#2b3238', '#4b3d3a', '#74463b', '#9a5040']), R_C = hex(['#34353f', '#56455c', '#80607f', '#bd9ab3']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
   const iy = () => est.anio - 2000;
   const COLOR = {
     S: k => { const p = hayC && C.D.paises[k]; if (S.color === 'ninguno') return COLOR.base(k); if (!p) return null; const x = C.val(p, S.color, S.anio); if (x == null) return null; const e = C.ESC[S.color], c = window.d3.rgb(e.f(e.log ? Math.max(x, e.d[0]) : x)); return [c.r, c.g, c.b]; },
+    robots: k => { const v = N && N.dens(k); return v == null ? null : mezcla(R_B, Math.sqrt(v / 290)); }, carbono: k => { const v = N && N.acum[k]; return v ? mezcla(R_F, Math.sqrt(v[N.anA(est.anioA)] / 440)) : null; },
     base: () => [40, 50, 62], e: k => P[k].e[iy()] == null ? null : mezcla(R_E, (P[k].e[iy()] - .8) / 3.2),
     renta: k => P[k].r == null ? null : mezcla(R_M, Math.sqrt(P[k].r / 35)),
     pobreza: k => { const v = D.pob[k]; return v ? mezcla(R_V, v[1][Math.max(0, Math.min(24, est.anio - 2000))] / 100) : null; },
@@ -291,6 +295,7 @@ async function iniciar() {
   // altura de cada país: la misma magnitud que el color, salvo en el plustrabajo, donde es la masa de horas.
   // Lo que falta o se entrega (hambre, pobreza, valor cedido) hunde; lo que se acumula, levanta.
   const cap = (x, m) => Math.max(-m, Math.min(m, x)), ALTO = {
+    robots: k => { const v = N && N.dens(k); return v ? cap(Math.sqrt(v / 290), 1) * .034 : 0; }, carbono: k => { const v = N && N.acum[k]; return v ? cap(v[N.anA(est.anioA)] / 440, 1) * .030 : 0; },
     e: k => est.forma ? 0 : P[k].pl[iy()] / 500 * .066,
     neto: k => { const n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)]; return n ? cap(n[0] / 110, 1.15) * .040 : 0; },
     renta: k => cap((P[k].r || 0) / 40, 1) * .034, crimen: k => D.crim.filter(c => c.includes(k)).length / 6 * .026,
@@ -342,6 +347,12 @@ async function iniciar() {
       glosa: () => { const f = D.icio[anioDe(D.icio, est.anio)].filter(hay)[0]; return { a: nom(f[0]), b: nom(f[1]), n: fmt(f[2], 1) }; }, clave: () => claves('transferencias', ['#ff9b52', '#b0caff']), serie: () => D.icio_total },
     { id: 'mina', s: { flujos: ['mineria'], color: 'renta' }, color: 'renta', tinte: .62, ver: [-29, -58, .86, 9, 4], sol: [-92, 16], noche: .15, rot: [], minerales: true, valor: () => ({ n: fmt(Object.values(D.mina_total[anioDe(D.mina, est.anio)]).reduce((a, b) => a + b)) }), cifra: () => ({ anio: anioDe(D.mina, est.anio) }),
       clave: () => claves('mina', ['#ffc46b', '#c9c0d8', '#ff9a62', '#9fd6c0', '#bcd4ea']), serie: () => D.mina_total },
+    { id: 'rutas', s: { flujos: ['rutas'] }, color: 'base', tinte: .8, ver: [14, 62, .86, 8, -3], sol: [112, 30], noche: .10, rot: [], focos: [[6, 24, 58, .62], [1, 24, 40, .70], [7, -24, 22, .92], [5, 4, 101, .62], [2, 10, -80, .62]],
+      valor: () => { const e = estrecho(); return e ? { n: fmt(e.b[N.mesI(est.mesR)]) } : { n: '—' }; }, cifra: () => { const e = estrecho(); return { mes: mesTxt(est.mesR), lugar: e ? X('rutas.por_' + (s0 => s0 === ESCENAS[est.escena] ? est.foco : 0)(ESCENAS.find(s => s.id === 'rutas'))) : '', p: e ? sg((e.b[N.mesI(est.mesR)] / e.b23 - 1) * 100, 0) : '' }; }, clave: () => claves('rutas', ['#ffa94d', '#cdd79e', '#a9d6ff']),
+      reloj: { min: 2019, max: 2026 + 10 / 12, paso: 1 / 12, ms: 170, lee: () => est.mesR, pon: m => { est.mesR = m; if (N) N.ponerMes(m); textos(); rotulosVivos(); if (est.cajon) pintarPanel(); }, txt: () => mesTxt(est.mesR, true), dib: () => dibujarEstrecho() } },
+    { id: 'metabolismo', s: { flujos: ['emisiones'] }, color: 'carbono', tinte: .50, ver: [30, 66, .90, 8, 0], sol: [104, 24], noche: .13, rot: ['CHN', 'USA', 'IND', 'RUS', 'JPN', 'IRN', 'IDN', 'SAU', 'DEU', 'GBR', 'CHL'], focos: [[0, 30, 66, .90], [1, -33.0, -68.6, .64, [38, 34], .20]],
+      valor: () => ({ n: fmt(N ? N.AM.mundo[N.anA(est.anioA)] / 1000 : 39, N && N.AM.mundo[N.anA(est.anioA)] < 1e4 ? 1 : 0) }), cifra: () => ({ anio: Math.round(est.anioA) }), clave: () => est.foco ? pto('#ff6a45', X('metabolismo.bronces')) + nota(X('metabolismo.nota_1')) : claves('metabolismo', ['#ff9a55'], rampa(R_F, '0', '110', '440')),
+      reloj: { min: 1850, max: 2025, paso: 1, ms: 95, lee: () => est.anioA, pon: y => { est.anioA = y; if (N) { N.ponerAnioA(y); colorear('carbono', false); } textos(); rotulosVivos(); if (est.cajon) pintarPanel(); }, txt: () => String(Math.round(est.anioA)), dib: () => dibujarEmisiones() } },
     { id: 'guerra', s: { guerra: true }, sin: ['m_industria'], color: 'base', ver: [-13, 33, .79, 13, -2], sol: [120, 30], noche: .09, rot: ['UKR', 'SDN', 'ETH', 'COD', 'MMR', 'MEX', 'SYR', 'AFG', 'NGA'], valor: () => ({ n: fmt(D.muertes[est.anio]) }), cifra: () => ({ anio: est.anio }), clave: () => pto('#ff4a2c', X('guerra.clave_1')), serie: () => D.muertes },
     { id: 'armas', s: { flujos: ['armas'], guerra: true }, sin: ['guerra'], color: 'base', tinte: .85, ver: [22, 24, .92, 8, 0], sol: [112, 34], noche: .09, rot: ['USA', 'RUS', 'CHN', 'FRA', 'DEU', 'UKR', 'IND', 'SAU', 'KOR'], valor: () => ({ n: fmt(D.armas_eeuu[est.anio]) }), cifra: () => ({ anio: est.anio }),
       glosa: () => { const f = D.armas[est.anio].filter(hay)[0], y = anioDe(D.top100, est.anio); return { a: nom(f[0]), b: nom(f[1]), n: fmt(D.top100[y] / 1000), y }; }, clave: () => claves('armas', POT) + pto('#c9ced6', X('leyenda.industria')), serie: () => D.armas_eeuu },
@@ -350,7 +361,8 @@ async function iniciar() {
       valor: () => ({ n: fmt(D.hambre_mundo[anioDe(D.hambre_mundo, est.anio)]) }), cifra: () => ({ anio: anioDe(D.hambre_mundo, est.anio) }), glosa: () => ({ kcal: fmt(D.granero_res.prod_veg_kcal_pc), ader: fmt(D.granero_res.ader) }), clave: () => claves('hambre', ['#ff6a52', '#ffcf70'], rampa(R_H, pct('0'), pct('11'), pct('45'))), serie: () => D.hambre_mundo },
     { id: 'pobreza', s: { vivienda: true, color: 'pobreza830' }, color: 'pobreza', tinte: .80, ver: [-4, 42, .88, 9, 0], sol: [112, 24], noche: .22, rot: ['NGA', 'COD', 'IND', 'CHN', 'ETH', 'TZA', 'PAK', 'BRA', 'YEM'], hasta: 2024, valor: () => ({ n: fmt(D.pob_m[anioDe(D.pob_m, est.anio)][0]) }), cifra: () => ({ anio: anioDe(D.pob_m, est.anio) }),
       glosa: () => { const v = D.pob_m[anioDe(D.pob_m, est.anio)]; return { n: fmt(v[1] / 1000, 1), p: fmt(v[2]), h: fmt(D.sinhogar / 1e6, 1) }; }, clave: () => claves('pobreza', ['#a9dcf7'], rampa(R_V, pct('0'), pct('50'), pct('100'))), serie: () => D.pob_m },
-    { id: 'ia', s: { flujos: ['ia'] }, color: 'base', tinte: .8, ver: [22, -88, .92, 9, 0], sol: [122, 34], noche: .09, rot: ['CHN', 'DEU', 'GBR', 'JPN', 'IND', 'FRA', 'BRA', 'CAN', 'USA'], fijo: true, valor: () => ({ n: fmt(D.ia_emp.reduce((a, e) => a + e[3], 0) / 1000) }), clave: () => claves('ia', ['#ffa868', '#adc6ff']) },
+    { id: 'robots', s: { flujos: ['robots'] }, color: 'robots', tinte: .74, ver: [30, 112, .84, 9, -4], sol: [124, 30], noche: .10, rot: ['CHN', 'JPN', 'KOR', 'USA', 'DEU', 'ITA', 'FRA', 'MEX', 'IND'], fijo: true, valor: () => ({ n: fmt(5.08, 2) }), clave: () => claves('robots', ['#cfe2ff', '#a9cdf5'], rampa(R_B, '0', '70', '290')) },
+    { id: 'ia', s: () => ({ flujos: est.foco ? ['ia_comp'] : ['ia'], panel: est.foco ? ['flujo:ia_comp'] : ['flujo:ia'] }), focos: [[0, 22, -88, .92], [1, 56, 178, 1.04, [150, 26], .11], [2, 56, 178, 1.04, [150, 26], .11]], color: 'base', tinte: .8, ver: [22, -88, .92, 9, 0], sol: [122, 34], noche: .09, rot: ['CHN', 'DEU', 'GBR', 'JPN', 'IND', 'FRA', 'BRA', 'CAN', 'USA'], fijo: true, valor: () => ({ n: fmt(D.ia_emp.reduce((a, e) => a + e[3], 0) / 1000) }), clave: () => est.foco ? pto('#9fbcff', X('ia.eeuu')) + pto('#ffa45e', X('ia.china')) + nota(X('ia.nota_' + est.foco)) : claves('ia', ['#ffa868', '#adc6ff']) },
     { id: 'criminal', s: { flujos: ['cocaina', 'oro'], criminal: true }, color: 'crimen', tinte: .60, ver: [0, -42, .90, 8, 0], sol: [-98, 20], noche: .17, rot: ['COL', 'MEX', 'BRA', 'USA', 'SDN', 'ARE', 'CHE', 'IND', 'ESP'], fijo: true, valor: () => ({ a: fmt(D.crim_tot.total_criminal_bajo[1], 1), b: fmt(D.crim_tot.total_criminal_alto[1], 1) }), clave: () => claves('criminal', ['#dfe8ff', '#ffb648']) },
     { id: 'imperialismo', s: { flujos: ['bases'], imperialismo: true, color: 'renta_primaria' }, color: 'renta_ext', tinte: .70, ver: [12, 48, .92, 8, 0], sol: [114, 26], noche: .20, rot: ['USA', 'RUS', 'CHN', 'GBR', 'TUR', 'FRA', 'IND', 'DEU', 'AUS'], fijo: true, valor: () => ({ n: fmt(D.imp_res.renta_primaria_mm_h, 1) }),
       glosa: () => ({ r: fmt(-D.imp_res.renta_primaria_neta_mmusd), d: fmt(D.imp_res.servicio_deuda_mmusd) }), clave: () => claves('imperialismo', POT, rampa(R_T, '−10', '0', '+10')) },
@@ -360,34 +372,44 @@ async function iniciar() {
       glosa: () => ({ n: fmt(D.jorn_mill) }), clave: () => claves('malestar', [], rampa(R_S, '0', dec('7,5'), '30')), serie: () => D.sui_m }
   ];
   const actual = () => est.libre || ESCENAS[est.escena];
+  const estrecho = () => { const s = ESCENAS.find(s => s.id === 'rutas'); return N && N.estr[s.focos[s === ESCENAS[est.escena] ? est.foco : 0][0]]; };
+  // las escenas con varias miradas pueden tener un texto para cada una: titulo_1, valor_1, cifra_1, glosa_1…
+  const deFoco = (s, k) => s.focos && est.foco && s === ESCENAS[est.escena] && (TX.escenas[s.id] || {})[k + '_' + est.foco] != null ? k + '_' + est.foco : k;
   // un texto de escena: la plantilla de escenas.yml con sus variables, o el texto ya compuesto
   // versión pedagógica: los textos de escenas.pedagogica, con las mismas cifras y variables de cada escena
   const ped = () => est.ped && !est.libre ? TX.escenas.pedagogica[actual().id] : null, md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
   const varsDe = (s, k) => { const v = s[k] && !(s.formas && est.forma === 2) ? s[k]() : {}; return typeof v === 'object' ? v : {}; }, pon = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
-  const compone = (s, k) => { const v = s[k] ? s[k]() : {}; return (typeof v === 'string' ? v : X(s.id + '.' + k, v)).replace(/ %/g, '\u00a0%'); };
+  const compone = (s, k) => { const v = s[k] ? s[k]() : {}, kf = deFoco(s, k); if (kf !== k) return X(s.id + '.' + kf, { ...(typeof v === 'object' ? v : {}), ...totalIA() }).replace(/ %/g, '\u00a0%'); return (typeof v === 'string' ? v : X(s.id + '.' + k, v)).replace(/ %/g, '\u00a0%'); };
 
   // ---------- estado de las capas: el mismo de los paneles (S), que cada escena fija y el mapa a medida combina
-  const FL = { icio: 'icio', mineria: 'mina', granero: 'granero', ia: 'ia', armas: 'armas', bases: 'bases', redes: 'redes', muros: 'muros', cocaina: 'cocaina', oro: 'oro' };
+  const FL = { icio: 'icio', mineria: 'mina', granero: 'granero', ia: 'ia', armas: 'armas', bases: 'bases', redes: 'redes', muros: 'muros', cocaina: 'cocaina', oro: 'oro', rutas: 'rutas', robots: 'robots', emisiones: 'emisiones', ia_comp: 'haces' };
   const MARCA = { criminal: ['m_criminal'], guerra: ['guerra', 'm_industria'], antag: ['clase', 'm_focos'], hambre: ['hambre', 'm_hambruna'], vivienda: ['pobreza'], riqueza: ['m_riqueza'], salud: ['m_salud'], mujeres: ['mujeres', 'm_mujeres'], imperialismo: ['m_territorios'], reaccion: ['m_posicion'] };
   const PUNTOS = { obreros: 'luces', plus: 'plus', plus_neto: 'plus', ninguno: null };
   function capasDe(s) {
     const v = [PUNTOS[S.columnas], ...S.flujos.map(f => FL[f]), ...Object.keys(MARCA).filter(k => S[k]).flatMap(k => MARCA[k])];
-    if (S.flujos.includes('mineria')) v.push('m_minas'); if (S.flujos.includes('granero')) v.push('m_nucleos');
+    if (S.flujos.includes('mineria')) v.push('m_minas'); if (S.flujos.includes('granero')) v.push('m_nucleos'); if (S.flujos.includes('rutas')) v.push('m_estrechos'); if (S.flujos.includes('robots')) v.push('m_puertos'); if (S.flujos.includes('emisiones')) v.push('m_desastres');
     return v.filter(k => k && !(s.sin || []).includes(k));
   }
   function fijarS(o) { Object.keys(MARCA).forEach(k => { S[k] = false; }); Object.assign(S, { columnas: 'ninguno', color: 'ninguno', flujos: [], linea: null, panel: null }, o); S.flujos = S.flujos.slice(); S.anio = est.anio; S.sel = est.pais; }
   function pedirDatos() { if (!hayC) return; Object.keys(MARCA).forEach(k => { if (S[k] && C.DATOS[k]) C.DATOS[k](); }); const f = { granero: 'granero', bases: 'imperialismo', redes: 'reaccion', muros: 'reaccion' }; S.flujos.forEach(k => f[k] && C.DATOS[f[k]]()); if (S.color !== 'ninguno') C.val(C.D.paises.MEX, S.color, S.anio); }
   function aplicarCapas(suave = true) {
-    const v = capasDe(actual()); pedirNubes(v); for (const k in capas) capas[k].m = v.includes(k) ? 1 : 0;
+    const v = capasDe(actual()); pedirNubes(v); if (v.some(k => NUEVAS.includes(k))) nuevas(v); for (const k in capas) capas[k].m = v.includes(k) ? 1 : 0;
     if (!actual().meses) U.uL.value = est.anio >= 2025 ? FIN : est.anio + .999;
     pedirDatos(); marcasActivas(); colorear(actual().color, suave);
   }
+  // las capas de globo-capas.js: el módulo y sus datos se piden una vez; al llegar, la escena se compone de nuevo
+  function nuevas(v) {
+    pideN = pideN || import('./globo-capas.js' + new URL(import.meta.url).search).then(m => m.crear({ BASE, mat, capa, capas, suma, U, P, D, IDS, LUG, nube, puntos, numeros, marcas, uni, cinta, R, fmt, esc, X, LANG, nom, pct, est, altoJS, quieto, movil, md, sg, mesTxt, pintarCapa, enBronces: () => actual().id === 'metabolismo' && est.foco === 1, papel: () => est.foco === 2 ? 'laboratorio' : 'nube' }))
+      .then(n => { N = n; motor.seccion = n.SEC; N.ponerMes(est.mesR); });
+    pideN.then(() => N.pedir(v)).then(() => { const a = capasDe(actual()); for (const k in capas) capas[k].m = a.includes(k) ? 1 : 0; colorear(actual().color); textos(); pista(); rotular(actual()); if (est.cajon) pintarPanel(); }).catch(e => console.error(e));
+  }
+  const totalIA = () => { if (!N) return { a: '—', b: '—', v: '—', la: '—', lb: '—' }; const f = (p, k) => N.IA.empresas.filter(e => e.p === p && e[k]).reduce((a, e) => a + e[k], 0) / 1000; return { a: fmt(f('USA', 'inv')), b: fmt(f('CHN', 'inv')), v: fmt(f('USA', 'inv') / f('CHN', 'inv'), 1), la: fmt(f('USA', 'val') / 1000, 1), lb: fmt(f('CHN', 'val')) }; };
   // cuando llega un archivo de datos o cambia una línea del panel
   let pendiente = 0;
   function alCambiarDatos() { cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(() => { marcasActivas(); if (actual().color === 'S') colorear('S', false); rotular(actual()); if (est.cajon) pintarPanel(); }); }
 
   // ---------- leyenda del mapa a medida
-  const COLL = { icio: '#ff9b52', mineria: '#ff9a62', granero: '#ffcf70', ia: '#adc6ff', armas: '#ff8f5e', bases: '#ff8f5e', redes: '#ffc46b', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
+  const COLL = { rutas: '#a9d6ff', robots: '#cfe2ff', emisiones: '#ff9a55', ia_comp: '#9fbcff', icio: '#ff9b52', mineria: '#ff9a62', granero: '#ffcf70', ia: '#adc6ff', armas: '#ff8f5e', bases: '#ff8f5e', redes: '#ffc46b', muros: '#d9dce6', cocaina: '#e6f0ff', oro: '#f5b83d', criminal: '#ff4d5e', guerra: '#ff4a2c', antag: '#ff5c33', hambre: '#ff6a52', vivienda: '#a9dcf7', riqueza: '#f2d98a', salud: '#9cc8f0', mujeres: '#f08fc8', imperialismo: '#5bc0d9', reaccion: '#ff5a43' };
   const MAS = { mineria: ['minas', '#e08a4a'], granero: ['nucleos', '#c4cc5c'], guerra: ['industria', '#c9ced6'], antag: ['focos', '#ffd6ba'], hambre: ['hambruna', '#ffb0ac'], mujeres: ['mujeres2', '#ff9ccc'] };
   function leyendaS() {
     let h = S.columnas !== 'ninguno' ? pto(S.columnas === 'obreros' ? '#ffd48f' : '#a9e0d6', X('leyenda.' + S.columnas)) : '';
@@ -405,6 +427,7 @@ async function iniciar() {
   const UM = LANG === 'es' ? [' M', ' mil M h'] : ['m', 'bn h'], sg = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), d), n1 = x => fmt(x, x < 10 ? 1 : 0);
   let BIL = null; const billonarios = () => { if (BIL) return; BIL = {}; json(BASE + 'data/riqueza.json').then(j => { BIL = j.billonarios; rotular(actual()); }); };
   const DATO = {
+    robots: k => N && N.RO.uso[k] ? fmt(N.RO.uso[k] / 1000) + (LANG === 'es' ? ' mil' : 'k') : '', metabolismo: k => N && N.AM.paises[k] ? fmt(N.emi(k, est.anioA)) + ' Mt' : '',
     proletariado: k => n1(P[k].o[iy()]) + UM[0], plustrabajo: k => est.forma === 2 ? BIL[k] ? fmt(BIL[k][0]) : '' : n1(P[k].pl[iy()]) + UM[1],
     transferencias: k => { const n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)]; return n ? sg(n[0], 0) + UM[1] : ''; },
     hambre: k => { const v = ((D.hambre[k] || [])[0] || [])[Math.max(0, Math.min(19, est.anio - 2005))]; return v ? n1(v) + UM[0] : ''; },
@@ -419,9 +442,15 @@ async function iniciar() {
     if (s.minerales) { const g = {}; D.clave.forEach(([n, [k, c]]) => { if (P[k]) (g[k] = g[k] || []).push(`${n[LANG === 'es' ? 0 : 1]} ${pct(fmt(c))}`); });
       Object.entries(g).sort((a, b) => b[1].length - a[1].length).forEach(([k, m]) => pon(k, esc(nom(k)) + m.slice(0, 3).map(x => `<small>${esc(x)}</small>`).join('') + (m.length > 3 ? `<small>${X('interfaz.y_mas', { n: m.length - 3 })}</small>` : ''))); }
     if (hayC) ['m_territorios', 'm_hambruna', 'm_focos'].forEach(k => { if (v.includes(k)) (tocables[k] || []).forEach(d => { const t = d.tipo === 'territorio' ? d.t[LANG === 'es' ? 'nombre_es' : 'nombre_en'] : d.tipo === 'hambruna' ? 'IPC 5' : d.tipo === 'china' ? 'CDM' : ''; if (t) pon(null, esc(t), [d.lat - 3, d.lng], 'lugar'); }); });
+    if (N && v.includes('rutas')) [6, 4, 1, 7, 5, 2, 11, 8, 9, 12, 3].forEach(i => { const e = N.estr[i]; pon(null, `${esc(e[LANG] || e.es)}<em></em>`, [e.la, e.lo]); rot[rot.length - 1].vivo = () => fmt(e.b[N.mesI(est.mesR)]); });
+    if (N && v.includes('haces') && N.haces.l) N.haces.l.slice().sort((a, b) => (b.inv || b.val) - (a.inv || a.val)).forEach(e => pon(null, `${esc(e.n)}<em>${fmt((e.inv || e.val) / 1000, (e.inv || e.val) < 1e4 ? 1 : 0)}</em>`, e.g));
+    if (N && v.includes('m_desastres')) pon(null, esc(X('metabolismo.bronces')), [-34.5, -70.28], 'lugar');
     if (v.includes('ia')) D.ia_emp.forEach(e => pon(null, esc(e[0]), [e[1], e[2]], 'lugar'));
-    if (!s.minerales) (s.formas && est.forma === 2 ? ['USA', 'CHN', 'IND', 'DEU', 'RUS', 'ITA', 'CAN', 'BRA', 'GBR', 'FRA', 'MEX'] : s.rot || PAISES_R).forEach(k => { if (!P[k]) return; const d = DATO[s.id] ? DATO[s.id](k) : ''; pon(k, esc(nom(k)) + (d ? `<em>${esc(d)}</em>` : '')); });
+    if (!s.minerales && !(s.id === 'ia' && est.foco)) (s.formas && est.forma === 2 ? ['USA', 'CHN', 'IND', 'DEU', 'RUS', 'ITA', 'CAN', 'BRA', 'GBR', 'FRA', 'MEX'] : s.rot || PAISES_R).forEach(k => { if (!P[k]) return; const d = DATO[s.id] ? DATO[s.id](k) : ''; pon(k, esc(nom(k)) + (d ? `<em>${esc(d)}</em>` : '')); if (s.id === 'metabolismo') rot[rot.length - 1].vivo = () => DATO.metabolismo(k); });
+    rotulosVivos();
   }
+  // rótulos cuya cifra cambia con el reloj de la escena
+  function rotulosVivos() { for (const r of rot) if (r.vivo) { const t = r.vivo(), e = r.e.querySelector('em'); if (e && e.textContent !== t) { e.textContent = t; r.w = r.e.offsetWidth; r.h = r.e.offsetHeight; } } }
   const vA = new THREE.Vector3(), vB = new THREE.Vector3();
   // lo que ocupa el texto, donde no debe haber rótulos
   let zonas = []; const medirZonas = () => { if (MARCO) return; zonas = ['titulo', 'cifra', 'formas', 'lectura', 'guia'].map(i => $(i).getBoundingClientRect()).filter(r => r.width > 1 && r.height > 1).map(r => [r.left, r.top, r.right, r.bottom]); if (!est.cajon && est.pais) { const r = $('ficha').getBoundingClientRect(); zonas.push([r.left, r.top, r.right, r.bottom]); } };
@@ -450,9 +479,10 @@ async function iniciar() {
   let inc = 0, gir = 0; const mira = () => { const v = MARCO && MARCO.ver || actual().ver || [], k = innerWidth < 860 ? .35 : est.cajon ? .6 : 1; return [(v[3] || 0) * k * Math.PI / 180, (v[4] || 0) * k * Math.PI / 180]; };
   const esf = (la, lo, d) => { const r = Math.PI / 180; return new THREE.Vector3(Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r), Math.cos(la * r) * Math.cos(lo * r)).multiplyScalar(d); };
   const volar = (la, lo, d = DIST(), t = 1900) => { if (quieto) { cam.position.copy(esf(la, lo, d)); return; } vuelo = { a: cam.position.clone(), b: esf(la, lo, d), t0: performance.now(), t }; };
+  const dibujarReloj = s => s.reloj ? s.reloj.dib() : s.meses ? dibujarPulso() : s.fijo ? 0 : dibujarSerie();
   function encuadre() {
     const w = innerWidth, h = innerHeight; R.setSize(w, h, false); LZ.medir(); U.uPant.value.set(w * R.getPixelRatio(), h * R.getPixelRatio()); cam.aspect = w / h; U.uPx.value = R.getPixelRatio() * Math.min(1.25, h / 900 + .15);
-    if (actual().meses) dibujarPulso(); else dibujarSerie(); correr1(1); medirZonas();
+    dibujarReloj(actual()); correr1(1); medirZonas();
   }
   // en pantallas anchas el globo se corre para dejar sitio al texto y, si está abierto, al panel; en el teléfono, un poco hacia arriba
   let corr = .165;
@@ -468,21 +498,26 @@ async function iniciar() {
     if (f !== forma0) { forma0 = f; o.innerHTML = [...n.trimEnd()].map(c => /\d/.test(c) ? `<span class="d"><i>${'0123456789'.replace(/./g, '$&<br>')}</i></span>` : `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join(''); void o.offsetWidth; }
     const g = [...n].filter(c => /\d/.test(c)); o.querySelectorAll('.d i').forEach((e, i) => { e.style.setProperty('--n', g[i]); e.style.transitionDelay = i * 45 + 'ms'; });
   }
-  // el tablero: las quince cifras a la vez, que cambian cuando corre el tiempo
+  // el tablero: las cifras de todas las escenas a la vez, que cambian cuando corre el tiempo
   const tablero = () => ESCENAS.forEach(s => { const e = $('n-' + s.id), v = compone(s, 'valor'); if (e.textContent !== v) e.textContent = v; });
   function textos() {
     const s = actual(), p = ped(), f2 = s.formas && est.forma === 2;
-    $('titulo').textContent = p ? (f2 ? p.titulo_2 : p.titulo) : s.titulo ? s.titulo() : X(s.id + '.titulo'); const v = compone(s, 'valor'); const cf = p && !f2 ? pon(p.cifra, varsDe(s, 'cifra')) : compone(s, 'cifra'); $('cifra').hidden = !(v || cf); rodar(v); $('que').textContent = cf; tablero(); if (s.meses) dibujarPulso(); else if (!s.fijo) dibujarSerie();
+    $('titulo').textContent = p ? (f2 ? p.titulo_2 : p.titulo) : s.titulo ? s.titulo() : X(s.id + '.' + deFoco(s, 'titulo')); const v = compone(s, 'valor'); const cf = p && !f2 ? pon(p.cifra, varsDe(s, 'cifra')) : compone(s, 'cifra'); $('cifra').hidden = !(v || cf); rodar(v); $('que').textContent = cf; tablero(); dibujarReloj(s);
     const g = compone(s, 'glosa'); if (p) $('glosa').innerHTML = s.formas && est.forma ? md(p['texto_' + est.forma]) : pon(p.texto, varsDe(s, 'glosa'));   // «texto» ya llega convertido de Markdown
      else if (s.html) $('glosa').innerHTML = g; else $('glosa').textContent = g;
     $('pista').hidden = $('mas').hidden = !p; if (p) { const gv = varsDe(s, 'glosa'), a = $('mas').dataset.id === s.id; $('pista').textContent = p.pista; if (!a) { $('mas').dataset.id = s.id; $('pensar').innerHTML = `<b>${esc(X('interfaz.pensar'))}</b>${md(p.pensar)}`; $('lejos').innerHTML = `<summary>${esc(X('interfaz.lejos'))}</summary><p>${md(pon(p.lejos, gv))}</p>`; $('lejos').open = false; $('lectura').scrollTop = 0; } } $('clave').innerHTML = s.clave();
-    $('anio').textContent = s.meses ? mesTxt(est.mes, true) : est.anio; $('regla').value = s.meses ? est.mes : est.anio;
-    requestAnimationFrame(medirZonas); $('formas').hidden = !s.formas; document.querySelectorAll('#formas button').forEach((x, i) => x.setAttribute('aria-pressed', i === est.forma));
+    $('anio').textContent = s.reloj ? s.reloj.txt() : s.meses ? mesTxt(est.mes, true) : est.anio; $('regla').value = s.reloj ? s.reloj.lee() : s.meses ? est.mes : est.anio;
+    requestAnimationFrame(medirZonas); $('formas').hidden = !s.formas && !s.focos; botones(s); document.querySelectorAll('#formas button').forEach((x, i) => x.setAttribute('aria-pressed', i === (s.focos ? est.foco : est.forma)));
   }
+  // los botones de la escena: las tres superficies del plustrabajo, o los lugares y miradas de las que tienen focos
+  function botones(s) { const k = s.focos ? s.id : 'formas'; if (botones.k === k) return; botones.k = k; const f = $('formas'); f.classList.toggle('focos', !!s.focos);
+    f.innerHTML = (s.focos || [0, 1, 2]).map((x, i) => `<button type="button">${esc(s.focos ? X(`${s.id}.foco_${i}`) : X('interfaz.forma_' + i))}</button>`).join(''); f.querySelectorAll('button').forEach((b, i) => { b.onclick = () => s.focos ? foco(i) : forma(i); }); }
+  function foco(i) { const s = ESCENAS[est.escena], f = s.focos[i]; est.foco = i; if (typeof s.s === 'function') { fijarS(s.s()); aplicarCapas(); } if (s.id === 'metabolismo' && i) s.reloj.pon(2025); pista(); textos(); rotular(s); if (est.cajon) pintarPanel(true); O.autoRotate = !quieto && f[3] > .8; volar(f[1], f[2], DIST() * f[3]); }
   function pista() {   // qué recorre el reloj en cada escena: años, meses o nada
-    const s = actual(), r = $('regla'); $('tiempo').className = s.fijo ? 'fijo' : s.meses ? 'meses' : 'serie'; $('fijo').textContent = s.fijo ? X(s.id + '.fijo') : '';
-    if (s.meses) { r.min = 2018; r.max = FIN; r.step = 1 / 12; } else { r.min = s.desde || 2000; r.max = s.hasta || 2025; r.step = 1; if (est.anio < r.min || est.anio > r.max) { est.vuelta = est.anio; ponerAnio(Math.max(+r.min, Math.min(+r.max, est.anio))); } }
-    if (s.meses) dibujarPulso(); else if (!s.fijo) dibujarSerie();
+    const s = actual(), r = $('regla'); $('tiempo').className = s.fijo ? 'fijo' : s.meses || s.reloj && s.reloj.paso < 1 ? 'meses' : 'serie'; $('fijo').textContent = s.fijo ? X(s.id + '.' + deFoco(s, 'fijo')) : '';
+    if (s.reloj) { r.min = s.reloj.min; r.max = s.reloj.max + 1e-6; r.step = s.reloj.paso; r.value = s.reloj.lee(); }
+    else if (s.meses) { r.min = 2018; r.max = FIN; r.step = 1 / 12; } else { r.min = s.desde || 2000; r.max = s.hasta || 2025; r.step = 1; if (est.anio < r.min || est.anio > r.max) { est.vuelta = est.anio; ponerAnio(Math.max(+r.min, Math.min(+r.max, est.anio))); } }
+    dibujarReloj(s);
   }
   // la línea de tiempo: una columna por año con la cifra de la escena (o la del país elegido); se encienden hasta el año a la vista
   const suma1 = v => v == null ? null : Array.isArray(v) ? v[0] : typeof v === 'object' ? Object.values(v).reduce((a, b) => a + b, 0) : v;
@@ -495,6 +530,16 @@ async function iniciar() {
       x.fillStyle = g; x.fillRect(x0, H - q, an1, q); x.fillStyle = ya ? '#fff3d6' : si ? 'rgba(233,207,155,.95)' : 'rgba(160,172,190,.42)'; x.fillRect(x0, H - q, an1, 1.2); });
     x.font = '12.5px Plex, sans-serif'; x.textBaseline = 'bottom'; const cada = paso * 5 < 44 ? 10 : 5; for (let a = a0; a <= a1; a++) if (a === a0 || a === a1 || (a % cada === 0 && a - a0 > cada * .5 && a1 - a > cada * .5)) { x.textAlign = a === a0 ? 'left' : a === a1 ? 'right' : 'center'; x.fillStyle = a === est.anio ? '#ece7da' : 'rgba(169,165,152,.8)'; x.fillText(a, a === a0 ? 0 : a === a1 ? w : X(a), h); }
   }
+  // barras de un reloj propio: v = [[posición, valor]], con el mes o el año a la vista encendido
+  function barras(v, ya, a0, a1, marcas, ref) {
+    const k = $('pulso'), w = k.clientWidth, h = k.clientHeight, z = Math.min(2, devicePixelRatio); if (!w || !v.length) return; k.width = w * z; k.height = h * z; const x = k.getContext('2d'); x.scale(z, z);
+    const Xp = a => 8 + (a - a0) / (a1 - a0) * (w - 16), H = h - 19, m = Math.max(ref || 0, ...v.map(q => q[1] || 0)), an = Math.max(1, (w - 16) / v.length - (w / v.length > 5 ? 2 : .6));
+    for (const [a, y] of v) { if (y == null) continue; const q = Math.max(1, y / m * (H - 6)), si = a <= ya + 1e-6, es = Math.abs(a - ya) < (a1 - a0) / v.length / 2; x.fillStyle = es ? '#fff3d6' : si ? 'rgba(233,207,155,.50)' : 'rgba(160,172,190,.18)'; x.fillRect(Xp(a) - an / 2, H - q, an, q); }
+    if (ref) { x.strokeStyle = 'rgba(236,231,218,.45)'; x.setLineDash([3, 4]); x.beginPath(); const y = H - ref / m * (H - 6); x.moveTo(8, y); x.lineTo(w - 8, y); x.stroke(); x.setLineDash([]); }
+    x.font = '12.5px Plex, sans-serif'; x.textBaseline = 'bottom'; x.fillStyle = 'rgba(169,165,152,.9)'; let fin = -99; const ult = marcas[marcas.length - 1]; marcas.forEach((a, i) => { const c = i ? Math.min(w - 14, Xp(a)) : 14; if (c - fin < 36 || a !== ult && Xp(ult) - c < 36) return; fin = c; x.textAlign = 'center'; x.fillText(a, c, h); });
+  }
+  function dibujarEstrecho() { const e = estrecho(); if (e) barras(e.b.map((b, i) => [N.RU.ini + i / 12, b]), est.mesR, N.RU.ini, N.FIN, [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], e.b23); }
+  function dibujarEmisiones() { if (N) barras(N.AM.mundo.map((v, i) => [N.AM.ini + i, v]), Math.round(est.anioA), 1850, 2025, [1850, 1900, 1950, 1975, 2000, 2025]); }
   function ponerAnio(y) {
     est.anio = S.anio = y; ponerLuces(); flujosAnio(y); granero(y); armas(y); espigas(y); aplicarCapas(false); textos(); if (est.pais) ficha(est.pais); if (est.cajon) pintarPanel();
   }
@@ -570,7 +615,7 @@ async function iniciar() {
   const nombres = () => ESCENAS.forEach(s => { $('t-' + s.id).textContent = est.ped ? TX.escenas.pedagogica[s.id].nombre : X(s.id + '.nombre'); });
   function pedagogica(si) { est.ped = si; nombres(); if (si && est.cajon) cajon(est.cajon); escena(est.escena); }
   function escena(i, mover = true) {
-    if (reloj || est.corre) parar(); if (est.foto) abrir(null); if (actual().meses && !ESCENAS[i].meses) est.anio = 0; est.libre = null; est.paso = null; est.escena = i; est.forma = ESCENAS[i].formas ? est.forma : 0;
+    if (reloj || est.corre) parar(); if (est.foto) abrir(null); est.foco = 0; if (actual().meses && !ESCENAS[i].meses) est.anio = 0; est.libre = null; est.paso = null; est.escena = i; est.forma = ESCENAS[i].formas ? est.forma : 0;
     const s = ESCENAS[i]; fijarS(typeof s.s === 'function' ? s.s() : s.s); if (!est.anio) ponerAnio(2025);
     if (est.vuelta) { const y = est.vuelta; est.vuelta = 0; ponerAnio(y); }
     mostrar(mover); if (Q0.f) Q0.f(2700); const h = '#' + (est.ped ? 'ped/' : '') + s.id; if (!MARCO && location.hash !== h) try { history.replaceState(null, '', h); } catch (e) { /* sin historial */ }
@@ -579,8 +624,6 @@ async function iniciar() {
 
   $('escenas').innerHTML = ESCENAS.map(s => `<button type="button" id="e-${s.id}"><span id="t-${s.id}"></span><span class="n" id="n-${s.id}"></span></button>`).join('');
   ESCENAS.forEach((s, i) => { $('e-' + s.id).onclick = () => escena(i); });
-  $('formas').innerHTML = [0, 1, 2].map(i => `<button type="button" id="f-${i}">${esc(X('interfaz.forma_' + i))}</button>`).join('');
-  [0, 1, 2].forEach(i => { $('f-' + i).onclick = () => forma(i); });
 
   // ---------- mapa a medida: cualquier combinación de flujos, marcas, puntos y colores
   function libre(o = {}) {
@@ -634,8 +677,8 @@ async function iniciar() {
   let reloj = null; const rotulo = () => { $('tocar').textContent = T(reloj || est.corre ? 'mandos.pausar' : 'mandos.reproducir'); };
   function parar() { clearInterval(reloj); reloj = null; est.corre = false; rotulo(); }
   function correr() { est.corre = true; est.guia = true; if (est.mes >= FIN - .01) ponerMes(2018); rotulo(); }
-  $('tocar').onclick = () => { if (reloj || est.corre) return parar(); if (actual().meses) return correr(); const r = $('regla'); if (est.anio >= +r.max) ponerAnio(+r.min); reloj = setInterval(() => { ponerAnio(est.anio + 1); if (est.anio >= +r.max) parar(); }, 750); rotulo(); };
-  $('regla').oninput = e => { parar(); if (est.foto) abrir(null); actual().meses ? ponerMes(+e.target.value) : ponerAnio(+e.target.value); };
+  $('tocar').onclick = () => { if (reloj || est.corre) return parar(); if (actual().meses) return correr(); const r = $('regla'), q = actual().reloj; if (q) { if (q.lee() >= q.max - 1e-6) q.pon(q.min); reloj = setInterval(() => { q.pon(Math.min(q.max, q.lee() + q.paso)); if (q.lee() >= q.max - 1e-6) parar(); }, q.ms); return rotulo(); } if (est.anio >= +r.max) ponerAnio(+r.min); reloj = setInterval(() => { ponerAnio(est.anio + 1); if (est.anio >= +r.max) parar(); }, 750); rotulo(); };
+  $('regla').oninput = e => { parar(); if (est.foto) abrir(null); actual().reloj ? actual().reloj.pon(+e.target.value) : actual().meses ? ponerMes(+e.target.value) : ponerAnio(+e.target.value); };
 
   // ---------- país bajo el cursor (también con los países levantados o la esfera deformada)
   const ray = new THREE.Raycaster(), esfera = new THREE.Sphere(new THREE.Vector3(), 1), m2 = new THREE.Vector2();
@@ -648,7 +691,7 @@ async function iniciar() {
   }
   function ficha(k) {
     if (k && est.foto) { parar(); abrir(null); }
-    const antes = est.pais; est.pais = S.sel = k; $('ficha').hidden = !k || !!est.cajon; if (antes !== k) { if (est.cajon) pintarPanel(true); if (!actual().meses && !actual().fijo) dibujarSerie(); } document.body.classList.toggle('ficha', !!k); U.uSel.value = k ? P[k].i : 0; if (!k) { requestAnimationFrame(medirZonas); return; }
+    const antes = est.pais; est.pais = S.sel = k; $('ficha').hidden = !k || !!est.cajon; if (antes !== k) { if (est.cajon) pintarPanel(true); if (!actual().meses && !actual().fijo && !actual().reloj) dibujarSerie(); } document.body.classList.toggle('ficha', !!k); U.uSel.value = k ? P[k].i : 0; if (!k) { requestAnimationFrame(medirZonas); return; }
     const p = P[k], y = iy(), n = (D.icio_neto[k] || {})[anioDe(D.icio, est.anio)], mx = Math.max(...p.pl), trazo = p.pl.map((v, i) => `${i / 25 * 230},${50 - v / mx * 46}`);
     const f = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
     const u = LANG === 'es' ? [' M', ' mil M h'] : ['m', 'bn h'], may = t => t.charAt(0).toUpperCase() + t.slice(1);
@@ -670,7 +713,7 @@ async function iniciar() {
   function bajoCursor(x, y) {
     if (!hayC) return null; const cs = cam.position, W = innerWidth, H = innerHeight; let mejor = null, m = 1e9;
     for (const k in tocables) if (capas[k] && capas[k].m) for (const d of tocables[k]) { sitioJS(d.lat, d.lng, vA); vB.copy(cs).sub(vA).normalize(); if (vA.dot(vB) < .1) continue; vA.project(cam); const q = Math.hypot((vA.x + 1) / 2 * W - x, (1 - vA.y) / 2 * H - y), r = Math.max(9, (d.r || .02) * H / 2 / Math.tan(cam.fov * Math.PI / 360) / (cs.length() - 1) * .9); if (q < r && q < m) { m = q; mejor = d; } }
-    if (mejor) { const e = C.elemento(mejor); return `<span class="n">${esc(e.title || e.textContent || '')}</span>`; }
+    if (mejor && mejor.tip) return mejor.tip; if (mejor) { const e = C.elemento(mejor); return `<span class="n">${esc(e.title || e.textContent || '')}</span>`; }
     if (km[0] + km[1] > .01) return null; m = 11;
     for (const a of arcosVivos()) for (let i = 1; i < 26; i++) { const t = i / 26, s1 = Math.sin((1 - t) * a.w) / Math.sin(a.w), s2 = Math.sin(t * a.w) / Math.sin(a.w); vA.copy(a.A).multiplyScalar(s1).addScaledVector(a.B, s2).multiplyScalar(1.0035 + a.ha + (a.hb - a.ha) * t + (.005 + .040 * a.w) * Math.sin(Math.PI * t));
       vB.copy(vA).sub(cs); const l = vB.length(); vB.divideScalar(l); const b = -cs.dot(vB), h2 = cs.lengthSq() - b * b; if (h2 < 1 && b > 0 && b - Math.sqrt(1 - h2) < l) continue; vA.project(cam); const q = Math.hypot((vA.x + 1) / 2 * W - x, (1 - vA.y) / 2 * H - y); if (q < m) { m = q; mejor = a.d; } }
@@ -693,7 +736,7 @@ async function iniciar() {
   const Q0 = {}; let t0 = performance.now(); const sua = x => x * x * x * (x * (6 * x - 15) + 10);
   let km = [0, 0]; const NUBE = new Set(Object.keys(NUBES)), luzS = [130, 24], entrada = { t: quieto ? 9 : 0, d: 3.9 };
   function cuadro(t, fijo) {
-    const dt = fijo ? 1 : Math.min(.1, (t - t0) / 1000); t0 = t; andar(dt); if (!quieto) U.uT.value += fijo ? .016 : dt;
+    const dt = fijo ? 1 : Math.min(.1, (t - t0) / 1000); t0 = t; andar(dt); if (N) N.cuadro(quieto || fijo ? 1 : dt); if (!quieto) U.uT.value += fijo ? .016 : dt;
     for (const k in capas) { const c = capas[k]; if (c.v !== c.m) { c.v += Math.sign(c.m - c.v) * Math.min(Math.abs(c.m - c.v), dt * (NUBE.has(k) ? .62 : 1.4)); pintarCapa(k); } }
     const ti = actual().tinte || 1.15; U.uTen.value += ((actual().tenue || 1) - U.uTen.value) * Math.min(1, dt * 2); U.uTinte.value += (ti - U.uTinte.value) * Math.min(1, dt * 3);
     if (fundido < 1) fundido = Math.min(1, fundido + dt * 1.3); U.uF.value = fundido;
@@ -706,7 +749,7 @@ async function iniciar() {
       cam.position.copy(vA.multiplyScalar(Math.sin((1 - s) * w)).add(vB.multiplyScalar(Math.sin(s * w))).divideScalar(Math.sin(w))).setLength(la + (lb - la) * s + .5 * Math.sin(Math.PI * s) * w / 3); if (x >= 1) vuelo = null; }
     O.update(); { const [a, b] = mira(), x = fijo || quieto ? 1 : Math.min(1, dt * 1.6); inc += (a - inc) * x; gir += (b - gir) * x; } cam.rotateX(inc); cam.rotateZ(gir); cam.updateMatrixWorld();
     // la luz: cada escena dice de dónde viene el Sol; mientras se arrastra el globo, el Sol se queda quieto
-    { const l = actual().sol || [-94, 20], x = fijo || quieto ? 1 : Math.min(1, dt * 1.5), n = actual().noche ?? .18; luzS[0] += (l[0] - luzS[0]) * x; luzS[1] += (l[1] - luzS[1]) * x; U.uNoche.value += (n - U.uNoche.value) * x; LZ.sol(luzS[0], luzS[1], fijo || quieto ? 1 : ab ? 0 : Math.min(1, dt * 2.2)); }
+    { const fo = actual().focos && actual().focos[est.foco] || [], l = fo[4] || actual().sol || [-94, 20], x = fijo || quieto ? 1 : Math.min(1, dt * 1.5), n = fo[5] ?? actual().noche ?? .18; luzS[0] += (l[0] - luzS[0]) * x; luzS[1] += (l[1] - luzS[1]) * x; U.uNoche.value += (n - U.uNoche.value) * x; LZ.sol(luzS[0], luzS[1], fijo || quieto ? 1 : ab ? 0 : Math.min(1, dt * 2.2)); }
     entrar(fijo ? 9 : dt); LZ.pintar(); moverRotulos(); seguir();
   }
   // la entrada: el espacio, el filo del amanecer y los puntos que se encienden desde el centro hacia el borde

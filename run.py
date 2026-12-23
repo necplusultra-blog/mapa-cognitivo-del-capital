@@ -6,7 +6,7 @@
 import argparse, json, os
 from sismografo import red
 red.instalar()   # antes que los demás módulos: una fuente caída no debe detener la publicación
-from sismografo import antagonismo, armas, china, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, globo_escenas, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
+from sismografo import antagonismo, armas, china, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, globo_escenas, globo_capas, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
@@ -117,6 +117,7 @@ if __name__ == '__main__':
         print('Nuevas formas de reacción omitidas:', repr(e))
     try:
         globo_escenas.construir()   # site/data/globo_escenas.json y globo_*.bin: escenas y nubes de puntos de la pestaña Globo
+        globo_capas.construir()     # site/data/globo_capas.json: rutas marítimas, robots, competencia por la IA y emisiones
     except Exception as e:  # noqa: BLE001
         print('Escenas del globo omitidas (quedan las anteriores):', repr(e))
     try:

@@ -1,0 +1,29 @@
+chokepoint_id,chokepoint,lat,lon,ships_per_year_2019_2024,top_industry_1,top_industry_2,top_industry_3
+1,Suez Canal,30.5933,32.4369,19787,Mineral Products,Vegetable Products,Chemical & Allied Industries
+2,Panama Canal,9.1205,-79.7672,11020,Mineral Products,Vegetable Products,Chemical & Allied Industries
+3,Bosporus Strait,41.1693,29.0915,35125,Mineral Products,Vegetable Products,Chemical & Allied Industries
+4,Bab el-Mandeb Strait,12.7886,43.3495,19306,Mineral Products,Chemical & Allied Industries,Vegetable Products
+5,Malacca Strait,1.5170,102.6651,71451,Mineral Products,Chemical & Allied Industries,Vegetable Products
+6,Strait of Hormuz,26.2969,56.8598,32496,Mineral Products,Chemical & Allied Industries,Vegetable Products
+7,Cape of Good Hope,-34.9273,20.8827,21531,Mineral Products,Vegetable Products,Prepared Foodstuffs & Beverages
+8,Gibraltar Strait,35.9423,-5.7549,47801,Mineral Products,Vegetable Products,Chemical & Allied Industries
+9,Dover Strait,51.0302,1.5058,60580,Mineral Products,Chemical & Allied Industries,Vegetable Products
+10,Oresund Strait,55.5078,12.8508,17833,Mineral Products,Wood & Wood Products,Chemical & Allied Industries
+11,Taiwan Strait,24.7235,119.8314,88436,Mineral Products,Vegetable Products,Chemical & Allied Industries
+12,Korea Strait,34.1308,129.2092,82119,Mineral Products,Vegetable Products,Metals
+13,Tsugaru Strait,41.3280,140.3533,16440,Mineral Products,Vegetable Products,Metals
+14,Luzon Strait,20.4889,121.3523,25748,Mineral Products,Vegetable Products,Wood & Wood Products
+15,Lombok Strait,-8.4191,115.8014,12918,Mineral Products,Vegetable Products,Chemical & Allied Industries
+16,Ombai Strait,-8.3985,125.0910,4084,Mineral Products,Chemical & Allied Industries,Prepared Foodstuffs & Beverages
+17,Bohai Strait,38.3730,120.9000,64100,Mineral Products,Metals,Vegetable Products
+18,Torres Strait,-9.8625,142.2475,3308,Mineral Products,Vegetable Products,Chemical & Allied Industries
+19,Sunda Strait,-5.9668,105.7752,10393,Mineral Products,Vegetable Products,Prepared Foodstuffs & Beverages
+20,Makassar Strait,0.3523,119.2571,19117,Mineral Products,Vegetable Products,Prepared Foodstuffs & Beverages
+21,Magellan Strait,-52.6403,-69.5948,1426,Mineral Products,Vegetable Products,Prepared Foodstuffs & Beverages
+22,Yucatan Channel,21.8153,-85.6473,16416,Mineral Products,Vegetable Products,Chemical & Allied Industries
+23,Windward Passage,19.9862,-73.6975,5600,Mineral Products,Vegetable Products,Wood & Wood Products
+24,Mona Passage,18.4487,-67.7114,3714,Mineral Products,Vegetable Products,Chemical & Allied Industries
+25,Balabac Strait,7.4136,117.1146,3794,,,
+26,Bering Strait,65.9665,-165.5498,294,,,
+27,Mindoro Strait,12.4683,120.4034,16493,,,
+28,Kerch Strait,45.2668,36.5439,10390,,,

@@ -2,7 +2,7 @@
 @font-face{font-family:Plex;src:url(vendor/fuentes/ibm-plex-sans-condensed-latin-400-normal.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(vendor/fuentes/ibm-plex-sans-condensed-latin-600-normal.woff2);font-weight:600;font-display:swap}
 /* El planeta ocupa la pantalla y la interfaz lo enmarca: arriba el título y la cifra; abajo la explicación, el tiempo y
-   el tablero de las quince escenas. El ocre señala lo que se puede pulsar; los demás colores son de los datos. */
+   el tablero de las escenas. El ocre señala lo que se puede pulsar; los demás colores son de los datos. */
 :root{color-scheme:dark;--fondo:#05070b;--tinta:#f1ecdf;--texto:#dcd7c9;--gris:#aaa79c;--linea:#28303b;--filo:rgba(206,222,245,.14);--ocre:#e9cf9b;--vidrio:rgba(13,18,27,.58);--rojo:#ee6a47;--azul:#86b3e8;--agua:#8cc0bd;--m:32px;--pie:150px;--suave:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--fondo);color:var(--tinta);font:16px/1.5 Plex,"Arial Narrow",sans-serif;-webkit-font-smoothing:antialiased}
@@ -33,7 +33,7 @@ h1{font:400 clamp(30px,2.9vw,46px)/1.04 Newsreader,Georgia,serif;margin:0 0 .42e
 #unidad{font-size:.36em;font-weight:300;letter-spacing:-.015em;white-space:nowrap}
 #que{margin:.5em 0 0;max-width:300px;text-wrap:balance;font-size:17px;line-height:1.35;color:var(--texto);text-shadow:0 0 14px #05070b,0 0 5px #05070b}
 #formas{display:flex;margin:20px 0 0;border-radius:10px;padding:3px;width:fit-content;pointer-events:auto;background:var(--vidrio);border:1px solid var(--filo)}
-#formas button{padding:0 14px;min-height:38px;border-radius:7px;color:var(--ocre);font-size:15px;transition:background .3s}#formas button:hover{background:rgba(233,207,155,.12)}#formas [aria-pressed=true]{background:var(--ocre)!important;color:#14120c;font-weight:600}
+#formas.focos{flex-wrap:wrap}#formas.focos button{padding:0 12px}#formas button{padding:0 14px;min-height:38px;border-radius:7px;color:var(--ocre);font-size:15px;transition:background .3s}#formas button:hover{background:rgba(233,207,155,.12)}#formas [aria-pressed=true]{background:var(--ocre)!important;color:#14120c;font-weight:600}
 #lectura{margin-top:auto;padding:18px 0 14px;-webkit-mask:linear-gradient(#000 calc(100% - 16px),transparent);mask:linear-gradient(#000 calc(100% - 16px),transparent);flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;pointer-events:auto;text-shadow:0 0 12px rgba(5,7,11,.9),0 0 4px rgba(5,7,11,.8)}#lectura::-webkit-scrollbar{display:none}
 #glosa{margin:0 0 16px;color:var(--tinta);font-size:17px;line-height:1.45;text-wrap:pretty}
 .clave{margin:0;color:var(--gris);font-size:14px;line-height:1.4;display:grid;gap:5px}
@@ -45,7 +45,7 @@ h1{font:400 clamp(30px,2.9vw,46px)/1.04 Newsreader,Georgia,serif;margin:0 0 .42e
 .cambia h1,.cambia #que,.cambia #lectura{animation:llega .9s var(--suave) both}.cambia #que{animation-delay:.12s}.cambia #lectura{animation-delay:.22s}
 @keyframes llega{from{opacity:0;filter:blur(7px);transform:translateY(5px)}}
 
-/* abajo: el tiempo y el tablero de las quince escenas */
+/* abajo: el tiempo y el tablero de las escenas */
 footer{left:0;right:0;bottom:0;height:var(--pie);padding:0 var(--m) 12px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent,rgba(5,7,11,.72) 42%,rgba(5,7,11,.94))}
 #tiempo{display:flex;align-items:flex-end;gap:22px;height:64px;order:-1;margin-bottom:8px}
 #tocar{width:104px;border:1px solid var(--filo);border-radius:8px;min-height:40px;color:var(--ocre);background:var(--vidrio);font-size:15px;transition:border-color .2s}#tocar:hover{border-color:var(--ocre)}
@@ -58,6 +58,7 @@ footer{left:0;right:0;bottom:0;height:var(--pie);padding:0 var(--m) 12px;display
 #fijo{display:none;color:var(--gris);font-size:15px;line-height:40px}.fijo #fijo{display:block}.fijo #tocar,.fijo #anio,.fijo .pista{display:none}
 #escenas{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--filo)}#escenas::-webkit-scrollbar{display:none}
 #escenas button{flex:1 0 auto;position:relative;text-align:left;padding:9px 14px 4px 0;min-height:56px;color:var(--gris);white-space:nowrap;font-size:14.5px;line-height:1.3;transition:color .25s}
+@media(min-width:861px){#escenas button{padding-right:11px;font-size:13.8px}#escenas .n{font-size:16px}#escenas button::before{right:11px}}
 #escenas span{display:block}#escenas .n{font:400 17px/1.25 Newsreader,serif;font-variant-numeric:lining-nums tabular-nums;color:#8c8a81;transition:color .25s}
 #escenas button::before{content:"";position:absolute;left:0;right:14px;top:-1px;height:2px;background:var(--ocre);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--suave)}
 #escenas button:hover{color:var(--ocre)}#escenas button:hover .n{color:var(--texto)}
@@ -164,3 +165,5 @@ header,main,footer,#rotulos,body::before{transition:opacity 1.1s,visibility 1.1s
   #carga span{--r:22.5vh;left:50%;top:44%}#apertura{bottom:80px;right:16px}#ap-1{font-size:58px}#ap-2{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+#panel .ranking.doble .barra-r{height:8px;background:none}#panel .ranking.doble .barra-r>span:first-child{bottom:5px}#panel .ranking.doble .barra-r>span:last-child{top:4px}

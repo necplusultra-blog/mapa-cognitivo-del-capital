@@ -1119,6 +1119,20 @@ function drawIA(A, E) {
   emp.forEach((e) => { const tr = document.createElement('tr'); [e, ...yrs.map((r) => (r[e] == null ? '—' : f0(r[e])))].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tb.append(tr); });
 }
 
+// competencia por la IA: inversión de un trimestre y valor de los laboratorios, EE.UU. y China
+function drawIAComp(I) {
+  if (!I || !I.empresas || !$('c-ia-comp')) return;
+  const suma = (p, k) => I.empresas.filter((e) => e.p === p && e[k]).reduce((a, e) => a + e[k], 0) / 1e3, a = suma('USA', 'inv'), b = suma('CHN', 'inv');
+  set('iac-a', f0(a)); set('iac-b', f0(b)); set('iac-v', f1(a / b)); set('iac-h', f1(a / I.mu));
+  [['c-ia-comp', 'l-ia-comp', 'inv', 'nube', 'Inversión de un trimestre por empresa, en miles de millones de dólares'], ['c-ia-lab', 'l-ia-lab', 'val', 'laboratorio', 'Valor de los laboratorios, en miles de millones de dólares']].forEach(([id, ley, k, papel, aria]) => {
+    const el = $(id); if (!el || !el.isConnected) return; legend(ley, ['EE.UU.', 'China']); const cols = LEY[ley].cols;
+    const L = I.empresas.filter((e) => e.papel === papel).sort((x, y) => y[k] - x[k]); el.replaceChildren(); el.classList.add('escanos', 'sin-mitad');
+    const lista = d3.select(el).append('ol').style('--filas', L.length).attr('aria-label', tr(aria));
+    L.forEach((e) => { const li = lista.append('li').classed('sin-dato', !!e.est).style('--c', cols[e.p === 'USA' ? 0 : 1]).style('--v', e[k] / L[0][k] * 100 + '%'), v = e[k] / 1e3;
+      li.append('span').attr('class', 'pais').text(e.n + (e.est ? '*' : '')); li.append('span').attr('class', 'via').append('i'); li.append('b').text(v < 10 ? f1(v) : f0(v)); });
+  });
+}
+
 function drawTiempo(T, Dc) {
   const a = T[0], z = T[T.length - 1];
   document.querySelectorAll('.t-fin').forEach((e) => { e.textContent = z.anio; });
@@ -1149,6 +1163,7 @@ Promise.all(['meta', 'eeuu_bandas', 'eeuu_referencias', 'eeuu_quiebres', 'eeuu_d
   if (meta.bloque_b && hay('supuestos')) get('bloque_b').then((BB) => { D.BB = BB; drawBB(BB); });
   if (meta.fuerzas && hay('fuerzas')) get('fuerzas').then((FZ) => { D.FZ = FZ; drawFZ(FZ); });
   if (meta.ia && hay('ia')) Promise.all([get('ia_agregado'), get('ia_empresas')]).then(([A, E]) => { D.iaA = A; D.iaE = E; drawIA(A, E); });
+  if (hay('ia')) get('ia_competencia').then((I) => { D.iaC = I; drawIAComp(I); }).catch(() => {});
   if (hay('guerra')) get('guerra').then((GU) => { D.GU = GU; drawGuerra(GU); }).catch(() => {});
   if (hay('guerra')) get('guerra_globo').then(drawGuerraDetalle).catch(() => {});
   if (hay('antagonismo')) get('antagonismo').then((AN) => { D.AN = AN; drawAntag(AN); }).catch(() => {});

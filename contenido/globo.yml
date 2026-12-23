@@ -11,6 +11,7 @@ cabecera:
 # la lucha de clases y pies de las fotografías. {n}, {anio}, {a}… son los datos que el globo inserta: no borrarlos.
 escenas:
   interfaz:
+    como: ¿Cómo se calcula?
     apertura: Cada punto de luz son 10.000 obreros productivos
     analisis: Análisis
     capas: Capas
@@ -66,6 +67,10 @@ escenas:
     forma_2: Billonarios
     escenas: Escenas
   leyenda:
+    rutas: 'Barcos en ruta: una estela por barco; ámbar petróleo y gas, verde pálido graneles, azul contenedores'
+    emisiones: '1 millón de toneladas de CO₂ al año'
+    robots: 100 robots industriales en uso
+    ia_comp: '100 millones de dólares invertidos en la nube en un trimestre; azul EE.UU., ámbar China'
     obreros: 10.000 proletarios productivos
     plus: 10 millones de horas de plustrabajo
     plus_neto: 10 millones de horas de plustrabajo neto
@@ -150,6 +155,122 @@ escenas:
     clave_4: otra minería
     clave_5: metales básicos
     nota: 'Una partícula: 100 millones de dólares, repartidas por el territorio de cada país. Color del país: renta de los recursos (% del PIB)'
+  rutas:
+    nombre: Rutas marítimas
+    titulo: Por dónde navega la mercancía
+    valor: '{n}'
+    cifra: barcos al día por {lugar}, {mes} ({p} % respecto de 2023)
+    glosa: Más del 80 % del volumen del comercio mundial va por mar. Llevar la mercancía hasta donde se consume
+      es parte de su producción, y ese trabajo también agrega valor. En marzo de 2026 la guerra cerró casi
+      por completo el paso de Ormuz.
+    clave_1: Petróleo y gas
+    clave_2: Granos, minerales y carbón
+    clave_3: Contenedores y carga general
+    nota: 'La luz del mar es el tráfico real de barcos comerciales, según sus señales de radio (2015 a 2021).
+      Cada estela es un barco en una ruta calculada con el comercio de 2024; un segundo son unas tres horas.
+      Anillos: barcos por día en cada estrecho'
+    glosa_1: Desde los ataques en el mar Rojo, a fines de 2023, la mitad de los barcos dejó de usar el canal.
+      El desvío alarga unos diez días el viaje entre Asia y Europa. El capital queda más tiempo inmovilizado
+      en la circulación, y la mercancía se encarece.
+    glosa_2: 'Lo que Suez pierde, el Cabo lo recibe: desde 2024 los barcos vuelven a rodear África, como antes
+      de 1869. El mercado mundial no se detiene cuando se cierra un paso; busca otro, más largo y más caro.'
+    glosa_3: Por aquí pasa el petróleo del Golfo hacia China, Japón y Corea, y las mercancías de Asia oriental
+      hacia Europa. Es el corredor más denso del mundo entre dos océanos.
+    glosa_4: 'Una esclusa que sube los barcos con agua dulce: en 2023 y 2024 la sequía obligó a reducir el paso.
+      También el metabolismo con la naturaleza pone límites a la circulación.'
+    por_0: Ormuz
+    por_1: el canal de Suez
+    por_2: el cabo de Buena Esperanza
+    por_3: el estrecho de Malaca
+    por_4: el canal de Panamá
+    foco_0: Ormuz
+    foco_1: Suez
+    foco_2: El Cabo
+    foco_3: Malaca
+    foco_4: Panamá
+    tip: '{n} barcos al día; {a} en 2023'
+    panel: Barcos por día, {mes}
+    panel_texto: 'Barra gris: promedio de 2023. Barra clara: el mes a la vista.'
+    como: 'Dos cosas son **observadas**: la luz del mar, que es la densidad de las señales AIS de los barcos comerciales
+      entre enero de 2015 y febrero de 2021 (también las de barcos detenidos en los puertos), y el paso diario
+      por los estrechos. Las rutas de los barcos son **calculadas**: el comercio de bienes de 2024 entre economías se reparte entre 220
+      puertos y navega por el camino más corto de una red de rutas marítimas. La cantidad de barcos se ajusta
+      al paso observado en 2023. Con tres coeficientes, uno por tipo de carga, y un exponente para el tamaño
+      de los barcos, el cálculo da 184 barcos de carga al día en el estrecho de Taiwán (observados: 187), 173
+      en el de Corea (173) y 25 petroleros en Suez (26). Desde 2024, el tráfico que dejó Suez rodea África,
+      y el de Ormuz sigue el paso observado mes a mes; la luz del mar cambia en la misma proporción. En mar abierto,
+      la densidad calculada y la observada tienen una correlación de rangos de 0,59 (celdas de un grado). El
+      ajuste es malo en Ormuz, donde el cálculo da 90 petroleros al día y se observaban 56. No incluye el cabotaje. En una zona de guerra los barcos
+      apagan su señal, de modo que el paso real por Ormuz puede ser mayor.'
+    fuente: 'Fuentes: FMI y Banco Mundial, *Global Shipping Traffic Density* (Cerdeiro et al., 2020; CC BY 4.0); FMI,
+      PortWatch (tabla mensual de DataHub, hasta noviembre de 2026); OCDE, ICIO 2026; FAO;
+      red de rutas de Oak Ridge National Laboratory y Eurostat (searoute 1.7.1); TEU por puerto, 2024; UNCTAD
+      (2026), *Review of Maritime Transport*.'
+  metabolismo:
+    nombre: Metabolismo
+    altura: 'Altura: las mismas emisiones acumuladas'
+    titulo: El metabolismo del capital con la naturaleza
+    titulo_1: Los Bronces y el Mapocho, 2026
+    valor: '{n} mil M'
+    valor_1: 241,6 M
+    cifra: de toneladas de CO₂ de origen fósil en {anio}
+    cifra_1: de litros de agua de la mina vertidos al río entre el 30 de noviembre y el 9 de diciembre, según
+      los partes de Anglo American
+    glosa: 'El capital toma las fuerzas de la naturaleza como si fueran gratuitas y le devuelve sus desechos:
+      1,9 billones de toneladas de CO₂ desde 1850, la mitad después de 1997. Mueva el tiempo: la historia
+      empieza en Inglaterra.'
+    glosa_1: 'La mina planetaria no sólo extrae cobre: usa el agua como insumo y el río como vertedero. Seis
+      plantas de agua potable de Santiago dejaron de captar agua del Mapocho. La emergencia sigue abierta
+      (22 de diciembre de 2026).'
+    clave_1: 'Un punto de luz: 1 millón de toneladas de CO₂ al año'
+    nota: 'Color: miles de millones de toneladas emitidas desde 1850. El humo sigue de manera ilustrativa los
+      vientos dominantes; no es una medición'
+    nota_1: La cronología y las fuentes están en «Análisis».
+    foco_0: Emisiones
+    foco_1: Los Bronces
+    bronces: Los Bronces (Anglo American)
+    panel_acum: Emisiones acumuladas, 1850–{anio}
+    panel_acum_texto: Miles de millones de toneladas de CO₂.
+    panel_saldo: Emisiones que cambian de país, {anio}
+    panel_saldo_texto: 'Millones de toneladas de CO₂. Con signo menos, los países que emiten para producir lo
+      que otros consumen; con signo más, los que consumen lo que se emitió en otra parte.'
+    como: 'Emisiones de la quema de combustibles fósiles y de la producción de cemento, sin el cambio de uso
+      del suelo. Cada punto se reparte dentro del país según la población, no según el lugar de la chimenea.
+      El saldo resta a las emisiones contenidas en lo que un país consume las que ocurren en su territorio.
+      La deriva del humo es un dibujo de los alisios y de los vientos del oeste.'
+    fuente: 'Fuente: Global Carbon Budget, vía Our World in Data (hasta 2025; consumo hasta 2024).'
+    bronces_texto: |-
+      **25 de noviembre.** Una falla eléctrica en la planta de cátodos de Los Bronces provoca el primer derrame al estero San Francisco, afluente del Mapocho: unos 5,6 millones de litros, según la empresa. Anglo American descarta riesgo ambiental.
+      **1 a 3 de diciembre.** Seis de las ocho plantas de Aguas Cordillera dejan de producir. El río lleva 7 miligramos de manganeso por litro; la planta de San Enrique puede tratar entre 0,7 y 1,2.
+      **Diciembre.** Siguen las descargas. En Los Almendros se llegan a medir 36,35 miligramos por litro y se cierran 19 bocatomas de riego.
+      **19 a 22 de diciembre.** Un nuevo derrame tiñe el río de verde y la empresa reconoce que no puede contenerlo. La Superintendencia del Medio Ambiente la desmiente y presenta su tercera denuncia a la Fiscalía.
+    bronces_fuente: 'Fuentes: BioBioChile (8 y 21 dic. 2026), Interferencia (20 dic.), La Tercera (3 dic.), Publimetro
+      y El Mostrador (22 dic.), mapochoverde.cl. Emergencia en curso: cifras al 22 de diciembre de 2026.'
+  robots:
+    nombre: Robots
+    altura: 'Altura: la misma densidad'
+    titulo: Dónde están los robots
+    valor: '{n} M'
+    cifra: de robots industriales en uso al terminar 2025
+    glosa: China reúne más de dos de cada cinco. Por obrero productivo, Corea del Sur tiene más de cuatro veces
+      los de China. El robot transfiere el valor que ya contiene, no crea valor nuevo; permite producir más
+      mercancías con menos trabajo vivo.
+    clave_1: 'Un punto de luz: 100 robots en uso'
+    clave_2: Puertos con terminales de contenedores automatizadas
+    nota: 'Color: robots por cada 10.000 proletarios productivos. Sólo diez países publican su cifra; reúnen
+      el 84 % de los robots del mundo'
+    fijo: 'Robots por país: 2024. Total mundial: 2025. Puertos: enero de 2022'
+    tip: 'Terminales automatizadas: {a}; semiautomatizadas: {b}'
+    panel_uso: Robots industriales en uso, 2024
+    panel_dens: Robots por cada 10.000 proletarios productivos, 2024
+    panel_dens_texto: 'Promedio mundial: {n}.'
+    como: 'Robots industriales en uso según la Federación Internacional de Robótica, divididos por el proletariado
+      productivo de cada país en la estimación central de este mapa. La densidad que publica la propia federación
+      se calcula sólo sobre el empleo manufacturero, y en 2026 corrigió a la baja la de China, que estaba sobrestimada
+      unas tres veces. Dentro de cada país, los puntos se reparten según el empleo productivo de las ciudades,
+      no según la fábrica. No incluye los robots de servicio ni los de almacén.'
+    fuente: 'Fuentes: IFR, *World Robotics 2025* y *2026* (cifras por país vía Businesses Enclave); terminales:
+      Knatz, Notteboom y Pallis (2022), *Maritime Economics & Logistics*.'
   guerra:
     nombre: Guerra
     titulo: El estado de guerra permanente
@@ -207,6 +328,43 @@ escenas:
       entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos
       de 8,30 dólares'
   ia:
+    foco_0: Ganancia
+    foco_1: Inversión
+    foco_2: Laboratorios
+    titulo_1: 'La carrera por la IA: EE.UU. y China'
+    valor_1: '{v} a 1'
+    cifra_1: Cinco corporaciones de EE.UU. invirtieron {a} mil millones de dólares en un trimestre; cuatro
+      de China, unos {b} mil millones
+    glosa_1: La competencia obliga a cada capital a inmovilizar sumas que sólo se valorizan si después consigue
+      apropiarse de más plusvalor que sus rivales. El que no invierte queda fuera. El que invierte eleva la
+      composición del capital de todos.
+    titulo_2: El precio de los laboratorios
+    valor_2: '{la} billones'
+    cifra_2: de dólares valen Anthropic y OpenAI; {lb} mil millones, los tres laboratorios chinos
+    glosa_2: Ese precio es, sobre todo, una apuesta por la ganancia futura. En el tercer trimestre de 2026, según documentos filtrados, OpenAI
+      perdió más de un dólar por cada dólar que ingresó, y Anthropic tuvo una pérdida operativa de 567 millones.
+    eeuu: EE.UU.
+    china: China
+    nota_1: 'Un punto de luz: 100 millones de dólares invertidos en el trimestre, cerca de la sede'
+    nota_2: 'Un punto de luz: 1.000 millones de dólares de valor, cerca de la sede'
+    fijo_1: Julio a septiembre de 2026 (Oracle, junio a agosto)
+    fijo_2: Entre junio y diciembre de 2026, según la empresa
+    ingresos: 'ingresos: {n} al año'
+    panel_inv: Inversión en un trimestre (jul.–sep. 2026)
+    panel_inv_texto: 'Miles de millones de dólares. EE.UU., {a}; China, {b}: {v} veces. Lo que invirtieron en tres
+      meses las cinco corporaciones de EE.UU. equivale a {h} mil millones de horas de trabajo a la hora media
+      mundial.'
+    panel_est: '* Estimación de prensa: ByteDance no publica sus cuentas. Se toma un cuarto de lo previsto para
+      2026.'
+    panel_lab: Valor de los laboratorios
+    panel_lab_texto: 'Miles de millones de dólares. Anthropic: precio en bolsa (18 dic. 2026); los demás, última
+      ronda de inversión o cálculo a partir de sus ingresos.'
+    como: 'Inversión en capital fijo que cada empresa declara para el trimestre, no sólo la destinada a la IA.
+      Microsoft incluye arrendamientos y Oracle cierra su trimestre en agosto. Los yuanes se convierten a 6,70
+      por dólar. Huawei no publica una cifra comparable. Los ingresos de los laboratorios son ritmos anuales
+      (lo último facturado, llevado a un año) y no ingresos contables.'
+    fuente: 'Fuentes: informes trimestrales de las empresas; Rhodium Group (17 sep. 2026); 21st Century Business
+      Herald (dic. 2026); folleto de emisión de Anthropic (nov. 2026); prensa financiera para OpenAI.'
     nombre: IA
     titulo: Lo que apropia la IA
     valor: '{n} mil M'
@@ -283,6 +441,40 @@ escenas:
       o más por semana en los países con registro.
     nota: Tasa por cada 100.000 habitantes, estandarizada por edad
   pedagogica:
+    rutas:
+      nombre: Los barcos
+      titulo: ¿Cómo llegó hasta aquí lo que tienes puesto?
+      cifra: barcos al día por {lugar}, {mes}
+      texto: Casi todo lo que usas viajó en barco. Cada estela es un barco en camino, y todos pasan por unos
+        pocos lugares angostos. En marzo de 2026 la guerra cerró casi por completo el paso de **Ormuz**. Mueve
+        el tiempo y mira cómo se apaga.
+      pista: Pulsa «Suez» y luego «El Cabo». ¿Qué pasa en uno cuando se vacía el otro?
+      pensar: Mira la etiqueta de tu ropa. ¿Por qué mares habrá pasado?
+      lejos: Llevar una mercancía de un lugar a otro también es trabajo que le agrega valor. Por eso los marinos
+        y los estibadores son parte de la clase que produce, aunque no fabriquen la cosa que transportan.
+    metabolismo:
+      nombre: El humo
+      titulo: ¿Desde cuándo echamos humo al cielo?
+      cifra: de toneladas de CO₂ en {anio}
+      texto: Quemar carbón, petróleo y gas deja en el aire un gas que calienta la Tierra. En 1850 casi todo
+        salía de Inglaterra, donde estaban las fábricas. Dale al botón y mira cómo el humo sigue al **capital**
+        por el mundo.
+      pista: Pulsa «Los Bronces» y verás un río de Chile que en diciembre de 2026 recibió agua de una mina.
+      pensar: Si una fábrica ensucia un río, ¿quién paga por limpiarlo?
+      lejos: Marx llamó **metabolismo** al intercambio entre los seres humanos y la naturaleza. Todas las sociedades
+        lo necesitan. En el capitalismo lo gobierna la ganancia, y la ganancia no cuenta el daño.
+    robots:
+      nombre: Los robots
+      titulo: ¿Dónde trabajan los robots?
+      cifra: de robots en las fábricas del mundo (2025)
+      texto: Cada punto son 100 robots. China es la que tiene más, pero en Corea del Sur hay muchos más por
+        cada obrero. Un robot hace que cada trabajador produzca más cosas. Lo que no hace es crear **valor**
+        nuevo, porque eso sólo lo hace el trabajo de las personas.
+      pista: Busca los cuadrados azules, que son puertos donde las grúas se mueven solas.
+      pensar: Si las máquinas hacen más trabajo, ¿por qué no trabajamos todos menos?
+      lejos: Cada empresa compra robots para vender más barato que las demás. Pero cuando todas los tienen, hay
+        menos trabajo vivo en cada mercancía, y de ese trabajo sale la ganancia. Es una de las contradicciones
+        que estudió Marx.
     proletariado:
       nombre: Quién trabaja
       titulo: ¿Quién hace las cosas que usas?
@@ -714,6 +906,10 @@ escenas:
   - clave: LBY-2026-09
     nombre: Huelga docente
 mandos:
+  flujos_rutas: Rutas marítimas
+  flujos_emisiones: Emisiones de CO₂
+  flujos_robots: Robots industriales
+  flujos_ia_comp: 'Competencia por la IA: EE.UU. y China'
   capas: Capas
   todo: Mostrar todo
   limpiar: Limpiar
