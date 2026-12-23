@@ -19,6 +19,7 @@ menu: Reproducción de la vida
 - [[archivo indigencia_paises.csv]] Población bajo las líneas de 3,00, 4,20 y 8,30 dólares diarios (Banco Mundial).
 - [[archivo vivienda_paises.csv]] Personas sin hogar y sobrecarga del costo de la vivienda por país (OCDE).
 - [[archivo riqueza_mundo.csv]] Billonarios, su fortuna y las diez mayores corporaciones, en dólares, en horas y como parte de la masa de plustrabajo.
+- [[archivo riqueza_patrimonio_acciones.csv]] Patrimonio neto y valor de las acciones de las corporaciones no financieras de EE.UU., 1948–2026 (Reserva Federal, Z.1).
 - [[archivo riqueza_concentracion_wid.csv]] Parte del ingreso y de la riqueza por grupo de la población y país (World Inequality Database).
 
 ### Salud mental y suicidio

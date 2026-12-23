@@ -16,6 +16,5 @@ menu: Antagonism and reaction
 
 ### New forms of reaction
 
-- [[archivo reaccion_paises.csv]] By country: networks of the new reaction, seats, liberal democracy (V-Dem), refugees and military expenditure.
+- [[archivo reaccion_paises.csv]] By country: networks of the new reaction, seats, liberal democracy index and regime classification (V-Dem), refugees and military expenditure.
 - [[archivo reaccion_partidos.csv]] Parties of those networks, with their seats and their position in government or opposition.
-- [[archivo reaccion_regimenes_mundo.csv]] Share of the world population living under each type of regime since 1990 (V-Dem).

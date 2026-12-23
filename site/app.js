@@ -51,7 +51,8 @@ const TONOS = [
   [/^(EE\.UU\.(?=$|:|,)|No financiero EE\.UU\. sin)/, '#ff8f5e'], [/altos ingresos/, '#86b3e8'], [/^Mujeres/, '#ff8cc8'], [/^Hombres/, '#86b3e8'],
   [/^(Trabajo necesario|Necesario|de él, trabajo necesario|Remuneración real|Salario)/, '#86b3e8'], [/^(Plustrabajo|Masa de plustrabajo|de él, plustrabajo|Tasa de plusvalor|Bruta(?=$| \(central|, central))/, '#5fd6c8'],
   [/^(Mediana|Total(?=$|,)|Cambio de la tasa|Tasa de ganancia|Todos los países|Estimación central|Semana media|Central)/, '#f1ecdf'],
-  [/^(Con contenido de clase|Países con un episodio|Personas subalimentadas|Autocracias \()/, '#ff6a4d'], [/^(Gasto militar|Con la rama criminal, escenario alto|Autocracias cerradas)/, '#ff8f5e']];
+  [/^(Con contenido de clase|Países con un episodio|Personas subalimentadas|Encabezan el gobierno)/, '#ff6a4d'], [/^(Gasto militar|Con la rama criminal, escenario alto)/, '#ff8f5e'],
+  [/^Integran o sostienen/, '#ffc4a6'], [/^En la oposición/, '#8494b0'], [/^Sin dato de su/, '#59627a']];
 const LIBRES = ['#5fd6c8', '#ff8f5e', '#b9a2ff', '#86b3e8', '#ffd166', '#8fd08a', '#ff8cc8', '#a9b2bf'];
 function tonos(labels) {
   const u = new Set(), r = labels.map((l) => { const t = TONOS.find(([re]) => re.test(l)); if (!t || u.has(t[1])) return null; u.add(t[1]); return t[1]; });
@@ -860,6 +861,7 @@ function drawRiqueza(Q) {
   sc('rq-wid-anio', String(R.wid_anio)); sc('rq-r1', f1(R.wid_riq1) + PCT); sc('rq-r10', f1(R.wid_riq10) + PCT); sc('rq-r50', f1(R.wid_riq50) + PCT);
   sc('rq-i10', f0(R.wid_ing10) + PCT); sc('rq-i50', f1(R.wid_ing50) + PCT); sc('rq-i10-mer', f1(R.wid_ing10_mer) + PCT); sc('rq-i50-mer', f1(R.wid_ing50_mer) + PCT); sc('rq-ing', f1(R.fortune50_ingresos / 1000));
   set('rq-n-c', f0(R.billonarios)); set('rq-f-c', f1(R.fortuna_bill)); set('rq-pct-c', f0(R.fortuna_pct_masa) + PCT);
+  sc('rq-pa', f0(R.patrimonio_pct_acciones) + PCT); sc('rq-pa-anio', String(R.patrimonio_anio)); sc('rq-pa-82', f0(R.patrimonio_pct_acciones_1982) + PCT);
   const lab = ['Fortuna de los billonarios (billones de USD)', 'Valor en bolsa de las diez mayores corporaciones (billones de USD)'];
   legend('l-riqueza', lab, [3, 1]);
   lineChart('c-riqueza', Q.serie, [{ key: 'fortuna_bill', label: lab[0], c: 3 }, { key: 'top10_bill', label: lab[1], c: 1 }],
@@ -888,13 +890,28 @@ function drawReaccion(M) {
   const R = M.resumen, nm = (i) => (M.paises[i] ? (LANG === 'en' ? M.paises[i].en : M.paises[i].es) : i);
   sc('rx-ne', String(R.encabeza.length)); sc('rx-lista', R.encabeza.map(nm).join(', '));
   sc('rx-muros', String(R.muros)); sc('rx-mig', f0(R.muertes_migrantes_2025)); sc('rx-dep', f0(R.deportaciones_ice_2026));
-  sc('rx-ref', f1(R.refugiados / 1e6)); sc('rx-refp', f0(R.refugiados_teatros_pct));
-  set('rx-ne-c', String(R.encabeza.length)); set('rx-au-c', f0(R.autocracia_pct) + PCT); set('rx-dep-c', f0(R.deportaciones_ice_2026 / 1e3));
-  const rows = M.regimenes.map((r) => ({ anio: r.anio, autocracia: r.autocracia_cerrada + r.autocracia_electoral, cerrada: r.autocracia_cerrada, liberal: r.democracia_liberal, electoral: r.democracia_electoral }));
-  const lab = [tr('Autocracias (cerradas y electorales)'), tr('Autocracias cerradas'), tr('Democracias electorales'), tr('Democracias liberales')];
-  legend('l-reaccion', lab, [3, 2, 0, 1]);
-  lineChart('c-reaccion', rows, [{ key: 'autocracia', label: lab[0], c: 3 }, { key: 'cerrada', label: lab[1], c: 2 }, { key: 'electoral', label: lab[2], c: 0 }, { key: 'liberal', label: lab[3], c: 1 }],
-    { tipfmt: (v) => d3.format(',.1f')(v) + PCT, yfmt: (v) => v + PCT, aria: tr('Parte de la población mundial por régimen político según V-Dem, 1990–2025') });
+  sc('rx-ng', String(R.n_gob)); sc('rx-nd', String(R.n_gob_democracias)); sc('rx-ref', f1(R.refugiados / 1e6)); sc('rx-refp', f0(R.refugiados_teatros_pct));
+  set('rx-ne-c', String(R.encabeza.length)); set('rx-mig-c', f0(R.muertes_migrantes_2025)); set('rx-dep-c', f0(R.deportaciones_ice_2026 / 1e3));
+  // escaños de los partidos de las redes, país por país; el color es la posición más alta que ocupa alguno de ellos
+  const lab = ['Encabezan el gobierno', 'Integran o sostienen el gobierno', 'En la oposición', 'Sin dato de su posición'], GR = { encabeza: 0, gobierno: 1, apoyo: 1, oposicion: 2 };
+  legend('l-reaccion', lab);
+  const ley = $('l-reaccion'); if (ley.lastChild) ley.lastChild.classList.add('sin-dato');
+  const mi = document.createElement('span'); mi.className = 'mitad'; mi.append(document.createElement('i'), tr('Mitad de la cámara')); ley.append(mi);
+  const el = $('c-reaccion'); if (!el.isConnected) return; el.replaceChildren(); el.classList.add('escanos');
+  const cols = LEY['l-reaccion'].cols, pos = { encabeza: 'encabeza el gobierno', gobierno: 'en el gobierno', apoyo: 'apoyo parlamentario', oposicion: 'oposición' };
+  const rows = Object.entries(M.paises).filter(([, p]) => p.esc_pct > 0).sort((p, q) => q[1].esc_pct - p[1].esc_pct);
+  const lista = d3.select(el).append('ol').style('--filas', Math.ceil(rows.length / 2)).attr('aria-label', tr('Parte de los escaños de la cámara baja que ocupan los partidos de las redes, por país'));
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  rows.forEach(([i, p]) => {
+    const li = lista.append('li').attr('tabindex', 0).classed('sin-dato', !(p.posicion in GR)).style('--c', cols[GR[p.posicion] ?? 3]).style('--v', p.esc_pct + '%');
+    li.append('span').attr('class', 'pais').text(nm(i)); li.append('span').attr('class', 'via').append('i'); li.append('b').text(f0(p.esc_pct) + PCT);
+    const ver = () => {
+      tip.style('display', null).text(''); tip.append('div').text(nm(i)).style('font-weight', 600);
+      p.partidos.filter((x) => x[1] > 0).forEach((x) => tip.append('div').text(`${x[0]}: ${x[1]} / ${x[2]}${pos[x[3]] ? ' (' + tr(pos[x[3]]) + ')' : ''}`));
+      const n = li.node(), t = tip.node(); tip.style('left', Math.max(0, Math.min(n.offsetLeft + 40, el.clientWidth - t.offsetWidth)) + 'px').style('top', (n.offsetTop + n.offsetHeight + 4) + 'px');
+    };
+    li.on('pointerenter focus', ver).on('pointerleave blur', () => tip.style('display', 'none'));
+  });
 }
 
 function drawMujeres(M) {

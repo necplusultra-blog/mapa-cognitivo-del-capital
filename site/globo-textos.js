@@ -898,8 +898,7 @@ window.GLOBO_TEXTOS = {
   "color_sanciones": "Sanciones recibidas (designaciones en listas de EE.UU., la UE y sus aliados; escala log)",
   "color_reaccion_pos": "Nuevas formas de reacción: posición en el gobierno (dic. 2026)",
   "color_reaccion_esc": "Escaños de los partidos de las redes de la nueva reacción (% de la cámara baja)",
-  "color_democracia_d": "Cambio del índice de democracia liberal, 2015–2025 (V-Dem)",
-  "color_regimen": "Régimen político, 2025 (V-Dem)",
+  "color_democracia_d": "Avance o retroceso de las mediaciones liberales, 2015–2025 (índice de V-Dem)",
   "color_refugiados_origen": "Refugiados por país de origen (por mil habitantes; escala log)",
   "color_refugiados_asilo": "Refugiados acogidos (por mil habitantes; escala log)",
   "riqueza": "Billonarios y monopolios",
@@ -1061,7 +1060,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "riqueza",
     "titulo": "Billonarios y monopolios",
-    "texto": "En 2026, 3.428 billonarios poseían 20,1 billones de dólares, frente a 470 y menos de un billón en 2000. Es capital ficticio: un título sobre plusvalor futuro. Medido en tiempo de trabajo, equivale a más de la mitad de todo el plustrabajo que la humanidad produce en un año. El 1 % más rico del mundo tiene el 42 % de la riqueza; el 50 % más pobre, menos del 1 %. Los círculos dorados marcan dónde viven los billonarios; los cuadrados, las sedes de las 50 mayores corporaciones; los arcos, la ganancia que las corporaciones de la IA se apropian en todo el mundo."
+    "texto": "En 2026, 3.428 billonarios poseían 20,1 billones de dólares, frente a 470 y menos de un billón en 2000. Esa fortuna concentra condiciones sociales de la producción y enormes masas de plustrabajo ya realizado, y en la bolsa anticipa además plusvalor futuro. En tiempo de trabajo, equivale a más de la mitad de todo el plustrabajo que la humanidad produce en un año. El 1 % más rico del mundo tiene el 42 % de la riqueza; el 50 % más pobre, menos del 1 %. Los círculos dorados marcan dónde viven los billonarios; los cuadrados, las sedes de las 50 mayores corporaciones; los arcos, la ganancia que las corporaciones de la IA se apropian en todo el mundo."
    },
    {
     "clave": "salud",
@@ -1081,12 +1080,12 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "reaccion",
     "titulo": "Nuevas formas de reacción",
-    "texto": "Partidos de las redes de la nueva reacción —Patriotas por Europa, ECR, ESN, el Foro de Madrid, la CPAC y el Escudo de las Américas— encabezan el gobierno en siete países, entre ellos EE.UU., Italia y Argentina. En 2025 vivía bajo regímenes autocráticos el 74 % de la población mundial, frente a la mitad en 2005. El panel muestra el debate sobre su naturaleza, las redes, los oligarcas tecnológicos y el régimen de fronteras."
+    "texto": "Partidos de las redes de la nueva reacción —Patriotas por Europa, ECR, ESN, el Foro de Madrid, la CPAC y el Escudo de las Américas— encabezan el gobierno en siete países, entre ellos EE.UU., Italia y Argentina. No se confunden con los Estados donde la modernización capitalista no se ha desarrollado bajo la forma de las mediaciones liberales: crecen sobre todo dentro de ellas. El panel muestra el debate sobre su naturaleza, las redes, los oligarcas tecnológicos y el régimen de fronteras."
    },
    {
     "clave": "reaccion_imperialismo",
     "titulo": "Reacción e imperialismo",
-    "texto": "Las redes de la nueva reacción (arcos de colores), las bases militares en el extranjero y los muros fronterizos (arcos blancos), sobre el cambio de la democracia liberal desde 2015. Las redes se anudan en EE.UU. y en Europa occidental; los partidos de estas redes pesan más en las economías que reciben tiempo de trabajo en el comercio que en las que lo ceden. Donde gobiernan, el gasto militar subió más desde 2015, mientras que casi nueve de cada diez personas refugiadas huyen de los países donde se libran las guerras en curso del capitalismo contemporáneo."
+    "texto": "Las redes de la nueva reacción (arcos de colores), las bases militares en el extranjero y los muros fronterizos (arcos blancos), sobre el avance o retroceso de las mediaciones liberales desde 2015. Las redes se anudan en EE.UU. y en Europa occidental; los partidos de estas redes pesan más en las economías que reciben tiempo de trabajo en el comercio que en las que lo ceden. Donde gobiernan, el gasto militar subió más desde 2015, mientras que casi nueve de cada diez personas refugiadas huyen de los países donde se libran las guerras en curso del capitalismo contemporáneo."
    },
    {
     "clave": "antagonismo",
@@ -1223,11 +1222,10 @@ window.GLOBO_TEXTOS = {
   "parrafo": "El mapa reúne bajo el nombre de «nuevas formas de reacción» a los partidos, movimientos y gobiernos que participan en las redes internacionales documentadas de la nueva derecha: Patriotas por Europa, los Conservadores y Reformistas Europeos (ECR) con sus socios mundiales, Europa de las Naciones Soberanas (ESN), el Foro de Madrid, la CPAC con sus ediciones internacionales y el Escudo de las Américas. El criterio no es una clasificación propia que me haya inventado, más bien aquí doy cuenta de la red internacional que las mismas nuevas formas de reacción forman, fortalecen y articulan a escala mundial. El panel muestra su fuerza electoral, sus gobiernos, sus vínculos con los oligarcas tecnológicos, el régimen de fronteras y su relación con el imperialismo.",
   "mil": "mil",
   "c_encabeza": "países donde estas redes encabezan el gobierno (dic. 2026): {l}",
-  "c_autocracia": "de la población mundial vivía bajo regímenes autocráticos en 2025 ({a} % en 2005; V-Dem)",
   "c_migrantes": "migrantes muertos o desaparecidos en las rutas en 2025 (OIM); más de {t} mil desde 2014",
-  "c_deport": "mil deportaciones del ICE en el año fiscal 2026, récord ({a} mil en 2024)",
+  "c_deport": "deportaciones del ICE en el año fiscal 2026, récord ({a} mil en 2024)",
   "h_debate": "Un debate abierto sobre su naturaleza",
-  "debate": "No hay acuerdo sobre cómo nombrar el fenómeno ni sobre su especificidad histórica. Se habla de neofascismo; de «posfascismo» (Traverso), para subrayar las raíces fascistas de algunas fuerzas sin identificarlas con el fascismo de entreguerras; de «fascismo tardío» (Toscano), de «nacionalismo de desastre» (Seymour); en la ciencia política, de «derecha radical populista» (Mudde), la categoría que usan la mayoría de las bases de datos. El mapa usa «nuevas formas de reacción» como nombre amplio y deja abierta esa discusión. El criterio de las redes deja fuera fuerzas que la literatura también discute —el BJP de Modi, el gobierno de Erdoğan, el régimen de Putin—; los colores de V-Dem muestran la autocratización también allí.",
+  "debate": "No hay acuerdo sobre cómo nombrar el fenómeno ni sobre su especificidad histórica. Se habla de neofascismo; de «posfascismo» (Traverso), para subrayar las raíces fascistas de algunas fuerzas sin identificarlas con el fascismo de entreguerras; de «fascismo tardío» (Toscano), de «nacionalismo de desastre» (Seymour); en la ciencia política, de «derecha radical populista» (Mudde), la categoría que usan la mayoría de las bases de datos. El mapa usa «nuevas formas de reacción» como nombre amplio y deja abierta esa discusión. El criterio de las redes deja fuera fuerzas que la literatura también discute: el BJP de Modi, el gobierno de Erdoğan y el régimen de Putin.",
   "h_redes": "Las redes",
   "red_patriotas": "Patriotas por Europa",
   "red_ecr": "Conservadores y Reformistas Europeos (ECR)",
@@ -1259,24 +1257,17 @@ window.GLOBO_TEXTOS = {
   "l_traverso": "<b>Traverso.</b> El «posfascismo» (<i>Las nuevas caras de la derecha</i>) es un fenómeno de transición: algunas fuerzas tienen raíces fascistas, pero actúan dentro de las instituciones democráticas, sin milicias de masas ni proyecto de Estado totalitario, y la islamofobia ocupa el lugar que tuvo el antisemitismo. Leídos así, los datos muestran un fenómeno heterogéneo y todavía abierto, que puede estabilizarse en democracias autoritarias o desembocar en algo nuevo.",
   "l_propia": "<b>La lectura de la tesis.</b> La tesis no busca una definición más del fascismo contemporáneo: pregunta qué necesidades objetivas impone la articulación actual de las contratendencias y en qué medida las nuevas formas de reacción son la expresión y la administración política de esas necesidades. Donde el capital reconstituye sus límites en un estadio más alto de productividad y de destructividad, esas necesidades son la gestión de poblaciones sobrantes (muros, deportaciones, cárceles), el control de la mina planetaria y de las cadenas de valor (el Escudo de las Américas, Venezuela), el rearme como campo de acumulación y la fusión del capital tecnológico con la violencia de Estado, que encarna Palantir: un capitalismo posneoliberal, ultratecnológico y neomalthusiano de crisis. Estos grupos se amalgaman con determinados Estados nacionales en la competencia capitalista mundial: Estados Unidos e Israel, con sus aliados, son los baluartes estatales de la nueva reacción en Occidente, como muestra la red (el Partido Republicano y el Likud entre los socios de ECR y de los Patriotas, la CPAC en Israel). Frente a la revuelta, todas las fracciones del orden tienden a unirse en un partido del orden. <span class=\"muted\">(Resumen preparado a partir de la tesis y de <i>Revuelta, capital y praxis social</i>; pendiente de revisión de Pablo.)</span>",
   "h_imperialismo": "Reacción e imperialismo",
-  "imperialismo": "De las {rn} economías que reciben tiempo de trabajo en el comercio (ICIO, 2024), {re} tienen partidos de estas redes con al menos el 5 % de los escaños y {rg} los tienen en el gobierno; de las {cn} que lo ceden, {ce} y {cg}. En los {ng} países donde estas fuerzas encabezan, integran o sostienen el gobierno, la mediana del gasto militar es del {gg} % del PIB en 2025 (resto: {gr} %) y subió {dg} puntos desde 2015 (resto: {dr}); el índice de democracia liberal de V-Dem varió en mediana {lg} entre 2015 y 2025 (resto: {lr}) y el de libertad de expresión, {eg} (resto: {er}). En la OTAN, la cumbre de La Haya (2025) fijó la meta del 5 % del PIB para 2035. De los {rt} millones de refugiados que registra ACNUR en {ra}, el {rp} % huye de los países donde se libran las guerras en curso; la reacción en los países de destino hace de esa población el blanco de su política. Son magnitudes lado a lado, no relaciones causales: la posición en el gobierno es la de diciembre de 2026 y los casos son pocos.",
+  "imperialismo": "De las {rn} economías que reciben tiempo de trabajo en el comercio (ICIO, 2024), {re} tienen partidos de estas redes con al menos el 5 % de los escaños y {rg} los tienen en el gobierno; de las {cn} que lo ceden, {ce} y {cg}. En los {ng} países donde estas fuerzas encabezan, integran o sostienen el gobierno, la mediana del gasto militar es del {gg} % del PIB en 2025 (resto: {gr} %) y subió {dg} puntos desde 2015 (resto: {dr}); el índice de V-Dem que el mapa lee como medida de las mediaciones liberales varió en mediana {lg} entre 2015 y 2025 (resto: {lr}) y el de libertad de expresión, {eg} (resto: {er}). En la OTAN, la cumbre de La Haya (2025) fijó la meta del 5 % del PIB para 2035. De los {rt} millones de refugiados que registra ACNUR en {ra}, el {rp} % huye de los países donde se libran las guerras en curso; la reacción en los países de destino hace de esa población el blanco de su política. Son magnitudes lado a lado, no relaciones causales: la posición en el gobierno es la de diciembre de 2026 y los casos son pocos.",
   "h_fronteras": "Régimen de fronteras",
   "fronteras": "La lista de Wikipedia registra {m} muros y vallas fronterizas con unos {km} mil kilómetros (los más largos: China–Vietnam y Myanmar, India–Bangladés, Pakistán–Afganistán, México–EE.UU.). La OIM documentó {d25} migrantes muertos o desaparecidos en 2025 ({d24} en 2024, el récord) y {ac} desde 2014, un mínimo del número real. El ICE deportó a {ice} personas en el año fiscal 2026 ({ice24} en 2024) y llegó a tener más de {det} detenidas.",
   "top_origen": "Refugiados por país de origen, {a} (ACNUR; sin los refugiados palestinos bajo mandato del OOPS/UNRWA)",
   "en_guerra": "guerra en curso",
-  "h_autocracia": "Autocratización",
-  "autocracia": "En {a}, según V-Dem, el {ac} % de la población mundial vivía en autocracias cerradas, el {ae} % en autocracias electorales, el {de} % en democracias electorales y el {dl} % en democracias liberales; en 2005, las autocracias reunían al {au5} % y las democracias liberales al {dl5} %.",
   "nota": "Fuentes: Wikipedia (miembros de Patriots.eu, ECR Party, ESN Party, Foro de Madrid; fichas de partidos; «Border barrier»), 12 de diciembre de 2026; prensa para los gobiernos y las redes (VOA, CBS, CS Monitor, AP); V-Dem v16 y ACNUR, vía Our World in Data; OIM, Missing Migrants Project; DHS/ICE; Palantir (resultados de 2025), FEC y prensa para los oligarcas. Cada dato con su fuente en datos_cache/reaccion/.",
   "arco_muro": "construido por {a}",
   "fila_redes": "redes de la nueva reacción",
   "fila_partidos": "partidos (escaños)",
-  "fila_ldi": "democracia liberal (V-Dem, 2025)",
+  "fila_ldi": "mediaciones liberales (índice de V-Dem, 2025)",
   "desde_2015": "desde 2015",
-  "fila_regimen": "régimen (V-Dem, 2025)",
-  "reg_autocracia_cerrada": "autocracia cerrada",
-  "reg_autocracia_electoral": "autocracia electoral",
-  "reg_democracia_electoral": "democracia electoral",
-  "reg_democracia_liberal": "democracia liberal",
   "fila_ref_origen": "refugiados originarios",
   "fila_ref_asilo": "refugiados acogidos",
   "por_mil": "por mil hab."
@@ -1413,7 +1404,7 @@ window.GLOBO_TEXTOS = {
  },
  "riqueza": {
   "titulo": "Billonarios, monopolios y concentración de la riqueza",
-  "parrafo": "En {anio}, {n} billonarios poseían {f} billones de dólares; en 2000 eran {n2000} y tenían {f2000} billones. Esa fortuna es sobre todo capital ficticio: acciones y otros títulos que dan derecho a apropiarse de plusvalor futuro. Dividida entre el valor medio de una hora de trabajo en el mundo ({mu} dólares en {amu}), equivale a {horas} mil millones de horas: el {pct} % de todo el plustrabajo que la humanidad produce en un año. No es plustrabajo producido, sino un derecho sobre el que vendrá.",
+  "parrafo": "En {anio}, {n} billonarios poseían {f} billones de dólares; en 2000 eran {n2000} y tenían {f2000} billones. Esa fortuna resulta de la concentración y monopolización de las condiciones sociales de la producción y de enormes masas de plustrabajo ya realizado. En la forma de acciones y otros títulos, anticipa además plusvalor futuro. Dividida entre el valor medio de una hora de trabajo en el mundo ({mu} dólares en {amu}), equivale a {horas} mil millones de horas: el {pct} % de todo el plustrabajo que la humanidad produce en un año. La cifra no separa una parte de la otra.",
   "billonarios": "billonarios",
   "de_las_50": "de las 50 mayores corporaciones",
   "bill_usd": "billones USD",

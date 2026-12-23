@@ -286,6 +286,15 @@ article.lectura .ver-grafico { display: none; margin: 0 0 10px; padding: 6px 12p
 .glosario-familia h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; text-transform: none; }
 .glosario-familia h3 .ir { font: 400 .82rem var(--sans); color: var(--gris); }
 
+/* escaños por país (§10l): una barra fina de luz por país; la marca de cada vía es la mitad de la cámara */
+.chart.escanos { min-height: 0; margin-top: 34px; container-type: inline-size; } .escanos ol { list-style: none; margin: 0; padding: 0; display: grid; grid: repeat(var(--filas), auto) / auto-flow 1fr; column-gap: 64px; }
+.escanos li { display: grid; grid-template-columns: 9.4em 1fr 3.4em; align-items: center; column-gap: 14px; margin: 0; min-height: 30px; font: .94rem/1.2 var(--sans); color: var(--texto); }
+.escanos b { font-weight: 400; color: var(--tinta); font-variant-numeric: tabular-nums; } .escanos .via { position: relative; height: 5px; border-radius: 3px; background: rgba(206,222,245,.09); }
+.escanos .via::after { content: ''; position: absolute; left: 50%; top: -4px; height: 13px; width: 1px; background: rgba(206,222,245,.34); }
+.escanos .via i { display: block; height: 100%; width: var(--v); border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, transparent), var(--c)); box-shadow: 0 0 12px color-mix(in srgb, var(--c) 34%, transparent); transition: width 1.3s cubic-bezier(.2,.7,.2,1); }
+.chart.espera .via i { width: 0; } .escanos li:hover .pais, .escanos li:focus-visible .pais { color: var(--tinta); } .escanos li:focus { outline: none; } .escanos li:focus-visible { outline: 1px solid var(--estilete); outline-offset: 3px; }
+#l-reaccion .sin-dato .sw, .escanos .sin-dato .via i { background: repeating-linear-gradient(90deg, #a9b2bf 0 3px, transparent 3px 6px) !important; box-shadow: none; } #l-reaccion .mitad i { display: inline-block; width: 1px; height: 13px; background: rgba(206,222,245,.6); margin: 0 9px 0 4px; vertical-align: -2px; }
+@container (max-width: 760px) { .escanos ol { grid: none; } }
 /* al entrar en pantalla, cada gráfico se traza de izquierda a derecha (sitio.js) */
 @keyframes trazar { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px -20px -20px 0); } } @keyframes aparecer { from { opacity: 0; } }
 .chart.espera > svg { clip-path: inset(0 100% 0 0); } .chart.espera > .finales { opacity: 0; } .chart.traza > svg { animation: trazar 1.5s cubic-bezier(.3,.1,.2,1); } .chart.traza > .finales { animation: aparecer .7s .9s backwards; }

@@ -19,6 +19,7 @@ menu: Reproduction of life
 - [[archivo indigencia_paises.csv]] Population below the lines of 3.00, 4.20 and 8.30 dollars a day (World Bank).
 - [[archivo vivienda_paises.csv]] Homelessness and housing cost overburden by country (OECD).
 - [[archivo riqueza_mundo.csv]] Billionaires, their fortune and the ten largest corporations, in dollars, in hours and as a share of the mass of surplus labour.
+- [[archivo riqueza_patrimonio_acciones.csv]] Net worth and market value of the shares of US non-financial corporations, 1948–2026 (Federal Reserve, Z.1).
 - [[archivo riqueza_concentracion_wid.csv]] Share of income and wealth by population group and country (World Inequality Database).
 
 ### Mental health and suicide

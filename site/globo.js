@@ -591,7 +591,7 @@ async function iniciar() {
     S.sel = est.pais;
   }
   const COLORES = Object.keys(TX.mandos).filter(k => k.startsWith('color_') && k !== 'color_ninguno').map(k => k.slice(6));
-  const TEMAS = [['e', 'densidad', 'minutos', 'icio'], ['renta', 'gasto'], ['kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion'], ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'], ['riq1', 'riq50', 'ing10'], ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'], ['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'], ['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'sanciones'], ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'], ['huelgas', 'protestas', 'revueltas']];
+  const TEMAS = [['e', 'densidad', 'minutos', 'icio'], ['renta', 'gasto'], ['kcal', 'subalimentacion', 'inseguridad', 'agudo', 'desnutricion'], ['pobreza', 'pobreza830', 'sobrecarga', 'sinhogar'], ['riq1', 'riq50', 'ing10'], ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'], ['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'], ['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'sanciones'], ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'refugiados_origen', 'refugiados_asilo'], ['huelgas', 'protestas', 'revueltas']];
   function mandos() {
     const op = (v, t, a) => `<option value="${v}"${v === a ? ' selected' : ''}>${esc(t)}</option>`, chk = (d, k, on, c, t) => `<label class="chk"><input type="checkbox" data-${d}="${k}"${on ? ' checked' : ''}><i style="background:${c}"></i><span>${esc(t)}</span></label>`;
     const sueltos = COLORES.filter(k => !TEMAS.flat().includes(k));

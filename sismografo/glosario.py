@@ -460,7 +460,7 @@ GLOBO_GRUPOS = [
     ('Salud mental y suicidio', 'Mental health and suicide', ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'], []),
     ('Explotación de las mujeres', 'Exploitation of women', ['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'], []),
     ('Imperialismo y contienda geopolítica', 'Imperialism and geopolitical rivalry', ['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'sanciones'], ['bases']),
-    ('Nuevas formas de reacción', 'New forms of reaction', ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'regimen', 'refugiados_origen', 'refugiados_asilo'], ['redes', 'muros']),
+    ('Nuevas formas de reacción', 'New forms of reaction', ['reaccion_pos', 'reaccion_esc', 'democracia_d', 'refugiados_origen', 'refugiados_asilo'], ['redes', 'muros']),
 ]
 
 

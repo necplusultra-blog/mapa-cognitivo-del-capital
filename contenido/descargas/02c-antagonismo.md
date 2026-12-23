@@ -16,6 +16,5 @@ menu: Antagonismo y reacción
 
 ### Nuevas formas de reacción
 
-- [[archivo reaccion_paises.csv]] Por país: redes de la nueva reacción, escaños, democracia liberal (V-Dem), refugiados y gasto militar.
+- [[archivo reaccion_paises.csv]] Por país: redes de la nueva reacción, escaños, índice de democracia liberal y clasificación del régimen (V-Dem), refugiados y gasto militar.
 - [[archivo reaccion_partidos.csv]] Partidos de esas redes, con sus escaños y su posición de gobierno u oposición.
-- [[archivo reaccion_regimenes_mundo.csv]] Parte de la población mundial que vive bajo cada tipo de régimen desde 1990 (V-Dem).

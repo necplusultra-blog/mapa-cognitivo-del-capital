@@ -3,7 +3,12 @@
 Categoría (Pablo): «nuevas formas de reacción», dando cuenta de que existe un amplio debate sobre su naturaleza y
 especificidad histórica (fascismo tardío, nacionalismo de desastre, posfascismo, derecha radical populista...).
 
-Piezas (Pablo): fuerza electoral y gobierno; autocratización; régimen de fronteras; redes y financiamiento. «Es
+Precisión de Pablo (22 dic. 2026): no se usa «autocracia», categoría liberal y occidental, ni se confunden las nuevas formas
+de reacción con esos Estados: son zonas donde la modernización capitalista no se desarrolló bajo la forma de las mediaciones
+liberales. De V-Dem se conserva el índice de democracia liberal, como medida del avance o retroceso de esas mediaciones, y
+su clasificación de regímenes sólo para contar cuántos países gobernados por estas fuerzas llama democracias.
+
+Piezas (Pablo): fuerza electoral y gobierno; régimen de fronteras; redes y financiamiento. «Es
 importante dar cuenta de las redes mundiales de la nueva reacción y también de su relación con los grandes oligarcas
 tecnológicos (Peter Thiel y Alex Karp son un importante ejemplo)», mostrar que estos grupos expresan necesidades
 objetivas del capital y se amalgaman con determinados Estados nacionales en la competencia capitalista mundial.
@@ -19,8 +24,8 @@ Fuentes (caché en datos_cache/reaccion/):
   - partidos_redes_2026.csv: escaños en la cámara baja y posición en el gobierno, de Wikipedia (tablas de miembros de
     Patriots.eu, ECR Party y ESN Party, y fichas de partidos), 12 dic. 2026; gobiernos verificados en prensa;
   - redes_2026.csv: pertenencia a cada red (fuente por fila);
-  - V-Dem (vía Our World in Data): índice de democracia liberal, régimen político (Regimes of the World), libertad de
-    expresión y población por régimen;
+  - V-Dem (vía Our World in Data): índice de democracia liberal, régimen político (Regimes of the World) y libertad de
+    expresión;
   - ACNUR (vía Our World in Data): refugiados por país de origen y de asilo;
   - muros_wikipedia_2026-12-12.csv (Wikipedia, «Border barrier»); fronteras_2026.csv (OIM, DHS/ICE);
   - oligarcas_2026.csv (Thiel, Karp/Palantir, Musk; fuente por fila);
@@ -91,16 +96,6 @@ def construir(dir_res=None, dir_site=None, descarga=False):  # noqa: ARG001  (to
     LDI = _owid('owid_democracia_liberal_vdem.csv', 'libdem_vdem__estimate_best')
     REG = _owid('owid_regimenes_vdem.csv', 'regime_row_owid')
     EXP = _owid('owid_libertad_expresion_vdem.csv', 'freeexpr_vdem__estimate_best')
-    pr = pd.read_csv(os.path.join(DIR, 'owid_poblacion_regimen_vdem.csv'))
-    w = pr[pr.entity == 'World'].set_index('year')
-    cols = ['population_regime__category_closed_autocracy', 'population_regime__category_electoral_autocracy',
-            'population_regime__category_electoral_democracy', 'population_regime__category_liberal_democracy']
-    serie_reg = []
-    for a in range(1990, 2026):
-        if a in w.index:
-            v = w.loc[a, cols].astype(float); t = v.sum()
-            serie_reg.append(dict(anio=a, autocracia_cerrada=_n(100 * v.iloc[0] / t), autocracia_electoral=_n(100 * v.iloc[1] / t),
-                                  democracia_electoral=_n(100 * v.iloc[2] / t), democracia_liberal=_n(100 * v.iloc[3] / t)))
     # ---- refugiados (ACNUR vía OWID)
     RA = _owid('owid_refugiados_asilo.csv', 'refugees')
     RO = _owid('owid_refugiados_origen.csv', 'refugees')
@@ -161,17 +156,16 @@ def construir(dir_res=None, dir_site=None, descarga=False):  # noqa: ARG001  (to
     O = pd.read_csv(os.path.join(DIR, 'oligarcas_2026.csv'))
     F = pd.read_csv(os.path.join(DIR, 'fronteras_2026.csv'))
     fr = {(r.serie, int(r.anio)): r.valor for r in F.itertuples()}
-    ult = serie_reg[-1]
-    v2005 = next(r for r in serie_reg if r['anio'] == 2005)
+    # países donde estas fuerzas encabezan, integran o sostienen el gobierno, y cuántos clasifica V-Dem como democracias
+    # (códigos 2 y 3). La clasificación de regímenes sólo se usa para este recuento: decisión de Pablo del 22 dic. 2026.
+    gob = [k for k, v in paises.items() if v.get('posicion') in ('encabeza', 'gobierno', 'apoyo')]
     resumen = dict(
         n_partidos=int(len(P)), n_paises_partidos=int(P.iso3.nunique()),
         n_paises_red=int(len(set(R.iso3) | set(P.iso3))),
         encabeza=sorted(k for k, v in paises.items() if v.get('posicion') == 'encabeza'),
         gobierno=sorted(k for k, v in paises.items() if v.get('posicion') in ('gobierno', 'apoyo')),
         escudo=sorted(R[R.red == 'escudo'].iso3),
-        autocracia_pct=_n(ult['autocracia_cerrada'] + ult['autocracia_electoral']),
-        autocracia_pct_2005=_n(v2005['autocracia_cerrada'] + v2005['autocracia_electoral']),
-        democracia_liberal_pct=ult['democracia_liberal'], democracia_liberal_pct_2005=v2005['democracia_liberal'],
+        n_gob=len(gob), n_gob_democracias=sum(paises[k].get('regimen') in (2, 3) for k in gob),
         muertes_migrantes_2025=int(fr[('muertes_migrantes', 2025)]), muertes_migrantes_2024=int(fr[('muertes_migrantes', 2024)]),
         muertes_migrantes_acum=int(fr[('muertes_migrantes_acum', 2025)]),
         deportaciones_ice_2026=int(fr[('deportaciones_ice', 2026)]), deportaciones_ice_2024=int(fr[('deportaciones_ice', 2024)]),
@@ -187,9 +181,8 @@ def construir(dir_res=None, dir_site=None, descarga=False):  # noqa: ARG001  (to
                        transferencia_icio_pct_2024=v.get('icio_pct')) for k, v in sorted(paises.items())]
                  ).to_csv(os.path.join(dir_res, 'reaccion_paises.csv'), index=False)
     P.to_csv(os.path.join(dir_res, 'reaccion_partidos.csv'), index=False)
-    pd.DataFrame(serie_reg).to_csv(os.path.join(dir_res, 'reaccion_regimenes_mundo.csv'), index=False)
 
-    out = dict(resumen=resumen, cruces=cruces, paises=paises, arcos=arcos, regimenes=serie_reg,
+    out = dict(resumen=resumen, cruces=cruces, paises=paises, arcos=arcos,
                top_origen=top_origen, top_asilo=top_asilo, muros=M.astype(object).where(M.notna(), None).values.tolist(),
                oligarcas=O.astype(object).where(O.notna(), None).values.tolist(),
                fronteras=F.astype(object).where(F.notna(), None).values.tolist(), teatros=sorted(TEATROS))

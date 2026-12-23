@@ -873,8 +873,7 @@ window.GLOBO_TEXTOS = {
   "color_sanciones": "Sanctions received (designations on lists of the US, the EU and their allies; log scale)",
   "color_reaccion_pos": "New forms of reaction: position in government (Dec. 2026)",
   "color_reaccion_esc": "Seats of the parties in the new reaction’s networks (% of lower house)",
-  "color_democracia_d": "Change in the liberal democracy index, 2015–2025 (V-Dem)",
-  "color_regimen": "Political regime, 2025 (V-Dem)",
+  "color_democracia_d": "Advance or retreat of liberal mediations, 2015–2025 (V-Dem index)",
   "color_refugiados_origen": "Refugees by country of origin (per thousand inhabitants; log scale)",
   "color_refugiados_asilo": "Refugees hosted (per thousand inhabitants; log scale)",
   "color_huelgas": "Working days lost to strikes per thousand workers (ILO)",
@@ -1061,7 +1060,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "riqueza",
     "titulo": "Billionaires and monopolies",
-    "texto": "In 2026, 3,428 billionaires owned 20.1 trillion dollars, compared with 470 and less than one trillion in 2000. It is fictitious capital: a title to future surplus value. Measured in labour time, it equals more than half of all the surplus labour humanity produces in a year. The richest 1% of the world holds 42% of the wealth; the poorest 50%, less than 1%. The gold circles mark where billionaires live; the squares, the headquarters of the 50 largest corporations; the arcs, the profit that AI corporations appropriate across the world."
+    "texto": "In 2026, 3,428 billionaires owned 20.1 trillion dollars, compared with 470 and less than one trillion in 2000. That fortune concentrates social conditions of production and enormous masses of surplus labour already performed, and on the stock market it also anticipates future surplus value. In labour time, it equals more than half of all the surplus labour humanity produces in a year. The richest 1% of the world holds 42% of the wealth; the poorest 50%, less than 1%. The gold circles mark where billionaires live; the squares, the headquarters of the 50 largest corporations; the arcs, the profit that AI corporations appropriate across the world."
    },
    {
     "clave": "salud",
@@ -1081,12 +1080,12 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "reaccion",
     "titulo": "New forms of reaction",
-    "texto": "Parties in the new reaction’s networks —Patriots for Europe, ECR, ESN, the Madrid Forum, CPAC and the Shield of the Americas— lead the government in seven countries, among them the US, Italy and Argentina. In 2025, 74% of the world’s population lived under autocratic regimes, against half in 2005. The panel shows the debate about their nature, the networks, the tech oligarchs and the border regime."
+    "texto": "Parties in the new reaction’s networks —Patriots for Europe, ECR, ESN, the Madrid Forum, CPAC and the Shield of the Americas— lead the government in seven countries, among them the US, Italy and Argentina. They are not to be confused with the states where capitalist modernisation has not developed in the form of liberal mediations: they grow above all within those mediations. The panel shows the debate about their nature, the networks, the tech oligarchs and the border regime."
    },
    {
     "clave": "reaccion_imperialismo",
     "titulo": "Reaction and imperialism",
-    "texto": "The new reaction’s networks (coloured arcs), military bases abroad and border walls (white arcs), over the change in liberal democracy since 2015. The networks are knotted in the US and western Europe; the parties of these networks weigh more in the economies that receive labour time in trade than in those that cede it. Where they govern, military spending has risen more since 2015, while almost nine in ten refugees flee the countries where the ongoing wars of contemporary capitalism are fought."
+    "texto": "The new reaction’s networks (coloured arcs), military bases abroad and border walls (white arcs), over the advance or retreat of liberal mediations since 2015. The networks are knotted in the US and western Europe; the parties of these networks weigh more in the economies that receive labour time in trade than in those that cede it. Where they govern, military spending has risen more since 2015, while almost nine in ten refugees flee the countries where the ongoing wars of contemporary capitalism are fought."
    },
    {
     "clave": "antagonismo",
@@ -1223,11 +1222,10 @@ window.GLOBO_TEXTOS = {
   "parrafo": "The map groups under the name \"new forms of reaction\" the parties, movements and governments that take part in the documented international networks of the new right: Patriots for Europe, the European Conservatives and Reformists (ECR) with their global partners, Europe of Sovereign Nations (ESN), the Madrid Forum, CPAC with its international editions and the Shield of the Americas. The criterion is not a classification of my own invention; rather, I give an account here of the international network that the new forms of reaction themselves form, strengthen and articulate on a world scale. The panel shows their electoral strength, their governments, their ties to the tech oligarchs, the border regime and their relation to imperialism.",
   "mil": "thousand",
   "c_encabeza": "countries where these networks lead the government (Dec. 2026): {l}",
-  "c_autocracia": "of the world’s population lived under autocratic regimes in 2025 ({a}% in 2005; V-Dem)",
   "c_migrantes": "migrants dead or missing on the routes in 2025 (IOM); over {t} thousand since 2014",
-  "c_deport": "thousand ICE deportations in fiscal year 2026, a record ({a} thousand in 2024)",
+  "c_deport": "ICE deportations in fiscal year 2026, a record ({a} thousand in 2024)",
   "h_debate": "An open debate about their nature",
-  "debate": "There is no agreement on what to call the phenomenon or on its historical specificity. People speak of neo-fascism; of \"post-fascism\" (Traverso), to stress the fascist roots of some forces without identifying them with interwar fascism; of \"late fascism\" (Toscano) and \"disaster nationalism\" (Seymour); in political science, of the \"populist radical right\" (Mudde), the category most datasets use. The map uses \"new forms of reaction\" as a broad name and leaves that discussion open. The network criterion leaves out forces the literature also discusses —Modi’s BJP, Erdoğan’s government, Putin’s regime—; the V-Dem colours show autocratisation there too.",
+  "debate": "There is no agreement on what to call the phenomenon or on its historical specificity. People speak of neo-fascism; of \"post-fascism\" (Traverso), to stress the fascist roots of some forces without identifying them with interwar fascism; of \"late fascism\" (Toscano) and \"disaster nationalism\" (Seymour); in political science, of the \"populist radical right\" (Mudde), the category most datasets use. The map uses \"new forms of reaction\" as a broad name and leaves that discussion open. The network criterion leaves out forces the literature also discusses: Modi’s BJP, Erdoğan’s government and Putin’s regime.",
   "h_redes": "The networks",
   "red_patriotas": "Patriots for Europe",
   "red_ecr": "European Conservatives and Reformists (ECR)",
@@ -1259,24 +1257,17 @@ window.GLOBO_TEXTOS = {
   "l_traverso": "<b>Traverso.</b> \"Post-fascism\" (<i>The New Faces of Fascism</i>) is a transitional phenomenon: some forces have fascist roots but act within democratic institutions, without mass militias or a totalitarian state project, and Islamophobia takes the place antisemitism once held. Read this way, the data show a heterogeneous phenomenon, still open, that may settle into authoritarian democracies or lead to something new.",
   "l_propia": "<b>The thesis’s reading.</b> The thesis does not seek one more definition of contemporary fascism: it asks what objective necessities the present articulation of the countertendencies imposes, and to what extent the new forms of reaction are the political expression and administration of those necessities. Where capital reconstitutes its limits at a higher stage of productivity and destructiveness, those necessities are the management of surplus populations (walls, deportations, prisons), control of the planetary mine and of value chains (the Shield of the Americas, Venezuela), rearmament as a field of accumulation, and the fusion of tech capital with state violence embodied by Palantir: a post-neoliberal, ultra-technological, neo-Malthusian capitalism of crisis. These groups amalgamate with particular nation-states in world capitalist competition: the United States and Israel, with their allies, are the state bulwarks of the new reaction in the West, as the network shows (the Republican Party and Likud among the partners of ECR and the Patriots, CPAC in Israel). Faced with revolt, all fractions of order tend to unite in a party of order. <span class=\"muted\">(Summary prepared from the thesis and from <i>Revuelta, capital y praxis social</i>; pending Pablo’s review.)</span>",
   "h_imperialismo": "Reaction and imperialism",
-  "imperialismo": "Of the {rn} economies that receive labour time in trade (ICIO, 2024), {re} have parties of these networks with at least 5% of seats and {rg} have them in government; of the {cn} that cede it, {ce} and {cg}. In the {ng} countries where these forces lead, sit in or support the government, median military spending is {gg}% of GDP in 2025 (rest: {gr}%) and has risen {dg} points since 2015 (rest: {dr}); V-Dem’s liberal democracy index changed by a median {lg} between 2015 and 2025 (rest: {lr}) and freedom of expression by {eg} (rest: {er}). In NATO, the Hague summit (2025) set a target of 5% of GDP by 2035. Of the {rt} million refugees recorded by UNHCR in {ra}, {rp}% flee the countries where the ongoing wars are fought; reaction in the destination countries makes that population the target of its politics. These are magnitudes side by side, not causal relations: position in government is as of December 2026 and the cases are few.",
+  "imperialismo": "Of the {rn} economies that receive labour time in trade (ICIO, 2024), {re} have parties of these networks with at least 5% of seats and {rg} have them in government; of the {cn} that cede it, {ce} and {cg}. In the {ng} countries where these forces lead, sit in or support the government, median military spending is {gg}% of GDP in 2025 (rest: {gr}%) and has risen {dg} points since 2015 (rest: {dr}); the V-Dem index that the map reads as a measure of liberal mediations changed by a median {lg} between 2015 and 2025 (rest: {lr}) and freedom of expression by {eg} (rest: {er}). In NATO, the Hague summit (2025) set a target of 5% of GDP by 2035. Of the {rt} million refugees recorded by UNHCR in {ra}, {rp}% flee the countries where the ongoing wars are fought; reaction in the destination countries makes that population the target of its politics. These are magnitudes side by side, not causal relations: position in government is as of December 2026 and the cases are few.",
   "h_fronteras": "Border regime",
   "fronteras": "The Wikipedia list records {m} border walls and fences totalling some {km} thousand kilometres (the longest: China–Vietnam and Myanmar, India–Bangladesh, Pakistan–Afghanistan, Mexico–US). The IOM documented {d25} migrants dead or missing in 2025 ({d24} in 2024, the record) and {ac} since 2014, a minimum of the real number. ICE deported {ice} people in fiscal year 2026 ({ice24} in 2024) and at one point held more than {det} in detention.",
   "top_origen": "Refugees by country of origin, {a} (UNHCR; excluding Palestine refugees under UNRWA’s mandate)",
   "en_guerra": "ongoing war",
-  "h_autocracia": "Autocratisation",
-  "autocracia": "In {a}, according to V-Dem, {ac}% of the world’s population lived in closed autocracies, {ae}% in electoral autocracies, {de}% in electoral democracies and {dl}% in liberal democracies; in 2005, autocracies held {au5}% and liberal democracies {dl5}%.",
   "nota": "Sources: Wikipedia (members of Patriots.eu, ECR Party, ESN Party, Madrid Forum; party pages; \"Border barrier\"), 12 December 2026; press for governments and networks (VOA, CBS, CS Monitor, AP); V-Dem v16 and UNHCR, via Our World in Data; IOM, Missing Migrants Project; DHS/ICE; Palantir (2025 results), FEC and press for the oligarchs. Each figure with its source in datos_cache/reaccion/.",
   "arco_muro": "built by {a}",
   "fila_redes": "new reaction networks",
   "fila_partidos": "parties (seats)",
-  "fila_ldi": "liberal democracy (V-Dem, 2025)",
+  "fila_ldi": "liberal mediations (V-Dem index, 2025)",
   "desde_2015": "since 2015",
-  "fila_regimen": "regime (V-Dem, 2025)",
-  "reg_autocracia_cerrada": "closed autocracy",
-  "reg_autocracia_electoral": "electoral autocracy",
-  "reg_democracia_electoral": "electoral democracy",
-  "reg_democracia_liberal": "liberal democracy",
   "fila_ref_origen": "refugees originating",
   "fila_ref_asilo": "refugees hosted",
   "por_mil": "per thousand"
@@ -1413,7 +1404,7 @@ window.GLOBO_TEXTOS = {
  },
  "riqueza": {
   "titulo": "Billionaires, monopolies and the concentration of wealth",
-  "parrafo": "In {anio}, {n} billionaires owned {f} trillion dollars; in 2000 there were {n2000}, with {f2000} trillion. That fortune is mostly fictitious capital: shares and other titles that confer a right to appropriate future surplus value. Divided by the average value of an hour of labour in the world ({mu} dollars in {amu}), it equals {horas} billion hours: {pct}% of all the surplus labour humanity produces in a year. It is not surplus labour produced, but a claim on what is to come.",
+  "parrafo": "In {anio}, {n} billionaires owned {f} trillion dollars; in 2000 there were {n2000}, with {f2000} trillion. That fortune results from the concentration and monopolisation of the social conditions of production and from enormous masses of surplus labour already performed. In the form of shares and other titles, it also anticipates future surplus value. Divided by the average value of an hour of labour in the world ({mu} dollars in {amu}), it equals {horas} billion hours: {pct}% of all the surplus labour humanity produces in a year. The figure does not separate one part from the other.",
   "billonarios": "billionaires",
   "de_las_50": "of the 50 largest corporations",
   "bill_usd": "USD trillion",

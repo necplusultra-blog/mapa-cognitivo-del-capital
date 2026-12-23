@@ -2684,9 +2684,6 @@ content:
           - name: color_democracia_d
             label: "color democracia d"
             type: string
-          - name: color_regimen
-            label: "color regimen"
-            type: string
           - name: color_refugiados_origen
             label: "color refugiados origen"
             type: text
@@ -3323,9 +3320,6 @@ content:
           - name: c_encabeza
             label: "c encabeza"
             type: text
-          - name: c_autocracia
-            label: "c autocracia"
-            type: text
           - name: c_migrantes
             label: "c migrantes"
             type: text
@@ -3446,12 +3440,6 @@ content:
           - name: en_guerra
             label: "en guerra"
             type: string
-          - name: h_autocracia
-            label: "h autocracia"
-            type: string
-          - name: autocracia
-            label: "autocracia"
-            type: text
           - name: nota
             label: "nota"
             type: text
@@ -3469,21 +3457,6 @@ content:
             type: string
           - name: desde_2015
             label: "desde 2015"
-            type: string
-          - name: fila_regimen
-            label: "fila regimen"
-            type: string
-          - name: reg_autocracia_cerrada
-            label: "reg autocracia cerrada"
-            type: string
-          - name: reg_autocracia_electoral
-            label: "reg autocracia electoral"
-            type: string
-          - name: reg_democracia_electoral
-            label: "reg democracia electoral"
-            type: string
-          - name: reg_democracia_liberal
-            label: "reg democracia liberal"
             type: string
           - name: fila_ref_origen
             label: "fila ref origen"

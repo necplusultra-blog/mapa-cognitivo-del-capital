@@ -2,7 +2,7 @@
 
 ## v2.0.0 (diciembre de 2026)
 
-Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógica. Incluye todo lo anotado abajo como v1.3.0, que no llegó a publicarse como versión aparte. Los textos anteriores del sitio no cambian.
+Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógica. Incluye todo lo anotado abajo como v1.3.0, que no llegó a publicarse como versión aparte. Los textos anteriores del sitio no cambian, salvo los que se anotan abajo.
 
 **Diseño**
 
@@ -21,6 +21,11 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - Kosovo entra en `antagonismo_paises.csv` con sus dos episodios fuertes («sin medición»). Se corrige la referencia de Chatham House sobre el oro y la guerra en Sudán (Soliman y Baldo, 2025).
 - **Teléfono**: las tablas anchas avisan que se deslizan y dejan fija la primera columna; la lámina para imprimir ya no se desborda.
 - Imagen para compartir, icono, dirección canónica y descripción en todas las páginas (`contenido/sitio.yml`, editable en Pages CMS). Los gráficos de contratendencias tienen nombre para los lectores de pantalla.
+
+**Billonarios y nuevas formas de reacción** (22 de diciembre, decisiones de Pablo Jiménez Cea)
+
+- La fortuna de los billonarios resulta de la concentración y monopolización de las condiciones sociales de la producción y de enormes masas de plustrabajo ya realizado; en la forma de títulos anticipa además plusvalor futuro. Antes el sitio la reducía a esa anticipación. Dato nuevo: qué parte del precio de las acciones de las corporaciones no financieras de EE.UU. tiene detrás capital acumulado (`riqueza_patrimonio_acciones.csv`, Reserva Federal, 1948–2026).
+- La categoría «autocracia» sale de la sección de la reacción y del Globo. El gráfico de regímenes políticos deja su lugar a los escaños de las redes de la nueva reacción en 36 países. Del índice de democracia liberal de V-Dem se conserva la medida, leída como avance o retroceso de las mediaciones liberales. Se retira `reaccion_regimenes_mundo.csv`.
 
 **Lectura al día** (22 de diciembre)
 

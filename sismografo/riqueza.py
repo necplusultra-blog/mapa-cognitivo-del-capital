@@ -1,9 +1,10 @@
 """Billonarios, grandes monopolios y concentración de la riqueza (11 dic. 2026; decisiones de Pablo).
 
 Pablo pidió: concentración por país (World Inequality Database), billonarios, grandes monopolios y la riqueza en
-tiempo de trabajo; la riqueza de los billonarios se presenta como capital ficticio, título sobre plusvalor futuro: su
-equivalente en horas mide ese derecho de apropiación, no plustrabajo producido. Fuentes de las listas: Wikipedia
-(basada en Forbes y Fortune), por su licencia libre.
+tiempo de trabajo. Precisión de Pablo (22 dic. 2026): la fortuna de los billonarios resulta de la concentración y
+monopolización de las condiciones sociales de la producción y de enormes masas de plustrabajo ya realizado; en la forma de
+títulos anticipa además plusvalor futuro. Su equivalente en horas no separa una parte de la otra. Fuentes de las listas:
+Wikipedia (basada en Forbes y Fortune), por su licencia libre.
   - WID (CC BY 4.0): parte del 1 %, del 10 % y del 50 % más pobre en la riqueza neta y en el ingreso antes de impuestos,
     adultos, reparto igual dentro de la pareja (datos_cache/riqueza/wid_concentracion.csv);
     el mundo (WLD): riqueza a tipos de cambio de mercado e ingreso en paridad de poder adquisitivo (archivo del 18 dic. 2026);
@@ -12,15 +13,21 @@ equivalente en horas mide ese derecho de apropiación, no plustrabajo producido.
   - Fortune Global 500 2026, vía Wikipedia: las 50 mayores corporaciones por ingresos;
   - diez mayores corporaciones por capitalización bursátil, 2000–2026 (Wikipedia);
   - Banco Mundial: capitalización de las empresas cotizadas del mundo (CM.MKT.LCAP.CD);
+  - Reserva Federal, cuentas Z.1 (vía FRED): patrimonio neto a costo de reposición (TNWMVBSNNCB) y valor de mercado de las
+    acciones (NCBEILQ027S) de las corporaciones no financieras de EE.UU.: qué parte del precio de las acciones tiene detrás
+    capital acumulado y qué parte es anticipación;
   - estimación central del mapa: μ̄ (valor medio de una hora de trabajo) y masa bruta de plustrabajo (data/guerra.json).
 """
-import json, os, urllib.request
+import json, os, tempfile, urllib.request
 import numpy as np
 import pandas as pd
+
+from .descarga import fred_csv
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(RAIZ, 'datos_cache', 'riqueza')
 WB = os.path.join(DIR, 'banco_mundial_capitalizacion.csv')
+FED = os.path.join(DIR, 'fed_patrimonio_acciones.csv')
 
 
 def _n(x, d=1):
@@ -38,6 +45,25 @@ def capitalizacion_mundial(descarga):
         except Exception as e:  # noqa: BLE001
             print('Banco Mundial (capitalización): se usa la copia guardada', repr(e))
     return pd.read_csv(WB) if os.path.exists(WB) else pd.DataFrame(columns=['anio', 'capitalizacion_mundial_mmusd'])
+
+
+def patrimonio_acciones(descarga):
+    """Patrimonio neto (a costo de reposición) y valor de las acciones de las no financieras de EE.UU., promedio de los
+    trimestres de cada año, en billones de USD. Copia guardada en datos_cache/riqueza."""
+    if descarga or not os.path.exists(FED):
+        try:
+            with tempfile.TemporaryDirectory() as tmp:      # con el mismo descargador que las demás series de FRED
+                if not fred_csv('TNWMVBSNNCB,NCBEILQ027S', tmp): raise IOError('FRED no respondió')
+                q = pd.read_csv(os.path.join(tmp, 'TNWMVBSNNCB,NCBEILQ027S.csv'), na_values='.')
+            q['anio'] = q.iloc[:, 0].str[:4].astype(int)
+            q = q.dropna(subset=['TNWMVBSNNCB', 'NCBEILQ027S'])
+            a = q.groupby('anio').agg(patrimonio_neto_bill=('TNWMVBSNNCB', 'mean'), acciones_bill=('NCBEILQ027S', 'mean'), trimestres=('anio', 'size')).reset_index()
+            a[['patrimonio_neto_bill', 'acciones_bill']] /= 1e6
+            a['patrimonio_pct_acciones'] = 100 * a.patrimonio_neto_bill / a.acciones_bill
+            a[a.anio >= 1948].to_csv(FED, index=False, float_format='%.5g')
+        except Exception as e:  # noqa: BLE001
+            print('Reserva Federal (patrimonio y acciones): se usa la copia guardada', repr(e))
+    return pd.read_csv(FED)
 
 
 def construir(dir_res=None, dir_site=None, descarga=False):
@@ -104,6 +130,10 @@ def construir(dir_res=None, dir_site=None, descarga=False):
     resumen.update(wid_ing10_mer=_n(mer.ing_top10_mer.iloc[-1]), wid_ing50_mer=_n(mer.ing_base50_mer.iloc[-1]))
     lc = S.dropna(subset=['cap_mundial_bill'])
     if len(lc): resumen.update(cap_mundial_bill=lc.cap_mundial_bill.iloc[-1], cap_mundial_pct_masa=lc.cap_mundial_pct_masa.iloc[-1], anio_cap_mundial=int(lc.anio.iloc[-1]))
+    # las dos partes del precio de las acciones: capital acumulado y anticipación (no financieras de EE.UU.)
+    PA = patrimonio_acciones(descarga); PA.to_csv(os.path.join(dir_res, 'riqueza_patrimonio_acciones.csv'), index=False)
+    pa = PA.set_index('anio').patrimonio_pct_acciones
+    resumen.update(patrimonio_pct_acciones=_n(pa.iloc[-1], 0), patrimonio_anio=int(pa.index[-1]), patrimonio_pct_acciones_1982=_n(pa.loc[1982], 0))
     out = dict(resumen=resumen, serie=serie, wid=wid, wid_mundo=wid_mundo, billonarios=billonarios, top10_personas=BT.to_dict(orient='records'), monopolios=monopolios)
     with open(os.path.join(dir_site, 'data', 'riqueza.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False, default=lambda o: None)
