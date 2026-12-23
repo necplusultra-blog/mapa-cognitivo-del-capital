@@ -11,6 +11,8 @@ The preceding sections follow surplus labour: its rate, its mass, its distributi
 
 In 2024 the world produced 5,037 plant kilocalories per person per day, 2.1 times the average requirement. That same year, 659 million people were chronically undernourished and 822 million were living on less than three dollars a day. The two series do not contradict each other. In capitalist society food counts as wealth only in so far as it is a commodity, and it reaches those who can realise it as such. Need without money is not demand. Marx put it this way when discussing overproduction: ‘Too much wealth is not produced. But too much wealth is periodically produced in its capitalist, antagonistic forms’ (Marx, 2021, p. 331).
 
+[[figura granero]]
+
 The figure should not be asked for more than it gives. That production is equivalent to the calories 17.2 billion people would need describes neither a diet nor a plan for distribution. Nor is hunger a countertendency, a mechanism that by itself raises the rate of profit. It is the way in which the non-identity between material wealth and its value form becomes visible in the bodies of a part of humanity. And it is a breaking point: subsistence revolts break out when the price of the means of life goes up.
 
 ### A value with a history
@@ -22,6 +24,8 @@ While that content expands, it is spread over more wages. In Marx’s time, the 
 ### The time that no wage records
 
 Beneath paid labour there is another kind. In the 69 countries with a time-use survey, the median is 4.2 hours a day of domestic and care work for women and 1.8 for men. Worldwide, women’s hours add up to 2.2 times the mass of surplus labour that this map measures. The comparison sets two magnitudes side by side; it does not add surplus value to the account.
+
+[[figura cuidados]]
 
 That time is essential to reproduce the working class, and capital receives it free of charge. It receives it as it receives language, thought or the forces that spring from socially combined labour: nor ‘is the worker paid because he can think’ (Marx, 2016a, p. 303). On this point the reading departs from that of Fortunati, for whom care produces value. And it distinguishes care from the labour without a money wage that a capital exploits directly in the mine, the workshop or the field of the criminal branch, which does produce surplus value. Care is not exchanged for capital: it sustains those who valorise it. The fact that it is free also has a precise social form. It falls on women, and every cut to a school, a hospital or a pension returns to households labour that used to be paid for.
 

@@ -1,0 +1,25 @@
+# Figuras de la Lectura: qué gráficos lleva cada una y a qué sección del sitio remite «Cómo se calcula». Los títulos y los pies se
+# escriben en contenido/figuras.yml (editable en el CMS). Una figura aparece donde el texto de la Lectura dice [[figura clave]].
+# graficos: identificadores que dibujan site/app.js o site/figuras.js, con su leyenda si la tienen. panel: uno al lado del otro.
+# fuente: gráfico de los capítulos cuya línea de fuente se repite aquí (si falta, la del primer gráfico).
+- { clave: especificaciones, graficos: [{ id: c-f-haz }], seccion: explorador, fuente: c-bandas }
+- { clave: dos-caras, graficos: [{ id: c-f-tasa }, { id: c-f-masa }], panel: true, seccion: masa-tasa, fuente: c-masa }
+- { clave: seis-medidas, graficos: [{ id: c-ref, leyenda: l-ref }], seccion: referencias }
+- { clave: jornada, graficos: [{ id: c-sem, leyenda: l-sem }], seccion: tiempo }
+- { clave: fuerza-productiva, graficos: [{ id: c-fz, leyenda: l-fz }], seccion: fuerzas }
+- { clave: minutos, graficos: [{ id: c-fzw, leyenda: l-fzw }], seccion: fuerzas }
+- { clave: masa-mundial, graficos: [{ id: c-hm, leyenda: l-hm }], seccion: horas-mundo }
+- { clave: plusvalor-mundial, graficos: [{ id: c-hme, leyenda: l-hme }], seccion: horas-mundo }
+- { clave: tasa-mundial, graficos: [{ id: c-mundo, leyenda: l-mundo }], seccion: mundo }
+- { clave: comercio, graficos: [{ id: c-tf-icom, leyenda: l-tf-icom }], seccion: transformacion }
+- { clave: rupturas, graficos: [{ id: c-quiebres }], seccion: quiebres }
+- { clave: ia, graficos: [{ id: c-ia2, leyenda: l-ia2 }], seccion: ia }
+- { clave: proletariado, graficos: [{ id: c-f-obreros }, { id: c-f-obreros-m }], panel: true, seccion: horas-mundo, fuente: c-hm }
+- { clave: masa-neta, graficos: [{ id: c-rn, leyenda: l-rn }], seccion: horas-mundo }
+- { clave: fases, graficos: [{ id: c-ct-fases-i, leyenda: l-ct-fases-i }], seccion: contratendencias }
+- { clave: granero, graficos: [{ id: c-granero, leyenda: l-granero }], seccion: granero }
+- { clave: cuidados, graficos: [{ id: c-mujeres, leyenda: l-mujeres }], seccion: mujeres }
+- { clave: fortunas, graficos: [{ id: c-riqueza, leyenda: l-riqueza }], seccion: riqueza }
+- { clave: gasto-militar, graficos: [{ id: c-f-guerra }], seccion: guerra, fuente: c-guerra }
+- { clave: china, graficos: [{ id: c-china-indices, leyenda: l-china-indices }], seccion: china }
+- { clave: revueltas, graficos: [{ id: c-antag, leyenda: l-antag }], seccion: antagonismo }

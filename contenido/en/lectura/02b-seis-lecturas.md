@@ -7,6 +7,8 @@ menu: Six readings of the same data
 
 The currents in the Marxist debate on the rate of profit are not distinguished only by their definitions. Each isolates one moment of the movement that the series record and turns it into the centre of its diagnosis. Having them read the same data —the [chart and cards on the main page](./#referencias)— makes it possible to see what each one captures and what it leaves out. They are grouped here by the moment they privilege.
 
+[[figura seis-medidas]]
+
 ### The tendency: Kliman, Roberts and Carchedi
 
 Kliman (2012), Roberts (2016) and Carchedi and Roberts (2018; 2022) read the series as confirmation of a long-term fall. The data bear them out on one decisive point. In the broad measures of surplus value, the US rate in 2025 is still below that of 1948: by 27% with fixed capital, by 22% with total capital advanced. The net world rate from the Penn World Table falls from 8.5% in 2007 to 5.2% in 2023. And between 2004 and 2016 the rate falls in all the business specifications in the set. Recomputed with each author’s definition and current data ([the recomputed series](./#replicacion)), the changes Roberts (2018) published are reproduced almost exactly: −20% between 1965 and 1982 and +8% between 1982 and 1997, at historical cost. And measured by property income or by total profit over capital at historical cost, as Kliman measures it, the corporate rate does not recover between 1982 and 1997 (−13% and −15%).

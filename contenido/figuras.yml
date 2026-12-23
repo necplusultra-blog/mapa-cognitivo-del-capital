@@ -1,0 +1,71 @@
+# Títulos y pies de las figuras de la Lectura. Se editan en Pages CMS («Lectura: figuras») o aquí. No cambiar «clave».
+# Cada figura aparece donde el texto de la Lectura dice [[figura clave]]: para moverla, mover esa línea; para quitarla, borrarla.
+# La fuente y el enlace «Cómo se calcula» los pone el sitio, con los mismos datos del capítulo correspondiente.
+rotulo: 'Figura {n}'
+enlace: Cómo se calcula
+figuras:
+  - clave: especificaciones
+    titulo: Las 288 especificaciones de la tasa de ganancia de EE.UU.
+    pie: Cada línea fina es una manera de calcular la tasa, medida respecto de su propio promedio (100). La línea clara es la mediana.
+  - clave: dos-caras
+    titulo: Las dos caras de la ley
+    pie: En la tasa, la banda reúne las cuatro quintas partes centrales de las especificaciones. La masa está en miles de millones de dólares de 2017.
+    paneles: ['La tasa de ganancia de EE.UU. (100 = promedio del periodo)', 'La masa de plusvalor de EE.UU., en poder de compra']
+  - clave: seis-medidas
+    titulo: Seis medidas de la tasa de ganancia de EE.UU., una por lectura
+    pie: Cada serie sigue la definición de la corriente que le da nombre, con los datos de hoy. El nivel depende de qué se cuenta como ganancia y como capital.
+  - clave: jornada
+    titulo: La jornada de 40 horas del obrero productivo de EE.UU.
+    pie: El plustrabajo crece en las mismas horas que pierde el trabajo necesario. La semana media pagada es otra medida, que promedia empleos de tiempo completo y parcial.
+  - clave: fuerza-productiva
+    titulo: El trabajo necesario efectivo y el que bastaría para el salario de 1972
+    pie: Horas por semana de 40. La distancia entre esas dos líneas volvió a los obreros como mayor consumo; el resto del tiempo liberado se convirtió en plustrabajo.
+  - clave: minutos
+    titulo: El trabajo productivo del mundo, repartido entre todos sus habitantes
+    pie: Minutos diarios por habitante. No es la jornada de nadie, es una proporción social. La línea punteada usa población proyectada.
+  - clave: masa-mundial
+    titulo: La masa mundial de plustrabajo
+    pie: Miles de millones de horas al año. Desde 2015 (línea punteada) la serie se prolonga con otras fuentes.
+  - clave: plusvalor-mundial
+    titulo: La tasa de plusvalor mundial, bruta y neta de depreciación
+    pie: Horas de plustrabajo por hora de trabajo necesario. La neta descuenta el capital fijo consumido.
+  - clave: tasa-mundial
+    titulo: La tasa de ganancia mundial, con China y sin China
+    pie: Tres medidas ponderadas por el capital de cada país. Cada una se dibuja con China y sin ella.
+  - clave: comercio
+    titulo: Horas de trabajo recibidas y entregadas en el comercio mundial
+    pie: Miles de millones de horas al año, contando el trabajo contenido en los insumos. Por encima de cero, el país recibe más trabajo del que entrega; por debajo, entrega más del que recibe.
+  - clave: rupturas
+    titulo: Los años en que se quiebra la tasa de ganancia de EE.UU.
+    pie: La altura indica cuántas especificaciones registran una ruptura ese año.
+  - clave: ia
+    titulo: Lo que se apropian las ocho corporaciones de la inteligencia artificial
+    pie: Su parte, en porcentaje, de las ganancias corporativas y de la inversión privada de EE.UU., y de la masa mundial de ganancia bruta.
+  - clave: proletariado
+    titulo: El proletariado productor de plusvalor
+    pie: Millones de personas. En EE.UU., obreros de producción y no supervisores empleados por capital productivo; en el mundo, asalariados productivos (la línea punteada, desde 2015, prolonga la serie con otras fuentes).
+    paneles: ['EE.UU., 1972–{fin}', 'El mundo, 2000–{finm}']
+  - clave: masa-neta
+    titulo: La masa mundial neta de plustrabajo, con seis estimaciones de la depreciación
+    pie: Miles de millones de horas al año. Las seis crecen con fuerza hasta 2018 y poco desde entonces.
+  - clave: fases
+    titulo: Qué empuja y qué frena la tasa de ganancia de EE.UU. en cada fase
+    pie: Aporte de cada factor al cambio de la tasa entre el primer y el último año de la fase. Por encima de cero la empuja hacia arriba; por debajo, hacia abajo.
+  - clave: granero
+    titulo: Las calorías que el mundo produce y las que necesita
+    pie: Kilocalorías por persona y día.
+  - clave: cuidados
+    titulo: Trabajo doméstico y de cuidados sin pago
+    pie: Horas diarias de mujeres y hombres de 15 años o más, en el último año disponible de cada país.
+  - clave: fortunas
+    titulo: La fortuna de los billonarios y el valor en bolsa de las diez mayores corporaciones
+    pie: Billones de dólares corrientes.
+  - clave: gasto-militar
+    titulo: El gasto militar como parte de la masa mundial de plustrabajo
+    pie: Gasto militar del mundo traducido a horas de trabajo, en porcentaje de la masa bruta. El eje no comienza en cero.
+  - clave: china
+    titulo: 'China desde 2000: el proletariado y la masa crecen, la tasa de ganancia cae'
+    pie: Índices, 2000 = 100.
+  - clave: revueltas
+    titulo: Los episodios fuertes de revuelta, por año
+    pie: Tienen contenido de clase explícito los que estallan por el trabajo o por la subsistencia.

@@ -15,6 +15,7 @@ En unos cinco minutos, GitHub Actions reconstruye y publica el sitio. El avance 
 - `inicio/`: la portada y los diez capítulos. Hay un archivo por sección. La presentación (`00-portada.md`), las cinco cifras (`01-cifras.md`), el alcance y el pie se ven en la portada; las demás secciones, en el capítulo que las contiene. Qué sección va en qué capítulo, y en qué orden, está en `plantillas/capitulos.yml`. Una sección nueva hay que añadirla ahí: si falta, el sitio avisa al construirse.
 - `capitulos.yml`: los nombres de los diez capítulos, las tres puertas de entrada de la portada, el contador, las pestañas del sitio (con el menú «Secciones») y los rótulos («Capítulo siguiente», «Ver en el Globo»…). En Pages CMS aparece como «Portada y capítulos (nombres y rótulos)». `{n}` es una cifra que inserta el sitio: no la borres. La versión inglesa está en `en/capitulos.yml`. Las direcciones de siempre (`index.html#guerra`) llevan solas al capítulo.
 - `aceleracion.yml`: los rótulos de las figuras del capítulo «Aceleración y subsunción real» y **los estadios**: su nombre, sus textos, las contratendencias que lo sostienen (si ese campo queda vacío, no se muestra), las crisis y los años entre los que cada franja se enciende y se apaga. En Pages CMS aparece como «Aceleración: estadios y rótulos». Los párrafos del capítulo están en `inicio/` (10n a 10q). La versión inglesa está en `en/aceleracion.yml`; si cambias los años, cámbialos también ahí.
+- `figuras.yml`: los títulos y los pies de las figuras de la Lectura. Cada figura aparece donde el texto de la Lectura dice `[[figura clave]]`, en una línea aparte: para moverla, mueve esa línea; para quitarla, bórrala. La numeración, la fuente y el enlace «Cómo se calcula» se ponen solos.
 - `lectura/`: la página «Primera lectura de los resultados», la interpretación teórica de la medición.
 - `metodologia/`: la página de metodología, también con un archivo por sección.
 - `glosario/`: la pestaña «Glosario» (símbolos, series publicadas y decisiones de los cálculos). Las tablas se llenan solas con los datos del mapa; aquí se editan los títulos y los párrafos que las rodean.
@@ -49,6 +50,7 @@ Además hay atajos para los elementos que se llenan con datos. No cambies los id
 | `{{hm-n}}` | inserta una cifra calculada |
 | `{{.hm-fin}}` | igual, para cifras que se repiten (con punto) |
 | `[[grafico c-hm]]` | dibuja un gráfico |
+| `[[figura jornada]]` | en la Lectura, una figura numerada con su título, su pie y su fuente (`figuras.yml`) |
 | `[[leyenda l-hm]]` | la leyenda de un gráfico |
 | `[[tabla t-hm: Col 1 \| Col 2]]` | una tabla; los títulos de columna son editables |
 | `[[cifra hm-n \| etiqueta \| nota]]` | una cifra destacada; varias seguidas forman una fila |

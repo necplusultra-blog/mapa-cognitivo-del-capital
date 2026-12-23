@@ -172,6 +172,12 @@ main { min-width: 0; }
 @media (max-width: 900px) { .cuerpo { grid-template-columns: 1fr; padding-top: 34px; } .indice { position: static; max-height: none; overflow: visible; padding-right: 0; } .indice ul, .indice ol { display: flex; flex-wrap: wrap; gap: 4px 16px; } .indice a { border-left: 0; padding: 4px 0; text-decoration: underline; text-decoration-color: var(--reticula); } }
 body.doc main > section { margin: 0 0 64px; } body.doc main > section > p, body.doc main > section > ul, body.doc main > section > ol { max-width: var(--medida); }
 body.doc main h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); max-width: 26ch; } body.doc main table { max-width: 62rem; }
+/* figuras de la Lectura: el gráfico del sitio junto al párrafo que lo interpreta */
+.figura { margin: 46px 0 54px; padding: 0; max-width: 74rem; scroll-margin-top: calc(var(--barra) + 24px); }
+.figura > .titulo { font: 600 1.12rem/1.35 var(--sans); color: var(--tinta); margin: 0 0 18px; max-width: var(--medida); text-wrap: balance; } .figura > .titulo span { color: var(--gris); font-weight: 400; margin-right: .5em; }
+.figura .legend { margin: 0 0 6px; } .figura .paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 26px 44px; } .figura .panel .llano-mini { margin: 0 0 6px; color: var(--gris); font-size: .95rem; }
+.figura figcaption { margin-top: 12px; } .figura figcaption p { font: 1rem/1.5 var(--sans); color: var(--texto); margin: 0 0 6px; max-width: var(--medida); } .figura figcaption .fuente { font-size: .84rem; line-height: 1.45; color: var(--gris); max-width: 58rem; margin: 0; } .figura figcaption .fuente a { white-space: nowrap; }
+.chart .haz path { fill: none; stroke: #e9cf9b; stroke-width: .8; stroke-opacity: .13; } .chart .cabo text { font: 400 17px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
 body.doc .ventana { min-height: 78vh; align-items: flex-end; padding-bottom: 12vh; } body.doc h1 { font-size: clamp(2.7rem, 6vw, 6.2rem); max-width: 13ch; margin-bottom: .32em; }
 body.doc .sobre { max-width: min(46rem, 58vw); } body.doc .sobre > .lede { font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.42; margin: 0 0 .9em; }
 

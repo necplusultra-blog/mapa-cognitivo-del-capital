@@ -8,6 +8,7 @@ Atajos disponibles en los textos:
   {{id}}                     cifra que el sitio llena con los datos (p. ej. {{hm-n}})
   {{.clase}}                 lo mismo, cuando la cifra aparece varias veces (p. ej. {{.hm-fin}})
   [[grafico id]]             un gráfico; [[grafico id corto]] para uno más bajo
+  [[figura clave]]           en la Lectura, una figura numerada (contenido/figuras.yml y plantillas/figuras.yml)
   [[leyenda id]]             la leyenda de un gráfico
   [[tabla id: Col 1 | Col 2]] una tabla que el sitio llena con los datos
   [[explorador]]             el explorador de especificaciones (explorador.js)
@@ -75,6 +76,9 @@ def _bloques(texto):
         m = re.match(r'^\[\[grafico ([\w-]+)( corto)?\]\]$', t)
         if m:
             out.append(f'<figure class="placa"><div class="chart{" short" if m.group(2) else ""}" id="{m.group(1)}"></div></figure>'); continue
+        m = re.match(r'^\[\[figura ([\w-]+)\]\]$', t)   # figuras de la Lectura: las arma _figuras()
+        if m:
+            out.append(f'<!--figura:{m.group(1)}-->'); continue
         m = re.match(r'^\[\[glosario (simbolos|símbolos|series|decisiones|globo)\]\]$', t)
         if m:
             cual = m.group(1).replace('í', 'i')
@@ -287,6 +291,46 @@ def _enlazar(h, anclas, pagina, lang):
     return re.sub(r'href="((?:\.\./|\./)?(?:index\.html)?)#([\w-]+)"', f, h)
 
 
+FIGURAS = yaml.safe_load(open(os.path.join(RAIZ, 'plantillas', 'figuras.yml'), encoding='utf-8'))
+
+
+def _fuentes(secciones):
+    """La línea de fuente que sigue a cada gráfico de los capítulos, para repetirla en las figuras de la Lectura."""
+    f = {}
+    for s in secciones.values():
+        for m in re.finditer(r'<div class="chart[^"]*" id="([\w-]+)"', s['cuerpo']):
+            x = re.search(r'<p class="fuente">(.*?)</p>', s['cuerpo'][m.end():], re.S)
+            if x: f[m.group(1)] = x.group(1).strip()
+    return f
+
+
+def _figuras(h, lang, fuentes):
+    """Sustituye las marcas [[figura clave]] de la Lectura por sus gráficos, numerados en el orden en que aparecen."""
+    tx, q = textos_mapa(lang, 'figuras'), html.escape
+    T, E, n = {f['clave']: f for f in tx.get('figuras', [])}, {f['clave']: f for f in FIGURAS}, 0
+
+    def panel(x):
+        return re.sub(r'\{(finm?)\}', r'<span class="f-\1">—</span>', q(str(x)))
+
+    def f(m):
+        nonlocal n
+        k = m.group(1); e, t = E.get(k), T.get(k, {})
+        if not e: print('Figura desconocida en la Lectura:', k); return ''
+        n += 1
+        g = ''
+        for j, c in enumerate(e['graficos']):
+            r = (t.get('paneles') or [''] * 9)[j] if e.get('panel') else ''
+            ley = f'<div class="legend" id="{c["leyenda"]}"></div>' if c.get('leyenda') else ''
+            d = f'<div class="chart" id="{c["id"]}"></div>'
+            g += f'<div class="panel"><p class="llano-mini">{panel(r)}</p>{d}</div>' if e.get('panel') else ley + d
+        if e.get('panel'): g = f'<div class="paneles">{g}</div>'
+        fu = fuentes.get(e.get('fuente') or e['graficos'][0]['id'], '')
+        num = q(str(tx.get('rotulo', '{n}')).replace('{n}', str(n)))
+        return (f'<figure class="figura" id="fig-{k}"><p class="titulo"><span>{num}</span> {q(str(t.get("titulo", "")))}</p>{g}<figcaption><p>{q(str(t.get("pie", "")))}</p>'
+                f'<p class="fuente">{fu} <a href="./#{e["seccion"]}">{q(str(tx.get("enlace", "")))}</a></p></figcaption></figure>')
+    return re.sub(r'<!--figura:([\w-]+)-->', f, h)
+
+
 def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
     """La portada: apertura con las tres puertas, el texto de presentación, las cifras, el índice de capítulos y el alcance."""
     q, i, tp, P = html.escape, tc['interfaz'], tc['portada'], ESTRUCTURA['portada']
@@ -389,6 +433,7 @@ def construir(dir_site=None):
                     menu.append(f'<li><a href="#{sid}">{html.escape(meta["menu"])}</a></li>')
             if pagina == 'inicio':
                 anclas.update(_anclas(secciones, lang))
+                fuentes = _fuentes(secciones)
                 sueltas = [x for x in secciones if x not in ('cifras', 'alcance') and not any(x in c['secciones'] for c in CAPITULOS)]
                 if sueltas: print('Secciones sin capítulo (añadirlas a plantillas/capitulos.yml):', sueltas)
                 for n, c in enumerate(CAPITULOS, 1): guardar(_capitulo(n, c, lang, secciones, lugares, base_p, tc, version), 'cap-' + c['clave'])
@@ -397,7 +442,9 @@ def construir(dir_site=None):
             plantilla, dv = open(fn_p, encoding='utf-8').read(), ESTRUCTURA['documentos'][pagina]
             sube = '../' if pagina == 'descargas' and lang == 'es' else ''
             plantilla = plantilla.replace('{{leyenda}}', _leyenda(dv, lang, tc, sube=sube)).replace('{{tierra}}', _tierra({'c': _vista(dv)}, lang, version, sube))
-            guardar(plantilla.replace('{{contenido}}', '\n'.join(partes)).replace('{{menu}}', '\n'.join(menu))
+            contenido = '\n'.join(partes)
+            if pagina == 'lectura': contenido = _figuras(contenido, lang, fuentes)
+            guardar(plantilla.replace('{{contenido}}', contenido).replace('{{menu}}', '\n'.join(menu))
                     .replace('{{portada}}', '\n'.join(lugares['portada'])).replace('{{pie}}', '\n'.join(lugares['pie'])), pagina)
         _mapa(lang, base_c, base_p, destino, version)
         _mapa(lang, base_c, base_p, destino, version, plantilla='lamina')   # la lámina anterior, para imprimir

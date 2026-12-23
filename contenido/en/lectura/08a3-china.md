@@ -9,6 +9,8 @@ No other process explains so much of the world mass of surplus labour in this ce
 
 It is the countertendency of relative surplus population in its largest version, and it also shows its price. Reabsorbing living labour requires mobilising ever more capital per worker (Marx, 2021, pp. 283–284). The rate of surplus value reached 2.54 in 2007, on the eve of the world crisis, and has since fallen to 1.98. The rate of profit fell from 16.9% in 2000 to 7.9% in 2023. The figure should be treated with caution, because it comes from the uncalibrated Penn World Table and depreciation is its most uncertain part, but the published estimates agree on the fall. The mass of surplus labour produced in China peaked in 2015. The barrier did not disappear: it was reinstated on a larger scale.
 
+[[figura china]]
+
 This trajectory puts the exhaustion reading to the test. If the substance of value were being irreversibly extinguished, the last quarter of a century would not have seen the largest incorporation of living labour in the history of capital. But neither does it confirm the opposite image, that of a capital that can reconstitute itself without limit. What absorbed the crisis of the previous decades became a new tension, visible in undelivered homes, in unpaid wages and in a private debt that went from 104% to 206% of GDP between 2008 and 2024.
 
 Nor did the movement stop there. Since 2015, the world mass of surplus labour has grown by 131 billion hours while China’s has shrunk by 28 billion. The increase now comes from sub-Saharan Africa, Egypt, India, the United States, Pakistan and Brazil. Reabsorption shifts towards other populations and begins again, with a higher composition of capital than the one China encountered in 2000.

@@ -420,6 +420,38 @@ content:
             label: "Values and prices"
             type: string
 
+  - name: figuras
+    label: "Lectura: figuras (títulos y pies)"
+    type: file
+    path: contenido/figuras.yml
+    format: yaml
+    fields:
+      - name: rotulo
+        label: "Numeración (conservar {n})"
+        type: string
+      - name: enlace
+        label: "Enlace al método"
+        type: string
+      - name: figuras
+        label: "Las figuras, en cualquier orden"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (en el texto de la Lectura, la línea [[figura clave]] dice dónde va)"
+            type: string
+            readonly: true
+          - name: titulo
+            label: "Título"
+            type: string
+          - name: pie
+            label: "Pie: qué muestra"
+            type: text
+          - name: paneles
+            label: "Rótulos de los dos gráficos, si la figura tiene dos (conservar {fin} y {finm})"
+            type: string
+            list: true
+
   - name: aceleracion
     label: "Aceleración: estadios y rótulos"
     type: file
@@ -682,6 +714,38 @@ content:
           - name: empleo
             label: "La industria en el empleo de siete países y del mundo"
             type: string
+
+  - name: figuras_en
+    label: "Reading: figures (titles and captions)"
+    type: file
+    path: contenido/en/figuras.yml
+    format: yaml
+    fields:
+      - name: rotulo
+        label: "Numbering (keep {n})"
+        type: string
+      - name: enlace
+        label: "Link to the method"
+        type: string
+      - name: figuras
+        label: "The figures, in any order"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Key (in the text of the Reading, the line [[figura key]] says where it goes)"
+            type: string
+            readonly: true
+          - name: titulo
+            label: "Title"
+            type: string
+          - name: pie
+            label: "Caption: what it shows"
+            type: text
+          - name: paneles
+            label: "Labels of the two charts, if the figure has two (keep {fin} and {finm})"
+            type: string
+            list: true
 
   - name: aceleracion_en
     label: "English: acceleration (stages and labels)"

@@ -1,0 +1,70 @@
+# Titles and captions of the figures in the Reading. Edited in Pages CMS ("Reading: figures") or here. Do not change "clave".
+# See contenido/figuras.yml.
+rotulo: 'Figure {n}'
+enlace: How it is calculated
+figuras:
+  - clave: especificaciones
+    titulo: The 288 specifications of the US rate of profit
+    pie: Each thin line is one way of calculating the rate, measured against its own average (100). The bright line is the median.
+  - clave: dos-caras
+    titulo: The two faces of the law
+    pie: For the rate, the band covers the central four fifths of the specifications. The mass is in billions of 2017 dollars.
+    paneles: ['The US rate of profit (100 = average of the period)', 'The US mass of surplus value, in purchasing power']
+  - clave: seis-medidas
+    titulo: Six measures of the US rate of profit, one per reading
+    pie: Each series follows the definition of the current that gives it its name, with today's data. The level depends on what is counted as profit and as capital.
+  - clave: jornada
+    titulo: The 40-hour week of the productive worker in the US
+    pie: Surplus labour gains the same hours that necessary labour loses. The average paid week is a different measure, which averages full-time and part-time jobs.
+  - clave: fuerza-productiva
+    titulo: Actual necessary labour, and the labour that would suffice for the 1972 wage
+    pie: Hours in a week of 40. The distance between those two lines returned to the workers as greater consumption; the rest of the time freed became surplus labour.
+  - clave: minutos
+    titulo: The world's productive labour, shared out among all its inhabitants
+    pie: Minutes a day per inhabitant. It is nobody's working day but a social proportion. The dotted line uses projected population.
+  - clave: masa-mundial
+    titulo: The world mass of surplus labour
+    pie: Billions of hours a year. From 2015 (dotted line) the series is extended with other sources.
+  - clave: plusvalor-mundial
+    titulo: The world rate of surplus value, gross and net of depreciation
+    pie: Hours of surplus labour per hour of necessary labour. The net rate deducts the fixed capital consumed.
+  - clave: tasa-mundial
+    titulo: The world rate of profit, with and without China
+    pie: Three measures weighted by each country's capital. Each is drawn with China and without it.
+  - clave: comercio
+    titulo: Hours of labour received and handed over in world trade
+    pie: Billions of hours a year, counting the labour contained in inputs. Above zero, a country receives more labour than it hands over; below zero, it hands over more than it receives.
+  - clave: rupturas
+    titulo: The years in which the US rate of profit breaks
+    pie: The height shows how many specifications record a break in that year.
+  - clave: ia
+    titulo: What the eight artificial intelligence corporations appropriate
+    pie: Their share, in per cent, of US corporate profits and private investment, and of the world mass of gross profit.
+  - clave: proletariado
+    titulo: The proletariat that produces surplus value
+    pie: Millions of people. In the US, production and non-supervisory workers employed by productive capital; in the world, productive wage workers (the dotted line, from 2015, extends the series with other sources).
+    paneles: ['US, 1972–{fin}', 'The world, 2000–{finm}']
+  - clave: masa-neta
+    titulo: The world net mass of surplus labour, with six estimates of depreciation
+    pie: Billions of hours a year. All six grow strongly until 2018 and little since then.
+  - clave: fases
+    titulo: What pushes and what holds back the US rate of profit in each phase
+    pie: Contribution of each factor to the change in the rate between the first and last year of the phase. Above zero it pushes the rate up; below zero, down.
+  - clave: granero
+    titulo: The calories the world produces and those it needs
+    pie: Kilocalories per person per day.
+  - clave: cuidados
+    titulo: Unpaid domestic and care work
+    pie: Daily hours of women and men aged 15 or over, in the latest year available for each country.
+  - clave: fortunas
+    titulo: The fortunes of the billionaires and the market value of the ten largest corporations
+    pie: Trillions of current dollars.
+  - clave: gasto-militar
+    titulo: Military spending as a share of the world mass of surplus labour
+    pie: World military spending translated into hours of labour, as a percentage of the gross mass. The axis does not start at zero.
+  - clave: china
+    titulo: 'China since 2000: the proletariat and the mass grow, the rate of profit falls'
+    pie: Indices, 2000 = 100.
+  - clave: revueltas
+    titulo: Strong episodes of revolt, by year
+    pie: Those with explicit class content break out over work or subsistence.

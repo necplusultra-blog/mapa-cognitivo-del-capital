@@ -14,9 +14,13 @@ En 2026, 3.428 personas poseen 20,1 billones de dólares. Esa fortuna reúne dos
 
 Los datos dejan ver los dos momentos. En las corporaciones no financieras de EE.UU., el capital acumulado equivale hoy a la mitad del precio de las acciones; la otra mitad es anticipación. En 1982 valía más de tres veces lo que valían las acciones. Traducida a tiempo de trabajo, la fortuna de los billonarios equivale al 56 % del plustrabajo que el mundo produce en un año, y en 2000 equivalía al 7,6 %. La cifra no cuenta horas acumuladas. Es el precio de hoy expresado en trabajo, cambia con la bolsa (un año antes era del 45 %) y no separa lo ya apropiado de lo que se anticipa. Muestra una dirección: la apropiación crece más que la producción. Todo título eleva el plustrabajo que habrá de producirse para validarlo, y el comando sobre el trabajo ajeno que otorga «sólo dura mientras dure la relación de capital» (Marx, 2021, p. 509).
 
+[[figura fortunas]]
+
 ### La guerra dentro de la reproducción
 
 La guerra suele contarse como una interrupción de la economía. En los datos aparece dentro de ella. El gasto militar de 2025 equivale al 8 % de la masa mundial de plustrabajo. La industria de armas es una industria como cualquier otra, con obreros que producen plusvalor, y es también el conducto por el que los Estados se apropian de una parte de la masa global.
+
+[[figura gasto-militar]]
 
 En el imperialismo convergen los tres modos en que el capital procesa sus límites. Comprime el trabajo necesario en las cadenas de valor que pagan la fuerza de trabajo por debajo de su valor. Repone la barrera en escala ampliada cuando incorpora territorios y poblaciones a la mina planetaria. Y transfiere plusvalor: en 2024, las economías de ingreso bajo y medio pagaron al exterior 585 mil millones de dólares netos en utilidades, intereses y otras rentas, unos 33 mil millones de horas de trabajo a la hora media mundial. Los minerales críticos condensan esa lógica. Son fuerzas naturales que el capital no puede producir, y quien las monopoliza intercepta una ganancia extraordinaria (Marx, 2021, pp. 825-833). Por eso la rivalidad entre EE.UU. y China, que en 2024 reunían el 17 % y el 27 % de la manufactura mundial, según el Banco Mundial, se disputa en las tierras raras, en los semiconductores y en los estrechos por donde pasan los barcos.
 

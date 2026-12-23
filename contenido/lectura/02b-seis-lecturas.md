@@ -8,6 +8,8 @@ oculta: false
 
 Las corrientes del debate marxista sobre la tasa de ganancia no se distinguen sólo por sus definiciones. Cada una aísla un momento del movimiento que las series registran y lo convierte en el centro de su diagnóstico. Ponerlas a leer los mismos datos —el [gráfico y las tarjetas de la página principal](./#referencias)— permite ver qué capta cada una y qué deja fuera. Se las agrupa aquí por el momento que privilegian.
 
+[[figura seis-medidas]]
+
 ### La tendencia: Kliman, Roberts y Carchedi
 
 Kliman (2012), Roberts (2016) y Carchedi y Roberts (2018; 2022) leen las series como confirmación de una caída de largo plazo. Los datos les dan la razón en un punto decisivo. En las medidas amplias de plusvalor, la tasa de EE.UU. de 2025 sigue por debajo de la de 1948: un 27 % con el capital fijo, un 22 % con el capital global adelantado. La tasa mundial neta de la Penn World Table cae de 8,5 % en 2007 a 5,2 % en 2023. Y entre 2004 y 2016 la tasa cae en todas las especificaciones empresariales del conjunto. Rehechas con la definición de cada autor y los datos vigentes ([las series rehechas](./#replicacion)), las variaciones que publicó Roberts (2018) se reproducen casi exactamente: −20 % entre 1965 y 1982 y +8 % entre 1982 y 1997, a costo histórico. Y medida por el ingreso de propiedad o por la ganancia total sobre el capital a costo histórico, como la mide Kliman, la tasa de las sociedades no se recupera entre 1982 y 1997 (−13 % y −15 %).
