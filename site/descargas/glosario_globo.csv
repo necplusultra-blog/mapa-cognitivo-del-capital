@@ -46,8 +46,7 @@ Imperialismo y contienda geopolítica,color_sanciones,color,"Sanciones recibidas
 Imperialismo y contienda geopolítica,flujos_bases,flujo,Bases militares en el extranjero,Military bases abroad
 Nuevas formas de reacción,color_reaccion_pos,color,Nuevas formas de reacción: posición en el gobierno (dic. 2026),New forms of reaction: position in government (Dec. 2026)
 Nuevas formas de reacción,color_reaccion_esc,color,Escaños de los partidos de las redes de la nueva reacción (% de la cámara baja),Seats of the parties in the new reaction’s networks (% of lower house)
-Nuevas formas de reacción,color_democracia_d,color,"Cambio del índice de democracia liberal, 2015–2025 (V-Dem)","Change in the liberal democracy index, 2015–2025 (V-Dem)"
-Nuevas formas de reacción,color_regimen,color,"Régimen político, 2025 (V-Dem)","Political regime, 2025 (V-Dem)"
+Nuevas formas de reacción,color_democracia_d,color,"Avance o retroceso de las mediaciones liberales, 2015–2025 (índice de V-Dem)","Advance or retreat of liberal mediations, 2015–2025 (V-Dem index)"
 Nuevas formas de reacción,color_refugiados_origen,color,Refugiados por país de origen (por mil habitantes; escala log),Refugees by country of origin (per thousand inhabitants; log scale)
 Nuevas formas de reacción,color_refugiados_asilo,color,Refugiados acogidos (por mil habitantes; escala log),Refugees hosted (per thousand inhabitants; log scale)
 Nuevas formas de reacción,flujos_redes,flujo,Redes de la nueva reacción,Networks of the new reaction

@@ -6,7 +6,7 @@
 <title>Downloads — Cognitive Map of Capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="es" href="../descargas/">
-<link rel="stylesheet" href="../style.css?v=3d24c392612230200">
+<link rel="stylesheet" href="../style.css?v=ed426472612230257">
 <meta name="description" content="All the results of the Cognitive Map of Capital as CSV files, under licence CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -164,9 +164,8 @@
 </ul>
 <h3 id="new-forms-of-reaction">New forms of reaction</h3>
 <ul>
-<li><a href="../descargas/reaccion_paises.csv" download><code>reaccion_paises.csv</code></a> <span class="muted">(11 KB)</span> — By country: networks of the new reaction, seats, liberal democracy (V-Dem), refugees and military expenditure.</li>
+<li><a href="../descargas/reaccion_paises.csv" download><code>reaccion_paises.csv</code></a> <span class="muted">(11 KB)</span> — By country: networks of the new reaction, seats, liberal democracy index and regime classification (V-Dem), refugees and military expenditure.</li>
 <li><a href="../descargas/reaccion_partidos.csv" download><code>reaccion_partidos.csv</code></a> <span class="muted">(7 KB)</span> — Parties of those networks, with their seats and their position in government or opposition.</li>
-<li><a href="../descargas/reaccion_regimenes_mundo.csv" download><code>reaccion_regimenes_mundo.csv</code></a> <span class="muted">(1 KB)</span> — Share of the world population living under each type of regime since 1990 (V-Dem).</li>
 </ul>
 </section>
 <section id="vida" class="seccion">
@@ -185,6 +184,7 @@
 <li><a href="../descargas/indigencia_paises.csv" download><code>indigencia_paises.csv</code></a> <span class="muted">(174 KB)</span> — Population below the lines of 3.00, 4.20 and 8.30 dollars a day (World Bank).</li>
 <li><a href="../descargas/vivienda_paises.csv" download><code>vivienda_paises.csv</code></a> <span class="muted">(3 KB)</span> — Homelessness and housing cost overburden by country (OECD).</li>
 <li><a href="../descargas/riqueza_mundo.csv" download><code>riqueza_mundo.csv</code></a> <span class="muted">(1 KB)</span> — Billionaires, their fortune and the ten largest corporations, in dollars, in hours and as a share of the mass of surplus labour.</li>
+<li><a href="../descargas/riqueza_patrimonio_acciones.csv" download><code>riqueza_patrimonio_acciones.csv</code></a> — Net worth and market value of the shares of US non-financial corporations, 1948–2026 (Federal Reserve, Z.1).</li>
 <li><a href="../descargas/riqueza_concentracion_wid.csv" download><code>riqueza_concentracion_wid.csv</code></a> <span class="muted">(358 KB)</span> — Share of income and wealth by population group and country (World Inequality Database).</li>
 </ul>
 <h3 id="mental-health-and-suicide">Mental health and suicide</h3>
@@ -246,9 +246,9 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=3d24c392612230200", "globo-luz": "../globo-luz.js?v=3d24c392612230200"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "3d24c392612230200", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=3d24c392612230200"></script>
-<script src="../sitio.js?v=3d24c392612230200"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=ed426472612230257", "globo-luz": "../globo-luz.js?v=ed426472612230257"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "ed426472612230257", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=ed426472612230257"></script>
+<script src="../sitio.js?v=ed426472612230257"></script>
 </body>
 </html>
