@@ -648,7 +648,7 @@ content:
             label: "How it cheapens labour-power"
             type: text
           - name: sostiene
-            label: "Which counter-tendencies sustain it (empty = not shown)"
+            label: "Which countertendencies sustain it (empty = not shown)"
             type: text
           - name: traba
             label: "Which premise turns into a fetter"
@@ -782,7 +782,7 @@ content:
             label: "How it cheapens labour-power"
             type: string
           - name: sostiene
-            label: "Which counter-tendencies sustain it"
+            label: "Which countertendencies sustain it"
             type: string
           - name: traba
             label: "Which premise turns into a fetter"
