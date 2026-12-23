@@ -7,6 +7,10 @@ Transferencias de valor y mina planetaria,color_renta,color,Renta de los recurso
 Transferencias de valor y mina planetaria,flujos_icio,flujo,Transferencias de valor entre países (ICIO),Value transfers between countries (ICIO)
 Transferencias de valor y mina planetaria,flujos_mineria,flujo,La mina planetaria (minería y metales),The planetary mine (mining and metals)
 Transferencias de valor y mina planetaria,flujos_ia,flujo,Apropiación por las corporaciones de la IA,Appropriation by AI corporations
+Transferencias de valor y mina planetaria,flujos_ia_comp,flujo,Competencia por la IA: EE.UU. y China,The AI race: US and China
+"Logística, automatización y metabolismo con la naturaleza",flujos_rutas,flujo,Rutas marítimas,Shipping routes
+"Logística, automatización y metabolismo con la naturaleza",flujos_robots,flujo,Robots industriales,Industrial robots
+"Logística, automatización y metabolismo con la naturaleza",flujos_emisiones,flujo,Emisiones de CO₂,CO₂ emissions
 "Guerra, armas y rama criminal",color_gasto,color,Gasto militar (% del PIB),Military expenditure (% of GDP)
 "Guerra, armas y rama criminal",flujos_armas,flujo,Transferencias de armas (SIPRI),Arms transfers (SIPRI)
 "Guerra, armas y rama criminal",flujos_cocaina,flujo,Rutas de la cocaína,Cocaine routes

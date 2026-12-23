@@ -6,7 +6,7 @@
 <title>Descargas — Mapa cognitivo del capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="../en/downloads.html">
-<link rel="stylesheet" href="../style.css?v=ed426472612230257">
+<link rel="stylesheet" href="../style.css?v=0cceb3a2612230412">
 <meta name="description" content="Todos los resultados del mapa cognitivo del capital en archivos CSV, bajo licencia CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -42,6 +42,7 @@
 <li><a href="#vida">Reproducción de la vida</a></li>
 <li><a href="#mina">Mina planetaria</a></li>
 <li><a href="#china">China</a></li>
+<li><a href="#logistica">Logística, robots y metabolismo</a></li>
 <li><a href="#transformacion">Valores y precios</a></li>
   </ol></nav>
   <main id="contenido">
@@ -184,7 +185,7 @@
 <li><a href="indigencia_paises.csv" download><code>indigencia_paises.csv</code></a> <span class="muted">(174 KB)</span> — Población bajo las líneas de 3,00, 4,20 y 8,30 dólares diarios (Banco Mundial).</li>
 <li><a href="vivienda_paises.csv" download><code>vivienda_paises.csv</code></a> <span class="muted">(3 KB)</span> — Personas sin hogar y sobrecarga del costo de la vivienda por país (OCDE).</li>
 <li><a href="riqueza_mundo.csv" download><code>riqueza_mundo.csv</code></a> <span class="muted">(1 KB)</span> — Billonarios, su fortuna y las diez mayores corporaciones, en dólares, en horas y como parte de la masa de plustrabajo.</li>
-<li><a href="riqueza_patrimonio_acciones.csv" download><code>riqueza_patrimonio_acciones.csv</code></a> — Patrimonio neto y valor de las acciones de las corporaciones no financieras de EE.UU., 1948–2026 (Reserva Federal, Z.1).</li>
+<li><a href="riqueza_patrimonio_acciones.csv" download><code>riqueza_patrimonio_acciones.csv</code></a> <span class="muted">(2 KB)</span> — Patrimonio neto y valor de las acciones de las corporaciones no financieras de EE.UU., 1948–2026 (Reserva Federal, Z.1).</li>
 <li><a href="riqueza_concentracion_wid.csv" download><code>riqueza_concentracion_wid.csv</code></a> <span class="muted">(358 KB)</span> — Parte del ingreso y de la riqueza por grupo de la población y país (World Inequality Database).</li>
 </ul>
 <h3 id="salud-mental-y-suicidio">Salud mental y suicidio</h3>
@@ -213,6 +214,15 @@
 <ul>
 <li><a href="china_series.csv" download><code>china_series.csv</code></a> <span class="muted">(3 KB)</span> — Obreros productivos, plustrabajo, tasa de plusvalor, trabajadores migrantes y tasa de ganancia, desde 2000.</li>
 <li><a href="china_protestas_cdm.csv" download><code>china_protestas_cdm.csv</code></a> <span class="muted">(1 KB)</span> — Protestas por año y tema, y huelgas (China Dissent Monitor, agregados).</li>
+</ul>
+</section>
+<section id="logistica" class="seccion">
+<h2 id="logistica-automatizacion-y-metabolismo-con-la-naturaleza">Logística, automatización y metabolismo con la naturaleza</h2>
+<ul>
+<li><a href="rutas_estrechos_mensual.csv" download><code>rutas_estrechos_mensual.csv</code></a> <span class="muted">(158 KB)</span> — Barcos y toneladas por día en 28 estrechos y canales, por mes desde enero de 2019 (FMI PortWatch).</li>
+<li><a href="robots_paises.csv" download><code>robots_paises.csv</code></a> <span class="muted">(1 KB)</span> — Robots industriales en uso (IFR) y robots por cada 10.000 proletarios productivos, en los diez países con cifra pública y en el mundo.</li>
+<li><a href="ia_competencia.csv" download><code>ia_competencia.csv</code></a> <span class="muted">(2 KB)</span> — Inversión trimestral de las corporaciones de la nube de EE.UU. y China, también en horas, e ingresos y valor de los laboratorios de IA, con la fuente de cada cifra.</li>
+<li><a href="emisiones_co2_paises.csv" download><code>emisiones_co2_paises.csv</code></a> <span class="muted">(424 KB)</span> — Emisiones de CO₂ de origen fósil por país desde 1850, en el territorio y según el consumo (Global Carbon Budget).</li>
 </ul>
 </section>
 <section id="transformacion" class="seccion">
@@ -246,9 +256,9 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=ed426472612230257", "globo-luz": "../globo-luz.js?v=ed426472612230257"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "ed426472612230257", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=ed426472612230257"></script>
-<script src="../sitio.js?v=ed426472612230257"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=0cceb3a2612230412", "globo-luz": "../globo-luz.js?v=0cceb3a2612230412"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "0cceb3a2612230412", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=0cceb3a2612230412"></script>
+<script src="../sitio.js?v=0cceb3a2612230412"></script>
 </body>
 </html>
