@@ -39,8 +39,8 @@ COM,"Comores, Islas",,,,0.132,-0.108,1.0,2338.0,5.0,,
 CPV,Cabo Verde,,,,0.631,-0.076,2.0,15.0,0.0,0.66,
 CRI,Costa Rica,escudo;foro_madrid,,escudo,0.809,-0.045,3.0,367.0,36395.0,0.0,-11.97
 CUB,Cuba,foro_madrid,,,0.057,0.0,0.0,29395.0,115.0,,
-CYP,Chipre,ecr,5.4,oposicion,0.664,-0.073,3.0,15.0,48207.0,1.61,34.86
-CZE,Chequia,ecr;esn;patriotas,65.5,encabeza,0.794,0.028,3.0,794.0,395559.0,1.84,15.37
+CYP,Chipre,ecr,14.3,oposicion,0.664,-0.073,3.0,15.0,48207.0,1.61,34.86
+CZE,Chequia,ecr;esn;patriotas,67.5,encabeza,0.794,0.028,3.0,794.0,395559.0,1.84,15.37
 DEU,Alemania,esn,24.0,oposicion,0.782,-0.063,3.0,327.0,2655191.0,2.27,60.23
 DJI,Yibuti,,,,0.118,0.004,1.0,2223.0,24899.0,,
 DNK,Dinamarca,ecr;patriotas,14.5,oposicion,0.884,-0.01,3.0,21.0,95007.0,3.25,137.52
@@ -98,7 +98,7 @@ LKA,Sri Lanka,,,,0.613,0.216,2.0,148369.0,213.0,1.31,
 LSO,Lesoto,,,,0.512,0.067,2.0,27.0,478.0,1.63,
 LTU,Lituania,ecr;esn,7.1,gobierno,0.712,-0.068,3.0,101.0,54381.0,3.08,10.19
 LUX,Luxemburgo,ecr,8.3,oposicion,0.777,-0.016,3.0,20.0,10284.0,0.85,137.83
-LVA,Letonia,ecr;patriotas,21.0,oposicion,0.751,-0.003,3.0,189.0,32454.0,3.61,-6.23
+LVA,Letonia,ecr;patriotas,27.0,gobierno,0.751,-0.003,3.0,189.0,32454.0,3.61,-6.23
 MAC,Macao,,,,,,,15.0,,,
 MAR,Marruecos,,,,0.251,0.021,0.0,10400.0,7304.0,3.54,-48.59
 MDA,Moldavia,,,,0.449,-0.027,2.0,5846.0,149324.0,0.56,
@@ -155,9 +155,9 @@ SRB,Serbia,,,,0.208,-0.133,1.0,,,2.76,
 SSD,Sudán del Sur,,,,0.064,-0.002,0.0,2386499.0,601818.0,3.42,
 STP,Santo Tomé y Príncipe,,,,0.519,-0.035,2.0,8.0,,,-1.16
 SUR,Surinam,,,,0.626,-0.007,2.0,56.0,24.0,,
-SVK,Eslovaquia,ecr;esn,12.7,oposicion,0.573,-0.152,2.0,625.0,140885.0,2.03,16.54
+SVK,Eslovaquia,ecr;esn,7.3,oposicion,0.573,-0.152,2.0,625.0,140885.0,2.03,16.54
 SVN,Eslovenia,esn;patriotas,5.6,apoyo,0.589,-0.215,2.0,12.0,12513.0,1.54,15.49
-SWE,Suecia,ecr;foro_madrid,20.9,apoyo,0.853,-0.028,3.0,128.0,144116.0,2.47,70.43
+SWE,Suecia,ecr;foro_madrid,17.8,apoyo,0.853,-0.028,3.0,128.0,144116.0,2.47,70.43
 SWZ,Esuatini,,,,0.097,0.0,0.0,220.0,1414.0,1.6,
 SYC,Seychelles,,,,0.68,0.253,3.0,10.0,,,
 SYR,Siria,,,,0.054,0.029,0.0,4865764.0,9885.0,,
