@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glossary — Cognitive Map of Capital</title>
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="es" href="../glosario.html">
-<link rel="stylesheet" href="../style.css?v=8e876972612230012">
+<link rel="stylesheet" href="../style.css?v=3d24c392612230200">
 <meta name="description" content="The symbols, categories and series of the Cognitive Map of Capital, explained one by one.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -24,19 +24,16 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="doc">
+<body class="tierra doc doc-glosario">
 <a class="saltar" href="#contenido">Skip to content</a>
-<header class="barra">
-  <a class="marca" href="./">Cognitive Map of Capital</a>
-  <button class="menu" type="button" aria-expanded="false">Pages</button><nav aria-label="Pages"><a href="map.html">Map</a><a href="globe.html">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html" aria-current="page">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav>
-  <a class="ped" href="map.html#ped">Learning version</a>
-  <span class="idioma" role="group" aria-label="Language / Idioma"><a class="cambiar-idioma" href="../glosario.html" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span>
-</header>
-<div class="portada">
+<div id="cielo" aria-hidden="true"></div>
+<header class="barra"><a class="marca" href="./">Cognitive Map of Capital</a><button class="menu" type="button" aria-expanded="false">Pages</button><nav aria-label="Pages"><details class="caps"><summary>Chapters</summary><ol><li><a href="united-states.html"><span>1</span>United States</a></li><li><a href="world.html"><span>2</span>World</a></li><li><a href="countertendencies.html"><span>3</span>Countertendencies and the criminal branch</a></li><li><a href="war.html"><span>4</span>War and imperialism</a></li><li><a href="antagonism.html"><span>5</span>Antagonism and reaction</a></li><li><a href="reproduction-of-life.html"><span>6</span>Reproduction of life</a></li><li><a href="china.html"><span>7</span>China</a></li><li><a href="artificial-intelligence.html"><span>8</span>Artificial intelligence</a></li><li><a href="values-and-prices.html"><span>9</span>Values and prices</a></li></ol></details><a href="globe.html">Globe</a><a href="map.html">Map</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html" aria-current="page">Glossary</a><a href="downloads.html">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav><a class="ped" href="map.html#ped">Learning version</a><span class="idioma" role="group" aria-label="Idioma / Language"><a class="cambiar-idioma" href="../glosario.html" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span></header>
+<div class="ventana" data-vista="c"><div class="sobre portada">
 <h1 id="glossary">Glossary</h1>
 <p class="lede">What each letter, each ratio and each series on the site and on the plate of the map means. The series are the phenomenal manifestation, in prices and in hours, of categories that are first set out in the <a href="reading.html">Reading</a>; this glossary says how each one is constructed, not what it demonstrates. The full method is in the <a href="methodology.html">Methodology</a>.</p>
 <p class="actualizacion">Data updated on <span id="m-act">—</span>. Code version: <span id="m-commit">—</span>.</p>
 </div>
+<aside class="lectura-tierra"><p>The labour that changes country</p><div><span><i style="background:#ff9b52"></i>One particle: 10 million hours, from the country that cedes…</span><span><i style="background:#b0caff"></i>…to the one that receives</span><span>The largest pairs of each year are drawn. Country colour: balance (copper cedes, blue receives). The fixed points are the productive workers, 10,000 each</span><span>Height: countries that cede hours sink; those that receive them rise</span></div><a class="en-globo" href="globe.html#transferencias">See it on the Globe</a></aside></div>
 <div class="cuerpo">
   <nav class="indice" aria-label="Sections"><p>Sections</p><ol>
 <li><a href="#simbolos">Symbols and expressions</a></li>
@@ -60,7 +57,7 @@
 </section>
 <section id="decisiones" class="seccion">
 <h2 id="decisions-of-the-set-of-calculations-of-the-rate-of-profit">Decisions of the set of calculations of the rate of profit</h2>
-<p>There is no single way of measuring the rate of profit across the different currents of contemporary Marxist theory: each specification results from a combination of explicit theoretical decisions. These are the forks of the two decision trees on the map, with their options and the currents that usually take them. Their justification is in <a href="methodology.html#multiverso">Methodology §5</a>; on the home page, the <a href="index.html#explorador">explorer</a> lets you choose an option at each fork and see the resulting curve.</p>
+<p>There is no single way of measuring the rate of profit across the different currents of contemporary Marxist theory: each specification results from a combination of explicit theoretical decisions. These are the forks of the two decision trees on the map, with their options and the currents that usually take them. Their justification is in <a href="methodology.html#multiverso">Methodology §5</a>; on the home page, the <a href="united-states.html#explorador">explorer</a> lets you choose an option at each fork and see the resulting curve.</p>
 <div class="glosario" id="glosario-decisiones" data-glosario="decisiones"></div>
 </section>
   </main>
@@ -76,8 +73,10 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="../glosario.js?v=8e876972612230012" defer></script>
-<script src="../sitio.js?v=8e876972612230012"></script>
+<script src="../glosario.js?v=3d24c392612230200" defer></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=3d24c392612230200", "globo-luz": "../globo-luz.js?v=3d24c392612230200"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "3d24c392612230200", "vistas": {"c": {"escena": "transferencias", "ver": [32, 62, 0.66, 16, -8], "corr": 0.17, "foto": "glosario", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=3d24c392612230200"></script>
+<script src="../sitio.js?v=3d24c392612230200"></script>
 </body>
 </html>

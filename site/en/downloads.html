@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloads — Cognitive Map of Capital</title>
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="es" href="../descargas/">
-<link rel="stylesheet" href="../style.css?v=8e876972612230012">
+<link rel="stylesheet" href="../style.css?v=3d24c392612230200">
 <meta name="description" content="All the results of the Cognitive Map of Capital as CSV files, under licence CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -24,18 +24,15 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="doc">
+<body class="tierra doc doc-descargas">
 <a class="saltar" href="#contenido">Skip to content</a>
-<header class="barra">
-  <a class="marca" href="./">Cognitive Map of Capital</a>
-  <button class="menu" type="button" aria-expanded="false">Pages</button><nav aria-label="Pages"><a href="map.html">Map</a><a href="globe.html">Globe</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html" aria-current="page">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav>
-  <a class="ped" href="map.html#ped">Learning version</a>
-  <span class="idioma" role="group" aria-label="Language / Idioma"><a class="cambiar-idioma" href="../descargas/" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span>
-</header>
-<div class="portada">
+<div id="cielo" aria-hidden="true"></div>
+<header class="barra"><a class="marca" href="./">Cognitive Map of Capital</a><button class="menu" type="button" aria-expanded="false">Pages</button><nav aria-label="Pages"><details class="caps"><summary>Chapters</summary><ol><li><a href="united-states.html"><span>1</span>United States</a></li><li><a href="world.html"><span>2</span>World</a></li><li><a href="countertendencies.html"><span>3</span>Countertendencies and the criminal branch</a></li><li><a href="war.html"><span>4</span>War and imperialism</a></li><li><a href="antagonism.html"><span>5</span>Antagonism and reaction</a></li><li><a href="reproduction-of-life.html"><span>6</span>Reproduction of life</a></li><li><a href="china.html"><span>7</span>China</a></li><li><a href="artificial-intelligence.html"><span>8</span>Artificial intelligence</a></li><li><a href="values-and-prices.html"><span>9</span>Values and prices</a></li></ol></details><a href="globe.html">Globe</a><a href="map.html">Map</a><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html" aria-current="page">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav><a class="ped" href="map.html#ped">Learning version</a><span class="idioma" role="group" aria-label="Idioma / Language"><a class="cambiar-idioma" href="../descargas/" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span></header>
+<div class="ventana" data-vista="c"><div class="sobre portada">
 <h1 id="downloads">Downloads</h1>
 <p class="lede">All the results of the site as CSV files (comma-separated, UTF-8 encoding, decimal point). They are regenerated with each data update; the date of the latest one is in the footer. Licence CC BY 4.0: they may be used with attribution. Column names are in Spanish; the glossary of series and the table of US specifications also have an English version.</p>
 </div>
+<aside class="lectura-tierra"><p>Hunger amid abundance</p><div><span><i style="background:#ff6a52"></i>One point: 10,000 undernourished people</span><span><i style="background:#ffcf70"></i>One particle: 100 billion kilocalories changing country</span><span>Largest flows of the year, from 2010. Colour: undernourished population</span><span>Depth: the larger the undernourished share of the population, the deeper the country sinks</span></div><a class="en-globo" href="globe.html#hambre">See it on the Globe</a></aside></div>
 <div class="cuerpo">
   <nav class="indice" aria-label="Sections"><p>Sections</p><ol>
 <li><a href="#eeuu">United States</a></li>
@@ -249,7 +246,9 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script>/* el botón ES | EN conserva la sección (las anclas son iguales en las dos versiones) */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.cambiar-idioma");if(a&&location.hash)a.href=a.getAttribute("href").split("#")[0]+location.hash;});</script>
-<script src="../sitio.js?v=8e876972612230012"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=3d24c392612230200", "globo-luz": "../globo-luz.js?v=3d24c392612230200"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "3d24c392612230200", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=3d24c392612230200"></script>
+<script src="../sitio.js?v=3d24c392612230200"></script>
 </body>
 </html>
