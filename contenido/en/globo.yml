@@ -66,7 +66,7 @@ escenas:
     escenas: Scenes
   leyenda:
     calor: 'Warming: difference from 1850–1900, from blue (cooler) to ember (hotter)'
-    nino: Sea temperature in December 2026, difference from 1991–2020
+    nino: Sea temperature in the latest fortnight, difference from 1991–2020
     hielo: Frozen sea of the last summer and ice lost by glaciers
     petroleo: 1 million tonnes of oil a year; the flames, gas burnt off
     plantas: 'Power stations, steelworks and cement works: the light grows with the CO₂ they emit'
@@ -181,8 +181,7 @@ escenas:
     glosa_2: 'What Suez loses, the Cape receives: since 2024 ships have again been sailing around Africa, as they
       did before 1869. The world market does not stop when a passage closes; it looks for another one, longer
       and more expensive.'
-    glosa_3: Oil from the Gulf passes through here on its way to China, Japan and Korea, and so do the commodities
-      of East Asia bound for Europe. It is the busiest corridor in the world between two oceans.
+    glosa_3: The commodities of East Asia bound for Europe pass through here and, until Hormuz closed, so did most of the oil that the Gulf sent to China, Japan and Korea. It is the busiest corridor in the world between two oceans.
     glosa_4: 'Locks that lift ships with fresh water: in 2023 and 2024 drought forced a cut in transits. The metabolism
       with nature sets limits to circulation too.'
     por_0: Hormuz
@@ -200,15 +199,13 @@ escenas:
     panel_texto: 'Grey bar: 2023 average. Light bar: the month shown.'
     como: 'Two things are **observed**: the light on the sea, which is the density of the AIS signals of commercial
       ships between January 2015 and February 2021 (including ships at rest in port), and daily transits through
-      the straits. The routes of the ships are **calculated**: trade in goods between economies in 2024 is distributed
-      among 220 ports and sails the shortest path along a network of shipping lanes. The number of ships is
+      the straits. The routes of the ships are **calculated**: trade in goods between economies in 2024 is distributed among 221 ports and sails the shortest path along a network of shipping lanes. The number of ships is
       fitted to the transits observed in 2023. With three coefficients, one per type of cargo, and one exponent
       for ship size, the calculation gives 184 cargo ships a day in the Taiwan Strait (observed: 187), 173 in
       the Korea Strait (173) and 25 tankers in Suez (26). From 2024 on, the traffic that left Suez goes around
       Africa, and Hormuz follows the transits observed month by month; the light on the sea changes in the same
       proportion. On the open sea, calculated and observed density have a rank correlation of 0.59 (one-degree
-      cells). The fit is poor in Hormuz, where the calculation gives 90 tankers a day and 56 were observed.
-      Coastal shipping is not included. In a
+      cells). The fit is poor in several passages: in Hormuz the calculation gives 90 tankers a day and 56 were observed; at the Cape of Good Hope, 19 cargo ships against 40 observed; in the Bosporus, 34 against 72. Our own assumptions are the share of cargo that used Suez in 2023 (75% of oil, 45% of bulk and 85% of containers), the price per tonne used to turn value into weight, and the share of trade that goes by land. Coastal shipping is not included. In a
       war zone ships switch off their signal, so real traffic through Hormuz may be higher.'
     fuente: 'Sources: IMF and World Bank, *Global Shipping Traffic Density* (Cerdeiro et al., 2020; CC BY 4.0); IMF,
       PortWatch (monthly table by DataHub, up to November 2026); OECD, ICIO 2026; FAO; lane
@@ -225,7 +222,7 @@ escenas:
     cifra_1: litres of mine water discharged into the river between 30 November and 9 December, according to Anglo
       American’s own reports
     glosa: 'Capital takes the forces of nature as if they were free and returns its waste: 1.9 trillion tonnes
-      of CO₂ since 1850, half of it after 1997. Move the time: the story begins in England.'
+      of CO₂ since 1850, half of it since 1997. Move the time: the story begins in England.'
     glosa_1: 'The planetary mine does more than extract copper: it uses water as an input and the river as a dump.
       Six drinking-water plants in Santiago stopped drawing from the Mapocho. The emergency is still open (22
       December 2026).'
@@ -249,9 +246,9 @@ escenas:
     bronces_texto: |-
       **25 November.** A power failure at the Los Bronces cathode plant causes the first spill into the San Francisco stream, a tributary of the Mapocho: about 5.6 million litres, according to the company. Anglo American rules out any environmental risk.
       **1–3 December.** Six of the eight Aguas Cordillera plants stop production. The river carries 7 milligrams of manganese per litre; the San Enrique plant can treat between 0.7 and 1.2.
-      **December.** The discharges continue. At Los Almendros up to 36.35 milligrams per litre are measured, and 19 irrigation intakes are closed.
-      **19–22 December.** A new spill turns the river green and the company admits that it cannot contain it. The environmental regulator (SMA) contradicts the company and files its third criminal complaint.
-    bronces_fuente: 'Sources: BioBioChile (8 and 21 Dec 2026), Interferencia (20 Dec), La Tercera (3 Dec), Publimetro
+      **December.** The discharges continue. At Los Almendros 38 milligrams per litre are measured on 5 December.
+      **19–22 December.** A new spill, not neutralised, turns the river green. Manganese reaches 95 milligrams per litre, and the 19 irrigation intakes are closed. The company states that it stopped the discharge on the 20th; on the 21st the environmental regulator (SMA) finds that it continues.
+    bronces_fuente: 'Sources: Diario Financiero, timeline of Los Bronces (consulted on 23 Dec 2026), BioBioChile (8 and 21 Dec), Interferencia (20 Dec), La Tercera (3 Dec), Publimetro
       and El Mostrador (22 Dec), mapochoverde.cl. Ongoing emergency: figures as of 22 December 2026.'
     foco_2: Doce River
     foco_3: Tailings
@@ -342,8 +339,7 @@ escenas:
       what others consume; with a plus sign, those that consume what cost forest elsewhere.
     bosque_como: 'Tree cover loss measured by the University of Maryland from satellite images, broken down
       by its dominant driver. Only the three drivers that permanently change land use are counted: farming
-      and livestock, mining and energy, and urbanisation. Wildfires, logging and shifting cultivation are
-      left out; they add up to another 338 million hectares. Tree cover includes plantations. Each country’s
+      and livestock, mining and energy, and urbanisation. Wildfires, logging, shifting cultivation and other natural disturbances are left out; they add up to another 338 million hectares. Tree cover includes plantations. Each country’s
       total is observed; its distribution on the map is calculated: it follows the 1 km cells where those
       drivers dominated between 2001 and 2025, in proportion to the forest that stood there in 2000. The balance
       between countries comes from another source, with its own method, and covers only what is lost to agriculture
@@ -374,7 +370,7 @@ escenas:
     foco_1: El Niño
     foco_2: Ice
     foco_3: Oil
-    foco_4: Smokestacks
+    foco_4: Chimneys
     foco_5: Today
     titulo: The warming of the planet
     valor: '{n} °C'
@@ -403,7 +399,7 @@ escenas:
     titulo_3: The oil extracted since 1900
     valor_3: '{n}m'
     cifra_3: tonnes of oil extracted in {anio}
-    glosa_3: 'Half of all the oil extracted since 1900 came out of the ground after {mitad}. The flames are gas burnt
+    glosa_3: 'Half of all the oil extracted since 1900 came out of the ground since {mitad}. The flames are gas burnt
       off at the well because using it does not yield the expected profit: {quema} billion cubic metres in {anioq}.'
     clave_petroleo: 'One point of light: 1 million tonnes of oil a year'
     clave_quema: Gas burnt off during extraction
@@ -442,20 +438,19 @@ escenas:
     panel_cifras_texto: |-
       El Niño: {n_h} °C in the week of {fecha_n}.
       The planet: {aire} °C above 1850–1900 in {ult}, January to {mes}.
-      CO₂ in the air: {ppm} parts per million in {mes_ppm}.
+      CO₂ in the air: {ppm} parts per million in {mes_ppm}, seasonally adjusted.
     panel_origen: From the steam engine to {ppm} parts per million
     panel_origen_texto: |-
       In 1750, all the fossil CO₂ on record came from Great Britain. Up to 1850, when industry was already spreading across Europe and the United States, it still accounted for {uk50} of the cumulative total.
       The air then held some 280 parts per million of CO₂. In {mes_ppm} it holds {ppm}.
       This is not the work of the human species in the abstract, but of a social form in which the aim of production is not needs but the valorisation of capital, and in which nature figures as a free gift.
-    calor_como: 'Annual average of air temperature over land and of water temperature at the sea surface, in 5-degree cells. The 1850–1900 average of each cell and month is subtracted. Where early measurements are missing, NOAA reconstructs them: the nineteenth-century maps are less certain than the recent ones. Data for {ult} run from January to {mes}. Other series give slightly higher figures: the World Meteorological Organization calculates 1.47 °C, with a margin of 0.13, for January–September 2026.'
+    calor_como: 'Annual average of air temperature over land and of water temperature at the sea surface, in 5-degree cells. The 1850–1900 average of each cell and month is subtracted. Where early measurements are missing, NOAA reconstructs them: the nineteenth-century maps are less certain than the recent ones. Data for {ult} run from January to {mes}. For November 2026 this series gives 1.82 °C, and that of Copernicus, slightly over 2. Other series give slightly higher figures: the World Meteorological Organization calculates 1.47 °C, with a margin of 0.13, for January–September 2026.'
     calor_fuente: 'Sources: NOAA (NOAAGlobalTemp v6 and Mauna Loa CO₂); Global Carbon Budget, via Our World in Data;
       World Meteorological Organization (November 2026); Copernicus (December 2026).'
     panel_nino: The strongest El Niños
     panel_nino_texto: Weekly maximum of each season in the Niño 3.4 region, relative to the 1991–2020 average.
     panel_relativo: Without the warming of the tropics
-    panel_relativo_texto: NOAA’s relative index discounts the average anomaly of the whole tropics. Measured in this
-      way, the 2026 El Niño is not, so far, the strongest. The difference between the two lists shows, in good part,
+    panel_relativo_texto: The five strongest seasons by NOAA’s relative index, which discounts the average anomaly of the whole tropics. Measured in this way, the 2026 El Niño is not, so far, the strongest. The difference between the two lists shows, in good part,
       how much the ocean has warmed.
     panel_hambre: El Niño and hunger
     panel_hambre_texto: |-
@@ -486,20 +481,18 @@ escenas:
     panel_petroleo_texto: Millions of tonnes.
     panel_quema: Gas burnt off at the wells, {anio}
     panel_quema_texto: Billions of cubic metres.
-    petroleo_como: Oil production of each country, converted from energy to tonnes. The production of the USSR is divided
-      among its republics according to what each one produced in 1985. The places come from a world catalogue of wells,
+    petroleo_como: Oil production of each country, converted from energy to tonnes. The production of the Russian Empire and of the USSR is divided among today’s countries. Up to 1939 this uses Azerbaijan’s share in 1901, 1921 and 1940; from 1940 to 1961, the output of each republic according to the Soviet archives; after that, interpolation up to 1985. In years without data the division is approximate. The places come from a world catalogue of wells,
       fields, platforms and flares. Each country has as many points as millions of tonnes, scattered at random with
       more weight where there is more production or more flaring. Flaring has been measured by satellite since 2012;
       the flames on the map are those of 2025.
-    petroleo_fuente: 'Sources: Energy Institute and The Shift Data Portal, via Our World in Data (to 2024); OGIM v3.1
+    petroleo_fuente: 'Sources: Energy Institute and The Shift Data Portal, via Our World in Data (to 2024); Azerbaijan’s Ministry of Energy and Russian State Archive of the Economy, via Hitotsubashi University (division of the USSR); OGIM v3.1
       (Environmental Defense Fund and MethaneSAT, 2026).'
     panel_clases: By type of facility
     panel_clases_texto: Millions of tonnes of CO₂ in 2021; in brackets, the number of facilities.
     panel_mayores: The largest
     panel_mayores_texto: Millions of tonnes of CO₂ in 2021.
     plantas_como: 'Catalogue of power stations, steelworks and cement works from the European CORSO project, with their
-      emissions in 2021: {gt} billion tonnes. It does not include refineries, petrochemicals, transport or housing.
-      The percentage compares that sum, without biomass, with the world’s fossil emissions in the same year. For many
+      emissions in 2021: {gt} billion tonnes. It does not include refineries, transport or housing; the coal plants include some that turn it into liquid fuel, such as Secunda. The percentage compares that sum, without biomass, with the world’s fossil emissions in the same year; the number of facilities also leaves out the biomass plants, which do appear on the map. For many
       facilities the emission is an estimate.'
     plantas_fuente: 'Sources: Guevara et al. (2026), CORSO catalogue v2.6.1; Global Carbon Budget, via Our World in
       Data.'
@@ -556,14 +549,14 @@ escenas:
     panel_olas: Years each technique takes to go around the world
     panel_olas_texto: From the first country until the countries reached add up to half of the world’s population.
     panel_vapor: Power accelerates too
-    panel_vapor_texto: Between 1720 and 1920, the power of the world’s steam engines doubled every {vapor} years. Between
+    panel_vapor_texto: Between 1720 and 1920, the power of the world’s stationary steam engines doubled every {vapor} years. Between
       1971 and 2003, the transistors on a microprocessor doubled every {chip} years. The computation used to train the
       most advanced language models has doubled every five months since 2020.
     panel_estadios: Waves and stages
     panel_estadios_texto: |-
       That technology spreads faster is not enough to separate stages of real subsumption. A new stage begins when a crisis can only be overcome by restructuring the capital relation and the world division of labour.
       That break does not happen everywhere at the same time. The map shows why it does not fit into a single date: when electricity is already driving the factories of some countries, steam has not yet reached others.
-    como: 'Railway: first year with track in service in the country’s present territory. Telephone, motor car, television,
+    como: 'Railway: first year with a steam-worked line in service in the country’s present territory (France’s first, of 1828, began with horses). Telephone, motor car, television,
       mobile phone and internet: first year with 1 or more per 1,000 inhabitants. The population used for the percentage
       is that of 2000, so that only the countries reached change. Countries and years are missing from the older series.
       There is no annual series for generative AI: Microsoft’s report for the first half of 2025 already gives, in the
@@ -660,14 +653,12 @@ escenas:
     valor_1: '{v} to 1'
     cifra_1: Five US corporations invested {a} billion dollars in one quarter; four Chinese ones, about {b} billion
     glosa_1: Competition forces each capital to tie up sums that are valorised only if it later manages to appropriate
-      more surplus-value than its rivals. Whoever does not invest is left out. Whoever does raises the composition
+      more surplus value than its rivals. Whoever does not invest is left out. Whoever does raises the composition
       of everyone’s capital.
     titulo_2: The price of the labs
     valor_2: '{la}tn'
     cifra_2: dollars is what Anthropic and OpenAI are worth; {lb} billion, the three Chinese labs
-    glosa_2: That price is above all a bet on future profit. In the third quarter of 2026, according to leaked documents,
-      OpenAI lost more than one dollar for every dollar of revenue, and Anthropic had an operating loss of 567
-      million.
+    glosa_2: That price is above all a bet on future profit. In the third quarter of 2026, OpenAI’s operations lost more than one dollar for every dollar of revenue, according to documents reported by the press; Anthropic declared in its prospectus an operating loss of 567 million.
     eeuu: US
     china: China
     nota_1: 'One point of light: 100 million dollars invested in the quarter, near the headquarters'
@@ -677,7 +668,7 @@ escenas:
     ingresos: 'revenue: {n} a year'
     panel_inv: Investment in one quarter (Jul–Sep 2026)
     panel_inv_texto: 'Billions of dollars. US, {a}; China, {b}: {v} times. What the five US corporations invested
-      in three months is equivalent to {h} billion hours of labour at the world average hour.'
+      in three months is equivalent to {h} billion hours of labour at the 2024 world average hour.'
     panel_est: '* Press estimate: ByteDance does not publish accounts. One quarter of the amount expected for 2026
       is used.'
     panel_lab: Value of the labs
@@ -686,7 +677,7 @@ escenas:
     como: 'Investment in fixed capital reported by each company for the quarter, not only what goes to AI. Microsoft
       includes finance leases and Oracle’s quarter ends in August. Yuan are converted at 6.70 per dollar. Huawei
       does not publish a comparable figure. The labs’ revenues are annual run rates (the latest billing, scaled
-      to a year), not accounting revenue.'
+      to a year), not accounting revenue. Those of Moonshot and DeepSeek are derived from their valuation and the multiple calculated by Rhodium Group.'
     fuente: 'Sources: companies’ quarterly reports; Rhodium Group (17 Sep 2026); 21st Century Business Herald (Dec
       2026); Anthropic’s prospectus (Nov 2026); financial press for OpenAI.'
     nombre: AI
@@ -780,8 +771,7 @@ escenas:
       nombre: The smoke
       titulo: Since when have we been sending smoke into the sky?
       cifra: tonnes of CO₂ in {anio}
-      texto: Burning coal, oil and gas leaves in the air a gas that warms the Earth. In 1850 most of it came from
-        England, where the factories were. Press the button and watch the smoke follow **capital** around the world.
+      texto: Burning coal, oil and gas leaves in the air a gas that warms the Earth. In 1850 more than half of it came from Great Britain, where the factories were. Press the button and watch the smoke follow **capital** around the world.
       pista: Press “Los Bronces” and you will see a river in Chile that received water from a mine in December 2026.
       pensar: If a factory makes a river dirty, who pays to clean it?
       lejos: Marx called the exchange between human beings and nature a **metabolism**. Every society needs it. Under
@@ -826,7 +816,7 @@ escenas:
       titulo_2: Where is the ice?
       cifra_2: square kilometres of frozen sea were left around the North Pole in September {anio}
       texto_2: 'The orange line shows how far the ice reached about 40 years ago. Each light blue point is ice lost by
-        the mountains: just one weighs the same as 2 billion cars.'
+        the mountains: just one weighs more than a billion cars.'
       titulo_3: Where does oil come from?
       cifra_3: tonnes of oil were taken out of the ground in {anio}
       texto_3: Each point is a million tonnes. In 1900 almost all of it came from the United States and from Baku, beside
@@ -1690,7 +1680,7 @@ recorrido:
     texto: 'Parties in the new reaction’s networks —Patriots for Europe, ECR, ESN, the Madrid Forum, CPAC and the Shield of the Americas— lead the government in seven countries, among them the US, Italy and Argentina. They are not to be confused with the states where capitalist modernisation has not developed in the form of liberal mediations: they grow above all within those mediations. The panel shows the debate about their nature, the networks, the tech oligarchs and the border regime.'
   - clave: reaccion_imperialismo
     titulo: 'Reaction and imperialism'
-    texto: 'The new reaction’s networks (coloured arcs), military bases abroad and border walls (white arcs), over the advance or retreat of liberal mediations since 2015. The networks are knotted in the US and western Europe; the parties of these networks weigh more in the economies that receive labour time in trade than in those that cede it. Where they govern, military spending has risen more since 2015, while almost nine in ten refugees flee the countries where the ongoing wars of contemporary capitalism are fought.'
+    texto: 'The new reaction’s networks (coloured arcs), military bases abroad and border walls (white arcs), over the advance or retreat of liberal mediations since 2015. The networks are knotted in the US and western Europe; the parties of these networks weigh more in the economies that receive labour time in trade than in those that cede it. Where they lead, sit in or support the government, military spending has risen more since 2015, above all in Europe, while almost nine in ten refugees flee the countries where the ongoing wars of contemporary capitalism are fought.'
   - clave: antagonismo
     titulo: Class antagonism
     texto: >-
@@ -1849,12 +1839,12 @@ reaccion:
   pos_extraparlamentario: 'no seats'
   pos_sin_dato: 'position not recorded'
   h_oligarcas: 'Tech oligarchs'
-  oligarcas_nota: 'Palantir, founded by Peter Thiel and run by Alex Karp, brings together in a single company the capital of artificial intelligence and state violence: migrant tracking for ICE, target identification for the Pentagon and NATO, and a partnership with Israel’s Ministry of Defence during the war in Gaza. Thiel financed J. D. Vance’s rise; Musk was the largest donor of the 2024 election and backed the AfD.'
+  oligarcas_nota: 'Palantir, co-founded by Peter Thiel and Alex Karp, who runs it, brings together in a single company the capital of artificial intelligence and state violence: migrant tracking for ICE, target identification for the Pentagon and NATO, and a partnership with the Ministry of Defence of the State of Israel during the war in Gaza. Thiel financed J. D. Vance’s rise; Musk was the largest donor of the 2024 election and backed the AfD.'
   h_lecturas: 'Four readings'
   l_toscano: '<b>Toscano and Seymour.</b> For Toscano (<i>Late Fascism</i>), fascism is a recurring possibility of racial capitalism, and its late form no longer mobilises masses for expansion: it defends national, racial and property privileges in a stagnant capitalism, and brings home to the metropoles the violence colonialism exercised abroad. For Seymour (<i>Disaster Nationalism</i>), the new right feeds on fantasies of catastrophe and conspiracy that spring from the decomposition of liberal civilisation. Read this way, walls, deportations and the rhetoric of "replacement" are the nationalist administration of a crisis that does not resolve.'
   l_kurz: '<b>Kurz and Scholz.</b> For Kurz, racism, antisemitism and nationalism are crisis ideologies: the subject of competition, threatened by the desubstantialisation of labour, turns against those it declares superfluous. Scholz adds that the crisis brutalises patriarchy ("going feral"): threatened masculinity rearms against women and against "gender". Read this way, the new reaction is the political form of the competition of annihilation in the collapse of modernisation.'
   l_traverso: '<b>Traverso.</b> "Post-fascism" (<i>The New Faces of Fascism</i>) is a transitional phenomenon: some forces have fascist roots but act within democratic institutions, without mass militias or a totalitarian state project, and Islamophobia takes the place antisemitism once held. Read this way, the data show a heterogeneous phenomenon, still open, that may settle into authoritarian democracies or lead to something new.'
-  l_propia: '<b>The thesis’s reading.</b> The thesis does not seek one more definition of contemporary fascism: it asks what objective necessities the present articulation of the countertendencies imposes, and to what extent the new forms of reaction are the political expression and administration of those necessities. Where capital reconstitutes its limits at a higher stage of productivity and destructiveness, those necessities are the management of surplus populations (walls, deportations, prisons), control of the planetary mine and of value chains (the Shield of the Americas, Venezuela), rearmament as a field of accumulation, and the fusion of tech capital with state violence embodied by Palantir: a post-neoliberal, ultra-technological, neo-Malthusian capitalism of crisis. These groups amalgamate with particular nation-states in world capitalist competition: the United States and Israel, with their allies, are the state bulwarks of the new reaction in the West, as the network shows (the Republican Party and Likud among the partners of ECR and the Patriots, CPAC in Israel). Faced with revolt, all fractions of order tend to unite in a party of order. <span class="muted">(Summary prepared from the thesis and from <i>Revuelta, capital y praxis social</i>; pending Pablo’s review.)</span>'
+  l_propia: '<b>The thesis’s reading.</b> The thesis does not seek one more definition of contemporary fascism: it asks what objective necessities the present articulation of the countertendencies imposes, and to what extent the new forms of reaction are the political expression and administration of those necessities. Where capital reconstitutes its limits at a higher stage of productivity and destructiveness, those necessities are the management of surplus populations (walls, deportations, prisons), control of the planetary mine and of value chains (the Shield of the Americas, Venezuela), rearmament as a field of accumulation, and the fusion of tech capital with state violence embodied by Palantir: a post-neoliberal, ultra-technological, neo-Malthusian capitalism of crisis. These groups amalgamate with particular nation-states in world capitalist competition: the United States and Israel, with their allies, are the state bulwarks of the new reaction in the West, as the network shows (the Republican Party and Likud among the partners of ECR and the Patriots, CPAC in Israel). Faced with revolt, all fractions of order tend to unite in a party of order. <span class="muted">(Preliminary summary, prepared from the thesis and from <i>Revuelta, capital y praxis social</i>.)</span>'
   h_imperialismo: 'Reaction and imperialism'
   imperialismo: 'Of the {rn} economies that receive labour time in trade (ICIO, 2024), {re} have parties of these networks with at least 5% of seats and {rg} have them in government; of the {cn} that cede it, {ce} and {cg}. In the {ng} countries where these forces lead, sit in or support the government, median military spending is {gg}% of GDP in 2025 (rest: {gr}%) and has risen {dg} points since 2015 (rest: {dr}); the V-Dem index that the map reads as a measure of liberal mediations changed by a median {lg} between 2015 and 2025 (rest: {lr}) and freedom of expression by {eg} (rest: {er}). In NATO, the Hague summit (2025) set a target of 5% of GDP by 2035. Of the {rt} million refugees recorded by UNHCR in {ra}, {rp}% flee the countries where the ongoing wars are fought; reaction in the destination countries makes that population the target of its politics. These are magnitudes side by side, not causal relations: position in government is as of December 2026 and the cases are few.'
   h_fronteras: 'Border regime'

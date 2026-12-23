@@ -28,7 +28,7 @@ Sources: Bank of England, *A millennium of macroeconomic data*; Penn World Table
 
 ### Surplus value per unit of workers’ wages
 
-The average wage conceals a division. In Great Britain, the share of all wages and salaries in national income rose from 68% to 73% between 1855 and 1938. That of manual workers fell from 47% to 39%. What grew were the salaries of supervisors, clerical staff and civil servants. Measured against workers’ wages, exploitation increases in both countries in the figure.
+The average wage conceals a division. In Great Britain, the share of all wages and salaries in national income rose from 53% to 58% between 1855 and 1938. That of manual workers fell from 47% to 39%. What grew were the salaries of supervisors, clerical staff and civil servants, from 7% to 19%. Measured against workers’ wages, exploitation increases in both countries in the figure.
 {: .llano }
 
 [[grafico c-ac-explotacion]]
@@ -42,7 +42,7 @@ Sources: Bank of England, *A millennium of macroeconomic data* (Feinstein, 1972 
 :::como How is it calculated?
 **Real wage per hour.** Real weekly wage, using the consumer price index, divided by weekly hours. It is the average wage of all those in employment.
 
-**Great Britain, approximation.** (National income at factor cost − wages of manual workers) / wages of manual workers, from 1855 to 1948, the years for which the sources separate wages from salaries. It is not the rate of surplus value in the strict sense: the numerator includes depreciation, the income of the self-employed and rents, and the denominator includes the wages of domestic servants and of workers in commerce.
+**Great Britain, approximation.** (National income at factor cost − wages of manual workers) / wages of manual workers, from 1855 to 1948, the years for which the sources separate wages from salaries. It is not the rate of surplus value in the strict sense: the numerator includes depreciation, the income of the self-employed and rents, and the denominator includes the wages of domestic servants and of workers in commerce. The wage series changes source in 1920. The shares of wages and salaries quoted in the text use the same national income and exclude the pay of the armed forces (sheets A17 and A52a).
 
 **US.** Rate of surplus value of productive workers in its intra-branch variant, that of the section ‘The United States in hours of labour’, since 1964.
 

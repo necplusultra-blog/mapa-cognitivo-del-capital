@@ -110,22 +110,27 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Nemet, G., Greene, J., Müller-Hansen, F. et al. (2023). Dataset on the adoption of historical technologies informs the scale-up of emerging carbon dioxide removal measures. *Communications Earth & Environment*, 4, 397. https://doi.org/10.1038/s43247-023-01056-1 (data: HATCH v1.5, https://doi.org/10.5281/zenodo.10231865)
 - Bairoch, P. (1982). International Industrialization Levels from 1750 to 1980. *Journal of European Economic History*, 11(2), 269–333 (tables on pp. 296 and 304).
 - Epoch AI (2026). *Notable AI Models* (accessed 23 December 2026). https://epoch.ai/data/notable-ai-models
+- Feinstein, C. H. (1972). *National Income, Expenditure and Output of the United Kingdom, 1855–1965*. Cambridge: Cambridge University Press (via Bank of England).
+- Feinstein, C. H. (1990). New Estimates of Average Earnings in the United Kingdom, 1880–1913. *Economic History Review*, 43(4), 595–632 (via Bank of England).
 - Herrendorf, B., Rogerson, R. and Valentinyi, Á. (2014). Growth and Structural Transformation. In *Handbook of Economic Growth*, vol. 2, 855–941 (employment by sector, via Our World in Data). https://ourworldindata.org/grapher/employment-by-economic-sector
 - UN Statistics Division (2026). *National Accounts Main Aggregates Database*: value added by activity, 1970–2024. https://unstats.un.org/unsd/snaama
 - Rupp, K. (2022). *Microprocessor Trend Data*. https://github.com/karlrupp/microprocessor-trend-data
+- Matthews, R. C. O., Feinstein, C. H. and Odling-Smee, J. C. (1982). *British Economic Growth, 1856–1973*. Stanford: Stanford University Press (via Bank of England).
 - Sheng, E. E. (2023). Did women have an industrious revolution? Women’s time and work in London, 1750–1830. *Continuity and Change*, 38(3), 313–341. https://doi.org/10.1017/S0268416023000371
 - Thomas, R. and Dimsdale, N. (2017). *A Millennium of Macroeconomic Data for the UK* (v3.1). London: Bank of England. https://www.bankofengland.co.uk/statistics/research-datasets
 - Voth, H.-J. (2001). The Longest Years: New Estimates of Labor Input in England, 1760–1830. *Journal of Economic History*, 61(4), 1065–1082.
 - Anilkumar, R., Bamber, J., Maussion, F. and Zemp, M. (2026). *BayesGlaM: global glacier mass balance estimates from 1940 to 2025* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24944065
-- Copernicus Climate Change Service (2026, 10 December). *November 2026: the first month over 2°C above pre-industrial levels*. https://climate.copernicus.eu
+- Copernicus Climate Change Service (2026, 10 December). *November 2026: first month on record to exceed 2°C above pre-industrial levels*. https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels
 - FAO and WFP (2026, 26 November). *El Niño adds new hunger hotspots as conflict continues to drive risk of famine*. Rome. https://www.wfp.org/news
 - Fetterer, F. et al. (2026). *Sea Ice Index* (v4, G02135). Boulder: National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50
 - Guevara, M. et al. (2026). *Improved global point source emissions dataset* (CORSO, v2.6.1). Zenodo. https://doi.org/10.5281/zenodo.24501216
 - Huang, B. et al. (2021). Improvements of the Daily Optimum Interpolation Sea Surface Temperature (DOISST) Version 2.1. *Journal of Climate*, 34(8), 2923–2939. https://doi.org/10.1175/JCLI-D-20-0166.1
 - NASA (2026). *Greenland Ice Mass Loss 2002–2025* and *Antarctic Ice Mass Loss 2002–2025*. Scientific Visualization Studio. https://svs.gsfc.nasa.gov/31156
 - NOAA (2026). *NOAA Global Surface Temperature Dataset (NOAAGlobalTemp)*, v6, and weekly indices of the Climate Prediction Center. https://psl.noaa.gov/data/gridded/data.noaaglobaltemp.html
+- Ministry of Energy of the Republic of Azerbaijan (2026). *History of the Development of the Oil Industry*. https://minenergy.gov.az/en/neft/neft-senayesinin-inkisaf-tarixi
+- Hitotsubashi University, Institute of Economic Research (n.d.). 旧ソ連アジア部の地域別石油生産動向 1940–1961 [oil production by republic, table 2, from the Russian State Archive of the Economy]. Working Paper COE 87. https://www.ier.hit-u.ac.jp/COE/Japanese/workingpapers/WP87/hyou2.pdf
 - O'Brien, M. et al. (2026). *Oil and Gas Infrastructure Mapping (OGIM) database* (v3.1). Zenodo. https://doi.org/10.5281/zenodo.24505991
-- World Meteorological Organization (2026, 9 November). *State of the Climate Update 2026*. Geneva. https://wmo.int
+- World Meteorological Organization (2026, 9 November). *State of the Climate Update for COP31*. Geneva. https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31
 - Our World in Data (2026). *Energy Data* (Energy Institute and The Shift Data Portal). https://github.com/owid/energy-data
 - International Federation of Robotics (2025 and 2026). *World Robotics: Industrial Robots*. Frankfurt am Main: IFR (installations by country, via Our World in Data; robots in use by country, via Businesses Enclave).
 - Knatz, G., Notteboom, T. and Pallis, A. A. (2022). Container terminal automation: revealing distinctive terminal characteristics and operating parameters. *Maritime Economics & Logistics*. https://pmc.ncbi.nlm.nih.gov/articles/PMC9331010/
@@ -256,6 +261,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 
 **Imperialism and geopolitical rivalry (home page §10k and Globe tab)**
 
+- Albanese, F. (2025). *From economy of occupation to economy of genocide. Report of the Special Rapporteur on the situation of human rights in the Palestinian territories occupied since 1967* (A/HRC/59/23). United Nations Human Rights Council.
 - Amin, S. (1973). *L'échange inégal et la loi de la valeur*. Paris: Anthropos.
 - Emmanuel, A. (1969). *L'échange inégal. Essai sur les antagonismes dans les rapports économiques internationaux*. Paris: Maspero.
 - Harvey, D. (2003). *The New Imperialism*. Oxford: Oxford University Press.

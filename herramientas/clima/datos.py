@@ -218,13 +218,15 @@ def iso(n):
 if toca('petroleo'):
     e = pd.read_csv(F + 'owid-energy.csv', usecols=['country', 'year', 'iso_code', 'oil_production'])
     p = e[e.iso_code.notna() & e.oil_production.gt(0)].pivot_table(index='year', columns='iso_code', values='oil_production')
-    # la URSS se reparte entre sus repúblicas según lo que produjo cada una en 1985
+    # el Imperio ruso y la URSS se reparten entre los países de hoy (herramientas/clima/urss.py)
+    from urss import partes
     u = e[e.country == 'USSR'].set_index('year').oil_production.dropna()
     rep = [k for k in ('RUS', 'KAZ', 'AZE', 'TKM', 'UZB', 'UKR', 'BLR', 'GEO', 'LTU') if k in p and p[k].get(1985, 0) > 0]
-    q = p.loc[1985, rep] / p.loc[1985, rep].sum()
+    q, tot = p.loc[1985, rep] / p.loc[1985, rep].sum(), (u.reindex(range(1900, 1985)).interpolate(limit_direction='both') / 11.63).to_dict()
+    S = partes(tot, q.to_dict(), p.loc[1985, rep].sum() / 11.63)
     for y in u.index[u.index < 1985]:
         if y in p.index:
-            p.loc[y, rep] = (u[y] * q).values
+            p.loc[y, rep] = [u[y] * S[y][k] for k in rep]
     p = p.reindex(range(1900, int(p.index.max()) + 1)).interpolate(limit=2, limit_area='inside').fillna(0) / 11.63      # TWh → millones de toneladas
     p = p.loc[:, p.max() >= .5]
     w = e[e.country == 'World'].set_index('year').oil_production / 11.63

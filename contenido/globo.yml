@@ -67,7 +67,7 @@ escenas:
     escenas: Escenas
   leyenda:
     calor: 'Calentamiento: diferencia con 1850–1900, de azul (más frío) a brasa (más caliente)'
-    nino: Temperatura del mar en diciembre de 2026, diferencia con 1991–2020
+    nino: Temperatura del mar en la última quincena, diferencia con 1991–2020
     hielo: Mar helado del último verano y hielo perdido por los glaciares
     petroleo: 1 millón de toneladas de petróleo al año; las llamas, gas quemado
     plantas: 'Centrales, acerías y cementeras: la luz crece con el CO₂ que emiten'
@@ -129,7 +129,7 @@ escenas:
     valor: '{n} mil M'
     cifra: de horas de plustrabajo en {anio}
     cifra_2: billonarios en el mundo, {anio} (Forbes)
-    glosa_0: 'Con su territorio a la vista, el mapa esconde de dónde sale el plustrabajo. Pulse «Plustrabajo»:
+    glosa_0: 'Con su territorio a la vista, el mapa esconde de dónde sale el plustrabajo. Pulsa «Plustrabajo»:
       cada país pasa a ocupar la superficie de las horas que rinde al capital.'
     glosa_1: Cada país ocupa la superficie de su plustrabajo en 2025. India y China cubren casi la mitad
       de la superficie de las economías medidas; Canadá, Australia y Rusia se encogen.
@@ -181,8 +181,7 @@ escenas:
       en la circulación, y la mercancía se encarece.
     glosa_2: 'Lo que Suez pierde, el Cabo lo recibe: desde 2024 los barcos vuelven a rodear África, como antes
       de 1869. El mercado mundial no se detiene cuando se cierra un paso; busca otro, más largo y más caro.'
-    glosa_3: Por aquí pasa el petróleo del Golfo hacia China, Japón y Corea, y las mercancías de Asia oriental
-      hacia Europa. Es el corredor más denso del mundo entre dos océanos.
+    glosa_3: Por aquí pasan las mercancías de Asia oriental hacia Europa y, hasta el cierre de Ormuz, la mayor parte del petróleo que el Golfo enviaba a China, Japón y Corea. Es el corredor más denso del mundo entre dos océanos.
     glosa_4: 'Una esclusa que sube los barcos con agua dulce: en 2023 y 2024 la sequía obligó a reducir el paso.
       También el metabolismo con la naturaleza pone límites a la circulación.'
     por_0: Ormuz
@@ -200,14 +199,12 @@ escenas:
     panel_texto: 'Barra gris: promedio de 2023. Barra clara: el mes a la vista.'
     como: 'Dos cosas son **observadas**: la luz del mar, que es la densidad de las señales AIS de los barcos comerciales
       entre enero de 2015 y febrero de 2021 (también las de barcos detenidos en los puertos), y el paso diario
-      por los estrechos. Las rutas de los barcos son **calculadas**: el comercio de bienes de 2024 entre economías se reparte entre 220
-      puertos y navega por el camino más corto de una red de rutas marítimas. La cantidad de barcos se ajusta
+      por los estrechos. Las rutas de los barcos son **calculadas**: el comercio de bienes de 2024 entre economías se reparte entre 221 puertos y navega por el camino más corto de una red de rutas marítimas. La cantidad de barcos se ajusta
       al paso observado en 2023. Con tres coeficientes, uno por tipo de carga, y un exponente para el tamaño
       de los barcos, el cálculo da 184 barcos de carga al día en el estrecho de Taiwán (observados: 187), 173
       en el de Corea (173) y 25 petroleros en Suez (26). Desde 2024, el tráfico que dejó Suez rodea África,
       y el de Ormuz sigue el paso observado mes a mes; la luz del mar cambia en la misma proporción. En mar abierto,
-      la densidad calculada y la observada tienen una correlación de rangos de 0,59 (celdas de un grado). El
-      ajuste es malo en Ormuz, donde el cálculo da 90 petroleros al día y se observaban 56. No incluye el cabotaje. En una zona de guerra los barcos
+      la densidad calculada y la observada tienen una correlación de rangos de 0,59 (celdas de un grado). El ajuste es malo en varios pasos: en Ormuz el cálculo da 90 petroleros al día y se observaban 56; en el cabo de Buena Esperanza, 19 barcos de carga y se observaban 40; en el Bósforo, 34 y 72. Son supuestos propios la parte de la carga que usaba Suez en 2023 (75 % del petróleo, 45 % de los graneles y 85 % de los contenedores), el precio por tonelada con que se pasa del valor al peso y la parte del comercio que va por tierra. No incluye el cabotaje. En una zona de guerra los barcos
       apagan su señal, de modo que el paso real por Ormuz puede ser mayor.'
     fuente: 'Fuentes: FMI y Banco Mundial, *Global Shipping Traffic Density* (Cerdeiro et al., 2020; CC BY 4.0); FMI,
       PortWatch (tabla mensual de DataHub, hasta noviembre de 2026); OCDE, ICIO 2026; FAO;
@@ -224,7 +221,7 @@ escenas:
     cifra_1: de litros de agua de la mina vertidos al río entre el 30 de noviembre y el 9 de diciembre, según
       los partes de Anglo American
     glosa: 'El capital toma las fuerzas de la naturaleza como si fueran gratuitas y le devuelve sus desechos:
-      1,9 billones de toneladas de CO₂ desde 1850, la mitad después de 1997. Mueva el tiempo: la historia
+      1,9 billones de toneladas de CO₂ desde 1850, la mitad desde 1997. Mueve el tiempo: la historia
       empieza en Inglaterra.'
     glosa_1: 'La mina planetaria no sólo extrae cobre: usa el agua como insumo y el río como vertedero. Seis
       plantas de agua potable de Santiago dejaron de captar agua del Mapocho. La emergencia sigue abierta
@@ -249,9 +246,9 @@ escenas:
     bronces_texto: |-
       **25 de noviembre.** Una falla eléctrica en la planta de cátodos de Los Bronces provoca el primer derrame al estero San Francisco, afluente del Mapocho: unos 5,6 millones de litros, según la empresa. Anglo American descarta riesgo ambiental.
       **1 a 3 de diciembre.** Seis de las ocho plantas de Aguas Cordillera dejan de producir. El río lleva 7 miligramos de manganeso por litro; la planta de San Enrique puede tratar entre 0,7 y 1,2.
-      **Diciembre.** Siguen las descargas. En Los Almendros se llegan a medir 36,35 miligramos por litro y se cierran 19 bocatomas de riego.
-      **19 a 22 de diciembre.** Un nuevo derrame tiñe el río de verde y la empresa reconoce que no puede contenerlo. La Superintendencia del Medio Ambiente la desmiente y presenta su tercera denuncia a la Fiscalía.
-    bronces_fuente: 'Fuentes: BioBioChile (8 y 21 dic. 2026), Interferencia (20 dic.), La Tercera (3 dic.), Publimetro
+      **Diciembre.** Siguen las descargas. En Los Almendros se miden 38 miligramos por litro el 5 de diciembre.
+      **19 a 22 de diciembre.** Un nuevo derrame, sin neutralizar, tiñe el río de verde. El manganeso llega a 95 miligramos por litro y se cierran las 19 bocatomas de riego. La empresa asegura que detuvo la descarga el día 20; la Superintendencia del Medio Ambiente constata el 21 que continúa.
+    bronces_fuente: 'Fuentes: Diario Financiero, cronología de Los Bronces (consultada el 23 dic. 2026), BioBioChile (8 y 21 dic.), Interferencia (20 dic.), La Tercera (3 dic.), Publimetro
       y El Mostrador (22 dic.), mapochoverde.cl. Emergencia en curso: cifras al 22 de diciembre de 2026.'
     foco_2: Río Doce
     foco_3: Relaves
@@ -322,7 +319,7 @@ escenas:
       **La ruptura.** Hacia las 15:30 cede el dique de Fundão, de Samarco, empresa de Vale y BHP. El lodo sepulta el pueblo de Bento Rodrigues. Mueren 19 personas.
       **El río.** En 18 horas el lodo llega a la represa de Candonga; el 21 de noviembre, al Atlántico, después de 663 kilómetros de ríos. Se corta el agua en ciudades como Governador Valadares y Colatina.
       **El mar.** La pluma alcanza al menos 170 kilómetros de costa, según el IBAMA.
-      **El juicio.** En noviembre de 2025 el Tribunal Superior de Londres declara responsable a BHP, en una demanda de unas 610.000 personas, empresas y municipios. En mayo de 2026 el Tribunal de Apelación le niega el recurso.
+      **El juicio.** En noviembre de 2025 el Tribunal Superior de Londres declara responsable a BHP, en una demanda de unas 610.000 personas, empresas y municipios. En mayo de 2026 el Tribunal de Apelación le niega el permiso para recurrir.
     doce_fuente: 'Fuentes: IBAMA, nota técnica 001/2016; Unicamp (2018); *Município de Mariana v BHP Group*
       (2025); Vale, formulario 6-K del segundo trimestre de 2026.'
     brumadinho: Brumadinho, 25 de enero de 2019
@@ -343,8 +340,7 @@ escenas:
       lo que otros consumen; con signo más, los que consumen lo que costó bosque en otra parte.
     bosque_como: 'Pérdida de cobertura arbórea que mide la Universidad de Maryland con imágenes de satélite,
       separada según su causa dominante. Se cuentan sólo las tres causas que cambian de manera permanente
-      el uso del suelo: agricultura y ganadería, minería y energía, y urbanización. Quedan fuera los incendios,
-      la tala y los cultivos itinerantes, que suman otros 338 millones de hectáreas. La cobertura arbórea
+      el uso del suelo: agricultura y ganadería, minería y energía, y urbanización. Quedan fuera los incendios, la tala, los cultivos itinerantes y otras perturbaciones naturales, que suman otros 338 millones de hectáreas. La cobertura arbórea
       incluye plantaciones. El total de cada país es observado; su reparto en el mapa, calculado: sigue las
       celdas de 1 km donde esas causas dominaron entre 2001 y 2025, en proporción al bosque que había en 2000.
       El saldo entre países viene de otra fuente, con un método propio, y sólo abarca lo que se pierde por
@@ -404,7 +400,7 @@ escenas:
     titulo_3: El petróleo extraído desde 1900
     valor_3: '{n} M'
     cifra_3: de toneladas de petróleo extraídas en {anio}
-    glosa_3: 'La mitad de todo el petróleo extraído desde 1900 salió de la tierra después de {mitad}. Las llamas son
+    glosa_3: 'La mitad de todo el petróleo extraído desde 1900 salió de la tierra desde {mitad}. Las llamas son
       gas que se quema en el pozo porque aprovecharlo no rinde la ganancia esperada: {quema} mil millones de metros
       cúbicos en {anioq}.'
     clave_petroleo: 'Un punto de luz: 1 millón de toneladas de petróleo al año'
@@ -443,19 +439,19 @@ escenas:
     panel_cifras_texto: |-
       El Niño: {n_h} °C en la semana del {fecha_n}.
       El planeta: {aire} °C sobre 1850–1900 en {ult}, de enero a {mes}.
-      CO₂ en el aire: {ppm} partes por millón en {mes_ppm}.
+      CO₂ en el aire: {ppm} partes por millón en {mes_ppm}, descontada la variación de las estaciones.
     panel_origen: De la máquina de vapor a {ppm} partes por millón
     panel_origen_texto: |-
       En 1750, todo el CO₂ fósil del que hay registro salía de Gran Bretaña. Hasta 1850, cuando la industria ya se extendía por Europa y Estados Unidos, le correspondía todavía el {uk50} de lo acumulado.
       El aire tenía entonces unas 280 partes por millón de CO₂. En {mes_ppm} tiene {ppm}.
       No es obra de la especie humana en abstracto, sino de una forma social en que la producción no tiene por fin las necesidades, sino la valorización del capital, y en que la naturaleza figura como un don gratuito.
-    calor_como: 'Promedio anual de la temperatura del aire sobre la tierra y del agua en la superficie del mar, en celdas de 5 grados. A cada celda y a cada mes se les resta su promedio de 1850–1900. Donde faltan mediciones antiguas, la NOAA las reconstruye: los mapas del siglo XIX son menos seguros que los recientes. De {ult} hay datos de enero a {mes}. Otras series dan cifras algo más altas: la Organización Meteorológica Mundial calcula 1,47 °C, con un margen de 0,13, para enero–septiembre de 2026.'
+    calor_como: 'Promedio anual de la temperatura del aire sobre la tierra y del agua en la superficie del mar, en celdas de 5 grados. A cada celda y a cada mes se les resta su promedio de 1850–1900. Donde faltan mediciones antiguas, la NOAA las reconstruye: los mapas del siglo XIX son menos seguros que los recientes. De {ult} hay datos de enero a {mes}. Para noviembre de 2026 esta serie da 1,82 °C, y la de Copernicus, algo más de 2. Otras series dan cifras algo más altas: la Organización Meteorológica Mundial calcula 1,47 °C, con un margen de 0,13, para enero–septiembre de 2026.'
     calor_fuente: 'Fuentes: NOAA (NOAAGlobalTemp v6 y CO₂ en Mauna Loa); Global Carbon Budget, vía Our World in Data;
       Organización Meteorológica Mundial (noviembre de 2026); Copernicus (diciembre de 2026).'
     panel_nino: Los El Niño más intensos
     panel_nino_texto: Máximo semanal de cada temporada en la región Niño 3.4, sobre el promedio de 1991–2020.
     panel_relativo: Sin el calentamiento del trópico
-    panel_relativo_texto: El índice relativo de la NOAA descuenta la anomalía media de todo el trópico. Medido así,
+    panel_relativo_texto: Las cinco temporadas más intensas según el índice relativo de la NOAA, que descuenta la anomalía media de todo el trópico. Medido así,
       El Niño de 2026 no es, hasta ahora, el más intenso. La diferencia entre las dos listas muestra, en buena parte,
       cuánto se ha calentado el océano.
     panel_hambre: El Niño y el hambre
@@ -487,20 +483,18 @@ escenas:
     panel_petroleo_texto: Millones de toneladas.
     panel_quema: Gas quemado en los pozos, {anio}
     panel_quema_texto: Miles de millones de metros cúbicos.
-    petroleo_como: Producción de petróleo de cada país, convertida de energía a toneladas. La de la URSS se reparte
-      entre sus repúblicas según lo que produjo cada una en 1985. Los lugares salen de un catálogo mundial de pozos,
+    petroleo_como: Producción de petróleo de cada país, convertida de energía a toneladas. La del Imperio ruso y la de la URSS se reparten entre los países de hoy. Hasta 1939 se usa la parte de Azerbaiyán en 1901, 1921 y 1940; de 1940 a 1961, la producción de cada república según los archivos soviéticos; después se interpola hasta 1985. En los años sin dato la división es aproximada. Los lugares salen de un catálogo mundial de pozos,
       yacimientos, plataformas y antorchas. A cada país le corresponden tantos puntos como millones de toneladas, repartidos
       al azar con más peso donde hay más producción o más quema de gas. La quema se mide por satélite desde 2012; las
       llamas del mapa son las de 2025.
-    petroleo_fuente: 'Fuentes: Energy Institute y The Shift Data Portal, vía Our World in Data (hasta 2024); OGIM v3.1
+    petroleo_fuente: 'Fuentes: Energy Institute y The Shift Data Portal, vía Our World in Data (hasta 2024); Ministerio de Energía de Azerbaiyán y Archivo Estatal Ruso de Economía, vía Universidad de Hitotsubashi (reparto de la URSS); OGIM v3.1
       (Environmental Defense Fund y MethaneSAT, 2026).'
     panel_clases: Por tipo de instalación
     panel_clases_texto: Millones de toneladas de CO₂ en 2021; entre paréntesis, el número de instalaciones.
     panel_mayores: Las mayores
     panel_mayores_texto: Millones de toneladas de CO₂ en 2021.
     plantas_como: 'Catálogo de centrales eléctricas, acerías y cementeras del proyecto europeo CORSO, con sus emisiones
-      de 2021: {gt} mil millones de toneladas. No incluye refinerías, petroquímica, transporte ni viviendas. El porcentaje
-      compara esa suma, sin la biomasa, con las emisiones fósiles del mundo en el mismo año. En muchas instalaciones
+      de 2021: {gt} mil millones de toneladas. No incluye refinerías, transporte ni viviendas; entre las de carbón figuran algunas plantas que lo convierten en combustible líquido, como la de Secunda. El porcentaje compara esa suma, sin la biomasa, con las emisiones fósiles del mundo en el mismo año; el número de instalaciones tampoco cuenta las de biomasa, que sí se ven en el mapa. En muchas instalaciones
       la emisión es una estimación.'
     plantas_fuente: 'Fuentes: Guevara et al. (2026), catálogo CORSO v2.6.1; Global Carbon Budget, vía Our World in Data.'
     r01: Alaska
@@ -556,14 +550,14 @@ escenas:
     panel_olas: Años que tarda cada técnica en dar la vuelta al mundo
     panel_olas_texto: Desde el primer país hasta que los países alcanzados reúnen la mitad de la población mundial.
     panel_vapor: La potencia también se acelera
-    panel_vapor_texto: Entre 1720 y 1920, la potencia de las máquinas de vapor del mundo se duplicó cada {vapor} años.
+    panel_vapor_texto: Entre 1720 y 1920, la potencia de las máquinas de vapor fijas del mundo se duplicó cada {vapor} años.
       Entre 1971 y 2003, los transistores de un microprocesador se duplicaron cada {chip} años. El cálculo con que se
       entrenan los modelos de lenguaje más avanzados se duplica cada cinco meses desde 2020.
     panel_estadios: Las olas y los estadios
     panel_estadios_texto: |-
       Que la técnica se difunda más rápido no basta para separar estadios de la subsunción real. Un estadio nuevo comienza cuando una crisis sólo puede superarse reestructurando la relación de capital y la división mundial del trabajo.
       Ese corte no ocurre en todas partes al mismo tiempo. El mapa muestra por qué no cabe en una sola fecha: cuando la electricidad ya mueve las fábricas de unos países, a otros todavía no ha llegado el vapor.
-    como: 'Ferrocarril: primer año con vías en servicio en el territorio actual del país. Teléfono, automóvil, televisor,
+    como: 'Ferrocarril: primer año con una línea de vapor en servicio en el territorio actual del país (la primera de Francia, de 1828, empezó con caballos). Teléfono, automóvil, televisor,
       teléfono móvil e internet: primer año con 1 o más por cada 1.000 habitantes. La población con que se calcula el
       porcentaje es la de 2000, para que sólo cambien los países alcanzados. En las series antiguas faltan países y
       años. De la IA generativa no hay serie anual: el informe de Microsoft para el primer semestre de 2025 da ya, en
@@ -583,7 +577,7 @@ escenas:
       mercancías con menos trabajo vivo.
     clave_1: 'Un punto de luz: 100 robots en uso'
     clave_2: Puertos con terminales de contenedores automatizadas
-    nota: 'Color: robots por cada 10.000 proletarios productivos. Sólo diez países publican su cifra; reúnen
+    nota: 'Color: robots por cada 10.000 proletarios productivos. Sólo hay cifra pública de diez países; reúnen
       el 84 % de los robots del mundo'
     fijo: 'Robots por país: 2024. Total mundial: 2025. Puertos: enero de 2022'
     tip: 'Terminales automatizadas: {a}; semiautomatizadas: {b}'
@@ -667,8 +661,7 @@ escenas:
     titulo_2: El precio de los laboratorios
     valor_2: '{la} billones'
     cifra_2: de dólares valen Anthropic y OpenAI; {lb} mil millones, los tres laboratorios chinos
-    glosa_2: Ese precio es, sobre todo, una apuesta por la ganancia futura. En el tercer trimestre de 2026, según documentos filtrados, OpenAI
-      perdió más de un dólar por cada dólar que ingresó, y Anthropic tuvo una pérdida operativa de 567 millones.
+    glosa_2: Ese precio es, sobre todo, una apuesta por la ganancia futura. En el tercer trimestre de 2026, OpenAI perdió en sus operaciones más de un dólar por cada dólar que ingresó, según documentos que publicó la prensa; Anthropic declaró en su folleto de emisión una pérdida operativa de 567 millones.
     eeuu: EE.UU.
     china: China
     nota_1: 'Un punto de luz: 100 millones de dólares invertidos en el trimestre, cerca de la sede'
@@ -678,8 +671,7 @@ escenas:
     ingresos: 'ingresos: {n} al año'
     panel_inv: Inversión en un trimestre (jul.–sep. 2026)
     panel_inv_texto: 'Miles de millones de dólares. EE.UU., {a}; China, {b}: {v} veces. Lo que invirtieron en tres
-      meses las cinco corporaciones de EE.UU. equivale a {h} mil millones de horas de trabajo a la hora media
-      mundial.'
+      meses las cinco corporaciones de EE.UU. equivale a {h} mil millones de horas de trabajo a la hora media mundial de 2024.'
     panel_est: '* Estimación de prensa: ByteDance no publica sus cuentas. Se toma un cuarto de lo previsto para
       2026.'
     panel_lab: Valor de los laboratorios
@@ -688,7 +680,7 @@ escenas:
     como: 'Inversión en capital fijo que cada empresa declara para el trimestre, no sólo la destinada a la IA.
       Microsoft incluye arrendamientos y Oracle cierra su trimestre en agosto. Los yuanes se convierten a 6,70
       por dólar. Huawei no publica una cifra comparable. Los ingresos de los laboratorios son ritmos anuales
-      (lo último facturado, llevado a un año) y no ingresos contables.'
+      (lo último facturado, llevado a un año) y no ingresos contables. Los de Moonshot y DeepSeek se deducen de su valor y del múltiplo que calcula Rhodium Group.'
     fuente: 'Fuentes: informes trimestrales de las empresas; Rhodium Group (17 sep. 2026); 21st Century Business
       Herald (dic. 2026); folleto de emisión de Anthropic (nov. 2026); prensa financiera para OpenAI.'
     nombre: IA
@@ -782,8 +774,7 @@ escenas:
       nombre: El humo
       titulo: ¿Desde cuándo echamos humo al cielo?
       cifra: de toneladas de CO₂ en {anio}
-      texto: Quemar carbón, petróleo y gas deja en el aire un gas que calienta la Tierra. En 1850 casi todo
-        salía de Inglaterra, donde estaban las fábricas. Dale al botón y mira cómo el humo sigue al **capital**
+      texto: Quemar carbón, petróleo y gas deja en el aire un gas que calienta la Tierra. En 1850 más de la mitad salía de Gran Bretaña, donde estaban las fábricas. Dale al botón y mira cómo el humo sigue al **capital**
         por el mundo.
       pista: Pulsa «Los Bronces» y verás un río de Chile que en diciembre de 2026 recibió agua de una mina.
       pensar: Si una fábrica ensucia un río, ¿quién paga por limpiarlo?
@@ -823,13 +814,13 @@ escenas:
         qué se produce y para qué. Eso es lo que estudia la crítica del **capital**.'
       titulo_1: ¿Qué es El Niño?
       cifra_1: más de lo normal tenía el mar en la semana del {fecha}
-      texto_1: 'Cada algunos años, el agua del Pacífico se calienta y cambia el tiempo en medio mundo: en unos lugares
+      texto_1: 'Cada pocos años, el agua del Pacífico se calienta y cambia el tiempo en medio mundo: en unos lugares
         llueve demasiado y en otros no llueve. Siempre ha pasado. Lo nuevo es que ahora el mar ya estaba caliente desde
         antes.'
       titulo_2: ¿Dónde está el hielo?
       cifra_2: de kilómetros cuadrados de mar helado quedaban junto al Polo Norte en septiembre de {anio}
       texto_2: 'La línea naranja muestra hasta dónde llegaba el hielo hace unos 40 años. Cada punto celeste es hielo que
-        perdieron las montañas: uno solo pesa lo mismo que 2.000 millones de autos.'
+        perdieron las montañas: uno solo pesa más que mil millones de autos.'
       titulo_3: ¿De dónde sale el petróleo?
       cifra_3: de toneladas de petróleo se sacaron de la tierra en {anio}
       texto_3: Cada punto es un millón de toneladas. En 1900 casi todo salía de Estados Unidos y de Bakú, junto al mar
@@ -1838,8 +1829,7 @@ recorrido:
         avance o retroceso de las mediaciones liberales desde 2015. Las redes se
         anudan en EE.UU. y en Europa occidental; los partidos de estas redes
         pesan más en las economías que reciben tiempo de trabajo en el comercio
-        que en las que lo ceden. Donde gobiernan, el gasto militar subió más
-        desde 2015, mientras que casi nueve de cada diez personas refugiadas
+        que en las que lo ceden. Donde encabezan, integran o sostienen el gobierno, el gasto militar subió más desde 2015, sobre todo en Europa, mientras que casi nueve de cada diez personas refugiadas
         huyen de los países donde se libran las guerras en curso del capitalismo
         contemporáneo.
     - clave: antagonismo
@@ -2155,10 +2145,10 @@ reaccion:
   pos_sin_dato: sin dato de su posición
   h_oligarcas: Oligarcas tecnológicos
   oligarcas_nota: >-
-    Palantir, fundada por Peter Thiel y dirigida por Alex Karp, reúne en una
+    Palantir, cofundada por Peter Thiel y Alex Karp, que la dirige, reúne en una
     sola empresa el capital de la inteligencia artificial y la violencia de
     Estado: seguimiento de migrantes para el ICE, identificación de blancos para
-    el Pentágono y la OTAN, y una alianza con el Ministerio de Defensa de Israel
+    el Pentágono y la OTAN, y una alianza con el Ministerio de Defensa del Estado de Israel
     durante la guerra en Gaza. Thiel financió el ascenso de J. D. Vance; Musk
     fue el mayor donante de la elección de 2024 y apoyó a la AfD.
   h_lecturas: Cuatro lecturas
@@ -2206,9 +2196,7 @@ reaccion:
     estatales de la nueva reacción en Occidente, como muestra la red (el Partido
     Republicano y el Likud entre los socios de ECR y de los Patriotas, la CPAC
     en Israel). Frente a la revuelta, todas las fracciones del orden tienden a
-    unirse en un partido del orden. <span class="muted">(Resumen preparado a
-    partir de la tesis y de <i>Revuelta, capital y praxis social</i>; pendiente
-    de revisión de Pablo.)</span>
+    unirse en un partido del orden. <span class="muted">(Resumen preliminar, preparado a partir de la tesis y de <i>Revuelta, capital y praxis social</i>.)</span>
   h_imperialismo: Reacción e imperialismo
   imperialismo: >-
     De las {rn} economías que reciben tiempo de trabajo en el comercio (ICIO,

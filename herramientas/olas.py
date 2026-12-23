@@ -7,7 +7,10 @@ Uso: python herramientas/olas.py HATCH_v1.5_Clean.csv internet.csv owid-co2-data
 
 Ferrocarril: primer año con vías en servicio. HATCH empieza muchas series cuando nace el Estado actual (Hungría, 1921) o cuando hay
 estadística (Chile, 1860): para esos países se anota la primera línea de su territorio (PRIMERAS; cotejada con la cronología de
-Wikipedia, «Timeline of railway history», en Hungría, Polonia, Georgia, Corea, Pakistán, Vietnam y Ucrania; el resto, por revisar). Teléfono, automóvil, televisor, teléfono móvil e internet: primer año con
+Wikipedia y con la historia ferroviaria de cada país; revisadas una por una el 23 de diciembre de 2026). El criterio es la primera
+línea de vapor abierta al tráfico, y no los tramos anteriores tirados por caballos (Chequia, Eslovaquia) o movidos por gravedad
+(Australia). Francia conserva el año de HATCH, 1828, aunque su primera línea empezó con caballos. China: 1881, Tangshan; la de
+Woosung, de 1876, se desmontó al año siguiente. Teléfono, automóvil, televisor, teléfono móvil e internet: primer año con
 1 o más por cada 1.000 habitantes.
 IA generativa: el informe por países de Microsoft AI Economy Institute (enero de 2026) da ya para el primer semestre de 2025, a las 147
 economías medidas, una proporción muy superior a 1 por cada 1.000; como no hay serie anterior, se anota 2025, el año en que consta
@@ -56,8 +59,9 @@ MRT MWI MYS NAM NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRT PRY 
 SOM SRB SSD SUR SVK SVN SWE SYR TCD TGO THA TJK TKM TUN TUR TWN TZA UGA UKR URY USA UZB VEN VNM ZAF ZMB ZWE'''.split()
 for pais in IA:
     filas['ia', pais] = 2025
-PRIMERAS = dict(CHL=1851, PER=1851, HUN=1846, POL=1842, CZE=1839, SVK=1848, SVN=1846, HRV=1860, BIH=1872, UKR=1861, BLR=1862, LTU=1860, LVA=1860, EST=1870, MDA=1871, GEO=1872, AZE=1880,
-                ARM=1899, KAZ=1894, UZB=1888, TKM=1881, PAK=1861, BGD=1862, KOR=1899, VNM=1885, ISR=1892, LBN=1895, SYR=1895, AUS=1854, EGY=1854, CUB=1837, ZAF=1860, IRQ=1914)
+PRIMERAS = dict(CHL=1851, PER=1851, HUN=1846, POL=1842, CZE=1839, SVK=1848, SVN=1846, HRV=1860, BIH=1872, UKR=1861, BLR=1862, LTU=1860, LVA=1860, EST=1870, MDA=1867, GEO=1871, AZE=1880,
+                ARM=1899, KAZ=1894, UZB=1888, TKM=1881, PAK=1861, BGD=1862, KOR=1899, VNM=1885, ISR=1892, LBN=1895, SYR=1894, AUS=1854, EGY=1854, CUB=1837, ZAF=1860, IRQ=1914,
+                CHN=1881, MMR=1877, PHL=1891, LKA=1865, TUR=1860)
 for pais, a in PRIMERAS.items():
     filas['ferrocarril', pais] = min(a, filas.get(('ferrocarril', pais), 9999))
     tope.discard(('ferrocarril', pais))

@@ -10,7 +10,7 @@ CLASES = ['carbon', 'gas', 'petroleo', 'acero', 'cemento', 'biomasa', 'residuos'
 # personas en riesgo de hambre aguda que la FAO y el PMA vinculan con El Niño (informe del 26 de noviembre de 2026), en millones
 HAMBRE = [['GTM', 3.2], ['ZWE', 3.0], ['MWI', 2.6], ['MOZ', 1.8]]
 # temporadas de El Niño muy intensas: primer año y meses que abarca
-TEMPORADAS = [[1982, '1982-07', '1983-06'], [1997, '1997-07', '1998-06'], [2015, '2015-07', '2016-06'], [2023, '2023-07', '2024-06'], [2026, '2026-07', '2027-06']]
+TEMPORADAS = [[1982, '1982-07', '1983-06'], [1991, '1991-07', '1992-06'], [1997, '1997-07', '1998-06'], [2015, '2015-07', '2016-06'], [2023, '2023-07', '2024-06'], [2026, '2026-07', '2027-06']]
 
 
 def lee(n):
@@ -65,7 +65,7 @@ def construir(dir_site=None, dir_res=None):
     pl = lee('plantas.csv.gz'); rs = lee('plantas_resumen.csv')
     with gzip.open(os.path.join(RAIZ, 'datos_cache', 'ambiente', 'co2_owid_gcp.csv.gz'), 'rt', encoding='utf-8') as f: c21 = sum(float(x['emisiones_t']) for x in csv.DictReader(f) if x['pais'] == 'MUNDO' and x['anio'] == '2021') / 1e6
     tot = sum(float(x['mt']) for x in rs); fos = tot - sum(float(x['mt']) for x in rs if x['clase'] == 'biomasa')
-    pla = dict(clases=CLASES, resumen=sorted([[CLASES.index(x['clase']), int(x['instalaciones']), float(x['mt'])] for x in rs], key=lambda z: -z[2]), n=sum(int(x['instalaciones']) for x in rs), gt=round(tot / 1000, 1), parte=round(fos / c21 * 100) if c21 else None, mil=round(sum(float(x['mt']) for x in pl[:1000]) / tot * 100),
+    pla = dict(clases=CLASES, resumen=sorted([[CLASES.index(x['clase']), int(x['instalaciones']), float(x['mt'])] for x in rs], key=lambda z: -z[2]), n=sum(int(x['instalaciones']) for x in rs if x['clase'] != 'biomasa'), gt=round(tot / 1000, 1), parte=round(fos / c21 * 100) if c21 else None, mil=round(sum(float(x['mt']) for x in pl[:1000]) / tot * 100),
                mayores=[[x['pais'], x['nombre'], CLASES.index(x['clase']), round(float(x['mt']), 1)] for x in pl[:12]])
     # ---- puntos: enteros de 16 bits; las coordenadas van multiplicadas por 180
     g = lee('glaciares_puntos.csv.gz'); po = lee('petroleo_puntos.csv.gz'); ids = sorted({x['pais'] for x in po}); b = array.array('h'); c = lambda x: [round(float(x['lon']) * 180), round(float(x['lat']) * 180)]

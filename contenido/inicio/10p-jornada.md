@@ -28,7 +28,7 @@ Fuentes: Bank of England, *A millennium of macroeconomic data*; Penn World Table
 
 ### Plusvalor por unidad de salario obrero
 
-El promedio de los salarios esconde una división. En Gran Bretaña, la parte de todos los sueldos y salarios en el ingreso nacional subió del 68 % al 73 % entre 1855 y 1938. La de los obreros manuales bajó del 47 % al 39 %. Lo que crecía eran los sueldos de supervisores, empleados y funcionarios. Medida contra el salario obrero, la explotación aumenta en los dos países de la figura.
+El promedio de los salarios esconde una división. En Gran Bretaña, la parte de todos los sueldos y salarios en el ingreso nacional subió del 53 % al 58 % entre 1855 y 1938. La de los obreros manuales bajó del 47 % al 39 %. Lo que crecía eran los sueldos de supervisores, empleados y funcionarios, del 7 % al 19 %. Medida contra el salario obrero, la explotación aumenta en los dos países de la figura.
 {: .llano }
 
 [[grafico c-ac-explotacion]]
@@ -42,7 +42,7 @@ Fuentes: Bank of England, *A millennium of macroeconomic data* (Feinstein, 1972 
 :::como ¿Cómo se calcula?
 **Salario real por hora.** Salario semanal real, con el índice de precios al consumo, dividido por las horas semanales. Es el salario medio de todos los ocupados.
 
-**Gran Bretaña, aproximación.** (Ingreso nacional a costo de factores − salarios de los obreros manuales) / salarios de los obreros manuales, de 1855 a 1948, los años en que las fuentes separan salarios (*wages*) y sueldos (*salaries*). No es la tasa de plusvalor en sentido estricto: el numerador incluye la depreciación, el ingreso de los trabajadores por cuenta propia y los alquileres, y el denominador, los salarios del servicio doméstico y de los obreros del comercio.
+**Gran Bretaña, aproximación.** (Ingreso nacional a costo de factores − salarios de los obreros manuales) / salarios de los obreros manuales, de 1855 a 1948, los años en que las fuentes separan salarios (*wages*) y sueldos (*salaries*). No es la tasa de plusvalor en sentido estricto: el numerador incluye la depreciación, el ingreso de los trabajadores por cuenta propia y los alquileres, y el denominador, los salarios del servicio doméstico y de los obreros del comercio. La serie de salarios cambia de fuente en 1920. Las partes de salarios y sueldos que cita el texto usan el mismo ingreso nacional y no incluyen la paga de las fuerzas armadas (hojas A17 y A52a).
 
 **EE.UU.** Tasa de plusvalor de los obreros productivos en su variante intra-rama, la de la sección «EE.UU. en horas de trabajo», desde 1964.
 

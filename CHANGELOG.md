@@ -24,6 +24,18 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Teléfono**: las tablas anchas avisan que se deslizan y dejan fija la primera columna; la lámina para imprimir ya no se desborda.
 - Imagen para compartir, icono, dirección canónica y descripción en todas las páginas (`contenido/sitio.yml`, editable en Pages CMS). Los gráficos de contratendencias tienen nombre para los lectores de pantalla.
 
+**Auditoría independiente** (23 de diciembre)
+
+Tres revisores volvieron a calcular o a cotejar lo publicado desde el 13 de diciembre. Se corrigió:
+
+- **La jornada y el salario**: la parte de los sueldos y salarios en el ingreso británico iba del 68 % al 73 % porque era otra serie (sin alquileres y con un salario imputado a quienes trabajan por cuenta propia). Con la misma base que la de los obreros manuales, va del 53 % al 58 %.
+- **Petróleo**: el de Bakú aparecía en Rusia hasta 1984. Ahora se reparte con la parte de Azerbaiyán en 1901 y 1921 y con la producción de cada república en 1940–1961 (`herramientas/clima/urss.py`).
+- **Chimeneas**: el 54 % del CO₂ fósil sale de 15.608 instalaciones; las 17.227 incluían las de biomasa.
+- **Nuevas formas de reacción**: la Alianza Nacional de Letonia está en el gobierno (son doce países, no once), y ocho partidos llevan los escaños de su última elección. El texto dice ahora dónde está el aumento del gasto militar.
+- **Ferrocarril**: primera línea de vapor en China, Myanmar, Filipinas, Sri Lanka, Turquía, Georgia, Siria y Moldavia. El resultado (42 años) no cambia.
+- **El Niño**: la lista del índice relativo incluye 1991–1992. **Los Bronces**: mediciones hasta el 20 de diciembre. **Rutas**: se declaran los pasos donde el cálculo falla y los supuestos.
+- Precisiones de redacción, fuentes y bibliografía en «Aceleración», la rama criminal, la IA y el clima, en los dos idiomas.
+
 **Globo: rutas marítimas, robots, competencia por la IA y metabolismo con la naturaleza** (23 de diciembre)
 
 - **Rutas marítimas**: el tráfico real de los barcos comerciales (señales AIS, FMI y Banco Mundial), unos 10.000 barcos en rutas calculadas con el comercio de 2024, y el paso por 28 estrechos mes a mes desde 2019 (FMI PortWatch).

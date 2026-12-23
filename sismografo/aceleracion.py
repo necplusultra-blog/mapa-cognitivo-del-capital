@@ -24,7 +24,7 @@ def duplicacion(s):
     for i, y in enumerate(a):
         q = [k for k in range(i + 1) if l[k] <= l[i] - 1]
         if not q: continue
-        j = q[-1]; o[y] = round(y - (a[j] + (l[i] - 1 - l[j]) / (l[j + 1] - l[j]) * (a[j + 1] - a[j])), 1)
+        j = q[-1]; o[y] = round(y - (a[j] + (l[i] - 1 - l[j]) / (l[j + 1] - l[j]) * (a[j + 1] - a[j])), 2)
     return o
 
 
@@ -53,7 +53,6 @@ def construir(dir_site=None, dir_res=None):
     # ---- explotación: aproximación británica (todo lo que no es salario obrero, por cada libra de salario obrero) y EE.UU. (sitio, intra-rama)
     q = G.dropna(subset=['ingreso_nacional', 'salarios_obreros']); us = pd.read_csv(os.path.join(res, 'eeuu_masa_plusvalor_c.csv')).set_index('anio').e
     e = [dict(anio=y, gb=round(float((q.ingreso_nacional[y] - q.salarios_obreros[y]) / q.salarios_obreros[y]), 2) if y in q.index else None, eeuu=round(float(us[y]), 2) if y in us.index else None) for y in range(int(q.index[0]), int(us.index[-1]) + 1)]
-    parte = G.parte_trabajo.dropna()
     # ---- técnica: tiempo de duplicación de la potencia de vapor, de los transistores y del cómputo de la IA
     pot = pd.read_csv(os.path.join(RAIZ, 'datos_cache', 'olas_potencia.csv')); v = pot[pot.serie == 'maquinas_vapor_mw']; T = _lee('transistores.csv'); C = _lee('computo_ia.csv')
     fecha = [(lambda d: d.year + d.timetuple().tm_yday / 365.25)(dt.date.fromisoformat(f)) for f in C.fecha]
@@ -70,7 +69,7 @@ def construir(dir_site=None, dir_res=None):
     emp = {k: [[int(x.anio), round(x.porcentaje, 1)] for x in H[H.pais == k].itertuples()] for k in EMPLEO}; pico = {k: max(l, key=lambda z: z[1]) for k, l in emp.items()}
     with gzip.open(os.path.join(RAIZ, 'datos_cache', 'ambiente', 'co2_owid_gcp.csv.gz'), 'rt', encoding='utf-8') as f: co2 = {int(x['anio']): float(x['emisiones_t']) / 1e9 for x in csv.DictReader(f) if x['pais'] == 'MUNDO'}
     uk = {int(x['anio']): float(x['mundo_mt']) / 1000 for x in csv.DictReader(open(os.path.join(RAIZ, 'datos_cache', 'clima', 'co2_1750_1850.csv'), encoding='utf-8'))}; co2 = {**uk, **co2}
-    empleo_fuente = {k: int(H[(H.pais == k) & (H.fuente == 'oit')].anio.min()) for k in EMPLEO}; J = dict(gb=filas, e=e, parte={int(y): round(float(parte[y]) * 100) for y in (1760, 1855, 1910, 1970, 2016)}, dupl={k: [[int(y), n] for y, n in d.items()] for k, d in D.items()}, minimo=minimo, tec=tec, olas=olas,
+    empleo_fuente = {k: int(H[(H.pais == k) & (H.fuente == 'oit')].anio.min()) for k in EMPLEO}; J = dict(gb=filas, e=e, dupl={k: [[int(y), n] for y, n in d.items()] for k, d in D.items()}, minimo=minimo, tec=tec, olas=olas,
              mundo=dict(grupos=g, bairoch=B.values.tolist(), onu=U[['anio', *g]].values.tolist()), empleo=emp, empleo_oit=empleo_fuente, pico=pico, co2=[[y, round(co2[y], 3)] for y in sorted(co2)])
     with open(os.path.join(dat, 'aceleracion.json'), 'w', encoding='utf-8') as f: json.dump(J, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     # ---- descargas
@@ -80,7 +79,7 @@ def construir(dir_site=None, dir_res=None):
     tabla('aceleracion_duplicacion.csv', ['serie', 'anio', 'anios_en_duplicarse'], [['producto_por_hora_' + k, *x] for k in PAISES for x in J['dupl'][k]] + [['tecnica_' + k, *x] for k, l in tec.items() for x in l])
     tabla('aceleracion_industria_mundial.csv', ['fuente', 'anio', *g], [['bairoch_1982', *x] for x in B.values.tolist()] + [['onu', *x] for x in U[['anio', *g]].values.tolist()])
     tabla('aceleracion_empleo_industrial.csv', ['pais', 'anio', 'porcentaje', 'fuente'], H.values.tolist())
-    print('Aceleración:', 'mínimos', minimo, '| hoy', {k: l[-1] for k, l in J['dupl'].items()}, '| técnica', {k: [l[0], l[-1]] for k, l in tec.items()}, '| modelos', len(punta), 'de', len(C), '| picos', pico, '| e', e[0], q.index[-1], e[-1], '| parte', J['parte'], '| gb', [f for f in filas if f['anio'] in (1760, 1830, 2023)])
+    print('Aceleración:', 'mínimos', minimo, '| hoy', {k: l[-1] for k, l in J['dupl'].items()}, '| técnica', {k: [l[0], l[-1]] for k, l in tec.items()}, '| modelos', len(punta), 'de', len(C), '| picos', pico, '| e', e[0], q.index[-1], e[-1], '| gb', [f for f in filas if f['anio'] in (1760, 1830, 2023)])
     return J
 
 
