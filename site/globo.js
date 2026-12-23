@@ -501,9 +501,9 @@ async function iniciar() {
   // el tablero: las cifras de todas las escenas a la vez, que cambian cuando corre el tiempo
   const tablero = () => ESCENAS.forEach(s => { const e = $('n-' + s.id), v = compone(s, 'valor'); if (e.textContent !== v) e.textContent = v; });
   function textos() {
-    const s = actual(), p = ped(), f2 = s.formas && est.forma === 2;
-    $('titulo').textContent = p ? (f2 ? p.titulo_2 : p.titulo) : s.titulo ? s.titulo() : X(s.id + '.' + deFoco(s, 'titulo')); const v = compone(s, 'valor'); const cf = p && !f2 ? pon(p.cifra, varsDe(s, 'cifra')) : compone(s, 'cifra'); $('cifra').hidden = !(v || cf); rodar(v); $('que').textContent = cf; tablero(); dibujarReloj(s);
-    const g = compone(s, 'glosa'); if (p) $('glosa').innerHTML = s.formas && est.forma ? md(p['texto_' + est.forma]) : pon(p.texto, varsDe(s, 'glosa'));   // «texto» ya llega convertido de Markdown
+    const s = actual(), p = ped(), f2 = s.formas && est.forma === 2, pf = (k, q = k) => !p || !s.focos || !est.foco ? null : p[k + '_' + est.foco] != null ? pon(p[k + '_' + est.foco], varsDe(s, q === 'glosa' ? 'glosa' : 'cifra')) : deFoco(s, 'valor') !== 'valor' && deFoco(s, q) !== q ? compone(s, q) : null;
+    $('titulo').textContent = p ? (f2 ? p.titulo_2 : pf('titulo') ?? p.titulo) : s.titulo ? s.titulo() : X(s.id + '.' + deFoco(s, 'titulo')); const v = compone(s, 'valor'); const cf = p && !f2 ? pf('cifra') ?? pon(p.cifra, varsDe(s, 'cifra')) : compone(s, 'cifra'); $('cifra').hidden = !(v || cf); rodar(v); $('que').textContent = cf; tablero(); dibujarReloj(s);
+    const g = compone(s, 'glosa'); if (p) $('glosa').innerHTML = s.formas && est.forma ? md(p['texto_' + est.forma]) : pf('texto', 'glosa') != null ? md(pf('texto', 'glosa')) : pon(p.texto, varsDe(s, 'glosa'));   // «texto» ya llega convertido de Markdown
      else if (s.html) $('glosa').innerHTML = g; else $('glosa').textContent = g;
     $('pista').hidden = $('mas').hidden = !p; if (p) { const gv = varsDe(s, 'glosa'), a = $('mas').dataset.id === s.id; $('pista').textContent = p.pista; if (!a) { $('mas').dataset.id = s.id; $('pensar').innerHTML = `<b>${esc(X('interfaz.pensar'))}</b>${md(p.pensar)}`; $('lejos').innerHTML = `<summary>${esc(X('interfaz.lejos'))}</summary><p>${md(pon(p.lejos, gv))}</p>`; $('lejos').open = false; $('lectura').scrollTop = 0; } } $('clave').innerHTML = s.clave();
     $('anio').textContent = s.reloj ? s.reloj.txt() : s.meses ? mesTxt(est.mes, true) : est.anio; $('regla').value = s.reloj ? s.reloj.lee() : s.meses ? est.mes : est.anio;
