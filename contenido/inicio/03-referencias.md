@@ -54,7 +54,7 @@ Tasas netas en %, a costo corriente salvo la de tipo Kliman (costo histórico). 
 :::lectura emp_ramas_cv | Roberts y Carchedi: la ley como causa última de las crisis
 **Qué mira.** El plusvalor sobre el capital fijo más el capital variable, pv/(c + v), y la tasa mundial de ganancia.
 
-**Qué ve aquí.** La tasa de EE.UU. baja de {{lx-cv-48}} % en 1948 a {{lx-cv-u}}. La tasa mundial neta (Penn World Table) pasa de {{lx-w-07}} % en 2007 a {{lx-w-u}}. La composición K/V vuelve a subir después del año 2000 ({{lx-kv00}} → {{lx-kvu}}), y en la fase que empieza en 2004 la tasa cae en todas las especificaciones empresariales.
+**Qué ve aquí.** La tasa de EE.UU. baja de {{lx-cv-48}} % en 1948 a {{lx-cv-u}}. La tasa mundial neta (Penn World Table) pasa de {{lx-w-07}} % en 2007 a {{lx-w-u}}. La composición K/V vuelve a subir después del año 2000 ({{lx-kv00}} → {{lx-kvu}}), y en la fase que empieza en 2004 la tasa cae en todas las especificaciones que distinguen el trabajo productivo.
 
 **Diagnóstico.** El aumento de la composición orgánica empuja la tasa hacia abajo en el largo plazo; las contratendencias sólo la frenan por un tiempo. Las crisis estallan cuando cae la masa de ganancia, y desde 2008 la economía mundial vive una «larga depresión» (Roberts, 2016; Carchedi y Roberts, 2022).
 :::
@@ -62,7 +62,7 @@ Tasas netas en %, a costo corriente salvo la de tipo Kliman (costo histórico). 
 :::lectura | Heinrich: no hay una ley que los datos puedan confirmar
 **Qué mira.** No propone una medida. Lee el abanico entero de las especificaciones y pregunta si la caída se deduce de las determinaciones del capital.
 
-**Qué ve aquí.** Sólo {{lx-dec-rob}} de los {{lx-dec-n}} cambios entre décadas resisten todas las especificaciones. La composición K/V subió hasta 1982 ({{lx-kv82}}), bajó hasta el año 2000 por el abaratamiento del capital y volvió a subir. El nivel y la dirección dependen de la teoría adoptada.
+**Qué ve aquí.** Sólo {{lx-dec-rob}} de los {{lx-dec-n}} cambios entre décadas aparecen en casi todas las especificaciones. La composición K/V subió hasta 1982 ({{lx-kv82}}), bajó hasta el año 2000 por el abaratamiento del capital y volvió a subir. El nivel y la dirección dependen de la teoría adoptada.
 
 **Diagnóstico.** La ley no puede demostrarse en general: el mismo aumento de la fuerza productiva que eleva la composición técnica abarata el capital constante y eleva la tasa de plusvalor, y el efecto neto queda indeterminado. Las crisis deben explicarse por el crédito, el dinero y la sobreacumulación, no por una tendencia de la tasa (Heinrich, 2013).
 :::

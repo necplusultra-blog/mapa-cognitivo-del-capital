@@ -6,7 +6,7 @@ oculta: false
 ---
 ## China: la barrera repuesta en la escala más grande
 
-Ningún otro proceso explica tanto de la masa mundial de plustrabajo en este siglo. Entre 2000 y 2025, el proletariado productivo de China pasó de 267 a 326 millones de personas, y el plustrabajo que produce, de 416 a 498 mil millones de horas al año, cerca de la cuarta parte del mundo. El capital encontró allí lo que en el centro escaseaba: una población campesina inmensa que podía convertirse, en una generación, en fuerza de trabajo asalariada.
+Ninguna otra economía produce tanto plustrabajo en este siglo. Entre 2000 y 2025, el proletariado productivo de China pasó de 267 a 326 millones de personas, y el plustrabajo que produce, de 416 a 498 mil millones de horas al año, cerca de la cuarta parte del mundo. El capital encontró allí lo que en el centro escaseaba: una población campesina inmensa que podía convertirse, en una generación, en fuerza de trabajo asalariada.
 
 Es la contratendencia de la sobrepoblación relativa en su versión más grande, y muestra también su precio. Reabsorber trabajo vivo exige movilizar cada vez más capital por obrero (Marx, 2021, pp. 283-284). La tasa de plusvalor llegó a 2,54 en 2007, en vísperas de la crisis mundial, y desde entonces bajó a 1,98. La tasa de ganancia cayó de 16,9 % en 2000 a 7,9 % en 2023. El dato debe tomarse con cautela, porque proviene de la Penn World Table sin calibrar y la depreciación es su parte más incierta, pero las estimaciones publicadas coinciden en la caída. La masa de plustrabajo producida en China alcanzó su máximo en 2015. La barrera no desapareció: quedó repuesta en una escala mayor.
 

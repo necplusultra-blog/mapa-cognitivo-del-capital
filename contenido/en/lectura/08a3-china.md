@@ -5,7 +5,7 @@ menu: China, the barrier reinstated
 ---
 ## China: the barrier reinstated on the largest scale
 
-No other process explains so much of the world mass of surplus labour in this century. Between 2000 and 2025, China’s productive proletariat went from 267 to 326 million people, and the surplus labour it produces from 416 to 498 billion hours a year, close to a quarter of the world total. There capital found what was scarce at the centre: an immense peasant population that could be turned, within a generation, into waged labour power.
+No other economy produces as much surplus labour in this century. Between 2000 and 2025, China’s productive proletariat went from 267 to 326 million people, and the surplus labour it produces from 416 to 498 billion hours a year, close to a quarter of the world total. There capital found what was scarce at the centre: an immense peasant population that could be turned, within a generation, into waged labour power.
 
 It is the countertendency of relative surplus population in its largest version, and it also shows its price. Reabsorbing living labour requires mobilising ever more capital per worker (Marx, 2021, pp. 283–284). The rate of surplus value reached 2.54 in 2007, on the eve of the world crisis, and has since fallen to 1.98. The rate of profit fell from 16.9% in 2000 to 7.9% in 2023. The figure should be treated with caution, because it comes from the uncalibrated Penn World Table and depreciation is its most uncertain part, but the published estimates agree on the fall. The mass of surplus labour produced in China peaked in 2015. The barrier did not disappear: it was reinstated on a larger scale.
 

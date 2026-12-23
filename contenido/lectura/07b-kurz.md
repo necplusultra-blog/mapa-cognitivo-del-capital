@@ -39,14 +39,14 @@ El artículo de *Capital & Class* (Jiménez Cea, 2026) sostiene que la expulsió
 | | Obreros productivos | Tasa de plusvalor | Masa de plustrabajo |
 |---|---|---|---|
 | Rumania 2000–2014 | −10 % | 1,77 → 2,69 | −1 % |
-| Eslovaquia | −5 % | 1,83 → 2,32 | +2 % |
+| Eslovaquia | −5 % | 1,83 → 2,32 | +1 % |
 | Portugal | −14 % | 1,33 → 1,62 | −9 % |
 | Grecia | −8 % | 2,75 → 2,46 | −16 % |
 | Rusia | −15 % | 2,17 → 1,74 | −25 % |
 
 **Segundo, el límite de la compensación.** En la jornada del obrero productivo de EE.UU., el plustrabajo ocupa hoy el 76 % del tiempo (30,4 de 40 horas). Aunque el trabajo necesario pudiera reducirse a casi nada, el plustrabajo por obrero sólo podría crecer un 32 % con esa jornada. Dicho de otro modo: con la jornada dada, ningún aumento de la explotación podría compensar una caída de más de 24 % en el número de obreros productivos. En 1972 ese margen era de 34 %. (El margen es la parte necesaria de la jornada, 1/(1+e): no depende de cuántas horas tenga la jornada.) No es una distancia al límite del capital —la jornada puede alargarse e intensificarse, y el trabajo necesario nunca llega a cero—, sino la forma aritmética que toma, en la jornada dada, el ejemplo de Marx: dos obreros que trabajan doce horas no rinden el plustrabajo de veinticuatro que trabajan dos (Marx, 2018, pp. 372–373). Ese margen se estrecha a medida que la explotación aumenta: es una propiedad aritmética de la forma específica de la jornada laboral capitalista, no una medida de cuánto le queda al capital para colapsar.
 
-**Tercero, lo que efectivamente ha sostenido la masa.** La compensación por aumento del grado de explotación no es, hasta ahora, el mecanismo principal. En EE.UU., el 94 % del crecimiento de la masa de plustrabajo entre 1972 y 2025 se explica por el número de obreros, y sólo el 19 % por el aumento de la proporción de plustrabajo en la jornada (la reducción de las horas medias pagadas resta un 13 %). En la escala mundial, la tasa de plusvalor en horas no sube (2,03 en 2000, 2,12 en 2025): la masa crece por proletarización. Donde la compensación por explotación sí resulta decisiva es en la *tasa* de ganancia: entre 1975 y 2004, el aumento de la tasa de plusvalor contrarresta la composición creciente; entre 2004 y 2016, cuando deja de subir, la tasa de ganancia cae en todas las especificaciones.
+**Tercero, lo que efectivamente ha sostenido la masa.** La compensación por aumento del grado de explotación no es, hasta ahora, el mecanismo principal. En EE.UU., el 94 % del crecimiento de la masa de plustrabajo entre 1972 y 2025 se explica por el número de obreros, y sólo el 19 % por el aumento de la proporción de plustrabajo en la jornada (la reducción de las horas medias pagadas resta un 13 %). En la escala mundial, la tasa de plusvalor en horas no sube (2,03 en 2000, 2,12 en 2025): la masa crece por proletarización. Donde la compensación por explotación sí resulta decisiva es en la *tasa* de ganancia: entre 1975 y 2004, el aumento de la tasa de plusvalor contrarresta la composición creciente; entre 2004 y 2016, cuando deja de subir, la tasa de ganancia cae en todas las especificaciones que distinguen el trabajo productivo.
 
 ### Lo que queda de la teoría del colapso
 

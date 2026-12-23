@@ -38,14 +38,14 @@ The *Capital & Class* article (Jiménez Cea, 2026) argues that the expulsion of 
 | | Productive workers | Rate of surplus value | Mass of surplus labour |
 |---|---|---|---|
 | Romania 2000–2014 | −10% | 1.77 → 2.69 | −1% |
-| Slovakia | −5% | 1.83 → 2.32 | +2% |
+| Slovakia | −5% | 1.83 → 2.32 | +1% |
 | Portugal | −14% | 1.33 → 1.62 | −9% |
 | Greece | −8% | 2.75 → 2.46 | −16% |
 | Russia | −15% | 2.17 → 1.74 | −25% |
 
 **Second, the limit of compensation.** In the working day of the US productive worker, surplus labour today occupies 76% of the time (30.4 of 40 hours). Even if necessary labour could be reduced to almost nothing, surplus labour per worker could grow by only 32% with that working day. In other words: with the given working day, no increase in exploitation could compensate for a fall of more than 24% in the number of productive workers. In 1972 that margin was 34%. (The margin is the necessary part of the working day, 1/(1+e): it does not depend on how many hours the working day has.) This is not a distance to the limit of capital —the working day can be lengthened and intensified, and necessary labour never reaches zero— but the arithmetical form that Marx’s example takes in the given working day: two workers working twelve hours do not yield the surplus labour of twenty-four working two (Marx, 2018, pp. 372–373). That margin narrows as exploitation increases: it is an arithmetical property of the specific form of the capitalist working day, not a measure of how much capital has left before collapsing.
 
-**Third, what has actually sustained the mass.** Compensation through an increase in the degree of exploitation has not, so far, been the main mechanism. In the United States, 94% of the growth in the mass of surplus labour between 1972 and 2025 is explained by the number of workers, and only 19% by the increase in the share of surplus labour in the working day (the reduction in average paid hours subtracts 13%). On the world scale, the rate of surplus value in hours does not rise (2.03 in 2000, 2.12 in 2025): the mass grows through proletarianisation. Where compensation through exploitation does prove decisive is in the *rate* of profit: between 1975 and 2004, the increase in the rate of surplus value counteracts the rising composition; between 2004 and 2016, when it stops rising, the rate of profit falls in all specifications.
+**Third, what has actually sustained the mass.** Compensation through an increase in the degree of exploitation has not, so far, been the main mechanism. In the United States, 94% of the growth in the mass of surplus labour between 1972 and 2025 is explained by the number of workers, and only 19% by the increase in the share of surplus labour in the working day (the reduction in average paid hours subtracts 13%). On the world scale, the rate of surplus value in hours does not rise (2.03 in 2000, 2.12 in 2025): the mass grows through proletarianisation. Where compensation through exploitation does prove decisive is in the *rate* of profit: between 1975 and 2004, the increase in the rate of surplus value counteracts the rising composition; between 2004 and 2016, when it stops rising, the rate of profit falls in all the specifications that distinguish productive labour.
 
 ### What remains of the theory of collapse
 
