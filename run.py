@@ -6,7 +6,7 @@
 import argparse, json, os
 from sismografo import red
 red.instalar()   # antes que los demás módulos: una fuente caída no debe detener la publicación
-from sismografo import antagonismo, armas, china, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, globo_escenas, globo_capas, globo_clima, aceleracion, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
+from sismografo import antagonismo, armas, china, cuaderno, posible, telefono, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, globo_escenas, globo_capas, globo_clima, aceleracion, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
@@ -129,6 +129,15 @@ if __name__ == '__main__':
         china.construir(descarga=not a.sin_descarga)   # site/data/china.json: proletarización, plusvalor, deuda, protesta (CDM), mercado mundial (inicio §10m)
     except Exception as e:  # noqa: BLE001
         print('China omitida:', repr(e))
+    try:
+        cuaderno.calcular(out, descarga=not a.sin_descarga, site=os.path.join(RAIZ, 'site'))   # site/data/cuaderno.json: qué se rompe, por rúbrica (inicio §12a)
+    except Exception as e:  # noqa: BLE001
+        print('Cuaderno de la crisis omitido:', repr(e))
+    try:
+        posible.calcular(out, descarga=not a.sin_descarga, site=os.path.join(RAIZ, 'site'))   # site/data/posible.json: las horas del mundo y las palancas (inicio §14a)
+        telefono.calcular(out, site=os.path.join(RAIZ, 'site'))   # site/data/telefono.json: el trabajo que contiene un teléfono (inicio §13a–13c)
+    except Exception as e:  # noqa: BLE001
+        print('El tiempo que ya existe y Un teléfono omitidos:', repr(e))
     import glob, shutil
     desc = os.path.join(RAIZ, 'site', 'descargas'); os.makedirs(desc, exist_ok=True)
     files = sorted(glob.glob(os.path.join(out, '*.csv')))

@@ -321,6 +321,20 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 - Global Burden of Disease Collaborative Network (2024). *Global Burden of Disease Study 2023 (GBD 2023) Results*. Seattle: Institute for Health Metrics and Evaluation (IHME). https://vizhub.healthdata.org/gbd-results/
 - IPC (2026). *Global: Acute Food Insecurity Country Data* [último análisis por país; descargado el 11 de diciembre de 2026]. Humanitarian Data Exchange, CC0. https://data.humdata.org/dataset/global-acute-food-insecurity-country-data
 
+**Cuaderno de la crisis, un teléfono y el tiempo que ya existe (capítulos del mismo nombre)**
+
+- Apple Inc. (2025). *Form 10-K* del año fiscal terminado el 27 de septiembre de 2025. Washington, D.C.: Comisión de Bolsa y Valores de EE.UU. (SEC).
+- Apple Inc. (2026). *Form 10-K* del año fiscal terminado el 26 de septiembre de 2026. Washington, D.C.: SEC. https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm
+- China Labor Watch (2025). *Apple's Dependence on China in Its Supply Chain: An Investigative Report on Foxconn Zhengzhou*. Nueva York: China Labor Watch. https://chinalaborwatch.org/wp-content/uploads/2025/09/Foxconn-Report-2025-24-Sept-v2.pdf
+- Hickel, J. y Sullivan, D. (2024). How much growth is required to achieve good lives for all? Insights from needs-based analysis. *World Development Perspectives*, 35, 100612. https://doi.org/10.1016/j.wdp.2024.100612
+- IDC (2026). *Worldwide Quarterly Mobile Phone Tracker*, comunicado del 13 de enero de 2026: teléfonos entregados en 2025.
+- McElroy, C. y O'Neill, D. W. (2025). The labour and resource use requirements of a good life for all. *Global Environmental Change*, 92, 103008. https://doi.org/10.1016/j.gloenvcha.2025.103008
+- OCDE (2026). *Trade in Value Added (TiVA)*, edición 2026: origen del valor agregado de las exportaciones brutas por país y rama (EXGR_VA). París: OCDE.
+- OCDE (2026). *Timely indicators of entrepreneurship*: quiebras de empresas por trimestre. París: OCDE.
+- Shiller, R. J. *U.S. Stock Markets 1871–Present and CAPE Ratio*. New Haven: Universidad de Yale. Datos del S&P 500, vía DataHub, de donde sale también el precio mensual del oro.
+- Stern, J., Tong, A. y Nguyen, N. (2025). Here's the iPhone. Here's the iPhone with tariffs. *The Wall Street Journal*, abril de 2025 (costo de las piezas y del montaje del iPhone 16 Pro según TechInsights).
+- Las fuentes de cada recorte del Cuaderno están al pie del propio recorte. Los *Krisenhefte* (Marx, 2017) figuran arriba, con las obras de Marx; OIT (2018), en la sección sobre las mujeres; *World Mining Data*, en la de la mina planetaria.
+
 **Antagonismo de clase (capítulo «Antagonismo y reacción», Lectura y pestaña Globo)**
 
 - ACLED (2026). *Aggregated Data*: eventos de manifestación y violencia política por semana y región administrativa de primer nivel, seis archivos regionales hasta la semana del 28 de noviembre de 2026 [descargados el 11 de diciembre de 2026]. Armed Conflict Location & Event Data. https://acleddata.com/

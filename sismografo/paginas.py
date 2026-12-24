@@ -11,6 +11,7 @@ Atajos disponibles en los textos:
   [[figura clave]]           en la Lectura, una figura numerada (contenido/figuras.yml y plantillas/figuras.yml)
   [[leyenda id]]             la leyenda de un gráfico
   [[tabla id: Col 1 | Col 2]] una tabla que el sitio llena con los datos
+  [[cuaderno recortes]]      los recortes del Cuaderno de la crisis (contenido/cuaderno.yml)
   [[explorador]]             el explorador de especificaciones (explorador.js)
   [[glosario simbolos]]      la tabla de símbolos del glosario (glosario.js, con los datos de site/data/mapa.json)
   [[glosario series]]        el glosario de las series publicadas, por sección, con buscador (glosario.js)
@@ -24,7 +25,7 @@ Atajos disponibles en los textos:
 Encabezado opcional de cada archivo (entre líneas ---): id (ancla), menu (texto del índice lateral),
 oculta: si (la sección aparece sólo cuando hay datos), lugar: portada | pie.
 
-La portada (index.html) reúne el encabezado, las cinco cifras, el índice de los diez capítulos y el alcance. Las demás
+La portada (index.html) reúne el encabezado, las cinco cifras, el índice de los trece capítulos y el alcance. Las demás
 secciones de contenido/inicio/ se publican en los capítulos: el reparto está en plantillas/capitulos.yml y los nombres, en
 contenido/capitulos.yml. Las anclas de siempre (index.html#guerra) llevan al capítulo que contiene la sección. La Tierra que se
 ve detrás de los títulos la dibuja site/tierra.js con el motor del Globo.
@@ -83,6 +84,8 @@ def _bloques(texto):
         if m:
             cual = m.group(1).replace('í', 'i')
             out.append(f'<div class="glosario" id="glosario-{cual}" data-glosario="{cual}"></div>'); continue
+        if t == '[[cuaderno recortes]]':   # los recortes del Cuaderno de la crisis: los arma _recortes()
+            out.append('<!--recortes-->'); continue
         if t == '[[explorador]]':
             out.append('<figure class="placa"><div class="explorador" id="explorador-especificaciones"></div></figure>'); continue
         m = re.match(r'^\[\[leyenda ([\w-]+)\]\]$', t)
@@ -366,6 +369,26 @@ def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
     return s
 
 
+PROGRAMAS = {'aceleracion': ['aceleracion'], 'crisis': ['cuaderno'], 'telefono': ['telefono'], 'posible': ['posible']}
+
+
+def _recortes(lang):
+    """Los recortes del Cuaderno de la crisis (contenido/cuaderno.yml), del más reciente al más antiguo."""
+    tx, q = textos_mapa(lang, 'cuaderno'), lambda x: html.escape(str(x or ''), quote=True)
+    R = {r['clave']: r for r in tx.get('rubricas', [])}
+    E = sorted((e for e in tx.get('recortes') or [] if e.get('texto')), key=lambda e: str(e.get('fecha')), reverse=True)
+    meses = ('enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre' if lang == 'es' else 'January February March April May June July August September October November December').split()
+
+    def fecha(f):
+        a, m, d = (int(x) for x in str(f)[:10].split('-'))
+        return f'{d} de {meses[m - 1]} de {a}' if lang == 'es' else f'{d} {meses[m - 1]} {a}'
+    usadas = [k for k in R if any(e.get('rubrica') == k for e in E)]
+    bot = f'<button type="button" aria-pressed="true">{q(tx["rotulos"]["recortes"])}</button>' + ''.join(f'<button type="button" data-r="{k}" aria-pressed="false">{q(R[k]["nombre"])}</button>' for k in usadas)
+    art = ''.join(f'<article data-r="{q(e.get("rubrica"))}"><p class="cabeza"><time datetime="{str(e["fecha"])[:10]}">{fecha(e["fecha"])}</time><span>{q(R.get(e.get("rubrica"), {}).get("nombre"))}</span></p>'
+                  f'<h4>{q(e.get("lugar"))}</h4><p>{_md_linea(e["texto"])}</p><p class="de">' + (f'<a href="{q(e["enlace"])}" rel="noopener">{q(e.get("fuente"))}</a>' if e.get('enlace') else q(e.get('fuente'))) + '</p></article>' for e in E)
+    return f'<div class="recortes"><div class="filtro" role="group">{bot}</div><div class="pliego">{art}</div></div>'
+
+
 REGISTRO = '<figure class="sismo"><div id="sismo" role="img" aria-label="{}"></div><figcaption>{}</figcaption></figure>'
 
 
@@ -376,6 +399,7 @@ def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version, anclas):
     for sid in c['secciones']:
         s = secciones.get(sid)
         if not s: continue
+        if '<!--recortes-->' in s['cuerpo']: s = {**s, 'cuerpo': s['cuerpo'].replace('<!--recortes-->', _recortes(lang))}
         menu += f'<li><a href="#{sid}">{q(s["menu"])}</a></li>'
         v, oc = (c.get('vistas') or {}).get(sid), ' hidden' if s['oculta'] else ''
         arriba, abajo = _partir(s['cuerpo'])
@@ -396,10 +420,10 @@ def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version, anclas):
     previo = f'<a href="{ant["archivo"][lang]}">{q(i["anterior"])}: {q(tc["capitulos"][ant["clave"]])}</a>' if ant else ''
     sigue = (f'<nav class="ventana sigue" data-vista="sig"><a class="siguiente" href="{dest}"><span>{q(rot)}</span><strong>{q(tit)}</strong></a>'
              f'<p>{previo}<a href="./">{q(i["portada"])}</a></p></nav>')
-    extra = ''   # el capítulo «Aceleración» lleva sus rótulos (contenido/aceleracion.yml) y su propio programa
-    if c['clave'] == 'aceleracion':
-        t = json.dumps(textos_mapa(lang, 'aceleracion'), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-        extra = f'<script type="application/json" id="textos-aceleracion">{t}</script>\n<script src="{"" if lang == "es" else "../"}aceleracion.js?v={version}" defer></script>\n'
+    extra = ''   # los capítulos con figuras propias llevan sus rótulos (contenido/<programa>.yml) y su programa (site/<programa>.js)
+    for pr in PROGRAMAS.get(c['clave'], []):
+        t = json.dumps(textos_mapa(lang, pr), ensure_ascii=False, separators=(',', ':'), default=str).replace('<', '\\u003c')
+        extra += f'<script type="application/json" id="textos-{pr}">{t}</script>\n<script src="{"" if lang == "es" else "../"}{pr}.js?v={version}" defer></script>\n'
     s = open(os.path.join(base_p, 'capitulo.html'), encoding='utf-8').read()
     for a, b in {'nombre': q(nombre), 'anclas': _anclas_json({k: f for k, f in anclas.items() if f != c['archivo'][lang]}), 'numero': q(i['capitulo'].replace('{n}', str(n))), 'menu': menu, 'en_capitulo': q(i['en_capitulo']), 'contenido': '\n'.join(partes), 'sigue': sigue, 'registro': REGISTRO.format(q(i['registro_voz']), q(i['registro'])) if c['clave'] == 'eeuu' else '',
                  'leyenda': _leyenda(c['tierra'], lang, tc), 'tierra': _tierra(vistas, lang, version), 'pie': '\n'.join(lugares['pie']), 'clave': c['clave'], 'extra': extra,

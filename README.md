@@ -16,7 +16,7 @@ Versión en inglés británico (*Cognitive Map of Capital*): https://necplusultr
 
 ## Qué calcula
 
-- **EE.UU., desde 1948.** 240 especificaciones en una ventana común, más 32 con corrección intra-rama desde 1972.
+- **EE.UU., desde 1948.** 288 cálculos en una ventana común desde 1948, más 64 con corrección intra-rama desde 1964.
   - Sector corporativo y no financiero: excedente neto, ganancia antes y después de impuestos.
   - Sector empresarial: *plusvalor ampliado* según el criterio de trabajo productivo declarado en la metodología del sitio.
   - Bifurcaciones: costo corriente o histórico, neta o bruta, propiedad intelectual dentro o fuera del capital, existencias, utilización de capacidad, y capital total o sólo productivo.
@@ -24,7 +24,10 @@ Versión en inglés británico (*Cognitive Map of Capital*): https://necplusultr
 - **Quiebres endógenos** por especificación: tendencias lineales por tramos con selección por BIC, más un análisis de sensibilidad (tramo mínimo de 6, 8 o 10 años; criterio BIC o LWZ). Ningún corte se fija de antemano.
 - **Estimación trimestral** de la tasa corporativa: ganancias trimestrales sobre capital interpolado. Los trimestres con capital extrapolado se marcan como provisionales.
 - **Mundo**: núcleo reducido con la Penn World Table 11.0 (tasa bruta, neta y tasa interna de retorno), ponderada por capital o PIB, con y sin China.
-- **Globo** (pestaña `globo.html`, `sismografo/globo.py`, `sismografo/globo_escenas.py`): representación planetaria, en una esfera giratoria (three.js), con quince escenas, mapa a medida y recorrido guiado, del proletariado productivo, la masa de plustrabajo, la tasa de plusvalor y las transferencias de valor de las 181 economías de la estimación central, 2000–2025, con los países productores de la rama criminal. No hace cálculos nuevos: reúne los resultados ya publicados.
+- **Globo** (pestaña `globo.html`, `sismografo/globo.py`, `sismografo/globo_escenas.py`): representación planetaria, en una esfera giratoria (three.js), con veinte escenas, mapa a medida y recorrido guiado, del proletariado productivo, la masa de plustrabajo, la tasa de plusvalor y las transferencias de valor de las 181 economías de la estimación central, 2000–2025, con los países productores de la rama criminal. No hace cálculos nuevos: reúne los resultados ya publicados.
+- **Cuaderno de la crisis** (`sismografo/cuaderno.py`): dieciocho series trimestrales desde 1967 con las rúbricas de los *Krisenhefte* de Marx, cada una comparada con su propia historia y sin índice compuesto; quiebras por país y recortes fechados.
+- **Un teléfono** (`herramientas/telefono.py`, `sismografo/telefono.py`): las horas de trabajo que contiene un iPhone, por pieza, país y rama, y quién recibe su precio.
+- **El tiempo que ya existe** (`sismografo/posible.py`): las horas de trabajo del mundo por rama y cuántas bastarían con la técnica de hoy, según seis palancas con supuestos declarados.
 
 Los resultados muestran la manifestación fenoménica de determinaciones categoriales; no las demuestran.
 

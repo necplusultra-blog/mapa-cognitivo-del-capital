@@ -1,0 +1,96 @@
+# Textos de las figuras del capítulo «Un teléfono». Se editan en Pages CMS («Un teléfono: figuras») o aquí. Los párrafos están en contenido/inicio/ (13a a 13c).
+# {n}, {d}, {p} son cifras que inserta el sitio: no borrarlas. Las claves no se cambian.
+piezas:
+  - clave: pantalla
+    nombre: Pantalla
+    texto: La fabrican Samsung y LG en Corea del Sur.
+  - clave: camaras
+    nombre: Cámaras
+    texto: 'Los sensores son de Sony, en Japón. Es la pieza más cara.'
+  - clave: procesador
+    nombre: Procesador
+    texto: 'Se diseña en California y se graba en Taiwán, en las fábricas de TSMC.'
+  - clave: memoria
+    nombre: Memoria
+    texto: 'El análisis del que salen estos costos la atribuye a EE.UU.; en otros modelos viene de Corea del Sur.'
+  - clave: almacenamiento
+    nombre: Almacenamiento
+    texto: Chips de memoria fabricados en Japón.
+  - clave: modem
+    nombre: Módem
+    texto: Es de Qualcomm, una empresa de EE.UU. que encarga la fabricación de sus chips a otras.
+  - clave: bateria
+    nombre: Batería
+    texto: 'Celdas de litio y cobalto montadas en China.'
+  - clave: otras
+    nombre: Las demás piezas
+    texto: 'Conectores, placas, vidrio, altavoces, antenas, tornillos: cientos de piezas de muchos países. A falta de un origen publicado, se cuentan como electrónica hecha en China, con todo lo que China importa para hacerla.'
+  - clave: caja
+    nombre: Carcasa
+    texto: Metal cortado y pulido en China.
+  - clave: montaje
+    nombre: Montaje
+    texto: 'Unir y probar las piezas cuesta unos 30 dólares. Se hace sobre todo en Zhengzhou, en China, y cada vez más en Tamil Nadu y Karnataka, en la India.'
+capas:
+  - clave: apple
+    nombre: La marca
+    texto: 'Diseño, programación, tiendas y oficinas de Apple: sus 166.000 empleados, repartidos por cada dólar que vende.'
+  - clave: comercio
+    nombre: El comercio
+    texto: 'Quienes compran y venden cada pieza y cada materia prima en el camino. No le añaden valor al teléfono: hacen circular el que ya tiene.'
+  - clave: servicios
+    nombre: Servicios
+    texto: 'Limpieza, comedores, seguridad, informática, contabilidad, escuelas y hospitales de los que dependen las fábricas.'
+  - clave: finanzas
+    nombre: Finanzas y alquileres
+    texto: Bancos, seguros e inmobiliarias.
+  - clave: transporte
+    nombre: Transporte
+    texto: 'Barcos, camiones, aviones, puertos y bodegas.'
+  - clave: electronica
+    nombre: Fábricas de electrónica
+    texto: 'Chips, pantallas, cámaras, baterías y la línea de montaje.'
+  - clave: otras_fabricas
+    nombre: Otras fábricas
+    texto: 'Las máquinas que hacen las máquinas, y también la ropa y la comida de quienes trabajan en ellas.'
+  - clave: materiales
+    nombre: Metales, vidrio, plástico y química
+    texto: 'Fundiciones, refinerías y plantas químicas.'
+  - clave: energia
+    nombre: Energía, agua y construcción
+    texto: 'La electricidad que mueve las fábricas y quienes las construyen y reparan.'
+  - clave: campo
+    nombre: El campo
+    texto: 'Alimentos, algodón, caucho y madera que entran en la cadena.'
+  - clave: minas
+    nombre: Las minas
+    texto: 'Cobre, cobalto, litio, estaño, oro, tierras raras y el carbón que los funde.'
+  - clave: cuidados
+    nombre: Los cuidados
+    texto: 'Cocinar, limpiar, criar y cuidar a quienes trabajaron en todo lo anterior. No aparece en ninguna cuenta ni en el precio.'
+paises:
+  CHN: China
+  JPN: Japón
+  TWN: Taiwán
+  KOR: Corea del Sur
+  USA: Estados Unidos
+  asia: Resto de Asia
+  resto: Resto del mundo
+rotulos:
+  voz_mapa: 'Mapa nocturno del mundo: cada país brilla según las horas de trabajo que pone en el teléfono.'
+  voz_telefono: 'Un teléfono desarmado en diez partes. Cada una se puede elegir.'
+  todo: El teléfono entero
+  horas: '{n} h'
+  minutos: '{n} min'
+  segundos: '{n} s'
+  dolares: '{n} dólares'
+  titulo_paises: Quién lo trabaja
+  de_ellas: '{n} de trabajo'
+  otros_paises: 'Otros {n} países'
+  tiempo: Las {n} horas
+  precio: 'Los {n} dólares'
+  voz_tiempo: 'Dos barras: arriba, las horas de trabajo que contiene el teléfono, por país; abajo, su precio, por país.'
+  nota_eeuu: 'de ellos, {n} para Apple'
+  voz_capas: 'Corte vertical del teléfono: cada capa es una rama del trabajo y su grosor son las horas que pone.'
+  pie_capas: 'sin pagar; {n} %, de mujeres'
+  minerales: Quién extrae sus metales

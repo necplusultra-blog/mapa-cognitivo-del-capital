@@ -1,0 +1,220 @@
+# Textos del «Cuaderno de la crisis»: los recortes, las rúbricas y los rótulos de la figura. Se editan en Pages CMS («Cuaderno de la crisis») o aquí.
+# Los párrafos del capítulo están en contenido/inicio/ (12a y 12b). Para agregar un recorte basta con añadir una entrada a «recortes»: fecha,
+# rúbrica, lugar, texto y fuente. El sitio los ordena por fecha, del más reciente al más antiguo.
+# {n}, {t}, {a}, {b} son cifras que inserta el sitio: no borrarlas. La clave de cada serie y de cada rúbrica no se cambia.
+recortes:
+  - fecha: 2026-12-19
+    rubrica: trabajo
+    lugar: Estados Unidos
+    texto: 'Las solicitudes de seguro de desempleo bajan a 181.000 en la semana. En proporción a los ocupados, están en su nivel más bajo desde 1967. La crisis no ha llegado al empleo: esta entrada queda anotada en contra de las demás.'
+    fuente: 'Departamento de Trabajo de EE.UU., vía FRED'
+    enlace: https://fred.stlouisfed.org/series/ICSA
+  - fecha: 2026-12-17
+    rubrica: dinero
+    lugar: Mundo
+    texto: 'Morningstar DBRS informa que los impagos del crédito privado van en aumento: el 78 % de los inversionistas que consultó espera más en los próximos seis meses.'
+    fuente: Morningstar DBRS
+    enlace: https://dbrs.morningstar.com/research/496091/global-credit-insights-december-2026
+  - fecha: 2026-12-15
+    rubrica: productos
+    lugar: China
+    texto: 'Entre enero y noviembre, la inversión inmobiliaria cae 22,1 % y la superficie de vivienda nueva vendida, 14,6 %. Quedan 740 millones de metros cuadrados terminados y sin vender.'
+    fuente: 'Oficina Nacional de Estadística de China, en 36Kr y WorldAttention'
+    enlace: https://eu.36kr.com/en/p/4114301082306308
+  - fecha: 2026-12-10
+    rubrica: dinero
+    lugar: Estados Unidos
+    texto: 'La Reserva Federal sube su tasa por segunda vez en el año, a un máximo de 4,25 %. El bono del Tesoro a diez años paga cerca de 5 %.'
+    fuente: 'Reserva Federal, vía FRED'
+    enlace: https://fred.stlouisfed.org/series/DFEDTARU
+  - fecha: 2026-12-08
+    rubrica: quiebras
+    lugar: Alemania
+    texto: '26.200 empresas quebraron en 2026, 9 % más que en 2025 y la cifra más alta desde 2012. Ocho de cada diez tenían diez empleados o menos.'
+    fuente: 'Creditreform, en Reuters'
+    enlace: https://finance.yahoo.com/economy/articles/german-corporate-insolvencies-hit-highest-100927325.html
+  - fecha: 2026-12-04
+    rubrica: trabajo
+    lugar: Italia
+    texto: 'Huelga general de 24 horas convocada por los sindicatos de base: trenes, vuelos, transporte urbano y servicios públicos.'
+    fuente: Adnkronos
+    enlace: https://jen.jiji.com/partners/adnkronos/20261201KRONOS-202612121752537099_eng/
+  - fecha: 2026-12-04
+    rubrica: trabajo
+    lugar: Estados Unidos
+    texto: 'El empleo asalariado no agrícola baja en 6.000 puestos en noviembre. Es la segunda caída desde julio.'
+    fuente: 'Oficina de Estadísticas Laborales (BLS), vía FRED'
+    enlace: https://fred.stlouisfed.org/series/PAYEMS
+  - fecha: 2026-12-03
+    rubrica: trabajo
+    lugar: Estados Unidos
+    texto: 'Las empresas anuncian 75.321 despidos en noviembre, 71 % más que en octubre. Para 20.992 dan como razón la inteligencia artificial. En lo que va del año, sin embargo, los despidos anunciados son 41 % menos que en 2025.'
+    fuente: 'Challenger, Gray & Christmas'
+    enlace: https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf
+  - fecha: 2026-11-30
+    rubrica: productos
+    lugar: Estados Unidos
+    texto: 'Al ritmo de ventas de noviembre, harían falta diez meses para vender las viviendas nuevas que ya están en oferta.'
+    fuente: 'Oficina del Censo de EE.UU., vía FRED'
+    enlace: https://fred.stlouisfed.org/series/MSACSR
+  - fecha: 2026-10-27
+    rubrica: quiebras
+    lugar: Mundo
+    texto: 'En los primeros nueve meses del año quebraron 376 empresas con ventas superiores a 50 millones de euros: más de una cada dieciocho horas, un récord.'
+    fuente: Allianz Trade
+    enlace: https://www.allianz-trade.com/en_global/news-insights/economic-insights/Global-Insolvencies-Outlook-2026-28.html
+  - fecha: 2026-06-03
+    rubrica: trabajo
+    lugar: Portugal
+    texto: 'Huelga general de la CGTP contra la reforma laboral, la segunda en seis meses.'
+    fuente: Wikipedia, «2026 Portuguese general strike»
+    enlace: https://en.wikipedia.org/wiki/2026_Portuguese_general_strike
+  - fecha: 2026-04-07
+    rubrica: productos
+    lugar: Mundo
+    texto: 'El barril de petróleo Brent llega a 138 dólares, el precio más alto del año. En diciembre vuelve a poco más de 90.'
+    fuente: 'Administración de Información de Energía de EE.UU., vía FRED'
+    enlace: https://fred.stlouisfed.org/series/DCOILBRENTEU
+rubricas:
+  - clave: quiebras
+    nombre: Quiebras
+    marx: Failures
+  - clave: dinero
+    nombre: Mercado del dinero
+    marx: Money market
+  - clave: titulos
+    nombre: Mercado de títulos
+    marx: Security market
+  - clave: productos
+    nombre: Mercado de productos
+    marx: Produce market
+  - clave: industria
+    nombre: Mercado industrial
+    marx: Industrial market
+  - clave: trabajo
+    nombre: Mercado de trabajo
+    marx: Labour market
+  - clave: mundo
+    nombre: Mercado mundial
+    marx: ''
+series:
+  - clave: quiebras_eeuu
+    frase: las quiebras en EE.UU.
+    nombre: Quiebras, EE.UU.
+    unidad: '{n} por trimestre'
+    nota: Empresas que quiebran en el trimestre. Desde 2007.
+  - clave: quiebras_ue
+    frase: las quiebras en la Unión Europea
+    nombre: Quiebras, Unión Europea
+    unidad: '{n} (2021 = 100)'
+    nota: Índice de empresas en quiebra. Desde 2015.
+  - clave: riesgo
+    frase: lo que se cobra a las grandes empresas por el riesgo
+    nombre: Lo que cobra el crédito por el riesgo
+    unidad: '{n} puntos'
+    nota: Cuánto más paga una empresa de calificación media (Baa) que una de la mejor (Aaa) por su deuda. Sube cuando nadie quiere prestar.
+  - clave: mora_empresas
+    frase: los impagos de las empresas a los bancos
+    nombre: Préstamos a empresas impagos
+    unidad: '{n} %'
+    nota: Parte de los préstamos bancarios a empresas con más de 30 días de atraso, EE.UU. No incluye el crédito privado. Desde 1987.
+  - clave: mora_tarjetas
+    frase: los impagos de las tarjetas
+    nombre: Tarjetas de crédito impagas
+    unidad: '{n} %'
+    nota: Parte de la deuda de tarjetas con más de 30 días de atraso, EE.UU. Desde 1991.
+  - clave: oro
+    frase: el precio del oro
+    nombre: Oro
+    unidad: '{n} dólares'
+    nota: Precio de la onza en dólares de hoy. Sube cuando el dinero busca refugio fuera del crédito.
+  - clave: caida_bolsa
+    frase: la caída de la bolsa
+    nombre: Caída de la bolsa
+    unidad: '{n} % bajo su máximo'
+    nota: Distancia entre el S&P 500 y su punto más alto, descontada la inflación.
+  - clave: bolsa_cara
+    frase: el precio de las acciones frente a las ganancias
+    nombre: Bolsa inflada
+    unidad: '{n} años de ganancias'
+    nota: 'Precio de las acciones del S&P 500 dividido por la ganancia media de diez años (Shiller). No mide una ruptura, sino lo que se acumula antes.'
+  - clave: viviendas
+    frase: las viviendas nuevas sin vender
+    nombre: Viviendas nuevas sin vender
+    unidad: '{n} meses'
+    nota: Meses que se tardaría en vender las viviendas nuevas en oferta, EE.UU.
+  - clave: existencias
+    frase: las mercancías en bodega
+    nombre: Mercancías en bodega
+    unidad: '{n} meses de ventas'
+    nota: Existencias de la industria y el comercio en relación con sus ventas mensuales, EE.UU. Desde 1992.
+  - clave: precios
+    frase: la sacudida de los precios
+    nombre: Sacudida de los precios
+    unidad: '{n} % en un año'
+    nota: Cuánto cambió en doce meses, hacia arriba o hacia abajo, el precio al por mayor de las mercancías, EE.UU.
+  - clave: ociosa
+    frase: la capacidad ociosa de la industria de EE.UU.
+    nombre: Fábricas paradas, EE.UU.
+    unidad: '{n} % sin usar'
+    nota: Parte de la capacidad de la industria que no se usa.
+  - clave: caida_industria
+    frase: la caída de la producción industrial
+    nombre: Caída de la producción industrial
+    unidad: '{n} % bajo su máximo'
+    nota: Distancia entre la producción industrial y su punto más alto de los dos últimos años, EE.UU.
+  - clave: ociosa_ue
+    frase: la capacidad ociosa de la industria europea
+    nombre: Fábricas paradas, Unión Europea
+    unidad: '{n} % sin usar'
+    nota: Parte de la capacidad de la industria que las empresas dicen no usar. Desde 1980.
+  - clave: desempleo
+    frase: el desempleo en EE.UU.
+    nombre: Desempleo, EE.UU.
+    unidad: '{n} %'
+    nota: Parte de la población activa que busca trabajo y no lo encuentra.
+  - clave: despidos
+    frase: los despidos
+    nombre: Despidos recientes
+    unidad: '{n} por mil ocupados'
+    nota: Solicitudes semanales de seguro de desempleo por cada mil asalariados, EE.UU.
+  - clave: desempleo_ue
+    frase: el desempleo en la Unión Europea
+    nombre: Desempleo, Unión Europea
+    unidad: '{n} %'
+    nota: Desde 2000.
+  - clave: paises
+    frase: las economías que se encogen
+    nombre: Economías que se encogen
+    unidad: '{n} % de los países'
+    nota: 'Parte de los países cuyo producto por habitante cayó en el año. Dato anual.'
+crisis:
+  - clave: '1973'
+    nombre: 1973–75
+  - clave: '1980'
+    nombre: 1980–82
+  - clave: '1990'
+    nombre: 1990–91
+  - clave: '2001'
+    nombre: 2000–02
+  - clave: '2008'
+    nombre: 2007–09
+  - clave: '2020'
+    nombre: '2020'
+rotulos:
+  voz: 'Dieciocho series trimestrales desde 1967, ordenadas en las rúbricas de los cuadernos de Marx. El brillo indica cuán alto está cada trimestre en la historia de su propia serie.'
+  todo: Todo
+  hoy: Hoy
+  ver: 'Acercar a:'
+  clave: 'Brillo: lugar que ocupa cada trimestre en la historia de su propia serie'
+  bajo: de lo más bajo
+  alto: a lo más alto
+  trimestre: 'T{t} {a}'
+  sin: sin dato
+  mas_alto: 'más alto que el {n} % de sus trimestres'
+  maximo: casi nunca estuvo tan alto
+  minimo: casi nunca estuvo tan bajo
+  abrir: Ver la serie
+  recortes: Todos
+  quiebras_voz: 'Quiebras de los últimos cuatro trimestres con datos, comparadas con el promedio anual de 2015 a 2019, en quince países'
+  quiebras_dato: '{n} en un año, hasta el {t}'

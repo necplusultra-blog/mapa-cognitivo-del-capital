@@ -12,7 +12,7 @@ portada:
   puerta_lectura_texto: 'What the results say, read from the Marxian theory of the immanent limits of capital.'
   puerta_pedagogica: Learning version
   puerta_pedagogica_texto: 'The same figures, explained step by step for beginners.'
-  capitulos_titulo: Ten chapters
+  capitulos_titulo: Thirteen chapters
 pestanas:
   secciones: Sections
   globo: Globe
@@ -40,10 +40,13 @@ capitulos:
   eeuu: United States
   mundo: World
   valores: Values and prices
+  telefono: One phone
   aceleracion: Acceleration and real subsumption
   ia: Artificial intelligence
   contratendencias: Countertendencies and the criminal branch
+  crisis: Crisis notebook
   vida: Reproduction of life
   guerra: Wealth, war and imperialism
   china: China
   antagonismo: Antagonism and reaction
+  posible: The time that already exists

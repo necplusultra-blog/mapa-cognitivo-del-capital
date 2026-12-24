@@ -13,5 +13,7 @@ menu: Sources and frequency
 - **WIOD** (Timmer et al., 2015), Socio-Economic Accounts 2016 and national input–output tables: value added, compensation, employees and hours by industry, for 43 countries, 2000–2014.
 - **World Bank**: GDP in current dollars.
 - **SEC**: XBRL financial statements of the AI corporations.
+- **Crisis notebook**: series from the Federal Reserve, the BLS, the US Census Bureau and the US Department of Labor (via FRED); Eurostat; OECD (bankruptcies by country); Shiller (S&P 500); gold (DataHub); and World Bank.
+- **One phone**: OECD, TiVA 2026 (origin of value added in exports) and TiM 2025 (persons employed by industry), with the cost of the parts estimated by TechInsights.
 
 The site is recalculated on the 3rd of each month and whenever the code changes. The figures change when the sources publish: the BEA every quarter and in its annual revision in September, which may revise the entire history; the PWT every few years. Earlier versions of the results remain in the repository history.

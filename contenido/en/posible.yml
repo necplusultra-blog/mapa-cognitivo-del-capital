@@ -1,0 +1,61 @@
+# Textos en inglés de la figura del capítulo «El tiempo que ya existe» (The time that already exists). Se editan en Pages CMS o aquí.
+# Los párrafos están en contenido/en/inicio/ (14a y 14b). {n}, {m}, {p} son cifras que inserta el sitio: no borrarlas. Las claves no se cambian.
+palancas:
+  tecnica:
+    nombre: Share the technology
+    texto: 'Let everywhere produce with the technology that only some have today. You choose which: the technology with which the most productive half of world output is already obtained, or the most productive quarter, or tenth.'
+    opciones: ["Today's", 'The top half', 'The top quarter', 'The top tenth']
+  circulacion:
+    nombre: Stop working for money
+    texto: 'No finance, insurance or real estate, no advertising, and half of commerce: the other half is taking things to where they are needed.'
+  ejercitos:
+    nombre: Disband the armies
+    texto: 'The hours of {n} million soldiers. Arms factories are not counted.'
+  repartir:
+    nombre: Share out the work
+    texto: 'Let eight out of every ten people aged 15 to 64 work. Today {n} out of every ten do: some work too much, others lack work.'
+  cuidar:
+    nombre: Double health and education
+    texto: 'Let there be twice as much work in hospitals and schools. This lever adds hours.'
+  compartir:
+    nombre: Share the care
+    texto: 'Let men and women do the same amount of care work. Care time does not fall: what changes is who puts it in.'
+ramas:
+  campo: The countryside
+  minas: Mines
+  fabricas: Factories
+  energia: Energy and water
+  construccion: Construction
+  transporte: Transport
+  comercio: Commerce
+  finanzas: Finance and real estate
+  oficinas: 'Offices, computing and advertising'
+  estado: Public administration and armies
+  educacion: Education
+  salud: Health and paid care
+  comidas: Restaurants and hotels
+  otros: 'Culture, repairs and other services'
+  hogares: Domestic service
+rotulos:
+  voz: 'The week of a person who works, in 168 hours. Six levers change how many of them go to work.'
+  hoy: 'Today, those who work for an income do so for {n} hours a week, every week of the year.'
+  bastarian: Enough would be
+  horas: hours a week
+  hoy_corto: Today
+  libres: '{n} free hours each week, {m} days a year'
+  mas: '{n} more hours each week'
+  todas: Move them all
+  ninguna: Back to today
+  dormir: Sleeping
+  trabajo: Working
+  cuidados: Caring
+  resto: Everything else
+  nuevo: Time that already exists
+  mujer: Women
+  hombre: Men
+  cuidado_dato: '{n} h a week'
+  titulo_cuidados: 'Unpaid care, per person aged 15 or over'
+  titulo_ramas: 'What the world spends its labour on'
+  nota_ramas: 'Hours a week of a person who works'
+  horas_corto: '{n} h'
+  minutos_corto: '{n} min'

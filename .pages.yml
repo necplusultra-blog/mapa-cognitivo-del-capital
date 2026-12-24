@@ -255,7 +255,7 @@ content:
             label: "Descripción del registro (lector de pantalla)"
             type: text
       - name: capitulos
-        label: "Nombres de los diez capítulos"
+        label: "Nombres de los trece capítulos"
         type: object
         fields:
           - name: eeuu
@@ -272,6 +272,15 @@ content:
             type: string
           - name: antagonismo
             label: "Antagonismo y reacción"
+            type: string
+          - name: telefono
+            label: "Un teléfono"
+            type: string
+          - name: crisis
+            label: "Cuaderno de la crisis"
+            type: string
+          - name: posible
+            label: "El tiempo que ya existe"
             type: string
           - name: vida
             label: "Reproducción de la vida"
@@ -404,7 +413,7 @@ content:
             label: "Description of the record (screen reader)"
             type: text
       - name: capitulos
-        label: "Names of the ten chapters"
+        label: "Names of the thirteen chapters"
         type: object
         fields:
           - name: eeuu
@@ -421,6 +430,15 @@ content:
             type: string
           - name: antagonismo
             label: "Antagonism and reaction"
+            type: string
+          - name: telefono
+            label: "One phone"
+            type: string
+          - name: crisis
+            label: "Crisis notebook"
+            type: string
+          - name: posible
+            label: "The time that already exists"
             type: string
           - name: vida
             label: "Reproduction of life"
@@ -733,6 +751,444 @@ content:
             label: "La industria en el empleo de siete países y del mundo"
             type: string
 
+  - name: cuaderno
+    label: "Cuaderno de la crisis: recortes y rótulos"
+    type: file
+    path: contenido/cuaderno.yml
+    format: yaml
+    fields:
+      - name: recortes
+        label: "Recortes (del más nuevo al más viejo; agregar aquí)"
+        type: object
+        list: true
+        fields:
+          - name: fecha
+            label: "Fecha"
+            type: date
+          - name: rubrica
+            label: "Rúbrica"
+            type: select
+            options:
+              values: [quiebras, dinero, titulos, productos, industria, trabajo, mundo]
+          - name: lugar
+            label: "Lugar"
+            type: string
+          - name: texto
+            label: "Texto"
+            type: text
+          - name: fuente
+            label: "Fuente"
+            type: string
+          - name: enlace
+            label: "Enlace"
+            type: string
+      - name: rubricas
+        label: "Rúbricas"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+          - name: marx
+            label: "Nombre en los cuadernos de Marx"
+            type: string
+      - name: series
+        label: "Las series"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: frase
+            label: "Cómo se nombra dentro de una frase"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+          - name: unidad
+            label: "Unidad ({n} = la cifra)"
+            type: string
+          - name: nota
+            label: "Qué es (se ve al abrir la serie)"
+            type: text
+      - name: crisis
+        label: "Las crisis"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+      - name: rotulos
+        label: "Rótulos de la figura"
+        type: object
+        fields:
+          - name: voz
+            label: "voz"
+            type: text
+          - name: todo
+            label: "todo"
+            type: string
+          - name: hoy
+            label: "hoy"
+            type: string
+          - name: ver
+            label: "ver"
+            type: string
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: bajo
+            label: "bajo"
+            type: string
+          - name: alto
+            label: "alto"
+            type: string
+          - name: trimestre
+            label: "trimestre"
+            type: string
+          - name: sin
+            label: "sin"
+            type: string
+          - name: mas_alto
+            label: "mas_alto"
+            type: string
+          - name: maximo
+            label: "maximo"
+            type: string
+          - name: minimo
+            label: "minimo"
+            type: string
+          - name: abrir
+            label: "abrir"
+            type: string
+          - name: recortes
+            label: "Recortes (del más nuevo al más viejo; agregar aquí)"
+            type: string
+          - name: quiebras_voz
+            label: "quiebras_voz"
+            type: text
+          - name: quiebras_dato
+            label: "quiebras_dato"
+            type: string
+
+  - name: telefono
+    label: "Un teléfono: figuras"
+    type: file
+    path: contenido/telefono.yml
+    format: yaml
+    fields:
+      - name: piezas
+        label: "Las piezas"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+          - name: texto
+            label: "Texto"
+            type: text
+      - name: capas
+        label: "Las capas"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+          - name: texto
+            label: "Texto"
+            type: text
+      - name: paises
+        label: "Nombres de países"
+        type: object
+        fields:
+          - name: CHN
+            label: "CHN"
+            type: string
+          - name: JPN
+            label: "JPN"
+            type: string
+          - name: TWN
+            label: "TWN"
+            type: string
+          - name: KOR
+            label: "KOR"
+            type: string
+          - name: USA
+            label: "USA"
+            type: string
+          - name: asia
+            label: "asia"
+            type: string
+          - name: resto
+            label: "resto"
+            type: string
+      - name: rotulos
+        label: "Rótulos de la figura"
+        type: object
+        fields:
+          - name: voz_mapa
+            label: "voz_mapa"
+            type: text
+          - name: voz_telefono
+            label: "voz_telefono"
+            type: string
+          - name: todo
+            label: "todo"
+            type: string
+          - name: horas
+            label: "horas"
+            type: string
+          - name: minutos
+            label: "minutos"
+            type: string
+          - name: segundos
+            label: "segundos"
+            type: string
+          - name: dolares
+            label: "dolares"
+            type: string
+          - name: titulo_paises
+            label: "titulo_paises"
+            type: string
+          - name: de_ellas
+            label: "de_ellas"
+            type: string
+          - name: otros_paises
+            label: "otros_paises"
+            type: string
+          - name: tiempo
+            label: "tiempo"
+            type: string
+          - name: precio
+            label: "precio"
+            type: string
+          - name: voz_tiempo
+            label: "voz_tiempo"
+            type: text
+          - name: nota_eeuu
+            label: "nota_eeuu"
+            type: string
+          - name: voz_capas
+            label: "voz_capas"
+            type: text
+          - name: pie_capas
+            label: "pie_capas"
+            type: string
+          - name: minerales
+            label: "minerales"
+            type: string
+
+  - name: posible
+    label: "El tiempo que ya existe: figura"
+    type: file
+    path: contenido/posible.yml
+    format: yaml
+    fields:
+      - name: palancas
+        label: "Las palancas"
+        type: object
+        fields:
+          - name: tecnica
+            label: "tecnica"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+              - name: opciones
+                label: "Opciones"
+                type: string
+                list: true
+          - name: circulacion
+            label: "circulacion"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+          - name: ejercitos
+            label: "ejercitos"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+          - name: repartir
+            label: "repartir"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+          - name: cuidar
+            label: "cuidar"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+          - name: compartir
+            label: "compartir"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+      - name: ramas
+        label: "Ramas del trabajo"
+        type: object
+        fields:
+          - name: campo
+            label: "campo"
+            type: string
+          - name: minas
+            label: "minas"
+            type: string
+          - name: fabricas
+            label: "fabricas"
+            type: string
+          - name: energia
+            label: "energia"
+            type: string
+          - name: construccion
+            label: "construccion"
+            type: string
+          - name: transporte
+            label: "transporte"
+            type: string
+          - name: comercio
+            label: "comercio"
+            type: string
+          - name: finanzas
+            label: "finanzas"
+            type: string
+          - name: oficinas
+            label: "oficinas"
+            type: string
+          - name: estado
+            label: "estado"
+            type: string
+          - name: educacion
+            label: "educacion"
+            type: string
+          - name: salud
+            label: "salud"
+            type: string
+          - name: comidas
+            label: "comidas"
+            type: string
+          - name: otros
+            label: "otros"
+            type: string
+          - name: hogares
+            label: "hogares"
+            type: string
+      - name: rotulos
+        label: "Rótulos de la figura"
+        type: object
+        fields:
+          - name: voz
+            label: "voz"
+            type: text
+          - name: hoy
+            label: "hoy"
+            type: string
+          - name: bastarian
+            label: "bastarian"
+            type: string
+          - name: horas
+            label: "horas"
+            type: string
+          - name: hoy_corto
+            label: "hoy_corto"
+            type: string
+          - name: libres
+            label: "libres"
+            type: string
+          - name: mas
+            label: "mas"
+            type: string
+          - name: todas
+            label: "todas"
+            type: string
+          - name: ninguna
+            label: "ninguna"
+            type: string
+          - name: dormir
+            label: "dormir"
+            type: string
+          - name: trabajo
+            label: "trabajo"
+            type: string
+          - name: cuidados
+            label: "cuidados"
+            type: string
+          - name: resto
+            label: "resto"
+            type: string
+          - name: nuevo
+            label: "nuevo"
+            type: string
+          - name: mujer
+            label: "mujer"
+            type: string
+          - name: hombre
+            label: "hombre"
+            type: string
+          - name: cuidado_dato
+            label: "cuidado_dato"
+            type: string
+          - name: titulo_cuidados
+            label: "titulo_cuidados"
+            type: string
+          - name: titulo_ramas
+            label: "titulo_ramas"
+            type: string
+          - name: nota_ramas
+            label: "nota_ramas"
+            type: string
+          - name: horas_corto
+            label: "horas_corto"
+            type: string
+          - name: minutos_corto
+            label: "minutos_corto"
+            type: string
+
   - name: figuras_en
     label: "Reading: figures (titles and captions)"
     type: file
@@ -1026,6 +1482,444 @@ content:
             type: string
           - name: empleo
             label: "Industry in the employment of seven countries and the world"
+            type: string
+
+  - name: cuaderno_en
+    label: "Cuaderno de la crisis: recortes y rótulos (inglés)"
+    type: file
+    path: contenido/en/cuaderno.yml
+    format: yaml
+    fields:
+      - name: recortes
+        label: "Recortes (del más nuevo al más viejo; agregar aquí)"
+        type: object
+        list: true
+        fields:
+          - name: fecha
+            label: "Fecha"
+            type: date
+          - name: rubrica
+            label: "Rúbrica"
+            type: select
+            options:
+              values: [quiebras, dinero, titulos, productos, industria, trabajo, mundo]
+          - name: lugar
+            label: "Lugar"
+            type: string
+          - name: texto
+            label: "Texto"
+            type: text
+          - name: fuente
+            label: "Fuente"
+            type: string
+          - name: enlace
+            label: "Enlace"
+            type: string
+      - name: rubricas
+        label: "Rúbricas"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+          - name: marx
+            label: "Nombre en los cuadernos de Marx"
+            type: string
+      - name: series
+        label: "Las series"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: frase
+            label: "Cómo se nombra dentro de una frase"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+          - name: unidad
+            label: "Unidad ({n} = la cifra)"
+            type: string
+          - name: nota
+            label: "Qué es (se ve al abrir la serie)"
+            type: text
+      - name: crisis
+        label: "Las crisis"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+      - name: rotulos
+        label: "Rótulos de la figura"
+        type: object
+        fields:
+          - name: voz
+            label: "voz"
+            type: text
+          - name: todo
+            label: "todo"
+            type: string
+          - name: hoy
+            label: "hoy"
+            type: string
+          - name: ver
+            label: "ver"
+            type: string
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: bajo
+            label: "bajo"
+            type: string
+          - name: alto
+            label: "alto"
+            type: string
+          - name: trimestre
+            label: "trimestre"
+            type: string
+          - name: sin
+            label: "sin"
+            type: string
+          - name: mas_alto
+            label: "mas_alto"
+            type: string
+          - name: maximo
+            label: "maximo"
+            type: string
+          - name: minimo
+            label: "minimo"
+            type: string
+          - name: abrir
+            label: "abrir"
+            type: string
+          - name: recortes
+            label: "Recortes (del más nuevo al más viejo; agregar aquí)"
+            type: string
+          - name: quiebras_voz
+            label: "quiebras_voz"
+            type: text
+          - name: quiebras_dato
+            label: "quiebras_dato"
+            type: string
+
+  - name: telefono_en
+    label: "Un teléfono: figuras (inglés)"
+    type: file
+    path: contenido/en/telefono.yml
+    format: yaml
+    fields:
+      - name: piezas
+        label: "Las piezas"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+          - name: texto
+            label: "Texto"
+            type: text
+      - name: capas
+        label: "Las capas"
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: "Clave (no cambiar)"
+            type: string
+          - name: nombre
+            label: "Nombre"
+            type: string
+          - name: texto
+            label: "Texto"
+            type: text
+      - name: paises
+        label: "Nombres de países"
+        type: object
+        fields:
+          - name: CHN
+            label: "CHN"
+            type: string
+          - name: JPN
+            label: "JPN"
+            type: string
+          - name: TWN
+            label: "TWN"
+            type: string
+          - name: KOR
+            label: "KOR"
+            type: string
+          - name: USA
+            label: "USA"
+            type: string
+          - name: asia
+            label: "asia"
+            type: string
+          - name: resto
+            label: "resto"
+            type: string
+      - name: rotulos
+        label: "Rótulos de la figura"
+        type: object
+        fields:
+          - name: voz_mapa
+            label: "voz_mapa"
+            type: text
+          - name: voz_telefono
+            label: "voz_telefono"
+            type: string
+          - name: todo
+            label: "todo"
+            type: string
+          - name: horas
+            label: "horas"
+            type: string
+          - name: minutos
+            label: "minutos"
+            type: string
+          - name: segundos
+            label: "segundos"
+            type: string
+          - name: dolares
+            label: "dolares"
+            type: string
+          - name: titulo_paises
+            label: "titulo_paises"
+            type: string
+          - name: de_ellas
+            label: "de_ellas"
+            type: string
+          - name: otros_paises
+            label: "otros_paises"
+            type: string
+          - name: tiempo
+            label: "tiempo"
+            type: string
+          - name: precio
+            label: "precio"
+            type: string
+          - name: voz_tiempo
+            label: "voz_tiempo"
+            type: text
+          - name: nota_eeuu
+            label: "nota_eeuu"
+            type: string
+          - name: voz_capas
+            label: "voz_capas"
+            type: text
+          - name: pie_capas
+            label: "pie_capas"
+            type: string
+          - name: minerales
+            label: "minerales"
+            type: string
+
+  - name: posible_en
+    label: "El tiempo que ya existe: figura (inglés)"
+    type: file
+    path: contenido/en/posible.yml
+    format: yaml
+    fields:
+      - name: palancas
+        label: "Las palancas"
+        type: object
+        fields:
+          - name: tecnica
+            label: "tecnica"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+              - name: opciones
+                label: "Opciones"
+                type: string
+                list: true
+          - name: circulacion
+            label: "circulacion"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+          - name: ejercitos
+            label: "ejercitos"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+          - name: repartir
+            label: "repartir"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+          - name: cuidar
+            label: "cuidar"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+          - name: compartir
+            label: "compartir"
+            type: object
+            fields:
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: texto
+                label: "Texto"
+                type: text
+      - name: ramas
+        label: "Ramas del trabajo"
+        type: object
+        fields:
+          - name: campo
+            label: "campo"
+            type: string
+          - name: minas
+            label: "minas"
+            type: string
+          - name: fabricas
+            label: "fabricas"
+            type: string
+          - name: energia
+            label: "energia"
+            type: string
+          - name: construccion
+            label: "construccion"
+            type: string
+          - name: transporte
+            label: "transporte"
+            type: string
+          - name: comercio
+            label: "comercio"
+            type: string
+          - name: finanzas
+            label: "finanzas"
+            type: string
+          - name: oficinas
+            label: "oficinas"
+            type: string
+          - name: estado
+            label: "estado"
+            type: string
+          - name: educacion
+            label: "educacion"
+            type: string
+          - name: salud
+            label: "salud"
+            type: string
+          - name: comidas
+            label: "comidas"
+            type: string
+          - name: otros
+            label: "otros"
+            type: string
+          - name: hogares
+            label: "hogares"
+            type: string
+      - name: rotulos
+        label: "Rótulos de la figura"
+        type: object
+        fields:
+          - name: voz
+            label: "voz"
+            type: text
+          - name: hoy
+            label: "hoy"
+            type: string
+          - name: bastarian
+            label: "bastarian"
+            type: string
+          - name: horas
+            label: "horas"
+            type: string
+          - name: hoy_corto
+            label: "hoy_corto"
+            type: string
+          - name: libres
+            label: "libres"
+            type: string
+          - name: mas
+            label: "mas"
+            type: string
+          - name: todas
+            label: "todas"
+            type: string
+          - name: ninguna
+            label: "ninguna"
+            type: string
+          - name: dormir
+            label: "dormir"
+            type: string
+          - name: trabajo
+            label: "trabajo"
+            type: string
+          - name: cuidados
+            label: "cuidados"
+            type: string
+          - name: resto
+            label: "resto"
+            type: string
+          - name: nuevo
+            label: "nuevo"
+            type: string
+          - name: mujer
+            label: "mujer"
+            type: string
+          - name: hombre
+            label: "hombre"
+            type: string
+          - name: cuidado_dato
+            label: "cuidado_dato"
+            type: string
+          - name: titulo_cuidados
+            label: "titulo_cuidados"
+            type: string
+          - name: titulo_ramas
+            label: "titulo_ramas"
+            type: string
+          - name: nota_ramas
+            label: "nota_ramas"
+            type: string
+          - name: horas_corto
+            label: "horas_corto"
+            type: string
+          - name: minutos_corto
+            label: "minutos_corto"
             type: string
 
   - name: sitio

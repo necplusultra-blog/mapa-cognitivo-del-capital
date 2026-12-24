@@ -12,7 +12,7 @@ portada:
   puerta_lectura_texto: 'Qué dicen los resultados, leídos desde la teoría marxiana de los límites inmanentes del capital.'
   puerta_pedagogica: Versión pedagógica
   puerta_pedagogica_texto: 'Las mismas cifras, explicadas paso a paso para quien empieza.'
-  capitulos_titulo: Diez capítulos
+  capitulos_titulo: Trece capítulos
 pestanas:
   secciones: Secciones
   globo: Globo
@@ -40,10 +40,13 @@ capitulos:
   eeuu: Estados Unidos
   mundo: Mundo
   valores: Valores y precios
+  telefono: Un teléfono
   aceleracion: Aceleración y subsunción real
   ia: Inteligencia artificial
   contratendencias: Contratendencias y rama criminal
+  crisis: Cuaderno de la crisis
   vida: Reproducción de la vida
   guerra: Riqueza, guerra e imperialismo
   china: China
   antagonismo: Antagonismo y reacción
+  posible: El tiempo que ya existe

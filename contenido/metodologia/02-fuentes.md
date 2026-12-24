@@ -13,5 +13,7 @@ menu: Fuentes y frecuencia
 - **WIOD** (Timmer et al., 2015), Cuentas Socioeconómicas 2016 y tablas insumo-producto nacionales: valor agregado, remuneración, asalariados y horas por rama, para 43 países, 2000–2014.
 - **Banco Mundial**: PIB en dólares corrientes.
 - **SEC**: estados financieros XBRL de las corporaciones de la IA.
+- **Cuaderno de la crisis**: series de la Reserva Federal, el BLS, la Oficina del Censo y el Departamento de Trabajo de EE.UU. (vía FRED); Eurostat; OCDE (quiebras por país); Shiller (S&P 500); oro (DataHub), y Banco Mundial.
+- **Un teléfono**: OCDE, TiVA 2026 (origen del valor agregado de las exportaciones) y TiM 2025 (ocupados por rama), con el costo de las piezas estimado por TechInsights.
 
 El sitio se recalcula el día 3 de cada mes y cada vez que cambia el código. Las cifras cambian cuando las fuentes publican: el BEA, cada trimestre y en su revisión anual de septiembre, que puede revisar toda la historia; la PWT, cada pocos años. Las versiones anteriores de los resultados quedan en el historial del repositorio.

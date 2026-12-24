@@ -1,0 +1,96 @@
+# Textos en inglés de las figuras del capítulo «Un teléfono» (One phone). Se editan en Pages CMS o aquí. Los párrafos están en contenido/en/inicio/ (13a a 13c).
+# {n}, {d}, {p} son cifras que inserta el sitio: no borrarlas. Las claves no se cambian.
+piezas:
+  - clave: pantalla
+    nombre: Screen
+    texto: Made by Samsung and LG in South Korea.
+  - clave: camaras
+    nombre: Cameras
+    texto: "The sensors are Sony's, from Japan. It is the most expensive part."
+  - clave: procesador
+    nombre: Processor
+    texto: "Designed in California and etched in Taiwan, in TSMC's factories."
+  - clave: memoria
+    nombre: Memory
+    texto: 'The analysis these costs come from attributes it to the US; in other models it comes from South Korea.'
+  - clave: almacenamiento
+    nombre: Storage
+    texto: Memory chips made in Japan.
+  - clave: modem
+    nombre: Modem
+    texto: 'From Qualcomm, a US company that has its chips made by others.'
+  - clave: bateria
+    nombre: Battery
+    texto: 'Lithium and cobalt cells assembled in China.'
+  - clave: otras
+    nombre: The other parts
+    texto: 'Connectors, boards, glass, speakers, antennas, screws: hundreds of parts from many countries. For want of a published origin, they are counted as electronics made in China, with everything China imports to make them.'
+  - clave: caja
+    nombre: Casing
+    texto: Metal cut and polished in China.
+  - clave: montaje
+    nombre: Assembly
+    texto: 'Joining and testing the parts costs some 30 dollars. It is done mostly in Zhengzhou, in China, and increasingly in Tamil Nadu and Karnataka, in India.'
+capas:
+  - clave: apple
+    nombre: The brand
+    texto: "Apple's design, programming, shops and offices: its 166,000 employees, spread over every dollar it sells."
+  - clave: comercio
+    nombre: Commerce
+    texto: 'Those who buy and sell each part and each raw material along the way. They add no value to the phone: they circulate the value it already has.'
+  - clave: servicios
+    nombre: Services
+    texto: 'Cleaning, canteens, security, computing, accounting, and the schools and hospitals the factories depend on.'
+  - clave: finanzas
+    nombre: Finance and rents
+    texto: 'Banks, insurance and real estate.'
+  - clave: transporte
+    nombre: Transport
+    texto: 'Ships, lorries, planes, ports and warehouses.'
+  - clave: electronica
+    nombre: Electronics factories
+    texto: 'Chips, screens, cameras, batteries and the assembly line.'
+  - clave: otras_fabricas
+    nombre: Other factories
+    texto: 'The machines that make the machines, and also the clothes and food of those who work in them.'
+  - clave: materiales
+    nombre: Metals, glass, plastics and chemicals
+    texto: 'Smelters, refineries and chemical plants.'
+  - clave: energia
+    nombre: Energy, water and construction
+    texto: 'The electricity that drives the factories, and those who build and repair them.'
+  - clave: campo
+    nombre: The countryside
+    texto: 'Food, cotton, rubber and timber that enter the chain.'
+  - clave: minas
+    nombre: The mines
+    texto: 'Copper, cobalt, lithium, tin, gold, rare earths and the coal that smelts them.'
+  - clave: cuidados
+    nombre: Care work
+    texto: 'Cooking, cleaning, raising and caring for those who worked on everything above. It appears in no account, nor in the price.'
+paises:
+  CHN: China
+  JPN: Japan
+  TWN: Taiwan
+  KOR: South Korea
+  USA: United States
+  asia: Rest of Asia
+  resto: Rest of the world
+rotulos:
+  voz_mapa: 'Night map of the world: each country shines according to the hours of labour it puts into the phone.'
+  voz_telefono: 'A phone taken apart into ten parts. Each one can be selected.'
+  todo: The whole phone
+  horas: '{n} h'
+  minutos: '{n} min'
+  segundos: '{n} s'
+  dolares: '{n} dollars'
+  titulo_paises: Whose labour it is
+  de_ellas: '{n} of labour'
+  otros_paises: 'Another {n} countries'
+  tiempo: The {n} hours
+  precio: 'The {n} dollars'
+  voz_tiempo: 'Two bars: above, the hours of labour the phone contains, by country; below, its price, by country.'
+  nota_eeuu: '{n} of them for Apple'
+  voz_capas: 'Vertical section of the phone: each layer is a branch of labour, and its thickness is the hours it puts in.'
+  pie_capas: 'unpaid; {n}% by women'
+  minerales: Who mines its metals

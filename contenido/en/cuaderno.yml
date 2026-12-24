@@ -1,0 +1,218 @@
+# Textos en inglés del «Cuaderno de la crisis» (Crisis notebook). Se editan en Pages CMS o aquí. Los recortes son los mismos de contenido/cuaderno.yml, en el mismo orden.
+# {n}, {t}, {a}, {b} son cifras que inserta el sitio: no borrarlas. Las claves no se cambian.
+recortes:
+  - fecha: 2026-12-19
+    rubrica: trabajo
+    lugar: United States
+    texto: "Claims for unemployment insurance fall to 181,000 in the week. In proportion to persons employed, they are at their lowest level since 1967. The crisis has not reached employment: this entry is recorded against the others."
+    fuente: "US Department of Labor, via FRED"
+    enlace: https://fred.stlouisfed.org/series/ICSA
+  - fecha: 2026-12-17
+    rubrica: dinero
+    lugar: World
+    texto: "Morningstar DBRS reports that private credit defaults are rising: 78% of the investors it surveyed expect more over the next six months."
+    fuente: "Morningstar DBRS"
+    enlace: https://dbrs.morningstar.com/research/496091/global-credit-insights-december-2026
+  - fecha: 2026-12-15
+    rubrica: productos
+    lugar: China
+    texto: "Between January and November, real estate investment falls by 22.1% and the floor area of new homes sold, by 14.6%. There are 740 million square metres completed and unsold."
+    fuente: "National Bureau of Statistics of China, in 36Kr and WorldAttention"
+    enlace: https://eu.36kr.com/en/p/4114301082306308
+  - fecha: 2026-12-10
+    rubrica: dinero
+    lugar: United States
+    texto: "The Federal Reserve raises its rate for the second time in the year, to a maximum of 4.25%. The ten-year Treasury bond pays close to 5%."
+    fuente: "Federal Reserve, via FRED"
+    enlace: https://fred.stlouisfed.org/series/DFEDTARU
+  - fecha: 2026-12-08
+    rubrica: quiebras
+    lugar: Germany
+    texto: "26,200 companies failed in 2026, 9% more than in 2025 and the highest figure since 2012. Eight out of ten had ten employees or fewer."
+    fuente: "Creditreform, in Reuters"
+    enlace: https://finance.yahoo.com/economy/articles/german-corporate-insolvencies-hit-highest-100927325.html
+  - fecha: 2026-12-04
+    rubrica: trabajo
+    lugar: Italy
+    texto: "24-hour general strike called by the grassroots unions: trains, flights, urban transport and public services."
+    fuente: "Adnkronos"
+    enlace: https://jen.jiji.com/partners/adnkronos/20261201KRONOS-202612121752537099_eng/
+  - fecha: 2026-12-04
+    rubrica: trabajo
+    lugar: United States
+    texto: "Non-farm payroll employment falls by 6,000 jobs in November. It is the second fall since July."
+    fuente: "US Bureau of Labor Statistics (BLS), via FRED"
+    enlace: https://fred.stlouisfed.org/series/PAYEMS
+  - fecha: 2026-12-03
+    rubrica: trabajo
+    lugar: United States
+    texto: "Companies announce 75,321 layoffs in November, 71% more than in October. For 20,992 of them, the reason given is artificial intelligence. So far this year, however, announced layoffs are 41% fewer than in 2025."
+    fuente: "Challenger, Gray & Christmas"
+    enlace: https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf
+  - fecha: 2026-11-30
+    rubrica: productos
+    lugar: United States
+    texto: "At November’s pace of sales, it would take ten months to sell the new homes already on the market."
+    fuente: "US Census Bureau, via FRED"
+    enlace: https://fred.stlouisfed.org/series/MSACSR
+  - fecha: 2026-10-27
+    rubrica: quiebras
+    lugar: World
+    texto: "In the first nine months of the year, 376 companies with sales above 50 million euros failed: more than one every eighteen hours, a record."
+    fuente: "Allianz Trade"
+    enlace: https://www.allianz-trade.com/en_global/news-insights/economic-insights/Global-Insolvencies-Outlook-2026-28.html
+  - fecha: 2026-06-03
+    rubrica: trabajo
+    lugar: Portugal
+    texto: "General strike called by the CGTP against the labour reform, the second in six months."
+    fuente: "Wikipedia, “2026 Portuguese general strike”"
+    enlace: https://en.wikipedia.org/wiki/2026_Portuguese_general_strike
+  - fecha: 2026-04-07
+    rubrica: productos
+    lugar: World
+    texto: "A barrel of Brent crude reaches 138 dollars, the highest price of the year. In December it is back at just over 90."
+    fuente: "US Energy Information Administration, via FRED"
+    enlace: https://fred.stlouisfed.org/series/DCOILBRENTEU
+rubricas:
+  - clave: quiebras
+    nombre: Failures
+    marx: ''
+  - clave: dinero
+    nombre: Money market
+    marx: ''
+  - clave: titulos
+    nombre: Security market
+    marx: ''
+  - clave: productos
+    nombre: Produce market
+    marx: ''
+  - clave: industria
+    nombre: Industrial market
+    marx: ''
+  - clave: trabajo
+    nombre: Labour market
+    marx: ''
+  - clave: mundo
+    nombre: World market
+    marx: ''
+series:
+  - clave: quiebras_eeuu
+    frase: "company failures in the US"
+    nombre: "Company failures, US"
+    unidad: "{n} a quarter"
+    nota: "Companies that fail in the quarter. Since 2007."
+  - clave: quiebras_ue
+    frase: "company failures in the European Union"
+    nombre: "Company failures, European Union"
+    unidad: "{n} (2021 = 100)"
+    nota: "Index of companies going bankrupt. Since 2015."
+  - clave: riesgo
+    frase: "what large companies are charged for risk"
+    nombre: "What credit charges for risk"
+    unidad: "{n} points"
+    nota: "How much more a medium-grade company (Baa) pays on its debt than a top-grade one (Aaa). It rises when nobody wants to lend."
+  - clave: mora_empresas
+    frase: "companies’ missed payments to banks"
+    nombre: "Business loans in arrears"
+    unidad: "{n}%"
+    nota: "Share of bank loans to companies more than 30 days overdue, US. Private credit is not included. Since 1987."
+  - clave: mora_tarjetas
+    frase: "missed payments on credit cards"
+    nombre: "Credit cards in arrears"
+    unidad: "{n}%"
+    nota: "Share of credit card debt more than 30 days overdue, US. Since 1991."
+  - clave: oro
+    frase: "the price of gold"
+    nombre: "Gold"
+    unidad: "{n} dollars"
+    nota: "Price of an ounce in today’s dollars. It rises when money seeks refuge outside credit."
+  - clave: caida_bolsa
+    frase: "the fall of the stock market"
+    nombre: "Fall of the stock market"
+    unidad: "{n}% below its peak"
+    nota: "Distance between the S&P 500 and its highest point, adjusted for inflation."
+  - clave: bolsa_cara
+    frase: "the price of shares relative to earnings"
+    nombre: "Inflated stock market"
+    unidad: "{n} years of earnings"
+    nota: "Price of S&P 500 shares divided by average earnings over ten years (Shiller). It does not measure a rupture, but what builds up beforehand."
+  - clave: viviendas
+    frase: "unsold new homes"
+    nombre: "Unsold new homes"
+    unidad: "{n} months"
+    nota: "Months it would take to sell the new homes on the market, US."
+  - clave: existencias
+    frase: "goods in warehouses"
+    nombre: "Goods in warehouses"
+    unidad: "{n} months of sales"
+    nota: "Stocks held by industry and commerce in relation to their monthly sales, US. Since 1992."
+  - clave: precios
+    frase: "the price shock"
+    nombre: "Price shock"
+    unidad: "{n}% in a year"
+    nota: "How much the wholesale price of commodities changed in twelve months, up or down, US."
+  - clave: ociosa
+    frase: "idle capacity in US industry"
+    nombre: "Idle factories, US"
+    unidad: "{n}% unused"
+    nota: "Share of industrial capacity that is not used."
+  - clave: caida_industria
+    frase: "the fall of industrial production"
+    nombre: "Fall of industrial production"
+    unidad: "{n}% below its peak"
+    nota: "Distance between industrial production and its highest point in the last two years, US."
+  - clave: ociosa_ue
+    frase: "idle capacity in European industry"
+    nombre: "Idle factories, European Union"
+    unidad: "{n}% unused"
+    nota: "Share of industrial capacity that companies say they do not use. Since 1980."
+  - clave: desempleo
+    frase: "unemployment in the US"
+    nombre: "Unemployment, US"
+    unidad: "{n}%"
+    nota: "Share of the labour force that looks for work and does not find it."
+  - clave: despidos
+    frase: "layoffs"
+    nombre: "Recent layoffs"
+    unidad: "{n} per thousand employed"
+    nota: "Weekly claims for unemployment insurance per thousand employees, US."
+  - clave: desempleo_ue
+    frase: "unemployment in the European Union"
+    nombre: "Unemployment, European Union"
+    unidad: "{n}%"
+    nota: "Since 2000."
+  - clave: paises
+    frase: "the economies that are shrinking"
+    nombre: "Shrinking economies"
+    unidad: "{n}% of countries"
+    nota: "Share of countries whose output per person fell in the year. Annual data."
+crisis:
+  - clave: '1973'
+    nombre: '1973–75'
+  - clave: '1980'
+    nombre: '1980–82'
+  - clave: '1990'
+    nombre: '1990–91'
+  - clave: '2001'
+    nombre: '2000–02'
+  - clave: '2008'
+    nombre: '2007–09'
+  - clave: '2020'
+    nombre: '2020'
+rotulos:
+  voz: "Eighteen quarterly series since 1967, arranged under the headings of Marx’s notebooks. The brightness shows how high each quarter stands in the history of its own series."
+  todo: "All"
+  hoy: "Today"
+  ver: "Zoom in on:"
+  clave: "Brightness: where each quarter stands in the history of its own series"
+  bajo: "from the lowest"
+  alto: "to the highest"
+  trimestre: "Q{t} {a}"
+  sin: "no data"
+  mas_alto: "higher than {n}% of its quarters"
+  maximo: "it has hardly ever been so high"
+  minimo: "it has hardly ever been so low"
+  abrir: "See the series"
+  recortes: "All"
+  quiebras_voz: "Company failures over the last four quarters with data, compared with the annual average for 2015 to 2019, in fifteen countries"
+  quiebras_dato: "{n} in a year, to {t}"

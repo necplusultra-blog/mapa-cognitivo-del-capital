@@ -321,6 +321,20 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Global Burden of Disease Collaborative Network (2024). *Global Burden of Disease Study 2023 (GBD 2023) Results*. Seattle: Institute for Health Metrics and Evaluation (IHME). https://vizhub.healthdata.org/gbd-results/
 - IPC (2026). *Global: Acute Food Insecurity Country Data* [latest analysis by country; downloaded on 11 December 2026]. Humanitarian Data Exchange, CC0. https://data.humdata.org/dataset/global-acute-food-insecurity-country-data
 
+**Crisis notebook, One phone and The time that already exists (chapters of the same names)**
+
+- Apple Inc. (2025). *Form 10-K* for the fiscal year ended 27 September 2025. Washington, DC: US Securities and Exchange Commission (SEC).
+- Apple Inc. (2026). *Form 10-K* for the fiscal year ended 26 September 2026. Washington, DC: SEC. https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm
+- China Labor Watch (2025). *Apple's Dependence on China in Its Supply Chain: An Investigative Report on Foxconn Zhengzhou*. New York: China Labor Watch. https://chinalaborwatch.org/wp-content/uploads/2025/09/Foxconn-Report-2025-24-Sept-v2.pdf
+- Hickel, J. and Sullivan, D. (2024). How much growth is required to achieve good lives for all? Insights from needs-based analysis. *World Development Perspectives*, 35, 100612. https://doi.org/10.1016/j.wdp.2024.100612
+- IDC (2026). *Worldwide Quarterly Mobile Phone Tracker*, press release of 13 January 2026: phones shipped in 2025.
+- McElroy, C. and O'Neill, D. W. (2025). The labour and resource use requirements of a good life for all. *Global Environmental Change*, 92, 103008. https://doi.org/10.1016/j.gloenvcha.2025.103008
+- OECD (2026). *Trade in Value Added (TiVA)*, 2026 edition: origin of value added in gross exports by country and industry (EXGR_VA). Paris: OECD.
+- OECD (2026). *Timely indicators of entrepreneurship*: business bankruptcies by quarter. Paris: OECD.
+- Shiller, R. J. *U.S. Stock Markets 1871–Present and CAPE Ratio*. New Haven: Yale University. S&P 500 data, via DataHub, which is also the source of the monthly gold price.
+- Stern, J., Tong, A. and Nguyen, N. (2025). Here's the iPhone. Here's the iPhone with tariffs. *The Wall Street Journal*, April 2025 (cost of the parts and the assembly of the iPhone 16 Pro according to TechInsights).
+- The sources of each cutting in the Notebook are given at the foot of the cutting itself. The *Krisenhefte* (Marx, 2017) are listed above, with Marx's works; ILO (2018), in the section on women; *World Mining Data*, in the one on the planetary mine.
+
 **Class antagonism (chapter ‘Antagonism and reaction’, Reading and Globe tab)**
 
 - ACLED (2026). *Aggregated Data*: demonstration and political violence events by week and first-level administrative region, six regional files up to the week of 28 November 2026 [downloaded on 11 December 2026]. Armed Conflict Location & Event Data. https://acleddata.com/

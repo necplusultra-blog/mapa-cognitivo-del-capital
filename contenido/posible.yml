@@ -1,0 +1,61 @@
+# Textos de la figura del capítulo «El tiempo que ya existe». Se editan en Pages CMS («El tiempo que ya existe: figura») o aquí.
+# Los párrafos del capítulo están en contenido/inicio/ (14a y 14b). {n}, {m}, {p} son cifras que inserta el sitio: no borrarlas. Las claves no se cambian.
+palancas:
+  tecnica:
+    nombre: Compartir la técnica
+    texto: 'Que en todas partes se produzca con la técnica que hoy tienen sólo algunos. Se elige cuál: la técnica con que ya se obtiene la mitad más productiva del producto mundial, la cuarta parte o la décima parte.'
+    opciones: ['La de hoy', 'La mitad', 'La cuarta parte', 'La décima parte']
+  circulacion:
+    nombre: Dejar de trabajar para el dinero
+    texto: 'Sin finanzas, seguros ni inmobiliarias, sin publicidad y con la mitad del comercio: la otra mitad es llevar las cosas a donde hacen falta.'
+  ejercitos:
+    nombre: Disolver los ejércitos
+    texto: 'Las horas de {n} millones de soldados. No cuenta las fábricas de armas.'
+  repartir:
+    nombre: Repartir el trabajo
+    texto: 'Que trabajen ocho de cada diez personas de 15 a 64 años. Hoy lo hacen {n} de cada diez: unas trabajan de más y a otras les falta trabajo.'
+  cuidar:
+    nombre: Doblar la salud y la educación
+    texto: 'Que haya el doble de trabajo en hospitales y escuelas. Esta palanca suma horas.'
+  compartir:
+    nombre: Compartir los cuidados
+    texto: 'Que hombres y mujeres cuiden lo mismo. El tiempo de cuidados no baja: cambia quién lo pone.'
+ramas:
+  campo: El campo
+  minas: Minas
+  fabricas: Fábricas
+  energia: Energía y agua
+  construccion: Construcción
+  transporte: Transporte
+  comercio: Comercio
+  finanzas: Finanzas e inmobiliarias
+  oficinas: Oficinas, informática y publicidad
+  estado: Administración y ejércitos
+  educacion: Educación
+  salud: Salud y cuidados pagados
+  comidas: Restaurantes y hoteles
+  otros: 'Cultura, reparaciones y otros servicios'
+  hogares: Servicio doméstico
+rotulos:
+  voz: 'La semana de una persona que trabaja, en 168 horas. Seis palancas cambian cuántas dedica al trabajo.'
+  hoy: 'Hoy, quien trabaja por un ingreso lo hace {n} horas por semana, todas las semanas del año.'
+  bastarian: Bastarían
+  horas: horas por semana
+  hoy_corto: Hoy
+  libres: '{n} horas libres cada semana, {m} días al año'
+  mas: '{n} horas más cada semana'
+  todas: Mover todas
+  ninguna: Volver a hoy
+  dormir: Dormir
+  trabajo: Trabajar
+  cuidados: Cuidar
+  resto: Lo demás
+  nuevo: Tiempo que ya existe
+  mujer: Mujeres
+  hombre: Hombres
+  cuidado_dato: '{n} h por semana'
+  titulo_cuidados: 'Cuidados sin pagar, por persona de 15 años o más'
+  titulo_ramas: 'A qué dedica el mundo su trabajo'
+  nota_ramas: 'Horas por semana de una persona que trabaja'
+  horas_corto: '{n} h'
+  minutos_corto: '{n} min'

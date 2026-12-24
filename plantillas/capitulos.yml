@@ -1,4 +1,4 @@
-# Estructura de los diez capítulos: qué secciones de contenido/inicio/ entran en cada uno, en qué archivo se publican y qué
+# Estructura de los trece capítulos: qué secciones de contenido/inicio/ entran en cada uno, en qué archivo se publican y qué
 # muestra la Tierra detrás de sus títulos. Los nombres y textos que se leen están en contenido/capitulos.yml (editable en el CMS).
 # mirada: latitud, longitud, distancia (1 = la del Globo), inclinación y giro. lado: corrimiento horizontal (fracción del ancho).
 # foto: imagen fija de esa misma mirada (site/imagenes/tierra/), para teléfonos y equipos sin WebGL (herramientas/tierra/fotos.py).
@@ -29,6 +29,12 @@ capitulos:
     archivo: { es: valores-y-precios.html, en: values-and-prices.html }
     secciones: [transformacion, supuestos]
     tierra: { escena: plustrabajo, mirada: [22, 82, .94, 5, 0], lado: .16, foto: valores, forma: 1 }
+  - clave: telefono
+    archivo: { es: un-telefono.html, en: one-phone.html }
+    secciones: [telefono, horas-y-precio, vitrina-a-mina]
+    tierra: { escena: transferencias, mirada: [26, 112, .60, 14, -6], lado: .16, foto: telefono }
+    vistas:
+      vitrina-a-mina: { escena: mina, mirada: [-6, 26, .74, 12, 3], lado: .20, foto: telefono-mina }
   - clave: aceleracion
     archivo: { es: aceleracion.html, en: acceleration.html }
     secciones: [estadios, tijera, jornada, industria]
@@ -48,6 +54,10 @@ capitulos:
     vistas:
       intensidad: { escena: proletariado, mirada: [24, 108, .62, 14, -6], lado: .20, foto: intensidad }
       narco: { escena: criminal, mirada: [4, -52, .82, 9, 2], lado: .20, foto: narco }
+  - clave: crisis
+    archivo: { es: cuaderno-de-la-crisis.html, en: crisis-notebook.html }
+    secciones: [cuaderno, recortes]
+    tierra: { escena: proletariado, mirada: [47, 7, .60, 15, 3], lado: .16, foto: crisis, rotulos: false }
   - clave: vida
     archivo: { es: reproduccion-de-la-vida.html, en: reproduction-of-life.html }
     secciones: [granero, salud-mental, mujeres]
@@ -77,6 +87,10 @@ capitulos:
     vistas:
       antagonismo: { escena: antagonismo, mirada: [16, 60, .82, 9, -3], lado: .20, foto: antagonismo-2 }
       reaccion: { escena: reaccion, mirada: [28, -40, .84, 10, 0], lado: .20, foto: reaccion }
+  - clave: posible
+    archivo: { es: el-tiempo-que-ya-existe.html, en: the-time-that-already-exists.html }
+    secciones: [posible, por-que-no]
+    tierra: { escena: plustrabajo, mirada: [-8, 18, .82, 10, 4], lado: .16, foto: posible, rotulos: false }
 documentos:   # la apertura de cada página de texto
   lectura: { escena: plustrabajo, mirada: [40, 14, .62, 18, 7], lado: .17, foto: lectura, rotulos: false }
   metodologia: { escena: proletariado, mirada: [30, -66, .60, 17, 6], lado: .17, foto: metodologia, rotulos: false, hilos: true }
