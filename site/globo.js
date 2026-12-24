@@ -492,7 +492,7 @@ async function iniciar() {
   function rotulosVivos() { for (const r of rot) if (r.vivo) { const t = r.vivo(), e = r.e.querySelector('em'); if (e && e.textContent !== t) { e.textContent = t; r.w = r.e.offsetWidth; r.h = r.e.offsetHeight; } } }
   const vA = new THREE.Vector3(), vB = new THREE.Vector3();
   // lo que ocupa el texto, donde no debe haber rótulos
-  let zonas = []; const medirZonas = () => { if (MARCO) return; zonas = ['titulo', 'cifra', 'formas', 'lectura', 'guia'].map(i => $(i).getBoundingClientRect()).filter(r => r.width > 1 && r.height > 1).map(r => [r.left, r.top, r.right, r.bottom]); if (!est.cajon && est.pais) { const r = $('ficha').getBoundingClientRect(); zonas.push([r.left, r.top, r.right, r.bottom]); } };
+  let zonas = []; const medirZonas = () => { if (MARCO) return; zonas = ['titulo', 'cifra', 'formas', 'lectura', 'hoja', 'colores', 'guia'].map(i => $(i).getBoundingClientRect()).filter(r => r.width > 1 && r.height > 1).map(r => [r.left, r.top, r.right, r.bottom]); if (!est.cajon && est.pais) { const r = $('ficha').getBoundingClientRect(); zonas.push([r.left, r.top, r.right, r.bottom]); } };
   function sitioJS(la, lo, o) {
     const r = Math.PI / 180, b = [Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r), Math.cos(la * r) * Math.cos(lo * r)], k = U.uK.value;
     if (k.x + k.y > .0005) { const i = Math.min(CH - 1, Math.max(0, Math.floor(la + 90))) * CW + (Math.floor(lo + 180) + CW) % CW, p = CARTO[1].f, q = CARTO[2].f;
@@ -521,7 +521,7 @@ async function iniciar() {
   const dibujarReloj = s => s.reloj ? s.reloj.dib() : s.meses ? dibujarPulso() : s.fijo ? 0 : dibujarSerie();
   function encuadre() {
     const w = innerWidth, h = innerHeight; R.setSize(w, h, false); LZ.medir(); U.uPant.value.set(w * R.getPixelRatio(), h * R.getPixelRatio()); cam.aspect = w / h; U.uPx.value = R.getPixelRatio() * Math.min(1.25, h / 900 + .15);
-    dibujarReloj(actual()); correr1(1); medirZonas();
+    dibujarReloj(actual()); correr1(1); hoja();
   }
   // en pantallas anchas el globo se corre para dejar sitio al texto y, si está abierto, al panel; en el teléfono, un poco hacia arriba
   let corr = .165;
@@ -546,7 +546,15 @@ async function iniciar() {
      else if (s.html) $('glosa').innerHTML = g; else $('glosa').textContent = g;
     $('pista').hidden = $('mas').hidden = !p; if (p) { const gv = varsDe(s, 'glosa'), a = $('mas').dataset.id === s.id; $('pista').textContent = p.pista; if (!a) { $('mas').dataset.id = s.id; $('pensar').innerHTML = `<b>${esc(X('interfaz.pensar'))}</b>${md(p.pensar)}`; $('lejos').innerHTML = `<summary>${esc(X('interfaz.lejos'))}</summary><p>${md(pon(p.lejos, gv))}</p>`; $('lejos').open = false; $('lectura').scrollTop = 0; } } $('clave').innerHTML = s.clave();
     $('anio').textContent = s.reloj ? s.reloj.txt() : s.meses ? mesTxt(est.mes, true) : est.anio; $('regla').value = s.reloj ? s.reloj.lee() : s.meses ? est.mes : est.anio;
-    requestAnimationFrame(medirZonas); $('formas').hidden = !s.formas && !s.focos; botones(s); document.querySelectorAll('#formas button').forEach((x, i) => x.setAttribute('aria-pressed', i === (s.focos ? est.foco : est.forma)));
+    requestAnimationFrame(hoja); $('formas').hidden = !s.formas && !s.focos; botones(s); document.querySelectorAll('#formas button').forEach((x, i) => x.setAttribute('aria-pressed', i === (s.focos ? est.foco : est.forma))); { const f = $('formas'), x = f.querySelector('[aria-pressed=true]'), k = s.id + est.foco; if (x && f.scrollWidth > f.clientWidth && f.dataset.v !== k) { f.dataset.v = k; f.scrollLeft = x.offsetLeft - (f.clientWidth - x.offsetWidth) / 2; } }
+  }
+  // el texto y la leyenda: en pantallas anchas, el texto a la izquierda y la leyenda aparte, abajo a la derecha; en el teléfono, una hoja con fondo propio
+  // que se puede ocultar para ver el globo, con la leyenda plegada. Si algo no cabe, la clase «sigue» lo señala con una flecha.
+  function hoja() {
+    if (MARCO) return; const tel = innerWidth < 861, ley = est.leyenda ?? (!tel && !est.cajon && !ped()), tx = est.texto !== false || !tel, L = $('lectura'), H = $('hoja');
+    document.body.classList.toggle('sin-texto', !tx); $('clave').hidden = !ley; $('colores').hidden = !$('clave').innerHTML && $('mas').hidden; $('b-clave').hidden = !$('clave').innerHTML; $('b-clave').textContent = X('interfaz.leyenda'); $('b-clave').setAttribute('aria-expanded', ley); $('b-hoja').textContent = X(tx ? 'interfaz.ocultar_texto' : 'interfaz.leer_texto'); $('b-hoja').setAttribute('aria-expanded', tx);
+    const tope = Math.max(...['titulo', 'cifra', 'formas'].map(i => $(i).getBoundingClientRect().bottom)); document.documentElement.style.setProperty('--tope', Math.round(tope) + 'px');
+    const q = tel ? H : L; (tel ? L : H).classList.remove('sigue'); q.classList.toggle('sigue', q.scrollHeight - q.scrollTop - q.clientHeight > 8); medirZonas();
   }
   // los botones de la escena: las tres superficies del plustrabajo, o los lugares y miradas de las que tienen focos
   function botones(s) { const k = s.focos ? s.id : 'formas'; if (botones.k === k) return; botones.k = k; const f = $('formas'); f.classList.toggle('focos', !!s.focos);
@@ -701,10 +709,11 @@ async function iniciar() {
   function cajon(cual) {
     est.cajon = est.cajon === cual ? '' : cual; document.body.classList.toggle('cajon', !!est.cajon); $('cajon').hidden = !est.cajon; $('panel').hidden = est.cajon !== 'panel'; $('capas').hidden = est.cajon !== 'capas';
     ['panel', 'capas'].forEach(k => { $('b-' + k).setAttribute('aria-expanded', est.cajon === k); $('p-' + k).setAttribute('aria-selected', est.cajon === k); });
-    if (est.cajon === 'panel') pintarPanel(true); if (est.cajon === 'capas') listo.then(mandos); $('ficha').hidden = !est.pais || !!est.cajon;
+    if (est.cajon === 'panel') pintarPanel(true); if (est.cajon === 'capas') listo.then(mandos); $('ficha').hidden = !est.pais || !!est.cajon; hoja();
     if (!est.foto && innerWidth >= 860) { const d = (vuelo ? vuelo.b : cam.position).clone().setLength(Math.max(O.minDistance, DIST() * (actual().focos ? actual().focos[est.foco][3] : actual().ver && actual().ver[2] || 1))); if (quieto) cam.position.copy(d); else vuelo = { a: cam.position.clone(), b: d, t0: performance.now(), t: 700 }; }
   }
   ['panel', 'capas'].forEach(k => { $('b-' + k).onclick = () => cajon(k); $('p-' + k).onclick = () => { if (est.cajon !== k) cajon(k); }; });
+  $('b-clave').onclick = () => { est.leyenda = $('clave').hidden; hoja(); }; $('b-hoja').onclick = () => { est.texto = est.texto === false; hoja(); }; ['lectura', 'hoja'].forEach(i => $(i).addEventListener('scroll', hoja, { passive: true })); $('lejos').addEventListener('toggle', hoja); document.fonts?.ready.then(hoja);
   $('cierra-cajon').onclick = () => cajon(est.cajon); $('volver').onclick = () => escena(est.escena);
 
   // ---------- recorrido guiado: los pasos y textos de globo.yml

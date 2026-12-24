@@ -2060,6 +2060,15 @@ content:
               - name: cerrar
                 label: "Cerrar"
                 type: string
+              - name: leyenda
+                label: "Leyenda (botón)"
+                type: string
+              - name: ocultar_texto
+                label: "Ocultar el texto (teléfono)"
+                type: string
+              - name: leer_texto
+                label: "Leer el texto (teléfono)"
+                type: string
               - name: ficha
                 label: "Ficha"
                 type: string

@@ -16,6 +16,9 @@ escenas:
     capas: Layers
     recorrer: Tour
     cerrar: Close
+    leyenda: What the colours show
+    ocultar_texto: Hide the text
+    leer_texto: Read the text
     ficha: All the data for this country
     puntos: Points
     puntos_obreros: Productive proletariat (10,000 each)

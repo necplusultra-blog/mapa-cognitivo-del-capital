@@ -17,6 +17,9 @@ escenas:
     capas: Capas
     recorrer: Recorrer
     cerrar: Cerrar
+    leyenda: Qué muestran los colores
+    ocultar_texto: Ocultar el texto
+    leer_texto: Leer el texto
     ficha: Todos los datos del país
     puntos: Puntos
     puntos_obreros: Proletariado productivo (10.000 cada uno)
