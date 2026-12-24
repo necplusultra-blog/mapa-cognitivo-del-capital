@@ -255,8 +255,8 @@ escenas:
       **1 a 3 de diciembre.** Seis de las ocho plantas de Aguas Cordillera dejan de producir. El río lleva 7 miligramos de manganeso por litro; la planta de San Enrique puede tratar entre 0,7 y 1,2.
       **Diciembre.** Siguen las descargas. En Los Almendros se miden 38 miligramos por litro el 5 de diciembre.
       **19 a 22 de diciembre.** Un nuevo derrame, sin neutralizar, tiñe el río de verde. El manganeso llega a 95 miligramos por litro y se cierran las 19 bocatomas de riego. La empresa asegura que detuvo la descarga el día 20; la Superintendencia del Medio Ambiente constata el 21 que continúa.
-    bronces_fuente: 'Fuentes: Diario Financiero, cronología de Los Bronces (consultada el 23 dic. 2026), BioBioChile (8 y 21 dic.), Interferencia (20 dic.), La Tercera (3 dic.), Publimetro
-      y El Mostrador (22 dic.), mapochoverde.cl. Emergencia en curso: cifras al 22 de diciembre de 2026.'
+    bronces_fuente: 'Fuentes: Diario Financiero, cronología de Los Bronces (consultada el 23 dic. 2026), BioBioChile (8, 21 y 22 dic.), Interferencia (20 dic.), La Tercera (3 dic.), Publimetro
+      y El Mostrador (22 dic.), mapochoverde.cl. Los 241,6 millones de litros son la suma, hecha por BioBioChile, de cuatro memorandos de la empresa; mapochoverde.cl calcula 222 (entre 201 y 279) con el caudal y el manganeso medidos en el río. Del 25 de noviembre al 20 de diciembre, 24 Horas suma unos 366 millones, también con informes de la empresa. Emergencia en curso: cifras al 22 de diciembre de 2026.'
     foco_2: Río Doce
     foco_3: Relaves
     foco_4: Bosques
@@ -2176,7 +2176,7 @@ reaccion:
     amenazado por la desustancialización del trabajo, se vuelve contra quienes
     declara sobrantes. Scholz añade que la crisis embrutece al patriarcado
     («asilvestramiento»): la masculinidad amenazada se rearma contra las mujeres
-    y contra el «género». Leídos así, la nueva reacción es la forma política de
+    y contra el «género». Leída así, la nueva reacción es la forma política de
     la competencia de aniquilación en el colapso de la modernización.
   l_traverso: >-
     <b>Traverso.</b> El «posfascismo» (<i>Las nuevas caras de la derecha</i>) es
@@ -2203,7 +2203,7 @@ reaccion:
     estatales de la nueva reacción en Occidente, como muestra la red (el Partido
     Republicano y el Likud entre los socios de ECR y de los Patriotas, la CPAC
     en Israel). Frente a la revuelta, todas las fracciones del orden tienden a
-    unirse en un partido del orden. <span class="muted">(Resumen preliminar, preparado a partir de la tesis y de <i>Revuelta, capital y praxis social</i>.)</span>
+    unirse en un partido del orden.
   h_imperialismo: Reacción e imperialismo
   imperialismo: >-
     De las {rn} economías que reciben tiempo de trabajo en el comercio (ICIO,
@@ -2648,8 +2648,7 @@ salud:
     El cruce no da lo que se esperaría. En {anio}, entre {n} países, la tasa de
     suicidio es más baja donde la tasa de plusvalor estimada es más alta:
     mediana de {b} por 100.000 en el tercio de países con la <i>e</i> más baja,
-    {m} en el tercio medio y {a} en el más alto (ρ de Spearman = {rho}). Lo
-    mismo con las jornadas largas: {jb} en el tercio con menos jornadas de 49
+    {m} en el tercio medio y {a} en el más alto (ρ de Spearman = {rho}). Lo mismo con las jornadas largas, en los {nj} países que tienen además ese dato: {jb} en el tercio con menos jornadas de 49
     horas o más, {ja} en el tercio con más (ρ = {rhoj}). La explotación no se
     traduce en suicidio país por país. Su huella aparece en procesos históricos:
     el derrumbe postsoviético y la restauración capitalista (Lituania, Rusia,

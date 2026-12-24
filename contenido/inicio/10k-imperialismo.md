@@ -29,7 +29,7 @@ Fuentes: SIPRI Yearbook 2026, cap. 8; IISS, *The Military Balance*; Wikipedia, �
 {: .fuente }
 
 :::como ¿Cómo se calcula?
-**Drenaje.** Suma del ingreso primario neto (balanza de pagos) y del servicio de la deuda externa de las economías de ingreso bajo, mediano bajo y mediano alto del Banco Mundial con datos ese año. El servicio de la deuda incluye la amortización de préstamos recibidos, así que no todo es transferencia neta. El paso a horas divide por la hora media mundial (dólares por hora de la masa mundial de plustrabajo) de la estimación central.
+**Drenaje.** Son dos totales aparte, el del ingreso primario neto (balanza de pagos) y el del servicio de la deuda externa, de las economías de ingreso bajo, mediano bajo y mediano alto del Banco Mundial con datos ese año. No se suman entre sí: los intereses de la deuda externa están en los dos, y el servicio incluye además la amortización de préstamos recibidos, así que no todo es transferencia neta. El paso a horas divide por la hora media mundial (dólares por hora de la masa mundial de plustrabajo) de la estimación central.
 
 **Rivalidad.** Parte de EE.UU. y de China en el total mundial de cada serie; cuando falta un año para uno de los dos (la manufactura de EE.UU. termina en 2021), el panel compara el último año común.
 

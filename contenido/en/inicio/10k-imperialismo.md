@@ -29,7 +29,7 @@ Sources: SIPRI Yearbook 2026, ch. 8; IISS, *The Military Balance*; Wikipedia, "L
 {: .fuente }
 
 :::como How is it calculated?
-**Drain.** Sum of net primary income (balance of payments) and external debt service of the World Bank's low, lower-middle and upper-middle income economies with data that year. Debt service includes repayment of loans received, so not all of it is a net transfer. Conversion to hours divides by the world average hour (dollars per hour of the world mass of surplus labour) of the central estimate.
+**Drain.** These are two separate totals, one for net primary income (balance of payments) and one for external debt service, for the World Bank's low, lower-middle and upper-middle income economies with data that year. They are not added together: interest on external debt is in both, and debt service also includes repayment of loans received, so not all of it is a net transfer. Conversion to hours divides by the world average hour (dollars per hour of the world mass of surplus labour) of the central estimate.
 
 **Rivalry.** US and Chinese shares of the world total of each series; when a year is missing for one of the two (US manufacturing ends in 2021), the panel compares the latest common year.
 

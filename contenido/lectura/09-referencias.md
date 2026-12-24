@@ -12,14 +12,14 @@ oculta: false
 - Marx, K. (2016a). *Elementos fundamentales para la crítica de la economía política (Grundrisse) 1857–1858*, t. 1. México: Siglo XXI.
 - Marx, K. (2016b). *Elementos fundamentales para la crítica de la economía política (Grundrisse) 1857–1858*, t. 2. México: Siglo XXI.
 - Marx, K. (2017). *Exzerpte, Zeitungsausschnitte und Notizen zur Weltwirtschaftskrise (Krisenhefte). November 1857 bis Februar 1858*. MEGA² IV/14. Berlín: De Gruyter.
-- Marx, K. (2018). *El Capital. Crítica de la economía política*, t. I, vol. 1. *Libro primero: el proceso de producción de capital*. Buenos Aires: Siglo XXI.
+- Marx, K. (2018). *El Capital. Crítica de la economía política*, t. I, 3 vols. *Libro primero: el proceso de producción de capital*. Buenos Aires: Siglo XXI.
 - Marx, K. (2021). *El Capital. Libro III. El proceso global de la producción capitalista*. Ciudad de México: Siglo XXI.
 - Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*. Ciudad de México: Siglo XXI.
 
 **Marco de la interpretación**
 
-- Jiménez Cea, P. I. (2026). The immanent dialectic of capital: Falling rate of profit and the crisis of late capitalism. *Capital & Class*. Publicación anticipada en línea. <https://doi.org/10.1177/03098168261503922>
-- Jiménez Cea, P. I. (2026). *Revuelta, capital y praxis social*. Puebla.
+- Jiménez Cea, P. I. (2026a). The immanent dialectic of capital: Falling rate of profit and the crisis of late capitalism. *Capital & Class*. Publicación anticipada en línea. <https://doi.org/10.1177/03098168261503922>
+- Jiménez Cea, P. I. (2026b). *Revuelta, capital y praxis social*. Puebla.
 - Jiménez Cea, P. I. (en curso). *Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe*. Tesis de doctorado en Sociología, ICSyH «Alfonso Vélez Pliego», BUAP.
 
 **Lecturas del debate**

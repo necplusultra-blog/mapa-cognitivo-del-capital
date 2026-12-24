@@ -39,6 +39,15 @@ Tres revisores volvieron a calcular o a cotejar lo publicado desde el 13 de dici
 - **El Niño**: la lista del índice relativo incluye 1991–1992. **Los Bronces**: mediciones hasta el 20 de diciembre. **Rutas**: se declaran los pasos donde el cálculo falla y los supuestos.
 - Precisiones de redacción, fuentes y bibliografía en «Aceleración», la rama criminal, la IA y el clima, en los dos idiomas.
 - **Lectura y «Lecturas del debate»**: dieciséis precisiones de alcance y de cifras, aprobadas por el autor. La principal: entre 2004 y 2016 la tasa de ganancia cae en las 128 especificaciones que distinguen el trabajo productivo del improductivo (y en 254 de las 352), no en «todas las especificaciones». La masa mundial de plustrabajo crece un 45 % entre 2000 y 2025, o un 37 % neta de depreciación; el país que más aporta a ese aumento es India (34 %), no China (13 %).
+
+**Últimas precisiones del autor** (24 de diciembre), en los dos idiomas
+
+- **China e India**: la Lectura nombra también a India en la incorporación de trabajo vivo y en la contratendencia de la sobrepoblación relativa. En el capítulo de China, un pasaje nuevo sobre la planificación dentro de los marcos de una forma abstracta de riqueza.
+- **Conclusión de la Lectura**: los hechos que hablarían en contra de la hipótesis del capitalismo limítrofe, en lugar de las condiciones en que resultaría equivocada.
+- **Citas**: las dos obras del autor de 2026 se distinguen como 2026a (*Capital & Class*) y 2026b (*Revuelta, capital y praxis social*); *El Capital* I se cita en sus tres volúmenes; se añade la página del pasaje sobre la maquinaria y la familia obrera.
+- **Los Bronces**: la fuente de los 241,6 millones de litros y su contraste con las mediciones del río. **Salud mental**: el cruce con las jornadas largas usa 152 países, no 172. **Granero**, **imperialismo** y **antagonismo**: qué falta para sumar cien, qué cifras no se suman entre sí y cuándo empezó el episodio de Irán.
+- El sitio nombra a Claude Opus 5.6, con el que se rediseñó por completo; las versiones 1.0 a 1.2 se programaron con Claude Opus 5.5.
+
 **Globo: rutas marítimas, robots, competencia por la IA y metabolismo con la naturaleza** (23 de diciembre)
 
 - **Rutas marítimas**: el tráfico real de los barcos comerciales (señales AIS, FMI y Banco Mundial), unos 10.000 barcos en rutas calculadas con el comercio de 2024, y el paso por 28 estrechos mes a mes desde 2019 (FMI PortWatch).

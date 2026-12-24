@@ -1150,7 +1150,7 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
     L.slice(0, 10).forEach(function (x, k) { h += '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + ' <span class="muted">(' + fmt(x[2], 0) + ' / ' + fmt(x[3], 0) + ')</span></span><span class="val">' + fmt(x[1], 1) + '</span><span class="barra-r"><span style="width:' + (x[1] / L[0][1] * 100).toFixed(1) + '%;background:#5b82a6"></span></span></li>'; });
     h += '</ol>';
     var C = SM.cruce;
-    if (C && C.por_e) h += '<p class="fuente">' + T('salud.cruce', { anio: C.anio, n: C.n, b: fmt(C.por_e.bajo.mediana_suicidio, 1), m: fmt(C.por_e.medio.mediana_suicidio, 1), a: fmt(C.por_e.alto.mediana_suicidio, 1), rho: fmt(C.rho_e, 2), jb: fmt(C.por_jornadas.bajo.mediana_suicidio, 1), ja: fmt(C.por_jornadas.alto.mediana_suicidio, 1), rhoj: fmt(C.rho_jornadas, 2) }) + '</p>';
+    if (C && C.por_e) h += '<p class="fuente">' + T('salud.cruce', { anio: C.anio, n: C.n, b: fmt(C.por_e.bajo.mediana_suicidio, 1), m: fmt(C.por_e.medio.mediana_suicidio, 1), a: fmt(C.por_e.alto.mediana_suicidio, 1), rho: fmt(C.rho_e, 2), nj: C.por_jornadas.bajo.n + C.por_jornadas.medio.n + C.por_jornadas.alto.n, jb: fmt(C.por_jornadas.bajo.mediana_suicidio, 1), ja: fmt(C.por_jornadas.alto.mediana_suicidio, 1), rhoj: fmt(C.rho_jornadas, 2) }) + '</p>';
     h += '<p class="fuente">' + T('salud.jornadas', { m: fmt(R.largas_muertes_2016 / 1e3, 0), exp: fmt(R.largas_expuestos_2016_mill, 0), n: R.jornadas_paises, mill: fmt(R.jornadas_mill, 0) }) + '</p>';
     h += '<p class="fuente">' + T('salud.nota') + '</p>';
     return h;

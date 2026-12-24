@@ -957,7 +957,7 @@ function drawSalud(M) {
   sc('sm-h', f1(R.hombres)); sc('sm-m', f1(R.mujeres)); sc('sm-razon', f1(R.hombres / R.mujeres));
   sc('sm-j-n', String(R.jornadas_paises)); sc('sm-j-mill', f0(R.jornadas_mill));
   if (C && C.por_e) { sc('sm-c-anio', String(C.anio)); sc('sm-c-n', String(C.n)); sc('sm-c-b', f1(C.por_e.bajo.mediana_suicidio)); sc('sm-c-m', f1(C.por_e.medio.mediana_suicidio)); sc('sm-c-a', f1(C.por_e.alto.mediana_suicidio));
-    sc('sm-c-jb', f1(C.por_jornadas.bajo.mediana_suicidio)); sc('sm-c-ja', f1(C.por_jornadas.alto.mediana_suicidio)); }
+    sc('sm-c-nj', String(C.por_jornadas.bajo.n + C.por_jornadas.medio.n + C.por_jornadas.alto.n)); sc('sm-c-jb', f1(C.por_jornadas.bajo.mediana_suicidio)); sc('sm-c-ja', f1(C.por_jornadas.alto.mediana_suicidio)); }
   set('sm-muertes-c', f0(R.muertes / 1e3)); set('sm-tasa-c', f1(R.tasa)); set('sm-largas-c', f0(R.largas_muertes_2016 / 1e3));
   const lab = ['Hombres', 'Total', 'Mujeres'];
   legend('l-salud', lab, [3, 0, 1]);

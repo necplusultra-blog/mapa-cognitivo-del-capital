@@ -19,7 +19,7 @@ The figure should not be asked for more than it gives. That production is equiva
 
 Necessary labour is measured by the value of the means of subsistence, and those means change. What the working class needs in order to exist as a working class depends on historical development and on the degree that capitalist civilisation has reached (Marx, 2018, p. 209). Today those commodities might include access to the internet, without which it is increasingly difficult to look for a job, receive a wage or deal with officialdom.
 
-While that content expands, it is spread over more wages. In Marx’s time, the worker’s wage had to be enough to reproduce the family. He himself saw how machinery was beginning to throw the whole family onto the labour market and to distribute the value of the father’s labour power among its members. What was then beginning is now a common condition: to live, everyone has to work. It is one of the forms in which exploitation increases, because the same household hands over more working days in order to reproduce itself. The map does not yet measure how many wages a household needs.
+While that content expands, it is spread over more wages. In Marx’s time, the worker’s wage had to be enough to reproduce the family. He himself saw how machinery was beginning to throw the whole family onto the labour market and to distribute the value of the father’s labour power among its members (Marx, 2018, pp. 480–482). What was then beginning is now a common condition: to live, everyone has to work. It is one of the forms in which exploitation increases, because the same household hands over more working days in order to reproduce itself. The map does not yet measure how many wages a household needs.
 
 ### The time that no wage records
 

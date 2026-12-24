@@ -13,12 +13,12 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Marx, K. (2016a). *Elementos fundamentales para la crítica de la economía política (Grundrisse) 1857–1858*, t. 1. México: Siglo XXI.
 - Marx, K. (2016b). *Elementos fundamentales para la crítica de la economía política (Grundrisse) 1857–1858*, t. 2. México: Siglo XXI.
 - Marx, K. (2017). *Exzerpte, Zeitungsausschnitte und Notizen zur Weltwirtschaftskrise (Krisenhefte). November 1857 bis Februar 1858*. MEGA² IV/14. Berlín: De Gruyter.
-- Marx, K. (2018). *El Capital. Crítica de la economía política*, t. I, vol. 1. *Libro primero: el proceso de producción de capital*. Buenos Aires: Siglo XXI.
+- Marx, K. (2018). *El Capital. Crítica de la economía política*, t. I, 3 vols. *Libro primero: el proceso de producción de capital*. Buenos Aires: Siglo XXI.
 - Marx, K. (2021). *El Capital. Libro III. El proceso global de la producción capitalista*. Ciudad de México: Siglo XXI.
 
 **Marco de la interpretación**
 
-- Jiménez Cea, P. I. (2026). The immanent dialectic of capital: Falling rate of profit and the crisis of late capitalism. *Capital & Class*. Publicación anticipada en línea. <https://doi.org/10.1177/03098168261503922>
+- Jiménez Cea, P. I. (2026a). The immanent dialectic of capital: Falling rate of profit and the crisis of late capitalism. *Capital & Class*. Publicación anticipada en línea. <https://doi.org/10.1177/03098168261503922>
 - Márquez Covarrubias, H. (2023). Political economy of criminal capital. *Observatorio del Desarrollo*, 34, 30–48.
 - Jiménez Cea, P. I. (en curso). *Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe*. Tesis de doctorado en Sociología, ICSyH «Alfonso Vélez Pliego», BUAP.
 
@@ -327,7 +327,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Carnegie Endowment for International Peace (2026). *Global Protest Tracker* [hoja de cálculo pública, actualizada en octubre de 2026; descargada el 10 de diciembre de 2026]. Washington, D.C.: Carnegie Endowment. https://carnegieendowment.org/features/global-protest-tracker
 - Clover, J. (2016). *Riot. Strike. Riot: The New Era of Uprisings*. Londres: Verso.
 - Freedom House (2026). *China Dissent Monitor*, boletines 11 (octubre–diciembre de 2025) y 13 (julio–septiembre de 2026). Washington, D.C.: Freedom House. https://chinadissent.net/
-- Jiménez Cea, P. I. (2026). *Revuelta, capital y praxis social*. Puebla.
+- Jiménez Cea, P. I. (2026b). *Revuelta, capital y praxis social*. Puebla.
 - Marx, K. (2025). *El Capital. Libro I. Capítulo VI (inédito). Resultados del proceso inmediato de producción*. Ciudad de México: Siglo XXI.
 - OACNUDH (2025). *Human Rights Violations and Abuses related to the Protests of July and August 2024 in Bangladesh*. Ginebra: Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos.
 - OIT. *Industrial Relations Data (IRdata)*: días no trabajados por huelgas y cierres patronales, trabajadores involucrados y número de huelgas (STR_DAYS_ECO_RT_A, STR_DAYS_ECO_NB_A, STR_WORK_ECO_NB_A, STR_TSTR_ECO_NB_A), ILOSTAT.
