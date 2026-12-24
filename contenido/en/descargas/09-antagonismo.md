@@ -1,5 +1,5 @@
 ---
-seccion: "02c Antagonismo y reacción"
+seccion: "09 Antagonismo y reacción"
 id: antagonismo
 menu: Antagonism and reaction
 ---

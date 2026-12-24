@@ -1455,8 +1455,7 @@ como:
   titulo: ¿Cómo se calcula?
   texto: >-
     **Economías y cifras.** Las 177 economías y todas sus cifras son las de la
-    estimación central de la masa mundial de plustrabajo (sección «Masa mundial en
-    horas» de la página principal y «Escala mundial» de la metodología):
+    estimación central de la masa mundial de plustrabajo (sección «Masa mundial en horas» del capítulo «Mundo» y «Escala mundial» de la metodología):
     proletarios productivos, horas, tasa de plusvalor en horas y masa bruta y neta
     de plustrabajo, de 2000 a 2025. El globo no hace cálculos de valor nuevos.
 
@@ -1572,8 +1571,7 @@ como:
     millón de habitantes, y las quince regiones con más eventos de cada año:
     ACLED, datos agregados (Asia, África, Oriente Medio y América Latina desde
     2018; Europa y EE.UU. desde 2020; Canadá y Oceanía desde 2021). China: China
-    Dissent Monitor (Freedom House), sólo cifras agregadas. Sección «Antagonismo
-    de clase» de la página principal. **Granero planetario y hambre.** Calorías
+    Dissent Monitor (Freedom House), sólo cifras agregadas. Sección «Antagonismo de clase» del capítulo «Antagonismo y reacción». **Granero planetario y hambre.** Calorías
     vegetales producidas: producción de cada producto vegetal primario de los
     balances alimentarios de la FAO (2010–2024) por las kilocalorías por kilo del
     mismo producto en el suministro mundial, sin contar dos veces el azúcar ni los
@@ -1646,7 +1644,7 @@ guerra:
     plusvalor como cualquier otra y, por medio de los presupuestos militares, se
     apropia de una parte del plusvalor que los Estados captan de la masa
     mundial: de ahí la necesidad de un estado de guerra permanente. Véase la
-    sección «Guerra y armas» de la página principal.
+    sección «Guerra y armas» del capítulo «Riqueza, guerra e imperialismo».
   gasto_mundial: gasto militar mundial, {anio}
   gasto_horas: de la masa mundial de plustrabajo ({horas} mil M h a μ̄)
   nota: >-
@@ -1894,7 +1892,7 @@ antagonismo:
     o más, tres meses o más, huelga general nacional o represión con diez
     muertos o más. Los de contenido de clase explícito (huelga general,
     salarios, pensiones, precio de los medios de subsistencia) van en rojo.
-    Véase la sección «Antagonismo de clase» de la página principal.
+    Véase la sección «Antagonismo de clase» del capítulo «Antagonismo y reacción».
   episodios: episodios fuertes, {desde}–{hasta}
   clase: con contenido de clase explícito
   hg: huelgas generales nacionales

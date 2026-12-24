@@ -1439,8 +1439,7 @@ como:
   titulo: How is it calculated?
   texto: >-
     **Economies and figures.** The 177 economies and all their figures are those
-    of the central estimate of the world mass of surplus labour («World mass in
-    hours» on the home page and «World scale» in the methodology): productive
+    of the central estimate of the world mass of surplus labour («World mass in hours» in the chapter «World» and «World scale» in the methodology): productive
     proletarians, hours, rate of surplus value in hours and gross and net mass of
     surplus labour, 2000 to 2025. The globe makes no new value calculations.
 
@@ -1554,8 +1553,7 @@ como:
     inhabitants, and the fifteen regions with most events each year: ACLED,
     aggregated data (Asia, Africa, the Middle East and Latin America from 2018;
     Europe and the US from 2020; Canada and Oceania from 2021). China: China
-    Dissent Monitor (Freedom House), aggregate figures only. «Class antagonism»
-    section of the home page. **Planetary granary and hunger.** Plant calories
+    Dissent Monitor (Freedom House), aggregate figures only. «Class antagonism» section of the chapter «Antagonism and reaction». **Planetary granary and hunger.** Plant calories
     produced: production of each primary plant product in FAO food balance sheets
     (2010–2024) times the kilocalories per kilo of the same product in world food
     supply, without counting sugar or oils twice (except palm oil); it includes
@@ -1595,7 +1593,7 @@ rutas:
   oro_parrafo: Gold from illegal or undeclared artisanal mining in Africa mostly reaches Dubai, where it acquires a legal existence, and from there Switzerland and India; Uganda and Rwanda re-export gold from the DRC, and Sudanese gold also leaves through Egypt, Chad and Libya. Illegal gold from South America goes to India, the Emirates and the United States. Where the source gives tonnes, width follows them.
 guerra:
   titulo: War and arms
-  parrafo: 'Columns of light locate, cell by cell, deaths from organised violence; grey squares, the home countries of the arms industry; the «Arms transfers» arcs, who arms whom. The arms industry produces surplus value like any other and, through military budgets, appropriates part of the surplus value that states capture from the world mass: hence the necessity of a permanent state of war. See the «War and arms» section of the home page.'
+  parrafo: 'Columns of light locate, cell by cell, deaths from organised violence; grey squares, the home countries of the arms industry; the «Arms transfers» arcs, who arms whom. The arms industry produces surplus value like any other and, through military budgets, appropriates part of the surplus value that states capture from the world mass: hence the necessity of a permanent state of war. See the «War and arms» section of the chapter «Wealth, war and imperialism».'
   gasto_mundial: world military expenditure, {anio}
   gasto_horas: of the world mass of surplus labour ({horas} bn h at μ̄)
   nota: UCDP GED 26.1 (georeferenced events of lethal organised violence, 2000–2025); SIPRI transfer register 2000–2025 (each deal's TIV is shared equally among its delivery years) and Top 100 2002–2024. «Trans-European» groups Airbus and MBDA. Deaths in Gaza appear under Israel, as in UCDP.
@@ -1715,7 +1713,7 @@ mina:
   minerales: where is each mineral extracted? Three largest producers, {anio} (World Mining Data)
 antagonismo:
   titulo: Class antagonism
-  parrafo: 'Strong episodes of revolt from {desde} to {hasta}: a peak of 100,000 people or more, three months or more, a national general strike, or repression with ten or more deaths. Those with an explicit class content (general strike, wages, pensions, the price of the means of subsistence) are shown in red. See the ‘Class antagonism’ section of the home page.'
+  parrafo: 'Strong episodes of revolt from {desde} to {hasta}: a peak of 100,000 people or more, three months or more, a national general strike, or repression with ten or more deaths. Those with an explicit class content (general strike, wages, pensions, the price of the means of subsistence) are shown in red. See the ‘Class antagonism’ section of the chapter ‘Antagonism and reaction’.'
   episodios: strong episodes, {desde}–{hasta}
   clase: with an explicit class content
   hg: national general strikes

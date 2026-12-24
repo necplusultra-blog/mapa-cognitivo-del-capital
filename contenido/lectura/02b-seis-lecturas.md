@@ -6,7 +6,7 @@ oculta: false
 ---
 ## Seis lecturas ante los mismos datos
 
-Las corrientes del debate marxista sobre la tasa de ganancia no se distinguen sólo por sus definiciones. Cada una aísla un momento del movimiento que las series registran y lo convierte en el centro de su diagnóstico. Ponerlas a leer los mismos datos —el [gráfico y las tarjetas de la página principal](./#referencias)— permite ver qué capta cada una y qué deja fuera. Se las agrupa aquí por el momento que privilegian.
+Las corrientes del debate marxista sobre la tasa de ganancia no se distinguen sólo por sus definiciones. Cada una aísla un momento del movimiento que las series registran y lo convierte en el centro de su diagnóstico. Ponerlas a leer los mismos datos —el [gráfico y las tarjetas del capítulo «Estados Unidos»](./#referencias)— permite ver qué capta cada una y qué deja fuera. Se las agrupa aquí por el momento que privilegian.
 
 [[figura seis-medidas]]
 

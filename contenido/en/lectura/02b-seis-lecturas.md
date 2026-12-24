@@ -5,7 +5,7 @@ menu: Six readings of the same data
 ---
 ## Six readings of the same data
 
-The currents in the Marxist debate on the rate of profit are not distinguished only by their definitions. Each isolates one moment of the movement that the series record and turns it into the centre of its diagnosis. Having them read the same data —the [chart and cards on the main page](./#referencias)— makes it possible to see what each one captures and what it leaves out. They are grouped here by the moment they privilege.
+The currents in the Marxist debate on the rate of profit are not distinguished only by their definitions. Each isolates one moment of the movement that the series record and turns it into the centre of its diagnosis. Having them read the same data —the [chart and cards in the chapter ‘United States’](./#referencias)— makes it possible to see what each one captures and what it leaves out. They are grouped here by the moment they privilege.
 
 [[figura seis-medidas]]
 

@@ -6,7 +6,7 @@ window.MAPA_TEXTOS = {
   "saltar": "Ir al panel",
   "antetitulo": "Figura interactiva · Mapa cognitivo del capital",
   "titulo": "Conjunto de cálculos posibles de la tasa de ganancia en Estados Unidos y el mundo según las diferentes decisiones teóricas de la literatura marxista contemporánea",
-  "bajada": "Cada cálculo combina decisiones teóricas explícitas; se publican todos, no uno elegido. Pase el cursor o pinche un elemento para leerlo en el panel.",
+  "bajada": "Cada cálculo combina decisiones teóricas explícitas; se publican todos, no uno elegido. Pase el cursor o pulse un elemento para leerlo en el panel.",
   "boton_recorrer": "Recorrer",
   "boton_simbolos": "Símbolos",
   "boton_alejar": "Alejar",
@@ -59,7 +59,7 @@ window.MAPA_TEXTOS = {
     "cifra": "{n}",
     "que": "cálculos posibles de la tasa de ganancia de EE.UU.",
     "texto": "No hay una sola manera de medir la tasa de ganancia. Los hilos parten juntos y se separan cada vez que la literatura marxista ofrece más de una respuesta: qué sector, qué cuenta como plusvalor, cómo se valora el capital. Se publican todos los cálculos, no uno elegido.",
-    "nota": "Pinche una decisión para separar los hilos por colores, o un hilo para leer sus decisiones."
+    "nota": "Pulse una decisión para separar los hilos por colores, o un hilo para leer sus decisiones."
    },
    "tiempo": {
     "nombre": "Trayectorias",
@@ -99,7 +99,7 @@ window.MAPA_TEXTOS = {
     "cifra": "{n}",
     "que": "series publicadas, en trece secciones",
     "texto": "Las series cuelgan de la categoría que exponen, en el orden de la exposición categorial (01–05). La categoría va primero; las series son su manifestación fenoménica en precios y en horas, no su demostración.",
-    "nota": "Pase el cursor por un punto para leer la serie y su expresión; pinche una sección para abrirla."
+    "nota": "Pase el cursor por un punto para leer la serie y su expresión; pulse una sección para abrirla."
    }
   },
   "pedagogica": {
@@ -320,12 +320,12 @@ window.MAPA_TEXTOS = {
    {
     "clave": "criminal",
     "titulo": "Lo que las estadísticas oficiales no ven",
-    "texto": "Las series mundiales de <strong>B</strong> y <strong>C</strong> se miden con las estadísticas oficiales y las estimaciones modeladas de la OIT de 177 economías, prácticamente todas las del mundo. La rama de la producción que la legalidad declara criminal (drogas, minería, tala y pesca ilegales, explotación sexual forzada) y el trabajo forzado producen, aparte, entre un 2 % y un 4 % más de plustrabajo: del orden de todo el crecimiento de la masa neta mundial desde 2018. No entran en la estimación central, pero son parte constitutiva del capitalismo contemporáneo; la portada los mide en «Narco-capital y rama criminal»."
+    "texto": "Las series mundiales de <strong>B</strong> y <strong>C</strong> se miden con las estadísticas oficiales y las estimaciones modeladas de la OIT de 177 economías, prácticamente todas las del mundo. La rama de la producción que la legalidad declara criminal (drogas, minería, tala y pesca ilegales, explotación sexual forzada) y el trabajo forzado producen, aparte, entre un 2 % y un 4 % más de plustrabajo: del orden de todo el crecimiento de la masa neta mundial desde 2018. No entran en la estimación central, pero son parte constitutiva del capitalismo contemporáneo; el capítulo «Contratendencias y rama criminal» los mide en «Narco-capital y rama criminal»."
    },
    {
     "clave": "antagonismo",
     "titulo": "05 · El antagonismo de clase",
-    "texto": "La reproducción del capital es reproducción de la relación de capital y, por tanto, del antagonismo de clase. Esta familia cuelga de los <strong>límites inmanentes</strong>: cuenta, año por año, las revueltas y huelgas generales más fuertes desde 2018 y las de contenido de clase explícito. Los episodios de subsistencia estallan donde la tasa de plusvalor es más alta; las huelgas generales, en las viejas economías industriales, en India y en Nigeria. El globo los sitúa en sus epicentros, junto a los flujos del valor; la portada los cruza con la tasa de ganancia en «Antagonismo de clase»."
+    "texto": "La reproducción del capital es reproducción de la relación de capital y, por tanto, del antagonismo de clase. Esta familia cuelga de los <strong>límites inmanentes</strong>: cuenta, año por año, las revueltas y huelgas generales más fuertes desde 2018 y las de contenido de clase explícito. Los episodios de subsistencia estallan donde la tasa de plusvalor es más alta; las huelgas generales, en las viejas economías industriales, en India y en Nigeria. El globo los sitúa en sus epicentros, junto a los flujos del valor; el capítulo «Antagonismo y reacción» los cruza con la tasa de ganancia en «Antagonismo de clase»."
    },
    {
     "clave": "registro",
@@ -335,7 +335,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "explorar",
     "titulo": "Ahora, explore",
-    "texto": "Pinche cualquier nodo para fijarlo; acérquese para leer las expresiones de cada serie. En la portada, el <strong>explorador</strong> permite elegir una opción en cada decisión y ver la curva resultante."
+    "texto": "Pulse cualquier nodo para fijarlo; acérquese para leer las expresiones de cada serie. En el capítulo «Estados Unidos», el <strong>explorador</strong> permite elegir una opción en cada decisión y ver la curva resultante."
    }
   ]
  },

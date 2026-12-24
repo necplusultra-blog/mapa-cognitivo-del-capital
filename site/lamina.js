@@ -186,8 +186,8 @@
       x: L('Abajo, los cálculos de EE.UU. en el tiempo: bandas de los percentiles 10–90 y 25–75 (100 = promedio del periodo de cada cálculo), la mediana y, en barras rojas, cuántos cálculos registran un quiebre estructural cada año.',
            'Below, the US calculations over time: bands of the 10th–90th and 25th–75th percentiles (100 = each calculation’s period average), the median and, in red bars, how many calculations record a structural break each year.') },
     { k: 'explorar', t: L('Ahora, explore', 'Now, explore'), z: 1, p: Z('todo'),
-      x: L('Pinche cualquier nodo para fijarlo; acérquese para leer las expresiones de cada serie. En la portada, el <b>explorador</b> permite elegir una opción en cada decisión y ver la curva resultante.',
-           'Click any node to pin it; zoom in to read the expression of each series. On the home page, the <b>explorer</b> lets you choose an option at each decision and see the resulting curve.') }
+      x: L('Pulse cualquier nodo para fijarlo; acérquese para leer las expresiones de cada serie. En el capítulo «Estados Unidos», el <b>explorador</b> permite elegir una opción en cada decisión y ver la curva resultante.',
+           'Click any node to pin it; zoom in to read the expression of each series. In the chapter ‘United States’, the <b>explorer</b> lets you choose an option at each decision and see the resulting curve.') }
   ]; }
   function construirPasos() {
     var base = pasosPorDefecto(), lista = TX.recorrido && TX.recorrido.pasos, porClave = {};

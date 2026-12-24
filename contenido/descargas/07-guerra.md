@@ -1,9 +1,15 @@
 ---
-seccion: "02b Guerra e imperialismo"
+seccion: "07 Riqueza, guerra e imperialismo"
 id: guerra
-menu: Guerra e imperialismo
+menu: Riqueza, guerra e imperialismo
 ---
-## Guerra e imperialismo
+## Riqueza, guerra e imperialismo
+
+### Billonarios y concentración de la riqueza
+
+- [[archivo riqueza_mundo.csv]] Billonarios, su fortuna y las diez mayores corporaciones, en dólares, en horas y como parte de la masa de plustrabajo.
+- [[archivo riqueza_patrimonio_acciones.csv]] Patrimonio neto y valor de las acciones de las corporaciones no financieras de EE.UU., 1948–2026 (Reserva Federal, Z.1).
+- [[archivo riqueza_concentracion_wid.csv]] Parte del ingreso y de la riqueza por grupo de la población y país (World Inequality Database).
 
 ### Guerra y armas
 

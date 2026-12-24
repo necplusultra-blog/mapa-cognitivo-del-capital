@@ -1,5 +1,5 @@
 ---
-seccion: "02e Mina planetaria"
+seccion: "05 Mina planetaria"
 id: mina
 menu: Planetary mine
 ---

@@ -227,7 +227,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Reserve Bank of India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [database, July 2024 version, 1980-81 to 2022-23]. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. and Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Mumbai: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
-**China: accelerated capitalist modernisation (home page §10m)**
+**China: accelerated capitalist modernisation (chapter ‘China’)**
 
 - Chuang (2019). Sorghum and Steel: The Socialist Developmental Regime and the Forging of China. *Chuang*, 1. https://chuangcn.org/journal/one/sorghum-and-steel/
 - Chuang (2020). Measuring the Profitability of Chinese Industry: Data Brief (21 June). https://chuangcn.org/2020/06/measuring-profitability/
@@ -243,7 +243,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Qi, H. (2017). Dynamics of the Rate of Surplus Value and the "New Normal" of the Chinese Economy. *Research in Political Economy*, 32, 105–129.
 - Roberts, M. (2023). IIPPE 2023 Part Two – China, profitability and financialisation. *The Next Recession* (blog).
 
-**New forms of reaction (home page §10l and Globe tab)**
+**New forms of reaction (chapter ‘Antagonism and reaction’ and Globe tab)**
 
 - Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J. et al. (2026). *V-Dem Dataset v16*. Varieties of Democracy (V-Dem) Project; via Our World in Data (liberal democracy index, freedom of expression, political regime).
 - Lührmann, A., Tannenberg, M. and Lindberg, S. I. (2018). Regimes of the World (RoW): Opening New Avenues for the Comparative Study of Political Regimes. *Politics and Governance*, 6(1), 60–77. https://doi.org/10.17645/pag.v6i1.1214
@@ -259,7 +259,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - AFSC (2026). *Palantir Technologies Inc.* Investigate (American Friends Service Committee).
 - Wikipedia (2026). "Patriots.eu", "Patriots for Europe", "European Conservatives and Reformists Party", "Europe of Sovereign Nations Party", "Madrid Forum" and "Border barrier", accessed 12 December 2026.
 
-**Imperialism and geopolitical rivalry (home page §10k and Globe tab)**
+**Imperialism and geopolitical rivalry (chapter ‘Wealth, war and imperialism’ and Globe tab)**
 
 - Albanese, F. (2025). *From economy of occupation to economy of genocide. Report of the Special Rapporteur on the situation of human rights in the Palestinian territories occupied since 1967* (A/HRC/59/23). United Nations Human Rights Council.
 - Amin, S. (1973). *L'échange inégal et la loi de la valeur*. Paris: Anthropos.
@@ -281,7 +281,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - World Bank (2026). *World Development Indicators* and *International Debt Statistics* (BN.GSR.FCTY.CD, DT.TDS.DECT.CD, NV.IND.MANF.CD, NY.GDP.MKTP.PP.CD, IP.PAT.RESD).
 - Wikipedia (2026). "List of ongoing armed conflicts" and "List of countries with overseas military bases", accessed 12 December 2026.
 
-**Exploitation of women (home page §10j and Globe tab)**
+**Exploitation of women (chapter ‘Reproduction of life’ and Globe tab)**
 
 - Federici, S. (2004). *Caliban and the Witch: Women, the Body and Primitive Accumulation*. New York: Autonomedia. (Spanish edition: Madrid: Traficantes de Sueños, 2010.)
 - Federici, S. (2018). *El patriarcado del salario. Críticas feministas al marxismo*. Madrid: Traficantes de Sueños.
@@ -296,13 +296,13 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Wikimedia Commons (2025). *Prostitution laws of the world2.svg* (revision of 29 September 2025). https://commons.wikimedia.org/wiki/File:Prostitution_laws_of_the_world2.svg
 - Fenix International Ltd (2024–2026). Annual accounts, financial years 2023–2025 (Companies House, UK), as reported by Fortune, Variety, Euronews and the Financial Times.
 
-**Mental health and suicide (home page §10i and Globe tab)**
+**Mental health and suicide (chapter ‘Reproduction of life’ and Globe tab)**
 
 - World Health Organization (2024). *Global Health Estimates 2021: Deaths by Cause, Age, Sex, by Country and by Region, 2000–2021*. Geneva: WHO. Suicide rates (SH.STA.SUIC.P5, SH.STA.SUIC.MA.P5, SH.STA.SUIC.FE.P5) via the World Bank's World Development Indicators API.
 - ILO (2026). *ILOSTAT*: employment by sex and actual weekly hours worked (EMP_TEMP_SEX_HOW_NB_A). Geneva: International Labour Organization. https://ilostat.ilo.org/
 - Pega, F., Náfrádi, B., Momen, N. C. et al. (2021). Global, regional, and national burdens of ischemic heart disease and stroke attributable to exposure to long working hours for 194 countries, 2000–2016: A systematic analysis from the WHO/ILO Joint Estimates of the Work-related Burden of Disease and Injury. *Environment International*, 154, 106595. https://doi.org/10.1016/j.envint.2021.106595
 
-**Billionaires, monopolies and the concentration of wealth (home page §10h and Globe tab)**
+**Billionaires, monopolies and the concentration of wealth (chapter ‘Wealth, war and imperialism’ and Globe tab)**
 
 - Forbes (2000–2026). *The World's Billionaires*, via Wikipedia, "The World's Billionaires" and "List of countries by number of billionaires" (accessed on 11 December 2026).
 - Fortune (2026). *Fortune Global 500*, via Wikipedia, "List of largest companies by revenue" (accessed on 11 December 2026).
@@ -310,7 +310,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - World Bank (2026). Market capitalization of listed domestic companies (CM.MKT.LCAP.CD). Washington, D.C.: World Bank.
 - World Inequality Database (2026). Full data archive (updated on 2 December 2026), CC BY 4.0. https://wid.world/
 
-**Planetary granary and hunger (home page §10g and Globe tab)**
+**Planetary granary and hunger (chapter ‘Reproduction of life’ and Globe tab)**
 
 - FAO (2026). *FAOSTAT*: food balance sheets (2010–2024), detailed trade matrix and food security indicators [bulk files downloaded on 11 December 2026]. Rome: Food and Agriculture Organization of the United Nations. https://www.fao.org/faostat/
 - FAO, IFAD, WHO, WFP and UNICEF (2025). *The State of Food Security and Nutrition in the World 2025*. Rome: FAO.
@@ -321,7 +321,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Global Burden of Disease Collaborative Network (2024). *Global Burden of Disease Study 2023 (GBD 2023) Results*. Seattle: Institute for Health Metrics and Evaluation (IHME). https://vizhub.healthdata.org/gbd-results/
 - IPC (2026). *Global: Acute Food Insecurity Country Data* [latest analysis by country; downloaded on 11 December 2026]. Humanitarian Data Exchange, CC0. https://data.humdata.org/dataset/global-acute-food-insecurity-country-data
 
-**Class antagonism (home page §10f, Reading §08b and Globe tab)**
+**Class antagonism (chapter ‘Antagonism and reaction’, Reading and Globe tab)**
 
 - ACLED (2026). *Aggregated Data*: demonstration and political violence events by week and first-level administrative region, six regional files up to the week of 28 November 2026 [downloaded on 11 December 2026]. Armed Conflict Location & Event Data. https://acleddata.com/
 - Carnegie Endowment for International Peace (2026). *Global Protest Tracker* [public spreadsheet, updated in October 2026; downloaded on 10 December 2026]. Washington, D.C.: Carnegie Endowment. https://carnegieendowment.org/features/global-protest-tracker

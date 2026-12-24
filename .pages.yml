@@ -168,6 +168,12 @@ content:
           - name: puerta_mapa_texto
             label: "Puerta Mapa: descripción"
             type: text
+          - name: puerta_lectura
+            label: "Puerta Lectura: nombre"
+            type: string
+          - name: puerta_lectura_texto
+            label: "Puerta Lectura: descripción"
+            type: text
           - name: puerta_pedagogica
             label: "Puerta Versión pedagógica: nombre (también es el botón de la barra)"
             type: string
@@ -233,6 +239,9 @@ content:
           - name: anterior
             label: "Capítulo anterior"
             type: string
+          - name: tras
+            label: "Paso a la Lectura al terminar el último capítulo"
+            type: string
           - name: portada
             label: "Enlace a la portada"
             type: string
@@ -259,7 +268,7 @@ content:
             label: "Contratendencias y rama criminal"
             type: string
           - name: guerra
-            label: "Guerra e imperialismo"
+            label: "Riqueza, guerra e imperialismo"
             type: string
           - name: antagonismo
             label: "Antagonismo y reacción"
@@ -307,6 +316,12 @@ content:
             type: string
           - name: puerta_mapa_texto
             label: "Map door: description"
+            type: text
+          - name: puerta_lectura
+            label: "Reading door: name"
+            type: string
+          - name: puerta_lectura_texto
+            label: "Reading door: description"
             type: text
           - name: puerta_pedagogica
             label: "Learning version door: name (also the button in the bar)"
@@ -373,6 +388,9 @@ content:
           - name: anterior
             label: "Previous chapter"
             type: string
+          - name: tras
+            label: "Step to the Reading after the last chapter"
+            type: string
           - name: portada
             label: "Link to the home page"
             type: string
@@ -399,7 +417,7 @@ content:
             label: "Countertendencies and the criminal branch"
             type: string
           - name: guerra
-            label: "War and imperialism"
+            label: "Wealth, war and imperialism"
             type: string
           - name: antagonismo
             label: "Antagonism and reaction"

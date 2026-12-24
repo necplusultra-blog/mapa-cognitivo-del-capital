@@ -1,9 +1,15 @@
 ---
-seccion: "02b Guerra e imperialismo"
+seccion: "07 Riqueza, guerra e imperialismo"
 id: guerra
-menu: War and imperialism
+menu: Wealth, war and imperialism
 ---
-## War and imperialism
+## Wealth, war and imperialism
+
+### Billionaires and the concentration of wealth
+
+- [[archivo riqueza_mundo.csv]] Billionaires, their fortune and the ten largest corporations, in dollars, in hours and as a share of the mass of surplus labour.
+- [[archivo riqueza_patrimonio_acciones.csv]] Net worth and market value of the shares of US non-financial corporations, 1948–2026 (Federal Reserve, Z.1).
+- [[archivo riqueza_concentracion_wid.csv]] Share of income and wealth by population group and country (World Inequality Database).
 
 ### War and arms
 

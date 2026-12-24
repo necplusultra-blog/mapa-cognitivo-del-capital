@@ -278,6 +278,11 @@ def _anclas(secciones, lang):
     return a
 
 
+def _anclas_json(anclas):
+    """Las anclas por archivo, para que las direcciones antiguas lleven al capítulo que hoy contiene la sección."""
+    return json.dumps({f: [k for k in anclas if anclas[k] == f] for f in dict.fromkeys(anclas.values())}, ensure_ascii=False, separators=(',', ':'))
+
+
 def _enlazar(h, anclas, pagina, lang):
     """Los enlaces internos a secciones de la portada («#guerra», «./#guerra», «index.html#guerra») van al capítulo que las contiene."""
     aqui, sube = NOMBRES[lang][pagina].replace(os.sep, '/'), '../' if lang == 'es' and pagina == 'descargas' else ''
@@ -332,7 +337,7 @@ def _figuras(h, lang, fuentes):
 
 
 def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
-    """La portada: apertura con las tres puertas, el texto de presentación, las cifras, el índice de capítulos y el alcance."""
+    """La portada: apertura con las cuatro puertas, el texto de presentación, las cifras, el índice de capítulos y el alcance."""
     q, i, tp, P = html.escape, tc['interfaz'], tc['portada'], ESTRUCTURA['portada']
     port = '\n'.join(lugares['portada'])
     m = re.search(r'<h1\b.*?</h1>', port, re.S)
@@ -341,7 +346,7 @@ def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
     t1, t2 = (resto[:k.end()], resto[k.end():]) if k else (resto, '')
     vistas = {'apertura': _vista(P['apertura']), 'texto': _vista(P['texto']), 'texto2': _vista(P['texto2'])}
     puertas = ''
-    for c, dest in (('globo', _ir(lang, 'globo')), ('mapa', _ir(lang, 'mapa')), ('pedagogica', _ir(lang, 'mapa') + '#ped')):
+    for c, dest in (('globo', _ir(lang, 'globo')), ('mapa', _ir(lang, 'mapa')), ('lectura', _ir(lang, 'lectura')), ('pedagogica', _ir(lang, 'mapa') + '#ped')):
         vistas['p-' + c] = _vista(P['puertas'][c])
         puertas += f'<a class="puerta" href="{dest}" data-puerta="p-{c}"><strong>{q(tp["puerta_" + c])}</strong><span>{q(tp["puerta_" + c + "_texto"])}</span></a>'
     caps = ''
@@ -356,7 +361,7 @@ def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
     for a, b in {'titulo': titulo, 'texto1': t1, 'texto2': t2, 'puertas': puertas, 'capitulos': caps, 'cifras': secciones['cifras']['cuerpo'], 'alcance': alcance['cuerpo'],
                  'capitulos_titulo': q(tp['capitulos_titulo']), 'contador': q(tp['contador']), 'contador_nota': q(tp['contador_nota']).replace('{n}', '<span class="pt-n">—</span>'),
                  'tierra': _tierra(vistas, lang, version), 'pie': '\n'.join(lugares['pie']), 'leyenda': _leyenda(P['apertura'], lang, tc, False),
-                 'anclas': json.dumps({f: [k for k in anclas if anclas[k] == f] for f in dict.fromkeys(anclas.values())}, ensure_ascii=False, separators=(',', ':'))}.items():
+                 'anclas': _anclas_json(anclas)}.items():
         s = s.replace('{{' + a + '}}', b)
     return s
 
@@ -364,7 +369,7 @@ def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
 REGISTRO = '<figure class="sismo"><div id="sismo" role="img" aria-label="{}"></div><figcaption>{}</figcaption></figure>'
 
 
-def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version):
+def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version, anclas):
     q, i = html.escape, tc['interfaz']
     vistas, partes, menu, lista = {'c': _vista(c['tierra'])}, [], '', ''
     nombre = tc['capitulos'][c['clave']]
@@ -380,16 +385,23 @@ def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version):
         else:
             partes.append(f'<section id="{sid}" class="{s["clase"]}"{oc}>\n<div class="hoja">{s["cuerpo"]}</div>\n</section>')
     PARTES[lang][c['clave']] = [secciones[s]['menu'] for s in c['secciones'] if s in secciones]
-    sig, ant = CAPITULOS[n % len(CAPITULOS)], CAPITULOS[n - 2]
-    vistas['sig'] = {**_vista(sig['tierra']), 'rotulos': False}
-    sigue = (f'<nav class="ventana sigue" data-vista="sig"><a class="siguiente" href="{sig["archivo"][lang]}"><span>{q(i["siguiente"])}</span><strong>{q(tc["capitulos"][sig["clave"]])}</strong></a>'
-             f'<p><a href="{ant["archivo"][lang]}">{q(i["anterior"])}: {q(tc["capitulos"][ant["clave"]])}</a><a href="./">{q(i["portada"])}</a></p></nav>')
+    # al pie, el capítulo siguiente; después del último, la Lectura. El primero no tiene anterior.
+    if n < len(CAPITULOS):
+        sig = CAPITULOS[n]
+        mirada, dest, rot, tit = sig['tierra'], sig['archivo'][lang], i['siguiente'], tc['capitulos'][sig['clave']]
+    else:
+        mirada, dest, rot, tit = ESTRUCTURA['documentos']['lectura'], _ir(lang, 'lectura'), i['tras'], tc['portada']['puerta_lectura']
+    ant = CAPITULOS[n - 2] if n > 1 else None
+    vistas['sig'] = {**_vista(mirada), 'rotulos': False}
+    previo = f'<a href="{ant["archivo"][lang]}">{q(i["anterior"])}: {q(tc["capitulos"][ant["clave"]])}</a>' if ant else ''
+    sigue = (f'<nav class="ventana sigue" data-vista="sig"><a class="siguiente" href="{dest}"><span>{q(rot)}</span><strong>{q(tit)}</strong></a>'
+             f'<p>{previo}<a href="./">{q(i["portada"])}</a></p></nav>')
     extra = ''   # el capítulo «Aceleración» lleva sus rótulos (contenido/aceleracion.yml) y su propio programa
     if c['clave'] == 'aceleracion':
         t = json.dumps(textos_mapa(lang, 'aceleracion'), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
         extra = f'<script type="application/json" id="textos-aceleracion">{t}</script>\n<script src="{"" if lang == "es" else "../"}aceleracion.js?v={version}" defer></script>\n'
     s = open(os.path.join(base_p, 'capitulo.html'), encoding='utf-8').read()
-    for a, b in {'nombre': q(nombre), 'numero': q(i['capitulo'].replace('{n}', str(n))), 'menu': menu, 'en_capitulo': q(i['en_capitulo']), 'contenido': '\n'.join(partes), 'sigue': sigue, 'registro': REGISTRO.format(q(i['registro_voz']), q(i['registro'])) if c['clave'] == 'eeuu' else '',
+    for a, b in {'nombre': q(nombre), 'anclas': _anclas_json({k: f for k, f in anclas.items() if f != c['archivo'][lang]}), 'numero': q(i['capitulo'].replace('{n}', str(n))), 'menu': menu, 'en_capitulo': q(i['en_capitulo']), 'contenido': '\n'.join(partes), 'sigue': sigue, 'registro': REGISTRO.format(q(i['registro_voz']), q(i['registro'])) if c['clave'] == 'eeuu' else '',
                  'leyenda': _leyenda(c['tierra'], lang, tc), 'tierra': _tierra(vistas, lang, version), 'pie': '\n'.join(lugares['pie']), 'clave': c['clave'], 'extra': extra,
                  'otro': ('en/' + c['archivo']['en']) if lang == 'es' else '../' + c['archivo']['es']}.items():
         s = s.replace('{{' + a + '}}', b)
@@ -436,7 +448,7 @@ def construir(dir_site=None):
                 fuentes = _fuentes(secciones)
                 sueltas = [x for x in secciones if x not in ('cifras', 'alcance') and not any(x in c['secciones'] for c in CAPITULOS)]
                 if sueltas: print('Secciones sin capítulo (añadirlas a plantillas/capitulos.yml):', sueltas)
-                for n, c in enumerate(CAPITULOS, 1): guardar(_capitulo(n, c, lang, secciones, lugares, base_p, tc, version), 'cap-' + c['clave'])
+                for n, c in enumerate(CAPITULOS, 1): guardar(_capitulo(n, c, lang, secciones, lugares, base_p, tc, version, anclas), 'cap-' + c['clave'])
                 guardar(_inicio(lang, secciones, lugares, base_p, tc, version, anclas), 'inicio')
                 continue
             plantilla, dv = open(fn_p, encoding='utf-8').read(), ESTRUCTURA['documentos'][pagina]

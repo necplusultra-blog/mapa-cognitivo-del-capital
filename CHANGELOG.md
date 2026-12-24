@@ -6,8 +6,8 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 
 **Diseño**
 
-- **Portada nueva**: la Tierra en vivo, encendida por el proletariado productivo, con tres puertas de entrada (Globo, Mapa y Versión pedagógica), un contador del plustrabajo producido en el mundo desde que se abre la página y un índice de capítulos en que la cámara vuela al tema de cada uno.
-- **Capítulos** en páginas propias: Estados Unidos; Mundo; Contratendencias y rama criminal; Guerra e imperialismo; Antagonismo y reacción; Reproducción de la vida; China; Aceleración y subsunción real; Inteligencia artificial; Valores y precios. Las 29 secciones conservan su texto; las direcciones antiguas (`index.html#guerra`) llevan al capítulo. El reparto está en `plantillas/capitulos.yml` y los nombres, en `contenido/capitulos.yml`.
+- **Portada nueva**: la Tierra en vivo, encendida por el proletariado productivo, con cuatro puertas de entrada (Globo, Mapa, Lectura y Versión pedagógica), un contador del plustrabajo producido en el mundo desde que se abre la página y un índice de capítulos en que la cámara vuela al tema de cada uno.
+- **Capítulos** en páginas propias: Estados Unidos; Mundo; Valores y precios; Aceleración y subsunción real; Inteligencia artificial; Contratendencias y rama criminal; Reproducción de la vida; Riqueza, guerra e imperialismo; China; Antagonismo y reacción. Las 29 secciones conservan su texto; las direcciones antiguas (`index.html#guerra`) llevan al capítulo. El reparto está en `plantillas/capitulos.yml` y los nombres, en `contenido/capitulos.yml`.
 - La Tierra detrás de los títulos (`site/tierra.js`) es la misma del Globo, con los mismos datos. En el teléfono, o donde no se puede dibujar en vivo, se ven fotografías de esas miradas (`herramientas/tierra/fotos.py`).
 - **Gráficos**: líneas de luz con su nombre y su cifra al final, que muestran el año señalado con el cursor o con las flechas del teclado; el mismo color significa lo mismo en todos (EE.UU., China, India, plustrabajo, trabajo necesario, mujeres, hombres).
 - **Pestañas a la vista** en todas las páginas, también en el Mapa y el Globo: Globo va primero y siempre a un clic; las que no caben quedan en «Secciones». Los nombres se editan en `contenido/capitulos.yml`.
@@ -46,6 +46,8 @@ Tres revisores volvieron a calcular o a cotejar lo publicado desde el 13 de dici
 - **Conclusión de la Lectura**: los hechos que hablarían en contra de la hipótesis del capitalismo limítrofe, en lugar de las condiciones en que resultaría equivocada.
 - **Citas**: las dos obras del autor de 2026 se distinguen como 2026a (*Capital & Class*) y 2026b (*Revuelta, capital y praxis social*); *El Capital* I se cita en sus tres volúmenes; se añade la página del pasaje sobre la maquinaria y la familia obrera.
 - **Los Bronces**: la fuente de los 241,6 millones de litros y su contraste con las mediciones del río. **Salud mental**: el cruce con las jornadas largas usa 152 países, no 172. **Granero**, **imperialismo** y **antagonismo**: qué falta para sumar cien, qué cifras no se suman entre sí y cuándo empezó el episodio de Irán.
+- **Orden del sitio**: los capítulos siguen el recorrido de la Lectura y terminan en el antagonismo de clase; después del último viene la Lectura. Los billonarios y los monopolios pasan al capítulo «Riqueza, guerra e imperialismo». Las Descargas siguen el mismo orden, y las direcciones antiguas llevan a la sección en su nuevo capítulo.
+- Las referencias internas nombran el capítulo donde está cada sección, y el índice lateral de la Lectura y la Metodología acompaña a la sección que se lee.
 - El sitio nombra a Claude Opus 5.6, con el que se rediseñó por completo; las versiones 1.0 a 1.2 se programaron con Claude Opus 5.5.
 
 **Globo: rutas marítimas, robots, competencia por la IA y metabolismo con la naturaleza** (23 de diciembre)

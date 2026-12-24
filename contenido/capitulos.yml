@@ -8,6 +8,8 @@ portada:
   puerta_globo_texto: 'La Tierra en vivo: dónde está el proletariado, cuánto plustrabajo rinde y hacia dónde va el valor.'
   puerta_mapa: Mapa
   puerta_mapa_texto: 'Los 352 cálculos de la tasa de ganancia de EE.UU., uno por hilo, y la tasa mundial.'
+  puerta_lectura: Lectura
+  puerta_lectura_texto: 'Qué dicen los resultados, leídos desde la teoría marxiana de los límites inmanentes del capital.'
   puerta_pedagogica: Versión pedagógica
   puerta_pedagogica_texto: 'Las mismas cifras, explicadas paso a paso para quien empieza.'
   capitulos_titulo: Diez capítulos
@@ -29,6 +31,7 @@ interfaz:
   en_globo: Ver en el Globo
   siguiente: Capítulo siguiente
   anterior: Capítulo anterior
+  tras: Después de los capítulos
   portada: Portada
   en_capitulo: En este capítulo
   registro: 'Registro: mediana de las especificaciones de la tasa de ganancia de EE.UU. (100 = promedio del periodo), con la banda de los percentiles 10 a 90. Las marcas superiores señalan los años en que más especificaciones detectan un quiebre de tendencia.'
@@ -36,11 +39,11 @@ interfaz:
 capitulos:
   eeuu: Estados Unidos
   mundo: Mundo
-  contratendencias: Contratendencias y rama criminal
-  guerra: Guerra e imperialismo
-  antagonismo: Antagonismo y reacción
-  vida: Reproducción de la vida
-  china: China
+  valores: Valores y precios
   aceleracion: Aceleración y subsunción real
   ia: Inteligencia artificial
-  valores: Valores y precios
+  contratendencias: Contratendencias y rama criminal
+  vida: Reproducción de la vida
+  guerra: Riqueza, guerra e imperialismo
+  china: China
+  antagonismo: Antagonismo y reacción

@@ -181,7 +181,7 @@ function indiceActivo() {
     if (nav && nav.parentNode.ver) return nav.parentNode.ver(a);   // franja que se desliza (menu.js)
     if (nav && nav.scrollWidth > nav.clientWidth + 4) nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 40, behavior: 'smooth' });
     if (!nav || nav.scrollHeight <= nav.clientHeight) return;
-    const t = a.offsetTop - nav.offsetTop;
+    const t = a.getBoundingClientRect().top - nav.getBoundingClientRect().top + nav.scrollTop;
     if (t < nav.scrollTop + 40 || t > nav.scrollTop + nav.clientHeight - 60) nav.scrollTop = t - nav.clientHeight / 3; };
   const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('activa', on); if (on) seguir(a); }); }), { rootMargin: '-30% 0px -60% 0px' });
   document.querySelectorAll('main > section[id]').forEach((s) => obs.observe(s));

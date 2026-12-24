@@ -1,5 +1,5 @@
 ---
-seccion: "02g Logística, automatización y metabolismo"
+seccion: "04 Logística, automatización y metabolismo"
 id: logistica
 menu: Logistics, robots and metabolism
 ---

@@ -5,7 +5,7 @@ menu: Bibliografía
 ---
 ## Bibliografía
 
-Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuentes de datos se describen en el [§2](#fuentes).
+Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fuentes de datos se describen en el [§2](#fuentes).
 
 **Marx**
 
@@ -227,7 +227,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco de la Reserva de India (2024). *Measuring Productivity at the Industry Level – The India KLEMS Database* [base de datos, versión de julio de 2024, 1980-81 a 2022-23]. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 - Chattopadhyay, S. K., Nath, S., Sengupta, S. y Joshi, S. (2023). *Measuring Productivity at the Industry Level: The India KLEMS Database. Data Manual 2023 (Version 10)*. Bombay: Reserve Bank of India. https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1275
 
-**China: la modernización capitalista acelerada (portada §10m)**
+**China: la modernización capitalista acelerada (capítulo «China»)**
 
 - Chuang (2019). Sorghum and Steel: The Socialist Developmental Regime and the Forging of China. *Chuang*, 1. https://chuangcn.org/journal/one/sorghum-and-steel/
 - Chuang (2020). Measuring the Profitability of Chinese Industry: Data Brief (21 de junio). https://chuangcn.org/2020/06/measuring-profitability/
@@ -243,7 +243,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Qi, H. (2017). Dynamics of the Rate of Surplus Value and the "New Normal" of the Chinese Economy. *Research in Political Economy*, 32, 105–129.
 - Roberts, M. (2023). IIPPE 2023 Part Two – China, profitability and financialisation. *The Next Recession* (blog).
 
-**Nuevas formas de reacción (portada §10l y pestaña Globo)**
+**Nuevas formas de reacción (capítulo «Antagonismo y reacción» y pestaña Globo)**
 
 - Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S. I., Teorell, J. et al. (2026). *V-Dem Dataset v16*. Varieties of Democracy (V-Dem) Project; vía Our World in Data (índice de democracia liberal, libertad de expresión, régimen político).
 - Lührmann, A., Tannenberg, M. y Lindberg, S. I. (2018). Regimes of the World (RoW): Opening New Avenues for the Comparative Study of Political Regimes. *Politics and Governance*, 6(1), 60–77. https://doi.org/10.17645/pag.v6i1.1214
@@ -259,7 +259,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - AFSC (2026). *Palantir Technologies Inc.* Investigate (American Friends Service Committee).
 - Wikipedia (2026). «Patriots.eu», «Patriots for Europe», «European Conservatives and Reformists Party», «Europe of Sovereign Nations Party», «Madrid Forum» y «Border barrier», consultadas el 12 de diciembre de 2026.
 
-**Imperialismo y contienda geopolítica (portada §10k y pestaña Globo)**
+**Imperialismo y contienda geopolítica (capítulo «Riqueza, guerra e imperialismo» y pestaña Globo)**
 
 - Albanese, F. (2025). *De la economía de ocupación a la economía de genocidio. Informe de la Relatora Especial sobre la situación de los derechos humanos en los territorios palestinos ocupados desde 1967* (A/HRC/59/23). Consejo de Derechos Humanos, Naciones Unidas.
 - Amin, S. (1973). *L'échange inégal et la loi de la valeur*. París: Anthropos.
@@ -281,7 +281,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Banco Mundial (2026). *World Development Indicators* e *International Debt Statistics* (BN.GSR.FCTY.CD, DT.TDS.DECT.CD, NV.IND.MANF.CD, NY.GDP.MKTP.PP.CD, IP.PAT.RESD).
 - Wikipedia (2026). «List of ongoing armed conflicts» y «List of countries with overseas military bases», consultadas el 12 de diciembre de 2026.
 
-**Explotación de las mujeres (portada §10j y pestaña Globo)**
+**Explotación de las mujeres (capítulo «Reproducción de la vida» y pestaña Globo)**
 
 - Federici, S. (2010). *Calibán y la bruja. Mujeres, cuerpo y acumulación primitiva*. Madrid: Traficantes de Sueños. (Original: *Caliban and the Witch*, Nueva York: Autonomedia, 2004.)
 - Federici, S. (2018). *El patriarcado del salario. Críticas feministas al marxismo*. Madrid: Traficantes de Sueños.
@@ -296,13 +296,13 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Wikimedia Commons (2025). *Prostitution laws of the world2.svg* (revisión del 29 de septiembre de 2025). https://commons.wikimedia.org/wiki/File:Prostitution_laws_of_the_world2.svg
 - Fenix International Ltd (2024–2026). Cuentas anuales, años fiscales 2023–2025 (Companies House, Reino Unido), citadas según Fortune, Variety, Euronews y el Financial Times.
 
-**Salud mental y suicidio (portada §10i y pestaña Globo)**
+**Salud mental y suicidio (capítulo «Reproducción de la vida» y pestaña Globo)**
 
 - Organización Mundial de la Salud (2024). *Global Health Estimates 2021: Deaths by Cause, Age, Sex, by Country and by Region, 2000–2021*. Ginebra: OMS. Tasas de suicidio (SH.STA.SUIC.P5, SH.STA.SUIC.MA.P5, SH.STA.SUIC.FE.P5) vía la API de indicadores del desarrollo mundial del Banco Mundial.
 - OIT (2026). *ILOSTAT*: ocupados por sexo y horas semanales efectivamente trabajadas (EMP_TEMP_SEX_HOW_NB_A). Ginebra: Organización Internacional del Trabajo. https://ilostat.ilo.org/
 - Pega, F., Náfrádi, B., Momen, N. C. et al. (2021). Global, regional, and national burdens of ischemic heart disease and stroke attributable to exposure to long working hours for 194 countries, 2000–2016: A systematic analysis from the WHO/ILO Joint Estimates of the Work-related Burden of Disease and Injury. *Environment International*, 154, 106595. https://doi.org/10.1016/j.envint.2021.106595
 
-**Billonarios, monopolios y concentración de la riqueza (portada §10h y pestaña Globo)**
+**Billonarios, monopolios y concentración de la riqueza (capítulo «Riqueza, guerra e imperialismo» y pestaña Globo)**
 
 - Banco Mundial (2026). Capitalización de mercado de las empresas cotizadas (CM.MKT.LCAP.CD). Washington, D.C.: Banco Mundial.
 - Fortune (2026). *Fortune Global 500*, vía Wikipedia, «List of largest companies by revenue» (consultada el 11 de diciembre de 2026).
@@ -310,7 +310,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Wikipedia (2026). «List of public corporations by market capitalization» (consultada el 11 de diciembre de 2026).
 - World Inequality Database (2026). Archivo completo de datos (actualizado el 2 de diciembre de 2026), CC BY 4.0. https://wid.world/
 
-**Granero planetario y hambre (portada §10g y pestaña Globo)**
+**Granero planetario y hambre (capítulo «Reproducción de la vida» y pestaña Globo)**
 
 - FAO (2026). *FAOSTAT*: balances alimentarios (2010–2024), matriz comercial detallada y indicadores de seguridad alimentaria [archivos masivos descargados el 11 de diciembre de 2026]. Roma: Organización de las Naciones Unidas para la Alimentación y la Agricultura. https://www.fao.org/faostat/
 - FAO, FIDA, OMS, PMA y UNICEF (2025). *El estado de la seguridad alimentaria y la nutrición en el mundo 2025*. Roma: FAO.
@@ -321,7 +321,7 @@ Todas las obras citadas en el sitio (portada, Lectura y metodología). Las fuent
 - Global Burden of Disease Collaborative Network (2024). *Global Burden of Disease Study 2023 (GBD 2023) Results*. Seattle: Institute for Health Metrics and Evaluation (IHME). https://vizhub.healthdata.org/gbd-results/
 - IPC (2026). *Global: Acute Food Insecurity Country Data* [último análisis por país; descargado el 11 de diciembre de 2026]. Humanitarian Data Exchange, CC0. https://data.humdata.org/dataset/global-acute-food-insecurity-country-data
 
-**Antagonismo de clase (portada §10f, Lectura §08b y pestaña Globo)**
+**Antagonismo de clase (capítulo «Antagonismo y reacción», Lectura y pestaña Globo)**
 
 - ACLED (2026). *Aggregated Data*: eventos de manifestación y violencia política por semana y región administrativa de primer nivel, seis archivos regionales hasta la semana del 28 de noviembre de 2026 [descargados el 11 de diciembre de 2026]. Armed Conflict Location & Event Data. https://acleddata.com/
 - Carnegie Endowment for International Peace (2026). *Global Protest Tracker* [hoja de cálculo pública, actualizada en octubre de 2026; descargada el 10 de diciembre de 2026]. Washington, D.C.: Carnegie Endowment. https://carnegieendowment.org/features/global-protest-tracker

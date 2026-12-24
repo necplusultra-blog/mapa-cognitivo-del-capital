@@ -8,6 +8,8 @@ portada:
   puerta_globo_texto: 'The Earth, live: where the proletariat is, how much surplus labour it yields and where value goes.'
   puerta_mapa: Map
   puerta_mapa_texto: 'The 352 calculations of the US rate of profit, one per thread, and the world rate.'
+  puerta_lectura: Reading
+  puerta_lectura_texto: 'What the results say, read from the Marxian theory of the immanent limits of capital.'
   puerta_pedagogica: Learning version
   puerta_pedagogica_texto: 'The same figures, explained step by step for beginners.'
   capitulos_titulo: Ten chapters
@@ -29,6 +31,7 @@ interfaz:
   en_globo: See it on the Globe
   siguiente: Next chapter
   anterior: Previous chapter
+  tras: After the chapters
   portada: Home
   en_capitulo: In this chapter
   registro: 'Record: median of the specifications of the US rate of profit (100 = period average), with the band of the 10th to 90th percentiles. The marks at the top show the years in which most specifications detect a break in trend.'
@@ -36,11 +39,11 @@ interfaz:
 capitulos:
   eeuu: United States
   mundo: World
-  contratendencias: Countertendencies and the criminal branch
-  guerra: War and imperialism
-  antagonismo: Antagonism and reaction
-  vida: Reproduction of life
-  china: China
+  valores: Values and prices
   aceleracion: Acceleration and real subsumption
   ia: Artificial intelligence
-  valores: Values and prices
+  contratendencias: Countertendencies and the criminal branch
+  vida: Reproduction of life
+  guerra: Wealth, war and imperialism
+  china: China
+  antagonismo: Antagonism and reaction

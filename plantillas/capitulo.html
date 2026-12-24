@@ -8,6 +8,8 @@
 <link rel="alternate" hreflang="en" href="{{otro}}">
 <link rel="stylesheet" href="style.css?v={{version}}">
 <link rel="stylesheet" href="menu.css?v={{version}}">
+<script>/* una sección que cambió de capítulo: su dirección antigua lleva al nuevo */
+(function(){var A={{anclas}};function ir(){var h=decodeURIComponent(location.hash.slice(1));for(var f in A)if(h&&A[f].indexOf(h)>=0)return location.replace(f+'#'+h);}ir();addEventListener('hashchange',ir);})();</script>
 <script src="vendor/d3.min.js"></script>
 </head>
 <body class="tierra cap cap-{{clave}}">
