@@ -15,6 +15,8 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **El tablero del Globo, por temas**: las veinte escenas se agrupan en Trabajo, Circulación y extracción, Técnica, Naturaleza, Guerra y poder y Vida; pulsar el nombre del tema lleva a su primera escena. El teclado y la versión pedagógica siguen el mismo orden. Los nombres se editan en `contenido/globo.yml`.
 - **Mapa**: los hilos se dibujan con luz de alto rango, tienen fondo y se ven sobre la Tierra de noche. Los rótulos de las decisiones caben en su columna o van en dos alturas.
 - El Globo y la Tierra de la portada cronometran la tarjeta gráfica y eligen la calidad que da un movimiento parejo.
+- **Los capítulos, en la segunda pantalla de la portada**: los diez nombres se recorren mientras la Tierra vuela al tema de cada uno; el texto de presentación sigue íntegro a continuación. En el teléfono, los diez caben en una pantalla.
+- **La Lectura, con figuras**: veintiún gráficos del sitio junto al párrafo que los interpreta, con su fuente y un enlace a la sección donde se explica el cálculo. Se colocan con una marca `[[figura clave]]`; títulos y pies se editan en `contenido/figuras.yml`.
 - Las páginas de texto tienen cada una su propia apertura. Al imprimir, tinta sobre blanco.
 
 **Revisión previa a la versión** (22 de diciembre)
@@ -36,7 +38,7 @@ Tres revisores volvieron a calcular o a cotejar lo publicado desde el 13 de dici
 - **Ferrocarril**: primera línea de vapor en China, Myanmar, Filipinas, Sri Lanka, Turquía, Georgia, Siria y Moldavia. El resultado (42 años) no cambia.
 - **El Niño**: la lista del índice relativo incluye 1991–1992. **Los Bronces**: mediciones hasta el 20 de diciembre. **Rutas**: se declaran los pasos donde el cálculo falla y los supuestos.
 - Precisiones de redacción, fuentes y bibliografía en «Aceleración», la rama criminal, la IA y el clima, en los dos idiomas.
-
+- **Lectura y «Lecturas del debate»**: dieciséis precisiones de alcance y de cifras, aprobadas por el autor. La principal: entre 2004 y 2016 la tasa de ganancia cae en las 128 especificaciones que distinguen el trabajo productivo del improductivo (y en 254 de las 352), no en «todas las especificaciones». La masa mundial de plustrabajo crece un 45 % entre 2000 y 2025, o un 37 % neta de depreciación; el país que más aporta a ese aumento es India (34 %), no China (13 %).
 **Globo: rutas marítimas, robots, competencia por la IA y metabolismo con la naturaleza** (23 de diciembre)
 
 - **Rutas marítimas**: el tráfico real de los barcos comerciales (señales AIS, FMI y Banco Mundial), unos 10.000 barcos en rutas calculadas con el comercio de 2024, y el paso por 28 estrechos mes a mes desde 2019 (FMI PortWatch).
