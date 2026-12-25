@@ -172,7 +172,7 @@ def rotta(out):
     w, p = _contraste('rotta_kumar_mundo.csv').set_index('anio'), _contraste('rotta_kumar_paises.csv'); q = pd.read_csv(os.path.join(out, 'mundo_horas_paises.csv'), low_memory=False); q = q[(q.variante == VARIANTE) & q.panel.isna() & (q.anio <= 2014)]
     P = lambda d, c: d.pivot(index='pais', columns='anio', values=c); a, b, e, f = P(q, 'obreros_mill'), P(p, 'asalariados_productivos_mill'), P(q, 'e'), P(p, 'tasa_plusvalor'); i = a.index.intersection(b.index); a, b, e, f = a.loc[i], b.loc[i], e.loc[i], f.loc[i]
     m = pd.read_csv(os.path.join(out, 'mundo_horas_42_wiod.csv')); m = m[(m.variante == VARIANTE) & (m.china == 'con China')].set_index('anio').e_horas; L = lambda d: np.log(d[2014] / d[2000]); r2 = lambda x: round(float(x), 2)
-    return dict(paises=len(i), obreros_pct=[round(100 * float(x[2014].sum() / x[2000].sum() - 1)) for x in (a, b)], corr_obreros=r2(L(a).corr(L(b))), rangos_e=r2(e[2014].corr(f[2014], 'spearman')), corr_e=r2(L(e).corr(L(f))), e_mapa=[r2(m[y]) for y in (2000, 2007, 2014)], e_rk=[r2(w.tasa_plusvalor[y]) for y in (2000, 2007, 2014)],
+    return dict(paises=len(i), obreros_pct=[round(100 * float(x[2014].sum() / x[2000].sum() - 1)) for x in (a, b)], corr_obreros=r2(L(a).corr(L(b))), rangos_e=r2(e[2014].rank().corr(f[2014].rank())), corr_e=r2(L(e).corr(L(f))), e_mapa=[r2(m[y]) for y in (2000, 2007, 2014)], e_rk=[r2(w.tasa_plusvalor[y]) for y in (2000, 2007, 2014)],
                 g_rk=[round(100 * float(w.tasa_ganancia_capital_total[y]), 1) for y in (2000, 2007, 2014)])
 
 
