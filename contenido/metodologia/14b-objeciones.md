@@ -35,7 +35,9 @@ Depende mucho. Horas de trabajo necesario en una jornada de 40, en EE.UU., con c
 
 China explica el {{.cx-t-chn}} de la caída entre {{.cx-t-a}} y {{.cx-t-u}}. Sin ella, la tasa neta pasa igualmente de {{.cx-t-s0}} a {{.cx-t-s1}} (con ella, de {{.cx-t-0}} a {{.cx-t-1}}), y baja en {{.cx-t-caen}} de {{.cx-t-n}} países. Es más honda donde más creció el capital:
 
-[[tabla t-cx-tasa: Países, según cuánto creció su capital | Cuántos son | En cuántos cae | Cambio de la tasa (puntos, mediana)]]
+[[tabla t-cx-tasa: Países, según cuánto creció su capital | Cuántos son | En cuántos cae | Cambio de la tasa (puntos) | Producto por hora | Capital por hora]]
+
+Medianas de cada grupo. No es que allí el trabajo rinda menos: en el tercio que más acumula, el producto por hora aumenta un {{.cx-t-ph}} y el capital por hora, un {{.cx-t-kh}}, mientras que el reparto entre salarios y ganancias casi no cambia.
 
 Una precisión sobre China: la tasa que se cita a menudo en este sitio, de {{.cx-t-b0}} en 2000 a {{.cx-t-b1}}, es bruta. Neta de depreciación, como la mundial, pasa de {{.cx-t-n0}} a {{.cx-t-n1}}.
 

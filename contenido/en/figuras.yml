@@ -36,7 +36,7 @@ figuras:
     pie: Billions of hours a year, counting the labour contained in inputs. Above zero, a country receives more labour than it hands over; below zero, it hands over more than it receives.
   - clave: rupturas
     titulo: The years in which the detector places a break in the US rate of profit
-    pie: The height shows in how many specifications the detector places a break that year. In series without any, it places almost as many.
+    pie: The height shows in how many specifications the detector places a break that year. In simulated series without any, it places as many as here.
   - clave: ia
     titulo: What the eight artificial intelligence corporations appropriate
     pie: Their share, in per cent, of US corporate profits and private investment, and of the world mass of gross profit.

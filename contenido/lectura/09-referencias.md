@@ -56,5 +56,5 @@ oculta: false
 - Simonsohn, U., Simmons, J. P. y Nelson, L. D. (2020). Specification curve analysis. *Nature Human Behaviour*, 4(11), 1208–1214. https://doi.org/10.1038/s41562-020-0912-z
 - Steegen, S., Tuerlinckx, F., Gelman, A. y Vanpaemel, W. (2016). Increasing transparency through a multiverse analysis. *Perspectives on Psychological Science*, 11(5), 702–712.
 
-Fuentes de datos, métodos y la bibliografía completa del sitio: [metodología, §16](metodologia.html#bibliografia).
+Fuentes de datos, métodos y la bibliografía completa del sitio: [metodología](metodologia.html#bibliografia).
 {: .nota }

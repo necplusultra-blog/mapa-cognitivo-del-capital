@@ -7,7 +7,7 @@ menu: EE.UU. en horas de trabajo
 
 La masa de plusvalor es el producto de la tasa de plusvalor (pv/v, el grado de explotación) por el número de obreros productivamente explotados. Medida en dinero, la tasa de plusvalor de los obreros productivos expresa la proporción entre plustrabajo y trabajo necesario en su jornada: de cada semana de trabajo, una fracción 1/(1+e) reproduce el valor de su fuerza de trabajo y una fracción e/(1+e) es plustrabajo.
 
-Todo lo de esta sección se refiere **sólo a EE.UU.** y a los obreros de producción y no supervisores empleados por capital en las ramas productivas (sin Estado ni instituciones sin fines de lucro), desde 1964. La escala mundial en horas está más abajo, en su propia sección.
+Todo lo de esta sección se refiere **sólo a EE.UU.** y a los obreros de producción y no supervisores empleados por capital en las ramas productivas (sin Estado ni instituciones sin fines de lucro), desde 1964. La escala mundial en horas está en el capítulo [«Mundo»](#horas-mundo).
 
 [[cifra t-n | Obreros productivos explotados en EE.UU., {{.t-fin}} (millones) | {{.t-ini}}: {{t-n0}}]]
 [[cifra t-nec | Trabajo necesario en una jornada de tiempo completo de {{t-sem}} h | {{.t-ini}}: {{t-nec0}}]]
@@ -59,7 +59,7 @@ El supuesto clave de la lectura macromonetaria (Moseley, 2016) es que v es el sa
 
 {{t-desc-intro}}
 
-La tabla separa ese crecimiento en tres causas: más obreros, más o menos horas pagadas por obrero (que bajan sobre todo porque crecen el tiempo parcial y las ramas de jornadas cortas, no porque se acorte la jornada) y una proporción mayor de plustrabajo dentro de la jornada.
+La tabla separa ese crecimiento en tres causas: más obreros, más o menos horas pagadas por obrero (que bajan sobre todo porque crecen el tiempo parcial y las ramas de jornadas cortas, no porque se acorte la jornada) y una proporción mayor de plustrabajo dentro de la jornada. Contado desde 1972, como en la Lectura, los obreros aportan un 94 %, las horas pagadas un −13 % y la proporción de plustrabajo un 19 %.
 {: .llano }
 
 [[tabla t-desc: Factor | Se multiplica por | Aporte al crecimiento (en logaritmos)]]

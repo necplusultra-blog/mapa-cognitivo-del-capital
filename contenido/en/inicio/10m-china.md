@@ -79,7 +79,7 @@ Sources: Freedom House, *China Dissent Monitor*, downloadable database (chinadis
 In trade, China still cedes labour time: {{.cn-icio}} billion hours in {{.cn-icio-a}} ({{.cn-icio-p}}% of all hours worked in China), less than the {{.cn-icio00}} billion of 2000 ({{.cn-icio-p00}}%). At the same time it exports capital: the Belt and Road recorded in 2025 a record US$213.5 billion in construction contracts and investments (US$1.4 trillion since 2013), 43% in energy and US$32.6 billion in metals and mining; Africa received US$61.2 billion. Both at once —ceding value in exchange and exporting capital towards the planetary mine— are what keep the debate on China's place in imperialism open (see "Imperialism and geopolitical rivalry").
 {: .llano }
 
-Sources: OECD, ICIO tables (2025); the project's calculation; Nedopil (2026).
+Sources: OECD, ICIO tables (2026 edition); the project's calculation; Nedopil (2026).
 {: .fuente }
 
 ### Readings

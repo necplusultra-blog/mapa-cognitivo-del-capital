@@ -17,7 +17,7 @@ Fuentes: BEA: cuentas nacionales (NIPA), PIB por industria y activos fijos; BLS:
 
 ### ¿Quiebres o parecido entre un año y el siguiente?
 
-La tasa de ganancia de un año se parece mucho a la del anterior. En series así, el detector encuentra quiebres aunque no los haya. Para saber cuánto pesa ese efecto, se lo aplicó a miles de series simuladas con el mismo parecido y sin ningún quiebre: halla {{.cx-sin}} por serie, casi los mismos que en las reales ({{.cx-obs}}). Por eso estos años describen la forma de las curvas, pero no prueban un cambio de época.
+La tasa de ganancia de un año se parece mucho a la del anterior. En series así, el detector encuentra quiebres aunque no los haya. Para saber cuánto pesa ese efecto, se lo aplicó a miles de series simuladas con el mismo parecido y sin ningún quiebre: halla {{.cx-sin}} por serie, tantos como en las reales ({{.cx-obs}}). Por eso estos años describen la forma de las curvas, pero no prueban un cambio de época.
 {: .llano }
 
 [[tabla t-cx-sens: Configuración | Quiebres por especificación | En series simuladas sin ninguno | Años más frecuentes (n.º de especificaciones)]]

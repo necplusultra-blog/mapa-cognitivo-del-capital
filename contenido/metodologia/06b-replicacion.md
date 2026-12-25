@@ -5,7 +5,7 @@ menu: Replicación de las series de los autores
 ---
 ## Replicación de las series de los autores
 
-Las cinco tasas «a la manera de» los autores (§ anterior) comparten una definición común para que se puedan leer juntas. La replicación hace lo contrario: rehace cada serie con la definición que su autor publicó, con los datos vigentes de la BEA, y la contrasta con los valores que el autor informó. El módulo es `sismografo/replicacion.py`; los resultados están en `replicacion_series.csv`, `replicacion_contraste.csv` y `replicacion_tendencias.csv` (descargas).
+Las cinco tasas «a la manera de» los autores (sección anterior) comparten una definición común para que se puedan leer juntas. La replicación hace lo contrario: rehace cada serie con la definición que su autor publicó, con los datos vigentes de la BEA, y la contrasta con los valores que el autor informó. El módulo es `sismografo/replicacion.py`; los resultados están en `replicacion_series.csv`, `replicacion_contraste.csv` y `replicacion_tendencias.csv` (descargas).
 
 La diferencia entre lo publicado y lo rehecho tiene dos fuentes que no se pueden separar del todo: las revisiones de las cuentas (la propiedad intelectual entra al capital en 1999 —software— y en 2013 —I+D y originales artísticos—; la revisión integral de 2023 corrigió la remuneración, las ganancias y los acervos) y lo que la reconstrucción no reproduce del método de cada autor. Por eso el criterio no es acertar a sus números, sino comprobar si las tendencias sobre las que cada lectura construye su diagnóstico siguen apareciendo.
 

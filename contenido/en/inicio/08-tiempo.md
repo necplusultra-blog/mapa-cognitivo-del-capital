@@ -7,7 +7,7 @@ menu: The United States in hours of labour
 
 The mass of surplus value is the product of the rate of surplus value (pv/v, the degree of exploitation) and the number of productively exploited workers. Measured in money, the rate of surplus value of productive workers expresses the proportion between surplus labour and necessary labour in their working day: of each week of labour, a fraction 1/(1+e) reproduces the value of their labour power and a fraction e/(1+e) is surplus labour.
 
-Everything in this section refers **only to the United States** and to production and non-supervisory workers employed by capital in the productive industries (excluding government and non-profit institutions), from 1964. The world scale in hours is further down, in its own section.
+Everything in this section refers **only to the United States** and to production and non-supervisory workers employed by capital in the productive industries (excluding government and non-profit institutions), from 1964. The world scale in hours is in the chapter [‘World’](#horas-mundo).
 
 [[cifra t-n | Productive workers exploited in the US, {{.t-fin}} (millions) | {{.t-ini}}: {{t-n0}}]]
 [[cifra t-nec | Necessary labour in a full-time week of {{t-sem}} h | {{.t-ini}}: {{t-nec0}}]]
@@ -59,7 +59,7 @@ The key assumption of the macro-monetary interpretation (Moseley, 2016) is that 
 
 {{t-desc-intro}}
 
-The table separates that growth into three causes: more workers, more or fewer paid hours per worker (which fall mainly because part-time work and industries with short working hours are growing, not because the working day is being shortened) and a larger proportion of surplus labour within the working day.
+The table separates that growth into three causes: more workers, more or fewer paid hours per worker (which fall mainly because part-time work and industries with short working hours are growing, not because the working day is being shortened) and a larger proportion of surplus labour within the working day. Counted from 1972, as in the Reading, workers contribute 94%, paid hours −13% and the proportion of surplus labour 19%.
 {: .llano }
 
 [[tabla t-desc: Factor | Multiplied by | Contribution to growth (in logarithms)]]

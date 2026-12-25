@@ -9,9 +9,9 @@ menu: Interpretative framework
 
 **Aim.** The cognitive map seeks to account for the fundamental tendencies of contemporary capitalist production. To that end it combines three operations, each documented on this page:
 
-1. **Translating empirical data into categories.** National accounts, employment, hours, capital stocks, trade and input–output tables are converted into the rate and mass of surplus value, the composition of capital, necessary labour time and surplus labour, with explicit theoretical decisions (§3 to §13).
-2. **Cross-checking interpretations.** Six currents of the Marxist debate read the same data, in order to see what withstands every reading and what depends on each one (§6). The critical reading of these currents is made from the framework of the doctoral research.
-3. **Recording the state of the productive forces.** The time freed by the relative reduction of necessary labour, and what capital turns it into, is measured alongside profit: it is the material basis of the possibility of disposable time (§9).
+1. **Translating empirical data into categories.** National accounts, employment, hours, capital stocks, trade and input–output tables are converted into the rate and mass of surplus value, the composition of capital, necessary labour time and surplus labour, with explicit theoretical decisions.
+2. **Cross-checking interpretations.** Six currents of the Marxist debate read the same data, in order to see what withstands every reading and what depends on each one. The critical reading of these currents is made from the framework of the doctoral research.
+3. **Recording the state of the productive forces.** The time freed by the relative reduction of necessary labour, and what capital turns it into, is measured alongside profit: it is the material basis of the possibility of disposable time.
 
 The data are interpreted from the standpoint of the Marxian critique of political economy. Profit is a form of appearance of surplus value; surplus value is the unpaid labour of productively exploited workers; the rate of profit is the ratio between surplus value and the total capital advanced, that is, the sum of constant capital and variable capital: pv/(c + v). The mass of surplus value is the product of the rate of surplus value (pv/v, the degree of exploitation) and the number of productively exploited workers.
 

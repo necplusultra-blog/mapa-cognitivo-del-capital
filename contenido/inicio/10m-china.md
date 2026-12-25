@@ -79,7 +79,7 @@ Fuentes: Freedom House, *China Dissent Monitor*, base descargable (chinadissent.
 En el comercio, China sigue cediendo tiempo de trabajo: {{.cn-icio}} mil millones de horas en {{.cn-icio-a}} ({{.cn-icio-p}} % de todas las horas trabajadas en China), menos que los {{.cn-icio00}} mil millones de 2000 ({{.cn-icio-p00}} %). Al mismo tiempo exporta capital: la Franja y Ruta registró en 2025 un récord de 213.500 millones de dólares en contratos de construcción e inversiones (1,4 billones desde 2013), el 43 % en energía y 32.600 millones en metales y minería; África recibió 61.200 millones. Las dos cosas a la vez —ceder valor en el intercambio y exportar capital hacia la mina planetaria— son lo que hace abierto el debate sobre el lugar de China en el imperialismo (véase «Imperialismo y contienda geopolítica»).
 {: .llano }
 
-Fuentes: OCDE, tablas ICIO (2025); cálculo del proyecto; Nedopil (2026).
+Fuentes: OCDE, tablas ICIO (edición 2026); cálculo del proyecto; Nedopil (2026).
 {: .fuente }
 
 ### Lecturas

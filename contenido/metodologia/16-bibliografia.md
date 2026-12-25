@@ -5,7 +5,7 @@ menu: Bibliografía
 ---
 ## Bibliografía
 
-Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fuentes de datos se describen en el [§2](#fuentes).
+Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fuentes de datos se describen en [«Fuentes y frecuencia»](#fuentes).
 
 **Marx**
 

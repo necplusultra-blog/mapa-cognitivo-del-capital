@@ -31,7 +31,7 @@ Fuentes: SIPRI Yearbook 2026, cap. 8; IISS, *The Military Balance*; Wikipedia, �
 :::como ¿Cómo se calcula?
 **Drenaje.** Son dos totales aparte, el del ingreso primario neto (balanza de pagos) y el del servicio de la deuda externa, de las economías de ingreso bajo, mediano bajo y mediano alto del Banco Mundial con datos ese año. No se suman entre sí: los intereses de la deuda externa están en los dos, y el servicio incluye además la amortización de préstamos recibidos, así que no todo es transferencia neta. El paso a horas divide por la hora media mundial (dólares por hora de la masa mundial de plustrabajo) de la estimación central.
 
-**Rivalidad.** Parte de EE.UU. y de China en el total mundial de cada serie; cuando falta un año para uno de los dos (la manufactura de EE.UU. termina en 2021), el panel compara el último año común.
+**Rivalidad.** Parte de EE.UU. y de China en el total mundial de cada serie; cuando falta un año para uno de los dos (la manufactura de EE.UU. termina en 2024), el panel compara el último año común.
 
 **Arsenales, efectivos, bases y guerras.** Ojivas a enero de 2026 (SIPRI). Efectivos en activo, reservas y paramilitares según *The Military Balance* del IISS, recogidos en Wikipedia. Bases: la lista de Wikipedia registra países anfitriones, no bases; para EE.UU., Vine et al. (2021) cuentan unas 750 en al menos 80 países. Guerras: la clasificación de Wikipedia (mayores, 10.000 muertos o más en el año o en el anterior; menores, de 1.000 a 9.999), con los muertos en combate de 2026 hasta el 12 de diciembre.
 

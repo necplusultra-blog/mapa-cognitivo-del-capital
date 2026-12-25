@@ -20,7 +20,7 @@ Sources: Federal Reserve, US Census Bureau, BLS and US Department of Labor (via 
 Today the notebook does not record a general crisis, but a mismatch. Among the highest in their history are {{cu-altas}}. Still calm are {{cu-bajas}}.
 {: .llano }
 
-Products do not find buyers, failures pile up and the stock market is worth almost forty years of earnings. But credit is extended to large companies as if there were no risk, and layoffs have not arrived. Marx noted a similar asymmetry: he expected the money crisis to pass over into industry, and his notebooks show, week by week, that it was easing. That is why the record also matters when it contradicts what is expected.
+New homes do not find buyers, failures pile up and the stock market is worth almost forty years of earnings. But credit is extended to large companies as if there were no risk, and layoffs have not arrived. Marx noted a similar asymmetry: he expected the money crisis to pass over into industry, and his notebooks show, week by week, that it was easing. That is why the record also matters when it contradicts what is expected.
 
 ### Failures by country
 

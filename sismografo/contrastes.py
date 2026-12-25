@@ -138,9 +138,13 @@ def tasa_mundial(desde=2007):
     t = pd.DataFrame({'pais': B, 'crecimiento_capital_pct_anual': (100 * np.log(k.loc[fin, B] / k.loc[desde, B]) / (fin - desde)).values, 'tasa_neta_inicio_pct': 100 * r.loc[desde, B].values,
                       'tasa_neta_fin_pct': 100 * r.loc[fin, B].values, 'aporte_a_la_caida_pct': (100 * ap / D).values}).sort_values('crecimiento_capital_pct_anual').reset_index(drop=True)
     t['cambio_pp'] = t.tasa_neta_fin_pct - t.tasa_neta_inicio_pct; n = len(t) // 3; g = [t.iloc[:n], t.iloc[n:len(t) - n], t.iloc[len(t) - n:]]
+    # por hora trabajada: producto y capital a precios constantes; parte de la ganancia en el producto
+    d['h'] = d.emp * d.avh; d['yh'] = d.rgdpna / d.h; d['kh'] = d.rnna / d.h; yh, kh = T('yh'), T('kh')
+    var = lambda X, x: round(float(100 * (X.loc[fin].reindex(x.pais) / X.loc[desde].reindex(x.pais) - 1).median()))
+    reparto = lambda x: f1(100 * (ls.loc[desde].reindex(x.pais) - ls.loc[fin].reindex(x.pais)).median())
     sin = [c for c in B if c != 'CHN']; ws = K[sin].div(K[sin].sum(axis=1), axis=0); Rs = (ws * r[sin]).sum(axis=1); f1 = lambda x: round(float(x), 1)
     return t.round(2), dict(desde=desde, hasta=fin, paises=len(B), caen=int((t.cambio_pp < 0).sum()), inicio=f1(100 * Rm[desde]), fin=f1(100 * Rm[fin]), sin_china_inicio=f1(100 * Rs[desde]), sin_china_fin=f1(100 * Rs[fin]),
-                            china_pct=round(float(t.loc[t.pais == 'CHN', 'aporte_a_la_caida_pct'].iloc[0])), tercios=[dict(paises=len(x), caen=int((x.cambio_pp < 0).sum()), mediana=f1(x.cambio_pp.median())) for x in g],
+                            china_pct=round(float(t.loc[t.pais == 'CHN', 'aporte_a_la_caida_pct'].iloc[0])), tercios=[dict(paises=len(x), caen=int((x.cambio_pp < 0).sum()), mediana=f1(x.cambio_pp.median()), producto_hora=var(yh, x), capital_hora=var(kh, x), ganancia_pp=reparto(x)) for x in g],
                             china=dict(bruta_2000=f1(100 * br.loc[2000, 'CHN']), bruta=f1(100 * br.loc[fin, 'CHN']), neta_2000=f1(100 * r.loc[2000, 'CHN']), neta=f1(100 * r.loc[fin, 'CHN']), trabajo_2007=f1(100 * ls.loc[2007, 'CHN']), trabajo=f1(100 * ls.loc[fin, 'CHN'])))
 
 

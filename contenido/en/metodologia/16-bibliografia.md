@@ -5,7 +5,7 @@ menu: Bibliography
 ---
 ## Bibliography
 
-All works cited on the site (front page, Reading and Methodology). The data sources are described in [§2](#fuentes). Quotations from works cited in Spanish editions are our translations.
+All works cited on the site (front page, Reading and Methodology). The data sources are described in [‘Sources and frequency’](#fuentes). Quotations from works cited in Spanish editions are our translations.
 
 **Marx**
 

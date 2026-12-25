@@ -139,7 +139,7 @@ escenas:
     valor: '{n} mil M'
     cifra: de horas de plustrabajo en {anio}
     cifra_2: billonarios en el mundo, {anio} (Forbes)
-    glosa_0: 'Con su territorio a la vista, el mapa esconde de dónde sale el plustrabajo. Pulsa «Plustrabajo»:
+    glosa_0: 'Con su territorio a la vista, el mapa esconde de dónde sale el plustrabajo. Pulse «Plustrabajo»:
       cada país pasa a ocupar la superficie de las horas que rinde al capital.'
     glosa_1: Cada país ocupa la superficie de su plustrabajo en 2025. India y China cubren casi la mitad
       de la superficie de las economías medidas; Canadá, Australia y Rusia se encogen.
@@ -152,7 +152,7 @@ escenas:
     titulo: El trabajo que cambia de país
     valor: '{n} mil M'
     cifra: de horas pasan de un país a otro por el comercio ({anio})
-    glosa: 'En el intercambio a igual valor, unos países entregan más horas de las que reciben. El mayor
+    glosa: 'En el intercambio a igual valor de cambio, unos países entregan más horas de las que reciben. El mayor
       traspaso: de {a} a {b}, {n} mil millones de horas.'
     clave_1: 'Una partícula: 10 millones de horas, del que cede…'
     clave_2: …al que recibe
@@ -231,7 +231,7 @@ escenas:
     cifra_1: de litros de agua de la mina vertidos al río entre el 30 de noviembre y el 9 de diciembre, según
       los partes de Anglo American
     glosa: 'El capital toma las fuerzas de la naturaleza como si fueran gratuitas y le devuelve sus desechos:
-      1,9 billones de toneladas de CO₂ desde 1850, la mitad a partir de 1997. Mueve el tiempo: la historia
+      1,9 billones de toneladas de CO₂ desde 1850, la mitad a partir de 1997. Mueva el tiempo: la historia
       empieza en Inglaterra.'
     glosa_1: 'La mina planetaria no sólo extrae cobre: usa el agua como insumo y el río como vertedero. Seis
       plantas de agua potable de Santiago dejaron de captar agua del Mapocho. La emergencia sigue abierta
@@ -767,7 +767,7 @@ escenas:
     cifra: muertes por suicidio por cada 100.000 habitantes en el mundo, {anio} (OMS)
     glosa: Una tasa social, no una suma de casos privados. Unos {n} millones de personas trabajan 49 horas
       o más por semana en los países con registro.
-    nota: Tasa por cada 100.000 habitantes, estandarizada por edad
+    nota: Tasa bruta por cada 100.000 habitantes
   pedagogica:
     rutas:
       nombre: Los barcos
@@ -1506,7 +1506,7 @@ como:
     economías se calcula el comercio en los dos sentidos (sólo la parte
     capitalista de la rama que exporta) y las horas de trabajo directo e indirecto
     que contiene. Si un dólar de lo que el país B vende al país A contiene más
-    horas que un dólar de lo que A vende a B, en el intercambio a igual valor A
+    horas que un dólar de lo que A vende a B, en el intercambio a igual valor de cambio A
     recibe tiempo de trabajo de B: T = V × (h<sub>BA</sub> − h<sub>AB</sub>), con
     V la media del comercio en los dos sentidos. Se dibujan los mayores traspasos
     del año (2000–2024). La suma por país no coincide exactamente con la
@@ -1687,7 +1687,7 @@ recorrido:
       titulo: La tasa de plusvalor
       texto: >-
         El color muestra cuántas horas de plustrabajo rinde cada hora de trabajo
-        necesario. Los puntos pasan a medir la masa de plustrabajo, cien millones de
+        necesario. Los puntos pasan a medir la masa de plustrabajo, diez millones de
         horas cada uno: el tiempo que el capital se apropia sin equivalente.
     - clave: minutos
       titulo: El plustrabajo por habitante
@@ -1699,7 +1699,7 @@ recorrido:
       titulo: El valor cambia de manos en el comercio
       texto: >-
         Los arcos siguen el tiempo de trabajo que pasa de un país a otro cuando
-        cambian mercancías a igual valor: de India hacia EE.UU., China y el
+        cambian mercancías a igual valor de cambio: de India hacia EE.UU., China y el
         Golfo; de China hacia EE.UU., Japón, Corea y Europa; de Vietnam, México
         y Marruecos hacia sus principales compradores. El color muestra qué
         parte de sus horas cede o recibe cada economía.
@@ -1754,7 +1754,7 @@ recorrido:
       texto: >-
         Pese a esa abundancia, unos 660 millones de personas pasan hambre crónica y
         unos 800 millones viven en inseguridad alimentaria grave. El color marca la
-        subalimentación; los puntos, cuántas personas la padecen, cien mil cada uno:
+        subalimentación; los puntos, cuántas personas la padecen, diez mil cada uno:
         India, Nigeria, la RDC, Pakistán, Etiopía. Los círculos pulsantes son la
         catástrofe (fase 5 de la CIF): hambruna confirmada en Gaza y Sudán en 2025,
         también en Sudán del Sur, Yemen, Haití y Malí. Los fuegos de la guerra caen
@@ -1780,7 +1780,7 @@ recorrido:
         equivale a más de la mitad de todo el plustrabajo que la humanidad
         produce en un año.
         El 1 % más rico del mundo tiene el 42 % de la riqueza; el 50 % más
-        pobre, menos del 1 %. Los círculos dorados marcan dónde viven los
+        pobre, el 1 %. Los círculos dorados marcan dónde viven los
         billonarios; los cuadrados, las sedes de las 50 mayores corporaciones;
         los arcos, la ganancia que las corporaciones de la IA se apropian en
         todo el mundo.
@@ -1811,7 +1811,7 @@ recorrido:
     - clave: imperialismo
       titulo: Imperialismo y contienda geopolítica
       texto: >-
-        En 2024 las economías de ingreso bajo y medio pagaron en neto unos 586
+        En 2024 las economías de ingreso bajo y medio pagaron en neto unos 585
         mil millones de dólares de ingreso primario, y en 2025, 1,4 billones de
         servicio de la deuda externa. Nueve Estados tienen 12.187 ojivas
         nucleares. Las guerras en Irán, Ucrania, Gaza, Sudán y el Congo se
@@ -1854,7 +1854,7 @@ recorrido:
       titulo: Veinticinco años
       texto: >-
         De 2000 a 2025, el proletariado productivo pasó de unos 970 a unos 1.440
-        millones de personas y la masa de plustrabajo creció cerca de 46 %.
+        millones de personas y la masa de plustrabajo creció cerca de 45 %.
         Observe cómo se desplaza hacia Asia.
 mina:
   titulo: La mina planetaria, {anio}
@@ -2366,7 +2366,7 @@ imperialismo:
     2024). Los datos del mapa alimentan las dos lecturas: China cede tiempo de
     trabajo en el comercio (ICIO: −78 mil millones de horas en 2024) y paga en
     neto ingreso primario, pero tiene la mayor parte de las patentes del mundo y
-    la mayor parte individual de la manufactura (cerca del 30 %), el arsenal
+    la mayor parte individual de la manufactura (más de una cuarta parte), el arsenal
     nuclear que más crece y bases en el extranjero. Lo que sí es claro es que en
     China imperan las relaciones de producción capitalistas y, por lo tanto,
     predomina la relación de explotación entre el capital y el trabajo vivo; sus

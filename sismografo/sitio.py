@@ -24,7 +24,13 @@ def escribir(ee, mu, dir_site):
         'emp_todo_cc': R['B|a|cc|neta|ppi-incl|K-todo|noutil'], 'emp_ramas_cc': R['B|b|cc|neta|ppi-incl|K-todo|noutil'],
         'emp_intra_cc': R['B|c|cc|neta|ppi-incl|K-todo|noutil'],
         'emp_ramas_cv': R['B|b|cc|neta|ppi-incl|K-todo|noutil|den-KV']}) * 100
-    ref.index.name = 'anio'; _w(f'{d}/eeuu_referencias.json', _rows(ref.round(2)))
+    try:   # nombres de los países para las tablas (código ISO → español e inglés), con los que fija el CMS
+        import pycountry
+        from sismografo.globo import _nombres
+        nom = _nombres(); _w(f'{d}/nombres_paises.json', {p.alpha_3: list(nom(p.alpha_3)) for p in pycountry.countries})
+    except Exception as e:  # noqa: BLE001
+        print('Nombres de los países omitidos:', repr(e))
+    ref.index.name = 'anio'; _w(f'{d}/eeuu_referencias.json', _rows(ref.round(3)))
     cnt = {int(y): 0 for y in R.index}
     for c in P:
         for y in ee['M'].loc[c, 'quiebres']: cnt[int(y)] += 1

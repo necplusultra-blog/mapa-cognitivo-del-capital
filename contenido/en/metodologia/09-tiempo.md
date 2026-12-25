@@ -9,7 +9,7 @@ Variant c is used: production and non-supervisory workers in the productive indu
 
 <div class="f">N = Σ productive employment · H = Σ employment × weekly hours × 52</div>
 
-In the macro-monetary reading, v is the wage actually paid. The rate e = pv/v measured in money, net of depreciation (see §4), therefore expresses the ratio between surplus labour and necessary labour in the working day of these workers:
+In the macro-monetary reading, v is the wage actually paid. The rate e = pv/v measured in money, net of depreciation (see ‘Expanded surplus value’), therefore expresses the ratio between surplus labour and necessary labour in the working day of these workers:
 
 <div class="f">necessary labour = working day / (1 + e) · surplus labour = working day × e / (1 + e)</div>
 

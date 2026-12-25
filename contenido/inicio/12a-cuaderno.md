@@ -20,7 +20,7 @@ Fuentes: Reserva Federal, Oficina del Censo, BLS y Departamento de Trabajo de EE
 Hoy el cuaderno no registra una crisis general, sino un desajuste. Están entre lo más alto de su historia {{cu-altas}}. Y siguen en calma {{cu-bajas}}.
 {: .llano }
 
-Los productos no encuentran comprador, las quiebras se acumulan y la bolsa vale casi cuarenta años de ganancias. Pero el crédito a las grandes empresas presta como si no hubiera riesgo y los despidos no han llegado. Marx anotó una asimetría parecida: esperaba que la crisis del dinero pasara a la industria, y sus cuadernos muestran, semana a semana, que cedía. Por eso el registro vale también cuando contradice lo que se espera.
+Las viviendas nuevas no encuentran comprador, las quiebras se acumulan y la bolsa vale casi cuarenta años de ganancias. Pero el crédito a las grandes empresas presta como si no hubiera riesgo y los despidos no han llegado. Marx anotó una asimetría parecida: esperaba que la crisis del dinero pasara a la industria, y sus cuadernos muestran, semana a semana, que cedía. Por eso el registro vale también cuando contradice lo que se espera.
 
 ### Quiebras por país
 

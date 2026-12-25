@@ -24,7 +24,7 @@ Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: e
 By-industry criterion, from 1948. A composition bar below zero means that capital per unit of variable capital grew and pushed the rate down.
 {: .nota }
 
-From 1972 the value composition can be split into two parts: the technical composition (capital at constant prices per hour of productive labour) and the relative price of capital with respect to the hourly wage. That the first pushes downwards while the second pushes upwards is the observable form of the cheapening of constant capital.
+From 1964 the value composition can be split into two parts: the technical composition (capital at constant prices per hour of productive labour) and the relative price of capital with respect to the hourly wage. That the first pushes downwards while the second pushes upwards is the observable form of the cheapening of constant capital.
 {: .nota }
 
 The same calculation, with the composition split into two parts: how much physical capital there is per hour of labour (it always grows) and how much that capital costs compared with the wage (it falls: machines become cheaper relative to labour).
@@ -141,7 +141,7 @@ Source: Penn World Table 11.0 (employment and annual hours) and World Bank (GDP,
 :::como How is the transfer of hours calculated?
 For each country, h = hours worked in the year (persons employed × annual hours per person employed, Penn World Table 11.0) / GDP in current dollars (World Bank). The average hour content of one dollar of world exports is h<sub>X</sub> = Σ exports × h / Σ exports. A country's net transfer is imports × h<sub>X</sub> − exports × h. The countries with data on hours are used (some 120, from 2005); the income groups are those of the World Bank.
 
-Assumptions: what a country exports embodies the average hours per dollar of its economy, and what it imports, the average content of world exports; intermediate inputs are not traced, which would require a world input–output matrix; all hours worked are counted, not only productive ones. The transfer does not create surplus value: it redistributes it among capitals and national formations.
+Assumptions: what a country exports embodies the average hours per dollar of its economy, and what it imports, the average content of world exports; intermediate inputs are not traced. With them, in ‘Values and prices’, the direction is the same and the figures are much smaller. In addition, all hours worked are counted, not only productive ones. The transfer does not create surplus value: it redistributes it among capitals and national formations.
 :::
 
 ### 6. Share capital and interest-bearing capital

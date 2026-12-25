@@ -15,7 +15,7 @@ The lines in the previous section follow the spirit of each current with a commo
 Sources: values published by each author ('Source' column of the table); series recomputed with BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED) (current vintages). Own calculation.
 {: .fuente }
 
-Index 1982 = 100. Moseley's series begins in 1972 because the wages of production workers by supersector begin in that year; Kliman's, in 1949, because it uses the previous year's capital.
+Index 1982 = 100. Moseley's series begins in 1964 because the wages of production workers by supersector begin in that year; Kliman's, in 1949, because it uses the previous year's capital.
 {: .nota }
 
 **What holds.** Roberts's ‘whole economy’ measure falls {{rp-ro-6582}} between 1965 and 1982 at historical cost ({{rp-ro-cc-6582}} at current cost) and rises {{rp-ro-8297}} between 1982 and 1997 ({{rp-ro-cc-8297}}), almost the same as what he published in 2018. Shaikh and Tonak's rate of surplus value, with the wages of production workers as variable capital, is reproduced in the years that can be compared (1975–1982, with differences of a few hundredths) and keeps rising: from {{rp-st-e82}} in 1982 to {{rp-st-eu}} in {{rp-fin}}. Kliman's before-tax rate at historical cost gives {{rp-kl78}} in 1978 and {{rp-kl01}} in 2001, against the 24% and 12% he reports. Moseley's proportion of unproductive labour (Uf/V) in 1977 is {{rp-uf77}}, the same as he estimated.

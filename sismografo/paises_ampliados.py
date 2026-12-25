@@ -76,12 +76,19 @@ def _modelada(c, anios):
     return tot, ees
 
 
+# Semana media de los ocupados, en horas. Fuera de estos valores hay un error de la fuente: la OIT publica 3,9 horas
+# semanales para Bielorrusia en 2025, frente a 39,1 en 2024 (revisión del 25 dic. 2026).
+HORAS_POSIBLES = (15, 80)
+
+
 def _horas(c, anios):
     h = _ilo(c, 'HOW_TEMP_SEX_ECO_NB_A', DIR_ILO)
     if h.empty or 'classif1' not in h: return None
     hh = h[h.classif1.isin(['ECO_SECTOR_TOTAL', 'ECO_AGGREGATE_TOTAL'])]
     if hh.empty: return None
     s = hh.groupby('time').obs_value.mean()
+    s = s[s.between(*HORAS_POSIBLES)]   # un dato imposible es un error de la fuente: se usa el año válido más cercano
+    if s.empty: return None
     s = s.reindex(sorted(set(s.index) | set(anios))).interpolate(method='index', limit_area='inside').ffill().bfill()
     return s.reindex(anios)
 

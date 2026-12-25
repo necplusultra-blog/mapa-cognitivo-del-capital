@@ -41,6 +41,10 @@ if (LANG === 'en') {
 }
 // Cada página (portada, capítulos) tiene sólo una parte de las secciones: hay() dice si un elemento está; $() devuelve un
 // elemento suelto cuando no está, para que el código de una sección ausente no escriba en ninguna parte.
+// Tablas por país: nombre en lugar del código ISO (nombres_paises.json). SIPRI llama «Trans-European» a Airbus y MBDA.
+let NOMP = {};
+const nombresListos = get('nombres_paises').then((n) => { NOMP = { ...n, 'Trans-European': ['Varios países europeos', 'Several European countries'] }; }).catch(() => {});
+const nombrarPais = (td, c, cola = '') => { const f = () => { td.textContent = (NOMP[c] ? NOMP[c][LANG === 'en' ? 1 : 0] : c) + cola; }; f(); nombresListos.then(f); };
 const hay = (...ids) => ids.some((id) => !!document.getElementById(id));
 const $ = (id) => document.getElementById(id) || Object.assign(document.createElement('div'), { id });
 const set = (id, v) => { const el = $(id); if (el) el.textContent = LANG === 'en' && v != null ? String(v).replace(/(\d)[\s\u00a0]%/g, '$1%') : v; };
@@ -260,7 +264,7 @@ function drawLecturas(ref, masa, mtasas, decadas) {
   const w = mtasas.filter((r) => r.neta_K_con != null), w07 = w.find((r) => r.anio === 2007), wz = w[w.length - 1];
   set('lx-w-07', w07 ? f1(w07.neta_K_con) : '—'); set('lx-w-u', `${f1(wz.neta_K_con)} % en ${wz.anio}`);
   const mi = masa.filter((r) => r.e_intra != null), mz = masa[masa.length - 1];
-  set('lx-e72', f2(mi[0].e_intra)); set('lx-eu', `${f2(mi[mi.length - 1].e_intra)} en ${mi[mi.length - 1].anio}`);
+  set('lx-e72', `${f2(mi[0].e_intra)} en ${mi[0].anio}`); set('lx-eu', `${f2(mi[mi.length - 1].e_intra)} en ${mi[mi.length - 1].anio}`);
   const kv = (a) => { const r = masa.find((q) => q.anio === a); return r ? f2(r.kv_ramas) : '—'; };
   set('lx-kv82', kv(1982)); set('lx-kv00', kv(2000)); set('lx-kvu', `${f2(mz.kv_ramas)} en ${mz.anio}`);
   set('lx-dec-rob', String(decadas.filter((r) => r.clase.startsWith('robusto')).length)); set('lx-dec-n', String(decadas.length));
@@ -334,7 +338,7 @@ function drawFZ(F) {
   if (M.length) {
     const m = M[M.length - 1];
     document.querySelectorAll('.fz-wfin').forEach((e) => { e.textContent = m.anio; });
-    set('fz-wmin', f0(m.min_productivo_dia) + ' min'); set('fz-wnec', f0(m.min_necesario_dia) + ' min'); set('fz-wpct', f0(m.poblacion_pct_mundo) + PCT);
+    set('fz-wmin', f0(m.min_productivo_dia) + ' min'); set('fz-wnec', f0(m.min_necesario_dia) + ' min'); set('fz-wpct', f1(m.poblacion_pct_mundo) + PCT);
     const s2 = [['min_productivo_dia', 'Trabajo productivo'], ['min_plustrabajo_dia', 'de él, plustrabajo'], ['min_necesario_dia', 'de él, trabajo necesario']];
     if (m.min_socialmente_necesario_dia != null) { s2.push(['min_socialmente_necesario_dia', 'Productivo + educación y salud públicas']); set('fz-wsoc', f0(m.min_socialmente_necesario_dia) + ' min'); set('fz-wpub', f0(m.min_educacion_salud_publicas_dia) + ' min'); }
     legend('l-fzw', s2.map((x) => x[1]));
@@ -435,7 +439,7 @@ function drawRP(P) {
   if (tb) {
     tb.replaceChildren();
     const cocientes = ['st_e', 'st_e_ramas', 'mo_rs', 'mo_cc', 'mo_uf', 'mo_us'];
-    const fmt = (r, v) => (v == null ? '—' : r.tipo === 'nivel' ? (cocientes.includes(r.serie) ? f2(v) : f1(v * 100) + PCT) : r.tipo === 'razon' ? f1(v) + PCT : d3.format('+.1f')(v) + PCT);
+    const fmt = (r, v) => (v == null ? '—' : r.tipo === 'nivel' ? (cocientes.includes(r.serie) ? f2(v) : f1(v * 100) + PCT) : d3.format('+.1f')(r.tipo === 'razon' ? v - 100 : v) + PCT);
     P.contraste.filter((r) => r.reconstruido != null).forEach((r) => { const tr = document.createElement('tr');
       [r.autor, r.medida, r.tramo, fmt(r, r.publicado), fmt(r, r.reconstruido), r.juicio, r.fuente].forEach((x) => { const td = document.createElement('td'); td.textContent = x; tr.append(td); }); tb.append(tr); });
   }
@@ -460,7 +464,7 @@ function draw() {
   const last = bandas[bandas.length - 1], b82 = bandas.find((r) => r.anio === 1982);
   set('k-med', f1(last.p50)); set('k-med82', f1(b82.p50));
   const mi = masa.filter((r) => r.e_intra != null);
-  set('k-e', f2(mi[mi.length - 1].e_intra)); set('k-e72', f2(mi[0].e_intra));
+  set('k-e', f2(mi[mi.length - 1].e_intra)); set('k-e72', f2(mi.find((m) => m.anio === 1972).e_intra));
   set('k-masa', f0(masa[masa.length - 1].masa_ramas)); set('k-masa48', f0(masa[0].masa_ramas));
   const cn = mmasa.filter((r) => r.china_pct_K != null);
   set('k-cn', f1(cn[cn.length - 1].china_pct_K) + PCT); set('k-cn00', f1(mmasa.find((r) => r.anio === 2000).china_pct_K) + PCT);
@@ -477,8 +481,10 @@ function draw() {
   const ts = $('t-sens'); ts.replaceChildren();
   sens.forEach((r) => { const tr2 = document.createElement('tr'); [r.configuracion, String(r.quiebres_medios), r.anios_mas_frecuentes].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr2.append(td); }); ts.append(tr2); });
   const tb = $('t-dec'); tb.replaceChildren();
+  // «1940s → 1950s» son en realidad 1948–1949 y 1950–1959: se escriben los años que entran en cada promedio
+  const tramoDec = (t) => t.replace(/–(\d{2})$/, '–20$1').replace(/(\d{4})s/g, (_, d) => `${Math.max(+d, bandas[0].anio)}–${Math.min(+d + 9, last.anio)}`);
   decadas.forEach((r) => { const tr = document.createElement('tr'); const c = r.clase.includes('baja') ? 'down' : r.clase.includes('sube') ? 'up' : 'dep';
-    [[r.tramo], [f1(r.pct_baja) + PCT], [r.clase, c]].forEach(([t, k]) => { const td = document.createElement('td'); td.textContent = t; if (k) td.className = k; tr.append(td); }); tb.append(tr); });
+    [[tramoDec(r.tramo)], [f1(r.pct_baja) + PCT], [r.clase, c]].forEach(([t, k]) => { const td = document.createElement('td'); td.textContent = t; if (k) td.className = k; tr.append(td); }); tb.append(tr); });
   legend('l-masa', ['Por ramas (desde 1948)', 'Corrección intra-rama (desde 1964)']);
   lineChart('c-masa', masa, [{ key: 'masa_ramas', label: 'Por ramas' }, { key: 'masa_intra', label: 'Intra-rama' }], { tipfmt: d3.format(',.0f'), aria: 'Masa de plusvalor en poder de compra' });
   lineChart('c-e', masa, [{ key: 'e_ramas', label: 'Por ramas' }, { key: 'e_intra', label: 'Intra-rama' }], { yfmt: d3.format('.1f'), aria: 'Tasa de plusvalor' });
@@ -526,12 +532,12 @@ function drawHM(H, Pz, meta) {
   lineChart('c-hme', H, se.map(([key, label]) => ({ key, label })), { yfmt: d3.format('.1f'), tipfmt: d3.format('.2f'), prov: Pz.base_wiod + 1, aria: 'Tasa de plusvalor mundial en horas' });
   const fila = (tb, vals) => { const tr = document.createElement('tr'); vals.forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tb.append(tr); };
   const tb = $('t-hm'); tb.replaceChildren();
-  Pz.paises.forEach((r) => fila(tb, [r.pais + (r.china_estimada ? ' (estimado)' : ''), f1(r.obreros_mill), f2(r.e), r.e_neta == null ? '—' : f2(r.e_neta), f1(r.plustrabajo_mill_h / 1000), f1(r.pct) + PCT, r.fuente_e || '—']));
+  Pz.paises.forEach((r) => { fila(tb, [r.pais, f1(r.obreros_mill), f2(r.e), r.e_neta == null ? '—' : f2(r.e_neta), f1(r.plustrabajo_mill_h / 1000), f1(r.pct) + PCT, r.fuente_e || '—']); nombrarPais(tb.lastChild.firstChild, r.pais, r.china_estimada ? (LANG === 'en' ? ' (estimated)' : ' (estimado)') : ''); });
   const ts = $('t-hms'); ts.replaceChildren();
-  (Pz.sensibilidad || []).forEach((r) => fila(ts, [r.anio, r.caso, f0(r.plustrabajo_mmh), f0(r.obreros_mill), (r.diferencia_pct > 0 ? '+' : '') + f1(r.diferencia_pct) + PCT, r.nota || '']));
+  (Pz.sensibilidad || []).forEach((r) => fila(ts, [r.anio, r.caso, f0(r.plustrabajo_mmh), f0(r.obreros_mill), (r.diferencia_pct > 0 ? '+' : '') + f1(r.diferencia_pct) + PCT, LANG === 'en' ? r.nota || '' : (r.nota || '').replace(/(\d)\.(\d)/g, '$1,$2')]));
   const td = $('t-hmd'); td.replaceChildren();
   const g = (x, f) => (x == null ? '—' : f(x));
-  (Pz.diagnostico_ocde || []).forEach((r) => fila(td, [r.pais, g(r.e_wiod_2014, f2), g(r.e_ocde_2014, f2), g(r.N_ocde_sobre_wiod, f2), g(r.H_ocde_sobre_wiod, f2), g(r.r_pwt_2014, f2), g(r.r_ocde_2014, f2), g(r.ultimo_anio_e, String)]));
+  (Pz.diagnostico_ocde || []).forEach((r) => fila(td, [r.pais, g(r.e_wiod_2014, f2), g(r.e_ocde_2014, f2), g(r.N_ocde_sobre_wiod, f2), g(r.H_ocde_sobre_wiod, f2), g(r.r_pwt_2014, f2), g(r.r_ocde_2014, f2), g(r.ultimo_anio_e, String)]) || nombrarPais(td.lastChild.firstChild, r.pais));
   // escenarios de plataformas de transporte y reparto (inicio §10c)
   (Pz.plataformas || []).forEach((r) => {
     const k = r.escenario === 'bajo' ? 'b' : 'a';
@@ -746,7 +752,7 @@ function drawGuerra(GU) {
   if (tb && GU.quinquenio && GU.quinquenio.exportadores) {
     tb.replaceChildren();
     GU.quinquenio.exportadores.slice(0, 12).forEach((r) => { const tr_ = document.createElement('tr');
-      [r.pais, f1(r.pct) + PCT, f0(r.tiv_mill)].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); }); tb.append(tr_); });
+      [r.pais, f1(r.pct) + PCT, f0(r.tiv_mill)].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); }); tb.append(tr_); nombrarPais(tr_.firstChild, r.pais); });
   }
 }
 
@@ -760,7 +766,7 @@ function drawGuerraDetalle(GG) {
     const tb = $('t-armas-empresas');
     if (tb) { tb.replaceChildren();
       GG.empresas.lista.slice(0, 15).forEach((e) => { const tr_ = document.createElement('tr');
-        [e[0], e[1], f0(e[2]), e[3] ? f0(e[2] / e[3] * 100) + PCT : '—'].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); }); tb.append(tr_); }); }
+        [e[0], e[1], f0(e[2]), e[3] ? f0(e[2] / e[3] * 100) + PCT : '—'].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr_.append(td); }); tb.append(tr_); nombrarPais(tr_.children[1], e[1]); }); }
   }
   const ys = Object.keys(GG.muertes_tipo || {}).map(Number), y = ys.length ? String(Math.max(...ys)) : null;
   if (y) { const m = GG.muertes_tipo[y]; const t = (m['1'] || 0) + (m['2'] || 0) + (m['3'] || 0);
@@ -1040,7 +1046,7 @@ function drawAMP(M) {
     if (tg) { tg.replaceChildren();
       G.paises.slice(0, 15).forEach((r) => { const tr = document.createElement('tr');
         [r.pais, r.region_mapa, f2(r.obreros_mill), f2(r.e), r.e_neta == null ? '—' : f2(r.e_neta), f1(r.plustrabajo_mill_h / 1000)]
-          .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tg.append(tr); }); }
+          .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tg.append(tr); nombrarPais(tr.firstChild, r.pais); }); }
   }
   legend('l-amp', ser.map((x) => x[1]));
   lineChart('c-amp', S, ser.map(([key, label]) => ({ key, label })), { tipfmt: d3.format(',.0f'), prov: 2015, aria: 'Masa mundial de plustrabajo: central, sólo las 77 economías medidas por ramas y sólo los 42 países de WIOD' });
@@ -1049,7 +1055,7 @@ function drawAMP(M) {
     tb.replaceChildren();
     M.paises.slice(0, 15).forEach((r) => { const tr = document.createElement('tr');
       [r.pais, f1(r.obreros_mill), f2(r.e), r.e_neta == null ? '—' : f2(r.e_neta), f1(r.plustrabajo_mill_h / 1000), r.fuente_obreros || '—']
-        .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tb.append(tr); });
+        .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tb.append(tr); nombrarPais(tr.firstChild, r.pais); });
   }
 }
 
@@ -1115,7 +1121,9 @@ function drawIA(A, E) {
   const last = A[A.length - 1];
   set('ia-fin', last.anio); set('ia-pct-corp', f1(last.pct_ganancia_ia_en_corporativas) + PCT);
   set('ia-pct-mundo', f1(last.pct_ganancia_ia_en_masa_mundial) + PCT); set('ia-pct-inv', f1(last.pct_inversion_ia_en_inversion_privada) + PCT);
-  const s1 = [['tasa_ia_sobre_activos', 'Grupo IA: ganancia operativa / activos totales'], ['tasa_nfc_hc_sin_ppi', 'No financiero EE.UU. (costo histórico, sin propiedad intelectual)'], ['tasa_nfc_sin_ia', 'No financiero EE.UU. sin el grupo IA']];
+  const t0 = A.find((r) => r.tasa_ia_sobre_capital_fijo != null) || last;
+  set('ia-tf', f0(last.tasa_ia_sobre_capital_fijo)); set('ia-tn', f0(last.tasa_nfc_hc_sin_ppi)); set('ia-ta', f0(last.tasa_ia_sobre_activos) + PCT); set('ia-a0', String(t0.anio)); set('ia-tf0', f0(t0.tasa_ia_sobre_capital_fijo));
+  const s1 = [['tasa_ia_sobre_capital_fijo', 'Grupo IA: ganancia operativa / capital fijo'], ['tasa_ia_sobre_activos', 'Grupo IA: ganancia operativa / activos totales'], ['tasa_nfc_hc_sin_ppi', 'No financiero EE.UU. (costo histórico, sin propiedad intelectual)'], ['tasa_nfc_sin_ia', 'No financiero EE.UU. sin el grupo IA']];
   legend('l-ia1', s1.map((x) => x[1]));
   lineChart('c-ia1', A, s1.map(([key, label]) => ({ key, label })), { yfmt: (v) => v + PCT, tipfmt: (v) => d3.format('.1f')(v) + PCT, aria: 'Tasa de ganancia del grupo IA' });
   const s2 = [['pct_ganancia_ia_en_corporativas', 'Ganancias corporativas de EE.UU.'], ['pct_inversion_ia_en_inversion_privada', 'Inversión privada no residencial de EE.UU.'], ['pct_ganancia_ia_en_masa_mundial', 'Masa mundial de ganancia bruta']];

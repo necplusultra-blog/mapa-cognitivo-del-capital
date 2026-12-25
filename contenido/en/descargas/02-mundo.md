@@ -60,4 +60,4 @@ menu: World
 - [[archivo mundo_horas_ilo_secciones.csv]] Productive share, hours and wage bill by section with the ILO surveys.
 - [[archivo mundo_horas_parte_publica.csv]] Non-capitalist part of education and health by country.
 - [[archivo mundo_horas_calibracion_depreciacion.csv]] Calibration of each country's depreciation.
-- [[archivo mundo_horas_excluidos.csv]] Countries and years excluded because of negative rates of surplus value.
+- [[archivo mundo_horas_excluidos.csv]] Countries and years excluded because their rate of surplus value is negative or above 8.

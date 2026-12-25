@@ -151,7 +151,7 @@ escenas:
     titulo: The labour that changes country
     valor: '{n}bn'
     cifra: hours pass from one country to another through trade ({anio})
-    glosa: 'In exchange at equal value, some countries hand over more hours than they receive. The largest
+    glosa: 'In exchange at equal exchange value, some countries hand over more hours than they receive. The largest
       transfer: from {a} to {b}, {n} billion hours.'
     clave_1: 'One particle: 10 million hours, from the country that cedes…'
     clave_2: …to the one that receives
@@ -764,7 +764,7 @@ escenas:
     cifra: deaths by suicide per 100,000 inhabitants in the world, {anio} (WHO)
     glosa: A social rate, not a sum of private cases. Some {n} million people work 49 hours or more a
       week in the countries with records.
-    nota: Rate per 100,000 inhabitants, age-standardised
+    nota: Crude rate per 100,000 inhabitants
   pedagogica:
     rutas:
       nombre: The ships
@@ -1490,7 +1490,7 @@ como:
     directions (only the capitalist part of the exporting industry) and the hours
     of direct and indirect labour it contains are computed. If a dollar of what
     country B sells to country A contains more hours than a dollar of what A sells
-    to B, in exchange at equal value A receives labour time from B: T = V ×
+    to B, in exchange at equal exchange value A receives labour time from B: T = V ×
     (h<sub>BA</sub> − h<sub>AB</sub>), where V is the mean of trade in both
     directions. The largest transfers of the year are drawn (2000–2024). The sum
     by country does not exactly match the transfer by country in «Values and
@@ -1632,7 +1632,7 @@ recorrido:
     texto: Divided among the whole population, world surplus labour amounts to about 41 minutes a day per inhabitant of the planet. The colour shows each country's share.
   - clave: transferencia
     titulo: Value changes hands in trade
-    texto: 'The arcs follow the labour time that passes from one country to another when they exchange commodities at equal value: from India to the United States, China and the Gulf; from China to the United States, Japan, Korea and Europe; from Vietnam, Mexico and Morocco to their main buyers.'
+    texto: 'The arcs follow the labour time that passes from one country to another when they exchange commodities at equal exchange value: from India to the United States, China and the Gulf; from China to the United States, Japan, Korea and Europe; from Vietnam, Mexico and Morocco to their main buyers.'
   - clave: mina
     titulo: The planetary mine
     texto: 'Flows of extraction run from the periphery to the centres: oil and gas from the Gulf, Russia and Norway; metal ores from Australia, Brazil, Chile, Peru and the DR Congo to China, Japan, Korea and Europe. The colour shows natural resource rents; the squares, where mining labour takes place.'
@@ -1656,7 +1656,7 @@ recorrido:
     texto: >-
       Despite that abundance, some 660 million people suffer chronic hunger and some
       800 million live in severe food insecurity. The colour marks undernourishment;
-      the points, how many suffer it, a hundred thousand each: India, Nigeria, the
+      the points, how many suffer it, ten thousand each: India, Nigeria, the
       DRC, Pakistan, Ethiopia. The pulsing circles are catastrophe (IPC Phase 5):
       famine confirmed in Gaza and Sudan in 2025, also in South Sudan, Yemen, Haiti
       and Mali. The fires of war fall on the same places. Rich countries do not
@@ -1673,7 +1673,7 @@ recorrido:
       since 2000.
   - clave: riqueza
     titulo: Billionaires and monopolies
-    texto: 'In 2026, 3,428 billionaires owned 20.1 trillion dollars, compared with 470 and less than one trillion in 2000. That fortune concentrates social conditions of production and enormous masses of surplus labour already performed, and on the stock market it also anticipates future surplus value. In labour time, it equals more than half of all the surplus labour humanity produces in a year. The richest 1% of the world holds 42% of the wealth; the poorest 50%, less than 1%. The gold circles mark where billionaires live; the squares, the headquarters of the 50 largest corporations; the arcs, the profit that AI corporations appropriate across the world.'
+    texto: 'In 2026, 3,428 billionaires owned 20.1 trillion dollars, compared with 470 and less than one trillion in 2000. That fortune concentrates social conditions of production and enormous masses of surplus labour already performed, and on the stock market it also anticipates future surplus value. In labour time, it equals more than half of all the surplus labour humanity produces in a year. The richest 1% of the world holds 42% of the wealth; the poorest 50%, 1%. The gold circles mark where billionaires live; the squares, the headquarters of the 50 largest corporations; the arcs, the profit that AI corporations appropriate across the world.'
   - clave: salud
     titulo: 'Mental health and suicide'
     texto: 'In 2021 some 723,000 people in the world died by suicide: 9.1 per 100,000 inhabitants, men twice as often as women. So-called mental illness has a social constitution: exploitation does not explain the whole phenomenon, but without it nothing can be understood. The map does not show "more exploitation, more suicide" country by country. The highest rates are in southern Africa, South Korea, Guyana, Suriname and Uruguay, and in the post-Soviet societies of capitalist restoration. Working weeks of 55 hours or more caused some 745,000 deaths in 2016.'
@@ -1682,7 +1682,7 @@ recorrido:
     texto: 'Capital needs labour power to be reproduced, and that reproduction is done mostly by women, unpaid: some 16.4 billion hours a day, three quarters of them by women. Sexuality is constituted by capitalist relations of production: forced sexual exploitation is part of criminal capital, and the sex industry and pornography are branches that produce or appropriate surplus value. In 2025, 47,000 women and girls were killed by a partner or family member. The panel reads the data from three perspectives: Scholz, Federici and Fortunati.'
   - clave: imperialismo
     titulo: 'Imperialism and geopolitical rivalry'
-    texto: 'In 2024 low- and middle-income economies paid out some 586 billion dollars in net primary income, and in 2025 1.4 trillion in external debt service. Nine states hold 12,187 nuclear warheads. The wars in Iran, Ukraine, Gaza, Sudan and the Congo are fought where control of territory connects value chains, the planetary mine and genocide. The panel reads the data through Lenin and Luxemburg, unequal exchange, Harvey, Kurz and the thesis this map is part of.'
+    texto: 'In 2024 low- and middle-income economies paid out some 585 billion dollars in net primary income, and in 2025 1.4 trillion in external debt service. Nine states hold 12,187 nuclear warheads. The wars in Iran, Ukraine, Gaza, Sudan and the Congo are fought where control of territory connects value chains, the planetary mine and genocide. The panel reads the data through Lenin and Luxemburg, unequal exchange, Harvey, Kurz and the thesis this map is part of.'
   - clave: reaccion
     titulo: 'New forms of reaction'
     texto: 'Parties in the new reaction’s networks —Patriots for Europe, ECR, ESN, the Madrid Forum, CPAC and the Shield of the Americas— lead the government in seven countries, among them the US, Italy and Argentina. They are not to be confused with the states where capitalist modernisation has not developed in the form of liberal mediations: they grow above all within those mediations. The panel shows the debate about their nature, the networks, the tech oligarchs and the border regime.'
@@ -1701,7 +1701,7 @@ recorrido:
       The arcs follow the value these economies cede or receive.
   - clave: tiempo
     titulo: Twenty-five years
-    texto: From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 46%. Watch it shift towards Asia.
+    texto: From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 45%. Watch it shift towards Asia.
 mina:
   titulo: The planetary mine, {anio}
   parrafo: 'Martín Arboleda (2020) calls the extractive system of late capitalism the «planetary mine»: zones of extraction scattered across the planet, tied by logistical chains to the centres of processing and accumulation. The arcs show the largest flows of coal, oil and gas, metal ores, other mining and basic metals between pairs of countries (US${total} bn among the countries in the table); the squares, hours worked in mining; the labels, the largest producers of each key mineral and their share of world production (World Mining Data); the colour, natural resource rents.'
@@ -1884,7 +1884,7 @@ imperialismo:
   l_kurz: "<b>Kurz.</b> In <i>Weltordnungskrieg</i> (2003), Kurz affirms the existence of a crisis imperialism that no longer conquers territories to expand valorisation, but administers the decomposition of the capitalist mode of production. The US acts as the \"ideal total imperialist\" policing the world order of value, and \"wars of world order\" are waged against zones capital can no longer integrate. Kurz read present-day wars and the closing of borders across the world as the manifestation of a stark neo-imperialist competition on the basis of a capitalism undergoing desubstantialisation. As I point out in the \"Reading\" section of this Cognitive Map of Capital, Kurz's theory of collapse through desubstantialisation is highly problematic, although it has a moment of truth. In this case, Kurz clearly sees the proliferation of a new quality of violence within a world crisis of capitalist civilisation, a violence that manifests itself not only in the proliferation of genocide, war between nations and the terrorism of para-state actors, but also in the brutalisation of patriarchy on a global scale as a concomitant consequence of the crisis of capital."
   l_propia: "<b>The thesis's reading.</b> Against Kurz's collapsism, my thesis work holds that world capitalism is not collapsing. Rather, it is restructuring itself on a planetary scale, reconstituting its immanent limits, straining them ever further, at a higher stage of productivity and destructiveness. Those limits assert themselves on the countertendencies to the tendential fall of the rate of profit in three distinct and juxtaposed ways: the asymptotic approach to necessary labour, the reposition of the immanent barriers on an enlarged scale on the basis of a higher stage of productivity, and the transfer or anticipation of surplus value not yet produced. Contemporary imperialism articulates those three ways: for example, the superexploitation intrinsic to world value chains; the expansion of the planetary mine to new territories; and debt, fictitious capital and unequal exchange, which shift surplus value from some countries to others or anticipate it. In this movement the reconstitution of the conditions of capital accumulation becomes ever harder to tell apart from catastrophe, since the permanent state of war in which we are currently immersed emerges from the social relations that found the totality of capital, and Gaza thus stands revealed as the paradigm of a new political economy of genocide, carried out through the planned destruction of surplus populations with industry's most advanced means. From Kurz it keeps, although on a different theoretical foundation that overcomes his ideology of collapse, the idea of a crisis neo-imperialism – qualitatively distinct from the \"classical\" imperialism analysed by Lenin and Luxemburg, while retaining some of its fundamental determinations."
   h_china: 'China in the rivalry'
-  china: 'The debate is open. For some, China is already a rising imperialist power challenging US hegemony (for example, Hung, 2022). For others, it remains an economy that cedes value on the world market, and the rivalry does not make it imperialist (for example, Li, 2008; Tricontinental, 2024). The map''s data feed both readings: China cedes labour time in trade (ICIO: −78 billion hours in 2024) and pays out net primary income, yet it has most of the world''s patents and the largest single share of manufacturing (about 30%), the fastest-growing nuclear arsenal and bases abroad. What is clear is that capitalist relations of production prevail in China and, therefore, the relation of exploitation between capital and living labour predominates; its specific characteristics will be the object of later research.'
+  china: 'The debate is open. For some, China is already a rising imperialist power challenging US hegemony (for example, Hung, 2022). For others, it remains an economy that cedes value on the world market, and the rivalry does not make it imperialist (for example, Li, 2008; Tricontinental, 2024). The map''s data feed both readings: China cedes labour time in trade (ICIO: −78 billion hours in 2024) and pays out net primary income, yet it has most of the world''s patents and the largest single share of manufacturing (more than a quarter), the fastest-growing nuclear arsenal and bases abroad. What is clear is that capitalist relations of production prevail in China and, therefore, the relation of exploitation between capital and living labour predominates; its specific characteristics will be the object of later research.'
   h_rivalidad: 'US–China rivalry: share of the world total'
   r_pib: 'GDP (purchasing power parity)'
   r_manuf: 'manufacturing'

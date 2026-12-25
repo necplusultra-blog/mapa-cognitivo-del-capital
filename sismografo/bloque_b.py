@@ -120,6 +120,9 @@ def _mundo(hm):
     for nombre, ajuste in (('Central (con B3 y B4)', b3 - b4), ('Convención de las cuentas (sin B3 ni B4)', 0 * b3),
                            ('Sólo B3: + renta comercial', b3), ('Sólo B4: − servicios financieros de los hogares', -b4)):
         e2 = (Q.e_sin_ajuste_b + ajuste * k).clip(lower=0.01)
+        if 'panel' in Q and Q.panel.notna().any():   # mismo tope que en la central: la e máxima de los 42 países ese año
+            emax = Q.anio.map(e2[Q.panel.isna()].groupby(Q.anio[Q.panel.isna()]).max())
+            e2 = e2.where(Q.panel.isna() | (e2 <= emax), emax)
         Q['_pl'] = Q.horas_mill * e2 / (1 + e2)
         g = Q.groupby('anio').agg(pl=('_pl', 'sum'), h=('horas_mill', 'sum'))
         for y, r in g.iterrows():

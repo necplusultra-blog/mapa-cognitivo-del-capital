@@ -60,4 +60,4 @@ menu: Mundo
 - [[archivo mundo_horas_ilo_secciones.csv]] Proporción productiva, horas y masa salarial por sección con las encuestas de la OIT.
 - [[archivo mundo_horas_parte_publica.csv]] Parte no capitalista de la educación y la salud por país.
 - [[archivo mundo_horas_calibracion_depreciacion.csv]] Calibración de la depreciación de cada país.
-- [[archivo mundo_horas_excluidos.csv]] Países y años excluidos por tasas de plusvalor negativas.
+- [[archivo mundo_horas_excluidos.csv]] Países y años excluidos porque su tasa de plusvalor es negativa o mayor que 8.

@@ -26,7 +26,7 @@ Fuentes: WIOD: tablas insumo-producto nacionales y Cuentas Socioeconómicas 2016
 
 ### Quién cede valor y quién se lo apropia ({{.tf-anio}}, {{.tf-n}} países)
 
-Precio/valor por debajo de 1: la rama vende por debajo del valor que produce y cede plusvalor a otras ramas. Por encima de 1: vende por encima y se apropia plusvalor producido en otras partes. Marx esperaba que las ramas con mucho capital por trabajador (composición alta) vendieran por encima de su valor, y las de mucho trabajo vivo, por debajo. La tabla lo confirma: la agricultura, la pesca, el textil y la hotelería ceden valor; la refinación de petróleo, la minería, la energía, los metales y la química se lo apropian.
+Precio/valor por debajo de 1: la rama vende por debajo del valor que produce y cede plusvalor a otras ramas. Por encima de 1: vende por encima y se apropia plusvalor producido en otras partes. Marx esperaba que las ramas con mucho capital por trabajador (composición alta) vendieran por encima de su valor, y las de mucho trabajo vivo, por debajo. La tabla lo confirma en buena parte: el textil y la hotelería, de composición baja, ceden valor; la refinación de petróleo, la minería y la energía, las de composición más alta, se lo apropian, y también la química y los metales. La agricultura y la pesca se apartan de la regla: tienen bastante capital por unidad de salario y son las que más ceden, porque allí trabajan millones de productores por cuenta propia a quienes el mercado paga muy poco por cada hora.
 {: .llano }
 
 [[tabla t-tf-ramas: Rama | Precio / valor | Composición K/v (mediana)]]
@@ -36,7 +36,7 @@ Precio/valor promedio de los 43 países, ponderado por la producción. Composici
 
 ### Trabajo incorporado en el comercio exterior (miles de millones de horas)
 
-Cuántas horas de trabajo ajeno recibe cada país por su comercio, contando también el trabajo contenido en los insumos de lo que exporta e importa. Positivo: el país recibe en sus importaciones más horas de las que entrega en sus exportaciones, a igual valor en dólares. Los países de altos ingresos reciben; China e India entregan.
+Cuántas horas de trabajo ajeno recibe cada país por su comercio, contando también el trabajo contenido en los insumos de lo que exporta e importa. Positivo: el país recibe en sus importaciones más horas de las que entrega en sus exportaciones, a igual precio en dólares. Los países de altos ingresos reciben; China e India entregan.
 {: .llano }
 
 [[leyenda l-tf-com]]
@@ -67,7 +67,7 @@ Fuentes: OCDE: tablas insumo-producto mundiales (ICIO, edición 2026) y empleo p
 Fuentes: OCDE: ICIO (edición 2026) y TiM 2025; Penn World Table 11.0; Banco Mundial (clasificación por ingreso). Cálculo propio.
 {: .fuente }
 
-Miles de millones de horas. Positivo: el país recibe en sus importaciones más horas de las que entrega en sus exportaciones, a igual valor en dólares.
+Miles de millones de horas. Positivo: el país recibe en sus importaciones más horas de las que entrega en sus exportaciones, a igual precio en dólares.
 {: .nota }
 
 </div>

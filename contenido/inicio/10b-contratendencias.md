@@ -24,7 +24,7 @@ Fuentes: BEA: cuentas nacionales (NIPA), PIB por industria y activos fijos; BLS:
 Criterio por ramas, desde 1948. Una barra de la composición por debajo de cero significa que el capital por unidad de capital variable creció y presionó la tasa hacia abajo.
 {: .nota }
 
-Desde 1972 la composición en valor puede separarse en dos partes: la composición técnica (capital a precios constantes por hora de trabajo productivo) y el precio relativo del capital respecto del salario por hora. Que la primera empuje hacia abajo mientras la segunda empuja hacia arriba es la forma observable del abaratamiento del capital constante.
+Desde 1964 la composición en valor puede separarse en dos partes: la composición técnica (capital a precios constantes por hora de trabajo productivo) y el precio relativo del capital respecto del salario por hora. Que la primera empuje hacia abajo mientras la segunda empuja hacia arriba es la forma observable del abaratamiento del capital constante.
 {: .nota }
 
 El mismo cálculo, con la composición separada en dos partes: cuánto capital físico hay por hora de trabajo (crece siempre) y cuánto cuesta ese capital comparado con el salario (baja: las máquinas se abaratan respecto del trabajo).
@@ -141,7 +141,7 @@ Fuente: Penn World Table 11.0 (ocupados y horas anuales) y Banco Mundial (PIB y 
 :::como ¿Cómo se calcula la transferencia de horas?
 Para cada país, h = horas trabajadas en el año (ocupados × horas anuales por ocupado, Penn World Table 11.0) / PIB en dólares corrientes (Banco Mundial). El contenido medio en horas de un dólar de exportaciones mundiales es h<sub>X</sub> = Σ exportaciones × h / Σ exportaciones. La transferencia neta de un país es importaciones × h<sub>X</sub> − exportaciones × h. Se usan los países con datos de horas (unos 120, desde 2005); los grupos de ingreso son los del Banco Mundial.
 
-Supuestos: lo que un país exporta incorpora las horas por dólar promedio de su economía, y lo que importa, el contenido medio de las exportaciones mundiales; no se rastrean los insumos intermedios, para lo que haría falta una matriz insumo-producto mundial; se cuentan todas las horas trabajadas, no sólo las productivas. La transferencia no crea plusvalor: lo redistribuye entre capitales y formaciones nacionales.
+Supuestos: lo que un país exporta incorpora las horas por dólar promedio de su economía, y lo que importa, el contenido medio de las exportaciones mundiales; no se rastrean los insumos intermedios. Con ellos, en «Valores y precios», la dirección es la misma y las cifras son mucho menores. Además, se cuentan todas las horas trabajadas, no sólo las productivas. La transferencia no crea plusvalor: lo redistribuye entre capitales y formaciones nacionales.
 :::
 
 ### 6. Capital accionario y capital que devenga interés

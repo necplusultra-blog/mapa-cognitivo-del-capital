@@ -26,7 +26,7 @@ Sources: WIOD: national input–output tables and Socio-Economic Accounts 2016 (
 
 ### Who cedes value and who appropriates it ({{.tf-anio}}, {{.tf-n}} countries)
 
-Price/value below 1: the industry sells below the value it produces and cedes surplus value to other industries. Above 1: it sells above and appropriates surplus value produced elsewhere. Marx expected industries with much capital per worker (high composition) to sell above their value, and those with much living labour, below. The table confirms it: agriculture, fishing, textiles and hotels and restaurants cede value; petroleum refining, mining, energy, metals and chemicals appropriate it.
+Price/value below 1: the industry sells below the value it produces and cedes surplus value to other industries. Above 1: it sells above and appropriates surplus value produced elsewhere. Marx expected industries with much capital per worker (high composition) to sell above their value, and those with much living labour, below. The table largely confirms it: textiles and hotels and restaurants, with low composition, cede value; petroleum refining, mining and energy, those with the highest composition, appropriate it, as do chemicals and metals. Agriculture and fishing depart from the rule: they have a good deal of capital per unit of wages and are the ones that cede most, because millions of self-employed producers work there whom the market pays very little for each hour.
 {: .llano }
 
 [[tabla t-tf-ramas: Industry | Price / value | Composition K/v (median)]]

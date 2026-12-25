@@ -35,7 +35,9 @@ It depends a great deal. Hours of necessary labour in a 40-hour week, in the US,
 
 China explains {{.cx-t-chn}} of the fall between {{.cx-t-a}} and {{.cx-t-u}}. Without it, the net rate still goes from {{.cx-t-s0}} to {{.cx-t-s1}} (with it, from {{.cx-t-0}} to {{.cx-t-1}}), and it declines in {{.cx-t-caen}} of {{.cx-t-n}} countries. It is deeper where capital grew most:
 
-[[tabla t-cx-tasa: Countries, by how much their capital grew | How many | In how many it falls | Change in the rate (points, median)]]
+[[tabla t-cx-tasa: Countries, by how much their capital grew | How many | In how many it falls | Change in the rate (points) | Output per hour | Capital per hour]]
+
+Medians for each group. It is not that labour yields less there: in the third that accumulates most, output per hour rises by {{.cx-t-ph}} and capital per hour by {{.cx-t-kh}}, while the division between wages and profits hardly changes.
 
 One clarification on China: the rate often quoted on this site, from {{.cx-t-b0}} in 2000 to {{.cx-t-b1}}, is gross. Net of depreciation, like the world rate, it goes from {{.cx-t-n0}} to {{.cx-t-n1}}.
 

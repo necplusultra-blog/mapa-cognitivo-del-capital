@@ -21,7 +21,7 @@ estadios:
     sale_desde: 1973
     sale_hasta: 2005
     abarata: Vivienda, alimentos, automóviles y electrodomésticos producidos en serie. La reproducción de la clase obrera entra entera en la circulación del capital.
-    sostiene: 'La población campesina que absorben las industrias nuevas, sobre un capital que la crisis y la guerra habían desvalorizado. La explotación apenas sube, porque el salario crece con la productividad.'
+    sostiene: 'La población campesina que absorben las industrias nuevas, sobre un capital que la crisis y la guerra habían desvalorizado. La tasa de plusvalor no sube, porque el salario crece con la productividad.'
     traba: El capital fijo crece más rápido que el trabajo vivo que lo mueve, y el pleno empleo da fuerza a las luchas obreras. La tasa de ganancia cae.
     crisis: '1973'
   - nombre: Tercer estadio
@@ -30,7 +30,7 @@ estadios:
     entra_hasta: 1995
     sale_desde: 2008
     sale_hasta: 2040
-    abarata: Las cadenas mundiales llevan la industria adonde la fuerza de trabajo cuesta menos. China se proletariza.
+    abarata: Las cadenas mundiales llevan la industria adonde la fuerza de trabajo cuesta menos. China e India se proletarizan.
     sostiene: 'Todas empujan a la vez y a escala mundial: salario comprimido, máquinas más baratas, cientos de millones de nuevos proletarios, cadenas mundiales y crédito que anticipa plusvalor.'
     traba: La población que queda por incorporar se reduce, y la deuda anticipa un plusvalor que no llega a producirse.
     crisis: '2008'
@@ -51,7 +51,7 @@ crisis:
   - 2008
 figura:
   voz: 'Seis series de 1750 a hoy sobre un mismo eje de tiempo: técnica, producto por hora, jornada, explotación, industria mundial y CO₂, con los estadios como franjas que se superponen'
-  ayuda: Pasa el cursor por la figura para leer cada año. Pulsa un estadio para iluminar su tiempo.
+  ayuda: Pase el cursor por la figura para leer cada año. Pulse un estadio para iluminar su tiempo.
   crisis: Crisis
   tecnica: La técnica llega al mundo
   tecnica_nota: 'Luz: parte de la población mundial en países alcanzados. Cifra: años hasta la mitad'

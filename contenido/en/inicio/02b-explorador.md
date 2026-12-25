@@ -12,11 +12,11 @@ The fan above summarises hundreds of measurements; here each one can be looked a
 
 [[explorador]]
 
-Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED); Federal Reserve: capacity utilisation (G.17) and inventories (Z.1, via FRED). Own calculation of 288 main specifications (1948–) and 64 of the within-industry family (1972–).
+Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED); Federal Reserve: capacity utilisation (G.17) and inventories (Z.1, via FRED). Own calculation of 288 main specifications (1948–) and 64 of the within-industry family (1964–).
 {: .fuente }
 
 :::como How is this chart calculated?
-Each specification is the annual rate r = numerator / denominator defined by its decisions (see the [methodology, §5](methodology.html#multiverso)). The chosen series is divided by its own period average and multiplied by 100, as in the fan; the within-industry specifications begin in 1964 and their average is taken from that year. The background fan (10th–90th and 25th–75th percentiles and median) is that of the 288 main specifications. The breaks are those the Bai–Perron procedure detects in that specification (methodology, §7). Levels are given in per cent, not normalised.
+Each specification is the annual rate r = numerator / denominator defined by its decisions (see the [methodology](methodology.html#multiverso)). The chosen series is divided by its own period average and multiplied by 100, as in the fan; the within-industry specifications begin in 1964 and their average is taken from that year. The background fan (10th–90th and 25th–75th percentiles and median) is that of the 288 main specifications. The breaks are those the Bai–Perron procedure detects in that specification (see the methodology). Levels are given in per cent, not normalised.
 
 The downloadable table has one row per specification, with its decisions in words, the rate (%) in 1948, 1982 and the latest year, and the break years. This way of setting out every reasonable combination of decisions, rather than a single estimate, is what Steegen, Tuerlinckx, Gelman and Vanpaemel (2016) call multiverse analysis.
 :::

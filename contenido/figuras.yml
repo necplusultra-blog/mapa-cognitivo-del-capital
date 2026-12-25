@@ -37,7 +37,7 @@ figuras:
     pie: Miles de millones de horas al año, contando el trabajo contenido en los insumos. Por encima de cero, el país recibe más trabajo del que entrega; por debajo, entrega más del que recibe.
   - clave: rupturas
     titulo: Los años en que el detector pone un quiebre en la tasa de ganancia de EE.UU.
-    pie: La altura indica en cuántas especificaciones el detector pone un quiebre ese año. En series sin ninguno, pone casi los mismos.
+    pie: La altura indica en cuántas especificaciones el detector pone un quiebre ese año. En series simuladas sin ninguno, pone tantos como aquí.
   - clave: ia
     titulo: Lo que se apropian las ocho corporaciones de la inteligencia artificial
     pie: Su parte, en porcentaje, de las ganancias corporativas y de la inversión privada de EE.UU., y de la masa mundial de ganancia bruta.

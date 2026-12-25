@@ -412,7 +412,9 @@ EXPR_EN = [('miles de millones USD', 'USD billions'), ('costo corriente', 'curre
            ('% del PIB', '% of GDP'), ('% del ingreso', '% of income'), ('% del excedente', '% of surplus'), ('% de la ganancia', '% of profit'),
            ('% del valor agregado', '% of value added'), ('% de K', '% of K'), ('USD 2017 / h', '2017 USD / h'), ('ρ de Spearman', 'Spearman ρ'),
            ('parte salarial', 'labour share'), ('h recibidas', 'h received'), ('h entregadas', 'h delivered'), ('h prod.', 'prod. h'),
-           ('h nec.', 'nec. h'), ('h plus.', 'surpl. h'), ('h púb.', 'pub. h'), ('población', 'population'), ('millones', 'millions'),
+           ('h nec.', 'nec. h'), ('h plus.', 'surpl. h'), ('h púb.', 'pub. h'), ('población', 'population'), ('millones de horas', 'million hours'), ('miles de eventos', 'thousand events'), ('% de la masa bruta', '% of the gross mass'),
+           ('sigue a las hectáreas de coca', 'follows the hectares of coca'), ('sigue a las hectáreas de amapola', 'follows the hectares of poppy'), ('sigue a los usuarios', 'follows the number of users'),
+           ('sigue a las incautaciones', 'follows seizures'), ('sigue al volumen', 'follows volume'), ('víctimas × horas', 'victims × hours'), ('millones', 'millions'),
            ('(índice)', '(index)'), ('índice', 'index'), ('hist.', 'hc'), ('oper.', 'op.'), ('activos', 'assets'), ('sin CHN', 'excl. CHN'),
            ('neta', 'net'), ('neto', 'net'), ('VAN', 'NVA'), ('EBE', 'NOS'), ('100 = promedio', '100 = average'), ('quiebre', 'break')]
 

@@ -11,7 +11,7 @@ The analysis follows Marx's six counteracting causes (*Capital*, Volume III, ch.
 
 <div class="f">Δln r = Δln e − Δln(K/V)</div>
 
-From 1972, with the hours of productive workers, the value composition is separated into a technical composition and a relative price:
+From 1964, with the hours of productive workers, the value composition is separated into a technical composition and a relative price:
 
 <div class="f">K/V = (K<sub>real</sub> / H) · (P<sub>K</sub> / w) · P<sub>K</sub> = K<sub>current cost</sub> / (quantity index × K<sub>2017</sub> / 100) · w = V / H</div>
 
@@ -23,7 +23,7 @@ The quantity index and the stock at current cost are those of the BEA's private 
 
 <div class="f">h<sub>X</sub> = Σ<sub>j</sub> X<sub>j</sub> h<sub>j</sub> / Σ<sub>j</sub> X<sub>j</sub> · T<sub>i</sub> = M<sub>i</sub> · h<sub>X</sub> − X<sub>i</sub> · h<sub>i</sub></div>
 
-T > 0 indicates appropriation of alien labour time. The years with at least 100 countries with hours are included (from 2005). It is an approximation without intermediate inputs; a world input-output matrix (OECD ICIO) would make it possible to trace the hours content of each flow (intercambio_horas.csv, intercambio_horas_paises.csv).
+T > 0 indicates appropriation of alien labour time. The years with at least 100 countries with hours are included (from 2005). It is an approximation without intermediate inputs; with the OECD world tables (ICIO), which do trace the origin of inputs, the measurement is in the chapter ‘Values and prices’ (intercambio_horas.csv, intercambio_horas_paises.csv).
 
 **Indicators by countertendency.**
 
@@ -36,4 +36,4 @@ T > 0 indicates appropriation of alien labour time. The years with at least 100 
 | Foreign trade | profits received from the rest of the world; world trade to GDP; net transfer of hours by country and income group | BEA (B933RC, A051RC), World Bank, PWT |
 | Share capital and interest-bearing capital | financial profits; net interest and dividends of non-financial corporations; net equity issuance; market value of equities and debt of non-financial corporations relative to GDP | BEA (A587RC, A445RC, B471RC, W326RC, B467RC, A466RC, A455RC), Federal Reserve Z.1 |
 
-**Limitations.** The value of labour power is not observed: the real wage is an indication, not a measure of its distance from value. The intensity of labour, platform work and the extension of the working day beyond paid hours do not yet have indicators. The transfer of hours through foreign trade does not trace intermediate inputs.
+**Limitations.** The value of labour power is not observed: the real wage is an indication, not a measure of its distance from value. The intensity of labour has only survey indicators, and platform work only scenarios (chapter ‘Countertendencies and the criminal branch’, ‘What hours do not see’); the extension of the working day beyond paid hours has none. The transfer of hours through foreign trade does not trace intermediate inputs.

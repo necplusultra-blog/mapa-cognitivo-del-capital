@@ -20,7 +20,7 @@ To these is added a baseline, **business, all productive** (variant a), which do
 
 All of them are net, include intellectual property, include neither inventories nor a utilisation adjustment, and use all capital. They are definitions ‘in the manner of’ the authors; the replication of their series, with each author's own definition and current data, is in the [next section](#replicacion). The diagnoses the site attributes to each current summarise their published theses; the critical reading of all six is that of the doctoral research and is in the [Reading](lectura.html#seis-lecturas).
 
-**References** (all works cited on the site are in the [bibliography, §16](#bibliografia)).
+**References** (all works cited on the site are in the [bibliography](#bibliografia)).
 - Carchedi, G. and Roberts, M. (2022). *Capitalism in the 21st Century: Through the Prism of Value*. London: Pluto Press.
 - Duménil, G. and Lévy, D. (2004). *Capital Resurgent: Roots of the Neoliberal Revolution*. Cambridge (MA): Harvard University Press.
 - Duménil, G. and Lévy, D. (2011). *The Crisis of Neoliberalism*. Cambridge (MA): Harvard University Press.

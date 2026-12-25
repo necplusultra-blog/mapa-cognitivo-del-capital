@@ -31,7 +31,7 @@ Sources: SIPRI Yearbook 2026, ch. 8; IISS, *The Military Balance*; Wikipedia, "L
 :::como How is it calculated?
 **Drain.** These are two separate totals, one for net primary income (balance of payments) and one for external debt service, for the World Bank's low, lower-middle and upper-middle income economies with data that year. They are not added together: interest on external debt is in both, and debt service also includes repayment of loans received, so not all of it is a net transfer. Conversion to hours divides by the world average hour (dollars per hour of the world mass of surplus labour) of the central estimate.
 
-**Rivalry.** US and Chinese shares of the world total of each series; when a year is missing for one of the two (US manufacturing ends in 2021), the panel compares the latest common year.
+**Rivalry.** US and Chinese shares of the world total of each series; when a year is missing for one of the two (US manufacturing ends in 2024), the panel compares the latest common year.
 
 **Arsenals, personnel, bases and wars.** Warheads as of January 2026 (SIPRI). Active personnel, reserves and paramilitaries from the IISS *Military Balance*, as collected on Wikipedia. Bases: the Wikipedia list records host countries, not bases; for the US, Vine et al. (2021) count some 750 in at least 80 countries. Wars: Wikipedia's classification (major, 10,000 or more deaths in the current or previous year; minor, 1,000 to 9,999), with combat deaths in 2026 up to 12 December.
 

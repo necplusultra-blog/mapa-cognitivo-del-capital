@@ -11,7 +11,7 @@ Se siguen las seis causas contrarrestantes de Marx (*El Capital*, Libro III, cap
 
 <div class="f">Δln r = Δln e − Δln(K/V)</div>
 
-Desde 1972, con las horas de los obreros productivos, la composición en valor se separa en una composición técnica y un precio relativo:
+Desde 1964, con las horas de los obreros productivos, la composición en valor se separa en una composición técnica y un precio relativo:
 
 <div class="f">K/V = (K<sub>real</sub> / H) · (P<sub>K</sub> / w) · P<sub>K</sub> = K<sub>costo corriente</sub> / (índice de cantidad × K<sub>2017</sub> / 100) · w = V / H</div>
 
@@ -23,7 +23,7 @@ El índice de cantidad y el stock a costo corriente son los del capital fijo pri
 
 <div class="f">h<sub>X</sub> = Σ<sub>j</sub> X<sub>j</sub> h<sub>j</sub> / Σ<sub>j</sub> X<sub>j</sub> · T<sub>i</sub> = M<sub>i</sub> · h<sub>X</sub> − X<sub>i</sub> · h<sub>i</sub></div>
 
-T > 0 indica apropiación de tiempo de trabajo ajeno. Se incluyen los años con al menos 100 países con horas (desde 2005). Es una aproximación sin insumos intermedios; una matriz insumo-producto mundial (OCDE ICIO) permitiría rastrear el contenido en horas de cada flujo (intercambio_horas.csv, intercambio_horas_paises.csv).
+T > 0 indica apropiación de tiempo de trabajo ajeno. Se incluyen los años con al menos 100 países con horas (desde 2005). Es una aproximación sin insumos intermedios; con las tablas mundiales de la OCDE (ICIO), que sí rastrean el origen de los insumos, la medición está en el capítulo «Valores y precios» (intercambio_horas.csv, intercambio_horas_paises.csv).
 
 **Indicadores por contratendencia.**
 
@@ -36,4 +36,4 @@ T > 0 indica apropiación de tiempo de trabajo ajeno. Se incluyen los años con 
 | Comercio exterior | ganancias recibidas del resto del mundo; comercio mundial sobre PIB; transferencia neta de horas por país y grupo de ingreso | BEA (B933RC, A051RC), Banco Mundial, PWT |
 | Capital accionario y que devenga interés | ganancias financieras; intereses netos y dividendos de las no financieras; emisión neta de acciones; valor de mercado de las acciones y deuda de las no financieras sobre el PIB | BEA (A587RC, A445RC, B471RC, W326RC, B467RC, A466RC, A455RC), Reserva Federal Z.1 |
 
-**Limitaciones.** El valor de la fuerza de trabajo no se observa: el salario real es un indicio, no una medida de su distancia al valor. La intensidad del trabajo, el trabajo de plataformas y la extensión de la jornada fuera de las horas pagadas todavía no tienen indicadores. La transferencia de horas por comercio exterior no rastrea los insumos intermedios.
+**Limitaciones.** El valor de la fuerza de trabajo no se observa: el salario real es un indicio, no una medida de su distancia al valor. La intensidad del trabajo sólo tiene indicadores de encuesta y el trabajo de plataformas, escenarios (capítulo «Contratendencias y rama criminal», «Lo que las horas no ven»); la extensión de la jornada fuera de las horas pagadas no tiene ninguno. La transferencia de horas por comercio exterior no rastrea los insumos intermedios.

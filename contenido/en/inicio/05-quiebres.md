@@ -17,7 +17,7 @@ Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: e
 
 ### Breaks, or one year’s resemblance to the next?
 
-One year’s rate of profit closely resembles that of the year before. In series of that kind, the detector finds breaks even when there are none. To see how much that effect weighs, it was applied to thousands of simulated series with the same resemblance and without any break: it finds {{.cx-sin}} per series, almost as many as in the real ones ({{.cx-obs}}). That is why these years describe the shape of the curves but do not prove a change of epoch.
+One year’s rate of profit closely resembles that of the year before. In series of that kind, the detector finds breaks even when there are none. To see how much that effect weighs, it was applied to thousands of simulated series with the same resemblance and without any break: it finds {{.cx-sin}} per series, as many as in the real ones ({{.cx-obs}}). That is why these years describe the shape of the curves but do not prove a change of epoch.
 {: .llano }
 
 [[tabla t-cx-sens: Configuration | Breaks per specification | In simulated series without any | Most frequent years (no. of specifications)]]

@@ -64,6 +64,19 @@ def _pwt_dep(dir_datos):
     return pd.DataFrame()
 
 
+def _tope_depreciacion(X, P):
+    """La depreciación sobre el PIB de una economía de fuera de WIOD no supera la máxima de los 42 países medidos ese
+    año, igual que su tasa de plusvalor (revisión del 25 dic. 2026). La PWT da a Venezuela un desgaste de hasta el 95 %
+    del PIB, porque el PIB se derrumbó y el capital registrado no: con esa cifra, su plusvalor neto sería negativo."""
+    dmax = P.groupby(['variante', 'anio']).dep_pib.max().rename('dmax')
+    X = X.join(dmax, on=['variante', 'anio'])
+    t = X.dep_pib > X.dmax
+    X.loc[t, 'dep_pib'] = X.loc[t, 'dmax']
+    X.loc[t, 'r'] = X.loc[t, 'dep_pib'] * (1 + X.loc[t, 'e'])
+    X.loc[t, 'fuente_r'] = X.loc[t, 'fuente_r'].astype(str) + '; con tope en la máxima de los 42'
+    return X.drop(columns='dmax')
+
+
 def _china_params(y, piv, share_ees):
     """China: WIOD no distingue asalariados. Se toma de la OIT el total de asalariados y se asigna a las ramas no
     agrícolas en proporción a su ocupación WIOD (la agricultura china es casi enteramente familiar):
@@ -202,6 +215,7 @@ def calcular(dir_datos, dir_out, ligero=False):
         if not X_amp.empty:
             # tope: la e de una economía nueva no supera la máxima de los 42 países medidos en ese año y variante
             emax = P.groupby(['variante', 'anio']).e.max().rename('emax')
+            X_amp = _tope_depreciacion(X_amp, P)
             X_amp = X_amp.join(emax, on=['variante', 'anio'])
             tope = X_amp.e > X_amp.emax
             X_amp.loc[tope, 'e'] = X_amp.loc[tope, 'emax']
@@ -219,6 +233,7 @@ def calcular(dir_datos, dir_out, ligero=False):
         X_res, diag_res = resto_mundo.calcular(dir_datos, X_amp, existentes)
         if not X_res.empty:
             emax = P.groupby(['variante', 'anio']).e.max().rename('emax')
+            X_res = _tope_depreciacion(X_res, P)
             X_res = X_res.join(emax, on=['variante', 'anio'])
             tope = X_res.e > X_res.emax
             X_res.loc[tope, 'e'] = X_res.loc[tope, 'emax']
@@ -294,7 +309,7 @@ def calcular(dir_datos, dir_out, ligero=False):
                                     plustrabajo_mmh=tot2 * (1 + t.pct_masa_mundial / 100), obreros_mill=ob2,
                                     diferencia_pct=t.pct_masa_mundial,
                                     nota='plustrabajo producido por las drogas, la minería, la tala y la pesca ilegales, la explotación sexual forzada y el trabajo '
-                                         'forzado en ramas legales (inicio §10d); proporción medida sobre la masa de 2024; no entra en la central por solapamientos'))
+                                         'forzado en ramas legales (capítulo «Contratendencias y rama criminal»); proporción medida sobre la masa de 2024; no entra en la central por solapamientos'))
                 if esc == 'alto':
                     filas_c.append(dict(anio=y2, caso='Con la rama criminal, el trabajo forzado y la renta tratada como producida: escenario alto',
                                         plustrabajo_mmh=tot2 * (1 + t.productivo_pct_masa / 100), obreros_mill=ob2,
