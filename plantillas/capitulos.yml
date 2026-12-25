@@ -88,7 +88,7 @@ capitulos:
       antagonismo: { escena: antagonismo, mirada: [16, 60, .82, 9, -3], lado: .20, foto: antagonismo-2 }
       reaccion: { escena: reaccion, mirada: [28, -40, .84, 10, 0], lado: .20, foto: reaccion }
   - clave: posible
-    archivo: { es: el-tiempo-que-ya-existe.html, en: the-time-that-already-exists.html }
+    archivo: { es: el-tiempo-disponible-que-ya-existe.html, en: the-disposable-time-that-already-exists.html }
     secciones: [posible, por-que-no]
     tierra: { escena: plustrabajo, mirada: [-8, 18, .82, 10, 4], lado: .16, foto: posible, rotulos: false }
 documentos:   # la apertura de cada página de texto

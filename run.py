@@ -137,7 +137,7 @@ if __name__ == '__main__':
         posible.calcular(out, descarga=not a.sin_descarga, site=os.path.join(RAIZ, 'site'))   # site/data/posible.json: las horas del mundo y las palancas (inicio §14a)
         telefono.calcular(out, site=os.path.join(RAIZ, 'site'))   # site/data/telefono.json: el trabajo que contiene un teléfono (inicio §13a–13c)
     except Exception as e:  # noqa: BLE001
-        print('El tiempo que ya existe y Un teléfono omitidos:', repr(e))
+        print('El tiempo disponible que ya existe y Un teléfono omitidos:', repr(e))
     import glob, shutil
     desc = os.path.join(RAIZ, 'site', 'descargas'); os.makedirs(desc, exist_ok=True)
     files = sorted(glob.glob(os.path.join(out, '*.csv')))

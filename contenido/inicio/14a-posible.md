@@ -1,5 +1,5 @@
 ---
-seccion: "14a El tiempo que ya existe: la semana"
+seccion: "14a El tiempo disponible que ya existe: la semana"
 id: posible
 menu: Cuántas horas bastarían
 ---

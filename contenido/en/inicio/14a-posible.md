@@ -1,5 +1,5 @@
 ---
-seccion: "14a The time that already exists: the week"
+seccion: "14a The disposable time that already exists: the week"
 id: posible
 menu: How many hours would be enough
 ---

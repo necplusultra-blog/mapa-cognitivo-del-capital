@@ -1,5 +1,5 @@
 ---
-seccion: "14b The time that already exists: why it is not free"
+seccion: "14b The disposable time that already exists: why it is not free"
 id: por-que-no
 menu: Why that time is not free
 ---

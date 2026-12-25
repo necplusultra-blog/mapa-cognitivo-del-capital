@@ -1,4 +1,4 @@
-// Capítulo «El tiempo que ya existe»: la semana de 168 horas, las seis palancas y las ramas del trabajo del mundo.
+// Capítulo «El tiempo disponible que ya existe»: la semana de 168 horas, las seis palancas y las ramas del trabajo del mundo.
 // Datos: data/posible.json (sismografo/posible.py). Textos: contenido/posible.yml, en #textos-posible.
 (() => {
   const nodo = document.getElementById('textos-posible'); if (!nodo) return;
@@ -45,5 +45,5 @@
   }
   function cifras(J) { const s = (i, v) => document.querySelectorAll('#' + i + ',.' + i).forEach(e => e.textContent = v), h = cuenta(J, NADA).semana, n = h * J.capital.parte / 100; s('ps-total', F[1](J.horas_mm / 1e3)); s('ps-cuid', F[Math.round(J.cuidados_mm / 100) % 10 ? 1 : 0](J.cuidados_mm / 1e3)); s('ps-sem', F[0](h)); s('ps-sem-b', F[0](h)); s('ps-nec', F[0](n)); s('ps-plus', F[0](Math.round(h) - Math.round(n))); s('ps-min', F[0](cuenta(J, TODO).semana)); s('ps-anio', J.anio); }
   fetch((ES ? '' : '../') + 'data/fuerzas.json', { cache: 'no-cache' }).then(r => r.json()).then(Z => { const U = Z.eeuu, a = $('ps-fz'), b = $('ps-fz-a'); if (a) a.textContent = F[0](U[U.length - 1].necesario_nivel_inicial_h); if (b) b.textContent = U[0].anio; }).catch(() => {});
-  fetch((ES ? '' : '../') + 'data/posible.json', { cache: 'no-cache' }).then(r => r.json()).then(J => { cifras(J); figura(J); }).catch(e => { console.error('El tiempo que ya existe, sin datos', e); $('c-ps-semana')?.closest('figure')?.remove(); });
+  fetch((ES ? '' : '../') + 'data/posible.json', { cache: 'no-cache' }).then(r => r.json()).then(J => { cifras(J); figura(J); }).catch(e => { console.error('El tiempo disponible que ya existe, sin datos', e); $('c-ps-semana')?.closest('figure')?.remove(); });
 })();

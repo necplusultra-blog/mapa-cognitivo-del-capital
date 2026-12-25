@@ -321,7 +321,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Global Burden of Disease Collaborative Network (2024). *Global Burden of Disease Study 2023 (GBD 2023) Results*. Seattle: Institute for Health Metrics and Evaluation (IHME). https://vizhub.healthdata.org/gbd-results/
 - IPC (2026). *Global: Acute Food Insecurity Country Data* [latest analysis by country; downloaded on 11 December 2026]. Humanitarian Data Exchange, CC0. https://data.humdata.org/dataset/global-acute-food-insecurity-country-data
 
-**Crisis notebook, One phone and The time that already exists (chapters of the same names)**
+**Crisis notebook, One phone and The disposable time that already exists (chapters of the same names)**
 
 - Apple Inc. (2025). *Form 10-K* for the fiscal year ended 27 September 2025. Washington, DC: US Securities and Exchange Commission (SEC).
 - Apple Inc. (2026). *Form 10-K* for the fiscal year ended 26 September 2026. Washington, DC: SEC. https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm

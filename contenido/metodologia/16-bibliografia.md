@@ -321,7 +321,7 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 - Global Burden of Disease Collaborative Network (2024). *Global Burden of Disease Study 2023 (GBD 2023) Results*. Seattle: Institute for Health Metrics and Evaluation (IHME). https://vizhub.healthdata.org/gbd-results/
 - IPC (2026). *Global: Acute Food Insecurity Country Data* [último análisis por país; descargado el 11 de diciembre de 2026]. Humanitarian Data Exchange, CC0. https://data.humdata.org/dataset/global-acute-food-insecurity-country-data
 
-**Cuaderno de la crisis, un teléfono y el tiempo que ya existe (capítulos del mismo nombre)**
+**Cuaderno de la crisis, un teléfono y el tiempo disponible que ya existe (capítulos del mismo nombre)**
 
 - Apple Inc. (2025). *Form 10-K* del año fiscal terminado el 27 de septiembre de 2025. Washington, D.C.: Comisión de Bolsa y Valores de EE.UU. (SEC).
 - Apple Inc. (2026). *Form 10-K* del año fiscal terminado el 26 de septiembre de 2026. Washington, D.C.: SEC. https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm

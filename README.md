@@ -27,7 +27,7 @@ Versión en inglés británico (*Cognitive Map of Capital*): https://necplusultr
 - **Globo** (pestaña `globo.html`, `sismografo/globo.py`, `sismografo/globo_escenas.py`): representación planetaria, en una esfera giratoria (three.js), con veinte escenas, mapa a medida y recorrido guiado, del proletariado productivo, la masa de plustrabajo, la tasa de plusvalor y las transferencias de valor de las 181 economías de la estimación central, 2000–2025, con los países productores de la rama criminal. No hace cálculos nuevos: reúne los resultados ya publicados.
 - **Cuaderno de la crisis** (`sismografo/cuaderno.py`): dieciocho series trimestrales desde 1967 con las rúbricas de los *Krisenhefte* de Marx, cada una comparada con su propia historia y sin índice compuesto; quiebras por país y recortes fechados.
 - **Un teléfono** (`herramientas/telefono.py`, `sismografo/telefono.py`): las horas de trabajo que contiene un iPhone, por pieza, país y rama, y quién recibe su precio.
-- **El tiempo que ya existe** (`sismografo/posible.py`): las horas de trabajo del mundo por rama y cuántas bastarían con la técnica de hoy, según seis palancas con supuestos declarados.
+- **El tiempo disponible que ya existe** (`sismografo/posible.py`): las horas de trabajo del mundo por rama y cuántas bastarían con la técnica de hoy, según seis palancas con supuestos declarados.
 
 Los resultados muestran la manifestación fenoménica de determinaciones categoriales; no las demuestran.
 

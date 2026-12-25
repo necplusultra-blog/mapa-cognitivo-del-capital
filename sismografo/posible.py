@@ -1,4 +1,4 @@
-"""El tiempo que ya existe (24 dic. 2026): cuántas horas trabaja el mundo, en qué, y cuántas bastarían con lo que ya hay.
+"""El tiempo disponible que ya existe (24 dic. 2026): cuántas horas trabaja el mundo, en qué, y cuántas bastarían con lo que ya hay.
 
 No es un plan ni una previsión: es aritmética sobre las horas que el mundo trabaja hoy. Cada palanca cambia una sola cosa y se
 puede quitar. Todas parten de que se produce lo mismo que hoy, salvo donde se dice otra cosa.
@@ -52,7 +52,7 @@ def descargar():
             d = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=90).read())[1]
             L += [(k, x['countryiso3code'], int(x['date']), x['value']) for x in d if x['value'] is not None and x['countryiso3code']]
         except Exception as e:  # noqa: BLE001
-            print('El tiempo que ya existe: sin descarga de', s, repr(e)[:100]); return
+            print('El tiempo disponible que ya existe: sin descarga de', s, repr(e)[:100]); return
     pd.DataFrame(L, columns=['serie', 'pais', 'anio', 'valor']).to_csv(os.path.join(CACHE, 'banco_mundial.csv'), index=False)
 
 

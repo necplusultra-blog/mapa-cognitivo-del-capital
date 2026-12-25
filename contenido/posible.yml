@@ -1,4 +1,4 @@
-# Textos de la figura del capítulo «El tiempo que ya existe». Se editan en Pages CMS («El tiempo que ya existe: figura») o aquí.
+# Textos de la figura del capítulo «El tiempo disponible que ya existe». Se editan en Pages CMS («El tiempo disponible que ya existe: figura») o aquí.
 # Los párrafos del capítulo están en contenido/inicio/ (14a y 14b). {n}, {m}, {p} son cifras que inserta el sitio: no borrarlas. Las claves no se cambian.
 palancas:
   tecnica:
@@ -50,7 +50,7 @@ rotulos:
   trabajo: Trabajar
   cuidados: Cuidar
   resto: Lo demás
-  nuevo: Tiempo que ya existe
+  nuevo: Tiempo disponible que ya existe
   mujer: Mujeres
   hombre: Hombres
   cuidado_dato: '{n} h por semana'

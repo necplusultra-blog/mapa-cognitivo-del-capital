@@ -1,5 +1,5 @@
 ---
-seccion: "14b El tiempo que ya existe: por qué no es libre"
+seccion: "14b El tiempo disponible que ya existe: por qué no es libre"
 id: por-que-no
 menu: Por qué ese tiempo no es libre
 ---

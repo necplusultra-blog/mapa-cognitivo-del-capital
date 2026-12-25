@@ -280,7 +280,7 @@ content:
             label: "Cuaderno de la crisis"
             type: string
           - name: posible
-            label: "El tiempo que ya existe"
+            label: "El tiempo disponible que ya existe"
             type: string
           - name: vida
             label: "Reproducción de la vida"
@@ -438,7 +438,7 @@ content:
             label: "Crisis notebook"
             type: string
           - name: posible
-            label: "The time that already exists"
+            label: "The disposable time that already exists"
             type: string
           - name: vida
             label: "Reproduction of life"
@@ -996,7 +996,7 @@ content:
             type: string
 
   - name: posible
-    label: "El tiempo que ya existe: figura"
+    label: "El tiempo disponible que ya existe: figura"
     type: file
     path: contenido/posible.yml
     format: yaml
@@ -1729,7 +1729,7 @@ content:
             type: string
 
   - name: posible_en
-    label: "El tiempo que ya existe: figura (inglés)"
+    label: "El tiempo disponible que ya existe: figura (inglés)"
     type: file
     path: contenido/en/posible.yml
     format: yaml

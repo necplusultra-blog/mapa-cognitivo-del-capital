@@ -1,4 +1,4 @@
-# Textos en inglés de la figura del capítulo «El tiempo que ya existe» (The time that already exists). Se editan en Pages CMS o aquí.
+# Textos en inglés de la figura del capítulo «El tiempo disponible que ya existe» (The disposable time that already exists). Se editan en Pages CMS o aquí.
 # Los párrafos están en contenido/en/inicio/ (14a y 14b). {n}, {m}, {p} son cifras que inserta el sitio: no borrarlas. Las claves no se cambian.
 palancas:
   tecnica:
@@ -50,7 +50,7 @@ rotulos:
   trabajo: Working
   cuidados: Caring
   resto: Everything else
-  nuevo: Time that already exists
+  nuevo: Disposable time that already exists
   mujer: Women
   hombre: Men
   cuidado_dato: '{n} h a week'
