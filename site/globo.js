@@ -513,9 +513,11 @@ async function iniciar() {
   }
 
   // ---------- cámara
-  let vuelo = null; const DIST = () => innerWidth < 860 ? 6.6 : (est.cajon && innerWidth < 1800 ? 1.16 : 1) * (3.5 + 1.3 * Math.max(0, 1.6 - innerWidth / innerHeight));
+  // columna a un lado y globo al otro: pantallas anchas y también el teléfono acostado (las mismas medidas que en globo.css)
+  const alLado = () => innerWidth >= 860 || !MARCO && innerWidth >= 600 && innerHeight <= 500;
+  let vuelo = null; const DIST = () => !alLado() ? 6.6 : (est.cajon && innerWidth < 1800 ? 1.16 : 1) * (3.5 + 1.3 * Math.max(0, 1.6 - innerWidth / innerHeight));
   // inclinación y giro de la mirada: la cámara levanta la vista y el horizonte entra en cuadro
-  let inc = 0, gir = 0; const mira = () => { const fo = !MARCO && actual().focos && actual().focos[est.foco], v = MARCO && MARCO.ver || fo && fo[6] && [0, 0, 0, ...fo[6]] || actual().ver || [], k = innerWidth < 860 ? .35 : est.cajon ? .6 : 1; return [(v[3] || 0) * k * Math.PI / 180, (v[4] || 0) * k * Math.PI / 180]; };
+  let inc = 0, gir = 0; const mira = () => { const fo = !MARCO && actual().focos && actual().focos[est.foco], v = MARCO && MARCO.ver || fo && fo[6] && [0, 0, 0, ...fo[6]] || actual().ver || [], k = !alLado() ? .35 : est.cajon ? .6 : 1; return [(v[3] || 0) * k * Math.PI / 180, (v[4] || 0) * k * Math.PI / 180]; };
   const esf = (la, lo, d) => { const r = Math.PI / 180; return new THREE.Vector3(Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r), Math.cos(la * r) * Math.cos(lo * r)).multiplyScalar(d); };
   const volar = (la, lo, d = DIST(), t = 1900) => { if (quieto) { cam.position.copy(esf(la, lo, d)); return; } vuelo = { a: cam.position.clone(), b: esf(la, lo, d), t0: performance.now(), t }; };
   const dibujarReloj = s => s.reloj ? s.reloj.dib() : s.meses ? dibujarPulso() : s.fijo ? 0 : dibujarSerie();
@@ -526,7 +528,7 @@ async function iniciar() {
   // en pantallas anchas el globo se corre para dejar sitio al texto y, si está abierto, al panel; en el teléfono, un poco hacia arriba
   let corr = .165;
   const corrMeta = () => { if (MARCO && MARCO.corr != null) return MARCO.corr; const w = innerWidth, l = Math.min(400, w * .31); return est.cajon ? (l + (w - 430 - l) / 2) / w - .5 : .165; };
-  function correr1(x) { const w = innerWidth, h = innerHeight; corr += (corrMeta() - corr) * x; if (w >= 860) cam.setViewOffset(w, h, -w * corr, h * (MARCO && MARCO.alza != null ? MARCO.alza : .03), w, h); else cam.setViewOffset(w, h, 0, h * .06, w, h); cam.updateProjectionMatrix(); LZ.tono.cen.value.set(.5 + (w >= 860 ? corr * .7 : 0), .52); }
+  function correr1(x) { const w = innerWidth, h = innerHeight; corr += (corrMeta() - corr) * x; if (alLado()) cam.setViewOffset(w, h, -w * corr, h * (MARCO && MARCO.alza != null ? MARCO.alza : .03), w, h); else cam.setViewOffset(w, h, 0, h * .06, w, h); cam.updateProjectionMatrix(); LZ.tono.cen.value.set(.5 + (alLado() ? corr * .7 : 0), .52); }
   addEventListener('resize', encuadre);
 
   // ---------- estado → página
@@ -554,7 +556,7 @@ async function iniciar() {
     if (MARCO) return; const tel = innerWidth < 861, ley = est.leyenda ?? (!tel && !est.cajon && !ped()), tx = est.texto !== false || !tel, L = $('lectura'), H = $('hoja');
     document.body.classList.toggle('sin-texto', !tx); $('clave').hidden = !ley; $('colores').hidden = !$('clave').innerHTML && $('mas').hidden; $('b-clave').hidden = !$('clave').innerHTML; $('b-clave').textContent = X('interfaz.leyenda'); $('b-clave').setAttribute('aria-expanded', ley); $('b-hoja').textContent = X(tx ? 'interfaz.ocultar_texto' : 'interfaz.leer_texto'); $('b-hoja').setAttribute('aria-expanded', tx);
     const tope = Math.max(...['titulo', 'cifra', 'formas'].map(i => $(i).getBoundingClientRect().bottom)); document.documentElement.style.setProperty('--tope', Math.round(tope) + 'px');
-    const q = tel ? H : L; (tel ? L : H).classList.remove('sigue'); q.classList.toggle('sigue', q.scrollHeight - q.scrollTop - q.clientHeight > 8); medirZonas();
+    const q = tel ? H : L; (tel ? L : H).classList.remove('sigue'); [q, $('colores')].forEach(e => e.classList.toggle('sigue', e.scrollHeight - e.scrollTop - e.clientHeight > 8)); medirZonas();
   }
   // los botones de la escena: las tres superficies del plustrabajo, o los lugares y miradas de las que tienen focos
   function botones(s) { const k = s.focos ? s.id : 'formas'; if (botones.k === k) return; botones.k = k; const f = $('formas'); f.classList.toggle('focos', !!s.focos);
@@ -713,7 +715,7 @@ async function iniciar() {
     if (!est.foto && innerWidth >= 860) { const d = (vuelo ? vuelo.b : cam.position).clone().setLength(Math.max(O.minDistance, DIST() * (actual().focos ? actual().focos[est.foco][3] : actual().ver && actual().ver[2] || 1))); if (quieto) cam.position.copy(d); else vuelo = { a: cam.position.clone(), b: d, t0: performance.now(), t: 700 }; }
   }
   ['panel', 'capas'].forEach(k => { $('b-' + k).onclick = () => cajon(k); $('p-' + k).onclick = () => { if (est.cajon !== k) cajon(k); }; });
-  $('b-clave').onclick = () => { est.leyenda = $('clave').hidden; hoja(); }; $('b-hoja').onclick = () => { est.texto = est.texto === false; hoja(); }; ['lectura', 'hoja'].forEach(i => $(i).addEventListener('scroll', hoja, { passive: true })); $('lejos').addEventListener('toggle', hoja); document.fonts?.ready.then(hoja);
+  $('b-clave').onclick = () => { est.leyenda = $('clave').hidden; hoja(); }; $('b-hoja').onclick = () => { est.texto = est.texto === false; hoja(); }; ['lectura', 'hoja', 'colores'].forEach(i => $(i).addEventListener('scroll', hoja, { passive: true })); $('lejos').addEventListener('toggle', hoja); document.fonts?.ready.then(hoja);
   $('cierra-cajon').onclick = () => cajon(est.cajon); $('volver').onclick = () => escena(est.escena);
 
   // ---------- recorrido guiado: los pasos y textos de globo.yml
