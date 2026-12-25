@@ -2,7 +2,7 @@
 window.MAPA_TEXTOS = {
  "cabecera": {
   "titulo_pestana": "Map — Cognitive Map of Capital",
-  "descripcion": "Interactive figure of the project: the set of possible calculations of the rate of profit according to the theoretical decisions of contemporary Marxist literature, for the United States and the world, with their structural breaks and the series published on the site.",
+  "descripcion": "Interactive figure of the project: the set of possible calculations of the rate of profit according to the theoretical decisions of contemporary Marxist literature, for the United States and the world, with their trend breaks and the series published on the site.",
   "saltar": "Skip to panel",
   "antetitulo": "Interactive figure · Cognitive Map of Capital",
   "titulo": "The set of possible calculations of the rate of profit in the United States and the world according to the different theoretical decisions of contemporary Marxist literature",
@@ -81,8 +81,8 @@ window.MAPA_TEXTOS = {
     "nombre": "Breaks",
     "titulo": "The years in which the trend changes",
     "cifra": "{q}",
-    "que": "calculations record a structural break in {anioq}, the year with most coincidences",
-    "texto": "Each row is a calculation and each spark, a year in which its trend breaks. When the sparks of many rows line up, the break does not depend on one particular theoretical decision. No cut-off is set in advance.",
+    "que": "calculations record a trend break in {anioq}, the year with most coincidences",
+    "texto": "Each row is a calculation and each spark, a year in which its trend breaks. When the sparks of many rows line up, the calculations turn at the same time. That describes the shape of the curves and does not prove a rupture. In series of this kind, the detector finds almost as many breaks by chance.",
     "nota": "Bars: calculations with a break in each year, out of {n}."
    },
    "mundo": {
@@ -148,10 +148,10 @@ window.MAPA_TEXTOS = {
     "titulo": "When does the course change?",
     "cifra": "{anioq}",
     "que": "is the year in which most threads change course: {q} of {n}",
-    "texto": "Now each thread is a row. A red spark marks a year in which its trend changes: it was rising and starts to fall, or the other way round, or its pace changes. If the sparks of many rows fall in the same year, the change does not depend on a single way of calculating.",
+    "texto": "Now each thread is a row. A red spark marks a year in which its trend changes: it was rising and starts to fall, or the other way round, or its pace changes. If the sparks of many rows fall in the same year, many ways of calculating turn at the same time.",
     "pista": "Look for other columns of sparks and see which year the bars mark.",
     "pensar": "{anioq} comes after the oil crisis of 1973 and a world recession. What was happening in your country at the time?",
-    "lejos": "The changes are found by a statistical method, not by a person: many cut-offs are tried and the one that best describes the curve is kept (BIC criterion). A coincidence does not say why it happened: that is for history to explain."
+    "lejos": "The changes are found by a statistical method, not by a person: many cut-offs are tried and the one that best describes the curve is kept (BIC criterion). The method has a flaw: because each year resembles the one before, it finds almost as many changes in curves made at random. A coincidence is a clue, not a proof; what happened is for history to explain."
    },
    "relieve": {
     "nombre": "The landscape",
@@ -199,7 +199,7 @@ window.MAPA_TEXTOS = {
   "leyenda_eje": "axis of categorial exposition (01–05)",
   "leyenda_decision_eeuu": "theoretical decision, US (A)",
   "leyenda_decision_mundo": "theoretical decision, world (B)",
-  "leyenda_especificacion": "one calculation over time and its structural breaks",
+  "leyenda_especificacion": "one calculation over time and its trend breaks",
   "leyenda_crisis": "year with a break in at least half of the calculations",
   "leyenda_empalme": "SIC → NAICS statistical splice",
   "leyenda_serie": "series published in a section of the site (C)",
@@ -227,7 +227,7 @@ window.MAPA_TEXTOS = {
   "curva_opciones": "median of each option against the whole set",
   "curva_rama": "median of this branch against the whole set",
   "base_100": "100 = period average",
-  "quiebres": "structural breaks detected",
+  "quiebres": "trend breaks detected",
   "ninguno": "none",
   "quiebres_rama": "breaks per year in the {n} calculations of this branch",
   "ruta": "decisions taken up to here",
@@ -275,7 +275,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "niveles",
     "titulo": "Reading the rings of A",
-    "texto": "Each numbered ring corresponds to a decision, from the centre outwards; the key says which. After the leaves comes the <strong>outer band</strong>: each calculation extended over time, with its structural breaks in red."
+    "texto": "Each numbered ring corresponds to a decision, from the centre outwards; the key says which. After the leaves comes the <strong>outer band</strong>: each calculation extended over time, with its trend breaks in red."
    },
    {
     "clave": "bifurcacion",
@@ -290,7 +290,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "anillo",
     "titulo": "The outer band of time",
-    "texto": "Each spoke extends a calculation from 1948 (inside) to the latest year (outside). The <strong>red</strong> dots are its structural breaks. When the dots of many calculations line up in an arc, the break withstands the theoretical decisions; the red arcs mark the years in which at least half record one."
+    "texto": "Each spoke extends a calculation from 1948 (inside) to the latest year (outside). The <strong>red</strong> dots are its trend breaks. When the dots of many calculations line up in an arc, they turn at the same time, though that does not prove a rupture; the red arcs mark the years in which at least half record one."
    },
    {
     "clave": "empalmes",
@@ -330,7 +330,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "registro",
     "titulo": "D · Spread and breaks",
-    "texto": "Below, the US calculations over time: bands of the 10th–90th and 25th–75th percentiles (100 = each calculation’s period average), the median and, in red bars, how many calculations record a structural break each year."
+    "texto": "Below, the US calculations over time: bands of the 10th–90th and 25th–75th percentiles (100 = each calculation’s period average), the median and, in red bars, how many calculations record a trend break each year."
    },
    {
     "clave": "explorar",
@@ -372,17 +372,17 @@ window.MAPA_TEXTOS = {
   "empalme_nombre": "Statistical splice",
   "d_eje_y": "index (100 = average)",
   "d_leyenda": "bands: 10th–90th and 25th–75th percentiles · line: median",
-  "d_barras": "bars: calculations with a structural break in the year (of {n})",
+  "d_barras": "bars: calculations with a trend break in the year (of {n})",
   "titulo_a": "United States: {n} calculations of the rate of profit, {y0}–{y1}",
   "sub_a": "Inner rings: theoretical decisions · outer band: each calculation over time",
   "titulo_b": "World: {n} calculations with the Penn World Table, {y0}–{y1}",
   "sub_b": "Same layout as A; outer bars: countries included",
   "titulo_c": "Published series, by section ({n})",
-  "titulo_d": "Spread of the US calculations and structural breaks, {y0}–{y1}",
+  "titulo_d": "Spread of the US calculations and trend breaks, {y0}–{y1}",
   "leyenda_anillos": "Rings of A, from the centre outwards",
   "leyenda_hojas": "calculations (leaves)",
   "leyenda_corona": "outer band: years {y0}–{y1}",
-  "leyenda_quiebre": "structural break",
+  "leyenda_quiebre": "trend break",
   "leyenda_crisis": "year with breaks in ≥ 50%",
   "leyenda_empalme": "SIC → NAICS splice",
   "pie": "Cognitive Map of Capital · data: {fecha}",
@@ -409,6 +409,6 @@ window.MAPA_TEXTOS = {
   "empalme_subtitulo": "changes of industrial classification in the US series",
   "empalme_descripcion": "The BEA series change classification (SIC → NAICS). Each splice uses an explicit level factor; the dashed arcs in the outer band of panel A mark those years.",
   "enlace_empalmes": "methodology: splices",
-  "aria": "Figure of the cognitive map of capital: (A) decision tree and time record of the calculations of the US rate of profit; (B) the world calculations; (C) the published series by section; (D) spread of the calculations and structural breaks."
+  "aria": "Figure of the cognitive map of capital: (A) decision tree and time record of the calculations of the US rate of profit; (B) the world calculations; (C) the published series by section; (D) spread of the calculations and trend breaks."
  }
 };

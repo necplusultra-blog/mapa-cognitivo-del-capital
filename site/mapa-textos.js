@@ -2,7 +2,7 @@
 window.MAPA_TEXTOS = {
  "cabecera": {
   "titulo_pestana": "Mapa — Mapa cognitivo del capital",
-  "descripcion": "Figura interactiva del proyecto: el conjunto de cálculos posibles de la tasa de ganancia según las decisiones teóricas de la literatura marxista contemporánea, en EE.UU. y en el mundo, con sus quiebres estructurales y las series publicadas en el sitio.",
+  "descripcion": "Figura interactiva del proyecto: el conjunto de cálculos posibles de la tasa de ganancia según las decisiones teóricas de la literatura marxista contemporánea, en EE.UU. y en el mundo, con sus quiebres de tendencia y las series publicadas en el sitio.",
   "saltar": "Ir al panel",
   "antetitulo": "Figura interactiva · Mapa cognitivo del capital",
   "titulo": "Conjunto de cálculos posibles de la tasa de ganancia en Estados Unidos y el mundo según las diferentes decisiones teóricas de la literatura marxista contemporánea",
@@ -81,8 +81,8 @@ window.MAPA_TEXTOS = {
     "nombre": "Quiebres",
     "titulo": "Los años en que cambia la tendencia",
     "cifra": "{q}",
-    "que": "cálculos registran un quiebre estructural en {anioq}, el año con más coincidencias",
-    "texto": "Cada fila es un cálculo y cada chispa, un año en que su tendencia se quiebra. Cuando las chispas de muchas filas se alinean, el quiebre no depende de una decisión teórica particular. Ningún corte se fija de antemano.",
+    "que": "cálculos registran un quiebre de tendencia en {anioq}, el año con más coincidencias",
+    "texto": "Cada fila es un cálculo y cada chispa, un año en que su tendencia se quiebra. Cuando las chispas de muchas filas se alinean, los cálculos giran a la vez. Eso describe la forma de las curvas y no prueba una ruptura. En series así, el detector halla casi tantos quiebres por azar.",
     "nota": "Barras: cálculos con quiebre en cada año, de {n}."
    },
    "mundo": {
@@ -148,10 +148,10 @@ window.MAPA_TEXTOS = {
     "titulo": "¿Cuándo cambia el rumbo?",
     "cifra": "{anioq}",
     "que": "es el año en que más hilos cambian de rumbo: {q} de {n}",
-    "texto": "Ahora cada hilo es una fila. Una chispa roja marca un año en que su tendencia cambia: venía subiendo y empieza a bajar, o al revés, o cambia de ritmo. Si las chispas de muchas filas caen en el mismo año, el cambio no depende de una sola manera de calcular.",
+    "texto": "Ahora cada hilo es una fila. Una chispa roja marca un año en que su tendencia cambia: venía subiendo y empieza a bajar, o al revés, o cambia de ritmo. Si las chispas de muchas filas caen en el mismo año, muchas maneras de calcular giran a la vez.",
     "pista": "Busca otras columnas de chispas y mira qué año marcan las barras.",
     "pensar": "{anioq} viene después de la crisis del petróleo de 1973 y de una recesión mundial. ¿Qué pasaba entonces en tu país?",
-    "lejos": "Los cambios los encuentra un método estadístico, no una persona: se prueban muchos cortes y se queda el que mejor describe la curva (criterio BIC). Que haya una coincidencia no dice por qué ocurrió: eso lo explica la historia."
+    "lejos": "Los cambios los encuentra un método estadístico, no una persona: se prueban muchos cortes y se queda el que mejor describe la curva (criterio BIC). El método tiene un defecto: como cada año se parece al anterior, encuentra casi tantos cambios en curvas hechas al azar. Una coincidencia es una pista, no una prueba; qué ocurrió lo explica la historia."
    },
    "relieve": {
     "nombre": "El paisaje",
@@ -199,7 +199,7 @@ window.MAPA_TEXTOS = {
   "leyenda_eje": "eje de exposición categorial (01–05)",
   "leyenda_decision_eeuu": "decisión teórica, EE.UU. (A)",
   "leyenda_decision_mundo": "decisión teórica, mundo (B)",
-  "leyenda_especificacion": "un cálculo en el tiempo y sus quiebres estructurales",
+  "leyenda_especificacion": "un cálculo en el tiempo y sus quiebres de tendencia",
   "leyenda_crisis": "año con quiebre en al menos la mitad de los cálculos",
   "leyenda_empalme": "empalme estadístico SIC → NAICS",
   "leyenda_serie": "serie publicada en una sección del sitio (C)",
@@ -227,7 +227,7 @@ window.MAPA_TEXTOS = {
   "curva_opciones": "mediana de cada opción frente al conjunto",
   "curva_rama": "mediana de esta rama frente al conjunto",
   "base_100": "100 = promedio del periodo",
-  "quiebres": "quiebres estructurales detectados",
+  "quiebres": "quiebres de tendencia detectados",
   "ninguno": "ninguno",
   "quiebres_rama": "quiebres por año en los {n} cálculos de esta rama",
   "ruta": "decisiones tomadas hasta aquí",
@@ -275,7 +275,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "niveles",
     "titulo": "Leer los anillos de A",
-    "texto": "Cada anillo numerado corresponde a una decisión, del centro hacia fuera; la leyenda dice cuál. Después de las hojas viene la <strong>corona</strong>: cada cálculo prolongado en el tiempo, con sus quiebres estructurales en rojo."
+    "texto": "Cada anillo numerado corresponde a una decisión, del centro hacia fuera; la leyenda dice cuál. Después de las hojas viene la <strong>corona</strong>: cada cálculo prolongado en el tiempo, con sus quiebres de tendencia en rojo."
    },
    {
     "clave": "bifurcacion",
@@ -290,7 +290,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "anillo",
     "titulo": "La corona del tiempo",
-    "texto": "Cada radio prolonga un cálculo de 1948 (dentro) al último año (fuera). Los puntos <strong>rojos</strong> son sus quiebres estructurales. Cuando los puntos de muchos cálculos se alinean en un arco, el quiebre resiste las decisiones teóricas; los arcos rojos marcan los años en que lo registra al menos la mitad."
+    "texto": "Cada radio prolonga un cálculo de 1948 (dentro) al último año (fuera). Los puntos <strong>rojos</strong> son sus quiebres de tendencia. Cuando los puntos de muchos cálculos se alinean en un arco, giran a la vez, aunque eso no prueba una ruptura; los arcos rojos marcan los años en que lo registra al menos la mitad."
    },
    {
     "clave": "empalmes",
@@ -330,7 +330,7 @@ window.MAPA_TEXTOS = {
    {
     "clave": "registro",
     "titulo": "D · Dispersión y quiebres",
-    "texto": "Abajo, los cálculos de EE.UU. en el tiempo: bandas de los percentiles 10–90 y 25–75 (100 = promedio del periodo de cada cálculo), la mediana y, en barras rojas, cuántos cálculos registran un quiebre estructural cada año."
+    "texto": "Abajo, los cálculos de EE.UU. en el tiempo: bandas de los percentiles 10–90 y 25–75 (100 = promedio del periodo de cada cálculo), la mediana y, en barras rojas, cuántos cálculos registran un quiebre de tendencia cada año."
    },
    {
     "clave": "explorar",
@@ -372,17 +372,17 @@ window.MAPA_TEXTOS = {
   "empalme_nombre": "Empalme estadístico",
   "d_eje_y": "índice (100 = promedio)",
   "d_leyenda": "bandas: percentiles 10–90 y 25–75 · línea: mediana",
-  "d_barras": "barras: cálculos con quiebre estructural en el año (de {n})",
+  "d_barras": "barras: cálculos con quiebre de tendencia en el año (de {n})",
   "titulo_a": "Estados Unidos: {n} cálculos de la tasa de ganancia, {y0}–{y1}",
   "sub_a": "Anillos interiores: decisiones teóricas · corona: cada cálculo en el tiempo",
   "titulo_b": "Mundo: {n} cálculos con la Penn World Table, {y0}–{y1}",
   "sub_b": "Mismo esquema que A; barras exteriores: países incluidos",
   "titulo_c": "Series publicadas, por sección ({n})",
-  "titulo_d": "Dispersión de los cálculos de EE.UU. y quiebres estructurales, {y0}–{y1}",
+  "titulo_d": "Dispersión de los cálculos de EE.UU. y quiebres de tendencia, {y0}–{y1}",
   "leyenda_anillos": "Anillos de A, del centro hacia fuera",
   "leyenda_hojas": "cálculos (hojas)",
   "leyenda_corona": "corona: años {y0}–{y1}",
-  "leyenda_quiebre": "quiebre estructural",
+  "leyenda_quiebre": "quiebre de tendencia",
   "leyenda_crisis": "año con quiebre en ≥ 50 %",
   "leyenda_empalme": "empalme SIC → NAICS",
   "pie": "Mapa cognitivo del capital · datos: {fecha}",
@@ -409,6 +409,6 @@ window.MAPA_TEXTOS = {
   "empalme_subtitulo": "cambios de clasificación industrial en las series de EE.UU.",
   "empalme_descripcion": "Las series del BEA cambian de clasificación (SIC → NAICS). Cada empalme se hace con un factor de nivel explícito; los arcos discontinuos de la corona del panel A marcan esos años.",
   "enlace_empalmes": "metodología: empalmes",
-  "aria": "Figura del mapa cognitivo del capital: (A) árbol de decisiones teóricas y registro temporal de los cálculos de la tasa de ganancia de EE.UU.; (B) los cálculos mundiales; (C) las series publicadas por sección; (D) dispersión de los cálculos y quiebres estructurales."
+  "aria": "Figura del mapa cognitivo del capital: (A) árbol de decisiones teóricas y registro temporal de los cálculos de la tasa de ganancia de EE.UU.; (B) los cálculos mundiales; (C) las series publicadas por sección; (D) dispersión de los cálculos y quiebres de tendencia."
  }
 };
