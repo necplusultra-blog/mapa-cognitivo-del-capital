@@ -30,7 +30,7 @@ Net rates in %, at current cost except the Kliman-type rate (historical cost). H
 :::lectura emp_intra_cc | Moseley: the surplus value absorbed by unproductive labour
 **What it looks at.** The rate of surplus value of production and non-supervisory workers in the productive industries, and the part of surplus value spent on circulation and supervisory labour (Moseley, 1991).
 
-**What it sees here.** The surplus value produced and the profit appropriated diverge. The within-industry rate goes from {{lx-in-82}}% in 1982 to {{lx-in-max}} and stands at {{lx-in-u}}%, above its 1974–1979 levels, while the Duménil-Lévy-type corporate rate remains below that of the 1960s.
+**What it sees here.** The surplus value produced and the profit appropriated diverge. The within-industry rate falls from {{lx-in-max}} to {{lx-in-82}}% in 1982 and recovers to {{lx-in-u}}%, above its 1974–1979 levels, while the Duménil-Lévy-type corporate rate remains below that of the 1960s.
 
 **Diagnosis.** The post-war fall in the conventional rate was due above all to the growth of unproductive labour, which absorbs surplus value without producing it, rather than to the composition of capital. The subsequent recovery stems from a rising rate of surplus value and a relative curbing of that expenditure.
 :::
