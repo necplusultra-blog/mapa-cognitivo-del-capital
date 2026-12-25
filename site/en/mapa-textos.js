@@ -393,7 +393,7 @@ window.MAPA_TEXTOS = {
   "arbol_eeuu": "US calculations (panel A)",
   "arbol_mundo": "world calculations (panel B)",
   "enlace_multiverso": "the calculations on the site",
-  "enlace_metodologia_5": "methodology §5",
+  "enlace_metodologia_5": "methodology: specification space",
   "enlace_mundo": "world rate on the site",
   "enlace_metodologia": "methodology",
   "sub_bifurcacion": "theoretical fork",
