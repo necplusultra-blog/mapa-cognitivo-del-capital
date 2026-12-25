@@ -52,6 +52,7 @@ Además hay atajos para los elementos que se llenan con datos. No cambies los id
 |---|---|
 | `{{hm-n}}` | inserta una cifra calculada |
 | `{{.hm-fin}}` | igual, para cifras que se repiten (con punto) |
+| `{{.cx-obs}}` | cifras de las pruebas de «Objeciones y pruebas» (todas empiezan con `cx-`; las llena `site/contrastes.js`). Valen en la Metodología, los capítulos y la Lectura |
 | `[[grafico c-hm]]` | dibuja un gráfico |
 | `[[figura jornada]]` | en la Lectura, una figura numerada con su título, su pie y su fuente (`figuras.yml`) |
 | `[[leyenda l-hm]]` | la leyenda de un gráfico |

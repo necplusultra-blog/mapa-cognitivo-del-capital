@@ -20,6 +20,7 @@ Modules:
 - `horas_mundo.py`: world mass in hours (WIOD, OECD, ILO; net version; sensitivity).
 - `ia.py`: AI corporations.
 - `quiebres.py`: break detector.
+- `contrastes.py`: resistance tests (‘Objections and tests’).
 - `sitio.py`: site JSON.
 
 Licences: code MIT; derived data and texts CC BY 4.0.

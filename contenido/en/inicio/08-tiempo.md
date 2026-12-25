@@ -16,11 +16,14 @@ Everything in this section refers **only to the United States** and to productio
 
 ### United States: the productive worker's week, divided into necessary labour and surplus labour (hours)
 
-A full-time 40-hour week of a productive worker in the United States, split in two according to each year's rate of surplus value. One line is the hours in which the worker produces the equivalent of their wage (necessary labour); the other, the hours in which they work for capital without receiving anything in return (surplus labour). Necessary labour falls from 13.8 to 9.7 hours since 1972, at an uneven pace: it is compressed sharply between 2000 and 2007 and almost stalls afterwards. That it cannot reach zero is a property of the form of the working day, not an explanation of that pause, which has historical causes. The third line is the average paid week of all production workers, full-time and part-time: it is not a working day, and it falls mainly because industries with short working hours, such as hospitality, are growing.
+A full-time 40-hour week of a productive worker in the United States, split in two according to each year's rate of surplus value. One line is the hours in which the worker produces the equivalent of their wage (necessary labour); the other, the hours in which they work for capital without receiving anything in return (surplus labour). Necessary labour falls from 13.8 to 9.6 hours since 1972, at an uneven pace: it is compressed sharply between 2000 and 2007 and almost stalls afterwards. That it cannot reach zero is a property of the form of the working day, not an explanation of that pause, which has historical causes. The third line is the average paid week of all production workers, full-time and part-time: it is not a working day, and it falls mainly because industries with short working hours, such as hospitality, are growing.
 {: .llano }
 
 Each year, the 40-hour week is divided according to that same year's rate of surplus value: necessary hours = 40 / (1 + e); surplus labour = 40 × e / (1 + e). The average paid week comes from the BLS establishment survey (CES).
 {: .nota }
+
+The division depends on who is counted as a productive worker. Here it is production workers without supervisory functions. If all the wage earners of the productive industries are counted, necessary labour goes from {{.cx-j-r0}} to {{.cx-j-r1}} hours, not from {{.cx-j-i0}} to {{.cx-j-i1}} ([the four criteria](metodologia.html#objeciones)).
+{: .llano }
 
 [[leyenda l-sem]]
 [[grafico c-sem]]

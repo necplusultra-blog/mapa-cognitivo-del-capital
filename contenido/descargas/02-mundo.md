@@ -20,7 +20,7 @@ menu: Mundo
 - [[archivo mundo_horas_42_wiod.csv]] Variante de contraste: serie mundial con sólo los 42 países de WIOD (sin las economías de TiM fuera de WIOD, que están en la central desde el 3 dic. 2026).
 - [[archivo mundo_horas_india_klems.csv]] India con KLEMS: tasa de plusvalor con el ingreso laboral de los cuentapropistas de India KLEMS frente a la de la ONU sola, e ingreso laboral de los cuentapropistas en % del valor agregado de mercado (2011–2022).
 - [[archivo mundo_horas_77_ramas.csv]] Variante de contraste: serie mundial con sólo las 77 economías medidas por ramas (sin las de medición agregada, que están en la central desde el 5 dic. 2026).
-- [[archivo mundo_horas_paises_agregados.csv]] Las 104 economías de medición agregada (todas las del mundo fuera de las 77), por año, tal como entran en la central.
+- [[archivo mundo_horas_paises_agregados.csv]] Las 100 economías de medición agregada (todas las del mundo fuera de las 77), por año, tal como entran en la central.
 - [[archivo mundo_horas_agregados_diagnostico.csv]] Asalariados, asalariados productivos, participación del trabajo y e de cada economía de medición agregada (2019; variante «educación y salud fuera», antes del tope y de los ajustes del bloque B, junto a la e final de la central).
 - [[archivo mundo_horas_paises_ampliado.csv]] Las 35 economías de TiM fuera de WIOD, por año, tal como entran en la central.
 - [[archivo narco_escenarios.csv]] Narco-capital (cocaína y sintéticos): escenarios bajo y alto del plustrabajo producido, de la renta de la prohibición y de su peso mundial y nacional.
@@ -42,6 +42,12 @@ menu: Mundo
 - [[archivo bloque_b_mundo.csv]] Qué cuenta como plusvalor, en la escala mundial.
 - [[archivo bloque_b_cuotas_wiod.csv]] Renta comercial y servicios financieros de los hogares como proporción del valor agregado, por país (WIOD).
 - [[archivo fuerzas_mundo.csv]] Minutos diarios de trabajo productivo, necesario y plustrabajo por habitante.
+
+### Objeciones y pruebas
+
+- [[archivo contrastes_tasa_mundial_paises.csv]] Tasa neta de cada país en 2007 y en el último año, cuánto creció su capital y cuánto aporta a la caída mundial.
+- [[archivo contrastes_ciclo_kurz.csv]] Obreros productivos con el criterio de Marx y con el de Kurz (trabajo cuyo producto vuelve a la acumulación), 42 países, 2000–2014.
+- [[archivo contrastes_ciclo_kurz_paises.csv]] Lo mismo, país por país.
 
 ### Fuentes y diagnósticos de la medición mundial
 

@@ -11,4 +11,4 @@ Para cada par de décadas consecutivas se calcula, en el conjunto principal de e
 - **robusto: sube**, si baja en ≤ 10 %;
 - **dependiente de la teoría**, en cualquier otro caso.
 
-Las décadas son unidades de reporte, no cortes teóricos.
+Las décadas son unidades de reporte, no cortes teóricos. Los porcentajes no son probabilidades: las especificaciones salen de las mismas cuentas y equivalen a unas {{.cx-equiv}} series independientes ([«Objeciones y pruebas»](#objeciones)).

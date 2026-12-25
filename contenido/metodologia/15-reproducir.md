@@ -20,6 +20,7 @@ Módulos:
 - `horas_mundo.py`: masa mundial en horas (WIOD, OCDE, OIT; versión neta; sensibilidad).
 - `ia.py`: corporaciones de la IA.
 - `quiebres.py`: detector de quiebres.
+- `contrastes.py`: pruebas de resistencia («Objeciones y pruebas»).
 - `sitio.py`: JSON del sitio.
 
 Licencias: código MIT; datos derivados y textos CC BY 4.0.

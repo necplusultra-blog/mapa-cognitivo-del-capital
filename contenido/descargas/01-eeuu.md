@@ -8,10 +8,14 @@ menu: Estados Unidos
 ### Tasa de ganancia: los cálculos posibles
 
 - [[archivo eeuu_tasas_especificaciones.csv]] Series anuales de la tasa de ganancia, una columna por cálculo (cada nombre de columna reúne las decisiones teóricas que lo definen).
-- [[archivo eeuu_especificaciones.csv]] Las decisiones de cada cálculo, en códigos, y sus quiebres estructurales.
+- [[archivo eeuu_especificaciones.csv]] Las decisiones de cada cálculo, en códigos, y sus quiebres de tendencia.
 - [[archivo eeuu_tabla_especificaciones.csv]] Lo mismo, con las decisiones escritas en palabras.
 - [[archivo eeuu_specifications_table_en.csv]] La misma tabla, en inglés.
 - [[archivo eeuu_sensibilidad_quiebres.csv]] Cuántos quiebres se detectan y en qué años, según la configuración de la prueba.
+- [[archivo contrastes_quiebres_control.csv]] Cuántos quiebres encuentra el detector en los datos y cuántos en series simuladas que no tienen ninguno.
+- [[archivo contrastes_quiebres_prueba.csv]] Prueba de los quiebres en la mediana y en las seis lecturas, corregida por la persistencia de las series.
+- [[archivo contrastes_ventana_2004_2016.csv]] En cuántos cálculos baja la tasa según el año en que se empieza y se termina de contar.
+- [[archivo contrastes_jornada_criterios.csv]] Trabajo necesario en una jornada de 40 horas con cuatro criterios de trabajo productivo.
 - [[archivo eeuu_trimestral.csv]] Estimación trimestral de la tasa de ganancia de las corporaciones (los trimestres más recientes son provisionales).
 
 ### Masa y tasa de plusvalor

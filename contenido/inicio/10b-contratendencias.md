@@ -10,7 +10,7 @@ Marx (2021, pp. 297–307) expone seis causas que contrarrestan la caída tenden
 
 ### Qué movió la tasa en cada fase
 
-La tasa de ganancia puede escribirse como r = e · v/K: sube si sube la tasa de plusvalor e y baja si sube la composición K/V. Las fases no se eligen de antemano: sus límites son los años de quiebre más frecuentes en el conjunto de especificaciones ({{ct-cortes}}). Cada barra mide, en logaritmos, cuánto aportó cada factor al cambio de la tasa en esa fase.
+La tasa de ganancia puede escribirse como r = e · v/K: sube si sube la tasa de plusvalor e y baja si sube la composición K/V. Las fases no se eligen de antemano: sus límites son los años de quiebre más frecuentes en el conjunto de especificaciones ({{ct-cortes}}). Son cortes para leer las series, no rupturas probadas ([por qué](#quiebres)). Cada barra mide, en logaritmos, cuánto aportó cada factor al cambio de la tasa en esa fase.
 
 La tasa de ganancia sube si el capital obtiene más plusvalor por cada dólar de salario (tasa de plusvalor) y baja si necesita más capital por cada dólar de salario (composición). En cada periodo, las barras muestran cuánto empujó cada fuerza. Si la barra de la tasa de plusvalor es más alta que la caída por la composición, la tasa de ganancia sube; si no, baja. Así se ve qué contratendencia sostuvo la ganancia en cada etapa y cuándo dejó de hacerlo.
 {: .llano }

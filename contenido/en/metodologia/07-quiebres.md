@@ -9,4 +9,4 @@ Piecewise linear trends are fitted to each specification (without imposed contin
 
 <div class="f">BIC = n·ln(RSS/n) + k·ln(n) · LWZ = n·ln(RSS/n) + 0.299·k·(ln n)<sup>2.1</sup> · k = 3m + 2</div>
 
-Break dates are never fixed in advance. The chart counts how many specifications detect a break in each year (baseline configuration: h = 8, BIC). The sensitivity table repeats the calculation with h = 6, 10 and with the LWZ criterion (Liu, Wu and Zidek, 1997).
+Break dates are never fixed in advance. The chart counts how many specifications detect a break in each year (baseline configuration: h = 8, BIC). The sensitivity table repeats the calculation with h = 6, 10 and with the LWZ criterion (Liu, Wu and Zidek, 1997). Both criteria assume that errors are independent from one year to the next. Rates of profit do not meet that condition, and so the detector finds too many breaks: the test and its consequences are in [‘Objections and tests’](#objeciones).

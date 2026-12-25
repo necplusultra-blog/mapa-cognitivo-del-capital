@@ -37,9 +37,11 @@ oculta: false
 - Eurofound (2007). *Fourth European Working Conditions Survey*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
 - Eurofound (2025). *European Working Conditions Survey 2024: Overview report*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
 - Fortunati, L. (2019). *El arcano de la reproducción. Amas de casa, prostitutas, obreros y capital*. Madrid: Traficantes de Sueños.
+- Heinrich, M. (1999). Untergang des Kapitalismus? Die «Krisis» und die Krise. *Streifzüge*, 1/1999, 1–5.
 - Heinrich, M. (2013). Crisis Theory, the Law of the Tendency of the Profit Rate to Fall, and Marx's Studies in the 1870s. *Monthly Review*, 64(11).
 - Heinrich, M. (2014). *Die Wissenschaft vom Wert* (6.ª ed.). Münster: Westfälisches Dampfboot.
 - Kliman, A. (2012). *The Failure of Capitalist Production: Underlying Causes of the Great Recession*. Londres: Pluto Press.
+- Kurz, R. (1995). Die Himmelfahrt des Geldes. Strukturelle Schranken der Kapitalverwertung, Kasinokapitalismus und globale Finanzkrise. *Krisis. Beiträge zur Kritik der Warengesellschaft*, 16/17, 21–76. https://www.exit-online.org/die-himmelfahrt-des-geldes/
 - Kurz, R. (2012). *Geld ohne Wert. Grundrisse zu einer Transformation der Kritik der politischen Ökonomie*. Berlín: Horlemann.
 - Kurz, R. (2021). *La sustancia del capital*. Madrid: Enclave.
 - Moseley, F. (1991). *The Falling Rate of Profit in the Postwar United States Economy*. Londres: Macmillan.

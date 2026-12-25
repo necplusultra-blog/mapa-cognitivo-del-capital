@@ -8,7 +8,7 @@ menu: World rate
 {{m-wsrc}}
 {: .nota }
 
-The rate of profit of the world economy, adding up 79 countries with data from the Penn World Table. It remains stable for almost half a century and falls from 2008 onwards, largely because of the growing weight of China, where an enormous mass of capital was accumulated in a short time. Without China, the fall is smaller.
+The rate of profit of the world economy, adding up 79 countries with data from the Penn World Table. It remains stable for almost half a century and falls from 2008 onwards, largely because of the growing weight of China, where an enormous mass of capital was accumulated in a short time. Without China, the fall is smaller, but it exists too: between {{.cx-t-a}} and {{.cx-t-u}} the net rate declines in {{.cx-t-caen}} of the {{.cx-t-n}} countries.
 {: .llano }
 
 [[leyenda l-mundo]]

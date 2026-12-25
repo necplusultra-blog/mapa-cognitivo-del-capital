@@ -1,5 +1,30 @@
 # Cambios
 
+## v2.1.0 (diciembre de 2026)
+
+Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25 de diciembre. Las decisiones sobre los textos teóricos son de Pablo Jiménez Cea.
+
+**Sección nueva: «Objeciones y pruebas»** (Metodología)
+
+- Diez objeciones, la prueba que cada una permite y lo que queda en pie. Las cifras salen de `sismografo/contrastes.py`, que corre con cada actualización, y de `herramientas/ciclo_kurz.py`. Siete archivos nuevos en Descargas.
+
+**Lo que cambia en los resultados**
+
+- **Quiebres**: el detector encuentra en series simuladas sin ningún quiebre casi los mismos que en las reales (4,1 por serie). Corregida la persistencia, ninguna de las seis lecturas pasa la prueba. La sección de la Lectura se reescribe («Rupturas: lo que el detector no puede decidir»), y el capítulo «Estados Unidos», el Mapa y la figura dejan de presentar los años señalados como rupturas probadas.
+- **Los 288 cálculos** equivalen a unas tres series independientes. En 143 de ellos, la tasa de 2025 iguala o supera la de 1948 (126 de 192 de ganancia corporativa; 17 de 96 de plusvalor amplio).
+- **La jornada**: el descenso del trabajo necesario depende de a quién se cuente como obrero productivo; se publican los cuatro criterios.
+- **La tasa mundial** cae en 68 de 79 países, también donde menos se acumula; es más honda donde el capital más crece. La tasa de China se da bruta y neta.
+- **Kurz**: se discute su concepto de trabajo productivo y se calcula cuántos obreros quedan con su propio criterio en 42 países (2000–2014): también crecen, de 287 a 390 millones, aunque disminuyen en el centro.
+- **Contraste con otras mediciones**: Rotta y Kumar (2024) y Basu, Huato, Jauregui y Wasner (2025).
+- **Conclusión de la Lectura**: tres series que, sostenidas diez años, hablarían en contra de la hipótesis.
+
+**Errores corregidos**
+
+- El trabajo necesario de 2025 es de 9,6 horas (un texto decía 9,7); el tiempo al nivel de vida de 1972, de 6,7 horas (decía 6,8); los minutos diarios por habitante, de 61 y 68 (decía 74 y 83, de una versión anterior del cálculo).
+- Las economías con medición agregada son 100, no 104, desde que la OIT retiró cuatro. La corrección intra-rama empieza en 1964, no en 1972.
+- Se declara que las horas por obrero de China son un supuesto fijo, que la masa mundial suma horas de reloj y que en «Compartir la técnica» la técnica se mide en dinero.
+- La portada, la Lectura y la Metodología dicen qué textos redactó Claude y que ningún investigador ajeno al proyecto ha revisado todavía los cálculos. Las «auditorías independientes» de versiones anteriores las hicieron otras sesiones del mismo modelo.
+
 ## v2.0.0 (diciembre de 2026)
 
 Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógica. Incluye todo lo anotado abajo como v1.3.0, que no llegó a publicarse como versión aparte. Los textos anteriores del sitio no cambian, salvo los que se anotan abajo.
@@ -32,9 +57,9 @@ Rediseño completo del sitio, pestañas Mapa y Globo nuevas y versión pedagógi
 - **Teléfono**: las tablas anchas avisan que se deslizan y dejan fija la primera columna; la lámina para imprimir ya no se desborda.
 - Imagen para compartir, icono, dirección canónica y descripción en todas las páginas (`contenido/sitio.yml`, editable en Pages CMS). Los gráficos de contratendencias tienen nombre para los lectores de pantalla.
 
-**Auditoría independiente** (23 de diciembre)
+**Auditoría interna** (23 de diciembre)
 
-Tres revisores volvieron a calcular o a cotejar lo publicado desde el 13 de diciembre. Se corrigió:
+Tres sesiones del mismo modelo que programó el sitio (no investigadores externos) volvieron a calcular o a cotejar lo publicado desde el 13 de diciembre. Se corrigió:
 
 - **La jornada y el salario**: la parte de los sueldos y salarios en el ingreso británico iba del 68 % al 73 % porque era otra serie (sin alquileres y con un salario imputado a quienes trabajan por cuenta propia). Con la misma base que la de los obreros manuales, va del 53 % al 58 %.
 - **Petróleo**: el de Bakú aparecía en Rusia hasta 1984. Ahora se reparte con la parte de Azerbaiyán en 1901 y 1921 y con la producción de cada república en 1940–1961 (`herramientas/clima/urss.py`).
@@ -150,7 +175,7 @@ Antagonismo de clase, granero planetario y hambre, indigencia y vivienda, billon
   - rutas de la cocaína y del oro ilegal;
   - violencia organizada georreferenciada (UCDP GED 26.1), transferencias de armas (registro de SIPRI 2000–2025) y Top 100 de SIPRI.
 - **Sección «Guerra y armas»** de la página principal: gasto militar mundial y su equivalente en horas frente a la masa de plustrabajo, exportadores, Top 100, violencia organizada y la industria de armas en el campo de las contratendencias.
-- Bibliografía, metodología y textos ES/EN actualizados; auditoría independiente de tres agentes (5 de diciembre).
+- Bibliografía, metodología y textos ES/EN actualizados; auditoría de otras tres sesiones del mismo modelo (5 de diciembre).
 
 ## v1.1.0 (3 de diciembre de 2026)
 

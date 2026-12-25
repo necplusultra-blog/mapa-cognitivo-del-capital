@@ -27,8 +27,10 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 
 **Debate sobre la tasa de ganancia, la crisis y la transformación**
 
+- Basu, D., Huato, J., Jauregui, J. L. y Wasner, E. (2025). World Profit Rates, 1960–2019. *Review of Political Economy*, 37(1), 92–107. https://doi.org/10.1080/09538259.2022.2140007
 - Carchedi, G. y Roberts, M. (Eds.). (2018). *World in Crisis: A Global Analysis of Marx's Law of Profitability*. Chicago: Haymarket Books.
 - Carchedi, G. y Roberts, M. (2022). *Capitalism in the 21st Century: Through the Prism of Value*. Londres: Pluto Press.
+- Del Giudice, M. y Gangestad, S. W. (2021). A Traveler’s Guide to the Multiverse: Promises, Pitfalls, and a Framework for the Evaluation of Analytic Decisions. *Advances in Methods and Practices in Psychological Science*, 4(1). https://doi.org/10.1177/2515245920954925
 - Duménil, G. (1983). Beyond the transformation riddle: A labor theory of value. *Science & Society*, 47(4), 427–450.
 - Duménil, G. y Lévy, D. (2002). The profit rate: Where and how much did it fall? Did it recover? (USA 1948–2000). *Review of Radical Political Economics*, 34(4), 437–461.
 - Duménil, G. y Lévy, D. (2004). *Capital Resurgent: Roots of the Neoliberal Revolution*. Cambridge (MA): Harvard University Press.
@@ -36,12 +38,14 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 - Dyer-Witheford, N., Kjøsen, A. M. y Steinhoff, J. (2024). *Poder inhumano. Inteligencia artificial y el futuro del capitalismo*. Buenos Aires: Prometeo.
 - Foley, D. K. (1982). The value of money, the value of labor power and the net product: An appraisal of the «new approach» to the transformation problem. *Review of Radical Political Economics*, 14(2), 37–47.
 - Freeman, A. y Carchedi, G. (Eds.). (1996). *Marx and Non-Equilibrium Economics*. Cheltenham: Edward Elgar.
+- Heinrich, M. (1999). Untergang des Kapitalismus? Die «Krisis» und die Krise. *Streifzüge*, 1/1999, 1–5. http://www.oekonomiekritik.de/601Untergang%20des%20Kapitalismus.htm
 - Heinrich, M. (2013). Crisis Theory, the Law of the Tendency of the Profit Rate to Fall, and Marx's Studies in the 1870s. *Monthly Review*, 64(11).
 - Heinrich, M. (2014). *Die Wissenschaft vom Wert* (6.ª ed.). Münster: Westfälisches Dampfboot.
 - Jameson, F. (1988). Cognitive mapping. En C. Nelson y L. Grossberg (eds.), *Marxism and the Interpretation of Culture* (pp. 347–360). Urbana: University of Illinois Press.
 - Kliman, A. (2007). *Reclaiming Marx's «Capital»: A Refutation of the Myth of Inconsistency*. Lanham: Lexington Books.
 - Kliman, A. (2010). *Appearance and Essence: Neoliberalism, Financialization, and the Underlying Crisis of Capitalist Production*. Nueva York: Marxist-Humanist Initiative. https://marxisthumanistinitiative.org/economics/appearance-and-essence-neoliberalism-financialization-and-the-underlying-crisis-of-capitalist-production.html
 - Kliman, A. (2012). *The Failure of Capitalist Production: Underlying Causes of the Great Recession*. Londres: Pluto Press.
+- Kurz, R. (1995). Die Himmelfahrt des Geldes. Strukturelle Schranken der Kapitalverwertung, Kasinokapitalismus und globale Finanzkrise. *Krisis. Beiträge zur Kritik der Warengesellschaft*, 16/17, 21–76. https://www.exit-online.org/die-himmelfahrt-des-geldes/
 - Kurz, R. (2012). *Geld ohne Wert. Grundrisse zu einer Transformation der Kritik der politischen Ökonomie*. Berlín: Horlemann.
 - Kurz, R. (2021). *La sustancia del capital*. Madrid: Enclave.
 - Moseley, F. (1991). *The Falling Rate of Profit in the Postwar United States Economy*. Londres: Macmillan.
@@ -50,6 +54,7 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 - Roberts, M. (2016). *The Long Depression*. Chicago: Haymarket Books.
 - Roberts, M. (2018, 2 de noviembre). The US rate of profit in 2017. *The Next Recession* (blog). https://thenextrecession.wordpress.com/2018/11/02/the-us-rate-of-profit-in-2017/
 - Roberts, M. (2021, 5 de diciembre). The US rate of profit in 2020. *The Next Recession* (blog). https://thenextrecession.wordpress.com/2021/12/05/the-us-rate-of-profit-in-2020/
+- Rotta, T. N. y Kumar, R. (2024). Was Marx right? Development and exploitation in 43 countries, 2000–2014. *Structural Change and Economic Dynamics*, 69, 213–223. https://doi.org/10.1016/j.strueco.2023.12.001 [datos: https://doi.org/10.5281/zenodo.17342264, CC BY 4.0]
 - Shaikh, A. (2016). *Capitalism: Competition, Conflict, Crises*. Nueva York: Oxford University Press.
 - Shaikh, A. y Tonak, E. A. (1994). *Measuring the Wealth of Nations: The Political Economy of National Accounts*. Cambridge: Cambridge University Press.
 - Simonsohn, U., Simmons, J. P. y Nelson, L. D. (2020). Specification curve analysis. *Nature Human Behaviour*, 4(11), 1208–1214. https://doi.org/10.1038/s41562-020-0912-z
@@ -221,6 +226,7 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 - Verité (s. f.). *Trafficking Risk in Sub-Saharan African Supply Chains: Diamonds*. Amherst (Mass.): Verité. https://verite.org/africa/explore-by-commodity/diamonds/
 - Bai, J. y Perron, P. (1998). Estimating and testing linear models with multiple structural changes. *Econometrica*, 66(1), 47–78.
 - Bai, J. y Perron, P. (2003). Computation and analysis of multiple structural change models. *Journal of Applied Econometrics*, 18(1), 1–22.
+- Nunes, L. C., Newbold, P. y Kuan, C.-M. (1996). Spurious number of breaks. *Economics Letters*, 50(2), 175–178. https://doi.org/10.1016/0165-1765(95)00746-6
 - Liu, J., Wu, S. y Zidek, J. V. (1997). On segmented multivariate regression. *Statistica Sinica*, 7(2), 497–525.
 - Newhouse, C. L. y Abramson, A. J. (2024). *2024 Nonprofit Employment Report: New Data Reveal Nonprofits' Strengths and Challenges in the COVID-19 Era* (GMU-NED, Briefing 2). Arlington: George Mason University, Center on Nonprofits, Philanthropy, and Social Enterprise.
 - Feenstra, R. C., Inklaar, R. y Timmer, M. P. (2015). The next generation of the Penn World Table. *American Economic Review*, 105(10), 3150–3182.

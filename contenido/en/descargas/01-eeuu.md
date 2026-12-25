@@ -8,10 +8,14 @@ menu: United States
 ### Rate of profit: the possible calculations
 
 - [[archivo eeuu_tasas_especificaciones.csv]] Annual series of the rate of profit, one column per calculation (each column name brings together the theoretical decisions that define it).
-- [[archivo eeuu_especificaciones.csv]] The decisions of each calculation, in codes, and its structural breaks.
+- [[archivo eeuu_especificaciones.csv]] The decisions of each calculation, in codes, and its trend breaks.
 - [[archivo eeuu_tabla_especificaciones.csv]] The same, with the decisions written out in words (Spanish).
 - [[archivo eeuu_specifications_table_en.csv]] The same table, in English.
 - [[archivo eeuu_sensibilidad_quiebres.csv]] How many breaks are detected and in which years, depending on the configuration of the test.
+- [[archivo contrastes_quiebres_control.csv]] How many breaks the detector finds in the data and how many in simulated series that have none.
+- [[archivo contrastes_quiebres_prueba.csv]] Test of the breaks in the median and in the six readings, corrected for the persistence of the series.
+- [[archivo contrastes_ventana_2004_2016.csv]] In how many calculations the rate falls, according to the year in which the count begins and ends.
+- [[archivo contrastes_jornada_criterios.csv]] Necessary labour in a 40-hour week under four criteria of productive labour.
 - [[archivo eeuu_trimestral.csv]] Quarterly estimate of the corporate rate of profit (the most recent quarters are provisional).
 
 ### Mass and rate of surplus value

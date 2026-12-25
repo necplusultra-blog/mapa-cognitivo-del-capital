@@ -11,4 +11,4 @@ For each pair of consecutive decades, the percentage of specifications in the ma
 - **robust: rises**, if it falls in ≤ 10%;
 - **theory-dependent**, in any other case.
 
-Decades are reporting units, not theoretical cut-off points.
+Decades are reporting units, not theoretical cut-off points. The percentages are not probabilities: the specifications come from the same accounts and are equivalent to some {{.cx-equiv}} independent series ([‘Objections and tests’](#objeciones)).

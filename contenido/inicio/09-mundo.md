@@ -8,7 +8,7 @@ menu: Tasa mundial
 {{m-wsrc}}
 {: .nota }
 
-La tasa de ganancia de la economía mundial, sumando 79 países con los datos de la Penn World Table. Se mantiene estable durante casi medio siglo y cae desde 2008, en buena parte por el peso creciente de China, donde se acumuló una masa enorme de capital en poco tiempo. Sin China, la caída es menor.
+La tasa de ganancia de la economía mundial, sumando 79 países con los datos de la Penn World Table. Se mantiene estable durante casi medio siglo y cae desde 2008, en buena parte por el peso creciente de China, donde se acumuló una masa enorme de capital en poco tiempo. Sin China, la caída es menor, pero también existe: entre {{.cx-t-a}} y {{.cx-t-u}} la tasa neta baja en {{.cx-t-caen}} de los {{.cx-t-n}} países.
 {: .llano }
 
 [[leyenda l-mundo]]

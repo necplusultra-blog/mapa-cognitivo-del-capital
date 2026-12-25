@@ -15,7 +15,7 @@ From 1972, with the hours of productive workers, the value composition is separa
 
 <div class="f">K/V = (K<sub>real</sub> / H) · (P<sub>K</sub> / w) · P<sub>K</sub> = K<sub>current cost</sub> / (quantity index × K<sub>2017</sub> / 100) · w = V / H</div>
 
-The quantity index and the stock at current cost are those of the BEA's private non-residential fixed capital (kcntotl1es00, k1ntotl1es00); K and V are those of the within-industry variant. The cut-off years are the five most frequent break years in the main set of specifications (h = 8, BIC), at least six years apart: the periodisation is not fixed in advance.
+The quantity index and the stock at current cost are those of the BEA's private non-residential fixed capital (kcntotl1es00, k1ntotl1es00); K and V are those of the within-industry variant. The cut-off years are the five most frequent break years in the main set of specifications (h = 8, BIC), at least six years apart: the periodisation is not fixed in advance. They are cuts for reading the series, not proven ruptures ([‘Objections and tests’](#objeciones)).
 
 **Robustness across the set of specifications.** The decomposition is repeated for each business-sector specification without utilisation adjustment and with denominator K (16 per productive-labour criterion: current or historical cost, net or gross, with or without intellectual property, all capital or only productive capital). The median and the 10th and 90th percentiles of the contributions are published, together with the percentage of specifications in which the rate rises and, among the specifications in which the composition rises, the percentage in which Δln e ≥ Δln(K/V) (contratendencias_fases_especificaciones.csv).
 

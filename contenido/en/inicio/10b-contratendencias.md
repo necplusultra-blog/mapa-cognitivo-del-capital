@@ -10,7 +10,7 @@ Marx (2021, pp. 297–307) sets out six causes that counteract the tendential fa
 
 ### What moved the rate in each phase
 
-The rate of profit can be written as r = e · v/K: it rises if the rate of surplus value e rises and falls if the composition K/V rises. The phases are not chosen in advance: their boundaries are the most frequent break years in the set of specifications ({{ct-cortes}}). Each bar measures, in logarithms, how much each factor contributed to the change in the rate in that phase.
+The rate of profit can be written as r = e · v/K: it rises if the rate of surplus value e rises and falls if the composition K/V rises. The phases are not chosen in advance: their boundaries are the most frequent break years in the set of specifications ({{ct-cortes}}). They are cuts for reading the series, not proven ruptures ([why](#quiebres)). Each bar measures, in logarithms, how much each factor contributed to the change in the rate in that phase.
 
 The rate of profit rises if capital obtains more surplus value for each dollar of wages (rate of surplus value) and falls if it needs more capital for each dollar of wages (composition). In each period, the bars show how hard each force pushed. If the bar for the rate of surplus value is taller than the fall due to the composition, the rate of profit rises; if not, it falls. This shows which countertendency sustained profit in each stage and when it stopped doing so.
 {: .llano }
