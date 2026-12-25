@@ -5,7 +5,7 @@ menu: What is breaking, and what is not
 ---
 ## What is breaking, and what is not
 
-Between November 1857 and February 1858, while he was writing the *Grundrisse*, Marx filled three notebooks with press cuttings on the crisis running through the world market. He arranged them under headings: failures, money market, security market, produce market, industrial market, labour market (Marx, 2017). This chapter continues that notebook with today's series.
+This chapter continues that notebook with today's series, under the same headings.
 
 Each strip is a series, and each column, a quarter since 1967. The brightness does not compare one series with another: it says how high that quarter stands in the history of its own series. A general crisis can be recognised because the strips light up together, though hardly ever at the same time. In 1973 and in 2007, prices and unsold homes came first, credit and the stock market followed, then industry came to a halt, and unemployment arrived last. In 2020 everything broke within two quarters. Tap a crisis to zoom in, or the name of a series to see its figures.
 {: .llano }

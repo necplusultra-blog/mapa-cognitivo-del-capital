@@ -12,6 +12,7 @@ Atajos disponibles en los textos:
   [[leyenda id]]             la leyenda de un gráfico
   [[tabla id: Col 1 | Col 2]] una tabla que el sitio llena con los datos
   [[cuaderno recortes]]      los recortes del Cuaderno de la crisis (contenido/cuaderno.yml)
+  [[cuaderno pagina]]        la página del cuaderno de Marx de 1857, con sus detalles; [[cuaderno trabajos]], lo que escribió esos meses
   [[explorador]]             el explorador de especificaciones (explorador.js)
   [[glosario simbolos]]      la tabla de símbolos del glosario (glosario.js, con los datos de site/data/mapa.json)
   [[glosario series]]        el glosario de las series publicadas, por sección, con buscador (glosario.js)
@@ -86,6 +87,8 @@ def _bloques(texto):
             out.append(f'<div class="glosario" id="glosario-{cual}" data-glosario="{cual}"></div>'); continue
         if t == '[[cuaderno recortes]]':   # los recortes del Cuaderno de la crisis: los arma _recortes()
             out.append('<!--recortes-->'); continue
+        if t in ('[[cuaderno pagina]]', '[[cuaderno trabajos]]'):   # el cuaderno de Marx de 1857: _manuscrito() y _trabajos()
+            out.append(f'<!--{t[11:-2]}-->'); continue
         if t == '[[explorador]]':
             out.append('<figure class="placa"><div class="explorador" id="explorador-especificaciones"></div></figure>'); continue
         m = re.match(r'^\[\[leyenda ([\w-]+)\]\]$', t)
@@ -389,6 +392,21 @@ def _recortes(lang):
     return f'<div class="recortes"><div class="filtro" role="group">{bot}</div><div class="pliego">{art}</div></div>'
 
 
+def _manuscrito(lang):
+    """La página del cuaderno de Marx de 1857 (contenido/cuaderno.yml, «manuscrito»). cuaderno.js acerca la imagen a cada detalle; sin él, se leen todos."""
+    m, q = textos_mapa(lang, 'cuaderno').get('manuscrito'), lambda x: html.escape(str(x or ''), quote=True)
+    if not m: return ''
+    det = ''.join(f'<li data-d="{q(d["clave"])}"><button type="button" aria-expanded="false">{q(d["nombre"])}</button><div><p class="letra" lang="en">{q(d["letra"])}</p><p>{_md_linea(d["texto"])}</p></div></li>' for d in m['detalles'])
+    return (f'<figure class="manuscrito"><div class="mesa"><div class="lamina-m"><img src="{"" if lang == "es" else "../"}imagenes/marx-cuaderno-1857.webp" width="775" height="1200" alt="{q(m["imagen"])}" loading="lazy" decoding="async"><i class="luz" hidden></i></div></div>'
+            f'<div class="notas"><button type="button" class="entera" aria-pressed="true">{q(m["entera"])}</button><ul>{det}</ul><figcaption>{q(m["pie"])}</figcaption></div></figure>')
+
+
+def _trabajos(lang):
+    """Lo que Marx escribió entre octubre de 1857 y mayo de 1858 (contenido/cuaderno.yml, «trabajos»), en el orden del archivo."""
+    q = lambda x: html.escape(str(x or ''), quote=True)
+    return '<ol class="trabajos">' + ''.join(f'<li><p class="cuando">{q(t["fecha"])}</p><h4>' + (f'<a href="{q(t["enlace"])}" rel="noopener">{q(t["nombre"])}</a>' if t.get('enlace') else q(t['nombre'])) + f'</h4><p>{_md_linea(t["texto"])}</p></li>' for t in textos_mapa(lang, 'cuaderno').get('trabajos') or []) + '</ol>'
+
+
 REGISTRO = '<figure class="sismo"><div id="sismo" role="img" aria-label="{}"></div><figcaption>{}</figcaption></figure>'
 
 
@@ -400,6 +418,7 @@ def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version, anclas):
         s = secciones.get(sid)
         if not s: continue
         if '<!--recortes-->' in s['cuerpo']: s = {**s, 'cuerpo': s['cuerpo'].replace('<!--recortes-->', _recortes(lang))}
+        if '<!--pagina-->' in s['cuerpo']: s = {**s, 'cuerpo': s['cuerpo'].replace('<!--pagina-->', _manuscrito(lang)).replace('<!--trabajos-->', _trabajos(lang))}
         menu += f'<li><a href="#{sid}">{q(s["menu"])}</a></li>'
         v, oc = (c.get('vistas') or {}).get(sid), ' hidden' if s['oculta'] else ''
         arriba, abajo = _partir(s['cuerpo'])

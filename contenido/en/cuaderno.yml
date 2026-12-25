@@ -216,3 +216,59 @@ rotulos:
   recortes: "All"
   quiebras_voz: "Company failures over the last four quarters with data, compared with the annual average for 2015 to 2019, in fifteen countries"
   quiebras_dato: "{n} in a year, to {t}"
+# The page from the 1857 notebook (image: site/imagenes/marx-cuaderno-1857.webp). "letra" is what the page says; "texto", the explanation. Do not change the key.
+manuscrito:
+  imagen: 'Manuscript page from the “Book of the Crisis of 1857”: on the left, the list of London failures day by day, with a press cutting pasted in; on the right, the debts in pounds and notes taken from The Economist.'
+  entera: The whole page
+  pie: 'First page of the record in the “Book of the Crisis of 1857”, begun in December 1857.'
+  detalles:
+    - clave: rubrica
+      nombre: The heading
+      letra: Failures
+      texto: 'The heading with which Marx opens the record, and the first one in this chapter. Below it, the period: 2 to 10 December 1857.'
+    - clave: dias
+      nombre: Day by day
+      letra: London failures
+      texto: 'The London houses that failed, numbered and dated, each with its trade: German, Swedish, Norwegian, Greek, Australian. The list shows the crisis running through the world market.'
+    - clave: deudas
+      nombre: The debts
+      letra: '60,000 · 300,000 · 50,000 — 410,000'
+      texto: 'What each house owed, in pounds. Marx draws a line under the first three and adds them up.'
+    - clave: ninguna
+      nombre: A day without failures
+      letra: No failures
+      texto: 'He also notes the day on which nobody fails, Thursday 10 December.'
+    - clave: recorte
+      nombre: The pasted cutting
+      letra: 'Mr. J. G. Adams, calico printer, with liabilities variously stated at £100,000 to £120,000'
+      texto: 'A scrap of newspaper between two brackets drawn by hand: the failure of a cloth printer in Glasgow.'
+    - clave: frase
+      nombre: The underlined sentence
+      letra: 'It would really appear that commerce requires to undergo the purifying process of a monetary crisis every 10 years'
+      texto: 'Marx copies and underlines a sentence from The Economist, from late November.'
+# What Marx wrote between October 1857 and May 1858
+trabajos:
+  - fecha: 'October 1857 to May 1858'
+    nombre: Grundrisse
+    texto: 'The first draft of the critique of political economy, written while the crisis was under way (Marx, 2016a and 2016b).'
+    enlace: ''
+  - fecha: '8 December 1857'
+    nombre: Letter to Engels
+    texto: 'He is working “like mad” every night so as to have at least the outlines clear before the deluge.'
+    enlace: https://www.marxists.org/archive/marx/works/1857/letters/57_12_08.htm
+  - fecha: '15 December 1857 to 5 January 1858'
+    nombre: Articles in the New-York Daily Tribune
+    texto: '“The Commercial Crisis in England”, “The Financial Crisis in Europe”, “The Crisis in Europe”. Seven of the nine articles he wrote from November to January draw on these notebooks.'
+    enlace: ''
+  - fecha: '18 December 1857'
+    nombre: Letter to Engels
+    texto: 'He says he is keeping three large record books, England, Germany and France, and proposes that they write a pamphlet on the crisis together by the spring. They never wrote it.'
+    enlace: https://www.marxists.org/archive/marx/works/1857/letters/57_12_18.htm
+  - fecha: '25 December 1857'
+    nombre: Letter to Engels
+    texto: 'He explains why France seems to escape the first wave: its balance of trade is favourable, and the crisis reaches it on the rebound. This is the subject of “The French Crisis” (12 January 1858).'
+    enlace: https://www.marxists.org/archive/marx/works/1857/letters/57_12_25.htm
+  - fecha: '2017'
+    nombre: The notebooks, printed at last
+    texto: 'They remained unpublished for 160 years. The historical-critical edition of Marx and Engels, the MEGA², published them (Marx, 2017).'
+    enlace: ''

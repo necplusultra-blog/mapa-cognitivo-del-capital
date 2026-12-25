@@ -218,3 +218,59 @@ rotulos:
   recortes: Todos
   quiebras_voz: 'Quiebras de los últimos cuatro trimestres con datos, comparadas con el promedio anual de 2015 a 2019, en quince países'
   quiebras_dato: '{n} en un año, hasta el {t}'
+# La página del cuaderno de 1857 (imagen: site/imagenes/marx-cuaderno-1857.webp). «letra» es lo que se lee en la página; «texto», la explicación. La clave no se cambia.
+manuscrito:
+  imagen: 'Página manuscrita del «Book of the Crisis of 1857»: a la izquierda, la lista de quiebras de Londres día por día, con un recorte de prensa pegado; a la derecha, las deudas en libras y notas tomadas de The Economist.'
+  entera: Toda la página
+  pie: 'Primera página del registro en el «Book of the Crisis of 1857», empezado en diciembre de 1857.'
+  detalles:
+    - clave: rubrica
+      nombre: La rúbrica
+      letra: Failures
+      texto: 'Quiebras: la rúbrica con que Marx abre el registro, y la primera de este capítulo. Debajo, el período: del 2 al 10 de diciembre de 1857.'
+    - clave: dias
+      nombre: Día por día
+      letra: London failures
+      texto: 'Las casas de Londres que quebraron, numeradas y fechadas, con su ramo: comercio alemán, sueco, noruego, griego, australiano. La lista muestra que la crisis recorre el mercado mundial.'
+    - clave: deudas
+      nombre: Las deudas
+      letra: '60,000 · 300,000 · 50,000 — 410,000'
+      texto: 'Lo que debía cada una, en libras. Marx traza una raya bajo las tres primeras y suma.'
+    - clave: ninguna
+      nombre: Un día sin quiebras
+      letra: No failures
+      texto: 'También anota el día en que no quiebra nadie, el jueves 10 de diciembre.'
+    - clave: recorte
+      nombre: El recorte pegado
+      letra: 'Mr. J. G. Adams, calico printer, with liabilities variously stated at £100,000 to £120,000'
+      texto: 'Un pedazo de periódico entre dos paréntesis dibujados a mano: la quiebra de un estampador de telas de Glasgow.'
+    - clave: frase
+      nombre: La frase subrayada
+      letra: 'It would really appear that commerce requires to undergo the purifying process of a monetary crisis every 10 years'
+      texto: 'Marx copia y subraya una frase de The Economist, de fines de noviembre: parecería que el comercio necesita pasar, cada diez años, por el proceso purificador de una crisis monetaria.'
+# Lo que Marx escribió entre octubre de 1857 y mayo de 1858
+trabajos:
+  - fecha: 'Octubre de 1857 a mayo de 1858'
+    nombre: Grundrisse
+    texto: 'El primer borrador de la crítica de la economía política, escrito mientras la crisis avanzaba (Marx, 2016a y 2016b).'
+    enlace: ''
+  - fecha: '8 de diciembre de 1857'
+    nombre: Carta a Engels
+    texto: 'Trabaja «como un loco» todas las noches para tener claros, al menos, los fundamentos antes del diluvio.'
+    enlace: https://www.marxists.org/archive/marx/works/1857/letters/57_12_08.htm
+  - fecha: '15 de diciembre de 1857 a 5 de enero de 1858'
+    nombre: Artículos en la New-York Daily Tribune
+    texto: '«La crisis comercial en Inglaterra», «La crisis financiera en Europa», «La crisis en Europa». Siete de los nueve artículos que escribió de noviembre a enero se apoyan en estos cuadernos.'
+    enlace: ''
+  - fecha: '18 de diciembre de 1857'
+    nombre: Carta a Engels
+    texto: 'Le cuenta que lleva tres grandes libros de registro, Inglaterra, Alemania y Francia, y le propone escribir juntos un folleto sobre la crisis para la primavera. Nunca lo escribieron.'
+    enlace: https://www.marxists.org/archive/marx/works/1857/letters/57_12_18.htm
+  - fecha: '25 de diciembre de 1857'
+    nombre: Carta a Engels
+    texto: 'Explica por qué Francia parece librarse de la primera oleada: su balanza de comercio es favorable, y la crisis la alcanza de rebote. Es el tema de «La crisis francesa» (12 de enero de 1858).'
+    enlace: https://www.marxists.org/archive/marx/works/1857/letters/57_12_25.htm
+  - fecha: '2017'
+    nombre: Los cuadernos, por fin impresos
+    texto: 'Quedaron inéditos 160 años. Los publicó la edición histórico-crítica de Marx y Engels, la MEGA² (Marx, 2017).'
+    enlace: ''

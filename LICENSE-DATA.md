@@ -15,3 +15,5 @@ Las escenas de rutas marítimas, robots y metabolismo usan: *Global Shipping Tra
 El código del repositorio se rige por la licencia MIT (`LICENSE`).
 
 El capítulo «Aceleración y subsunción real» usa: *A Millennium of Macroeconomic Data for the UK* (Bank of England, Open Government Licence v3.0); *Notable AI Models* (Epoch AI, CC BY 4.0); *Microprocessor Trend Data* (Karl Rupp, CC BY 4.0); empleo por sector de Herrendorf, Rogerson y Valentinyi (2014), en la versión de Our World in Data (CC BY 4.0); estimaciones de la OIT (vía Banco Mundial, CC BY 4.0); *National Accounts Main Aggregates* (ONU, con atribución); y cifras citadas de Bairoch (1982). `datos_cache/aceleracion/` guarda sólo las series que se dibujan.
+
+`site/imagenes/marx-cuaderno-1857.webp` es la primera página del registro del «Book of the Crisis of 1857» de Karl Marx (International Institute of Social History, Ámsterdam, Karl Marx / Friedrich Engels Papers, B 84), en la reproducción que publica la Unión de Academias Alemanas de Ciencias (https://www.akademienunion.de). El manuscrito es de dominio público.

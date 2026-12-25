@@ -5,7 +5,7 @@ menu: Qué se rompe, y qué no
 ---
 ## Qué se rompe, y qué no
 
-Entre noviembre de 1857 y febrero de 1858, mientras escribía los *Grundrisse*, Marx llenó tres cuadernos con recortes de prensa sobre la crisis que recorría el mercado mundial. Los ordenó por rúbricas: quiebras, mercado del dinero, mercado de títulos, mercado de productos, mercado industrial, mercado de trabajo (Marx, 2017). Este capítulo continúa ese cuaderno con las series de hoy.
+Este capítulo continúa ese cuaderno con las series de hoy, bajo las mismas rúbricas.
 
 Cada franja es una serie, y cada columna, un trimestre desde 1967. El brillo no compara unas series con otras: dice cuán alto está ese trimestre en la historia de su propia serie. Una crisis general se reconoce porque las franjas se encienden juntas, aunque casi nunca al mismo tiempo. En 1973 y en 2007 empezaron los precios y las viviendas sin vender, siguieron el crédito y la bolsa, después se detuvo la industria y al final llegó el desempleo. En 2020 todo se rompió en dos trimestres. Pulse una crisis para acercarse, o el nombre de una serie para ver sus cifras.
 {: .llano }

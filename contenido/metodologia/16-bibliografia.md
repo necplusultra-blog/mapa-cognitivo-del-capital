@@ -13,6 +13,9 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 - Marx, K. (2016a). *Elementos fundamentales para la crítica de la economía política (Grundrisse) 1857–1858*, t. 1. México: Siglo XXI.
 - Marx, K. (2016b). *Elementos fundamentales para la crítica de la economía política (Grundrisse) 1857–1858*, t. 2. México: Siglo XXI.
 - Marx, K. (2017). *Exzerpte, Zeitungsausschnitte und Notizen zur Weltwirtschaftskrise (Krisenhefte). November 1857 bis Februar 1858*. MEGA² IV/14. Berlín: De Gruyter.
+- Marx, K. y Engels, F. (1983). *Collected Works*, vol. 40: *Letters 1856–59*. Londres: Lawrence & Wishart.
+- Mori, K., Hecker, R., Omura, I. y Tamaoka, A. (2017). Einführung. En K. Marx, *Exzerpte, Zeitungsausschnitte und Notizen zur Weltwirtschaftskrise (Krisenhefte)*, MEGA² IV/14 (pp. 511–560). Berlín: De Gruyter. https://mega.bbaw.de/fileadmin/Webdateien/Dateien/mega_IV-14_inhalt-einf.pdf
+- International Institute of Social History (Ámsterdam). *Karl Marx / Friedrich Engels Papers*, ARCH00860, B 84, B 88 y B 91 (los cuadernos de la crisis). https://search.iisg.amsterdam/Record/ARCH00860/ArchiveContentList
 - Marx, K. (2018). *El Capital. Crítica de la economía política*, t. I, 3 vols. *Libro primero: el proceso de producción de capital*. Buenos Aires: Siglo XXI.
 - Marx, K. (2021). *El Capital. Libro III. El proceso global de la producción capitalista*. Ciudad de México: Siglo XXI.
 

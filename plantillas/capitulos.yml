@@ -56,7 +56,7 @@ capitulos:
       narco: { escena: criminal, mirada: [4, -52, .82, 9, 2], lado: .20, foto: narco }
   - clave: crisis
     archivo: { es: cuaderno-de-la-crisis.html, en: crisis-notebook.html }
-    secciones: [cuaderno, recortes]
+    secciones: [cuaderno-marx, cuaderno, recortes]
     tierra: { escena: proletariado, mirada: [47, 7, .60, 15, 3], lado: .16, foto: crisis, rotulos: false }
   - clave: vida
     archivo: { es: reproduccion-de-la-vida.html, en: reproduction-of-life.html }

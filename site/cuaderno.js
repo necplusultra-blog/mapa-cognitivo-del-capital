@@ -78,6 +78,20 @@
     const c = document.querySelector('.recortes'); if (!c) return; const B = [...c.querySelectorAll('.filtro button')], E = [...c.querySelectorAll('article')];
     B.forEach(b => b.onclick = () => { B.forEach(x => x.setAttribute('aria-pressed', x === b)); E.forEach(e => e.hidden = !!b.dataset.r && e.dataset.r !== b.dataset.r); });
   }
-  recortes();
+  // la página del cuaderno de 1857: cada detalle acerca la imagen a su lugar y abre su nota. Las medidas son de la imagen (775 × 1200)
+  const LUGAR = { rubrica: [36, 12, 400, 60], dias: [40, 74, 362, 350], deudas: [396, 62, 214, 122], ninguna: [78, 508, 232, 44], recorte: [68, 540, 284, 86], frase: [394, 978, 372, 62] };
+  function pagina() {
+    const f = document.querySelector('.manuscrito'); if (!f) return; const mesa = f.querySelector('.mesa'), l = f.querySelector('.lamina-m'), luz = f.querySelector('.luz'), todo = f.querySelector('.entera'), D = [...f.querySelectorAll('li')]; let sel = null;
+    const poner = () => {
+      const W = mesa.clientWidth, H = mesa.clientHeight, k0 = Math.min(W / 775, H / 1200), g = sel && LUGAR[sel], k = g ? Math.max(k0, Math.min(2.1, .86 * W / g[2], .62 * H / g[3])) : k0;
+      const cx = g ? g[0] + g[2] / 2 : 387.5, cy = g ? g[1] + g[3] / 2 : 600, lim = (v, t, d) => t <= d ? (d - t) / 2 : Math.max(d - t, Math.min(0, v));
+      l.style.transform = `translate(${lim(W / 2 - cx * k, 775 * k, W)}px,${lim(H / 2 - cy * k, 1200 * k, H)}px) scale(${k})`; luz.hidden = !g; if (g) { ['left', 'top', 'width', 'height'].forEach((p, i) => { luz.style[p] = g[i] + (i < 2 ? -5 : 10) + 'px'; }); luz.style.setProperty('--b', 1.5 / k + 'px'); }
+      todo.setAttribute('aria-pressed', !g); D.forEach(d => { const s = d.dataset.d === sel; d.classList.toggle('sel', s); d.firstChild.setAttribute('aria-expanded', s); });
+    };
+    f.classList.add('viva'); const ir = c => { sel = c; poner(); }; todo.onclick = () => ir(null); D.forEach(d => { d.firstChild.onclick = () => ir(sel === d.dataset.d ? null : d.dataset.d); });
+    mesa.onclick = e => { if (sel) return ir(null); const r = l.getBoundingClientRect(), k = r.width / 775, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k; const c = Object.keys(LUGAR).filter(c => { const g = LUGAR[c]; return x > g[0] - 14 && x < g[0] + g[2] + 14 && y > g[1] - 14 && y < g[1] + g[3] + 14; }).sort((a, b) => LUGAR[a][3] - LUGAR[b][3])[0]; if (c) ir(c); };
+    new ResizeObserver(poner).observe(mesa); poner();
+  }
+  pagina(); recortes();
   fetch((ES ? '' : '../') + 'data/cuaderno.json', { cache: 'no-cache' }).then(r => r.json()).then(J => { franjas(J); hoy(J); quiebras(J); }).catch(e => { console.error('Cuaderno sin datos', e); ['c-cu-franjas', 'c-cu-quiebras'].forEach(i => $(i)?.closest('figure')?.remove()); });
 })();

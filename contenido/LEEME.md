@@ -61,6 +61,8 @@ Además hay atajos para los elementos que se llenan con datos. No cambies los id
 | `:::como+ Título` … `:::` | lo mismo, abierto por defecto |
 | `[[glosario simbolos]]`, `[[glosario series]]`, `[[glosario decisiones]]` | las tablas de la pestaña Glosario (sólo en `glosario/`) |
 | `[[cuaderno recortes]]` | los recortes del Cuaderno de la crisis, que se escriben en `cuaderno.yml` |
+| `[[cuaderno pagina]]` | la página del cuaderno de Marx de 1857 con sus detalles, que se escriben en `cuaderno.yml` («manuscrito») |
+| `[[cuaderno trabajos]]` | lo que Marx escribió entre octubre de 1857 y mayo de 1858 (`cuaderno.yml`, «trabajos») |
 | `[[archivo nombre.csv]]`, `[[descargas resto]]` | en `descargas/`: el enlace a un CSV de resultados con su tamaño; la lista de los CSV que ningún texto menciona |
 | `:::lectura claves \| Título` … `:::` | una tarjeta de lectura teórica (sección «Seis lecturas»); al pasar el cursor se destacan las líneas indicadas en `claves` (separadas por comas; vacío = todas) |
 

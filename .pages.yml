@@ -879,6 +879,53 @@ content:
           - name: quiebras_dato
             label: "quiebras_dato"
             type: string
+      - name: manuscrito
+        label: "La página del cuaderno de 1857"
+        type: object
+        fields:
+          - name: imagen
+            label: "Descripción de la imagen (para quien no la ve)"
+            type: text
+          - name: entera
+            label: "Botón que muestra la página entera"
+            type: string
+          - name: pie
+            label: "Pie de la imagen"
+            type: text
+          - name: detalles
+            label: "Los detalles"
+            type: object
+            list: true
+            fields:
+              - name: clave
+                label: "Clave (no cambiar)"
+                type: string
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: letra
+                label: "Lo que se lee en la página"
+                type: text
+              - name: texto
+                label: "Explicación"
+                type: text
+      - name: trabajos
+        label: "Lo que Marx escribió en esos meses"
+        type: object
+        list: true
+        fields:
+          - name: fecha
+            label: "Fecha"
+            type: string
+          - name: nombre
+            label: "Título"
+            type: string
+          - name: texto
+            label: "Texto"
+            type: text
+          - name: enlace
+            label: "Enlace"
+            type: string
 
   - name: telefono
     label: "Un teléfono: figuras"
@@ -1611,6 +1658,53 @@ content:
             type: text
           - name: quiebras_dato
             label: "quiebras_dato"
+            type: string
+      - name: manuscrito
+        label: "La página del cuaderno de 1857"
+        type: object
+        fields:
+          - name: imagen
+            label: "Descripción de la imagen (para quien no la ve)"
+            type: text
+          - name: entera
+            label: "Botón que muestra la página entera"
+            type: string
+          - name: pie
+            label: "Pie de la imagen"
+            type: text
+          - name: detalles
+            label: "Los detalles"
+            type: object
+            list: true
+            fields:
+              - name: clave
+                label: "Clave (no cambiar)"
+                type: string
+              - name: nombre
+                label: "Nombre"
+                type: string
+              - name: letra
+                label: "Lo que se lee en la página"
+                type: text
+              - name: texto
+                label: "Explicación"
+                type: text
+      - name: trabajos
+        label: "Lo que Marx escribió en esos meses"
+        type: object
+        list: true
+        fields:
+          - name: fecha
+            label: "Fecha"
+            type: string
+          - name: nombre
+            label: "Título"
+            type: string
+          - name: texto
+            label: "Texto"
+            type: text
+          - name: enlace
+            label: "Enlace"
             type: string
 
   - name: telefono_en

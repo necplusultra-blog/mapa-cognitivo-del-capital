@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globo — Mapa cognitivo del capital</title>
+<meta name="description" content="Representación planetaria de los datos del proyecto: dónde está el proletariado productivo, cuánto plustrabajo rinde cada economía y hacia dónde se transfiere el valor en el mercado mundial, en 177 economías, de 2000 a 2025.">
+<meta name="theme-color" content="#05070b">
+<link rel="alternate" hreflang="en" href="en/globe.html">
+<link rel="stylesheet" href="globo.css?v=f32c1c12612250035">
+<link rel="stylesheet" href="menu.css?v=f32c1c12612250035">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","orbita":"./vendor/three/OrbitControls.js","globo-contenido":"./globo-contenido.js?v=f32c1c12612250035","globo-luz":"./globo-luz.js?v=f32c1c12612250035"}}</script>
+<link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
+<link rel="icon" href="imagenes/icono-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="imagenes/icono-180.png">
+<link rel="canonical" href="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/globo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mapa cognitivo del capital">
+<meta property="og:title" content="Globo — Mapa cognitivo del capital">
+<meta property="og:description" content="Representación planetaria de los datos del proyecto: dónde está el proletariado productivo, cuánto plustrabajo rinde cada economía y hacia dónde se transfiere el valor en el mercado mundial, en 177 economías, de 2000 a 2025.">
+<meta property="og:url" content="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/globo.html">
+<meta property="og:image" content="https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/imagenes/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La Tierra con cada país coloreado por su tasa de plusvalor y el título Mapa cognitivo del capital">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="pagina-globo entrada" data-base="" data-lang="es">
+<a class="saltar" href="#texto">Ir al texto de la escena</a>
+<canvas id="lienzo" role="img" aria-label="El plustrabajo del mundo sobre la esfera"></canvas>
+<div id="lamina" aria-hidden="true"></div>
+<div id="rotulos" aria-hidden="true"></div>
+<svg id="hilo" aria-hidden="true"></svg>
+<div id="avisos" aria-hidden="true" hidden></div>
+<div id="pines" hidden></div>
+<figure id="foto"></figure>
+<div id="tip" hidden></div>
+<header>
+  <a class="marca" href="./">Mapa cognitivo del capital</a>
+  <nav class="pestanas" aria-label="Secciones" data-antes="Ver las anteriores" data-despues="Ver las siguientes"><a href="globo.html" aria-current="page">Globo</a><a href="mapa.html">Mapa</a><details class="caps"><summary>Capítulos</summary><ol><li><a href="estados-unidos.html"><span>1</span>Estados Unidos</a></li><li><a href="mundo.html"><span>2</span>Mundo</a></li><li><a href="valores-y-precios.html"><span>3</span>Valores y precios</a></li><li><a href="un-telefono.html"><span>4</span>Un teléfono</a></li><li><a href="aceleracion.html"><span>5</span>Aceleración y subsunción real</a></li><li><a href="inteligencia-artificial.html"><span>6</span>Inteligencia artificial</a></li><li><a href="contratendencias.html"><span>7</span>Contratendencias y rama criminal</a></li><li><a href="cuaderno-de-la-crisis.html"><span>8</span>Cuaderno de la crisis</a></li><li><a href="reproduccion-de-la-vida.html"><span>9</span>Reproducción de la vida</a></li><li><a href="guerra.html"><span>10</span>Riqueza, guerra e imperialismo</a></li><li><a href="china.html"><span>11</span>China</a></li><li><a href="antagonismo.html"><span>12</span>Antagonismo y reacción</a></li><li><a href="el-tiempo-disponible-que-ya-existe.html"><span>13</span>El tiempo disponible que ya existe</a></li></ol></details><a href="lectura.html">Lectura</a><a href="metodologia.html">Metodología</a><a href="glosario.html">Glosario</a><a href="descargas/">Descargas</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Código</a></nav><div class="otras"><button class="menu" type="button" aria-expanded="false" hidden>Secciones</button><nav class="desplegable" aria-label="Secciones" hidden></nav></div>
+  <div id="barra">
+    <button id="b-ped" class="ped" type="button" aria-pressed="false"></button>
+    <button id="b-recorrer" type="button"></button>
+    <button id="b-panel" type="button" aria-expanded="false" aria-controls="cajon"></button>
+    <button id="b-capas" type="button" aria-expanded="false" aria-controls="cajon"></button>
+    <span id="idioma" role="group" aria-label="Idioma / Language"><span aria-current="true">ES</span><a class="cambiar-idioma" href="en/globe.html" hreflang="en" lang="en" title="Read this page in English">EN</a></span>
+  </div>
+</header>
+<div id="apertura" aria-hidden="true"><p id="ap-1"></p><p id="ap-2"></p></div>
+<main id="texto" aria-live="polite" tabindex="-1">
+  <h1 id="titulo">El plustrabajo del mundo sobre la esfera</h1>
+  <div id="cifra"><p class="valor"><span id="odo" aria-hidden="true"></span><span id="unidad" aria-hidden="true"></span><span id="leida" class="oculto"></span></p><p id="que"></p></div>
+  <div id="formas" role="group" aria-label="Superficie de la esfera" hidden></div>
+  <div id="hoja"><button id="b-hoja" type="button" aria-expanded="true" aria-controls="lectura"></button><div id="lectura"><p id="glosa"></p><p id="pista" hidden></p><button id="volver" type="button" hidden></button></div><aside id="colores"><div id="mas" hidden><p id="pensar"></p><details id="lejos"></details></div><button id="b-clave" type="button" aria-controls="clave"></button><div id="clave" class="clave"></div></aside></div>
+  <div id="guia" hidden><span id="g-paso"></span><button id="g-ant" type="button"></button><button id="g-sig" type="button"></button><button id="g-salir" type="button" aria-label="×">×</button></div>
+</main>
+<aside id="ficha" hidden aria-live="polite"></aside>
+<section id="cajon" hidden>
+  <div id="pestanas" role="tablist"><button id="p-panel" type="button" role="tab"></button><button id="p-capas" type="button" role="tab"></button><button id="cierra-cajon" type="button">×</button></div>
+  <div id="panel" tabindex="0"></div>
+  <div id="capas" hidden></div>
+</section>
+<footer>
+  <nav id="escenas"></nav>
+  <div id="tiempo">
+    <button id="tocar" type="button">Reproducir</button>
+    <output id="anio" for="regla">2025</output>
+    <div class="pista"><canvas id="pulso" aria-hidden="true"></canvas>
+    <input id="regla" type="range" min="2000" max="2025" value="2025" aria-label="Fecha"></div>
+    <span id="fijo"></span>
+  </div>
+</footer>
+<p id="carga">Cargando los datos del globo<span></span></p>
+<script src="globo-textos.js?v=f32c1c12612250035"></script>
+<script src="vendor/d3.min.js?v=f32c1c12612250035"></script>
+<script src="menu.js?v=f32c1c12612250035"></script>
+<script type="module" src="globo.js?v=f32c1c12612250035"></script>
+</body>
+</html>
