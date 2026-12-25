@@ -35,6 +35,7 @@ Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25
 - La portada, la Lectura y la Metodología dicen qué textos redactó Claude y que ningún investigador ajeno al proyecto ha revisado todavía los cálculos. Las «auditorías independientes» de versiones anteriores las hicieron otras sesiones del mismo modelo.
 - Lectura («Qué sostiene la masa del plusvalor»): cuatro cifras venían de una versión anterior del cálculo. La tasa de plusvalor neta de 2025 es 1,52 (decía 1,50); la masa neta crece un 38 % desde 2000 (decía 37); desde 2015, la masa mundial crece en 134 mil millones de horas (decía 131) y la de África subsahariana, en 22 (decía 25).
 - Globo: China e India reúnen más de cuatro de cada diez proletarios productivos (42 % en 2025), no «casi la mitad»; las economías sin población en la PWT son diez, no doce. En la tarjeta de Moseley, la caída (1966–1982) va antes que la recuperación.
+- Versión inglesa: seis cifras del capítulo de EE.UU. decían «en 2025» o «en 1964» en español.
 
 ## v2.0.0 (diciembre de 2026)
 

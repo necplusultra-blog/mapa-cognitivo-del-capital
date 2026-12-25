@@ -47,7 +47,7 @@ const nombresListos = get('nombres_paises').then((n) => { NOMP = { ...n, 'Trans-
 const nombrarPais = (td, c, cola = '') => { const f = () => { td.textContent = (NOMP[c] ? NOMP[c][LANG === 'en' ? 1 : 0] : c) + cola; }; f(); nombresListos.then(f); };
 const hay = (...ids) => ids.some((id) => !!document.getElementById(id));
 const $ = (id) => document.getElementById(id) || Object.assign(document.createElement('div'), { id });
-const set = (id, v) => { const el = $(id); if (el) el.textContent = LANG === 'en' && v != null ? String(v).replace(/(\d)[\s\u00a0]%/g, '$1%') : v; };
+const set = (id, v) => { const el = $(id); if (el) el.textContent = LANG === 'en' && v != null ? String(v).replace(/(\d)[\s\u00a0]%/g, '$1%').replace(/([\d%]) en (\d{4})\b/g, '$1 in $2') : v; };
 
 // Colores con significado: el mismo color para lo mismo en todos los gráficos. Lo que no tiene regla toma el primer color libre.
 const TONOS = [
