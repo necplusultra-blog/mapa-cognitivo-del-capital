@@ -6,7 +6,7 @@
 import argparse, json, os
 from sismografo import red
 red.instalar()   # antes que los demás módulos: una fuente caída no debe detener la publicación
-from sismografo import antagonismo, armas, china, cuaderno, posible, telefono, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, globo_escenas, globo_capas, globo_clima, aceleracion, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
+from sismografo import antagonismo, armas, china, cuaderno, posible, telefono, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, globo, globo_escenas, globo_capas, globo_clima, aceleracion, contrastes, guerra, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
@@ -138,6 +138,10 @@ if __name__ == '__main__':
         telefono.calcular(out, site=os.path.join(RAIZ, 'site'))   # site/data/telefono.json: el trabajo que contiene un teléfono (inicio §13a–13c)
     except Exception as e:  # noqa: BLE001
         print('El tiempo disponible que ya existe y Un teléfono omitidos:', repr(e))
+    try:
+        contrastes.calcular(out, site=os.path.join(RAIZ, 'site'))   # site/data/contrastes.json: qué resiste cuando se cambia un supuesto o se compara con el azar (metodología, «Objeciones y pruebas»)
+    except Exception as e:  # noqa: BLE001
+        print('Pruebas de resistencia omitidas (quedan las anteriores):', repr(e))
     import glob, shutil
     desc = os.path.join(RAIZ, 'site', 'descargas'); os.makedirs(desc, exist_ok=True)
     files = sorted(glob.glob(os.path.join(out, '*.csv')))

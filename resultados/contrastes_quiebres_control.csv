@@ -1,0 +1,5 @@
+configuracion,observados,sin_quiebres,sin_quiebres_alguno_pct
+"h=6, BIC",4.42,4.35,100
+"h=8, BIC (base)",4.11,4.14,100
+"h=10, BIC",3.74,3.62,100
+"h=8, LWZ",2.45,2.8,97
