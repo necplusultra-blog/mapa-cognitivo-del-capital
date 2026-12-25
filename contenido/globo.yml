@@ -127,7 +127,7 @@ escenas:
     titulo: El proletariado productivo del mundo
     valor: '{n} M'
     cifra: de obreros productivos en {anio}
-    glosa: 'Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}). Del valor nuevo que crean
+    glosa: 'Más de cuatro de cada diez viven en dos países: {a} ({na} millones) y {b} ({nb}). Del valor nuevo que crean
       se reproducen también las demás clases.'
     clave_1: 'Un punto de luz: 10.000 obreros productivos'
     nota: Repartidos según la población de las ciudades y del campo, no según el lugar de trabajo
@@ -871,7 +871,7 @@ escenas:
       cifra: de personas trabajan por un salario y crean plusvalor ({anio})
       texto: 'Cada punto de luz son 10.000 personas que trabajan por un salario y cuyo trabajo hace crecer
         un capital: en fábricas, campos, minas, talleres y transportes. Marx las llamó **obreros productivos**.
-        Casi la mitad vive en dos países: {a} ({na} millones) y {b} ({nb}).'
+        Más de cuatro de cada diez viven en dos países: {a} ({na} millones) y {b} ({nb}).'
       pista: Gira la Tierra y busca dónde se juntan más luces.
       pensar: Mira la etiqueta de tu ropa o de tu teléfono. ¿En qué país se hizo? ¿Hay muchas luces allí?
       lejos: «Productivo» no quiere decir útil ni importante. Cocinar en casa, cuidar o enseñar en una escuela
@@ -1496,8 +1496,8 @@ como:
 
 
     **Por habitante.** Población de las Penn World Table 11.0; 2024 y 2025
-    prolongan el crecimiento medio de 2018–2023. Doce economías pequeñas sin
-    población en la PWT quedan sin cifras por habitante. Minutos diarios = masa de
+    prolongan el crecimiento medio de 2018–2023. Diez economías sin
+    población en la PWT, entre ellas Afganistán, Cuba y Libia, quedan sin cifras por habitante. Minutos diarios = masa de
     plustrabajo ÷ población ÷ 365 × 60.
 
 

@@ -14,11 +14,11 @@ La escala mundial confirma el patrón y lo radicaliza. En las 177 economías del
 
 Esa masa suma horas de reloj: una de India cuenta lo mismo que una de EE.UU. Es tiempo de trabajo explotado, no todavía trabajo socialmente necesario en la escala del mercado mundial. Si cada hora se pesa por la productividad monetaria de su país, la masa también crece, y algo más: 38 % entre 2005 y 2025, frente a 33 % en horas (129 economías).
 
-El centro de esa absorción, además, se desplaza. Desde 2015 la masa mundial crece en 131 mil millones de horas mientras la de China, que alcanzó ese año su máximo, baja en 28 mil millones. El aumento viene ahora de África subsahariana (+25), Egipto (+14), India (+13), EE.UU. (+11), Pakistán (+11) y Brasil (+10).
+El centro de esa absorción, además, se desplaza. Desde 2015 la masa mundial crece en 134 mil millones de horas mientras la de China, que alcanzó ese año su máximo, baja en 28 mil millones. El aumento viene ahora de África subsahariana (+22), Egipto (+14), India (+13), EE.UU. (+11), Pakistán (+11) y Brasil (+10).
 
 [[figura masa-mundial]]
 
-La versión neta de depreciación agrega la otra cara. Si al plusvalor se le resta el consumo de capital fijo, la tasa de plusvalor mundial baja de 1,67 en 2000 a 1,50 en 2025. Cada hora de trabajo productivo consume una masa creciente de capital fijo, y esa porción del valor nuevo no está disponible como plusvalor. Es la forma en que se manifiesta, en la escala mundial y en tiempo de trabajo, la tendencia a que haga falta cada vez más capital para poner en movimiento la misma masa de trabajo vivo. La caída es mayor desde 2008 y se concentra en China e India, donde la depreciación proviene de la Penn World Table y no de una medición por rama; es la parte más incierta de esta lectura.
+La versión neta de depreciación agrega la otra cara. Si al plusvalor se le resta el consumo de capital fijo, la tasa de plusvalor mundial baja de 1,67 en 2000 a 1,52 en 2025. Cada hora de trabajo productivo consume una masa creciente de capital fijo, y esa porción del valor nuevo no está disponible como plusvalor. Es la forma en que se manifiesta, en la escala mundial y en tiempo de trabajo, la tendencia a que haga falta cada vez más capital para poner en movimiento la misma masa de trabajo vivo. La caída es mayor desde 2008 y se concentra en China e India, donde la depreciación proviene de la Penn World Table y no de una medición por rama; es la parte más incierta de esta lectura.
 
 [[figura plusvalor-mundial]]
 

@@ -13,11 +13,11 @@ The world scale confirms the pattern and radicalises it. In the 177 economies of
 
 That mass adds up clock hours: one from India counts the same as one from the US. It is exploited labour time, not yet socially necessary labour on the scale of the world market. If each hour is weighted by the monetary productivity of its country, the mass also grows, and somewhat more: 38% between 2005 and 2025, against 33% in hours (129 economies).
 
-The centre of that absorption, moreover, is shifting. Since 2015 the world mass has grown by 131 billion hours while that of China, which peaked that year, has fallen by 28 billion. The increase now comes from sub-Saharan Africa (+25), Egypt (+14), India (+13), the United States (+11), Pakistan (+11) and Brazil (+10).
+The centre of that absorption, moreover, is shifting. Since 2015 the world mass has grown by 134 billion hours while that of China, which peaked that year, has fallen by 28 billion. The increase now comes from sub-Saharan Africa (+22), Egypt (+14), India (+13), the United States (+11), Pakistan (+11) and Brazil (+10).
 
 [[figura masa-mundial]]
 
-The version net of depreciation adds the other side. If the consumption of fixed capital is subtracted from surplus value, the world rate of surplus value falls from 1.67 in 2000 to 1.50 in 2025. Each hour of productive labour consumes a growing mass of fixed capital, and that portion of the new value is not available as surplus value. This is the form in which the tendency for ever more capital to be needed to set the same mass of living labour in motion manifests itself, on the world scale and in labour time. The fall is greater since 2008 and is concentrated in China and India, where depreciation comes from the Penn World Table and not from a measurement by industry; it is the most uncertain part of this reading.
+The version net of depreciation adds the other side. If the consumption of fixed capital is subtracted from surplus value, the world rate of surplus value falls from 1.67 in 2000 to 1.52 in 2025. Each hour of productive labour consumes a growing mass of fixed capital, and that portion of the new value is not available as surplus value. This is the form in which the tendency for ever more capital to be needed to set the same mass of living labour in motion manifests itself, on the world scale and in labour time. The fall is greater since 2008 and is concentrated in China and India, where depreciation comes from the Penn World Table and not from a measurement by industry; it is the most uncertain part of this reading.
 
 [[figura plusvalor-mundial]]
 

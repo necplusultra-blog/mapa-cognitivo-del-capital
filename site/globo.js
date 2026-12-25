@@ -1,4 +1,4 @@
-// Pestaña Globo del Mapa cognitivo del capital: la Tierra en three.js, con dieciocho escenas, mapa a medida y recorrido.
+// Pestaña Globo del Mapa cognitivo del capital: la Tierra en three.js, con veinte escenas, mapa a medida y recorrido.
 // Tres principios:
 //  1. cada marca es una cantidad (un punto = 10.000 obreros; un grano de los flujos = 10 millones de horas);
 //  2. todo se coloca por latitud y longitud y pasa por la misma función sitio(), de modo que luces, flujos y

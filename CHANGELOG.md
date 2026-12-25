@@ -24,7 +24,7 @@ Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25
 **Errores corregidos**
 
 - El trabajo necesario de 2025 es de 9,6 horas (un texto decía 9,7); el tiempo al nivel de vida de 1972, de 6,7 horas (decía 6,8); los minutos diarios por habitante, de 61 y 68 (decía 74 y 83, de una versión anterior del cálculo).
-- Las economías con medición agregada son 100, no 104, desde que la OIT retiró cuatro. La corrección intra-rama empieza en 1964, no en 1972.
+- Las economías con medición agregada son 100, no 104, desde que la OIT retiró cuatro. La estimación central reúne 177, no 181. La corrección intra-rama empieza en 1964, no en 1972.
 - Se declara que las horas por obrero de China son un supuesto fijo, que la masa mundial suma horas de reloj y que en «Compartir la técnica» la técnica se mide en dinero.
 - La tasa de plusvalor de 1972 en la portada era la de 1964 (2,00; la de 1972 es 1,90). La frase sobre su movimiento distingue los dos criterios: sólo sube con claridad con los salarios de los obreros de producción. Por ramas es la misma en 1994, 2004 y 2016.
 - En la tabla de las series rehechas, las «variaciones» eran cocientes entre años; ahora son variaciones. La robustez por décadas dice qué años entran en cada promedio.
@@ -33,6 +33,8 @@ Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25
 - Las tablas por país dicen el nombre y no el código. Las remisiones de la Metodología llevan el nombre de la sección, porque los números no se ven en la página.
 - Las horas por obrero de Indonesia caen en WIOD de una manera que sólo se explica por la fuente: se declara como límite.
 - La portada, la Lectura y la Metodología dicen qué textos redactó Claude y que ningún investigador ajeno al proyecto ha revisado todavía los cálculos. Las «auditorías independientes» de versiones anteriores las hicieron otras sesiones del mismo modelo.
+- Lectura («Qué sostiene la masa del plusvalor»): cuatro cifras venían de una versión anterior del cálculo. La tasa de plusvalor neta de 2025 es 1,52 (decía 1,50); la masa neta crece un 38 % desde 2000 (decía 37); desde 2015, la masa mundial crece en 134 mil millones de horas (decía 131) y la de África subsahariana, en 22 (decía 25).
+- Globo: China e India reúnen más de cuatro de cada diez proletarios productivos (42 % en 2025), no «casi la mitad»; las economías sin población en la PWT son diez, no doce. En la tarjeta de Moseley, la caída (1966–1982) va antes que la recuperación.
 
 ## v2.0.0 (diciembre de 2026)
 

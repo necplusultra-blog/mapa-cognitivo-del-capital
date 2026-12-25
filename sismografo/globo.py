@@ -2,7 +2,7 @@
 
 Reúne, por economía y por año, lo que ya calculan otros módulos, sin cálculos nuevos de valor:
   - proletariado productivo, masa de plustrabajo bruta y neta, tasa de plusvalor en horas, horas trabajadas
-    (resultados/mundo_horas_paises.csv, variante central «educación y salud públicas fuera», 181 economías, 2000–2025);
+    (resultados/mundo_horas_paises.csv, variante central «educación y salud públicas fuera», 177 economías, 2000–2025);
   - población (PWT 11.0; 2024–2025 prolongadas con el crecimiento medio de 2018–2023) para las cifras por habitante;
   - transferencia de valor en la formación de los precios de producción (ICIO de la OCDE; resultados de
     transformacion_icio_paises.csv) y horas incorporadas en el comercio (intercambio_horas_paises.csv);

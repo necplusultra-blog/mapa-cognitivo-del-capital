@@ -126,7 +126,7 @@ escenas:
     titulo: The world's productive proletariat
     valor: '{n}m'
     cifra: productive workers in {anio}
-    glosa: 'Almost half live in two countries: {a} ({na} million) and {b} ({nb}). The other classes are
+    glosa: 'More than four in ten live in two countries: {a} ({na} million) and {b} ({nb}). The other classes are
       also reproduced out of the new value they create.'
     clave_1: 'One point of light: 10,000 productive workers'
     nota: Shared out by the population of towns and countryside, not by place of work
@@ -866,7 +866,7 @@ escenas:
       cifra: people work for a wage and create surplus value ({anio})
       texto: 'Each point of light is 10,000 people who work for a wage and whose labour makes a capital
         grow: in factories, fields, mines, workshops and transport. Marx called them **productive workers**.
-        Almost half live in two countries: {a} ({na} million) and {b} ({nb}).'
+        More than four in ten live in two countries: {a} ({na} million) and {b} ({nb}).'
       pista: Turn the Earth and look for the places where most lights gather.
       pensar: Look at the label on your clothes or your phone. Which country was it made in? Are there many
         lights there?
@@ -1480,8 +1480,8 @@ como:
 
 
     **Per inhabitant.** Population from the Penn World Table 11.0; 2024 and 2025
-    extend the average growth of 2018–2023. Twelve small economies without
-    population in the PWT have no per-inhabitant figures. Daily minutes = mass of
+    extend the average growth of 2018–2023. Ten economies without
+    population in the PWT, among them Afghanistan, Cuba and Libya, have no per-inhabitant figures. Daily minutes = mass of
     surplus labour ÷ population ÷ 365 × 60.
 
 
