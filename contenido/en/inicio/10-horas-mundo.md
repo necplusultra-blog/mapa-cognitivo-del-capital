@@ -84,7 +84,7 @@ For each TiM economy not in WIOD, each year and each ISIC rev. 4 section: the sh
 
 ### World rate of surplus value in hours: surplus labour / necessary labour
 
-How many hours a productive wage earner in the world works for capital for each hour worked to replace his or her wage. It rises until the 2008 crisis and then stagnates. The 2007 peak is exaggerated by the Chinese data; once corrected, the rate goes from {{.cx-x-c0}} in 2000 to {{.cx-x-c1}} in 2007, and today it stands at {{.cx-x-m}} ([test 15](methodology.html#objeciones)). The mass grows above all because there are more wage earners. The net version falls, but not because wages receive a larger part of the product: each hour of labour sets in motion more fixed capital that has to be replaced.
+How many hours a productive wage earner in the world works for capital for each hour worked to replace his or her wage. It rises until the 2008 crisis and then stagnates. It goes from {{.cx-x-c0}} in 2000 to {{.cx-x-c1}} in 2007, and today it stands at {{.cx-x-m}}. The Chinese data before 2014 are corrected; as they come out of the sources, the world peak of 2007 would be {{.cx-x-s1}} ([test 15](methodology.html#objeciones)). The mass grows above all because there are more wage earners. The net version falls, but not because wages receive a larger part of the product: each hour of labour sets in motion more fixed capital that has to be replaced.
 {: .llano }
 
 [[leyenda l-hme]]

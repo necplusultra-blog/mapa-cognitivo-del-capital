@@ -64,6 +64,40 @@ def _pwt_dep(dir_datos):
     return pd.DataFrame()
 
 
+def corregir_china(P, dir_datos, serie='pwt'):
+    """China antes de 2014 (decisión del autor, 26 dic. 2026). WIOD toma el ingreso del trabajo chino de las tablas insumo-producto
+    de 2002, 2007 y 2012 y une esos años con rectas; y entre 2004 y 2008 las cuentas chinas contaron como excedente parte del
+    ingreso de los trabajadores por cuenta propia (Bai y Qian, 2010; Holz, 2014), lo que infla la tasa de plusvalor de 2007.
+    Se conserva el nivel de WIOD en 2014 y, hacia atrás, el movimiento es el de (1 − LS)/LS, con LS = participación del trabajo
+    de la PWT (serie='pwt') o de la OIT (serie='oit', desde 2004). Lo demás se mueve con (1 + e), como en su construcción.
+    Las columnas *_sin_corregir guardan los valores de WIOD."""
+    P = P.copy(); m = P.pais == 'CHN'; base = int(P.loc[m, 'anio'].max())
+    if serie == 'pwt':
+        fn = os.path.join(dir_datos, 'pwt', 'pwt110.dta')
+        if not os.path.exists(fn): fn = os.path.join(os.path.dirname(CACHE_ILO), 'pwt110.dta')
+        w = pd.read_stata(fn, columns=['countrycode', 'year', 'labsh'])
+        ls = w[w.countrycode == 'CHN'].set_index('year').labsh.astype(float)
+    else:
+        ls = pd.read_csv(os.path.join(os.path.dirname(CACHE_ILO), 'ilo', 'LAP_2GDP_NOC_RT_A_CHN.csv')).groupby('time').obs_value.mean() / 100
+    o = ((1 - ls) / ls).reindex(sorted(P.loc[m, 'anio'].unique())).bfill()
+    if o.isna().any(): raise ValueError('falta la participación del trabajo de China')
+    P.loc[m, 'e_sin_corregir'] = P.loc[m, 'e']
+    for i in P.index[m & (P.anio < base)]:
+        y, e0 = int(P.at[i, 'anio']), P.at[i, 'e']
+        e1 = float(P[m & (P.variante == P.at[i, 'variante']) & (P.anio == base)].e.iloc[0]) * o[y] / o[base]
+        for k in ('r', 'cp_v'): P.at[i, k] = P.at[i, k] * (1 + e1) / (1 + e0)
+        P.at[i, 'e'] = e1; P.at[i, 'fuente_e'] = 'WIOD por rama; movimiento de la PWT hasta 2014' if serie == 'pwt' else 'WIOD por rama; movimiento de la OIT hasta 2014'
+    return P
+
+
+def _china_original(P):
+    """Deshace corregir_china: la serie de China tal como sale de WIOD (para el contraste)."""
+    P = P.copy(); m = P.e_sin_corregir.notna(); q = (1 + P.loc[m, 'e_sin_corregir']) / (1 + P.loc[m, 'e'])
+    for k in ('r', 'cp_v'): P.loc[m, k] = P.loc[m, k] * q
+    P.loc[m, 'e'] = P.loc[m, 'e_sin_corregir']
+    return P
+
+
 def _tope_depreciacion(X, P):
     """La depreciación sobre el PIB de una economía de fuera de WIOD no supera la máxima de los 42 países medidos ese
     año, igual que su tasa de plusvalor (revisión del 25 dic. 2026). La PWT da a Venezuela un desgaste de hasta el 95 %
@@ -150,6 +184,10 @@ def calcular(dir_datos, dir_out, ligero=False):
                         ee = oo['pv'] / oo['v']
                         sens_base.append(dict(variante=variante, pais=c, caso=etiqueta, obreros_mill=oo['N'] / 1000, horas_mill=oo['H'], e=ee))
     P = pd.DataFrame(filas); P['extension'] = False
+    try:
+        P = corregir_china(P, dir_datos)
+    except Exception as e:  # noqa: BLE001
+        print('Corrección de China omitida:', repr(e)); P['e_sin_corregir'] = np.nan
     diag = pd.DataFrame(); k_med = None
     try:
         X = extender(P, dep)
@@ -252,7 +290,11 @@ def calcular(dir_datos, dir_out, ligero=False):
         P['extension'] = P['extension'].fillna(False).astype(bool)
     if ligero:   # sólo el agregado central (para el cuadro de sensibilidad de la regla de depreciación)
         return agregar(_cerrar(P, dir_datos, None)[0])
+    # China tal como sale de WIOD, cerrada con los mismos pasos: queda en las columnas e_sin_corregir y e_neta_sin_corregir
+    P0 = _cerrar(_china_original(P), dir_datos, None)[0]; P0 = P0[P0.pais == 'CHN'].set_index(['variante', 'anio'])
     P, G = _cerrar(P, dir_datos, dir_out)
+    ch = P.pais == 'CHN'
+    for k in ('e', 'e_neta'): P.loc[ch, f'{k}_sin_corregir'] = [float(P0.loc[(v, y), k]) for v, y in zip(P.variante[ch], P.anio[ch])]
     P.to_csv(os.path.join(dir_out, 'mundo_horas_paises.csv'), index=False)
     diag.to_csv(os.path.join(dir_out, 'mundo_horas_ocde_diagnostico.csv'), index=False)
     pd.DataFrame(excluidos).to_csv(os.path.join(dir_out, 'mundo_horas_excluidos.csv'), index=False)
@@ -394,7 +436,7 @@ def calcular(dir_datos, dir_out, ligero=False):
 
 def _cerrar(P, dir_datos, dir_out):
     """Pasos comunes a la central y al panel ampliado: parte pública de educación y salud, bloque B y plustrabajo."""
-    G = pd.DataFrame()
+    G = pd.DataFrame(); P = P.drop(columns='e_sin_corregir', errors='ignore')
     try:
         from sismografo import publico
         G = publico.proporciones(dir_datos, sorted(P.pais.unique()), sorted(P.anio.unique()))

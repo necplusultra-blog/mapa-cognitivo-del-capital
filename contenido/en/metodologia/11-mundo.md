@@ -30,7 +30,11 @@ Countries are weighted by capital stock (cn) or by GDP (cgdpo), with and without
 
 In non-agricultural industries, compensation and employment are multiplied by s; in agriculture (A01–A03), almost entirely family-based, s = 0 and all its compensation is treated as own-account income. Hours: 46 h a week × 50 weeks per employee. The previous method, which also applied the share of employees in the whole economy to agriculture, is kept in the sensitivity table (+2%).
 
-The Chinese series has two further limits. WIOD measures labour income only in 2002, 2007 and 2012, and joins those years with straight lines. And between 2004 and 2008 China’s national accounts moved part of the income of own-account workers into the surplus, which inflates the rate of surplus value of 2007. The central calculation does not correct this; test 15 of [‘Objections and tests’](metodologia.html#objeciones) shows how much the world result changes when it is corrected.
+The Chinese series has two further limits. WIOD measures labour income only in 2002, 2007 and 2012, and joins those years with straight lines. And between 2004 and 2008 China’s national accounts moved part of the income of own-account workers into the surplus, which inflates the rate of surplus value of 2007. Since 26 December 2026, the central calculation corrects it: it keeps the 2014 level and, going backwards, follows the labour share of the Penn World Table.
+
+<div class="f">e<sub>t</sub> = e<sub>2014</sub> · [(1 − LS<sub>t</sub>) / LS<sub>t</sub>] / [(1 − LS<sub>2014</sub>) / LS<sub>2014</sub>], for t &lt; 2014</div>
+
+The previous series is kept for comparison (column `e_sin_corregir` of `mundo_horas_paises.csv`), and test 15 of [‘Objections and tests’](metodologia.html#objeciones) shows how much the world result changes. The correction does not reach the chapter ‘Values and prices’, which works with the WIOD industries as they come.
 
 **(b) 2015–last year, OECD countries: national accounts by industry** (OECD tables 6 and 7, SNA 2008: `DSD_NAMAIN10@DF_TABLE6` and `@DF_TABLE7`). Same criterion at the level of ISIC Rev. 4 sections: unproductive G, K, M69–M70, M73; outside L, O, T, U (and P, Q in the second variant).
 

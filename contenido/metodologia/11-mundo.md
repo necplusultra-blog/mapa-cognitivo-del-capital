@@ -30,7 +30,11 @@ Los países se ponderan por stock de capital (cn) o por PIB (cgdpo), con y sin C
 
 En las ramas no agrícolas, la remuneración y la ocupación se multiplican por s; en la agricultura (A01–A03), casi enteramente familiar, s = 0 y toda su remuneración se trata como ingreso de cuenta propia. Horas: 46 h semanales × 50 semanas por asalariado. El método anterior, que aplicaba la proporción de asalariados de toda la economía también a la agricultura, se conserva en el cuadro de sensibilidad (+2 %).
 
-La serie china tiene además dos límites. WIOD sólo mide el ingreso del trabajo en 2002, 2007 y 2012, y une esos años con rectas. Y entre 2004 y 2008 las cuentas nacionales de China pasaron al excedente una parte del ingreso de los trabajadores por cuenta propia, lo que infla la tasa de plusvalor de 2007. El cálculo central no lo corrige; la prueba 15 de [«Objeciones y pruebas»](metodologia.html#objeciones) muestra cuánto cambia el resultado mundial cuando se corrige.
+La serie china tiene además dos límites. WIOD sólo mide el ingreso del trabajo en 2002, 2007 y 2012, y une esos años con rectas. Y entre 2004 y 2008 las cuentas nacionales de China pasaron al excedente una parte del ingreso de los trabajadores por cuenta propia, lo que infla la tasa de plusvalor de 2007. Desde el 26 de diciembre de 2026, el cálculo central lo corrige: conserva el nivel de 2014 y, hacia atrás, sigue la participación del trabajo de la Penn World Table.
+
+<div class="f">e<sub>t</sub> = e<sub>2014</sub> · [(1 − LS<sub>t</sub>) / LS<sub>t</sub>] / [(1 − LS<sub>2014</sub>) / LS<sub>2014</sub>], para t &lt; 2014</div>
+
+La serie anterior se conserva para el contraste (columna `e_sin_corregir` de `mundo_horas_paises.csv`), y la prueba 15 de [«Objeciones y pruebas»](metodologia.html#objeciones) muestra cuánto cambia el resultado mundial. La corrección no alcanza al capítulo «Valores y precios», que trabaja con las ramas de WIOD tal como vienen.
 
 **(b) 2015–último año, países de la OCDE: cuentas nacionales por rama** (tablas 6 y 7 de la OCDE, SNA 2008: `DSD_NAMAIN10@DF_TABLE6` y `@DF_TABLE7`). Mismo criterio a nivel de sección CIIU rev. 4: improductivas G, K, M69–M70, M73; fuera L, O, T, U (y P, Q en la segunda variante).
 

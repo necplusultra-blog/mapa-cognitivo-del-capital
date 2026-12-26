@@ -84,7 +84,7 @@ Para cada economía de TiM que no está en WIOD, cada año y cada sección CIIU 
 
 ### Tasa de plusvalor mundial en horas: plustrabajo / trabajo necesario
 
-Cuántas horas trabaja para el capital un asalariado productivo del mundo por cada hora que trabaja para reponer su salario. Sube hasta la crisis de 2008 y después se estanca. El máximo de 2007 está exagerado por los datos de China; corregidos, la tasa pasa de {{.cx-x-c0}} en 2000 a {{.cx-x-c1}} en 2007, y hoy está en {{.cx-x-m}} ([prueba 15](metodologia.html#objeciones)). La masa crece sobre todo porque hay más asalariados. La versión neta baja, pero no porque los salarios reciban una parte mayor del producto: cada hora de trabajo pone en movimiento más capital fijo que hay que reponer.
+Cuántas horas trabaja para el capital un asalariado productivo del mundo por cada hora que trabaja para reponer su salario. Sube hasta la crisis de 2008 y después se estanca. Pasa de {{.cx-x-c0}} en 2000 a {{.cx-x-c1}} en 2007, y hoy está en {{.cx-x-m}}. Los datos de China anteriores a 2014 están corregidos; tal como salen de las fuentes, el máximo mundial de 2007 sería de {{.cx-x-s1}} ([prueba 15](metodologia.html#objeciones)). La masa crece sobre todo porque hay más asalariados. La versión neta baja, pero no porque los salarios reciban una parte mayor del producto: cada hora de trabajo pone en movimiento más capital fijo que hay que reponer.
 {: .llano }
 
 [[leyenda l-hme]]
