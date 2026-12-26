@@ -1,5 +1,9 @@
 # Cambios
 
+## Después de la v2.1.0
+
+- **Portada**: la leyenda de la Tierra se superponía a las cuatro entradas cuando su texto ocupaba cuatro líneas, y el panel del capítulo «Estados Unidos» era más alto que una ventana baja y asomaba por debajo de la portada. Ahora la leyenda comparte las filas del título, los trece capítulos y sus paneles caben bajo la barra desde 440 píxeles de alto, y el paso de una sección a la otra no deja borde. Avisado por Pablo Jiménez Cea.
+
 ## v2.1.0 (diciembre de 2026)
 
 Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25 de diciembre, y respuesta a las objeciones que dejó abiertas. Las decisiones sobre los textos teóricos son de Pablo Jiménez Cea.

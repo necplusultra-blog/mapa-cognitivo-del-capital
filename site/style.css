@@ -104,7 +104,8 @@ main { min-width: 0; }
 .contador { font-family: var(--sans); }
 .contador p { margin: 0; } .contador .cuenta { font: 300 clamp(2rem, 3.1vw, 3.3rem)/1 var(--serif); color: var(--tinta); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; }
 .contador .que { font-size: 1.02rem; line-height: 1.35; margin-top: 8px; max-width: 27rem; } .contador .nota { font-size: .84rem; max-width: 27rem; margin-top: 3px; }
-#apertura .lectura-tierra { bottom: calc(28px + 158px); transition: opacity .5s; } body[data-mirada^="p-"] #apertura .lectura-tierra { opacity: 0; }
+/* la leyenda comparte las filas del título y del contador: nunca invade las puertas, por altas que sean */
+#apertura .lectura-tierra { position: relative; right: auto; bottom: auto; grid-row: 1 / 3; grid-column: 1; align-self: end; justify-self: end; transition: opacity .5s; } .inicio #apertura > :not(.lectura-tierra) { grid-column: 1; } body[data-mirada^="p-"] #apertura .lectura-tierra { opacity: 0; }
 .inicio #apertura::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 260px; z-index: -1; pointer-events: none; background: linear-gradient(transparent, rgba(5,7,11,.74) 46%, rgba(5,7,11,.88)); }
 .puertas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 40px); }
 .puerta { position: relative; display: block; min-height: 122px; padding: 18px 12px 0 0; border-top: 1px solid rgba(206,222,245,.32); text-decoration: none; color: var(--texto); }
@@ -126,6 +127,8 @@ main { min-width: 0; }
 /* los diez capítulos, en la segunda pantalla: la lista a la izquierda; a la derecha, abajo, lo que contiene el capítulo señalado. Cada
    paso de la rueda (o el cursor sobre un nombre) pasa al siguiente, y la Tierra gira hasta él */
 #capitulos { position: relative; z-index: 1; height: calc(100vh + 12 * 12vh); }
+/* el paso de la portada al índice: la sombra se disuelve, sin borde */
+#capitulos::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 190px; z-index: -1; pointer-events: none; background: linear-gradient(rgba(5,7,11,.88), rgba(5,7,11,.60) 40%, transparent); }
 #capitulos .fijo { overflow-x: clip; position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding: calc(var(--barra) + 8px) var(--izq) 16px; }
 #capitulos .fijo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(5,7,11,.88), rgba(5,7,11,.66) 32%, rgba(5,7,11,.12) 56%, transparent 68%); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
 #capitulos .sobre { max-width: min(58rem, 58vw); } #capitulos h2 { font: 400 1.12rem/1.3 var(--sans); letter-spacing: 0; color: var(--texto); margin: 0 0 14px; }
@@ -134,9 +137,10 @@ main { min-width: 0; }
 .capitulo h3 a { display: inline-grid; grid-template-columns: 2.4rem auto; align-items: baseline; text-decoration: none; color: rgba(241,236,223,.60); transition: color .45s; text-shadow: 0 0 16px rgba(5,7,11,.8); }
 .capitulo .n { font: 400 .95rem var(--sans); letter-spacing: 0; color: var(--gris); }
 .capitulo.activo h3 a, .capitulo h3 a:hover { color: var(--estilete); } .capitulo.activo .n { color: var(--texto); }
-.capitulo .dentro { position: absolute; right: var(--izq); bottom: 8.5vh; width: min(27rem, 33vw); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.capitulo .dentro { position: absolute; right: var(--izq); bottom: 8.5vh; width: min(27rem, 33vw); max-height: calc(91.5vh - var(--barra) - 14px); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
 .capitulo .dentro::before { content: ""; position: absolute; inset: -70px -90px -60px -90px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(5,7,11,.90), rgba(5,7,11,.80) 52%, rgba(5,7,11,.40) 78%, transparent); }
 .capitulo.activo .dentro { opacity: 1; visibility: visible; transition: opacity .6s .12s, visibility 0s .12s; }
+.capitulo .dentro > * { flex: none; } .capitulo .dentro ul { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--reticula) transparent; }
 .capitulo ul { list-style: none; margin: 0 0 16px; padding: 0; font: 1.03rem/1.35 var(--sans); } .capitulo ul li { margin: 0; } .capitulo ul a { display: block; padding: 5px 0; text-decoration: none; color: var(--texto); text-shadow: 0 0 10px #05070b, 0 0 4px #05070b; } .capitulo ul a:hover { color: var(--estilete); text-decoration: underline; }
 .capitulo .abrir { font: 600 1.03rem/1 var(--sans); color: var(--estilete); text-decoration: none; } .capitulo .abrir:hover { text-decoration: underline; }
 
@@ -316,7 +320,9 @@ article.lectura .ver-grafico { display: none; margin: 0 0 10px; padding: 6px 12p
   body.doc .ventana { min-height: 86vh; }
 }
 @media (max-width: 1180px) and (min-width: 861px) { .lectura-tierra { width: 17rem; } .contador .nota { display: none; } }
-@media (min-width: 861px) and (max-height: 740px) { .inicio h1 { font-size: clamp(2.6rem, 9.4vh, 5rem); } .puerta { min-height: 104px; } #apertura .lectura-tierra { bottom: 164px; } .contador .nota { display: none; } }
+@media (min-width: 861px) and (max-height: 740px) { .inicio h1 { font-size: clamp(2.6rem, 9.4vh, 5rem); } .puerta { min-height: 104px; } .contador .nota { display: none; } }
+/* ventanas bajas: los trece capítulos y lo que contiene cada uno caben enteros bajo la barra */
+@media (min-width: 861px) and (max-height: 620px) { #capitulos h2 { margin-bottom: 8px; } .capitulo h3 { font-size: clamp(1.02rem, min(2.9vw, 4.5vh), 1.7rem); } .capitulo .dentro { bottom: 20px; max-height: calc(100vh - var(--barra) - 34px); } .capitulo .dentro ul { font-size: .98rem; margin-bottom: 10px; } .capitulo .dentro ul a { padding: 2px 0; } .capitulo .dentro .lugar { margin-bottom: 8px; } }
 
 /* papel: al imprimir, tinta sobre blanco */
 @media print { :root { color-scheme: light; --papel: #fff; --capa: #fff; --hoja: #f4f4f1; --reticula: #ccc; --filo: #ccc; --tinta: #111; --texto: #111; --gris: #555; --estilete: #7a5a12; --down: #b8431f; --up: #1d6d78; --dep: #8a6512; }
