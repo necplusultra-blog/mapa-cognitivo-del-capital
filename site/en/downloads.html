@@ -6,8 +6,8 @@
 <title>Downloads — Cognitive Map of Capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="es" href="../descargas/">
-<link rel="stylesheet" href="../style.css?v=3431b662612260646">
-<link rel="stylesheet" href="../menu.css?v=3431b662612260646">
+<link rel="stylesheet" href="../style.css?v=9bc73952612261425">
+<link rel="stylesheet" href="../menu.css?v=9bc73952612261425">
 <meta name="description" content="All the results of the Cognitive Map of Capital as CSV files, under licence CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -31,7 +31,7 @@
 <header class="barra"><a class="marca" href="./">Cognitive Map of Capital</a><nav class="pestanas" aria-label="Sections" data-antes="See the previous ones" data-despues="See the next ones"><a href="globe.html">Globe</a><a href="map.html">Map</a><details class="caps"><summary>Chapters</summary><ol><li><a href="united-states.html"><span>1</span>United States</a></li><li><a href="world.html"><span>2</span>World</a></li><li><a href="values-and-prices.html"><span>3</span>Values and prices</a></li><li><a href="one-phone.html"><span>4</span>One phone</a></li><li><a href="acceleration.html"><span>5</span>Acceleration and real subsumption</a></li><li><a href="artificial-intelligence.html"><span>6</span>Artificial intelligence</a></li><li><a href="countertendencies.html"><span>7</span>Countertendencies and the criminal branch</a></li><li><a href="crisis-notebook.html"><span>8</span>Crisis notebook</a></li><li><a href="reproduction-of-life.html"><span>9</span>Reproduction of life</a></li><li><a href="war.html"><span>10</span>Wealth, war and imperialism</a></li><li><a href="china.html"><span>11</span>China</a></li><li><a href="antagonism.html"><span>12</span>Antagonism and reaction</a></li><li><a href="the-disposable-time-that-already-exists.html"><span>13</span>The disposable time that already exists</a></li></ol></details><a href="reading.html">Reading</a><a href="methodology.html">Methodology</a><a href="glossary.html">Glossary</a><a href="downloads.html" aria-current="page">Downloads</a><a href="https://github.com/necplusultra-blog/mapa-cognitivo-del-capital">Code</a></nav><div class="otras"><button class="menu" type="button" aria-expanded="false" hidden>Sections</button><nav class="desplegable" aria-label="Sections" hidden></nav></div><a class="ped" href="map.html#ped">Learning version</a><span class="idioma" role="group" aria-label="Idioma / Language"><a class="cambiar-idioma" href="../descargas/" hreflang="es" lang="es" title="Leer esta página en español">ES</a><span class="activo" aria-current="true">EN</span></span></header>
 <div class="ventana" data-vista="c"><div class="sobre portada">
 <h1 id="downloads">Downloads</h1>
-<p class="lede">All the results of the site as CSV files (comma-separated, UTF-8 encoding, decimal point). They are regenerated with each data update; the date of the latest one is in the footer. Licence CC BY 4.0: they may be used with attribution. Column names are in Spanish; the glossary of series and the table of US specifications also have an English version.</p>
+<p class="lede">All the results of the site as CSV files (comma-separated, UTF-8 encoding, decimal point). They are regenerated with each data update; the date of the latest one is in the footer. Licence CC BY 4.0: they may be used with attribution. Column names are in Spanish; the glossary of series and the table of US calculations also have an English version.</p>
 </div>
 <aside class="lectura-tierra"><p>Hunger amid abundance</p><div><span><i style="background:#ff6a52"></i>One point: 10,000 undernourished people</span><span><i style="background:#ffcf70"></i>One particle: 100 billion kilocalories changing country</span><span>Largest flows of the year, from 2010. Colour: undernourished population</span><span>Depth: the larger the undernourished share of the population, the deeper the country sinks</span></div><a class="en-globo" href="globe.html#hambre">See it on the Globe</a></aside></div>
 <div class="cuerpo">
@@ -130,6 +130,7 @@
 <h3 id="objections-and-tests">Objections and tests</h3>
 <ul>
 <li><a href="../descargas/contrastes_tasa_mundial_paises.csv" download><code>contrastes_tasa_mundial_paises.csv</code></a> <span class="muted">(3 KB)</span> — Net rate of each country in 2007 and in the latest year, how much its capital grew and how much it contributes to the world fall.</li>
+<li><a href="../descargas/contrastes_explotacion_mundial.csv" download><code>contrastes_explotacion_mundial.csv</code></a> — Seven versions of the world rate of surplus value, from 2000 to the latest year: as it comes out of the sources, without China, with China corrected, and net of depreciation.</li>
 <li><a href="../descargas/contrastes_ciclo_kurz.csv" download><code>contrastes_ciclo_kurz.csv</code></a> <span class="muted">(1 KB)</span> — Productive workers by Marx’s criterion and by Kurz’s (labour whose product returns to accumulation), 42 countries, 2000–2014.</li>
 <li><a href="../descargas/contrastes_ciclo_kurz_paises.csv" download><code>contrastes_ciclo_kurz_paises.csv</code></a> <span class="muted">(15 KB)</span> — The same, country by country.</li>
 </ul>
@@ -306,10 +307,10 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=3431b662612260646", "globo-luz": "../globo-luz.js?v=3431b662612260646"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "3431b662612260646", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=3431b662612260646"></script>
-<script src="../menu.js?v=3431b662612260646"></script>
-<script src="../sitio.js?v=3431b662612260646"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=9bc73952612261425", "globo-luz": "../globo-luz.js?v=9bc73952612261425"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "9bc73952612261425", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=9bc73952612261425"></script>
+<script src="../menu.js?v=9bc73952612261425"></script>
+<script src="../sitio.js?v=9bc73952612261425"></script>
 </body>
 </html>
