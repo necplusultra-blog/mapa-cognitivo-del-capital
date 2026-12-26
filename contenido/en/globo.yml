@@ -10,6 +10,10 @@ cabecera:
 # and photograph captions. {n}, {anio}, {a}… are filled in by the globe: do not delete them.
 escenas:
   interfaz:
+    costura: How this image is made
+    observado: Observed
+    calculado: Calculated
+    invisible: Not visible
     como: How is it calculated?
     apertura: Each point of light is 10,000 productive workers
     analisis: Analysis
@@ -90,7 +94,7 @@ escenas:
     obreros: 10,000 productive proletarians
     plus: 10 million hours of surplus labour
     plus_neto: 10 million hours of net surplus labour
-    icio: 'Value transfer: 10 million hours per particle, from the country that cedes (amber) to the one
+    icio: 'Labour transferred in world trade: 10 million hours per particle, from the country that cedes (amber) to the one
       that receives (pale blue)'
     mineria: 'The planetary mine: 100 million dollars per particle, in the colour of its group'
     minas: 'Ochre square: hours worked in mining'
@@ -122,6 +126,9 @@ escenas:
     reaccion: 'Triangle: the networks lead the government (red), take part in it (orange) or support it
       (yellow)'
   proletariado:
+    observado: The wage workers recorded by each country’s labour force surveys.
+    calculado: How many are productive workers, the years and countries without a survey, and the towns and villages they are shared out among.
+    invisible: The unpaid labour that each productive worker hands over to capital.
     nombre: Proletariat
     titulo: The world's productive proletariat
     valor: '{n}m'
@@ -131,6 +138,9 @@ escenas:
     clave_1: 'One point of light: 10,000 productive workers'
     nota: Shared out by the population of towns and countryside, not by place of work
   plustrabajo:
+    observado: The hours worked, wages and value added published in official statistics.
+    calculado: What part of the capitalist working day is surplus labour. No statistic publishes it.
+    invisible: 'The division of the working day itself: the wage makes all of it look paid.'
     nombre: Surplus labour
     altura: 'Height: the country’s mass of surplus labour'
     titulo: The Earth by surplus labour
@@ -146,6 +156,9 @@ escenas:
       with hardly any billionaires, almost disappears.
     nota: 'Colour: rate of surplus value, in hours'
   transferencias:
+    observado: Trade between economies in dollars, from the OECD tables.
+    calculado: The hours of labour contained in the commodities and the path of each particle.
+    invisible: What part of those hours is transferred surplus value and what part is a difference in productivity.
     nombre: Transfers
     altura: 'Height: countries that cede hours sink; those that receive them rise'
     titulo: The labour that changes country
@@ -158,6 +171,9 @@ escenas:
     nota: 'The largest pairs of each year are drawn. Country colour: balance (copper cedes, blue receives).
       The fixed points are the productive workers, 10,000 each'
   mina:
+    observado: Trade in minerals and metals between countries, and how much each one extracts.
+    calculado: The starting point and the path of each particle.
+    invisible: Who was displaced to open the mine, and the labour of those who go down it.
     nombre: Planetary mine
     altura: 'Height: the same resource rent'
     titulo: The planetary mine
@@ -172,6 +188,9 @@ escenas:
     clave_5: basic metals
     nota: 'One particle: 100 million dollars, spread over the territory of each country. Country colour: resource rents (% of GDP)'
   rutas:
+    observado: The radio signals of ships and the number crossing each strait.
+    calculado: The route of each wake, worked out from 2024 trade.
+    invisible: The labour of the crew, and the surplus labour that travels in the cargo.
     nombre: Shipping routes
     titulo: Where commodities sail
     valor: '{n}'
@@ -222,6 +241,9 @@ escenas:
       network by Oak Ridge National Laboratory and Eurostat (searoute 1.7.1); TEU per port, 2024; UNCTAD (2026),
       *Review of Maritime Transport*.'
   metabolismo:
+    observado: The fuel burnt, the forest lost and the documented tailings dam failures.
+    calculado: The emissions, how they are shared out within each country and the drift of the smoke.
+    invisible: The decision to cheapen constant capital at the expense of nature and of those who live beside the mine.
     nombre: Metabolism
     altura: 'Height: the same cumulative emissions'
     titulo: Capital’s metabolism with nature
@@ -375,6 +397,9 @@ escenas:
     agua_fuente: 'Sources: FAO, AQUASTAT (2026), via Our World in Data; Kuzma et al. (2023), *Aqueduct 4.0*,
       World Resources Institute.'
   clima:
+    observado: The temperature, ice and oil extraction recorded by weather stations, satellites and states.
+    calculado: The areas without early measurements and the position of some points of light.
+    invisible: The compulsion to valorise capital, which burns that coal and that oil.
     nombre: Climate
     foco_0: Warming
     foco_1: El Niño
@@ -526,6 +551,9 @@ escenas:
     r18: New Zealand
     r19: Antarctic islands
   aceleracion:
+    observado: The year in which each technology reached each country.
+    calculado: What part of the world’s population lives in the countries reached.
+    invisible: The living labour that each technology made superfluous for capital, and those who could not use it.
     nombre: Acceleration
     titulo: From the steam engine to artificial intelligence
     valor: '{n}%'
@@ -576,6 +604,9 @@ escenas:
     fuente: 'Sources: Nemet et al. (2023), *Historical Adoption of Technologies* v1.5; ITU, via Our World in Data; Microsoft
       AI Economy Institute (January 2026); Epoch AI (November 2026).'
   robots:
+    observado: The robots in use in ten countries, according to the robotics industry federation.
+    calculado: The robots per 10,000 productive workers and the cities they are shared out among.
+    invisible: Whom each robot replaced, and the intensity of labour of those who stayed.
     nombre: Robots
     altura: 'Height: the same density'
     titulo: Where the robots are
@@ -601,6 +632,9 @@ escenas:
     fuente: 'Sources: IFR, *World Robotics 2025* and *2026* (country figures via Businesses Enclave); terminals:
       Knatz, Notteboom and Pallis (2022), *Maritime Economics & Logistics*.'
   guerra:
+    observado: The deaths documented by each source, with their date and place.
+    calculado: The sum of those deaths in each area and the size of each fire.
+    invisible: The deaths nobody recorded, and the capital that is valorised through war.
     nombre: War
     titulo: The permanent state of war
     valor: '{n}'
@@ -609,6 +643,9 @@ escenas:
       carried out. Play the years to see it shift without ever stopping.'
     clave_1: One fire per 0.5° cell; its column grows with the square root of deaths (UCDP GED)
   armas:
+    observado: The deliveries of major arms recorded by SIPRI.
+    calculado: Their volume in a common unit and how each contract is spread over its years of delivery.
+    invisible: The surplus value that states appropriate to buy them.
     nombre: Arms
     titulo: Arms cross borders
     valor: '{n}%'
@@ -622,6 +659,9 @@ escenas:
     nota: 'One particle: 1 million TIV, the unit in which SIPRI measures the volume of major arms delivered
       (not their price)'
   antagonismo:
+    observado: The revolts and general strikes documented by the press and by human rights organisations.
+    calculado: Which ones are major episodes, by four criteria, and how many particles stand for them.
+    invisible: The class antagonism that does not erupt, or that repression keeps out of sight.
     nombre: Class struggle
     titulo: Where antagonism breaks out
     valor: '{n}'
@@ -634,6 +674,9 @@ escenas:
     nota: 'The waves last as long as the episode; an ember remains afterwards. One particle: 50,000 participants
       at the peak. Country colour: rate of surplus value'
   hambre:
+    observado: The imports of staple foods declared by each country.
+    calculado: The calories they contain, and the number of undernourished people, estimated by the FAO.
+    invisible: 'The commodity form of food: it reaches only those who can buy it.'
     nombre: Granary and hunger
     altura: 'Depth: the larger the undernourished share of the population, the deeper the country sinks'
     titulo: Hunger amid abundance
@@ -645,6 +688,9 @@ escenas:
     clave_2: 'One particle: 100 billion kilocalories changing country'
     nota: 'Largest flows of the year, from 2010. Colour: undernourished population'
   pobreza:
+    observado: The household surveys gathered by the World Bank.
+    calculado: The years without a survey and the conversion to a single currency.
+    invisible: The separation of the producers from their means of life, which obliges them to sell their labour power.
     nombre: Poverty
     altura: 'Depth: the larger that share of the population, the deeper the country sinks'
     titulo: Living on less than three dollars
@@ -656,6 +702,9 @@ escenas:
     nota: '2021 dollars at purchasing power parity. World Bank surveys, interpolated between years; where
       recent data are missing the last figure is kept. Colour: population on less than 8.30 dollars'
   ia:
+    observado: The profits and sales declared by the corporations.
+    calculado: How they are shared out among countries and the hours of labour to which that profit is equivalent.
+    invisible: Who worked those hours.
     foco_0: Profit
     foco_1: Investment
     foco_2: Labs
@@ -702,6 +751,9 @@ escenas:
       is not drawn
     fijo: Latest financial year of each company
   criminal:
+    observado: The routes, seizures and producing countries documented by agencies and investigations.
+    calculado: The surplus labour produced by the criminal branch, between a low and a high scenario.
+    invisible: The violence that subjects that labour, and the legal commodities in which it ends up.
     nombre: Cocaine and gold
     altura: 'Height: the same number of lines'
     titulo: The criminal branch
@@ -715,6 +767,9 @@ escenas:
       leg. Ring: producing country. Colour: criminal lines in which it appears'
     fijo: 2024 scenarios
   imperialismo:
+    observado: The known military bases, and the profits, interest and rents that each country pays and receives.
+    calculado: The line that joins each country to its bases. Its shape and brightness measure nothing.
+    invisible: The surplus labour from which those payments come.
     nombre: Imperialism
     altura: 'Height: countries that income leaves sink; those that receive it rise'
     titulo: Military bases and the drain of surplus value
@@ -730,6 +785,9 @@ escenas:
       of GDP'
     fijo: 'Bases: current list. Income: latest figure'
   reaccion:
+    observado: The parties that take part in six documented networks, and their place in government.
+    calculado: The lines that join each network. They are a drawing, not a flow of money.
+    invisible: The needs of capital that these forces administer.
     nombre: Reaction
     altura: 'Height: countries where these forces lead, join or support the government rise'
     titulo: The networks of the new right
@@ -745,6 +803,9 @@ escenas:
       Shield of the Americas only; blue, opposition'
     fijo: December 2026
   mujeres:
+    observado: The killings recorded by each country and the time-use surveys.
+    calculado: 'How the points are shared out among cities: they do not show where each crime took place.'
+    invisible: The care work that capital receives free of charge, and the deaths that no country counted.
     nombre: Women
     altura: 'Height: the same hours of care'
     titulo: The labour that goes unpaid
@@ -757,6 +818,9 @@ escenas:
       Colour: women''s daily hours of unpaid care work'
     fijo: Latest figure for each country
   malestar:
+    observado: The deaths that countries report to the World Health Organization.
+    calculado: The years and countries without complete records, which the organisation estimates.
+    invisible: The deaths recorded under another cause, and the social constitution of suffering, which a national rate does not explain.
     nombre: Mental health
     altura: 'Height: the same rate'
     titulo: Distress in reproduction
@@ -904,8 +968,8 @@ escenas:
       pensar: If both countries accept the price, how can one hand over more labour than the other?
       lejos: Nobody needs to cheat anybody. The price does not say how many hours each thing took in each
         place. Where production has more machines and better techniques, an hour of labour yields commodities
-        that sell for more money. This is called value transfer or unequal exchange, and people who study
-        Marx still debate how to measure it.
+        that sell for more money. This is called unequal exchange. One part is surplus value changing
+        hands and another is a difference in productivity. People who study Marx still debate how to tell them apart.
     mina:
       nombre: The world's mine
       titulo: Where does your phone come from?
@@ -1323,7 +1387,7 @@ mandos:
   color_e: Rate of surplus value
   color_densidad: Productive proletarians per 100 inhabitants
   color_minutos: Daily minutes of surplus labour per inhabitant
-  color_icio: Value transfer (prices of production)
+  color_icio: Labour transferred in world trade (% of the country’s hours)
   color_renta: Natural resource rents (% of GDP)
   color_gasto: Military expenditure (% of GDP)
   color_kcal: Plant calories produced per inhabitant per day (FAO)
@@ -1364,7 +1428,7 @@ mandos:
   color_revueltas: Strong episodes of class revolt since 2018
   color_ninguno: No colour
   flujos: Value flows
-  flujos_icio: Value transfers between countries (ICIO)
+  flujos_icio: Labour transferred between countries (ICIO)
   flujos_mineria: The planetary mine (mining and metals)
   flujos_granero: The planetary granary (staple foods)
   flujos_ia: Appropriation by AI corporations
@@ -1400,7 +1464,7 @@ panel:
   minutos: daily minutes of surplus labour per inhabitant
   densidad: productive proletarians per 100 inhabitants
   parte: share of the world mass
-  transferencia_icio: value transfer in prices of production
+  transferencia_icio: labour transferred in world trade (% of the country’s hours)
   transferencia_comercio: hours transferred through trade
   millones: M
   mil_millones_h: bn h
@@ -1435,8 +1499,8 @@ lectura:
     the **points** show where the productive proletariat is concentrated (or the
     mass of surplus labour it yields), the **colour** of each country a ratio (the
     rate of surplus value, the weight of the productive proletariat in the
-    population, surplus labour per inhabitant or the value transfer) and the
-    **arcs** the redistribution of value on the world market. What is shown is
+    population, surplus labour per inhabitant or the labour transferred in trade) and the
+    **arcs**, the hours of labour that change country on the world market. What is shown is
     phenomenal appearance, not categorial demonstration.
 como:
   titulo: How is it calculated?
@@ -1485,7 +1549,7 @@ como:
     surplus labour ÷ population ÷ 365 × 60.
 
 
-    **Value transfers between countries (ICIO).** With the OECD world input–output
+    **Labour transferred between countries (ICIO).** With the OECD world input–output
     tables («Values and prices»), for each pair of economies the trade in both
     directions (only the capitalist part of the exporting industry) and the hours
     of direct and indirect labour it contains are computed. If a dollar of what
@@ -1581,7 +1645,7 @@ fuentes:
     population: Penn World Table 11.0; cities and localities: GeoNames (CC BY
     4.0); polygons: Natural Earth (public domain) via world-atlas; surface: Blue Marble Next Generation (NASA, public domain); relief: Shaded Relief, Tom Patterson (public domain); stars: Yale Bright Star Catalogue; globe: three.js (MIT); photographs: Wikimedia Commons, with author and licence on each card.
 flujos:
-  icio_titulo: Value transfers between countries, {anio}
+  icio_titulo: Labour transferred between countries, {anio}
   icio_parrafo: When one country exchanges commodities with another at equal exchange value, each dollar it hands over may contain more or fewer hours of labour than each dollar it receives. The arcs show the largest of these transfers of labour time between pairs of countries (in total, {total} bn hours across all pairs in the table).
   ia_titulo: Appropriation by AI corporations
   ia_parrafo: 'The profits of AI corporations are appropriated surplus value, not value produced in their offices. The arcs share out each company''s operating profit by the country of its sales (as declared in its annual report) and carry it to its headquarters. In hours: profit ÷ μ̄ = US${mu} per hour.'
@@ -1698,7 +1762,7 @@ recorrido:
       content. Struggles over labour are concentrated in Europe, Argentina, India
       and Nigeria; revolts over the prices of subsistence, in economies with a high
       rate of surplus value, such as Sudan, Iran, Kazakhstan, Sri Lanka or Kenya.
-      The arcs follow the value these economies cede or receive.
+      The arcs follow the labour these economies cede or receive in world trade.
   - clave: tiempo
     titulo: Twenty-five years
     texto: From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 45%. Watch it shift towards Asia.

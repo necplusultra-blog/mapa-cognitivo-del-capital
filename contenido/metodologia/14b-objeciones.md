@@ -86,3 +86,35 @@ La segunda serie va en la dirección de la hipótesis: las ganancias de las corp
 ### 10. «Lo hizo una máquina y nadie lo ha revisado»
 
 El programa lo escribió un modelo de inteligencia artificial, que también redactó borradores de una parte de los textos. Las revisiones que registra el [historial de cambios](https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/blob/main/CHANGELOG.md) las hicieron otras sesiones del mismo modelo, así que comparten sus sesgos. Falta una revisión humana independiente. Para facilitarla, están publicados el código, los datos y las decisiones; quien encuentre un error puede avisar en el repositorio.
+
+### 11. «El mapa mezcla tres teorías del valor»
+
+Son tres medidas, no tres teorías. El valor es una relación social, y su sustancia, su forma y su magnitud son determinaciones de esa misma relación social (Marx, 2018, p. 999). Cada medida la sigue en un nivel distinto.
+
+- **Horas de trabajo** (la jornada laboral capitalista y la masa mundial de plustrabajo). Siguen la explotación del trabajo vivo: cuántas jornadas laborales pone el capital a trabajar a la vez y cómo se dividen en trabajo necesario y plustrabajo. No dicen cuánto valor representa cada hora en el mercado mundial.
+- **Dinero** (la tasa de ganancia). La magnitud del valor sólo existe para la totalidad social y sólo aparece como dinero. Por eso la tasa de ganancia se calcula con el capital y el plusvalor en dinero, a la manera de Moseley (2016), sin valores previos que transformar en precios.
+- **Trabajo contenido en las mercancías** (el comercio mundial y [Un teléfono](un-telefono.html)). Compara el trabajo que contiene una mercancía con el precio que obtiene. Muestra hacia dónde reparte la competencia entre capitales un plusvalor ya producido.
+
+Las dos primeras medidas se tocan en un punto: la jornada laboral capitalista se divide según la proporción en dinero entre plusvalor y salarios, porque sólo en esa forma aparece. La tercera no determina ni la tasa de ganancia ni la masa de plustrabajo.
+
+**Queda en pie:** las tres miden una misma relación social y ninguna sustituye a otra. **Límite:** el trabajo contenido toma como socialmente necesarias las horas medias de cada rama y país, y una lectura estricta de Moseley lo rechazaría. Indica la dirección del reparto del plusvalor, no su magnitud.
+
+### 12. «La asíntota es pura aritmética»
+
+Lo es, y por eso no se presenta como un hallazgo de las series. Pero hay que preguntar de qué es esa aritmética. Que la jornada laboral capitalista se divida en trabajo necesario y plustrabajo no es un hecho de la naturaleza: es la relación de capital. Quien trabaja sólo obtiene sus medios de vida si entrega además trabajo impago. De ahí salen los dos rasgos de la curva. El plustrabajo no puede ocupar toda la jornada laboral, porque sin clase obrera que reproducir no hay trabajo vivo que explotar. Y cada compresión del trabajo necesario rinde menos plustrabajo, porque recae sobre una parte que ya se redujo (Marx, 2016a, pp. 278-284). Una sociedad que limitara la jornada laboral al trabajo necesario no tendría esa curva, y el capital no puede hacerlo sin suprimirse (Marx, 2018, p. 642).
+
+**Queda en pie:** la forma de la curva viene de la relación de capital; su movimiento, de la historia. **Límite:** la fórmula no dice cuánto se comprime el trabajo necesario, a qué ritmo ni con qué contratendencias se compensa. Eso es lo que muestran las series.
+
+### 13. «El Globo hace pasar un cálculo por una fotografía»
+
+La objeción acierta en lo principal: desde el espacio no se ve el capital. La superficie del Globo es una imagen de satélite; las luces son un cálculo. Reparten a los obreros productivos de cada país entre sus ciudades y pueblos, porque ninguna estadística dice dónde trabaja cada uno.
+
+La dificultad no es sólo del Globo. La relación de capital se presenta siempre como cosas: la riqueza, como un cúmulo de mercancías (Marx, 2018, p. 43); la ganancia, como fruto del capital adelantado. Por eso, para Jameson (1988, p. 350), la totalidad social queda fuera del alcance de cualquier experiencia individual, y un mapa cognitivo sirve para orientarse en ella, no para retratarla. Un mapa así tiene que mostrar cómo está hecho.
+
+**Queda en pie:** la imagen orienta. **Límite:** no es una prueba. Cada una de las veinte capas del [Globo](globo.html) dice, en «Cómo está hecha esta imagen», qué se observó, qué se calculó y qué no se ve.
+
+### 14. «El mapa suma temas, no expone una totalidad»
+
+Los trece capítulos no se deducen unos de otros. Siguen, en cambio, una misma relación social: la jornada laboral capitalista, las jornadas laborales que el capital explota a la vez, el reparto del plusvalor, la tensión de los límites inmanentes del capital y la reproducción de la vida de la clase obrera. La Lectura lo expone en [El hilo del mapa](lectura.html#hilo), y cada capítulo lleva bajo su título el lugar que ocupa.
+
+**Queda en pie:** la relación de capital es el fundamento de ese orden, porque de ella derivan las contradicciones del capital (Marx, 2016a, p. 273). **Límite:** la figura particular de cada fenómeno no se deduce de la relación de capital. Es historia, y hay que estudiarla.

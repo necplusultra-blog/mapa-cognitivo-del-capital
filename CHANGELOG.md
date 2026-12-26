@@ -6,7 +6,14 @@ Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25
 
 **Sección nueva: «Objeciones y pruebas»** (Metodología)
 
-- Diez objeciones, la prueba que cada una permite y lo que queda en pie. Las cifras salen de `sismografo/contrastes.py`, que corre con cada actualización, y de `herramientas/ciclo_kurz.py`. Siete archivos nuevos en Descargas.
+- Catorce objeciones, la prueba que cada una permite y lo que queda en pie. Las cifras salen de `sismografo/contrastes.py`, que corre con cada actualización, y de `herramientas/ciclo_kurz.py`. Siete archivos nuevos en Descargas.
+
+**El fundamento del mapa: la relación de capital**
+
+- **Lectura, sección nueva «El hilo del mapa: la relación de capital»**: por qué los trece capítulos van en ese orden, en cinco pasos. Cada capítulo lleva bajo su título, y en el índice de la portada, su lugar en la relación de capital.
+- **Cuatro objeciones teóricas respondidas** («Objeciones y pruebas», n.º 11 a 14): las tres medidas del valor, la curva del trabajo necesario, la imagen del Globo y la unidad del mapa. Tres frases de la Lectura y una de la Conclusión cambian en consecuencia.
+- **Globo, «Cómo está hecha esta imagen»**: cada una de las veinte capas dice qué se observó, qué se calculó y qué no se ve.
+- El Globo llama «trabajo transferido en el comercio mundial» a lo que son horas de trabajo contenidas en las mercancías. Antes decía «transferencia de valor en los precios de producción», que es otra cosa.
 
 **Lo que cambia en los resultados**
 

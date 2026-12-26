@@ -146,6 +146,9 @@ main { min-width: 0; }
 .cap .apertura .sobre { max-width: 62vw; }
 .numero { font: 1.05rem/1.2 var(--sans); color: var(--texto); margin: 0 0 14px; }
 .cap h1 { max-width: 12ch; }
+/* el lugar del capítulo en la relación de capital: una línea bajo el título, que lleva a «El hilo del mapa» */
+.cap .apertura .sobre > .lugar { font: 400 clamp(1.18rem, 1.55vw, 1.5rem)/1.36 var(--serif); max-width: 34rem; margin: 14px 0 0; color: var(--tinta); } .cap .lugar a { color: inherit; text-decoration: underline; text-decoration-color: var(--estilete); text-decoration-thickness: 1px; text-underline-offset: .28em; } .cap .lugar a:hover { color: var(--estilete); }
+.capitulo .lugar { font: 400 1.12rem/1.38 var(--serif); color: var(--tinta); margin: 0 0 14px; max-width: none; text-shadow: 0 0 10px #05070b, 0 0 4px #05070b; }
 .lista { list-style: none; margin: 34px 0 0; padding: 0; font: 1.06rem/1.35 var(--sans); max-width: 40rem; } .lista li { margin: 0; border-top: 1px solid var(--filo); } .lista a { display: block; padding: 10px 0; text-decoration: none; color: var(--estilete); } .lista a:hover { text-decoration: underline; }
 .cap-eeuu .lista { columns: 2; column-gap: 32px; max-width: 52rem; } .cap-eeuu .lista li { break-inside: avoid; }
 .partes { position: sticky; top: var(--barra); z-index: 6; display: flex; align-items: center; gap: 28px; padding: 0 var(--izq); background: var(--capa); border-bottom: 1px solid var(--filo); font: .95rem var(--sans); }
@@ -307,7 +310,7 @@ article.lectura .ver-grafico { display: none; margin: 0 0 10px; padding: 6px 12p
   .puertas { grid-template-columns: 1fr; gap: 0; margin-top: 26px; } .puerta { min-height: 0; padding: 14px 0 16px; }
   .prosa { padding-top: 40vh; } .prosa + .prosa { padding-top: 24px; } .prosa + .prosa::before { background: rgba(5,7,11,.92); }
   #capitulos { height: auto; } #capitulos .fijo { position: static; height: auto; padding: 30vh var(--margen) 34px; display: block; } #capitulos .fijo::before { background: linear-gradient(transparent, rgba(5,7,11,.84) 32vh, #05070b 52vh); } #capitulos .sobre { max-width: none; }
-  #capitulos h2 { margin: 0 0 10px; } .capitulo .dentro { display: none; } .capitulo h3 { font-size: 1.34rem; line-height: 1.15; } .capitulo h3 a, .capitulo.activo h3 a { display: grid; padding: 8px 0; border-top: 1px solid var(--filo); color: var(--tinta); }
+  #capitulos h2 { margin: 0 0 10px; } .capitulo .dentro { position: static; width: auto; opacity: 1; visibility: visible; } .capitulo .dentro::before, .capitulo .dentro ul, .capitulo .dentro .abrir { display: none; } .capitulo .lugar { font: 400 .98rem/1.4 var(--sans); color: var(--texto); margin: 0 0 12px 2.4rem; } .capitulo h3 { font-size: 1.34rem; line-height: 1.15; } .capitulo h3 a, .capitulo.activo h3 a { display: grid; padding: 8px 0; border-top: 1px solid var(--filo); color: var(--tinta); }
   .cap-eeuu .lista { columns: 1; } .partes { gap: 16px; padding: 0 var(--margen); } .partes p { display: none; }
   .cifras { gap: 28px; } .cifra .valor { font-size: clamp(3rem, 15vw, 4.4rem); } .legend { margin-bottom: 0; }
   body.doc .ventana { min-height: 86vh; }

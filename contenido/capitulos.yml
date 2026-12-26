@@ -50,3 +50,19 @@ capitulos:
   china: China
   antagonismo: Antagonismo y reacción
   posible: El tiempo disponible que ya existe
+
+# El lugar de cada capítulo en la relación de capital: una línea bajo su título y en el índice de la portada (Lectura, «El hilo del mapa»).
+lugares:
+  eeuu: La jornada laboral capitalista, dividida en trabajo necesario y plustrabajo.
+  mundo: Las jornadas laborales que el capital explota a la vez en todo el mundo.
+  valores: El reparto del plusvalor entre muchos capitales.
+  telefono: La mercancía como resultado de la relación de capital.
+  aceleracion: El desarrollo técnico como medio para comprimir el trabajo necesario.
+  ia: El saber social convertido en fuerza productiva del capital.
+  contratendencias: Las contratendencias, que desplazan los límites inmanentes del capital sin abolirlos.
+  crisis: La crisis, cuando los límites inmanentes del capital se imponen.
+  vida: El trabajo necesario como reproducción de la vida de la clase obrera.
+  guerra: El plusvalor apropiado y la violencia que asegura su apropiación.
+  china: La barrera inmanente del capital, repuesta en la escala más grande.
+  antagonismo: La relación de capital como antagonismo de clase.
+  posible: El tiempo disponible que la relación de capital produce y prohíbe.

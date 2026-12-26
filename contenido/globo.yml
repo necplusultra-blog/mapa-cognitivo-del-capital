@@ -11,6 +11,10 @@ cabecera:
 # la lucha de clases y pies de las fotografías. {n}, {anio}, {a}… son los datos que el globo inserta: no borrarlos.
 escenas:
   interfaz:
+    costura: Cómo está hecha esta imagen
+    observado: Observado
+    calculado: Calculado
+    invisible: No se ve
     como: ¿Cómo se calcula?
     apertura: Cada punto de luz son 10.000 obreros productivos
     analisis: Análisis
@@ -91,7 +95,7 @@ escenas:
     obreros: 10.000 proletarios productivos
     plus: 10 millones de horas de plustrabajo
     plus_neto: 10 millones de horas de plustrabajo neto
-    icio: 'Transferencia de valor: 10 millones de horas por partícula, del que cede (ámbar) al que recibe
+    icio: 'Trabajo transferido en el comercio mundial: 10 millones de horas por partícula, del que cede (ámbar) al que recibe
       (azul claro)'
     mineria: 'La mina planetaria: 100 millones de dólares por partícula, con el color de su grupo'
     minas: 'Cuadrado ocre: horas trabajadas en la minería'
@@ -123,6 +127,9 @@ escenas:
     imperialismo: 'Rombo: territorio en disputa; azul cadena de valor, ocre mina planetaria, rojo genocidio'
     reaccion: 'Triángulo: las redes encabezan el gobierno (rojo), lo integran (naranja) o lo apoyan (amarillo)'
   proletariado:
+    observado: Los asalariados que registran las encuestas de empleo de cada país.
+    calculado: Cuántos son obreros productivos, los años y países sin encuesta, y entre qué ciudades y pueblos se reparten.
+    invisible: El trabajo impago que cada obrero productivo entrega al capital.
     nombre: Proletariado
     titulo: El proletariado productivo del mundo
     valor: '{n} M'
@@ -132,6 +139,9 @@ escenas:
     clave_1: 'Un punto de luz: 10.000 obreros productivos'
     nota: Repartidos según la población de las ciudades y del campo, no según el lugar de trabajo
   plustrabajo:
+    observado: Las horas trabajadas, los salarios y el valor agregado que publican las estadísticas oficiales.
+    calculado: Qué parte de la jornada laboral capitalista es plustrabajo. Ninguna estadística lo publica.
+    invisible: 'La división misma de la jornada laboral: el salario hace que toda ella parezca pagada.'
     nombre: Plustrabajo
     altura: 'Altura: masa de plustrabajo del país'
     titulo: La Tierra según el plustrabajo
@@ -147,6 +157,9 @@ escenas:
       sin apenas billonarios, casi desaparece.
     nota: 'Color: tasa de plusvalor, en horas'
   transferencias:
+    observado: El comercio en dólares entre economías, según las tablas de la OCDE.
+    calculado: Las horas de trabajo que contienen las mercancías y el camino de cada partícula.
+    invisible: Qué parte de esas horas es plusvalor transferido y qué parte, diferencia de productividad.
     nombre: Transferencias
     altura: 'Altura: se hunden los países que ceden horas y se elevan los que las reciben'
     titulo: El trabajo que cambia de país
@@ -159,6 +172,9 @@ escenas:
     nota: 'Se dibujan los mayores pares de cada año. Color del país: saldo (cobre cede, azul recibe).
       Los puntos fijos son los obreros productivos, 10.000 cada uno'
   mina:
+    observado: El comercio de minerales y metales entre países, y cuánto extrae cada uno.
+    calculado: El punto de salida y el recorrido de cada partícula.
+    invisible: A quiénes se desplazó para abrir la mina, y el trabajo de quienes bajan a ella.
     nombre: Mina planetaria
     altura: 'Altura: la misma renta de los recursos'
     titulo: La mina planetaria
@@ -173,6 +189,9 @@ escenas:
     clave_5: metales básicos
     nota: 'Una partícula: 100 millones de dólares, repartidas por el territorio de cada país. Color del país: renta de los recursos (% del PIB)'
   rutas:
+    observado: Las señales de radio de los barcos y los que cruzan cada estrecho.
+    calculado: La ruta de cada estela, a partir del comercio de 2024.
+    invisible: El trabajo de la tripulación, y el plustrabajo que viaja en la carga.
     nombre: Rutas marítimas
     titulo: Por dónde navega la mercancía
     valor: '{n}'
@@ -221,6 +240,9 @@ escenas:
       red de rutas de Oak Ridge National Laboratory y Eurostat (searoute 1.7.1); TEU por puerto, 2024; UNCTAD
       (2026), *Review of Maritime Transport*.'
   metabolismo:
+    observado: El combustible quemado, el bosque perdido y las rupturas de relaves documentadas.
+    calculado: Las emisiones, su reparto dentro de cada país y la deriva del humo.
+    invisible: La decisión de abaratar el capital constante a costa de la naturaleza y de quienes viven junto a la mina.
     nombre: Metabolismo
     altura: 'Altura: las mismas emisiones acumuladas'
     titulo: El metabolismo del capital con la naturaleza
@@ -376,6 +398,9 @@ escenas:
     agua_fuente: 'Fuentes: FAO, AQUASTAT (2026), vía Our World in Data; Kuzma et al. (2023), *Aqueduct 4.0*,
       World Resources Institute.'
   clima:
+    observado: La temperatura, el hielo y el petróleo extraído que registran estaciones, satélites y Estados.
+    calculado: Las zonas sin mediciones antiguas y el lugar de algunos puntos de luz.
+    invisible: La compulsión a valorizar el capital, que quema ese carbón y ese petróleo.
     nombre: Clima
     foco_0: Calentamiento
     foco_1: El Niño
@@ -527,6 +552,9 @@ escenas:
     r18: Nueva Zelanda
     r19: Islas antárticas
   aceleracion:
+    observado: El año en que cada técnica llegó a cada país.
+    calculado: Qué parte de la población mundial vive en los países alcanzados.
+    invisible: El trabajo vivo que cada técnica volvió superfluo para el capital, y quiénes no pudieron usarla.
     nombre: Aceleración
     titulo: De la máquina de vapor a la inteligencia artificial
     valor: '{n} %'
@@ -577,6 +605,9 @@ escenas:
     fuente: 'Fuentes: Nemet et al. (2023), *Historical Adoption of Technologies* v1.5; UIT, vía Our World in Data; Microsoft
       AI Economy Institute (enero de 2026); Epoch AI (noviembre de 2026).'
   robots:
+    observado: Los robots en uso en diez países, según la federación de la industria robótica.
+    calculado: Los robots por cada 10.000 obreros productivos y las ciudades entre las que se reparten.
+    invisible: A quiénes reemplazó cada robot, y la intensidad del trabajo de quienes quedaron.
     nombre: Robots
     altura: 'Altura: la misma densidad'
     titulo: Dónde están los robots
@@ -602,6 +633,9 @@ escenas:
     fuente: 'Fuentes: IFR, *World Robotics 2025* y *2026* (cifras por país vía Businesses Enclave); terminales:
       Knatz, Notteboom y Pallis (2022), *Maritime Economics & Logistics*.'
   guerra:
+    observado: Las muertes que documentó cada fuente, con su fecha y su lugar.
+    calculado: La suma de esas muertes en cada zona y el tamaño de cada fuego.
+    invisible: Las muertes que nadie registró, y el capital que se valoriza con la guerra.
     nombre: Guerra
     titulo: El estado de guerra permanente
     valor: '{n}'
@@ -610,6 +644,9 @@ escenas:
       Reproduzca los años para ver cómo se desplaza sin detenerse.'
     clave_1: Un fuego por celda de 0,5°; su columna crece con la raíz cuadrada de las muertes (UCDP GED)
   armas:
+    observado: Las entregas de armas mayores que registra el SIPRI.
+    calculado: Su volumen en una unidad común y el reparto de cada contrato entre sus años de entrega.
+    invisible: El plusvalor del que los Estados se apropian para comprarlas.
     nombre: Armas
     titulo: Las armas cruzan fronteras
     valor: '{n} %'
@@ -623,6 +660,9 @@ escenas:
     nota: 'Una partícula: 1 millón de TIV, la unidad con que SIPRI mide el volumen de armas mayores
       entregadas (no su precio)'
   antagonismo:
+    observado: Las revueltas y huelgas generales que documentaron la prensa y los organismos de derechos humanos.
+    calculado: Cuáles son episodios fuertes, según cuatro criterios, y cuántas partículas los representan.
+    invisible: El antagonismo de clase que no estalla, o que la represión impide ver.
     nombre: Lucha de clases
     titulo: Donde el antagonismo estalla
     valor: '{n}'
@@ -635,6 +675,9 @@ escenas:
     nota: 'Las ondas duran lo que dura el episodio; después queda una brasa. Una partícula: 50.000 participantes
       en el punto máximo. Color del país: tasa de plusvalor'
   hambre:
+    observado: Las importaciones de alimentos básicos que declara cada país.
+    calculado: Las calorías que contienen, y las personas subalimentadas, que estima la FAO.
+    invisible: 'La forma mercancía del alimento: sólo llega a quien puede comprarlo.'
     nombre: Granero y hambre
     altura: 'Profundidad: cuanto mayor es la parte subalimentada de la población, más se hunde el país'
     titulo: El hambre en la abundancia
@@ -646,6 +689,9 @@ escenas:
     clave_2: 'Una partícula: 100 mil millones de kilocalorías que cambian de país'
     nota: 'Mayores flujos del año, desde 2010. Color: población subalimentada'
   pobreza:
+    observado: Las encuestas de hogares que reúne el Banco Mundial.
+    calculado: Los años sin encuesta y la conversión a una misma moneda.
+    invisible: La separación de los productores de sus medios de vida, que los obliga a vender su fuerza de trabajo.
     nombre: Pobreza
     altura: 'Profundidad: cuanto mayor es esa parte de la población, más se hunde el país'
     titulo: Vivir con menos de tres dólares
@@ -658,6 +704,9 @@ escenas:
       entre un año y otro; donde falta el dato reciente se mantiene el último. Color: población con menos
       de 8,30 dólares'
   ia:
+    observado: Las ganancias y las ventas que declaran las corporaciones.
+    calculado: Su reparto entre países y las horas de trabajo a que equivale esa ganancia.
+    invisible: Quiénes trabajaron esas horas.
     foco_0: Ganancia
     foco_1: Inversión
     foco_2: Laboratorios
@@ -705,6 +754,9 @@ escenas:
       del propio EE.UU.
     fijo: Último ejercicio anual de cada empresa
   criminal:
+    observado: Las rutas, las incautaciones y los países productores que documentan los organismos y las investigaciones.
+    calculado: El plustrabajo que produce la rama criminal, entre un escenario bajo y uno alto.
+    invisible: La violencia que somete ese trabajo, y las mercancías legales en las que termina.
     nombre: Cocaína y oro
     altura: 'Altura: el mismo número de líneas'
     titulo: La rama criminal
@@ -718,6 +770,9 @@ escenas:
       tramo. Anillo: país productor. Color: líneas criminales en las que figura'
     fijo: Escenarios de 2024
   imperialismo:
+    observado: Las bases militares conocidas, y las utilidades, intereses y rentas que cada país paga y recibe.
+    calculado: El trazo que une a cada país con sus bases. Su forma y su brillo no miden nada.
+    invisible: El plustrabajo del que salen esos pagos.
     nombre: Imperialismo
     altura: 'Altura: se hunden los países de los que sale renta y se elevan los que la reciben'
     titulo: Bases militares y drenaje de plusvalor
@@ -733,6 +788,9 @@ escenas:
       del PIB'
     fijo: 'Bases: lista vigente. Renta: último dato'
   reaccion:
+    observado: Los partidos que participan en seis redes documentadas, y su lugar en el gobierno.
+    calculado: Los trazos que unen a cada red. Son un dibujo, no un flujo de dinero.
+    invisible: Las necesidades del capital que esas fuerzas administran.
     nombre: Reacción
     altura: 'Altura: se elevan los países donde estas fuerzas encabezan el gobierno, lo integran o lo apoyan'
     titulo: Las redes de la nueva derecha
@@ -748,6 +806,9 @@ escenas:
       de las Américas; azul, oposición'
     fijo: Diciembre de 2026
   mujeres:
+    observado: Los asesinatos que registra cada país y las encuestas de uso del tiempo.
+    calculado: 'El reparto de los puntos entre las ciudades: no indica dónde ocurrió cada crimen.'
+    invisible: El trabajo de cuidados que el capital recibe gratis, y las muertes que ningún país contó.
     nombre: Mujeres
     altura: 'Altura: las mismas horas de cuidados'
     titulo: El trabajo que no se paga
@@ -760,6 +821,9 @@ escenas:
       diarias de cuidados no pagados de las mujeres'
     fijo: Último dato de cada país
   malestar:
+    observado: Las muertes que los países informan a la Organización Mundial de la Salud.
+    calculado: Los años y países sin registro completo, que la organización estima.
+    invisible: Las muertes registradas con otra causa, y la constitución social del sufrimiento, que una tasa nacional no explica.
     nombre: Salud mental
     altura: 'Altura: la misma tasa'
     titulo: El malestar en la reproducción
@@ -908,8 +972,8 @@ escenas:
       pensar: Si los dos países aceptan el precio, ¿cómo puede uno entregar más trabajo que el otro?
       lejos: No hace falta que nadie engañe a nadie. El precio no dice cuántas horas costó cada cosa en
         cada lugar. Donde la producción tiene más máquinas y mejores técnicas, una hora de trabajo da mercancías
-        que se venden por más dinero. A eso se le llama transferencia de valor o intercambio desigual, y
-        quienes estudian a Marx discuten todavía cómo medirlo.
+        que se venden por más dinero. A eso se le llama intercambio desigual. Una parte es plusvalor que cambia
+        de manos y otra, diferencia de productividad. Quienes estudian a Marx discuten todavía cómo separarlas.
     mina:
       nombre: La mina del mundo
       titulo: ¿De dónde sale tu teléfono?
@@ -1325,7 +1389,7 @@ mandos:
   color_e: Tasa de plusvalor
   color_densidad: Proletarios productivos por cada 100 habitantes
   color_minutos: Minutos diarios de plustrabajo por habitante
-  color_icio: Transferencia de valor (precios de producción)
+  color_icio: Trabajo transferido en el comercio mundial (% de las horas del país)
   color_renta: Renta de los recursos naturales (% del PIB)
   color_gasto: Gasto militar (% del PIB)
   color_huelgas: Días no trabajados por huelga por mil trabajadores (OIT)
@@ -1333,7 +1397,7 @@ mandos:
   color_revueltas: Episodios fuertes de revuelta de clase desde 2018
   color_ninguno: Sin color
   flujos: Flujos de valor
-  flujos_icio: Transferencias de valor entre países (ICIO)
+  flujos_icio: Trabajo transferido entre países (ICIO)
   flujos_mineria: La mina planetaria (minería y metales)
   flujos_ia: Apropiación por las corporaciones de la IA
   flujos_armas: Transferencias de armas (SIPRI)
@@ -1408,7 +1472,7 @@ panel:
   minutos: minutos diarios de plustrabajo por habitante
   densidad: proletarios productivos por cada 100 habitantes
   parte: parte de la masa mundial
-  transferencia_icio: transferencia de valor en los precios de producción
+  transferencia_icio: trabajo transferido en el comercio mundial (% de las horas del país)
   transferencia_comercio: horas transferidas en el comercio
   millones: M
   mil_millones_h: mil M h
@@ -1451,8 +1515,8 @@ lectura:
     muestran dónde se concentra el proletariado productivo (o la masa de
     plustrabajo que rinde), el **color** de los países una relación (la tasa de
     plusvalor, el peso del proletariado productivo en la población, el plustrabajo
-    por habitante o la transferencia de valor) y los **arcos** la redistribución
-    del valor en el mercado mundial. Lo que se ve es manifestación fenoménica, no
+    por habitante o el trabajo transferido en el comercio) y los **arcos**, las horas
+    de trabajo que cambian de país en el mercado mundial. Lo que se ve es manifestación fenoménica, no
     demostración categorial.
 como:
   titulo: ¿Cómo se calcula?
@@ -1501,7 +1565,7 @@ como:
     plustrabajo ÷ población ÷ 365 × 60.
 
 
-    **Transferencias de valor entre países (ICIO).** Con las tablas mundiales de
+    **Trabajo transferido entre países (ICIO).** Con las tablas mundiales de
     insumo-producto de la OCDE (sección «Valores y precios»), para cada par de
     economías se calcula el comercio en los dos sentidos (sólo la parte
     capitalista de la rama que exporta) y las horas de trabajo directo e indirecto
@@ -1603,7 +1667,7 @@ fuentes:
     relieve: Shaded Relief, Tom Patterson (dominio público); estrellas: Yale Bright Star Catalogue; globo: three.js (MIT); fotografías: Wikimedia Commons, con su
     autoría y licencia en cada tarjeta.
 flujos:
-  icio_titulo: Transferencias de valor entre países, {anio}
+  icio_titulo: Trabajo transferido entre países, {anio}
   icio_parrafo: >-
     Cuando un país cambia mercancías con otro a igual valor de cambio, cada
     dólar que entrega puede contener más o menos horas de trabajo que cada dólar
@@ -1849,7 +1913,7 @@ recorrido:
         clase explícito. Las luchas en el trabajo se concentran en Europa, Argentina,
         India y Nigeria; las revueltas por los precios de la subsistencia, en
         economías de tasa de plusvalor alta, como Sudán, Irán, Kazajistán, Sri Lanka o
-        Kenia. Los arcos siguen al valor que esas economías ceden o reciben.
+        Kenia. Los arcos siguen al trabajo que esas economías ceden o reciben en el comercio mundial.
     - clave: tiempo
       titulo: Veinticinco años
       texto: >-

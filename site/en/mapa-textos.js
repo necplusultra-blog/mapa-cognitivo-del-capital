@@ -171,7 +171,7 @@ window.MAPA_TEXTOS = {
     "texto": "These threads bring together data from up to {p} countries. There are several ways of doing that too: with or without China, giving more weight to large economies or to those with more capital. Here the long movement is downwards, unlike the United States since 1982.",
     "pista": "Compare the turquoise threads with those of the US, in the background.",
     "pensar": "How can profit rise in one country while it falls in the world as a whole?",
-    "lejos": "World data are coarser: they do not allow productive and unproductive labour to be separated, so these rates measure profit in general and not surplus value. Part of the answer lies in the value transfers between countries: you can see them on the Globe page."
+    "lejos": "World data are coarser: they do not allow productive and unproductive labour to be separated, so these rates measure profit in general and not surplus value. Part of the answer lies in the labour that changes country in world trade: you can see it on the Globe page."
    },
    "series": {
     "nombre": "All together",

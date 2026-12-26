@@ -297,6 +297,49 @@ content:
           - name: valores
             label: "Valores y precios"
             type: string
+      - name: lugares
+        label: "Lugar de cada capítulo en la relación de capital (línea bajo el título)"
+        type: object
+        fields:
+          - name: eeuu
+            label: "Estados Unidos"
+            type: text
+          - name: mundo
+            label: "Mundo"
+            type: text
+          - name: contratendencias
+            label: "Contratendencias y rama criminal"
+            type: text
+          - name: guerra
+            label: "Riqueza, guerra e imperialismo"
+            type: text
+          - name: antagonismo
+            label: "Antagonismo y reacción"
+            type: text
+          - name: telefono
+            label: "Un teléfono"
+            type: text
+          - name: crisis
+            label: "Cuaderno de la crisis"
+            type: text
+          - name: posible
+            label: "El tiempo disponible que ya existe"
+            type: text
+          - name: vida
+            label: "Reproducción de la vida"
+            type: text
+          - name: china
+            label: "China"
+            type: text
+          - name: aceleracion
+            label: "Aceleración y subsunción real"
+            type: text
+          - name: ia
+            label: "Inteligencia artificial"
+            type: text
+          - name: valores
+            label: "Valores y precios"
+            type: text
 
   - name: capitulos_en
     label: "English: home page and chapters"
@@ -455,6 +498,49 @@ content:
           - name: valores
             label: "Values and prices"
             type: string
+      - name: lugares
+        label: "Lugar de cada capítulo en la relación de capital (línea bajo el título)"
+        type: object
+        fields:
+          - name: eeuu
+            label: "United States"
+            type: text
+          - name: mundo
+            label: "World"
+            type: text
+          - name: contratendencias
+            label: "Countertendencies and the criminal branch"
+            type: text
+          - name: guerra
+            label: "Wealth, war and imperialism"
+            type: text
+          - name: antagonismo
+            label: "Antagonism and reaction"
+            type: text
+          - name: telefono
+            label: "One phone"
+            type: text
+          - name: crisis
+            label: "Crisis notebook"
+            type: text
+          - name: posible
+            label: "The disposable time that already exists"
+            type: text
+          - name: vida
+            label: "Reproduction of life"
+            type: text
+          - name: china
+            label: "China"
+            type: text
+          - name: aceleracion
+            label: "Acceleration and real subsumption"
+            type: text
+          - name: ia
+            label: "Artificial intelligence"
+            type: text
+          - name: valores
+            label: "Values and prices"
+            type: text
 
   - name: figuras
     label: "Lectura: figuras (títulos y pies)"
@@ -3033,6 +3119,18 @@ content:
             label: "Botones y rótulos de la interfaz"
             type: object
             fields:
+              - name: costura
+                label: "Desplegable: cómo está hecha la imagen"
+                type: string
+              - name: observado
+                label: "Rótulo «Observado»"
+                type: string
+              - name: calculado
+                label: "Rótulo «Calculado»"
+                type: string
+              - name: invisible
+                label: "Rótulo «No se ve»"
+                type: string
               - name: apertura
                 label: "Frase de la apertura"
                 type: string
@@ -3322,6 +3420,15 @@ content:
             label: "Escena: Proletariado"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -3347,6 +3454,15 @@ content:
             label: "Escena: Plustrabajo"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -3384,6 +3500,15 @@ content:
             label: "Escena: Transferencias"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -3415,6 +3540,15 @@ content:
             label: "Escena: Mina planetaria"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -3455,6 +3589,15 @@ content:
             label: "Escena: Rutas marítimas"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -3543,6 +3686,15 @@ content:
             label: "Escena: Metabolismo"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -3820,6 +3972,15 @@ content:
             label: "Escena: Clima"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4178,6 +4339,15 @@ content:
             label: "Escena: Aceleración"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4284,6 +4454,15 @@ content:
             label: "Escena: Robots"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4336,6 +4515,15 @@ content:
             label: "Escena: Guerra"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4358,6 +4546,15 @@ content:
             label: "Escena: Armas"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4392,6 +4589,15 @@ content:
             label: "Escena: Lucha de clases"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4423,6 +4629,15 @@ content:
             label: "Escena: Granero y hambre"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4454,6 +4669,15 @@ content:
             label: "Escena: Pobreza"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4482,6 +4706,15 @@ content:
             label: "Escena: IA"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4588,6 +4821,15 @@ content:
             label: "Escena: Cocaína y oro"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4622,6 +4864,15 @@ content:
             label: "Escena: Imperialismo"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4662,6 +4913,15 @@ content:
             label: "Escena: Reacción"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4702,6 +4962,15 @@ content:
             label: "Escena: Mujeres"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4733,6 +5002,15 @@ content:
             label: "Escena: Salud mental"
             type: object
             fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
               - name: nombre
                 label: "Nombre en la barra de escenas"
                 type: string
@@ -4755,7 +5033,7 @@ content:
                 label: "Nota de la leyenda"
                 type: string
           - name: pedagogica
-            label: "Versión pedagógica (dieciocho pasos)"
+            label: "Versión pedagógica (veinte pasos)"
             type: object
             fields:
               - name: rutas

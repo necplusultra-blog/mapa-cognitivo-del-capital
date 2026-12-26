@@ -361,7 +361,7 @@ def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
         d = c['archivo'][lang]
         partes = ''.join(f'<li><a href="{d}#{s}">{q(secciones[s]["menu"])}</a></li>' for s in c['secciones'] if s in secciones)
         caps += (f'<li class="capitulo" data-vista="c-{c["clave"]}"><h3><a href="{d}"><span class="n">{n}</span>{q(tc["capitulos"][c["clave"]])}</a></h3>'
-                 f'<div class="dentro"><ul>{partes}</ul><a class="abrir" href="{d}">{q(i["abrir"])}</a></div></li>')
+                 f'<div class="dentro"><p class="lugar">{q((tc.get("lugares") or {}).get(c["clave"], ""))}</p><ul>{partes}</ul><a class="abrir" href="{d}">{q(i["abrir"])}</a></div></li>')
     alcance = secciones['alcance']
     s = open(os.path.join(base_p, 'inicio.html'), encoding='utf-8').read()
     for a, b in {'titulo': titulo, 'texto1': t1, 'texto2': t2, 'puertas': puertas, 'capitulos': caps, 'cifras': secciones['cifras']['cuerpo'], 'alcance': alcance['cuerpo'],
@@ -444,7 +444,7 @@ def _capitulo(n, c, lang, secciones, lugares, base_p, tc, version, anclas):
         t = json.dumps(textos_mapa(lang, pr), ensure_ascii=False, separators=(',', ':'), default=str).replace('<', '\\u003c')
         extra += f'<script type="application/json" id="textos-{pr}">{t}</script>\n<script src="{"" if lang == "es" else "../"}{pr}.js?v={version}" defer></script>\n'
     s = open(os.path.join(base_p, 'capitulo.html'), encoding='utf-8').read()
-    for a, b in {'nombre': q(nombre), 'anclas': _anclas_json({k: f for k, f in anclas.items() if f != c['archivo'][lang]}), 'numero': q(i['capitulo'].replace('{n}', str(n))), 'menu': menu, 'en_capitulo': q(i['en_capitulo']), 'contenido': '\n'.join(partes), 'sigue': sigue, 'registro': REGISTRO.format(q(i['registro_voz']), q(i['registro'])) if c['clave'] == 'eeuu' else '',
+    for a, b in {'nombre': q(nombre), 'lugar': f'<a href="{_ir(lang, "lectura")}#hilo">{q((tc.get("lugares") or {}).get(c["clave"], ""))}</a>', 'anclas': _anclas_json({k: f for k, f in anclas.items() if f != c['archivo'][lang]}), 'numero': q(i['capitulo'].replace('{n}', str(n))), 'menu': menu, 'en_capitulo': q(i['en_capitulo']), 'contenido': '\n'.join(partes), 'sigue': sigue, 'registro': REGISTRO.format(q(i['registro_voz']), q(i['registro'])) if c['clave'] == 'eeuu' else '',
                  'leyenda': _leyenda(c['tierra'], lang, tc), 'tierra': _tierra(vistas, lang, version), 'pie': '\n'.join(lugares['pie']), 'clave': c['clave'], 'extra': extra,
                  'otro': ('en/' + c['archivo']['en']) if lang == 'es' else '../' + c['archivo']['es']}.items():
         s = s.replace('{{' + a + '}}', b)

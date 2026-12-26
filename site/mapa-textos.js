@@ -171,7 +171,7 @@ window.MAPA_TEXTOS = {
     "texto": "Estos hilos juntan datos de hasta {p} países. También hay varias maneras de hacerlo: con China o sin ella, dando más peso a las economías grandes o a las que tienen más capital. Aquí el movimiento largo es hacia abajo, a diferencia de EE.UU. desde 1982.",
     "pista": "Compara los hilos turquesa con los de EE.UU., al fondo.",
     "pensar": "¿Cómo puede subir la ganancia en un país mientras baja en el conjunto?",
-    "lejos": "Los datos mundiales son más gruesos: no permiten separar el trabajo productivo del improductivo, así que estas tasas miden la ganancia en general y no el plusvalor. Una parte de la respuesta a la pregunta está en las transferencias de valor entre países: se ven en la pestaña Globo."
+    "lejos": "Los datos mundiales son más gruesos: no permiten separar el trabajo productivo del improductivo, así que estas tasas miden la ganancia en general y no el plusvalor. Una parte de la respuesta a la pregunta está en el trabajo que cambia de país en el comercio mundial: se ve en la pestaña Globo."
    },
    "series": {
     "nombre": "Todo junto",

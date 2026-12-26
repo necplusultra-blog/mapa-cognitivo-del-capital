@@ -550,11 +550,17 @@ async function iniciar() {
     $('anio').textContent = s.reloj ? s.reloj.txt() : s.meses ? mesTxt(est.mes, true) : est.anio; $('regla').value = s.reloj ? s.reloj.lee() : s.meses ? est.mes : est.anio;
     requestAnimationFrame(hoja); $('formas').hidden = !s.formas && !s.focos; botones(s); document.querySelectorAll('#formas button').forEach((x, i) => x.setAttribute('aria-pressed', i === (s.focos ? est.foco : est.forma))); { const f = $('formas'), x = f.querySelector('[aria-pressed=true]'), k = s.id + est.foco; if (x && f.scrollWidth > f.clientWidth && f.dataset.v !== k) { f.dataset.v = k; f.scrollLeft = x.offsetLeft - (f.clientWidth - x.offsetWidth) / 2; } }
   }
+  // cómo está hecha la imagen de cada capa: lo observado, lo calculado y lo que no se ve (contenido/globo.yml). Abierto donde cabe; si no, plegado
+  function costura(tel) {
+    const s = actual(), t = TX.escenas[s.id], hay = !est.libre && t && t.observado, ver = est.costura ?? (!tel && !est.cajon && !ped() && est.paso == null && innerHeight > 800), d = $('costura'), b = $('b-costura');
+    b.hidden = !hay; d.hidden = !hay || !ver; if (!hay) return; b.textContent = X('interfaz.costura'); b.setAttribute('aria-expanded', ver);
+    if (d.dataset.id !== s.id) { d.dataset.id = s.id; d.innerHTML = ['observado', 'calculado', 'invisible'].map(k => `<dt>${esc(X('interfaz.' + k))}</dt><dd>${esc(t[k])}</dd>`).join(''); }
+  }
   // el texto y la leyenda: en pantallas anchas, el texto a la izquierda y la leyenda aparte, abajo a la derecha; en el teléfono, una hoja con fondo propio
   // que se puede ocultar para ver el globo, con la leyenda plegada. Si algo no cabe, la clase «sigue» lo señala con una flecha.
   function hoja() {
-    if (MARCO) return; const tel = innerWidth < 861, ley = est.leyenda ?? (!tel && !est.cajon && !ped()), tx = est.texto !== false || !tel, L = $('lectura'), H = $('hoja');
-    document.body.classList.toggle('sin-texto', !tx); $('clave').hidden = !ley; $('colores').hidden = !$('clave').innerHTML && $('mas').hidden; $('b-clave').hidden = !$('clave').innerHTML; $('b-clave').textContent = X('interfaz.leyenda'); $('b-clave').setAttribute('aria-expanded', ley); $('b-hoja').textContent = X(tx ? 'interfaz.ocultar_texto' : 'interfaz.leer_texto'); $('b-hoja').setAttribute('aria-expanded', tx);
+    if (MARCO) return; const tel = innerWidth < 861, baja = !tel && innerHeight <= 760, ley = (est.leyenda ?? (!tel && !est.cajon && !ped())) && !(baja && est.costura), tx = est.texto !== false || !tel, L = $('lectura'), H = $('hoja');
+    document.body.classList.toggle('sin-texto', !tx); $('clave').hidden = !ley; $('colores').hidden = !$('clave').innerHTML && $('mas').hidden; $('b-clave').hidden = !$('clave').innerHTML; $('b-clave').textContent = X('interfaz.leyenda'); $('b-clave').setAttribute('aria-expanded', ley); costura(tel); $('b-hoja').textContent = X(tx ? 'interfaz.ocultar_texto' : 'interfaz.leer_texto'); $('b-hoja').setAttribute('aria-expanded', tx);
     const tope = Math.max(...['titulo', 'cifra', 'formas'].map(i => $(i).getBoundingClientRect().bottom)); document.documentElement.style.setProperty('--tope', Math.round(tope) + 'px');
     const q = tel ? H : L; (tel ? L : H).classList.remove('sigue'); [q, $('colores')].forEach(e => e.classList.toggle('sigue', e.scrollHeight - e.scrollTop - e.clientHeight > 8)); medirZonas();
   }
@@ -715,7 +721,7 @@ async function iniciar() {
     if (!est.foto && innerWidth >= 860) { const d = (vuelo ? vuelo.b : cam.position).clone().setLength(Math.max(O.minDistance, DIST() * (actual().focos ? actual().focos[est.foco][3] : actual().ver && actual().ver[2] || 1))); if (quieto) cam.position.copy(d); else vuelo = { a: cam.position.clone(), b: d, t0: performance.now(), t: 700 }; }
   }
   ['panel', 'capas'].forEach(k => { $('b-' + k).onclick = () => cajon(k); $('p-' + k).onclick = () => { if (est.cajon !== k) cajon(k); }; });
-  $('b-clave').onclick = () => { est.leyenda = $('clave').hidden; hoja(); }; $('b-hoja').onclick = () => { est.texto = est.texto === false; hoja(); }; ['lectura', 'hoja', 'colores'].forEach(i => $(i).addEventListener('scroll', hoja, { passive: true })); $('lejos').addEventListener('toggle', hoja); document.fonts?.ready.then(hoja);
+  $('b-clave').onclick = () => { est.leyenda = $('clave').hidden; if (est.leyenda && innerHeight <= 760) est.costura = false; hoja(); }; $('b-costura').onclick = () => { est.costura = $('costura').hidden; hoja(); }; $('b-hoja').onclick = () => { est.texto = est.texto === false; hoja(); }; ['lectura', 'hoja', 'colores'].forEach(i => $(i).addEventListener('scroll', hoja, { passive: true })); $('lejos').addEventListener('toggle', hoja); document.fonts?.ready.then(hoja);
   $('cierra-cajon').onclick = () => cajon(est.cajon); $('volver').onclick = () => escena(est.escena);
 
   // ---------- recorrido guiado: los pasos y textos de globo.yml

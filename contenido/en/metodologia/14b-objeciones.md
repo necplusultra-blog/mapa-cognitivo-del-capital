@@ -86,3 +86,35 @@ The second series moves in the direction of the hypothesis: the profits of US co
 ### 10. ‘A machine made it and nobody has reviewed it’
 
 The program was written by an artificial intelligence model, which also drafted part of the texts. The reviews recorded in the [changelog](https://github.com/necplusultra-blog/mapa-cognitivo-del-capital/blob/main/CHANGELOG.md) were carried out by other sessions of the same model, so they share its biases. An independent human review is still lacking. To make it easier, the code, the data and the decisions are public; anyone who finds an error can report it in the repository.
+
+### 11. ‘The map mixes three theories of value’
+
+They are three measures, not three theories. Value is a social relation, and its substance, its form and its magnitude are determinations of that same social relation (Marx, 2018, p. 999). Each measure follows it at a different level.
+
+- **Hours of labour** (the capitalist working day and the world mass of surplus labour). They follow the exploitation of living labour: how many working days capital sets to work at once and how they are divided into necessary labour and surplus labour. They do not say how much value each hour represents on the world market.
+- **Money** (the rate of profit). The magnitude of value exists only for the social totality and appears only as money. That is why the rate of profit is calculated with capital and surplus value in money, following Moseley (2016), with no prior values to be transformed into prices.
+- **Labour contained in commodities** (world trade and [One phone](one-phone.html)). It compares the labour that a commodity contains with the price it obtains. It shows in which direction competition between capitals shares out a surplus value already produced.
+
+The first two measures touch at one point: the capitalist working day is divided according to the proportion in money between surplus value and wages, because only in that form does it appear. The third determines neither the rate of profit nor the mass of surplus labour.
+
+**Left standing:** all three measure one and the same social relation, and none replaces another. **Limit:** labour contained takes the average hours of each industry and country as socially necessary, and a strict reading of Moseley would reject this. It indicates the direction in which surplus value is shared out, not its magnitude.
+
+### 12. ‘The asymptote is mere arithmetic’
+
+It is, and that is why it is not presented as a finding of the series. But one has to ask what that arithmetic is the arithmetic of. That the capitalist working day is divided into necessary labour and surplus labour is not a fact of nature: it is the capital relation. Those who work obtain their means of life only if they also hand over unpaid labour. The two features of the curve come from there. Surplus labour cannot fill the whole working day, because without a working class to reproduce there is no living labour to exploit. And each compression of necessary labour yields less surplus labour, because it falls on a part that has already been reduced (Marx, 2016a, pp. 278-284). A society that limited the working day to necessary labour would not have that curve, and capital cannot do so without abolishing itself (Marx, 2018, p. 642).
+
+**Left standing:** the form of the curve comes from the capital relation; its movement, from history. **Limit:** the formula does not say how much necessary labour is compressed, at what pace or by which countertendencies it is offset. That is what the series show.
+
+### 13. ‘The Globe passes off a calculation as a photograph’
+
+The objection is right on the main point: capital cannot be seen from space. The surface of the Globe is a satellite image; the lights are a calculation. They share out the productive workers of each country among its towns and villages, because no statistic says where each one works.
+
+The difficulty is not only the Globe’s. The capital relation always presents itself as things: wealth, as an accumulation of commodities (Marx, 2018, p. 43); profit, as the fruit of the capital advanced. That is why, for Jameson (1988, p. 350), the social totality lies beyond the reach of any individual experience, and a cognitive map serves to find one’s bearings in it, not to portray it. Such a map has to show how it is made.
+
+**Left standing:** the image gives bearings. **Limit:** it is not a proof. Each of the twenty layers of the [Globe](globe.html) says, under ‘How this image is made’, what was observed, what was calculated and what is not visible.
+
+### 14. ‘The map adds up topics; it does not expound a totality’
+
+The thirteen chapters are not deduced from one another. They do follow one and the same social relation: the capitalist working day, the working days that capital exploits simultaneously, the sharing out of surplus value, the tension of the immanent limits of capital and the reproduction of the life of the working class. The Reading sets this out in [The thread of the map](reading.html#hilo), and each chapter carries under its title the place it occupies.
+
+**Left standing:** the capital relation is the foundation of that order, because the contradictions of capital derive from it (Marx, 2016a, p. 273). **Limit:** the particular shape of each phenomenon is not deduced from the capital relation. It is history, and it has to be studied.

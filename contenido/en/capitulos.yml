@@ -50,3 +50,19 @@ capitulos:
   china: China
   antagonismo: Antagonism and reaction
   posible: The disposable time that already exists
+
+# El lugar de cada capítulo en la relación de capital: una línea bajo su título y en el índice de la portada (Lectura, «El hilo del mapa»).
+lugares:
+  eeuu: The capitalist working day, divided into necessary labour and surplus labour.
+  mundo: The working days that capital exploits simultaneously across the world.
+  valores: The sharing out of surplus value among many capitals.
+  telefono: The commodity as a result of the capital relation.
+  aceleracion: Technical development as a means of compressing necessary labour.
+  ia: Social knowledge turned into a productive force of capital.
+  contratendencias: The countertendencies, which displace the immanent limits of capital without abolishing them.
+  crisis: The crisis, when the immanent limits of capital assert themselves.
+  vida: Necessary labour as the reproduction of the life of the working class.
+  guerra: Appropriated surplus value and the violence that secures its appropriation.
+  china: The immanent barrier of capital, posited anew on the largest scale.
+  antagonismo: The capital relation as class antagonism.
+  posible: The disposable time that the capital relation produces and forbids.

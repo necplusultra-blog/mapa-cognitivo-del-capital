@@ -4,7 +4,7 @@ Reúne, por economía y por año, lo que ya calculan otros módulos, sin cálcul
   - proletariado productivo, masa de plustrabajo bruta y neta, tasa de plusvalor en horas, horas trabajadas
     (resultados/mundo_horas_paises.csv, variante central «educación y salud públicas fuera», 177 economías, 2000–2025);
   - población (PWT 11.0; 2024–2025 prolongadas con el crecimiento medio de 2018–2023) para las cifras por habitante;
-  - transferencia de valor en la formación de los precios de producción (ICIO de la OCDE; resultados de
+  - trabajo transferido en el comercio mundial, con el país de origen de cada insumo (ICIO de la OCDE; resultados de
     transformacion_icio_paises.csv) y horas incorporadas en el comercio (intercambio_horas_paises.csv);
   - líneas de la rama criminal con sus países productores (criminal_escenarios.csv y los países declarados en
     criminal.py, narco.py).
@@ -481,7 +481,7 @@ def construir(dir_res=None, dir_site=None):
                                 plus_neto=('plustrabajo_neto_mill_h', 'sum'), horas=('horas_mill', 'sum')).reindex(anios)
     pob_mundo = POB.sum(axis=1)
 
-    # transferencias de valor: ICIO (precios de producción) y comercio (horas incorporadas)
+    # trabajo transferido en el comercio: ICIO (con el país de origen de cada insumo) y la aproximación anterior (horas incorporadas)
     flujos = {}
     fn = os.path.join(dir_res, 'transformacion_icio_paises.csv')
     if os.path.exists(fn):
