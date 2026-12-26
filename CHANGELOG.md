@@ -2,7 +2,7 @@
 
 ## v2.1.0 (diciembre de 2026)
 
-Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25 de diciembre. Las decisiones sobre los textos teóricos son de Pablo Jiménez Cea.
+Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25 de diciembre, y respuesta a las objeciones que dejó abiertas. Las decisiones sobre los textos teóricos son de Pablo Jiménez Cea.
 
 **Sección nueva: «Objeciones y pruebas»** (Metodología)
 
@@ -19,13 +19,13 @@ Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25
 
 - **Quiebres**: el detector encuentra en series simuladas sin ningún quiebre tantos como en las reales (4,1 por serie). Corregida la persistencia, ninguna de las seis lecturas pasa la prueba. La sección de la Lectura se reescribe («Rupturas: lo que el detector no puede decidir»), y el capítulo «Estados Unidos», el Mapa y la figura dejan de presentar los años señalados como rupturas probadas.
 - **Los 288 cálculos** equivalen a unas tres series independientes. En 143 de ellos, la tasa de 2025 iguala o supera la de 1948 (126 de 192 de ganancia corporativa; 17 de 96 de plusvalor amplio).
-- **La jornada**: el descenso del trabajo necesario depende de a quién se cuente como obrero productivo; se publican los cuatro criterios.
-- **La tasa mundial** cae en 68 de 79 países, también donde menos se acumula; es más honda donde el capital más crece. La tasa de China se da bruta y neta.
+- **La jornada laboral capitalista**: el descenso del trabajo necesario depende de a quién se cuente como obrero productivo; se publican los cuatro criterios.
+- **La tasa de ganancia mundial** cae en 68 de 79 países, también donde menos se acumula; es más honda donde el capital más crece. La tasa de ganancia de China se da bruta y neta.
 - **Kurz**: se discute su concepto de trabajo productivo y se calcula cuántos obreros quedan con su propio criterio en 42 países (2000–2014): también crecen, de 287 a 390 millones, aunque disminuyen en el centro.
 - **Contraste con otras mediciones**: Rotta y Kumar (2024) y Basu, Huato, Jauregui y Wasner (2025).
 - **Conclusión de la Lectura**: tres series que, sostenidas diez años, hablarían en contra de la hipótesis.
-- **La masa mundial neta** de 2025 es de 1.808 mil millones de horas, no de 1.795, y crece un 3,8 % desde 2018, no un 3,1 %. La bruta es de 2.036, no de 2.033. Eran dos datos rotos de las fuentes: la OIT da para Bielorrusia una semana de 3,9 horas en 2025, y la PWT, para Venezuela, un desgaste de capital de hasta el 95 % del PIB. Ahora una semana imposible se reemplaza por el año válido más cercano, y la depreciación sobre el PIB tiene el mismo tope que la tasa de plusvalor: la máxima de los 42 países mejor medidos ese año.
-- **Por qué cae la tasa donde más se acumula**: en ese tercio de países el producto por hora sube un 41 % desde 2007 y el capital por hora, un 90 %; el reparto entre salarios y ganancias casi no cambia («Objeciones y pruebas», n.º 4).
+- **La masa mundial neta de plustrabajo** de 2025 es de 1.808 mil millones de horas, no de 1.795, y crece un 3,8 % desde 2018, no un 3,1 %. La bruta es de 2.036, no de 2.033. Eran dos datos rotos de las fuentes: la OIT da para Bielorrusia una semana de 3,9 horas en 2025, y la PWT, para Venezuela, un desgaste de capital de hasta el 95 % del PIB. Ahora una semana imposible se reemplaza por el año válido más cercano, y la depreciación sobre el PIB tiene el mismo tope que la tasa de plusvalor: la máxima de los 42 países mejor medidos ese año.
+- **Por qué cae más la tasa de ganancia donde más se acumula**: en ese tercio de países el producto por hora sube un 41 % desde 2007 y el capital por hora, un 90 %; el reparto entre salarios y ganancias casi no cambia («Objeciones y pruebas», n.º 4).
 - **Inteligencia artificial**: el gráfico muestra también la ganancia sobre el capital fijo, que es de lo que hablaba el texto (53 por cada 100 dólares en 2025, frente a 22 en el conjunto no financiero). Antes sólo mostraba la ganancia sobre los activos totales.
 
 **Errores corregidos**
