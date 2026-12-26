@@ -19,7 +19,7 @@ En {{.rq-anio}}, {{.rq-n}} personas poseían fortunas de más de mil millones de
 Fuentes: Forbes, *The World's Billionaires* (2000–2026), y diez mayores corporaciones por capitalización bursátil, vía Wikipedia; valor medio de la hora de trabajo (μ̄) y masa bruta de plustrabajo de la estimación central del mapa. Cálculo propio.
 {: .fuente }
 
-En las corporaciones no financieras de EE.UU., cerca de la mitad del precio de las acciones (el {{.rq-pa}} en {{.rq-pa-anio}}) tiene hoy detrás capital acumulado; la otra mitad es anticipación. En 1982 el capital acumulado valía más de tres veces lo que valían las acciones.
+En las corporaciones no financieras de EE.UU., cerca de la mitad del precio de las acciones (el {{.rq-pa}} en {{.rq-pa-anio}}) tiene hoy detrás capital acumulado; la otra mitad es anticipación. No es la primera vez: en 1965 el capital acumulado equivalía al 62 %. En 1982, con la bolsa en su punto más bajo, valía más de tres veces lo que valían las acciones.
 {: .llano }
 
 Fuentes: Reserva Federal, *Financial Accounts of the United States* (Z.1), patrimonio neto a costo de reposición (TNWMVBSNNCB) y valor de mercado de las acciones (NCBEILQ027S), vía FRED. Cálculo propio.

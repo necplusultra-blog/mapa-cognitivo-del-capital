@@ -11,11 +11,11 @@ Para cada paso de una década a la siguiente, la tabla cuenta en qué porcentaje
 Que coincidan casi todas no equivale a tener 288 pruebas. Las mediciones salen de las mismas cuentas nacionales y se parecen entre sí: valen por unas {{.cx-equiv}} series independientes. Una coincidencia general dice que el movimiento no depende de cómo se combinen esas cuentas, no que lo hayan visto 288 observadores.
 {: .llano }
 
-[[tabla t-dec: Tramo | % de especificaciones con baja | Clasificación]]
+[[tabla t-dec: Tramo | % de cálculos con baja | Clasificación]]
 
-Fuentes: BEA: cuentas nacionales (NIPA), PIB por industria y activos fijos; BLS: encuesta de establecimientos (CES, vía FRED). Cálculo propio sobre las 288 especificaciones.
+Fuentes: BEA: cuentas nacionales (NIPA), PIB por industria y activos fijos; BLS: encuesta de establecimientos (CES, vía FRED). Cálculo propio sobre los 288 cálculos.
 {: .fuente }
 
 :::como ¿Cómo se calcula esta tabla?
-Para cada especificación del conjunto principal se calcula el promedio de cada década (y del tramo 2020 al último año). Luego se cuenta qué porcentaje de especificaciones tiene un promedio menor que en la década anterior. «Robusto: baja» si ese porcentaje es ≥ 90 %; «robusto: sube» si es ≤ 10 %; «dependiente de la teoría» en los demás casos. Las décadas son unidades de reporte, no cortes teóricos.
+Para cada cálculo del conjunto principal se calcula el promedio de cada década (y del tramo 2020 al último año). Luego se cuenta qué porcentaje de cálculos tiene un promedio menor que en la década anterior. «Robusto: baja» si ese porcentaje es ≥ 90 %; «robusto: sube» si es ≤ 10 %; «dependiente de la teoría» en los demás casos. Las décadas son unidades de reporte, no cortes teóricos.
 :::

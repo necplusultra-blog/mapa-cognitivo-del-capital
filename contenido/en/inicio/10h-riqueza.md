@@ -19,7 +19,7 @@ In {{.rq-anio}}, {{.rq-n}} people owned fortunes of more than a billion dollars,
 Sources: Forbes, *The World's Billionaires* (2000–2026), and the ten largest corporations by market capitalisation, via Wikipedia; average value of an hour of labour (μ̄) and gross mass of surplus labour from the map's central estimate. Own calculation.
 {: .fuente }
 
-In US non-financial corporations, about half of the price of shares ({{.rq-pa}} in {{.rq-pa-anio}}) is backed today by accumulated capital; the other half is anticipation. In 1982 accumulated capital was worth more than three times what the shares were worth.
+In US non-financial corporations, about half of the price of shares ({{.rq-pa}} in {{.rq-pa-anio}}) is backed today by accumulated capital; the other half is anticipation. It is not the first time: in 1965 accumulated capital was equivalent to 62%. In 1982, with the stock market at its lowest point, it was worth more than three times what the shares were worth.
 {: .llano }
 
 Sources: Federal Reserve, *Financial Accounts of the United States* (Z.1), net worth at replacement cost (TNWMVBSNNCB) and market value of shares (NCBEILQ027S), via FRED. Own calculation.

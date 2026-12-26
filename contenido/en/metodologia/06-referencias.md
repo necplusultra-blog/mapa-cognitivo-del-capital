@@ -5,16 +5,16 @@ menu: The six readings in the debate
 ---
 ## The six readings in the debate
 
-The cognitive map sets six currents of the Marxist debate to read the same data. For five of them it calculates a rate ‘in the manner of’ their authors; the sixth, Heinrich's (2013; 2014), does not propose a measure and is contrasted with the full spread of the specifications.
+The cognitive map sets six currents of the Marxist debate to read the same data. For five of them it calculates a rate ‘in the manner of’ their authors; the sixth, Heinrich's (2013; 2014), does not propose a measure and is contrasted with the full spread of the calculations.
 
-| Reading | Measure that represents it | Specification |
+| Reading | Measure that represents it | Calculation |
 |---|---|---|
 | Shaikh (and Tonak) | Broad surplus value by industry | variant b: business value added − compensation in the productive industries, over K |
 | Moseley | Broad surplus value within-industry | variant c (from 1964): only the compensation of production and non-supervisory workers is subtracted |
 | Kliman | Corporate, historical cost | corporate net surplus over K at historical cost |
 | Duménil and Lévy | Non-financial, current cost | net surplus of non-financial corporations over K at current cost |
 | Roberts and Carchedi | pv/(c + v) and world rate | variant b with annual variable capital in the denominator; world net rate from the Penn World Table |
-| Heinrich | (none) | the spread of the specifications and the table of robustness by decade |
+| Heinrich | (none) | the spread of the calculations and the table of robustness by decade |
 
 To these is added a baseline, **business, all productive** (variant a), which does not distinguish between productive and unproductive labour.
 

@@ -402,9 +402,9 @@ SIMBOLOS = [
     ('VAN − W', 'valor agregado neto menos salarios: todo lo que no es salario', 'net value added minus wages: everything that is not wages'),
     ('S* · V*', 'plusvalor y capital variable en la definición de Shaikh y Tonak', 'surplus value and variable capital as defined by Shaikh and Tonak'),
     ('h · mmh', 'horas; miles de millones de horas', 'hours; billions of hours'),
-    ('p10–p90', 'percentiles 10 y 90 de las especificaciones: el ancho del abanico', '10th and 90th percentiles of the specifications: the width of the fan'),
+    ('p10–p90', 'percentiles 10 y 90 de los cálculos: el ancho del abanico', '10th and 90th percentiles of the calculations: the width of the fan'),
     ('100 = promedio', 'cada serie se divide por su promedio del periodo para comparar formas, no niveles', 'each series is divided by its period average to compare shapes, not levels'),
-    ('quiebre', 'año en que una especificación cambia de tendencia (Bai y Perron)', 'year in which a specification changes trend (Bai and Perron)'),
+    ('quiebre', 'año en que un cálculo cambia de tendencia (Bai y Perron)', 'year in which a calculation changes trend (Bai and Perron)'),
 ]
 
 # Las expresiones se escriben una sola vez; para la versión inglesa se traducen las pocas palabras que contienen.

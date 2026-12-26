@@ -11,11 +11,11 @@ For each step from one decade to the next, the table counts in what percentage o
 That almost all of them agree does not amount to 288 pieces of evidence. The measurements come from the same national accounts and resemble one another: they are worth some {{.cx-equiv}} independent series. General agreement says that the movement does not depend on how those accounts are combined, not that 288 observers have seen it.
 {: .llano }
 
-[[tabla t-dec: Period | % of specifications with a fall | Classification]]
+[[tabla t-dec: Period | % of calculations with a fall | Classification]]
 
-Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED). Own calculation over the 288 specifications.
+Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED). Own calculation over the 288 calculations.
 {: .fuente }
 
 :::como How is this table calculated?
-For each specification in the main set, the average of each decade (and of the period from 2020 to the latest year) is calculated. Then the percentage of specifications whose average is lower than in the previous decade is counted. ‘Robust: falls’ if that percentage is ≥ 90%; ‘robust: rises’ if it is ≤ 10%; ‘theory-dependent’ in all other cases. Decades are reporting units, not theoretical breaks.
+For each calculation in the main set, the average of each decade (and of the period from 2020 to the latest year) is calculated. Then the percentage of calculations whose average is lower than in the previous decade is counted. ‘Robust: falls’ if that percentage is ≥ 90%; ‘robust: rises’ if it is ≤ 10%; ‘theory-dependent’ in all other cases. Decades are reporting units, not theoretical breaks.
 :::

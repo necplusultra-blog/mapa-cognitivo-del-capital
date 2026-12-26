@@ -27,7 +27,9 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 
 **Debate sobre la tasa de ganancia, la crisis y la transformación**
 
+- Bai, C.-E. y Qian, Z. (2010). The factor income distribution in China: 1978–2007. *China Economic Review*, 21(4), 650–670.
 - Basu, D., Huato, J., Jauregui, J. L. y Wasner, E. (2025). World Profit Rates, 1960–2019. *Review of Political Economy*, 37(1), 92–107. https://doi.org/10.1080/09538259.2022.2140007
+- Holz, C. A. (2014). Wage Determination in China during the Reform Period. Hong Kong University of Science & Technology, 27 de abril. https://www.hhs.se/contentassets/249bdc81268543db9e223585f4d53e5a/china-wage-determination.pdf
 - Carchedi, G. y Roberts, M. (Eds.). (2018). *World in Crisis: A Global Analysis of Marx's Law of Profitability*. Chicago: Haymarket Books.
 - Carchedi, G. y Roberts, M. (2022). *Capitalism in the 21st Century: Through the Prism of Value*. Londres: Pluto Press.
 - Del Giudice, M. y Gangestad, S. W. (2021). A Traveler’s Guide to the Multiverse: Promises, Pitfalls, and a Framework for the Evaluation of Analytic Decisions. *Advances in Methods and Practices in Psychological Science*, 4(1). https://doi.org/10.1177/2515245920954925

@@ -61,8 +61,8 @@
         }).join('') + '</tbody></table></div>';
     };
     var de = D.eeuu || {}, dm = D.mundo || {};
-    return bloque(L('Especificaciones de EE.UU.', 'US specifications') + ' (' + (de.specs || []).length + ')', (EN ? de.dims_en : de.dims) || [])
-      + bloque(L('Especificaciones mundiales', 'World specifications') + ' (' + (dm.specs || []).length + ')', (EN ? dm.dims_en || dm.dims : dm.dims) || []);
+    return bloque(L('Cálculos de EE.UU.', 'US calculations') + ' (' + (de.specs || []).length + ')', (EN ? de.dims_en : de.dims) || [])
+      + bloque(L('Cálculos mundiales', 'World calculations') + ' (' + (dm.specs || []).length + ')', (EN ? dm.dims_en || dm.dims : dm.dims) || []);
   }
   function filtrar(q) {
     q = q.trim().toLowerCase(); var n = 0;

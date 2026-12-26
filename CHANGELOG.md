@@ -4,6 +4,15 @@
 
 - **Portada**: la leyenda de la Tierra se superponía a las cuatro entradas cuando su texto ocupaba cuatro líneas, y el panel del capítulo «Estados Unidos» era más alto que una ventana baja y asomaba por debajo de la portada. Ahora la leyenda comparte las filas del título, los trece capítulos y sus paneles caben bajo la barra desde 440 píxeles de alto, y el paso de una sección a la otra no deja borde. Avisado por Pablo Jiménez Cea.
 
+Correcciones que salieron de una segunda crítica del sitio, hecha sobre la v2.1.0:
+
+- **La tasa de plusvalor mundial no baja desde 2007: sube hasta la crisis de 2008 y se estanca.** La baja de la serie publicada venía de los datos chinos de WIOD (medidos sólo en 2002, 2007 y 2012, y con un cambio contable que infla 2007) y, en la versión neta, del desgaste creciente del capital fijo. Objeción nueva, la n.º 15, con siete versiones de la serie y su archivo en Descargas. Cambian el capítulo «Mundo», el de China y la Lectura. El cálculo central sigue siendo el mismo.
+- **Las dos tasas de plusvalor de EE.UU.** (3,16 contando sólo a los obreros de producción; 1,78 contando a todos los asalariados) se explican donde aparecen, y ya no se comparan entre sí.
+- **El tamaño de la caída de la tasa de ganancia mundial** depende de la medida (39 % neta, 23 % bruta, 13 % interna desde 2007): ahora se dicen las tres. EE.UU. es una excepción: allí la tasa sube desde 2007 en 285 de 288 cálculos.
+- **La masa de plustrabajo en horas** se multiplicó por 2,2 en EE.UU., no por 8; el 8 era en poder de compra.
+- **Acciones y billonarios**: en 1965 el capital acumulado de las corporaciones de EE.UU. ya equivalía a sólo el 62 % del precio de sus acciones; hoy, a la mitad. Y se dice que parte del salto de los billonarios viene de un umbral sin corregir por la inflación y del alza general de la bolsa.
+- En los textos y los gráficos se dice «cálculo» y no «especificación».
+
 ## v2.1.0 (diciembre de 2026)
 
 Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25 de diciembre, y respuesta a las objeciones que dejó abiertas. Las decisiones sobre los textos teóricos son de Pablo Jiménez Cea.

@@ -14,6 +14,9 @@ site/data/contrastes.json y resultados/contrastes_*.csv.
 7. Kurz. Cuántos obreros son productivos con su propio criterio, el del ciclo del capital (herramientas/ciclo_kurz.py).
 8. Otra medición. El panel de Rotta y Kumar (2024), hecho por otras personas con la misma base (WIOD), país por país.
 9. Hipótesis. Las tres series que la Conclusión de la Lectura propone vigilar: hechos que hablarían en contra del capitalismo limítrofe.
+10. Explotación mundial. Qué parte del máximo de 2007 viene de los datos de China, que WIOD sólo mide en 2002, 2007 y 2012, y qué parte de la baja
+    posterior viene de los salarios y cuál del desgaste del capital fijo.
+11. Tamaño de la caída mundial. La tasa bruta, la neta y la interna de retorno; países con la participación del trabajo constante; y EE.UU. frente al mundo.
 """
 import collections, json, os
 import numpy as np, pandas as pd
@@ -194,6 +197,45 @@ def hipotesis(out, w):
     return d
 
 
+def explotacion(out):
+    """La tasa de plusvalor mundial, con los datos de China como vienen y corregidos. En WIOD, la participación del trabajo de China es la de las tablas
+    insumo-producto de 2002, 2007 y 2012, unidas por rectas; y entre 2004 y 2008 las cuentas chinas pasaron el ingreso de los trabajadores por cuenta propia
+    al excedente (Bai y Qian, 2010). Se conserva el nivel de 2014 y se sustituye el movimiento anterior por el de la Penn World Table o el de la OIT."""
+    p = pd.read_csv(os.path.join(out, 'mundo_horas_paises.csv'), low_memory=False); p = p[p.variante == VARIANTE]
+    P = lambda c: p.pivot(index='pais', columns='anio', values=c)
+    H, e, r = P('horas_mill'), P('e'), P('r'); d = r / (1 + e); ys = list(e.columns); fin = int(max(ys)); base = 2014
+    def mundo(E, fuera=()):
+        E = E.drop(list(fuera), errors='ignore'); h = H.loc[E.index]; s = E / (1 + E); q = (s * h).sum() / h[s.notna()].sum(); return q / (1 - q)
+    w = pd.read_stata(os.path.join(RAIZ, 'datos_cache', 'pwt110.dta'), columns=['countrycode', 'year', 'labsh'])
+    pwt = w[w.countrycode == 'CHN'].set_index('year').labsh.astype(float)
+    oit = pd.read_csv(os.path.join(RAIZ, 'datos_cache', 'ilo', 'LAP_2GDP_NOC_RT_A_CHN.csv')).groupby('time').obs_value.mean() / 100
+    def china(ls):
+        o = (1 - ls) / ls; o = o.reindex(ys).bfill(); E = e.copy()
+        for y in ys:
+            if y < base: E.loc['CHN', y] = e.loc['CHN', base] * o[y] / o[base]
+        return E
+    A, B = china(pwt), china(oit); fijo = pd.DataFrame({y: d[2007] for y in ys})
+    S = dict(publicada=mundo(e), sin_china=mundo(e, ['CHN']), china_pwt=mundo(A), china_oit=mundo(B), neta=mundo(e - r), neta_pwt=mundo(A - d * (1 + A)), neta_desgaste_2007=mundo(A - fijo * (1 + A)))
+    pd.DataFrame(S).round(4).to_csv(os.path.join(out, 'contrastes_explotacion_mundial.csv'), index_label='anio')
+    a = [2000, 2007, base, fin]; g = lambda y: 100 * float((d[y] * H[y]).sum() / H[y][d[y].notna()].sum()); u = lambda T, y: round(float(T.loc['USA', y]), 2)
+    ci = pd.read_csv(os.path.join(out, 'eeuu_masa_plusvalor_c.csv'), index_col=0).e; cb = pd.read_csv(os.path.join(out, 'eeuu_masa_plusvalor_b.csv'), index_col=0).e; f = int(ci.index.max())
+    return dict(eeuu_intra=round(float(ci[f]), 2), desde_1982=[round(100 * float(x[f] / x[1982] - 1)) for x in (ci, cb)], anios=a, series={k: [round(float(v[y]), 2) for y in a] for k, v in S.items()}, china=[round(float(e.loc['CHN', y]), 2) for y in a], china_corregida=[round(float(A.loc['CHN', y]), 2) for y in a],
+                desgaste=[round(g(y), 1) for y in a], eeuu=[u(e, fin), u(e - r, fin)], mundo=[round(float(S['publicada'][fin]), 2), round(float(S['neta'][fin]), 2)])
+
+
+def tamano(R, P):
+    """La caída mundial desde 2007 con las tres medidas de la Penn World Table; cuántos países tienen constante la participación del trabajo, y en cuántos
+    de los cálculos de EE.UU. sube la tasa mientras la mundial cae."""
+    w = pd.read_stata(os.path.join(RAIZ, 'datos_cache', 'pwt110.dta'), columns=['countrycode', 'year', 'labsh', 'cgdpo', 'cn', 'delta', 'irr']).astype({k: float for k in ('labsh', 'cgdpo', 'cn', 'delta', 'irr')})
+    z = w[w.year >= 1960].dropna(subset=['labsh', 'cgdpo', 'cn', 'delta']); n = z.groupby('countrycode').year.nunique(); z = z[z.countrycode.isin(n[n == n.max()].index)]
+    b = int(z.year.max()); a = 2007; f = {}
+    for k, v in dict(neta=(1 - z.labsh) * z.cgdpo - z.delta * z.cn, bruta=(1 - z.labsh) * z.cgdpo, interna=z.irr * z.cn).items():
+        x = v.groupby(z.year).sum() / z.cn[v.notna()].groupby(z.year).sum(); f[k] = [round(100 * float(x[a]), 1), round(100 * float(x[b]), 1), round(100 * float(x[b] / x[a] - 1))]
+    L = z.pivot(index='year', columns='countrycode', values='labsh'); u = z[z.countrycode == 'USA'].set_index('year'); ru = (1 - u.labsh) * u.cgdpo / u.cn - u.delta
+    q = R.loc[b, P] / R.loc[a, P] - 1
+    return dict(desde=a, hasta=b, paises=int(L.shape[1]), medidas=f, constantes_1990=int((L.loc[1960:1990].nunique() == 1).sum()), eeuu_suben=int((q > 0).sum()), eeuu_de=len(P), eeuu_mediana=round(100 * float(q.median())), eeuu_pwt=[round(100 * float(ru[y]), 1) for y in (a, b)])
+
+
 def calcular(out=None, site=None):
     out = out or os.path.join(RAIZ, 'resultados'); site = site or os.path.join(RAIZ, 'site')
     R = pd.read_csv(os.path.join(out, 'eeuu_tasas_especificaciones.csv'), index_col=0); M = pd.read_csv(os.path.join(out, 'eeuu_especificaciones.csv'), index_col=0); P = [c for c in R if not c.startswith('B|c|')]
@@ -203,7 +245,7 @@ def calcular(out=None, site=None):
     pd.concat([e.add_prefix('e_'), h.add_prefix('necesario_')], axis=1).round(3).to_csv(os.path.join(out, 'contrastes_jornada_criterios.csv'))
     a = [1972, 1982, 2000, 2007, int(h.index.max())]; N = lambda x: None if pd.isna(x) else round(float(x), 1)
     J = dict(quiebres=q, dependencia=dependencia(R, P), nivel=v, jornada=dict(anios=a, necesario={k: [N(h.loc[y, k]) for y in a] for k in h}, ocupaciones=dict(desde=int(h.ocupaciones.first_valid_index()), inicio=N(h.ocupaciones.dropna().iloc[0]), fin=N(h.ocupaciones.dropna().iloc[-1])) if 'ocupaciones' in h else None),
-             mundial=w, masa=masa_neta(out), ponderada=ponderada(out), kurz=kurz(), rotta=rotta(out))
+             mundial=w, masa=masa_neta(out), ponderada=ponderada(out), kurz=kurz(), rotta=rotta(out), explotacion=explotacion(out), tamano=tamano(R, P))
     J['hipotesis'] = hipotesis(out, w); f = os.path.join(site, 'data', 'contrastes.json')
     if 'apropia' not in J['hipotesis'] and os.path.exists(f):
         v0 = json.load(open(f, encoding='utf-8')).get('hipotesis', {}); J['hipotesis'].update({k: v0[k] for k in ('apropia', 'apropia_anios', 'ganancia_pct', 'plusvalor_pct') if k in v0})

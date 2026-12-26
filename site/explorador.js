@@ -70,7 +70,7 @@
     var x = function (a) { return ml + (a - a0) / (a1 - a0) * (W - ml - mr); };
     var y = function (v) { return mt + (hi - v) / (hi - lo) * (H - mt - mb); };
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', class: 'explorador-svg',
-      'aria-label': op.aria || L('Tasa de ganancia de la especificación frente al conjunto', 'Rate of profit of the specification against the whole set') }, cont);
+      'aria-label': op.aria || L('Tasa de ganancia del cálculo frente al conjunto', 'Rate of profit of the calculation against the whole set') }, cont);
     var paso = hi - lo > 120 ? 40 : 20;
     for (var v = Math.ceil(lo / paso) * paso; v <= hi; v += paso) {
       el('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'var(--reticula, #d3dbd9)', 'stroke-width': v === 100 ? 1.2 : 0.6, 'stroke-dasharray': v === 100 ? '3,3' : '' }, svg);
@@ -96,7 +96,7 @@
     var ley = document.createElement('div'); ley.className = 'ex-ley';
     var item = function (c, t, banda) { return '<span><i style="' + (banda ? 'background:' + c + ';opacity:.25;height:9px' : 'background:' + c) + '"></i>' + t + '</span>'; };
     ley.innerHTML = lineas.map(function (l, i) { return item(l.c || COL[i % COL.length], esc(l.n)); }).join('')
-      + item('var(--gris, #5d6878)', L('mediana de las especificaciones', 'median of the specifications'))
+      + item('var(--gris, #5d6878)', L('mediana de los cálculos', 'median of the calculations'))
       + item('var(--tinta, #182235)', L('percentiles 10–90 y 25–75', '10th–90th and 25th–75th percentiles'), true);
     cont.appendChild(ley);
     return svg;
@@ -112,7 +112,7 @@
 
   /* ------------------------------------------------------------------ explorador de la portada */
   function montar(cont) {
-    cont.innerHTML = '<p class="ex-cargando">' + L('Cargando las especificaciones…', 'Loading the specifications…') + '</p>';
+    cont.innerHTML = '<p class="ex-cargando">' + L('Cargando los cálculos…', 'Loading the calculations…') + '</p>';
     datos().then(function (D) {
       var E = D.mapa.eeuu, dims = EN && E.dims_en ? E.dims_en : E.dims, specs = E.specs;
       var inicial = specs.findIndex(function (s) { return s[0] === 'B|b|cc|neta|ppi-incl|K-todo|noutil'; });
@@ -146,15 +146,15 @@
       function pintar() {
         var s = specs[actual];
         sels.forEach(function (sel, j) { sel.value = s[3][j]; sel.disabled = s[3][j] < 0; sel.parentNode.classList.toggle('na', s[3][j] < 0); });
-        curva(fig, D, [{ v: D.indices[actual], n: L('esta especificación', 'this specification') }], { quiebres: s[2] });
+        curva(fig, D, [{ v: D.indices[actual], n: L('este cálculo', 'this calculation') }], { quiebres: s[2] });
         var nv = niveles(D, actual);
-        info.innerHTML = '<div><span class="ex-lab">' + L('especificación', 'specification') + '</span> <code>' + esc(s[0]) + '</code></div>'
+        info.innerHTML = '<div><span class="ex-lab">' + L('cálculo', 'calculation') + '</span> <code>' + esc(s[0]) + '</code></div>'
           + '<div><span class="ex-lab">' + L('tasa en', 'rate in') + '</span> ' + nv.map(function (x) { return x[0] + ': <b>' + fmt(x[1]) + '</b>'; }).join(' · ') + '</div>'
           + '<div><span class="ex-lab">' + L('quiebres endógenos', 'endogenous breaks') + '</span> ' + (s[2] && s[2].length ? s[2].join(' · ') : L('ninguno', 'none')) + '</div>';
       }
       pintar();
       var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(pintar, 150); });
-    }).catch(function () { cont.innerHTML = '<p class="ex-cargando">' + L('No se pudieron cargar las especificaciones.', 'The specifications could not be loaded.') + '</p>'; });
+    }).catch(function () { cont.innerHTML = '<p class="ex-cargando">' + L('No se pudieron cargar los cálculos.', 'The calculations could not be loaded.') + '</p>'; });
   }
 
   window.Explorador = { datos: datos, curva: curva, medianaDe: medianaDe, niveles: niveles, indice: indice, fmt: fmt };

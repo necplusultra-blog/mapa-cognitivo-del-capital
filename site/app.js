@@ -150,7 +150,7 @@ function bars(id, rows) {
   svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.anio).filter((a) => a % 10 === 0)));
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
   svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.anio)).attr('width', x.bandwidth()).attr('y', (r) => y(r.n)).attr('height', (r) => y(0) - y(r.n)).attr('rx', 1.5).style('fill', '#ff8f5e')
-    .on('pointermove', (ev, r) => tip.style('display', null).text(`${r.anio}: ${r.n} ${tr('especificaciones')}`).style('left', Math.min(x(r.anio) + 8, W - 190) + 'px').style('top', '8px'))
+    .on('pointermove', (ev, r) => tip.style('display', null).text(`${r.anio}: ${r.n} ${tr('cálculos')}`).style('left', Math.min(x(r.anio) + 8, W - 190) + 'px').style('top', '8px'))
     .on('pointerleave', () => tip.style('display', 'none'));
 }
 
@@ -468,7 +468,7 @@ function draw() {
   set('k-masa', f0(masa[masa.length - 1].masa_ramas)); set('k-masa48', f0(masa[0].masa_ramas));
   const cn = mmasa.filter((r) => r.china_pct_K != null);
   set('k-cn', f1(cn[cn.length - 1].china_pct_K) + PCT); set('k-cn00', f1(mmasa.find((r) => r.anio === 2000).china_pct_K) + PCT);
-  lineChart('c-bandas', bandas, [{ key: 'p50', label: 'Mediana' }], { bands: [['p10', 'p90'], ['p25', 'p75']], ref: 100, tipfmt: d3.format('.1f'), aria: 'Abanico de las especificaciones de la tasa de ganancia de EE.UU.', tipExtra: (r) => [['P90', r.p90], ['P75', r.p75], ['P25', r.p25], ['P10', r.p10]] });
+  lineChart('c-bandas', bandas, [{ key: 'p50', label: 'Mediana' }], { bands: [['p10', 'p90'], ['p25', 'p75']], ref: 100, tipfmt: d3.format('.1f'), aria: 'Abanico de los cálculos de la tasa de ganancia de EE.UU.', tipExtra: (r) => [['P90', r.p90], ['P75', r.p75], ['P25', r.p25], ['P10', r.p10]] });
   legend('l-ref', REFS.map((s) => s[1]));
   lineChart('c-ref', ref, REFS.map(([key, label]) => ({ key, label })), { yfmt: (v) => v + PCT, tipfmt: (v) => d3.format('.1f')(v) + PCT, aria: 'Seis medidas de la tasa de ganancia de EE.UU., a la manera de las corrientes del debate' });
   drawLecturas(ref, masa, mtasas, decadas);

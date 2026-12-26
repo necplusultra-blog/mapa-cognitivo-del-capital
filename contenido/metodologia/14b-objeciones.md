@@ -33,11 +33,19 @@ Depende mucho. Horas de trabajo necesario en una jornada de 40, en EE.UU., con c
 
 ### 4. «La tasa mundial cae por China»
 
-China explica el {{.cx-t-chn}} de la caída entre {{.cx-t-a}} y {{.cx-t-u}}. Sin ella, la tasa neta pasa igualmente de {{.cx-t-s0}} a {{.cx-t-s1}} (con ella, de {{.cx-t-0}} a {{.cx-t-1}}), y baja en {{.cx-t-caen}} de {{.cx-t-n}} países. Es más honda donde más creció el capital:
+China explica el {{.cx-t-chn}} de la caída entre {{.cx-t-a}} y {{.cx-t-u}}. Sin ella, la tasa neta pasa igualmente de {{.cx-t-s0}} a {{.cx-t-s1}} (con ella, de {{.cx-t-0}} a {{.cx-t-1}}), y baja en {{.cx-t-caen}} de {{.cx-t-n}} países. EE.UU. es una de las excepciones: allí la tasa sube en {{.cx-z-us}} de los {{.cx-z-de}} cálculos (mediana, +{{.cx-z-med}}), y también sube con la Penn World Table. Es más honda donde más creció el capital:
 
 [[tabla t-cx-tasa: Países, según cuánto creció su capital | Cuántos son | En cuántos cae | Cambio de la tasa (puntos) | Producto por hora | Capital por hora]]
 
 Medianas de cada grupo. No es que allí el trabajo rinda menos: en el tercio que más acumula, el producto por hora aumenta un {{.cx-t-ph}} y el capital por hora, un {{.cx-t-kh}}, mientras que el reparto entre salarios y ganancias casi no cambia.
+
+El tamaño de la caída mundial depende de la medida:
+
+[[tabla t-cx-tamano: Tasa mundial (Penn World Table) | 2007 | Último año | Cambio]]
+
+Las tres comparten dos límites. Su capital incluye viviendas y obras públicas, que en EE.UU. son el 61 % del capital fijo (BEA, 2023). Y en {{.cx-z-cte}} de los {{.cx-t-n}} países, China incluida, la participación del trabajo es un valor constante entre 1960 y 1990, de modo que la estabilidad de esas décadas no informa sobre la explotación.
+
+**Queda en pie:** la tasa mundial cae desde 2007 con las tres medidas. **Depende de la medida:** cuánto.
 
 Una precisión sobre China: la tasa que se cita a menudo en este sitio, de {{.cx-t-b0}} en 2000 a {{.cx-t-b1}}, es bruta. Neta de depreciación, como la mundial, pasa de {{.cx-t-n0}} a {{.cx-t-n1}}.
 
@@ -71,7 +79,7 @@ Rotta y Kumar (2024) midieron la explotación y la ganancia en 43 países entre 
 
 [[tabla t-cx-rotta: | Este mapa | Rotta y Kumar]]
 
-El cambio del número de obreros, país por país, es casi idéntico (correlación de {{.cx-r-c}}); el de la tasa de plusvalor, parecido ({{.cx-r-e}}). El nivel de la tasa es distinto porque este mapa cuenta como plusvalor los salarios improductivos. Las dos mediciones ven lo mismo: más obreros, una explotación que sube hasta la crisis de 2008 y después retrocede.
+El cambio del número de obreros, país por país, es casi idéntico (correlación de {{.cx-r-c}}); el de la tasa de plusvalor, parecido ({{.cx-r-e}}). El nivel de la tasa es distinto porque este mapa cuenta como plusvalor los salarios improductivos. Las dos mediciones ven lo mismo: más obreros y una explotación que sube hasta la crisis de 2008 y después deja de subir (véase la objeción 15).
 
 Basu, Huato, Jauregui y Wasner (2025) calculan la tasa mundial entre 1960 y 2019. Coinciden en la caída y en su causa inmediata, menos producto por unidad de capital. Difieren en el ritmo: ellos ven la baja más fuerte antes de 1980; con la Penn World Table 11.0, este mapa la ve después de 2007.
 
@@ -118,3 +126,19 @@ La dificultad no es sólo del Globo. La relación de capital se presenta siempre
 Los trece capítulos no se deducen unos de otros. Siguen, en cambio, una misma relación social: la jornada laboral capitalista, las jornadas laborales que el capital explota a la vez, el reparto del plusvalor, la tensión de los límites inmanentes del capital y la reproducción de la vida de la clase obrera. La Lectura lo expone en [El hilo del mapa](lectura.html#hilo), y cada capítulo lleva bajo su título el lugar que ocupa.
 
 **Queda en pie:** la relación de capital es el fundamento de ese orden, porque de ella derivan las contradicciones del capital (Marx, 2016a, p. 273). **Límite:** la figura particular de cada fenómeno no se deduce de la relación de capital. Es historia, y hay que estudiarla.
+
+### 15. «En el mundo la explotación ya no aumenta»
+
+La tendencia inmanente del capital es elevar el grado de explotación. La medición mundial parece contradecirla: tal como sale de las fuentes, la tasa de plusvalor sube hasta 2007 y después baja. Pero esa baja mezcla tres cosas que no son una menor explotación.
+
+- **Los datos de China.** WIOD sólo mide el ingreso del trabajo en China en 2002, 2007 y 2012, y une esos años con rectas. Entre 2004 y 2008, además, las cuentas chinas contaron como excedente una parte del ingreso de los trabajadores por cuenta propia (Bai y Qian, 2010; Holz, 2014), y eso infla la tasa de 2007. Si se corrige ese movimiento con la Penn World Table o con la OIT, casi toda la baja desaparece.
+- **El desgaste del capital fijo.** La tasa neta sí baja, pero no porque los salarios reciban una parte mayor del producto. Lo que aumenta es la parte del producto que sólo repone máquinas y edificios: del {{.cx-x-d1}} en 2007 al {{.cx-x-d2}} hoy. Con el desgaste de 2007, la tasa neta quedaría casi igual. Es la composición creciente del capital, y fuera de la OCDE es una estimación.
+- **Los salarios de mando.** Fuera de EE.UU. no se pueden separar los salarios de quienes supervisan y dirigen, que cuentan aquí como salario obrero. La medición, por eso, subestima la explotación. En EE.UU., donde se pueden separar, la tasa de los obreros de producción sube desde 1982 más del doble que la tasa por ramas.
+
+[[tabla t-cx-expl: Tasa de plusvalor mundial | 2000 | 2007 | 2014 | Último año]]
+
+**Queda en pie:** la explotación mundial sube hasta la crisis de 2008 y después se estanca. **No queda en pie:** que haya bajado. **Límite:** la medición no dice qué la detuvo. Una tendencia puede quedar contrarrestada, por una crisis o por la lucha de la clase obrera, sin dejar de operar.
+
+:::como ¿Cómo se calcula?
+La tasa mundial es Σ plustrabajo / Σ trabajo necesario, en horas, por ramas y con la variante central. En las filas corregidas, la tasa de China conserva su nivel de 2014, medido con las cuentas posteriores al cambio, y hacia atrás sigue el movimiento de (1 − LS) / LS, donde LS es la participación del trabajo de la Penn World Table 11.0 o de la OIT. En la última fila, además, el desgaste sobre el valor agregado de cada país se mantiene en su valor de 2007. Las series completas están en `contrastes_explotacion_mundial.csv`; el programa, en `sismografo/contrastes.py`.
+:::

@@ -8,7 +8,7 @@ menu: World rate
 {{m-wsrc}}
 {: .nota }
 
-The rate of profit of the world economy, adding up 79 countries with data from the Penn World Table. It remains stable for almost half a century and falls from 2008 onwards, largely because of the growing weight of China, where an enormous mass of capital was accumulated in a short time. Without China, the fall is smaller, but it exists too: between {{.cx-t-a}} and {{.cx-t-u}} the net rate declines in {{.cx-t-caen}} of the {{.cx-t-n}} countries.
+The rate of profit of the world economy, adding up 79 countries with data from the Penn World Table. It remains stable for almost half a century and falls from 2008 onwards, largely because of the growing weight of China, where an enormous mass of capital was accumulated in a short time. Without China, the fall is smaller, but it exists too: between {{.cx-t-a}} and {{.cx-t-u}} the net rate declines in {{.cx-t-caen}} of the {{.cx-t-n}} countries. The United States is one of the exceptions: there it rises in {{.cx-z-us}} of the {{.cx-z-de}} calculations. How far the world average falls depends on the measure: {{.cx-z-n}} for the net rate, {{.cx-z-b}} for the gross rate and {{.cx-z-i}} for the internal rate of return.
 {: .llano }
 
 [[leyenda l-mundo]]
@@ -31,5 +31,5 @@ Source: Penn World Table 11.0 (Feenstra, Inklaar and Timmer, 2015). Own calculat
 :::como How are these charts calculated?
 **Rates** (Penn World Table 11.0, by country): gross = (1 − labsh)·cgdpo / cn; net = ((1 − labsh)·cgdpo − δ·cn) / cn; the PWT's own real internal rate of return (irr). labsh is the labour share, cgdpo GDP at current PPPs, cn the capital stock at current PPPs and δ the depreciation rate. The world average weights each country by its capital stock, in the panel of countries with continuous data since 1960, with and without China. Other weightings and panels are in the downloads (mundo_especificaciones.csv).
 
-**Mass:** Σ (1 − labsh)·rgdpna over the same panel, in trillions of 2021 dollars (rgdpna: real GDP from national accounts). The PWT measures the whole economy: it does not distinguish productive from unproductive labour, so this mass is gross profit in a broad sense, not surplus value. That is what the next section is for.
+**Mass:** Σ (1 − labsh)·rgdpna over the same panel, in trillions of 2021 dollars (rgdpna: real GDP from national accounts). The PWT measures the whole economy: it does not distinguish productive from unproductive labour, so this mass is gross profit in a broad sense, not surplus value. That is what the next section is for. Its capital also includes housing and public works (in the United States, 61% of fixed capital in 2023, according to the BEA). And in {{.cx-z-cte}} of the {{.cx-t-n}} countries, China included, the labour share is a constant value between 1960 and 1990: in those decades the rate moves only with output and capital.
 :::

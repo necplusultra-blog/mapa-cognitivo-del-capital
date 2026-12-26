@@ -6,10 +6,10 @@
   const pct = (v) => d3.format('.1f')(v), miles = d3.format(',.0f'), D2 = {};
   function haz() {   // las 288 especificaciones que comienzan en 1948, cada una respecto de su promedio
     if (!D2.S) return; const { anios, eeuu } = D2.S, H = eeuu.filter((r) => r[0] != null).map((r) => { const q = d3.mean(r, (x) => x); return r.map((x) => (x == null ? null : x / q * 100)); });
-    lineChart('c-f-haz', D2.B, [{ key: 'p50', label: 'Mediana' }], { haz: H.map((r) => r.map((v, i) => [anios[i], v])), ref: 100, height: 330, tipfmt: pct, aria: 'Las especificaciones de la tasa de ganancia de EE.UU., una línea cada una' });
+    lineChart('c-f-haz', D2.B, [{ key: 'p50', label: 'Mediana' }], { haz: H.map((r) => r.map((v, i) => [anios[i], v])), ref: 100, height: 330, tipfmt: pct, aria: 'Los cálculos de la tasa de ganancia de EE.UU., una línea cada uno' });
   }
   function dibujar() {
-    if (D2.B) lineChart('c-f-tasa', D2.B, [{ key: 'p50', label: 'Mediana' }], { bands: [['p10', 'p90']], ref: 100, height: 320, tipfmt: pct, cabos: [1948, 1982], aria: 'Tasa de ganancia de EE.UU., mediana de las especificaciones' });
+    if (D2.B) lineChart('c-f-tasa', D2.B, [{ key: 'p50', label: 'Mediana' }], { bands: [['p10', 'p90']], ref: 100, height: 320, tipfmt: pct, cabos: [1948, 1982], aria: 'Tasa de ganancia de EE.UU., mediana de los cálculos' });
     if (D2.M) lineChart('c-f-masa', D2.M, [{ key: 'masa_ramas', label: 'Masa de plusvalor' }], { height: 320, cero: true, tipfmt: miles, cabos: [1948, 1982], aria: 'Masa de plusvalor de EE.UU. en poder de compra' });
     haz();
     if (D2.T) lineChart('c-f-obreros', D2.T.filter((r) => r.anio >= 1972), [{ key: 'obreros_productivos_mill', label: 'Obreros productivos' }], { height: 300, cero: true, tipfmt: pct, cabos: [1972], aria: 'Obreros productivos de EE.UU.' });

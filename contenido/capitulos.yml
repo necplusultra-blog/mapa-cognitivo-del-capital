@@ -34,8 +34,8 @@ interfaz:
   tras: Después de los capítulos
   portada: Portada
   en_capitulo: En este capítulo
-  registro: 'Registro: mediana de las especificaciones de la tasa de ganancia de EE.UU. (100 = promedio del periodo), con la banda de los percentiles 10 a 90. Las marcas superiores señalan los años en que más especificaciones detectan un quiebre de tendencia.'
-  registro_voz: 'Registro de la mediana de las especificaciones de la tasa de ganancia de EE.UU.'
+  registro: 'Registro: mediana de los cálculos de la tasa de ganancia de EE.UU. (100 = promedio del periodo), con la banda de los percentiles 10 a 90. Las marcas superiores señalan los años en que más cálculos detectan un quiebre de tendencia.'
+  registro_voz: 'Registro de la mediana de los cálculos de la tasa de ganancia de EE.UU.'
 capitulos:
   eeuu: Estados Unidos
   mundo: Mundo

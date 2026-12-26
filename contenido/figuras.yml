@@ -5,11 +5,11 @@ rotulo: 'Figura {n}'
 enlace: Cómo se calcula
 figuras:
   - clave: especificaciones
-    titulo: Las 288 especificaciones de la tasa de ganancia de EE.UU.
+    titulo: Los 288 cálculos de la tasa de ganancia de EE.UU.
     pie: Cada línea fina es una manera de calcular la tasa, medida respecto de su propio promedio (100). La línea clara es la mediana.
   - clave: dos-caras
     titulo: Las dos caras de la ley
-    pie: En la tasa, la banda reúne las cuatro quintas partes centrales de las especificaciones. La masa está en miles de millones de dólares de 2017.
+    pie: En la tasa, la banda reúne las cuatro quintas partes centrales de los cálculos. La masa está en miles de millones de dólares de 2017.
     paneles: ['La tasa de ganancia de EE.UU. (100 = promedio del periodo)', 'La masa de plusvalor de EE.UU., en poder de compra']
   - clave: seis-medidas
     titulo: Seis medidas de la tasa de ganancia de EE.UU., una por lectura
@@ -37,7 +37,7 @@ figuras:
     pie: Miles de millones de horas al año, contando el trabajo contenido en los insumos. Por encima de cero, el país recibe más trabajo del que entrega; por debajo, entrega más del que recibe.
   - clave: rupturas
     titulo: Los años en que el detector pone un quiebre en la tasa de ganancia de EE.UU.
-    pie: La altura indica en cuántas especificaciones el detector pone un quiebre ese año. En series simuladas sin ninguno, pone tantos como aquí.
+    pie: La altura indica en cuántos cálculos el detector pone un quiebre ese año. En series simuladas sin ninguno, pone tantos como aquí.
   - clave: ia
     titulo: Lo que se apropian las ocho corporaciones de la inteligencia artificial
     pie: Su parte, en porcentaje, de las ganancias corporativas y de la inversión privada de EE.UU., y de la masa mundial de ganancia bruta.

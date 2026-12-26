@@ -4,11 +4,11 @@ rotulo: 'Figure {n}'
 enlace: How it is calculated
 figuras:
   - clave: especificaciones
-    titulo: The 288 specifications of the US rate of profit
+    titulo: The 288 calculations of the US rate of profit
     pie: Each thin line is one way of calculating the rate, measured against its own average (100). The bright line is the median.
   - clave: dos-caras
     titulo: The two faces of the law
-    pie: For the rate, the band covers the central four fifths of the specifications. The mass is in billions of 2017 dollars.
+    pie: For the rate, the band covers the central four fifths of the calculations. The mass is in billions of 2017 dollars.
     paneles: ['The US rate of profit (100 = average of the period)', 'The US mass of surplus value, in purchasing power']
   - clave: seis-medidas
     titulo: Six measures of the US rate of profit, one per reading
@@ -36,7 +36,7 @@ figuras:
     pie: Billions of hours a year, counting the labour contained in inputs. Above zero, a country receives more labour than it hands over; below zero, it hands over more than it receives.
   - clave: rupturas
     titulo: The years in which the detector places a break in the US rate of profit
-    pie: The height shows in how many specifications the detector places a break that year. In simulated series without any, it places as many as here.
+    pie: The height shows in how many calculations the detector places a break that year. In simulated series without any, it places as many as here.
   - clave: ia
     titulo: What the eight artificial intelligence corporations appropriate
     pie: Their share, in per cent, of US corporate profits and private investment, and of the world mass of gross profit.

@@ -34,8 +34,8 @@ interfaz:
   tras: After the chapters
   portada: Home
   en_capitulo: In this chapter
-  registro: 'Record: median of the specifications of the US rate of profit (100 = period average), with the band of the 10th to 90th percentiles. The marks at the top show the years in which most specifications detect a break in trend.'
-  registro_voz: 'Record of the median of the specifications of the US rate of profit'
+  registro: 'Record: median of the calculations of the US rate of profit (100 = period average), with the band of the 10th to 90th percentiles. The marks at the top show the years in which most calculations detect a break in trend.'
+  registro_voz: 'Record of the median of the calculations of the US rate of profit'
 capitulos:
   eeuu: United States
   mundo: World

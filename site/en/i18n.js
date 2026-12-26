@@ -34,7 +34,7 @@ window.TRAD_EN = {
   // países y regiones
   'EE.UU.': 'United States', 'Alemania': 'Germany', 'Japón': 'Japan', 'México': 'Mexico', 'Brasil': 'Brazil', 'Mundo': 'World',
   'CHN (estimado)': 'CHN (estimated)', 'Países de altos ingresos': 'High-income countries', 'Países de altos ingresos (de los 43)': 'High-income countries (of the 43)',
-  'Mediana': 'Median', 'especificaciones': 'specifications', 'Mediana de los países': 'Median of countries', 'Mediana de los demás países': 'Median of the other countries',
+  'Mediana': 'Median', 'cálculos': 'calculations', 'Mediana de los países': 'Median of countries', 'Mediana de los demás países': 'Median of the other countries',
   // autores y fuentes en tablas
   'Shaikh y Tonak': 'Shaikh and Tonak', 'Duménil y Lévy': 'Duménil and Lévy', 'Moseley': 'Moseley', 'Kliman': 'Kliman', 'Roberts': 'Roberts',
   'Shaikh y Tonak (1994), cuadro 5.6': 'Shaikh and Tonak (1994), table 5.6', 'Shaikh y Tonak (1994), cuadro 5.8': 'Shaikh and Tonak (1994), table 5.8',
@@ -59,7 +59,7 @@ window.TRAD_EN = {
   'Plusvalor ampliado intra-rama, desde 1964 (tipo Moseley)': 'Broad surplus value within industries, from 1964 (Moseley type)', 'Plusvalor por ramas sobre c + v (tipo Roberts-Carchedi)': 'Surplus value by industry over c + v (Roberts–Carchedi type)',
   'Seis medidas de la tasa de ganancia de EE.UU., a la manera de las corrientes del debate': 'Six measures of the US rate of profit, in the manner of the currents in the debate',
   // especificaciones y quiebres
-  'Abanico de las especificaciones de la tasa de ganancia de EE.UU.': 'Spread of the specifications of the US rate of profit', 'Quiebres por año': 'Breaks per year', '{n}: {n} especificaciones': '{n}: {n} specifications',
+  'Abanico de los cálculos de la tasa de ganancia de EE.UU.': 'Spread of the calculations of the US rate of profit', 'Quiebres por año': 'Breaks per year', '{n}: {n} cálculos': '{n}: {n} calculations',
   'robusto: baja': 'robust: falls', 'robusto: sube': 'robust: rises', 'dependiente de la teoría': 'theory-dependent',
   'h=6, BIC': 'h=6, BIC', 'h=8, BIC (base)': 'h=8, BIC (baseline)', 'h=10, BIC': 'h=10, BIC', 'h=8, LWZ': 'h=8, LWZ',
   'Tasa de ganancia corporativa trimestral': 'Quarterly corporate rate of profit', 'Por ramas (desde 1948)': 'By industry (from 1948)', 'Corrección intra-rama (desde 1964)': 'Within-industry correction (from 1964)',
@@ -146,7 +146,7 @@ window.TRAD_EN = {
   // Guerra y armas (inicio §10e)
   'Gasto militar mundial (mil millones de USD corrientes)': 'World military expenditure (current US$ bn)', 'Gasto militar mundial, 2000 en adelante': 'World military expenditure, 2000 onwards',
   'Equivalente en horas del gasto militar, como parte de la masa mundial de plustrabajo (%)': 'Military expenditure in hours, as a share of the world mass of surplus labour (%)',
-  'Gasto militar, en % de la masa de plustrabajo': 'Military spending, % of the mass of surplus labour', 'Las especificaciones de la tasa de ganancia de EE.UU., una línea cada una': 'The specifications of the US rate of profit, one line each', 'Tasa de ganancia de EE.UU., mediana de las especificaciones': 'US rate of profit, median of the specifications', 'Masa de plusvalor de EE.UU. en poder de compra': 'US mass of surplus value in purchasing power', 'Obreros productivos de EE.UU.': 'Productive workers in the US', 'Asalariados productivos del mundo': 'Productive wage workers of the world',
+  'Gasto militar, en % de la masa de plustrabajo': 'Military spending, % of the mass of surplus labour', 'Los cálculos de la tasa de ganancia de EE.UU., una línea cada uno': 'The calculations of the US rate of profit, one line each', 'Tasa de ganancia de EE.UU., mediana de las especificaciones': 'US rate of profit, median of the specifications', 'Masa de plusvalor de EE.UU. en poder de compra': 'US mass of surplus value in purchasing power', 'Obreros productivos de EE.UU.': 'Productive workers in the US', 'Asalariados productivos del mundo': 'Productive wage workers of the world',
   'Gasto militar ÷ μ̄, % de la masa bruta': 'Military expenditure ÷ μ̄, % of the gross mass', 'Gasto militar en horas como parte de la masa de plustrabajo': 'Military expenditure in hours as a share of the mass of surplus labour',
   // Antagonismo de clase (§10f)
   'Calorías vegetales producidas por persona y día': 'Plant calories produced per person per day', 'Suministro alimentario por persona y día': 'Food supply per person per day',
@@ -169,6 +169,6 @@ window.TRAD_EN = {
 };
 // Unidades y expresiones dentro de cadenas compuestas (se reemplazan donde aparezcan)
 window.TRAD_EN_UNIDADES = [
-  [' mil millones de h', ' billion hours'], [' mil millones', ' billion'], [' millones', ' million'], ['USD de 2017', '2017 USD'], [' especificaciones', ' specifications'],
+  [' mil millones de h', ' billion hours'], [' mil millones', ' billion'], [' millones', ' million'], ['USD de 2017', '2017 USD'], [' cálculos', ' calculations'],
   [' (provisional)', ' (provisional)'],
 ];

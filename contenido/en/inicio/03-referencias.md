@@ -14,7 +14,7 @@ The Marxist debate on the rate of profit is not only about figures: it is about 
 Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED). Each series is built with the definition of each current (see the methodology). Own calculation.
 {: .fuente }
 
-Net rates in %, at current cost except the Kliman-type rate (historical cost). Heinrich does not propose a measure of his own: his reading rests on the full spread of the specifications in the previous section.
+Net rates in %, at current cost except the Kliman-type rate (historical cost). Heinrich does not propose a measure of his own: his reading rests on the full spread of the calculations in the previous section.
 {: .nota }
 
 [[tabla t-lect: Measure (in the manner of) | 1948 | 1965 | 1982 | 2007 | Latest year | Since the 1982 trough]]
@@ -54,15 +54,15 @@ Net rates in %, at current cost except the Kliman-type rate (historical cost). H
 :::lectura emp_ramas_cv | Roberts and Carchedi: the law as the ultimate cause of crises
 **What it looks at.** Surplus value over fixed capital plus variable capital, pv/(c + v), and the world rate of profit.
 
-**What it sees here.** The US rate falls from {{lx-cv-48}}% in 1948 to {{lx-cv-u}}. The net world rate (Penn World Table) goes from {{lx-w-07}}% in 2007 to {{lx-w-u}}. The K/V composition rises again after 2000 ({{lx-kv00}} → {{lx-kvu}}), and in the phase beginning in 2004 the rate falls in all the specifications that distinguish productive labour.
+**What it sees here.** The US rate falls from {{lx-cv-48}}% in 1948 to {{lx-cv-u}}. The net world rate (Penn World Table) goes from {{lx-w-07}}% in 2007 to {{lx-w-u}}. The K/V composition rises again after 2000 ({{lx-kv00}} → {{lx-kvu}}), and in the phase beginning in 2004 the rate falls in all the calculations that distinguish productive labour.
 
 **Diagnosis.** The rise in the organic composition pushes the rate down in the long run; the countertendencies only check it for a time. Crises break out when the mass of profit falls, and since 2008 the world economy has been living through a ‘long depression’ (Roberts, 2016; Carchedi and Roberts, 2022).
 :::
 
 :::lectura | Heinrich: there is no law that the data could confirm
-**What it looks at.** It does not propose a measure. It reads the entire spread of the specifications and asks whether the fall can be deduced from the determinations of capital.
+**What it looks at.** It does not propose a measure. It reads the entire spread of the calculations and asks whether the fall can be deduced from the determinations of capital.
 
-**What it sees here.** Only {{lx-dec-rob}} of the {{lx-dec-n}} changes between decades appear in almost all the specifications. The K/V composition rose until 1982 ({{lx-kv82}}), fell until 2000 owing to the cheapening of capital, and rose again. The level and the direction depend on the theory adopted.
+**What it sees here.** Only {{lx-dec-rob}} of the {{lx-dec-n}} changes between decades appear in almost all the calculations. The K/V composition rose until 1982 ({{lx-kv82}}), fell until 2000 owing to the cheapening of capital, and rose again. The level and the direction depend on the theory adopted.
 
 **Diagnosis.** The law cannot be demonstrated in general: the same increase in productive force that raises the technical composition cheapens constant capital and raises the rate of surplus value, and the net effect remains indeterminate. Crises must be explained by credit, money and overaccumulation, not by a tendency of the rate (Heinrich, 2013).
 :::
