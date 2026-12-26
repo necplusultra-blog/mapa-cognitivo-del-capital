@@ -6,8 +6,8 @@
 <title>Descargas — Mapa cognitivo del capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="../en/downloads.html">
-<link rel="stylesheet" href="../style.css?v=9bc73952612261425">
-<link rel="stylesheet" href="../menu.css?v=9bc73952612261425">
+<link rel="stylesheet" href="../style.css?v=57c32512612261553">
+<link rel="stylesheet" href="../menu.css?v=57c32512612261553">
 <meta name="description" content="Todos los resultados del mapa cognitivo del capital en archivos CSV, bajo licencia CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -100,7 +100,7 @@
 <h3 id="masa-mundial-de-plustrabajo-en-horas">Masa mundial de plustrabajo en horas</h3>
 <ul>
 <li><a href="mundo_horas.csv" download><code>mundo_horas.csv</code></a> <span class="muted">(33 KB)</span> — Serie mundial: obreros productivos, plustrabajo bruto y neto, tasa de plusvalor en horas y peso de China e India (tres variantes de educación y salud, con y sin China).</li>
-<li><a href="mundo_horas_paises.csv" download><code>mundo_horas_paises.csv</code></a> <span class="muted">(6.7 MB)</span> — La misma medición por país, con la fuente de cada dato.</li>
+<li><a href="mundo_horas_paises.csv" download><code>mundo_horas_paises.csv</code></a> <span class="muted">(6.8 MB)</span> — La misma medición por país, con la fuente de cada dato.</li>
 <li><a href="mundo_horas_42_wiod.csv" download><code>mundo_horas_42_wiod.csv</code></a> <span class="muted">(33 KB)</span> — Variante de contraste: serie mundial con sólo los 42 países de WIOD (sin las economías de TiM fuera de WIOD, que están en la central desde el 3 dic. 2026).</li>
 <li><a href="mundo_horas_india_klems.csv" download><code>mundo_horas_india_klems.csv</code></a> <span class="muted">(1 KB)</span> — India con KLEMS: tasa de plusvalor con el ingreso laboral de los cuentapropistas de India KLEMS frente a la de la ONU sola, e ingreso laboral de los cuentapropistas en % del valor agregado de mercado (2011–2022).</li>
 <li><a href="mundo_horas_77_ramas.csv" download><code>mundo_horas_77_ramas.csv</code></a> <span class="muted">(33 KB)</span> — Variante de contraste: serie mundial con sólo las 77 economías medidas por ramas (sin las de medición agregada, que están en la central desde el 5 dic. 2026).</li>
@@ -130,7 +130,7 @@
 <h3 id="objeciones-y-pruebas">Objeciones y pruebas</h3>
 <ul>
 <li><a href="contrastes_tasa_mundial_paises.csv" download><code>contrastes_tasa_mundial_paises.csv</code></a> <span class="muted">(3 KB)</span> — Tasa neta de cada país en 2007 y en el último año, cuánto creció su capital y cuánto aporta a la caída mundial.</li>
-<li><a href="contrastes_explotacion_mundial.csv" download><code>contrastes_explotacion_mundial.csv</code></a> — Siete versiones de la tasa de plusvalor mundial, 2000 al último año: tal como sale de las fuentes, sin China, con China corregida, y neta de depreciación.</li>
+<li><a href="contrastes_explotacion_mundial.csv" download><code>contrastes_explotacion_mundial.csv</code></a> <span class="muted">(1 KB)</span> — Siete versiones de la tasa de plusvalor mundial, 2000 al último año: el cálculo central (con China corregida), sin corregir, sin China y neta de depreciación.</li>
 <li><a href="contrastes_ciclo_kurz.csv" download><code>contrastes_ciclo_kurz.csv</code></a> <span class="muted">(1 KB)</span> — Obreros productivos con el criterio de Marx y con el de Kurz (trabajo cuyo producto vuelve a la acumulación), 42 países, 2000–2014.</li>
 <li><a href="contrastes_ciclo_kurz_paises.csv" download><code>contrastes_ciclo_kurz_paises.csv</code></a> <span class="muted">(15 KB)</span> — Lo mismo, país por país.</li>
 </ul>
@@ -307,10 +307,10 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=9bc73952612261425", "globo-luz": "../globo-luz.js?v=9bc73952612261425"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "9bc73952612261425", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=9bc73952612261425"></script>
-<script src="../menu.js?v=9bc73952612261425"></script>
-<script src="../sitio.js?v=9bc73952612261425"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=57c32512612261553", "globo-luz": "../globo-luz.js?v=57c32512612261553"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "57c32512612261553", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=57c32512612261553"></script>
+<script src="../menu.js?v=57c32512612261553"></script>
+<script src="../sitio.js?v=57c32512612261553"></script>
 </body>
 </html>

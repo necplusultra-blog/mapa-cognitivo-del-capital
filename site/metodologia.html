@@ -6,8 +6,8 @@
 <title>Metodología — Mapa cognitivo del capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="en/methodology.html">
-<link rel="stylesheet" href="style.css?v=9bc73952612261425">
-<link rel="stylesheet" href="menu.css?v=9bc73952612261425">
+<link rel="stylesheet" href="style.css?v=57c32512612261553">
+<link rel="stylesheet" href="menu.css?v=57c32512612261553">
 <meta name="description" content="Cómo se calcula cada serie del mapa cognitivo, con sus fuentes, sus decisiones teóricas y sus límites.">
 <link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -364,7 +364,10 @@
 <div class="f">s<sub>t</sub> = asalariados OIT<sub>t</sub> / [ocupados OIT<sub>t</sub> × (1 − peso agrícola WIOD<sub>t</sub>)], con tope 1</div>
 
 <p>En las ramas no agrícolas, la remuneración y la ocupación se multiplican por s; en la agricultura (A01–A03), casi enteramente familiar, s = 0 y toda su remuneración se trata como ingreso de cuenta propia. Horas: 46 h semanales × 50 semanas por asalariado. El método anterior, que aplicaba la proporción de asalariados de toda la economía también a la agricultura, se conserva en el cuadro de sensibilidad (+2 %).</p>
-<p>La serie china tiene además dos límites. WIOD sólo mide el ingreso del trabajo en 2002, 2007 y 2012, y une esos años con rectas. Y entre 2004 y 2008 las cuentas nacionales de China pasaron al excedente una parte del ingreso de los trabajadores por cuenta propia, lo que infla la tasa de plusvalor de 2007. El cálculo central no lo corrige; la prueba 15 de <a href="metodologia.html#objeciones">«Objeciones y pruebas»</a> muestra cuánto cambia el resultado mundial cuando se corrige.</p>
+<p>La serie china tiene además dos límites. WIOD sólo mide el ingreso del trabajo en 2002, 2007 y 2012, y une esos años con rectas. Y entre 2004 y 2008 las cuentas nacionales de China pasaron al excedente una parte del ingreso de los trabajadores por cuenta propia, lo que infla la tasa de plusvalor de 2007. Desde el 26 de diciembre de 2026, el cálculo central lo corrige: conserva el nivel de 2014 y, hacia atrás, sigue la participación del trabajo de la Penn World Table.</p>
+<div class="f">e<sub>t</sub> = e<sub>2014</sub> · [(1 − LS<sub>t</sub>) / LS<sub>t</sub>] / [(1 − LS<sub>2014</sub>) / LS<sub>2014</sub>], para t &lt; 2014</div>
+
+<p>La serie anterior se conserva para el contraste (columna <code>e_sin_corregir</code> de <code>mundo_horas_paises.csv</code>), y la prueba 15 de <a href="metodologia.html#objeciones">«Objeciones y pruebas»</a> muestra cuánto cambia el resultado mundial. La corrección no alcanza al capítulo «Valores y precios», que trabaja con las ramas de WIOD tal como vienen.</p>
 <p><strong>(b) 2015–último año, países de la OCDE: cuentas nacionales por rama</strong> (tablas 6 y 7 de la OCDE, SNA 2008: <code>DSD_NAMAIN10@DF_TABLE6</code> y <code>@DF_TABLE7</code>). Mismo criterio a nivel de sección CIIU rev. 4: improductivas G, K, M69–M70, M73; fuera L, O, T, U (y P, Q en la segunda variante).</p>
 <div class="f">v = Σ<sub>prod</sub> D1 · cp = Σ<sub>mercado</sub> SELF<sub>personas</sub> × D1/SAL<sub>personas</sub> · pv = Σ<sub>mercado</sub> B1G − cp − v · N = Σ<sub>prod</sub> SAL<sub>personas</sub> · H = Σ<sub>prod</sub> SAL<sub>horas</sub> · r = Σ<sub>mercado</sub> P51C / v</div>
 
@@ -596,9 +599,9 @@
 <p>Los trece capítulos no se deducen unos de otros. Siguen, en cambio, una misma relación social: la jornada laboral capitalista, las jornadas laborales que el capital explota a la vez, el reparto del plusvalor, la tensión de los límites inmanentes del capital y la reproducción de la vida de la clase obrera. La Lectura lo expone en <a href="lectura.html#hilo">El hilo del mapa</a>, y cada capítulo lleva bajo su título el lugar que ocupa.</p>
 <p><strong>Queda en pie:</strong> la relación de capital es el fundamento de ese orden, porque de ella derivan las contradicciones del capital (Marx, 2016a, p. 273). <strong>Límite:</strong> la figura particular de cada fenómeno no se deduce de la relación de capital. Es historia, y hay que estudiarla.</p>
 <h3 id="15-en-el-mundo-la-explotacion-ya-no-aumenta">15. «En el mundo la explotación ya no aumenta»</h3>
-<p>La tendencia inmanente del capital es elevar el grado de explotación. La medición mundial parece contradecirla: tal como sale de las fuentes, la tasa de plusvalor sube hasta 2007 y después baja. Pero esa baja mezcla tres cosas que no son una menor explotación.</p>
+<p>La tendencia inmanente del capital es elevar el grado de explotación. La medición mundial parecía contradecirla: tal como sale de las fuentes, la tasa de plusvalor sube hasta 2007 (<span class="cx-x-s1">—</span>) y después baja. Pero esa baja mezcla tres cosas que no son una menor explotación.</p>
 <ul>
-<li><strong>Los datos de China.</strong> WIOD sólo mide el ingreso del trabajo en China en 2002, 2007 y 2012, y une esos años con rectas. Entre 2004 y 2008, además, las cuentas chinas contaron como excedente una parte del ingreso de los trabajadores por cuenta propia (Bai y Qian, 2010; Holz, 2014), y eso infla la tasa de 2007. Si se corrige ese movimiento con la Penn World Table o con la OIT, casi toda la baja desaparece.</li>
+<li><strong>Los datos de China.</strong> WIOD sólo mide el ingreso del trabajo en China en 2002, 2007 y 2012, y une esos años con rectas. Entre 2004 y 2008, además, las cuentas chinas contaron como excedente una parte del ingreso de los trabajadores por cuenta propia (Bai y Qian, 2010; Holz, 2014), y eso infla la tasa de 2007. Desde el 26 de diciembre de 2026, el cálculo central corrige ese movimiento con la Penn World Table, y casi toda la baja desaparece. Con la OIT el resultado es el mismo.</li>
 <li><strong>El desgaste del capital fijo.</strong> La tasa neta sí baja, pero no porque los salarios reciban una parte mayor del producto. Lo que aumenta es la parte del producto que sólo repone máquinas y edificios: del <span class="cx-x-d1">—</span> en 2007 al <span class="cx-x-d2">—</span> hoy. Con el desgaste de 2007, la tasa neta quedaría casi igual. Es la composición creciente del capital, y fuera de la OCDE es una estimación.</li>
 <li><strong>Los salarios de mando.</strong> Fuera de EE.UU. no se pueden separar los salarios de quienes supervisan y dirigen, que cuentan aquí como salario obrero. La medición, por eso, subestima la explotación. En EE.UU., donde se pueden separar, la tasa de los obreros de producción sube desde 1982 más del doble que la tasa por ramas.</li>
 </ul>
@@ -607,7 +610,7 @@
 <p><strong>Queda en pie:</strong> la explotación mundial sube hasta la crisis de 2008 y después se estanca. <strong>No queda en pie:</strong> que haya bajado. <strong>Límite:</strong> la medición no dice qué la detuvo. Una tendencia puede quedar contrarrestada, por una crisis o por la lucha de la clase obrera, sin dejar de operar.</p>
 <details class="como">
 <summary>¿Cómo se calcula?</summary>
-<p>La tasa mundial es Σ plustrabajo / Σ trabajo necesario, en horas, por ramas y con la variante central. En las filas corregidas, la tasa de China conserva su nivel de 2014, medido con las cuentas posteriores al cambio, y hacia atrás sigue el movimiento de (1 − LS) / LS, donde LS es la participación del trabajo de la Penn World Table 11.0 o de la OIT. En la última fila, además, el desgaste sobre el valor agregado de cada país se mantiene en su valor de 2007. Las series completas están en <code>contrastes_explotacion_mundial.csv</code>; el programa, en <code>sismografo/contrastes.py</code>.</p>
+<p>La tasa mundial es Σ plustrabajo / Σ trabajo necesario, en horas, por ramas y con la variante central. En el cálculo central, la tasa de China conserva su nivel de 2014, medido con las cuentas posteriores al cambio, y hacia atrás sigue el movimiento de (1 − LS) / LS, donde LS es la participación del trabajo de la Penn World Table 11.0 (en la fila de la OIT, la de la OIT desde 2004). Es posible que la Penn World Table conserve una parte del cambio contable; en ese caso, la tasa de 2007 sería todavía algo menor. En la última fila, el desgaste sobre el valor agregado de cada país se mantiene en su valor de 2007. Las series completas están en <code>contrastes_explotacion_mundial.csv</code>; el programa, en <code>sismografo/contrastes.py</code>.</p>
 </details>
 </section>
 <section id="reproducir" class="seccion">
@@ -1008,11 +1011,11 @@ fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) =>
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "./vendor/three/three.module.min.js", "orbita": "./vendor/three/OrbitControls.js", "globo-contenido": "./globo-contenido.js?v=9bc73952612261425", "globo-luz": "./globo-luz.js?v=9bc73952612261425"}}</script>
-<script type="application/json" id="vistas">{"base": "", "lang": "es", "v": "9bc73952612261425", "vistas": {"c": {"escena": "proletariado", "ver": [30, -66, 0.6, 17, 6], "corr": 0.17, "foto": "metodologia", "hilos": true, "rotulos": false}}}</script>
-<script type="module" src="tierra.js?v=9bc73952612261425"></script>
-<script src="contrastes.js?v=9bc73952612261425"></script>
-<script src="menu.js?v=9bc73952612261425"></script>
-<script src="sitio.js?v=9bc73952612261425"></script>
+<script type="importmap">{"imports": {"three": "./vendor/three/three.module.min.js", "orbita": "./vendor/three/OrbitControls.js", "globo-contenido": "./globo-contenido.js?v=57c32512612261553", "globo-luz": "./globo-luz.js?v=57c32512612261553"}}</script>
+<script type="application/json" id="vistas">{"base": "", "lang": "es", "v": "57c32512612261553", "vistas": {"c": {"escena": "proletariado", "ver": [30, -66, 0.6, 17, 6], "corr": 0.17, "foto": "metodologia", "hilos": true, "rotulos": false}}}</script>
+<script type="module" src="tierra.js?v=57c32512612261553"></script>
+<script src="contrastes.js?v=57c32512612261553"></script>
+<script src="menu.js?v=57c32512612261553"></script>
+<script src="sitio.js?v=57c32512612261553"></script>
 </body>
 </html>

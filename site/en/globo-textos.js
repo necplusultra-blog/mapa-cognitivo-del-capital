@@ -1598,7 +1598,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "tiempo",
     "titulo": "Twenty-five years",
-    "texto": "From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 45%. Watch it shift towards Asia."
+    "texto": "From 2000 to 2025, the productive proletariat grew from about 970 to about 1,440 million people and the mass of surplus labour by about 48%. Watch it shift towards Asia."
    }
   ]
  },

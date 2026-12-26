@@ -6,8 +6,8 @@
 <title>Methodology — Cognitive Map of Capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="es" href="../metodologia.html">
-<link rel="stylesheet" href="../style.css?v=9bc73952612261425">
-<link rel="stylesheet" href="../menu.css?v=9bc73952612261425">
+<link rel="stylesheet" href="../style.css?v=57c32512612261553">
+<link rel="stylesheet" href="../menu.css?v=57c32512612261553">
 <meta name="description" content="How each series of the cognitive map is calculated, with its sources, its theoretical decisions and its limits.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -364,7 +364,10 @@
 <div class="f">s<sub>t</sub> = ILO employees<sub>t</sub> / [ILO employed<sub>t</sub> × (1 − WIOD agricultural share<sub>t</sub>)], capped at 1</div>
 
 <p>In non-agricultural industries, compensation and employment are multiplied by s; in agriculture (A01–A03), almost entirely family-based, s = 0 and all its compensation is treated as own-account income. Hours: 46 h a week × 50 weeks per employee. The previous method, which also applied the share of employees in the whole economy to agriculture, is kept in the sensitivity table (+2%).</p>
-<p>The Chinese series has two further limits. WIOD measures labour income only in 2002, 2007 and 2012, and joins those years with straight lines. And between 2004 and 2008 China’s national accounts moved part of the income of own-account workers into the surplus, which inflates the rate of surplus value of 2007. The central calculation does not correct this; test 15 of <a href="methodology.html#objeciones">‘Objections and tests’</a> shows how much the world result changes when it is corrected.</p>
+<p>The Chinese series has two further limits. WIOD measures labour income only in 2002, 2007 and 2012, and joins those years with straight lines. And between 2004 and 2008 China’s national accounts moved part of the income of own-account workers into the surplus, which inflates the rate of surplus value of 2007. Since 26 December 2026, the central calculation corrects it: it keeps the 2014 level and, going backwards, follows the labour share of the Penn World Table.</p>
+<div class="f">e<sub>t</sub> = e<sub>2014</sub> · [(1 − LS<sub>t</sub>) / LS<sub>t</sub>] / [(1 − LS<sub>2014</sub>) / LS<sub>2014</sub>], for t &lt; 2014</div>
+
+<p>The previous series is kept for comparison (column <code>e_sin_corregir</code> of <code>mundo_horas_paises.csv</code>), and test 15 of <a href="methodology.html#objeciones">‘Objections and tests’</a> shows how much the world result changes. The correction does not reach the chapter ‘Values and prices’, which works with the WIOD industries as they come.</p>
 <p><strong>(b) 2015–last year, OECD countries: national accounts by industry</strong> (OECD tables 6 and 7, SNA 2008: <code>DSD_NAMAIN10@DF_TABLE6</code> and <code>@DF_TABLE7</code>). Same criterion at the level of ISIC Rev. 4 sections: unproductive G, K, M69–M70, M73; outside L, O, T, U (and P, Q in the second variant).</p>
 <div class="f">v = Σ<sub>prod</sub> D1 · cp = Σ<sub>market</sub> SELF<sub>persons</sub> × D1/SAL<sub>persons</sub> · pv = Σ<sub>market</sub> B1G − cp − v · N = Σ<sub>prod</sub> SAL<sub>persons</sub> · H = Σ<sub>prod</sub> SAL<sub>hours</sub> · r = Σ<sub>market</sub> P51C / v</div>
 
@@ -596,9 +599,9 @@
 <p>The thirteen chapters are not deduced from one another. They do follow one and the same social relation: the capitalist working day, the working days that capital exploits simultaneously, the sharing out of surplus value, the tension of the immanent limits of capital and the reproduction of the life of the working class. The Reading sets this out in <a href="reading.html#hilo">The thread of the map</a>, and each chapter carries under its title the place it occupies.</p>
 <p><strong>Left standing:</strong> the capital relation is the foundation of that order, because the contradictions of capital derive from it (Marx, 2016a, p. 273). <strong>Limit:</strong> the particular shape of each phenomenon is not deduced from the capital relation. It is history, and it has to be studied.</p>
 <h3 id="15-in-the-world-exploitation-no-longer-increases">15. ‘In the world, exploitation no longer increases’</h3>
-<p>The immanent tendency of capital is to raise the degree of exploitation. The world measurement seems to contradict it: as it comes out of the sources, the rate of surplus value rises until 2007 and then falls. But that fall mixes three things that are not a lower degree of exploitation.</p>
+<p>The immanent tendency of capital is to raise the degree of exploitation. The world measurement seemed to contradict it: as it comes out of the sources, the rate of surplus value rises until 2007 (<span class="cx-x-s1">—</span>) and then falls. But that fall mixes three things that are not a lower degree of exploitation.</p>
 <ul>
-<li><strong>The Chinese data.</strong> WIOD measures labour income in China only in 2002, 2007 and 2012, and joins those years with straight lines. Between 2004 and 2008, moreover, the Chinese accounts counted part of the income of own-account workers as surplus (Bai and Qian, 2010; Holz, 2014), and this inflates the 2007 rate. If that movement is corrected with the Penn World Table or with the ILO, almost the whole fall disappears.</li>
+<li><strong>The Chinese data.</strong> WIOD measures labour income in China only in 2002, 2007 and 2012, and joins those years with straight lines. Between 2004 and 2008, moreover, the Chinese accounts counted part of the income of own-account workers as surplus (Bai and Qian, 2010; Holz, 2014), and this inflates the 2007 rate. Since 26 December 2026, the central calculation corrects that movement with the Penn World Table, and almost the whole fall disappears. With the ILO the result is the same.</li>
 <li><strong>The wear and tear of fixed capital.</strong> The net rate does fall, but not because wages receive a larger part of the product. What increases is the part of the product that merely replaces machines and buildings: from <span class="cx-x-d1">—</span> in 2007 to <span class="cx-x-d2">—</span> today. With the wear and tear of 2007, the net rate would remain almost the same. It is the rising composition of capital, and outside the OECD it is an estimate.</li>
 <li><strong>Supervisory salaries.</strong> Outside the United States, the salaries of those who supervise and manage cannot be separated, and here they count as workers’ wages. The measurement therefore underestimates exploitation. In the United States, where they can be separated, the rate for production workers has risen since 1982 by more than twice as much as the by-industry rate.</li>
 </ul>
@@ -607,7 +610,7 @@
 <p><strong>Left standing:</strong> world exploitation rises until the 2008 crisis and then stagnates. <strong>Not left standing:</strong> that it has fallen. <strong>Limit:</strong> the measurement does not say what stopped it. A tendency can be counteracted, by a crisis or by the struggle of the working class, without ceasing to operate.</p>
 <details class="como">
 <summary>How is it calculated?</summary>
-<p>The world rate is Σ surplus labour / Σ necessary labour, in hours, by industry and with the central variant. In the corrected rows, the Chinese rate keeps its 2014 level, measured with the accounts that followed the change, and going backwards it follows the movement of (1 − LS) / LS, where LS is the labour share of the Penn World Table 11.0 or of the ILO. In the last row, in addition, each country’s wear and tear over value added is held at its 2007 value. The full series are in <code>contrastes_explotacion_mundial.csv</code>; the program, in <code>sismografo/contrastes.py</code>.</p>
+<p>The world rate is Σ surplus labour / Σ necessary labour, in hours, by industry and with the central variant. In the central calculation, the Chinese rate keeps its 2014 level, measured with the accounts that followed the change, and going backwards it follows the movement of (1 − LS) / LS, where LS is the labour share of the Penn World Table 11.0 (in the ILO row, that of the ILO from 2004). The Penn World Table may retain part of the accounting change; in that case, the 2007 rate would be somewhat lower still. In the last row, each country’s wear and tear over value added is held at its 2007 value. The full series are in <code>contrastes_explotacion_mundial.csv</code>; the program, in <code>sismografo/contrastes.py</code>.</p>
 </details>
 </section>
 <section id="reproducir" class="seccion">
@@ -1008,11 +1011,11 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=9bc73952612261425", "globo-luz": "../globo-luz.js?v=9bc73952612261425"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "9bc73952612261425", "vistas": {"c": {"escena": "proletariado", "ver": [30, -66, 0.6, 17, 6], "corr": 0.17, "foto": "metodologia", "hilos": true, "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=9bc73952612261425"></script>
-<script src="../contrastes.js?v=9bc73952612261425"></script>
-<script src="../menu.js?v=9bc73952612261425"></script>
-<script src="../sitio.js?v=9bc73952612261425"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=57c32512612261553", "globo-luz": "../globo-luz.js?v=57c32512612261553"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "57c32512612261553", "vistas": {"c": {"escena": "proletariado", "ver": [30, -66, 0.6, 17, 6], "corr": 0.17, "foto": "metodologia", "hilos": true, "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=57c32512612261553"></script>
+<script src="../contrastes.js?v=57c32512612261553"></script>
+<script src="../menu.js?v=57c32512612261553"></script>
+<script src="../sitio.js?v=57c32512612261553"></script>
 </body>
 </html>

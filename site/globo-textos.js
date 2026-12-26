@@ -1598,7 +1598,7 @@ window.GLOBO_TEXTOS = {
    {
     "clave": "tiempo",
     "titulo": "Veinticinco años",
-    "texto": "De 2000 a 2025, el proletariado productivo pasó de unos 970 a unos 1.440 millones de personas y la masa de plustrabajo creció cerca de 45 %. Observe cómo se desplaza hacia Asia."
+    "texto": "De 2000 a 2025, el proletariado productivo pasó de unos 970 a unos 1.440 millones de personas y la masa de plustrabajo creció cerca de 48 %. Observe cómo se desplaza hacia Asia."
    }
   ]
  },
