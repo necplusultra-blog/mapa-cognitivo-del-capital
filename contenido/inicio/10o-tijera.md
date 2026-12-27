@@ -27,7 +27,7 @@ El plustrabajo sólo puede crecer a costa del trabajo necesario. Si la fuerza pr
 
 [[grafico c-ac-mitades]]
 
-Es una propiedad de la jornada, no un pronóstico: el salario real cambia, y con él lo que cuesta reproducir a la clase obrera.
+Es una propiedad de la jornada laboral, no un pronóstico: el salario real cambia, y con él lo que cuesta reproducir a la clase obrera.
 {: .nota }
 
 Fuentes: BEA: cuentas nacionales (NIPA) y PIB por industria; BLS: encuesta de establecimientos (CES, vía FRED). Cálculo propio.

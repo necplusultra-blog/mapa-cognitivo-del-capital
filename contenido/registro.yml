@@ -74,7 +74,7 @@ grupos:
       - clave: eeuu-jornada
         frase: El aumento de la fuerza productiva del trabajo no acortó la semana laboral de tiempo completo.
         donde: tiempo-disponible
-        aparece: Como una jornada legal estable, un dato técnico del empleo.
+        aparece: Como una jornada laboral legal estable, un dato técnico del empleo.
         oculta: La conversión del tiempo disponible en plustrabajo.
         contraste: Que la semana de tiempo completo se acortara de manera apreciable. Antes de 1979 la serie de horas se extrapola.
         estado: una
@@ -82,7 +82,7 @@ grupos:
         frase: La composición del capital baja entre 1982 y 2000 y vuelve a subir después.
         donde: campo
         aparece: Como capital fijo por dólar de salarios.
-        oculta: Que el abaratamiento de los medios de producción sólo compensa la composición creciente durante una fase.
+        oculta: Que el abaratamiento de los medios de producción sólo compensa la composición creciente del capital durante una fase.
         contraste: Que hoy siguiera en el nivel de 2000 o por debajo.
         estado: una
       - clave: eeuu-masa
@@ -147,7 +147,7 @@ grupos:
         donde: china
         aparece: Como desaceleración china y crecimiento de otros mercados.
         oculta: El desplazamiento de la reabsorción de población sobrante hacia otras partes del mundo.
-        contraste: Que la masa producida en China superara su máximo. La jornada china es un supuesto fijo, así que un cambio en las horas no se vería.
+        contraste: Que la masa producida en China superara su máximo. La jornada laboral china es un supuesto fijo, así que un cambio en las horas no se vería.
         estado: una
   - clave: reparto
     titulo: El reparto del plusvalor
@@ -252,6 +252,20 @@ grupos:
         oculta: Que cada capital acumula más para compensar con masa lo que pierde en tasa.
         contraste: Que el capital fijo mundial creciera claramente más despacio que entre 1982 y 2007. Es lo que ocurre si se deja fuera a China, y por eso la afirmación depende de ella.
         estado: criterio
+      - clave: mundo-tijera
+        frase: El capital acumulado crece más rápido que el plustrabajo que lo valoriza.
+        donde: crisis-actual
+        aparece: Como inversión y como abundancia de medios de producción.
+        oculta: Que el capital sólo vive de absorber trabajo ajeno, y que cada unidad de capital acumulado dispone ahora de menos.
+        contraste: Que, desde 2007, el plustrabajo creciera tanto como el capital, medido como volumen o en trabajo, con China y sin ella. El tamaño de la distancia depende de la medida; la dirección, no.
+        estado: criterio
+      - clave: mundo-recuperacion
+        frase: Después de 2008 la tasa de ganancia mundial no se recupera como lo hizo después de la crisis de los años setenta.
+        donde: crisis-actual
+        aparece: Como una época de bajo crecimiento o de estancamiento.
+        oculta: Que la recuperación anterior descansó en una elevación del grado de explotación y en la incorporación de poblaciones enteras al trabajo asalariado.
+        contraste: Que alguna de las tres medidas, con China o sin ella, hubiera mejorado en los años posteriores a 2009 tanto como en los mismos años posteriores a 1982.
+        estado: una
       - clave: quiebres
         frase: Ningún año de ruptura de la tasa de ganancia está demostrado por las series.
         donde: quiebres
@@ -346,7 +360,7 @@ retiradas:
     ahora: El aumento es de la posguerra a 2000.
   - decia: Las revueltas de subsistencia ocurren en economías de tasa de plusvalor más alta.
     datos: Es más alta que la de los países con luchas en el trabajo, pero igual a la del país mediano.
-    ahora: Compara sólo las dos formas de la lucha.
+    ahora: Compara sólo las dos formas de la lucha de clases.
   - decia: La masa de plustrabajo de EE.UU. se multiplica por ocho.
     datos: Se multiplica por ocho el poder de compra del plusvalor desde 1948. El plustrabajo, por algo más de dos desde 1972.
     ahora: Distingue la riqueza material del tiempo de trabajo.

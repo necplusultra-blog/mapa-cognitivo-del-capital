@@ -11,8 +11,8 @@ menu: Limitaciones conocidas
 - Los deflactores de equipos informáticos son hedónicos y pueden exagerar el abaratamiento del capital constante.
 - Las estimaciones trimestrales recientes, la masa mundial de 2024–2025 y las participaciones del grupo IA en años sin PWT son provisionales.
 - La parte pública y sin fines de lucro de la educación y la salud se estima con proporciones de empleo por país, no con cuentas por sector institucional y rama; para ocho países (entre ellos China y Rusia) se usa la mediana. En EE.UU., la parte sin fines de lucro se resta con proporciones de 2022 mantenidas constantes.
-- Las horas por obrero de China son un supuesto fijo: 2.300 al año en toda la serie. Si la jornada china se acortó o se alargó, el mapa no lo ve.
-- Las horas por obrero de Indonesia bajan en WIOD de 1.900 al año en 2000 a 1.350 en 2007. Un salto así se debe a la fuente, no a la jornada. El mapa la respeta; con 1.900 horas, la masa de Indonesia sería casi un 45 % mayor, y la mundial, alrededor de un 1 %.
+- Las horas por obrero de China son un supuesto fijo: 2.300 al año en toda la serie. Si la jornada laboral china se acortó o se alargó, el mapa no lo ve.
+- Las horas por obrero de Indonesia bajan en WIOD de 1.900 al año en 2000 a 1.350 en 2007. Un salto así se debe a la fuente, no a la jornada laboral. El mapa la respeta; con 1.900 horas, la masa de Indonesia sería casi un 45 % mayor, y la mundial, alrededor de un 1 %.
 - En las series mundiales, Israel y Palestina son dos filas, porque así publican los datos la OIT y el Banco Mundial. La primera, que en el sitio se nombra «Palestina ocupada por el Estado de Israel», usa las cuentas nacionales de Israel; la segunda se mide de forma agregada.
 - El detector de quiebres no distingue un cambio de tendencia del parecido entre un año y el siguiente ([«Objeciones y pruebas»](#objeciones)).
 - La suma mundial cuenta horas de trabajo explotado, sin ponderar por la productividad nacional en el mercado mundial; la e de cada país, medida en sus precios, mezcla plusvalor producido y apropiado. Ambas cosas se abordan en el capítulo «Valores y precios».

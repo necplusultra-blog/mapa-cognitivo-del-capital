@@ -23,7 +23,7 @@ menu: Reproducción de la vida
 
 - [[archivo salud_mental_suicidio.csv]] Tasa de suicidio por país, año y sexo (OMS).
 - [[archivo salud_mental_jornadas.csv]] Ocupados que trabajan 49 horas o más por semana (OIT).
-- [[archivo salud_mental_cruce.csv]] Cruce por país del suicidio con la tasa de plusvalor y las jornadas largas.
+- [[archivo salud_mental_cruce.csv]] Cruce por país del suicidio con la tasa de plusvalor y las jornadas laborales largas.
 
 ### Explotación de las mujeres
 

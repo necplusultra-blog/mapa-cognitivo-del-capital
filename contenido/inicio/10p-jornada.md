@@ -1,11 +1,11 @@
 ---
-seccion: "10p La jornada y el salario, 1760–2023"
+seccion: "10p La jornada laboral y el salario, 1760–2023"
 id: jornada
-menu: La jornada y el salario
+menu: La jornada laboral y el salario
 ---
-## La jornada y el salario: Gran Bretaña, 1760–2023
+## La jornada laboral y el salario: Gran Bretaña, 1760–2023
 
-La máquina podía acortar la jornada y empezó por alargarla. Entre 1760 y 1830 la semana de trabajo pasó de 51 a 67 horas, mientras el producto por hora crecía un 9 % y el salario real por hora caía un 14 %. Sólo cuando las luchas obreras y la ley pusieron límites a la jornada, el capital tuvo que apoyarse en la fuerza productiva: desde 1850 la semana se acorta a la mitad y el producto por hora se multiplica por diecinueve.
+La máquina podía acortar la jornada laboral y empezó por alargarla. Entre 1760 y 1830 la semana de trabajo pasó de 51 a 67 horas, mientras el producto por hora crecía un 9 % y el salario real por hora caía un 14 %. Sólo cuando las luchas obreras y la ley pusieron límites a la jornada laboral, el capital tuvo que apoyarse en la fuerza productiva: desde 1850 la semana se acorta a la mitad y el producto por hora se multiplica por diecinueve.
 {: .llano }
 
 [[grafico c-ac-horas]]
@@ -28,7 +28,7 @@ Fuentes: Bank of England, *A millennium of macroeconomic data*; Penn World Table
 
 ### Plusvalor por unidad de salario obrero
 
-El promedio de los salarios esconde una división. En Gran Bretaña, la parte de todos los sueldos y salarios en el ingreso nacional subió del 53 % al 58 % entre 1855 y 1938. La de los obreros manuales bajó del 47 % al 39 %. Lo que crecía eran los sueldos de supervisores, empleados y funcionarios, del 7 % al 19 %. Medida contra el salario obrero, la explotación aumenta en los dos países de la figura.
+El promedio de los salarios esconde una división. En Gran Bretaña, la parte de todos los sueldos y salarios en el ingreso nacional subió del 53 % al 58 % entre 1855 y 1938. La de los obreros manuales bajó del 47 % al 39 %. Lo que crecía eran los sueldos de supervisores, empleados y funcionarios, del 7 % al 19 %. Medida contra el salario obrero, el grado de explotación aumenta en los dos países de la figura.
 {: .llano }
 
 [[grafico c-ac-explotacion]]

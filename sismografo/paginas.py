@@ -338,7 +338,7 @@ def _figuras(h, lang, fuentes):
             d = f'<div class="chart" id="{c["id"]}"></div>'
             g += f'<div class="panel"><p class="llano-mini">{panel(r)}</p>{ley}{d}</div>' if e.get('panel') else ley + d
         if e.get('panel'): g = f'<div class="paneles">{g}</div>'
-        fu = e.get('fuente') or e['graficos'][0]['id']; fu = ' '.join(fuentes.get(x, '') for x in (fu if isinstance(fu, list) else [fu]))
+        fu = e.get('fuente') or e['graficos'][0]['id']; fu = q(str(t['fuente'])) if t.get('fuente') else ' '.join(fuentes.get(x, '') for x in (fu if isinstance(fu, list) else [fu]))
         num = q(str(tx.get('rotulo', '{n}')).replace('{n}', str(n)))
         return (f'<figure class="figura" id="fig-{k}"><p class="titulo"><span>{num}</span> {q(str(t.get("titulo", "")))}</p>{g}<figcaption><p>{q(str(t.get("pie", "")))}</p>'
                 f'<p class="fuente">{fu} <a href="./#{e["seccion"]}">{q(str(tx.get("enlace", "")))}</a></p></figcaption></figure>')

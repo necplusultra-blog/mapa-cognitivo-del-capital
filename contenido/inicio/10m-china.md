@@ -6,7 +6,7 @@ oculta: si
 ---
 ## China: la modernización capitalista acelerada
 
-En China imperan las relaciones de producción capitalistas y, por lo tanto, predomina la relación de explotación entre el capital y el trabajo vivo. Lo específico del «socialismo con características chinas» es la velocidad y la escala con que esa relación se impuso, y las formas que adoptó: un proletariado formado por campesinos a los que el registro de hogares (*hukou*) mantiene como ciudadanos de segunda en las ciudades donde trabajan, un Estado que es a la vez propietario de las mayores empresas y garante de la acumulación privada, y un ciclo de crédito e inversión inmobiliaria que sostuvo el crecimiento hasta que se quebró en 2021. Esta sección reúne los datos del mapa sobre China y los pone en diálogo con varias lecturas.
+En China imperan las relaciones sociales de producción capitalistas y, por lo tanto, predomina la relación de explotación entre el capital y el trabajo vivo. Lo específico del «socialismo con características chinas» es la velocidad y la escala con que esa relación social se impuso, y las formas que adoptó: un proletariado formado por campesinos a los que el registro de hogares (*hukou*) mantiene como ciudadanos de segunda en las ciudades donde trabajan, un Estado que es a la vez propietario de las mayores empresas y garante de la acumulación privada, y un ciclo de crédito e inversión inmobiliaria que sostuvo el crecimiento hasta que se quebró en 2021. Esta sección reúne los datos del mapa sobre China y los pone en diálogo con varias lecturas.
 {: .llano }
 
 ### Un proletariado de migrantes internos
@@ -24,7 +24,7 @@ En {{.cn-anio}}, China tenía {{.cn-obreros}} millones de proletarios productivo
 Fuentes: estimación central del proyecto (véase «Escala mundial» en la metodología); Oficina Nacional de Estadística de China (ONE), informes anuales de vigilancia de los trabajadores migrantes, 2008–2025 (农民工监测调查报告).
 {: .fuente }
 
-El ingreso medio de un trabajador migrante fue de {{.cn-ingreso}} yuanes al mes en 2025, con el alza más baja en diez años (2,3 %). La jornada media de los asalariados de empresas subió nueve años seguidos hasta 49 horas semanales en 2023 y 2024, y en 2025 bajó a 48,6, por encima del límite legal de 44. Un asalariado del sector privado urbano ganó en 2025 el 55 % de lo que gana uno del sector no privado (estatal, colectivo y sociedades), y un obrero de la producción en las grandes empresas, el 38 % de lo que gana un directivo.
+El ingreso medio de un trabajador migrante fue de {{.cn-ingreso}} yuanes al mes en 2025, con el alza más baja en diez años (2,3 %). La jornada laboral media de los asalariados de empresas subió nueve años seguidos hasta 49 horas semanales en 2023 y 2024, y en 2025 bajó a 48,6, por encima del límite legal de 44. Un asalariado del sector privado urbano ganó en 2025 el 55 % de lo que gana uno del sector no privado (estatal, colectivo y sociedades), y un obrero de la producción en las grandes empresas, el 38 % de lo que gana un directivo.
 {: .llano }
 
 ### Tasa de plusvalor, masa de plustrabajo y tasa de ganancia

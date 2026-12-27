@@ -28,7 +28,7 @@ Sources: Bank of England, *A millennium of macroeconomic data*; Penn World Table
 
 ### Surplus value per unit of workers’ wages
 
-The average wage conceals a division. In Great Britain, the share of all wages and salaries in national income rose from 53% to 58% between 1855 and 1938. That of manual workers fell from 47% to 39%. What grew were the salaries of supervisors, clerical staff and civil servants, from 7% to 19%. Measured against workers’ wages, exploitation increases in both countries in the figure.
+The average wage conceals a division. In Great Britain, the share of all wages and salaries in national income rose from 53% to 58% between 1855 and 1938. That of manual workers fell from 47% to 39%. What grew were the salaries of supervisors, clerical staff and civil servants, from 7% to 19%. Measured against workers’ wages, the degree of exploitation increases in both countries in the figure.
 {: .llano }
 
 [[grafico c-ac-explotacion]]

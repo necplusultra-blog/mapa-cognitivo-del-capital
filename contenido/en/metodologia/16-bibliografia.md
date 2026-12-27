@@ -311,6 +311,7 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 
 - World Health Organization (2024). *Global Health Estimates 2021: Deaths by Cause, Age, Sex, by Country and by Region, 2000–2021*. Geneva: WHO. Suicide rates (SH.STA.SUIC.P5, SH.STA.SUIC.MA.P5, SH.STA.SUIC.FE.P5) via the World Bank's World Development Indicators API.
 - ILO (2026). *ILOSTAT*: employment by sex and actual weekly hours worked (EMP_TEMP_SEX_HOW_NB_A). Geneva: International Labour Organization. https://ilostat.ilo.org/
+- ILO (2025; 2026). *ILOSTAT, modelled estimates*: employment by status in employment (EMP_2EMP_SEX_STE_NB_A), population aged 15 or over (POP_2WAP_SEX_AGE_NB_A), unemployment (UNE_2UNE_SEX_AGE_NB_A) and people without a job who want one (LUU_2LUX_SEX_NB_A). Geneva: International Labour Organization. https://ilostat.ilo.org/
 - Pega, F., Náfrádi, B., Momen, N. C. et al. (2021). Global, regional, and national burdens of ischemic heart disease and stroke attributable to exposure to long working hours for 194 countries, 2000–2016: A systematic analysis from the WHO/ILO Joint Estimates of the Work-related Burden of Disease and Injury. *Environment International*, 154, 106595. https://doi.org/10.1016/j.envint.2021.106595
 
 **Billionaires, monopolies and the concentration of wealth (chapter ‘Wealth, war and imperialism’ and Globe tab)**

@@ -43,7 +43,7 @@ The size of the world fall depends on the measure:
 
 [[tabla t-cx-tamano: World rate (Penn World Table) | 2007 | Latest year | Change]]
 
-The three share two limits. Their capital includes housing and public works, which in the United States make up 61% of fixed capital (BEA, 2023). And in {{.cx-z-cte}} of the {{.cx-t-n}} countries, China included, the labour share is a constant value between 1960 and 1990, so the stability of those decades says nothing about exploitation.
+The three share two limits. Their capital includes housing and public works, which in the United States make up 61% of fixed capital (BEA, 2023). And in {{.cx-z-cte}} of the {{.cx-t-n}} countries, China included, the labour share is a constant value between 1960 and 1990, so the stability of those decades says nothing about the degree of exploitation.
 
 **Left standing:** the world rate has fallen since 2007 on all three measures. **It depends on the measure:** by how much.
 
@@ -127,19 +127,19 @@ The thirteen chapters are not deduced from one another. They do follow one and t
 
 **Left standing:** the capital relation is the foundation of that order, because the contradictions of capital derive from it (Marx, 2016a, p. 273). **Limit:** the particular shape of each phenomenon is not deduced from the capital relation. It is history, and it has to be studied.
 
-### 15. ‘In the world, exploitation no longer increases’
+### 15. ‘In the world, the degree of exploitation no longer increases’
 
 The immanent tendency of capital is to raise the degree of exploitation. The world measurement seemed to contradict it: as it comes out of the sources, the rate of surplus value rises until 2007 ({{.cx-x-s1}}) and then falls. But that fall mixes three things that are not a lower degree of exploitation.
 
 - **The Chinese data.** WIOD measures labour income in China only in 2002, 2007 and 2012, and joins those years with straight lines. Between 2004 and 2008, moreover, the Chinese accounts counted part of the income of own-account workers as surplus (Bai and Qian, 2010; Holz, 2014), and this inflates the 2007 rate. Since 26 December 2026, the central calculation corrects that movement with the Penn World Table, and almost the whole fall disappears. With the ILO the result is the same.
 - **The wear and tear of fixed capital.** The net rate does fall, but not because wages receive a larger part of the product. What increases is the part of the product that merely replaces machines and buildings: from {{.cx-x-d1}} in 2007 to {{.cx-x-d2}} today. With the wear and tear of 2007, the net rate would remain almost the same. It is the rising composition of capital, and outside the OECD it is an estimate.
-- **Supervisory salaries.** Outside the United States, the salaries of those who supervise and manage cannot be separated, and here they count as workers’ wages. The measurement therefore underestimates exploitation. In the United States, where they can be separated, the rate for production workers has risen since 1982 by more than twice as much as the by-industry rate.
+- **Supervisory salaries.** Outside the United States, the salaries of those who supervise and manage cannot be separated, and here they count as workers’ wages. The measurement therefore underestimates the degree of exploitation. In the United States, where they can be separated, the rate for production workers has risen since 1982 by more than twice as much as the by-industry rate.
 
 Nor does it mean that labour power has stopped becoming cheaper in terms of labour. Between 2007 and 2023 the world’s productivity per person employed grows by 32% (Penn World Table), and producing the same means of subsistence requires about a quarter less labour. But the average real wage also grows by 32%. The working class consumes more commodities, each with less labour in it, and the proportion between necessary labour and surplus labour hardly changes. Between 2000 and 2007, by contrast, productivity grew by 20% and the real wage by 14%. The real wage is measured here with the prices of the whole product, not with those of workers’ consumption.
 
 [[tabla t-cx-expl: World rate of surplus value | 2000 | 2007 | 2014 | Latest year]]
 
-**Left standing:** world exploitation rises until the 2008 crisis and then stagnates. **Not left standing:** that it has fallen. **Limit:** the measurement does not say what stopped it. A tendency can be counteracted, by a crisis or by the struggle of the working class, without ceasing to operate.
+**Left standing:** the world degree of exploitation rises until the 2008 crisis and then stagnates. **Not left standing:** that it has fallen. **Limit:** the measurement does not say what stopped it. A tendency can be counteracted, by a crisis or by the struggle of the working class, without ceasing to operate.
 
 :::como How is it calculated?
 The world rate is Σ surplus labour / Σ necessary labour, in hours, by industry and with the central variant. In the central calculation, the Chinese rate keeps its 2014 level, measured with the accounts that followed the change, and going backwards it follows the movement of (1 − LS) / LS, where LS is the labour share of the Penn World Table 11.0 (in the ILO row, that of the ILO from 2004). The Penn World Table may retain part of the accounting change; in that case, the 2007 rate would be somewhat lower still. In the last row, each country’s wear and tear over value added is held at its 2007 value. The full series are in `contrastes_explotacion_mundial.csv`; the program, in `sismografo/contrastes.py`.

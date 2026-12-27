@@ -82,7 +82,7 @@ grupos:
         frase: The composition of capital falls between 1982 and 2000 and rises again afterwards.
         donde: campo
         aparece: As fixed capital per dollar of wages.
-        oculta: That the cheapening of the means of production offsets the rising composition only during one phase.
+        oculta: That the cheapening of the means of production offsets the rising composition of capital only during one phase.
         contraste: That it were still at or below the level of 2000 today.
         estado: una
       - clave: eeuu-masa
@@ -252,6 +252,20 @@ grupos:
         oculta: That each capital accumulates more in order to make up in mass what it loses in rate.
         contraste: That world fixed capital grew clearly more slowly than between 1982 and 2007. This is what happens if China is left out, and so the claim depends on it.
         estado: criterio
+      - clave: mundo-tijera
+        frase: Accumulated capital grows faster than the surplus labour that valorises it.
+        donde: crisis-actual
+        aparece: As investment and as an abundance of means of production.
+        oculta: That capital lives only by absorbing the labour of others, and that each unit of accumulated capital now has less of it at its disposal.
+        contraste: That, since 2007, surplus labour had grown as much as capital, measured as a volume or in labour, with China and without it. The size of the gap depends on the measure; the direction does not.
+        estado: criterio
+      - clave: mundo-recuperacion
+        frase: After 2008 the world rate of profit does not recover as it did after the crisis of the 1970s.
+        donde: crisis-actual
+        aparece: As an age of low growth or stagnation.
+        oculta: That the earlier recovery rested on a rise in the degree of exploitation and on the incorporation of whole populations into wage labour.
+        contraste: That any of the three measures, with China or without it, had improved in the years after 2009 as much as in the same years after 1982.
+        estado: una
       - clave: quiebres
         frase: No year of rupture in the rate of profit is demonstrated by the series.
         donde: quiebres

@@ -6,8 +6,12 @@ enlace: Cómo se calcula
 figuras:
   - clave: tijera
     titulo: El capital crece más que el plustrabajo
-    pie: Índices, 2007 = 100, con los mismos 164 países en las dos series. Capital fijo de toda la economía a precios constantes, con sus viviendas y obras públicas; masa de plustrabajo en horas. Los datos del capital terminan en 2023.
+    pie: Índices, 2007 = 100, con los mismos 164 países en las dos series. Capital fijo de toda la economía a precios constantes, con sus viviendas y obras públicas; masa de plustrabajo en horas. Los datos del capital terminan en 2023. El capital está medido como volumen de medios de producción. Medido en trabajo, crece entre un 37 y un 86 %, según los precios y la forma de sumar los países, siempre más que el plustrabajo (26 %).
     paneles: ['El mundo', 'El mundo sin China']
+  - clave: sobrepoblacion
+    titulo: Los asalariados y la sobrepoblación relativa del mundo
+    pie: 'Millones de personas. La sobrepoblación relativa suma a quienes trabajan por cuenta propia o para su familia y a quienes quieren un empleo y no lo tienen. Es una medida amplia: entre los primeros hay también pequeños propietarios. La OIT publica la última serie desde 2004.'
+    fuente: 'Fuente: OIT, estimaciones modeladas (ILOSTAT, 2025 y 2026). Cálculo propio.'
   - clave: especificaciones
     titulo: Los 288 cálculos de la tasa de ganancia de EE.UU.
     pie: Cada línea fina es una manera de calcular la tasa, medida respecto de su propio promedio (100). La línea clara es la mediana.
@@ -19,14 +23,14 @@ figuras:
     titulo: Seis medidas de la tasa de ganancia de EE.UU., una por lectura
     pie: Cada serie sigue la definición de la corriente que le da nombre, con los datos de hoy. El nivel depende de qué se cuenta como ganancia y como capital.
   - clave: jornada
-    titulo: La jornada de 40 horas del obrero productivo de EE.UU.
+    titulo: La jornada laboral de 40 horas del obrero productivo de EE.UU.
     pie: El plustrabajo crece en las mismas horas que pierde el trabajo necesario. La semana media pagada es otra medida, que promedia empleos de tiempo completo y parcial.
   - clave: fuerza-productiva
     titulo: El trabajo necesario efectivo y el que bastaría para el salario de 1972
     pie: Horas por semana de 40. La distancia entre esas dos líneas volvió a los obreros como mayor consumo; el resto del tiempo liberado se convirtió en plustrabajo.
   - clave: minutos
     titulo: El trabajo productivo del mundo, repartido entre todos sus habitantes
-    pie: Minutos diarios por habitante. No es la jornada de nadie, es una proporción social. La línea punteada usa población proyectada.
+    pie: Minutos diarios por habitante. No es la jornada laboral de nadie, es una proporción social. La línea punteada usa población proyectada.
   - clave: masa-mundial
     titulo: La masa mundial de plustrabajo
     pie: Miles de millones de horas al año. Desde 2015 (línea punteada) la serie se prolonga con otras fuentes.

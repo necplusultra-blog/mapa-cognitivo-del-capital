@@ -44,7 +44,7 @@ Sources: SIPRI, Arms Industry Database, Top 100 2002–2024 (current US$ million
 
 ### The arms industry in the field of the countertendencies
 
-The arms industry is an industry like any other. Producing rocket launchers is productive labour in the same sense as producing television sets: its workers labour subjected to a capital, produce surplus labour, and that surplus labour is realised as surplus value when the arms are sold. That is why the workers of arms firms, private or state-owned firms selling at a profit, are inside this map's mass of surplus labour. What is specific is the use value: weapons for exercising violence. In them, the production of surplus value is amalgamated with the perpetuation of capitalist relations of production, above all with securing global value chains and controlling populations on a world scale.
+The arms industry is an industry like any other. Producing rocket launchers is productive labour in the same sense as producing television sets: its workers labour subjected to a capital, produce surplus labour, and that surplus labour is realised as surplus value when the arms are sold. That is why the workers of arms firms, private or state-owned firms selling at a profit, are inside this map's mass of surplus labour. What is specific is the use value: weapons for exercising violence. In them, the production of surplus value is amalgamated with the perpetuation of capitalist social relations of production, above all with securing global value chains and controlling populations on a world scale.
 {: .llano }
 
 Two movements converge in the surplus value of the military industry:

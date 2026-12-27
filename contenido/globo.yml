@@ -664,7 +664,7 @@ escenas:
     calculado: Cuáles son episodios fuertes, según cuatro criterios, y cuántas partículas los representan.
     invisible: El antagonismo de clase que no estalla, o que la represión impide ver.
     nombre: Lucha de clases
-    titulo: Donde el antagonismo estalla
+    titulo: Donde el antagonismo de clase estalla
     valor: '{n}'
     cifra: episodios de contenido de clase, de enero de 2018 a {mes}
     glosa: 'Huelgas generales y revueltas por los medios de vida: los puntos donde la reproducción de
@@ -946,7 +946,7 @@ escenas:
       titulo: ¿Y si el mapa mostrara el trabajo sin pagar?
       titulo_2: ¿Y si el mapa contara billonarios?
       cifra: de horas de plustrabajo en un año ({anio})
-      texto: 'Una parte de la jornada paga el salario. El resto, el **plustrabajo**, queda para quien emplea.
+      texto: 'Una parte de la jornada laboral paga el salario. El resto, el **plustrabajo**, queda para quien emplea.
         En un mapa común no se ve de dónde sale. Pulsa «Plustrabajo», arriba: cada país pasa a ocupar el
         espacio de las horas que entrega.'
       texto_1: Ahora la Tierra tiene la forma del **plustrabajo** de 2025. India y China cubren casi la
@@ -1434,7 +1434,7 @@ mandos:
   color_suicidio: Suicidio (muertes por 100.000 habitantes, OMS)
   color_suicidio_h: Suicidio de hombres (por 100.000, OMS)
   color_suicidio_m: Suicidio de mujeres (por 100.000, OMS)
-  color_jornadas49: Jornadas largas (% de ocupados que trabaja 49 horas o más por semana, OIT)
+  color_jornadas49: Jornadas laborales largas (% de ocupados que trabaja 49 horas o más por semana, OIT)
   color_cuidados_m: Cuidados no pagados de las mujeres (horas por día, ODS 5.4.1)
   color_cuidados_razon: "Cuidados no pagados: mujeres frente a hombres (veces)"
   color_trata: Víctimas de trata detectadas por 100.000 habitantes (UNODC; escala log)
@@ -1858,7 +1858,7 @@ recorrido:
         muestra «más explotación, más suicidio» país por país. Las tasas más
         altas están en el sur de África, en Corea del Sur, en Guyana, Surinam y
         Uruguay y en las sociedades postsoviéticas de la restauración
-        capitalista. Las jornadas de 55 horas o más causaron unas 745.000
+        capitalista. Las jornadas laborales de 55 horas o más causaron unas 745.000
         muertes en 2016.
     - clave: mujeres
       titulo: Explotación de las mujeres
@@ -1866,7 +1866,7 @@ recorrido:
         El capital necesita que la fuerza de trabajo se reproduzca, y esa
         reproducción la hacen sobre todo mujeres, sin pago: unos 16.400 millones
         de horas diarias, tres cuartos a cargo de ellas. La sexualidad está
-        constituida por las relaciones de producción capitalistas: la
+        constituida por las relaciones sociales de producción capitalistas: la
         explotación sexual forzada es parte del capital criminal, y la industria
         sexual y la pornografía son ramas que producen o se apropian de
         plusvalor. En 2025, 47.000 mujeres y niñas fueron asesinadas por su
@@ -2432,7 +2432,7 @@ imperialismo:
     neto ingreso primario, pero tiene la mayor parte de las patentes del mundo y
     la mayor parte individual de la manufactura (más de una cuarta parte), el arsenal
     nuclear que más crece y bases en el extranjero. Lo que sí es claro es que en
-    China imperan las relaciones de producción capitalistas y, por lo tanto,
+    China imperan las relaciones sociales de producción capitalistas y, por lo tanto,
     predomina la relación de explotación entre el capital y el trabajo vivo; sus
     características específicas serán objeto de una investigación posterior.
   h_rivalidad: "Rivalidad EE.UU.–China: parte del total mundial"
@@ -2700,7 +2700,7 @@ salud:
   c_muertes: muertes por suicidio, {anio}
   c_tasa: "por 100.000 habitantes (en 2000: {t2000})"
   c_razon: tasa de los hombres frente a la de las mujeres
-  c_largas: muertes por jornadas de 55 h o más, 2016 (OMS y OIT)
+  c_largas: muertes por jornadas laborales de 55 h o más, 2016 (OMS y OIT)
   mayores: >-
     Tasas de suicidio más altas (por 100.000; entre paréntesis, hombres /
     mujeres; último dato)
@@ -2713,7 +2713,7 @@ salud:
     El cruce no da lo que se esperaría. En {anio}, entre {n} países, la tasa de
     suicidio es más baja donde la tasa de plusvalor estimada es más alta:
     mediana de {b} por 100.000 en el tercio de países con la <i>e</i> más baja,
-    {m} en el tercio medio y {a} en el más alto (ρ de Spearman = {rho}). Lo mismo con las jornadas largas, en los {nj} países que tienen además ese dato: {jb} en el tercio con menos jornadas de 49
+    {m} en el tercio medio y {a} en el más alto (ρ de Spearman = {rho}). Lo mismo con las jornadas laborales largas, en los {nj} países que tienen además ese dato: {jb} en el tercio con menos jornadas laborales de 49
     horas o más, {ja} en el tercio con más (ρ = {rhoj}). La explotación no se
     traduce en suicidio país por país. Su huella aparece en procesos históricos:
     el derrumbe postsoviético y la restauración capitalista (Lituania, Rusia,
@@ -2722,11 +2722,11 @@ salud:
     donde no hay estadísticas vitales completas la OMS estima las tasas con
     modelos, y donde el suicidio es delito o tabú se declara menos.
   jornadas: >-
-    Jornadas largas: en los {n} países con datos de la OIT (último año
+    Jornadas laborales largas: en los {n} países con datos de la OIT (último año
     disponible), unos {mill} millones de ocupados trabajan 49 horas o más por
     semana; las proporciones más altas están en Asia del Sur, el norte de África
     y Oriente Medio. Según la OMS y la OIT, en 2016 unos {exp} millones de
-    personas trabajaban 55 horas o más, y esas jornadas causaron unas {m} mil
+    personas trabajaban 55 horas o más, y esas jornadas laborales causaron unas {m} mil
     muertes por ictus y cardiopatía isquémica.
   nota: >-
     OMS, Global Health Estimates 2021, vía Banco Mundial (SH.STA.SUIC.P5 y

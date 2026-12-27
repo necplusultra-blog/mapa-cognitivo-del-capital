@@ -311,6 +311,7 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 
 - Organización Mundial de la Salud (2024). *Global Health Estimates 2021: Deaths by Cause, Age, Sex, by Country and by Region, 2000–2021*. Ginebra: OMS. Tasas de suicidio (SH.STA.SUIC.P5, SH.STA.SUIC.MA.P5, SH.STA.SUIC.FE.P5) vía la API de indicadores del desarrollo mundial del Banco Mundial.
 - OIT (2026). *ILOSTAT*: ocupados por sexo y horas semanales efectivamente trabajadas (EMP_TEMP_SEX_HOW_NB_A). Ginebra: Organización Internacional del Trabajo. https://ilostat.ilo.org/
+- OIT (2025; 2026). *ILOSTAT, estimaciones modeladas*: ocupados por situación en el empleo (EMP_2EMP_SEX_STE_NB_A), población de 15 años o más (POP_2WAP_SEX_AGE_NB_A), desempleo (UNE_2UNE_SEX_AGE_NB_A) y personas sin empleo que quieren uno (LUU_2LUX_SEX_NB_A). Ginebra: Organización Internacional del Trabajo. https://ilostat.ilo.org/
 - Pega, F., Náfrádi, B., Momen, N. C. et al. (2021). Global, regional, and national burdens of ischemic heart disease and stroke attributable to exposure to long working hours for 194 countries, 2000–2016: A systematic analysis from the WHO/ILO Joint Estimates of the Work-related Burden of Disease and Injury. *Environment International*, 154, 106595. https://doi.org/10.1016/j.envint.2021.106595
 
 **Billonarios, monopolios y concentración de la riqueza (capítulo «Riqueza, guerra e imperialismo» y pestaña Globo)**

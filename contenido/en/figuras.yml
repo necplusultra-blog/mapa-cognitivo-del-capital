@@ -5,8 +5,12 @@ enlace: How it is calculated
 figuras:
   - clave: tijera
     titulo: Capital grows more than surplus labour
-    pie: Indices, 2007 = 100, with the same 164 countries in both series. Fixed capital of the whole economy at constant prices, housing and public works included; mass of surplus labour in hours. The data on capital end in 2023.
+    pie: Indices, 2007 = 100, with the same 164 countries in both series. Fixed capital of the whole economy at constant prices, housing and public works included; mass of surplus labour in hours. The data on capital end in 2023. Capital is measured as a volume of means of production. Measured in labour, it grows by between 37 and 86%, depending on the prices used and on how countries are added up, always more than surplus labour (26%).
     paneles: ['The world', 'The world without China']
+  - clave: sobrepoblacion
+    titulo: The world’s wage workers and relative surplus population
+    pie: 'Millions of people. The relative surplus population adds together those who work on their own account or for their family and those who want a job and do not have one. It is a broad measure: the former also include small proprietors. The ILO publishes the last series from 2004.'
+    fuente: 'Source: ILO, modelled estimates (ILOSTAT, 2025 and 2026). Own calculation.'
   - clave: especificaciones
     titulo: The 288 calculations of the US rate of profit
     pie: Each thin line is one way of calculating the rate, measured against its own average (100). The bright line is the median.

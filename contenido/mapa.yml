@@ -106,16 +106,16 @@ escenas:
       nota: Pase el cursor por un punto para leer la serie y su expresión; pulse una sección para abrirla.
   pedagogica:
     jornada:
-      nombre: La jornada
+      nombre: La jornada laboral
       titulo: ¿Para quién trabaja el reloj?
       cifra: '{b}'
       que: de cada 8 horas quedan para la empresa (EE.UU., {anio})
-      texto: 'Imagina una jornada de 8 horas. En las primeras {a}, quienes trabajan producen tanto valor
+      texto: 'Imagina una jornada laboral de 8 horas. En las primeras {a}, quienes trabajan producen tanto valor
         como el que reciben en salario: lo que necesitan para vivir. En el resto siguen produciendo, pero
         esa parte no se les paga. Marx la llamó **plustrabajo**, y al valor que crea, **plusvalor**.'
       pista: Mueve el año, abajo. En 1972 la primera parte duraba {a0}.
       pensar: El salario parece pagar las 8 horas. ¿Por qué no se nota que una parte queda sin pagar?
-      lejos: 'En la jornada real no hay una parte primero y otra después: las dos están mezcladas en cada
+      lejos: 'En la jornada laboral real no hay una parte primero y otra después: las dos están mezcladas en cada
         minuto. Su proporción es la **tasa de plusvalor**, e = pv / v. No se nota porque el salario aparece
         como el precio del trabajo, cuando es el precio de la fuerza de trabajo. Marx lo explica en el
         capítulo XVII del tomo I de *El Capital*.'

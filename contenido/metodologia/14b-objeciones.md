@@ -23,9 +23,9 @@ En parte es así. Todos salen de las mismas cuentas del BEA. Tres componentes ex
 
 **Queda en pie:** ningún cálculo describe una caída lineal. La tasa de {{.cx-fin}} iguala o supera la de 1948 en {{.cx-rec}} de {{.cx-de}}: en {{.cx-corp-rec}} de los {{.cx-corp-de}} que miden la ganancia de las corporaciones, y sólo en {{.cx-am-rec}} de los {{.cx-am-de}} que miden el plusvalor en sentido amplio.
 
-### 3. «La jornada depende de a quién se cuente»
+### 3. «La jornada laboral depende de a quién se cuente»
 
-Depende mucho. Horas de trabajo necesario en una jornada de 40, en EE.UU., con cuatro criterios de trabajo productivo:
+Depende mucho. Horas de trabajo necesario en una jornada laboral de 40, en EE.UU., con cuatro criterios de trabajo productivo:
 
 [[tabla t-cx-jornada: Criterio | 1972 | 1982 | 2000 | 2007 | Último año]]
 
@@ -43,7 +43,7 @@ El tamaño de la caída mundial depende de la medida:
 
 [[tabla t-cx-tamano: Tasa mundial (Penn World Table) | 2007 | Último año | Cambio]]
 
-Las tres comparten dos límites. Su capital incluye viviendas y obras públicas, que en EE.UU. son el 61 % del capital fijo (BEA, 2023). Y en {{.cx-z-cte}} de los {{.cx-t-n}} países, China incluida, la participación del trabajo es un valor constante entre 1960 y 1990, de modo que la estabilidad de esas décadas no informa sobre la explotación.
+Las tres comparten dos límites. Su capital incluye viviendas y obras públicas, que en EE.UU. son el 61 % del capital fijo (BEA, 2023). Y en {{.cx-z-cte}} de los {{.cx-t-n}} países, China incluida, la participación del trabajo es un valor constante entre 1960 y 1990, de modo que la estabilidad de esas décadas no informa sobre el grado de explotación.
 
 **Queda en pie:** la tasa mundial cae desde 2007 con las tres medidas. **Depende de la medida:** cuánto.
 
@@ -127,19 +127,19 @@ Los trece capítulos no se deducen unos de otros. Siguen, en cambio, una misma r
 
 **Queda en pie:** la relación de capital es el fundamento de ese orden, porque de ella derivan las contradicciones del capital (Marx, 2016a, p. 273). **Límite:** la figura particular de cada fenómeno no se deduce de la relación de capital. Es historia, y hay que estudiarla.
 
-### 15. «En el mundo la explotación ya no aumenta»
+### 15. «En el mundo el grado de explotación ya no aumenta»
 
 La tendencia inmanente del capital es elevar el grado de explotación. La medición mundial parecía contradecirla: tal como sale de las fuentes, la tasa de plusvalor sube hasta 2007 ({{.cx-x-s1}}) y después baja. Pero esa baja mezcla tres cosas que no son una menor explotación.
 
 - **Los datos de China.** WIOD sólo mide el ingreso del trabajo en China en 2002, 2007 y 2012, y une esos años con rectas. Entre 2004 y 2008, además, las cuentas chinas contaron como excedente una parte del ingreso de los trabajadores por cuenta propia (Bai y Qian, 2010; Holz, 2014), y eso infla la tasa de 2007. Desde el 26 de diciembre de 2026, el cálculo central corrige ese movimiento con la Penn World Table, y casi toda la baja desaparece. Con la OIT el resultado es el mismo.
 - **El desgaste del capital fijo.** La tasa neta sí baja, pero no porque los salarios reciban una parte mayor del producto. Lo que aumenta es la parte del producto que sólo repone máquinas y edificios: del {{.cx-x-d1}} en 2007 al {{.cx-x-d2}} hoy. Con el desgaste de 2007, la tasa neta quedaría casi igual. Es la composición creciente del capital, y fuera de la OCDE es una estimación.
-- **Los salarios de mando.** Fuera de EE.UU. no se pueden separar los salarios de quienes supervisan y dirigen, que cuentan aquí como salario obrero. La medición, por eso, subestima la explotación. En EE.UU., donde se pueden separar, la tasa de los obreros de producción sube desde 1982 más del doble que la tasa por ramas.
+- **Los salarios de mando.** Fuera de EE.UU. no se pueden separar los salarios de quienes supervisan y dirigen, que cuentan aquí como salario obrero. La medición, por eso, subestima el grado de explotación. En EE.UU., donde se pueden separar, la tasa de los obreros de producción sube desde 1982 más del doble que la tasa por ramas.
 
 Tampoco significa que la fuerza de trabajo haya dejado de abaratarse en trabajo. Entre 2007 y 2023 la productividad por ocupado del mundo crece un 32 % (Penn World Table), y producir los mismos medios de subsistencia exige cerca de una cuarta parte menos de trabajo. Pero el salario real medio crece también un 32 %. La clase obrera consume más mercancías, cada una con menos trabajo, y la proporción entre trabajo necesario y plustrabajo casi no cambia. Entre 2000 y 2007, en cambio, la productividad creció un 20 % y el salario real, un 14 %. El salario real se mide aquí con los precios de todo el producto, no con los de la canasta obrera.
 
 [[tabla t-cx-expl: Tasa de plusvalor mundial | 2000 | 2007 | 2014 | Último año]]
 
-**Queda en pie:** la explotación mundial sube hasta la crisis de 2008 y después se estanca. **No queda en pie:** que haya bajado. **Límite:** la medición no dice qué la detuvo. Una tendencia puede quedar contrarrestada, por una crisis o por la lucha de la clase obrera, sin dejar de operar.
+**Queda en pie:** el grado de explotación mundial sube hasta la crisis de 2008 y después se estanca. **No queda en pie:** que haya bajado. **Límite:** la medición no dice qué la detuvo. Una tendencia puede quedar contrarrestada, por una crisis o por la lucha de la clase obrera, sin dejar de operar.
 
 :::como ¿Cómo se calcula?
 La tasa mundial es Σ plustrabajo / Σ trabajo necesario, en horas, por ramas y con la variante central. En el cálculo central, la tasa de China conserva su nivel de 2014, medido con las cuentas posteriores al cambio, y hacia atrás sigue el movimiento de (1 − LS) / LS, donde LS es la participación del trabajo de la Penn World Table 11.0 (en la fila de la OIT, la de la OIT desde 2004). Es posible que la Penn World Table conserve una parte del cambio contable; en ese caso, la tasa de 2007 sería todavía algo menor. En la última fila, el desgaste sobre el valor agregado de cada país se mantiene en su valor de 2007. Las series completas están en `contrastes_explotacion_mundial.csv`; el programa, en `sismografo/contrastes.py`.

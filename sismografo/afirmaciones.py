@@ -307,6 +307,24 @@ def mundo_acumulacion():
                 segunda=dict(ok=bool(s[0] >= s[1] * .95), valor=T('Sin China: un {0:1} % anual desde 2007 y un {1:1} % entre 1982 y 2007.', 'Without China: {0:1}% a year since 2007 and {1:1}% between 1982 and 2007.', *s[:2])))
 
 
+@prueba('mundo-tijera')
+def mundo_tijera():
+    w = _pwt(); u = int(w.year.max()); M = _paises('plustrabajo_mill_h'); V = {c: w.pivot(index='countrycode', columns='year', values=c) for c in ('rnna', 'rgdpna', 'cn', 'cgdpo', 'emp')}; i = [c for c in M.index if c in V['cn'].index and all(V[k].loc[c, [2007, u]].notna().all() for k in V)]
+    def f(q):   # aumento del capital como volumen, de la masa de plustrabajo, y del capital medido en trabajo (÷ producto por ocupado) de cuatro maneras
+        s = lambda k, y: V[k].loc[q, y].sum(); r = lambda g: 100 * (g(u) / g(2007) - 1); T1 = [lambda y, a=a, b=b: s(a, y) / s(b, y) * s('emp', y) for a, b in (('rnna', 'rgdpna'), ('cn', 'cgdpo'))]; T2 = [lambda y, a=a, b=b: (V[a].loc[q, y] / V[b].loc[q, y] * V['emp'].loc[q, y]).sum() for a, b in (('rnna', 'rgdpna'), ('cn', 'cgdpo'))]
+        return r(lambda y: s('rnna', y)), r(lambda y: M.loc[q, y].sum()), [r(g) for g in T1 + T2]
+    a, b = f(i), f([c for c in i if c != 'CHN'])
+    return dict(ok=a[0] > a[1] and b[0] > b[1], valor=T('Entre 2007 y {0}, el capital fijo del mundo aumenta un {1:0} % y la masa de plustrabajo, un {2:0} %. Sin China, un {3:0} % y un {4:0} %.', 'Between 2007 and {0} the world’s fixed capital increases by {1:0}% and the mass of surplus labour by {2:0}%. Without China, by {3:0}% and {4:0}%.', u, a[0], a[1], b[0], b[1]),
+                segunda=dict(ok=bool(min(a[2]) > a[1] and min(b[2]) > b[1]), valor=T('Medido en trabajo y no como volumen de medios de producción, el capital aumenta entre un {0:0} y un {1:0} %, según los precios y la forma de sumar. Sin China, entre un {2:0} y un {3:0} % (misma base).', 'Measured in labour and not as a volume of means of production, capital increases by between {0:0} and {1:0}%, depending on the prices and the way of adding up. Without China, by between {2:0} and {3:0}% (same database).', min(a[2]), max(a[2]), min(b[2]), max(b[2]))))
+
+
+@prueba('mundo-recuperacion')
+def mundo_recuperacion():
+    t = R('mundo_tasas', index_col=0); u = int(t.index.max()); n = u - 2009; s = lambda m, c: 100 * t[f'W|{m}|K|china-{c}|balanceado-1960']; g = lambda m, c: (s(m, c)[u] - s(m, c)[2009], s(m, c)[1982 + n] - s(m, c)[1982]); d = {(m, c): g(m, c) for m in ('neta', 'bruta', 'irr') for c in ('con', 'sin')}; x = s('neta', 'con')
+    return dict(ok=d['neta', 'con'][0] < d['neta', 'con'][1] and x[u] < x[2009], valor=T('La tasa neta pasa de {0:1} % en 1982 a {1:1} % en 2005. Después de la crisis sigue bajando: {2:1} % en 2009 y {3:1} % en {4}.' if x[u] < x[2009] else 'La tasa neta pasa de {0:1} % en 1982 a {1:1} % en 2005. Después de la crisis, de {2:1} % en 2009 a {3:1} % en {4}.', 'The net rate goes from {0:1}% in 1982 to {1:1}% in 2005. After the crisis it goes on falling: {2:1}% in 2009 and {3:1}% in {4}.' if x[u] < x[2009] else 'The net rate goes from {0:1}% in 1982 to {1:1}% in 2005. After the crisis, from {2:1}% in 2009 to {3:1}% in {4}.', x[1982], x[2005], x[2009], x[u], u),
+                segunda=dict(ok=all(a < b for a, b in d.values()), valor=T('En {0} años desde el mínimo de 1982 mejoran las tres medidas, con China y sin ella; desde 2009, {1} de las seis. La que más se recupera, la interna de retorno sin China, gana {2:1} puntos; entonces ganó {3:1} (misma base).', 'In the {0} years after the low point of 1982 all three measures improve, with China and without it; since 2009, {1} of the six. The one that recovers most, the internal rate of return without China, gains {2:1} points; back then it gained {3:1} (same database).', n, sum(a > 0 for a, _ in d.values()), *d['irr', 'sin'])))
+
+
 @prueba('quiebres')
 def quiebres():
     q = R('contrastes_quiebres_prueba').probabilidad

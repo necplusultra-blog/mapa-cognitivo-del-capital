@@ -331,7 +331,7 @@ function drawFZ(F) {
   if (tb) {
     tb.replaceChildren();
     [['Tiempo liberado respecto de ' + a.anio, dsc.liberado_h, 100], ['convertido en plustrabajo', dsc.plustrabajo_h, dsc.plustrabajo_pct],
-      ['convertido en más consumo obrero', dsc.consumo_h, dsc.consumo_pct], ['convertido en una jornada normal más corta', dsc.jornada_h, 0]]
+      ['convertido en más consumo obrero', dsc.consumo_h, dsc.consumo_pct], ['convertido en una jornada laboral normal más corta', dsc.jornada_h, 0]]
       .forEach(([l, v, p]) => { const tr = document.createElement('tr'); [l, f1(v), f0(p) + PCT].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); }); tb.append(tr); });
   }
   const M = F.mundo || [];

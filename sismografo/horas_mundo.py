@@ -542,7 +542,7 @@ def sensibilidad(P, SB, share_ees, piv):
         chn = g[g.pais == 'CHN']
         for h in (44, 49):
             dif = chn.plustrabajo_mill_h.sum() * (h * 50 / HORAS_CHINA - 1)
-            fila(f'China: {h} h semanales', tot + dif, g.obreros_mill.sum(), 'jornada supuesta (central: 46 h × 50 semanas)')
+            fila(f'China: {h} h semanales', tot + dif, g.obreros_mill.sum(), 'jornada laboral supuesta (central: 46 h × 50 semanas)')
         ind = g[g.pais == 'IND']
         ees_ind = _ilo_total('IND')
         if ees_ind is not None and not ind.empty:

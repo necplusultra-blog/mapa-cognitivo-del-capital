@@ -6,7 +6,7 @@ oculta: false
 ---
 ## La reproducción de la vida: hambre en la abundancia y trabajo que el capital no paga
 
-Las secciones anteriores siguen el plustrabajo: su tasa, su masa, su reparto en el mercado mundial. Todas dan por supuesto que quienes lo producen comen, descansan, enferman, crían a sus hijos y vuelven al día siguiente. Esa reproducción aparece en las series con otro nombre, el trabajo necesario: la parte de la jornada en que los obreros productivos reponen el valor de su fuerza de trabajo. Marx escribe que es una barrera para el capital, «pero al mismo tiempo un elemento, ya que sin él dejarían de existir el valor y el capital» (Marx, 2016b, pp. 34-35). El capital lo comprime sin descanso y no puede suprimirlo. Las capas del granero, la vivienda, las mujeres y la salud mental miran ese mismo límite desde otro lado: qué vida se reproduce, a qué precio y con el trabajo de quién.
+Las secciones anteriores siguen el plustrabajo: su tasa, su masa, su reparto en el mercado mundial. Todas dan por supuesto que quienes lo producen comen, descansan, enferman, crían a sus hijos y vuelven al día siguiente. Esa reproducción aparece en las series con otro nombre, el trabajo necesario: la parte de la jornada laboral en que los obreros productivos reponen el valor de su fuerza de trabajo. Marx escribe que es una barrera para el capital, «pero al mismo tiempo un elemento, ya que sin él dejarían de existir el valor y el capital» (Marx, 2016b, pp. 34-35). El capital lo comprime sin descanso y no puede suprimirlo. Las capas del granero, la vivienda, las mujeres y la salud mental miran ese mismo límite desde otro lado: qué vida se reproduce, a qué precio y con el trabajo de quién.
 
 ### El hambre en la abundancia
 
@@ -20,7 +20,7 @@ Conviene no pedirle al dato más de lo que da. Que la producción equivalga a la
 
 El trabajo necesario se mide por el valor de los medios de subsistencia, y esos medios cambian. Lo que hace falta para que la clase obrera exista en cuanto clase obrera depende del desarrollo histórico y del grado que haya alcanzado la civilización capitalista (Marx, 2018, p. 209). Hoy podría contarse entre esas mercancías el acceso a internet, sin el cual es cada vez más difícil buscar empleo, cobrar un salario o hacer un trámite.
 
-Mientras ese contenido se amplía, se reparte entre más salarios. En la época de Marx, el salario del obrero debía bastar para reproducir a la familia. Él mismo vio cómo la maquinaria empezaba a arrojar a toda la familia al mercado de trabajo y a distribuir entre sus miembros el valor de la fuerza de trabajo del padre (Marx, 2018, pp. 480-482). Lo que entonces comenzaba es hoy una condición corriente: para vivir hace falta que trabajen todos. Es una de las formas en que aumenta la explotación, porque el mismo hogar entrega más jornadas para reproducirse. El mapa no mide todavía cuántos salarios necesita un hogar.
+Mientras ese contenido se amplía, se reparte entre más salarios. En la época de Marx, el salario del obrero debía bastar para reproducir a la familia. Él mismo vio cómo la maquinaria empezaba a arrojar a toda la familia al mercado de trabajo y a distribuir entre sus miembros el valor de la fuerza de trabajo del padre (Marx, 2018, pp. 480-482). Lo que entonces comenzaba es hoy una condición corriente: para vivir hace falta que trabajen todos. Es una de las formas en que aumenta el grado de explotación, porque el mismo hogar entrega más jornadas laborales para reproducirse. El mapa no mide todavía cuántos salarios necesita un hogar.
 
 ### El tiempo que ningún salario registra
 
@@ -32,8 +32,8 @@ Ese tiempo es esencial para reproducir a la clase obrera, y el capital lo recibe
 
 ### El desgaste
 
-La jornada muestra el otro extremo de la misma relación. El capital, escribe Marx, «no se pregunta por la duración de la vida de la fuerza de trabajo» (Marx, 2018, p. 320). En 2016, trabajar 55 horas o más por semana causó unas 745.000 muertes por ictus y cardiopatía isquémica (Pega et al., 2021), y unos 588 millones de ocupados trabajan hoy 49 horas o más.
+La jornada laboral muestra el otro extremo de la misma relación de capital. El capital, escribe Marx, «no se pregunta por la duración de la vida de la fuerza de trabajo» (Marx, 2018, p. 320). En 2016, trabajar 55 horas o más por semana causó unas 745.000 muertes por ictus y cardiopatía isquémica (Pega et al., 2021), y unos 588 millones de ocupados trabajan hoy 49 horas o más.
 
 El sufrimiento psíquico tiene también una constitución social, pero las series impiden leerla de manera mecánica. La tasa de suicidio es más baja, no más alta, donde la tasa de plusvalor estimada es mayor. La explotación no explica todo el fenómeno, y sin ella no se entiende nada. Entre la relación de capital y una vida que se quiebra median la deuda, el aislamiento, la modernización comprimida de Corea del Sur o la restauración capitalista de los países postsoviéticos, y nada de eso cabe en una correlación entre países.
 
-Ninguno de estos fenómenos se suma a la lista de las contratendencias. Son aquello sobre lo que todas operan. Cuando el capital comprime el trabajo necesario, paga la fuerza de trabajo por debajo de su valor o incorpora población nueva, lo que tensiona es la reproducción de la vida. Ahí está el límite que no puede abolir, y ahí se vuelve visible el antagonismo.
+Ninguno de estos fenómenos se suma a la lista de las contratendencias. Son aquello sobre lo que todas operan. Cuando el capital comprime el trabajo necesario, paga la fuerza de trabajo por debajo de su valor o incorpora población nueva, lo que tensiona es la reproducción de la vida. Ahí está el límite que no puede abolir, y ahí se vuelve visible el antagonismo de clase.

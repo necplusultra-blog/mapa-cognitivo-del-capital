@@ -7,7 +7,7 @@ menu: Por qué ese tiempo no es libre
 
 Con las seis palancas, la semana de trabajo baja de {{ps-sem-b}} a unas {{ps-min}} horas. La técnica que lo permite está funcionando hoy. Lo que falta no es un invento.
 
-Bajo el capital, cada hora que la técnica ahorra tiene dos destinos: se vuelve plustrabajo para quien conserva el empleo, o desempleo para quien lo pierde. En EE.UU., un obrero productivo necesita hoy {{ps-fz}} horas semanales para producir el salario real de {{ps-fz-a}}, y la jornada normal sigue siendo de 40 (ver [«Fuerzas productivas y tiempo disponible»](#fuerzas)). El capital necesita reducir el trabajo necesario y, al mismo tiempo, necesita que el trabajo siga siendo la medida de la riqueza. Marx nombró la otra medida: el tiempo disponible (Marx, 2016b, p. 232). Y su condición: que la jornada se limite al trabajo necesario y que ese trabajo se reparta entre todos (Marx, 2018, p. 642).
+Bajo el capital, cada hora que la técnica ahorra tiene dos destinos: se vuelve plustrabajo para quien conserva el empleo, o desempleo para quien lo pierde. En EE.UU., un obrero productivo necesita hoy {{ps-fz}} horas semanales para producir el salario real de {{ps-fz-a}}, y la jornada laboral normal sigue siendo de 40 (ver [«Fuerzas productivas y tiempo disponible»](#fuerzas)). El capital necesita reducir el trabajo necesario y, al mismo tiempo, necesita que el trabajo siga siendo la medida de la riqueza. Marx nombró la otra medida: el tiempo disponible (Marx, 2016b, p. 232). Y su condición: que la jornada laboral se limite al trabajo necesario y que ese trabajo se reparta entre todos (Marx, 2018, p. 642).
 
 ### Lo que este número no dice
 

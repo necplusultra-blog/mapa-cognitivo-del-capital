@@ -6,7 +6,7 @@ oculta: si
 ---
 ## China: accelerated capitalist modernisation
 
-Capitalist relations of production prevail in China and, therefore, the relation of exploitation between capital and living labour predominates. What is specific to "socialism with Chinese characteristics" is the speed and scale with which that relation was imposed, and the forms it took: a proletariat made up of peasants whom household registration (*hukou*) keeps as second-class citizens in the cities where they work; a state that is at once the owner of the largest firms and the guarantor of private accumulation; and a cycle of credit and real-estate investment that sustained growth until it broke in 2021. This section brings together the map's data on China and sets them in dialogue with several readings.
+Capitalist social relations of production prevail in China and, therefore, the relation of exploitation between capital and living labour predominates. What is specific to "socialism with Chinese characteristics" is the speed and scale with which that social relation was imposed, and the forms it took: a proletariat made up of peasants whom household registration (*hukou*) keeps as second-class citizens in the cities where they work; a state that is at once the owner of the largest firms and the guarantor of private accumulation; and a cycle of credit and real-estate investment that sustained growth until it broke in 2021. This section brings together the map's data on China and sets them in dialogue with several readings.
 {: .llano }
 
 ### A proletariat of internal migrants

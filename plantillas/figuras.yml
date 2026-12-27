@@ -3,6 +3,7 @@
 # graficos: identificadores que dibujan site/app.js o site/figuras.js, con su leyenda si la tienen. panel: uno al lado del otro.
 # fuente: gráfico de los capítulos cuya línea de fuente se repite aquí (si falta, la del primer gráfico).
 - { clave: tijera, graficos: [{ id: c-f-tijera, leyenda: l-f-tijera }, { id: c-f-tijera-sc, leyenda: l-f-tijera-sc }], panel: true, seccion: mundo, fuente: [c-mundo, c-hm] }
+- { clave: sobrepoblacion, graficos: [{ id: c-f-sobrep, leyenda: l-f-sobrep }], seccion: contratendencias }
 - { clave: especificaciones, graficos: [{ id: c-f-haz }], seccion: explorador, fuente: c-bandas }
 - { clave: dos-caras, graficos: [{ id: c-f-tasa }, { id: c-f-masa }], panel: true, seccion: masa-tasa, fuente: c-masa }
 - { clave: seis-medidas, graficos: [{ id: c-ref, leyenda: l-ref }], seccion: referencias }

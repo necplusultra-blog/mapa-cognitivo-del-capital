@@ -28,6 +28,9 @@ Correcciones que salieron de contrastar todas las cifras de la Lectura con los d
 - La tasa mundial no «se mantiene estable» hasta 2008: oscila entre el 7,6 y el 9,1 %, con una caída en los años setenta y una recuperación hasta 2005.
 - **La acumulación mundial depende de China**: sin ella, el capital fijo crece desde 2007 un 2,7 % anual, menos que entre 1982 y 2007 (3,2 %). La Lectura lo dice ahora, y el registro clasifica esa afirmación como dependiente del criterio.
 - **Registro de afirmaciones** publicado en la Metodología, después de «Objeciones y pruebas»: siete categorías, 35 afirmaciones y cinco interpretaciones, con lo que se corrigió. Descarga nueva: `registro_afirmaciones.csv`.
+- **Proletarización y sobrepoblación relativa** en la sección sobre la crisis, con una figura y datos nuevos de la OIT: asalariados, trabajo por cuenta propia y familiar, y personas que quieren un empleo y no lo tienen. El cálculo reparte el aumento de los asalariados entre la población, el empleo y el paso al trabajo asalariado. Descargas nuevas: `proletarizacion_mundo.csv` y `proletarizacion_descomposicion.csv`.
+- **Registro de afirmaciones**: dos más (37 en total). El capital crece más rápido que el plustrabajo, también si se mide en trabajo y no como volumen (entre un 37 y un 86 %, frente a un 26 %); y la tasa mundial no se recupera después de 2008 como después de 1982.
+- **Términos completos** en todos los textos: «jornada laboral», «composición del capital», «grado de explotación», «relaciones sociales de producción», «antagonismo de clase», «lucha de clases».
 - `sismografo/afirmaciones.py` comprueba en cada actualización si los datos siguen sosteniendo 35 afirmaciones del mapa y avisa en Actions si alguna deja de sostenerse.
 
 ## v2.1.0 (diciembre de 2026)

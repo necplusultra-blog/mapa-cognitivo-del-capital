@@ -11,8 +11,8 @@ estadios:
     sale_desde: 1873
     sale_hasta: 1945
     abarata: Tejidos baratos y, después, granos y materias primas que traen el ferrocarril y el barco de vapor.
-    sostiene: 'Al comienzo, la jornada alargada y el salario comprimido. Cuando la ley limita la jornada, el mercado mundial: alimentos y materias primas baratos, emigración y capital exportado.'
-    traba: La máquina alarga la jornada hasta agotar a la clase obrera, y la ley la limita. La gran industria produce más medios de producción de los que el capital consigue valorizar.
+    sostiene: 'Al comienzo, la jornada laboral alargada y el salario comprimido. Cuando la ley limita la jornada laboral, el mercado mundial: alimentos y materias primas baratos, emigración y capital exportado.'
+    traba: La máquina alarga la jornada laboral hasta agotar a la clase obrera, y la ley la limita. La gran industria produce más medios de producción de los que el capital consigue valorizar.
     crisis: 1873 y 1929
   - nombre: Segundo estadio
     tecnica: Electricidad, petróleo y cadena de montaje
@@ -50,7 +50,7 @@ crisis:
   - 1973
   - 2008
 figura:
-  voz: 'Seis series de 1750 a hoy sobre un mismo eje de tiempo: técnica, producto por hora, jornada, explotación, industria mundial y CO₂, con los estadios como franjas que se superponen'
+  voz: 'Seis series de 1750 a hoy sobre un mismo eje de tiempo: técnica, producto por hora, jornada laboral, explotación, industria mundial y CO₂, con los estadios como franjas que se superponen'
   ayuda: Pase el cursor por la figura para leer cada año. Pulse un estadio para iluminar su tiempo.
   crisis: Crisis
   tecnica: La técnica llega al mundo

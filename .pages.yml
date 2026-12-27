@@ -573,6 +573,9 @@ content:
             label: "Rótulos de los dos gráficos, si la figura tiene dos (conservar {fin} y {finm})"
             type: string
             list: true
+          - name: fuente
+            label: "Fuente, si no la toma del capítulo"
+            type: string
 
   - name: aceleracion
     label: "Aceleración: estadios y rótulos"
@@ -1514,6 +1517,9 @@ content:
             label: "Labels of the two charts, if the figure has two (keep {fin} and {finm})"
             type: string
             list: true
+          - name: fuente
+            label: "Source, if it is not taken from the chapter"
+            type: string
 
   - name: aceleracion_en
     label: "English: acceleration (stages and labels)"

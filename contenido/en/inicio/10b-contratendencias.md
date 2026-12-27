@@ -10,9 +10,9 @@ Marx (2021, pp. 297–307) sets out six causes that counteract the tendential fa
 
 ### What moved the rate in each phase
 
-The rate of profit can be written as r = e · v/K: it rises if the rate of surplus value e rises and falls if the composition K/V rises. The phases are not chosen in advance: their boundaries are the most frequent break years in the set of calculations ({{ct-cortes}}). They are cuts for reading the series, not proven ruptures ([why](#quiebres)). Each bar measures, in logarithms, how much each factor contributed to the change in the rate in that phase.
+The rate of profit can be written as r = e · v/K: it rises if the rate of surplus value e rises and falls if the composition of capital, K/V, rises. The phases are not chosen in advance: their boundaries are the most frequent break years in the set of calculations ({{ct-cortes}}). They are cuts for reading the series, not proven ruptures ([why](#quiebres)). Each bar measures, in logarithms, how much each factor contributed to the change in the rate in that phase.
 
-The rate of profit rises if capital obtains more surplus value for each dollar of wages (rate of surplus value) and falls if it needs more capital for each dollar of wages (composition). In each period, the bars show how hard each force pushed. If the bar for the rate of surplus value is taller than the fall due to the composition, the rate of profit rises; if not, it falls. This shows which countertendency sustained profit in each stage and when it stopped doing so.
+The rate of profit rises if capital obtains more surplus value for each dollar of wages (rate of surplus value) and falls if it needs more capital for each dollar of wages (composition of capital). In each period, the bars show how hard each force pushed. If the bar for the rate of surplus value is taller than the fall due to the composition of capital, the rate of profit rises; if not, it falls. This shows which countertendency sustained profit in each stage and when it stopped doing so.
 {: .llano }
 
 [[leyenda l-ct-fases]]
@@ -21,13 +21,13 @@ The rate of profit rises if capital obtains more surplus value for each dollar o
 Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: establishment survey (CES, via FRED). Own decomposition of the rate of profit by phase (endogenous breaks).
 {: .fuente }
 
-By-industry criterion, from 1948. A composition bar below zero means that capital per unit of variable capital grew and pushed the rate down.
+By-industry criterion, from 1948. A bar of the composition of capital below zero means that capital per unit of variable capital grew and pushed the rate down.
 {: .nota }
 
 From 1964 the value composition can be split into two parts: the technical composition (capital at constant prices per hour of productive labour) and the relative price of capital with respect to the hourly wage. That the first pushes downwards while the second pushes upwards is the observable form of the cheapening of constant capital.
 {: .nota }
 
-The same calculation, with the composition split into two parts: how much physical capital there is per hour of labour (it always grows) and how much that capital costs compared with the wage (it falls: machines become cheaper relative to labour).
+The same calculation, with the composition of capital split into two parts: how much physical capital there is per hour of labour (it always grows) and how much that capital costs compared with the wage (it falls: machines become cheaper relative to labour).
 {: .llano }
 
 [[leyenda l-ct-fases-i]]
@@ -40,13 +40,13 @@ Sources: BEA: national accounts (NIPA), GDP by industry and fixed assets; BLS: e
 
 ### Does the decomposition hold up under all the theoretical decisions?
 
-The same decomposition, repeated for the 16 calculations of each productive-labour criterion (current or historical cost, net or gross, with or without intellectual property products, all capital or only that of the productive industries). Each cell gives the median and, in parentheses, the range from the 10th to the 90th percentile. The last column indicates in what percentage of the calculations in which the composition rises the increase in the rate of surplus value is enough to offset it.
+The same decomposition, repeated for the 16 calculations of each productive-labour criterion (current or historical cost, net or gross, with or without intellectual property products, all capital or only that of the productive industries). Each cell gives the median and, in parentheses, the range from the 10th to the 90th percentile. The last column indicates in what percentage of the calculations in which the composition of capital rises the increase in the rate of surplus value is enough to offset it.
 {: .nota }
 
 The table repeats the calculation with all the measurements of the set of calculations. If the result for a phase holds in almost all of them, it does not depend on the theory.
 {: .llano }
 
-[[tabla t-ct-fm: Criterion | Phase | Contribution of e | Contribution of K/V | Calculations in which the rate rises | e offsets the composition]]
+[[tabla t-ct-fm: Criterion | Phase | Contribution of e | Contribution of K/V | Calculations in which the rate rises | e offsets the composition of capital]]
 
 :::como How is this decomposition calculated?
 For each phase between the years a<sub>0</sub> and a<sub>1</sub>: Δln r = Δln e − Δln(K/V), with e = S/V and K/V taken from the section ‘The two-sided law’ (net broad surplus value of the business sector; K at current cost; V by industry from 1948 or within-industry from 1964). In the within-industry variant, K/V = (K<sub>real</sub>/H) · (P<sub>K</sub>/w): K<sub>real</sub> is K deflated by the implicit price of private non-residential fixed capital (current-cost stock over the BEA quantity index, 2017 = 1); H is the hours of productive workers (BLS) and w = V/H. The cut-off years are the five most frequent break years in the main set of calculations (baseline configuration: minimum segment of 8 years, BIC), separated from each other by at least six years. The downloads include the full table (contratendencias_fases.csv).
@@ -115,7 +115,7 @@ How many people are available for capital to employ: the unemployed and underemp
 Sources: BLS: Current Population Survey (via FRED: LNS12300060, U6RATE); World Bank, World Development Indicators with ILO modelled estimates (SL.EMP.VULN.ZS, SL.UEM.TOTL.ZS).
 {: .fuente }
 
-Relative surplus population is not only unemployment: it includes those who work on their own account or in family labour, available to be absorbed by capital. At the world scale, their reabsorption is the main source of the growth of the mass of surplus value (see the world mass in hours).
+Relative surplus population is not only unemployment: it includes those who work on their own account or in family labour, available to be absorbed by capital. On a world scale, the mass of surplus value grows above all because the number of wage workers increases, in two ways: the working-age population grows, and a larger share of the employed comes to depend on a wage (see the [Reading](reading.html#crisis-actual)). Since 2019 that second way has been at a standstill.
 {: .nota }
 
 ### 5. Foreign trade
@@ -174,7 +174,7 @@ Negative net equity issuance means that non-financial corporations buy back more
 - **Exploitation:** output per hour (OPHNFB) and real compensation per hour (COMPRNFB) of the non-farm business sector, BLS via FRED, re-indexed to 1972 = 100.
 - **Wages:** average hourly earnings of production and non-supervisory workers (AHETPI, BLS) divided by the consumer price index (CPIAUCSL), in 2017 dollars. Household debt service relative to disposable income (TDSP, Federal Reserve) in the downloads.
 - **Constant capital:** implicit price of non-residential investment (NIPA A008RD) over the personal consumption expenditures price index (DPCERG); technical composition and relative price as in the decomposition by phases.
-- **Relative surplus population:** employment rate of people aged 25 to 54 (LNS12300060) and U-6 labour underutilisation (U6RATE), BLS; world vulnerable employment and unemployment, ILO modelled estimates published by the World Bank (SL.EMP.VULN.ZS, SL.UEM.TOTL.ZS).
+- **Relative surplus population:** employment rate of people aged 25 to 54 (LNS12300060) and U-6 labour underutilisation (U6RATE), BLS; world vulnerable employment and unemployment, ILO modelled estimates published by the World Bank (SL.EMP.VULN.ZS, SL.UEM.TOTL.ZS). **The world’s wage workers and relative surplus population** (figure in the Reading): ILO modelled estimates, ILOSTAT, November 2025 and November 2026 editions: employment by status (EMP_2EMP_SEX_STE_NB: employees, own-account workers without employees and contributing family workers) and people without a job who want one, whether or not they are looking for it (LUU_2LUX_SEX_NB, from 2004). **Where the new wage workers come from:** in each country, wage workers = population aged 15 or over × employed per inhabitant × wage workers per person employed; the change is shared out among the three factors with logarithmic means (LMDI, with no residual) and added up. Between 2007 and 2025, in 170 economies: population, 72%; passage to wage labour, 39%; employment, −12%. Repeated with the mass of surplus labour: population, 91%; passage to wage labour, 70%; employment, −13%; weight of the productive industries, −30%; hours per worker, −10%; rate of surplus value, −8%. India and China account for most of the passage to wage labour.
 - **Foreign trade:** corporate profits received from the rest of the world (NIPA B933RC) over total corporate profits (A051RC), from 1998; world trade over GDP (World Bank, NE.TRD.GNFS.ZS).
 - **Extension of working time:** employed people with more than one job (LNS12026619, from 1994) and part-time for economic reasons (LNS12032194), over total employment (CE16OV), BLS.
 - **Transfer through foreign trade:** see the drop-down on the transfer of hours.

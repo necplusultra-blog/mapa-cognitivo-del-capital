@@ -15,21 +15,21 @@ menu: Estados Unidos
 - [[archivo contrastes_quiebres_control.csv]] Cuántos quiebres encuentra el detector en los datos y cuántos en series simuladas que no tienen ninguno.
 - [[archivo contrastes_quiebres_prueba.csv]] Prueba de los quiebres en la mediana y en las seis lecturas, corregida por la persistencia de las series.
 - [[archivo contrastes_ventana_2004_2016.csv]] En cuántos cálculos baja la tasa según el año en que se empieza y se termina de contar.
-- [[archivo contrastes_jornada_criterios.csv]] Trabajo necesario en una jornada de 40 horas con cuatro criterios de trabajo productivo.
+- [[archivo contrastes_jornada_criterios.csv]] Trabajo necesario en una jornada laboral de 40 horas con cuatro criterios de trabajo productivo.
 - [[archivo eeuu_trimestral.csv]] Estimación trimestral de la tasa de ganancia de las corporaciones (los trimestres más recientes son provisionales).
 
 ### Masa y tasa de plusvalor
 
 - [[archivo eeuu_masa_plusvalor_b.csv]] Plusvalor, capital variable y capital fijo del sector empresarial (variante B).
-- [[archivo eeuu_masa_plusvalor_c.csv]] Lo mismo con el trabajo productivo medido rama por rama (variante C), con obreros, horas y jornada dividida en trabajo necesario y plustrabajo.
+- [[archivo eeuu_masa_plusvalor_c.csv]] Lo mismo con el trabajo productivo medido rama por rama (variante C), con obreros, horas y jornada laboral dividida en trabajo necesario y plustrabajo.
 - [[archivo eeuu_salarios.csv]] Las distintas medidas de la masa salarial que entran en el capital variable.
 - [[archivo bloque_b_eeuu.csv]] Qué cuenta como plusvalor: tasas con y sin la renta comercial y los servicios financieros de los hogares.
 
 ### Fuerzas productivas y contratendencias
 
 - [[archivo fuerzas_eeuu.csv]] Tiempo de trabajo necesario y plustrabajo, productividad y salario real por hora.
-- [[archivo contratendencias_indicadores.csv]] Indicadores anuales de las contratendencias (explotación, jornada, pluriempleo, tiempo parcial involuntario, entre otros).
-- [[archivo contratendencias_fases.csv]] Descomposición de la variación de la tasa por fases: aporte de la explotación y de la composición del capital.
+- [[archivo contratendencias_indicadores.csv]] Indicadores anuales de las contratendencias (explotación, jornada laboral, pluriempleo, tiempo parcial involuntario, entre otros).
+- [[archivo contratendencias_fases.csv]] Descomposición de la variación de la tasa por fases: aporte del grado de explotación y de la composición del capital.
 - [[archivo contratendencias_fases_especificaciones.csv]] La misma descomposición en todos los cálculos (percentiles).
 
 ### Series de los autores y corporaciones de la IA
