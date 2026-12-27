@@ -11,6 +11,7 @@ Atajos disponibles en los textos:
   [[figura clave]]           en la Lectura, una figura numerada (contenido/figuras.yml y plantillas/figuras.yml)
   [[leyenda id]]             la leyenda de un gráfico
   [[tabla id: Col 1 | Col 2]] una tabla que el sitio llena con los datos
+  [[registro]]               en la metodología, el registro de afirmaciones (contenido/registro.yml; los números, sismografo/afirmaciones.py)
   [[cuaderno recortes]]      los recortes del Cuaderno de la crisis (contenido/cuaderno.yml)
   [[cuaderno pagina]]        la página del cuaderno de Marx de 1857, con sus detalles; [[cuaderno trabajos]], lo que escribió esos meses
   [[explorador]]             el explorador de especificaciones (explorador.js)
@@ -89,6 +90,8 @@ def _bloques(texto):
             out.append('<!--recortes-->'); continue
         if t in ('[[cuaderno pagina]]', '[[cuaderno trabajos]]'):   # el cuaderno de Marx de 1857: _manuscrito() y _trabajos()
             out.append(f'<!--{t[11:-2]}-->'); continue
+        if t == '[[registro]]':   # el registro de afirmaciones: lo arma _registro()
+            out.append('<!--registro-->'); continue
         if t == '[[explorador]]':
             out.append('<figure class="placa"><div class="explorador" id="explorador-especificaciones"></div></figure>'); continue
         m = re.match(r'^\[\[leyenda ([\w-]+)\]\]$', t)
@@ -342,6 +345,25 @@ def _figuras(h, lang, fuentes):
     return re.sub(r'<!--figura:([\w-]+)-->', f, h)
 
 
+def _registro(lang):
+    """El registro de afirmaciones: categorías, manifestaciones e interpretaciones (contenido/registro.yml). contrastes.js pone los números y el veredicto."""
+    d, q = textos_mapa(lang, 'registro'), html.escape
+    if not d: return ''
+    r, E, lec = d['rotulos'], {e['clave']: e for e in d['estados']}, _ir(lang, 'lectura', 'metodologia')
+    dl = lambda x, campos: '<dl>' + ''.join(f'<dt>{q(r[c])}</dt><dd>{q(str(x[c]))}</dd>' for c in campos if x.get(c)) + '</dl>'
+    enlace = lambda x: f'<p class="af-ir"><a href="{lec}#{x["donde"]}">{q(r["donde"])}</a></p>' if x.get('donde') else ''
+    h = '<div class="registro"><ul class="af-clave">' + ''.join(f'<li><span class="af-e e-{e["clave"]}">{q(e["nombre"])}</span> <span class="af-n" data-estado="{e["clave"]}"></span> {q(e["explica"])}</li>' for e in d['estados']) + '</ul>'
+    for g in d['grupos']:
+        h += f'<h3 id="registro-{g["clave"]}">{q(g["titulo"])}</h3><div class="af-cat">' + ''.join(f'<p class="af-c">{q(c["frase"])}</p><p class="af-p"><b>{q(r["porque"])}.</b> {q(c["porque"])}</p>' for c in g['categorias']) + '</div>'
+        for a in g['afirmaciones']:
+            h += (f'<details class="af" id="af-{a["clave"]}" data-af="{a["clave"]}"><summary><span class="af-f">{q(a["frase"])}</span><span class="af-e e-{a["estado"]}">{q(E[a["estado"]]["nombre"])}</span></summary>'
+                  f'<div class="af-m"><p class="af-v"><b>{q(r["mide"])}.</b> <span data-que="valor">—</span></p><p class="af-s" hidden><b>{q(r["segunda"])}.</b> <span data-que="segunda"></span></p><p class="af-x" hidden>{q(r["caida"])}</p></div>'
+                  + dl(a, ('aparece', 'oculta', 'contraste')) + enlace(a) + '</details>')
+    h += f'<h3 id="registro-interpretaciones">{q(d.get("titulo_interpretaciones", ""))}</h3>' + ''.join(f'<details class="af"><summary><span class="af-f">{q(x["frase"])}</span></summary>{dl(x, ("apoyo", "otra"))}{enlace(x)}</details>' for x in d['interpretaciones'])
+    h += f'<h3 id="registro-retiradas">{q(d.get("titulo_retiradas", ""))}</h3><p>{q(d.get("entrada_retiradas", ""))}</p>' + ''.join(f'<div class="af-r">{dl(x, ("decia", "datos", "ahora"))}</div>' for x in d['retiradas'])
+    return h + '</div>'
+
+
 def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
     """La portada: apertura con las cuatro puertas, el texto de presentación, las cifras, el índice de capítulos y el alcance."""
     q, i, tp, P = html.escape, tc['interfaz'], tc['portada'], ESTRUCTURA['portada']
@@ -480,6 +502,7 @@ def construir(dir_site=None):
                 sid = meta.get('id') or re.sub(r'^\d+-', '', os.path.splitext(os.path.basename(fn))[0])
                 oculta = ' hidden' if meta.get('oculta', '').lower() in ('si', 'sí', 'true', 'yes') else ''
                 clase = meta.get('clase', 'seccion')
+                if oculta and pagina in ('lectura', 'metodologia'): continue   # aquí una sección oculta no se publica: ni en la página ni en el índice
                 if meta.get('lugar') in lugares:
                     lugares[meta['lugar']].append(cuerpo); continue
                 secciones[sid] = {'cuerpo': cuerpo, 'menu': meta.get('menu', sid), 'clase': clase, 'oculta': bool(oculta)}
@@ -499,6 +522,7 @@ def construir(dir_site=None):
             plantilla = plantilla.replace('{{leyenda}}', _leyenda(dv, lang, tc, sube=sube)).replace('{{tierra}}', _tierra({'c': _vista(dv)}, lang, version, sube))
             contenido = '\n'.join(partes)
             if pagina == 'lectura': contenido = _figuras(contenido, lang, fuentes)
+            if '<!--registro-->' in contenido: contenido = contenido.replace('<!--registro-->', _registro(lang))
             guardar(plantilla.replace('{{contenido}}', contenido).replace('{{menu}}', '\n'.join(menu))
                     .replace('{{portada}}', '\n'.join(lugares['portada'])).replace('{{pie}}', '\n'.join(lugares['pie'])), pagina)
         _mapa(lang, base_c, base_p, destino, version)

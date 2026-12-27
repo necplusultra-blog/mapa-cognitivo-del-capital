@@ -1128,6 +1128,167 @@ content:
             label: "minerales"
             type: string
 
+  - name: registro
+    label: "Registro de afirmaciones"
+    type: file
+    path: contenido/registro.yml
+    format: yaml
+    description: "Metodología, sección 14c. Los números de cada afirmación los calcula el programa (sismografo/afirmaciones.py); aquí se editan los textos."
+    fields:
+      - name: rotulos
+        label: Rótulos
+        type: object
+        fields:
+          - name: aparece
+            label: Cómo aparece
+            type: string
+          - name: oculta
+            label: Qué oculta esa forma
+            type: string
+          - name: contraste
+            label: Qué la contradiría
+            type: string
+          - name: mide
+            label: Lo que miden las series hoy
+            type: string
+          - name: segunda
+            label: Otra medición
+            type: string
+          - name: donde
+            label: Enlace a la Lectura
+            type: string
+          - name: porque
+            label: Por qué no la decide una serie
+            type: string
+          - name: apoyo
+            label: En qué se apoya
+            type: string
+          - name: otra
+            label: Otra lectura posible
+            type: string
+          - name: decia
+            label: Decía
+            type: string
+          - name: datos
+            label: Los datos
+            type: string
+          - name: ahora
+            label: Ahora dice
+            type: string
+          - name: categorias
+            label: Categorías
+            type: string
+          - name: caida
+            label: Aviso si los datos dejan de sostenerla
+            type: string
+      - name: estados
+        label: Estados
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: Clave
+            type: string
+            description: "No cambiar."
+          - name: nombre
+            label: Nombre
+            type: string
+          - name: explica
+            label: Qué significa
+            type: text
+      - name: grupos
+        label: Grupos (los cinco pasos del hilo)
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: Clave
+            type: string
+            description: "No cambiar."
+          - name: titulo
+            label: Título
+            type: string
+          - name: categorias
+            label: Categorías
+            type: object
+            list: true
+            fields:
+              - name: frase
+                label: La categoría
+                type: text
+              - name: porque
+                label: Por qué no la decide una serie
+                type: text
+          - name: afirmaciones
+            label: Afirmaciones
+            type: object
+            list: true
+            fields:
+              - name: clave
+                label: Clave
+                type: string
+                description: "No cambiar: la une con su cálculo."
+              - name: frase
+                label: La afirmación
+                type: text
+              - name: donde
+                label: Ancla de la Lectura
+                type: string
+              - name: aparece
+                label: Cómo aparece
+                type: text
+              - name: oculta
+                label: Qué oculta esa forma
+                type: text
+              - name: contraste
+                label: Qué la contradiría
+                type: text
+                description: "Debe coincidir con la condición que comprueba el programa."
+              - name: estado
+                label: Estado
+                type: select
+                options: { values: [firme, una, criterio, indicio] }
+      - name: titulo_interpretaciones
+        label: Título de las interpretaciones
+        type: string
+      - name: interpretaciones
+        label: Interpretaciones
+        type: object
+        list: true
+        fields:
+          - name: frase
+            label: La interpretación
+            type: text
+          - name: apoyo
+            label: En qué se apoya
+            type: text
+          - name: otra
+            label: Otra lectura posible de los mismos datos
+            type: text
+          - name: donde
+            label: Ancla de la Lectura
+            type: string
+      - name: titulo_retiradas
+        label: Título de lo corregido
+        type: string
+      - name: entrada_retiradas
+        label: Entrada de lo corregido
+        type: text
+      - name: retiradas
+        label: Frases corregidas
+        type: object
+        list: true
+        fields:
+          - name: decia
+            label: Decía
+            type: text
+          - name: datos
+            label: Los datos
+            type: text
+          - name: ahora
+            label: Ahora dice
+            type: text
+
   - name: posible
     label: "El tiempo disponible que ya existe: figura"
     type: file
@@ -1907,6 +2068,167 @@ content:
           - name: minerales
             label: "minerales"
             type: string
+
+  - name: registro_en
+    label: "Registro de afirmaciones (inglés)"
+    type: file
+    path: contenido/en/registro.yml
+    format: yaml
+    description: "Metodología, sección 14c. Los números de cada afirmación los calcula el programa (sismografo/afirmaciones.py); aquí se editan los textos."
+    fields:
+      - name: rotulos
+        label: Rótulos
+        type: object
+        fields:
+          - name: aparece
+            label: Cómo aparece
+            type: string
+          - name: oculta
+            label: Qué oculta esa forma
+            type: string
+          - name: contraste
+            label: Qué la contradiría
+            type: string
+          - name: mide
+            label: Lo que miden las series hoy
+            type: string
+          - name: segunda
+            label: Otra medición
+            type: string
+          - name: donde
+            label: Enlace a la Lectura
+            type: string
+          - name: porque
+            label: Por qué no la decide una serie
+            type: string
+          - name: apoyo
+            label: En qué se apoya
+            type: string
+          - name: otra
+            label: Otra lectura posible
+            type: string
+          - name: decia
+            label: Decía
+            type: string
+          - name: datos
+            label: Los datos
+            type: string
+          - name: ahora
+            label: Ahora dice
+            type: string
+          - name: categorias
+            label: Categorías
+            type: string
+          - name: caida
+            label: Aviso si los datos dejan de sostenerla
+            type: string
+      - name: estados
+        label: Estados
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: Clave
+            type: string
+            description: "No cambiar."
+          - name: nombre
+            label: Nombre
+            type: string
+          - name: explica
+            label: Qué significa
+            type: text
+      - name: grupos
+        label: Grupos (los cinco pasos del hilo)
+        type: object
+        list: true
+        fields:
+          - name: clave
+            label: Clave
+            type: string
+            description: "No cambiar."
+          - name: titulo
+            label: Título
+            type: string
+          - name: categorias
+            label: Categorías
+            type: object
+            list: true
+            fields:
+              - name: frase
+                label: La categoría
+                type: text
+              - name: porque
+                label: Por qué no la decide una serie
+                type: text
+          - name: afirmaciones
+            label: Afirmaciones
+            type: object
+            list: true
+            fields:
+              - name: clave
+                label: Clave
+                type: string
+                description: "No cambiar: la une con su cálculo."
+              - name: frase
+                label: La afirmación
+                type: text
+              - name: donde
+                label: Ancla de la Lectura
+                type: string
+              - name: aparece
+                label: Cómo aparece
+                type: text
+              - name: oculta
+                label: Qué oculta esa forma
+                type: text
+              - name: contraste
+                label: Qué la contradiría
+                type: text
+                description: "Debe coincidir con la condición que comprueba el programa."
+              - name: estado
+                label: Estado
+                type: select
+                options: { values: [firme, una, criterio, indicio] }
+      - name: titulo_interpretaciones
+        label: Título de las interpretaciones
+        type: string
+      - name: interpretaciones
+        label: Interpretaciones
+        type: object
+        list: true
+        fields:
+          - name: frase
+            label: La interpretación
+            type: text
+          - name: apoyo
+            label: En qué se apoya
+            type: text
+          - name: otra
+            label: Otra lectura posible de los mismos datos
+            type: text
+          - name: donde
+            label: Ancla de la Lectura
+            type: string
+      - name: titulo_retiradas
+        label: Título de lo corregido
+        type: string
+      - name: entrada_retiradas
+        label: Entrada de lo corregido
+        type: text
+      - name: retiradas
+        label: Frases corregidas
+        type: object
+        list: true
+        fields:
+          - name: decia
+            label: Decía
+            type: text
+          - name: datos
+            label: Los datos
+            type: text
+          - name: ahora
+            label: Ahora dice
+            type: text
 
   - name: posible_en
     label: "El tiempo disponible que ya existe: figura (inglés)"

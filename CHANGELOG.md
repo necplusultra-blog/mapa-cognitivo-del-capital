@@ -15,6 +15,16 @@ Correcciones que salieron de una segunda crítica del sitio, hecha sobre la v2.1
 - **El comercio exterior pierde peso como vía de apropiación.** La Conclusión de la Lectura decía que la apropiación crece también por el comercio, y los datos del propio mapa dicen lo contrario: los países de altos ingresos reciben en neto el 25 % del plustrabajo mundial en 2000 y el 13,5 % en 2024. Corregido también en «Hacia el campo de las contratendencias».
 - En los textos y los gráficos se dice «cálculo» y no «especificación».
 
+Correcciones que salieron de contrastar todas las cifras de la Lectura con los datos (registro de afirmaciones, 26 de diciembre):
+
+- **La caída de la tasa de ganancia mundial no coincide con «la acumulación más acelerada de la historia del capital».** El capital fijo mundial crece un 4,0 % anual desde 2007, más que entre 1982 y 2007 (3,5 %), pero menos que entre 1960 y 1973 (5,5 %).
+- **Lo que los hogares de EE.UU. pagan a las finanzas** creció de la posguerra a 2000 (del 1,5 % al 9,5 % del plusvalor) y desde entonces casi no cambia. La Lectura hablaba de una porción creciente.
+- **Las revueltas de subsistencia** ocurren en economías de tasa de plusvalor más alta que las de las luchas en el trabajo, pero parecida a la del país mediano del mapa.
+- **China ya no es una región de composición del capital menor**: su capital por ocupado era la sexta parte de la media mundial en 2000 y en 2023 la supera.
+- **La concentración de la riqueza** medida por todo el patrimonio (World Inequality Database) crece mucho menos que la fortuna de los billonarios.
+- **Precisiones**: los minutos diarios de trabajo productivo por habitante (61, no 60); la masa neta, que hasta 2019 crecía entre un 9 y un 17 % cada siete años (decía 16); el aumento de África subsahariana desde 2015 (25 mil millones de horas; decía 22); la ganancia corporativa de EE.UU., comparada con la media de los años sesenta; y la tasa de 2025, que iguala la de 2000 porque la explotación también aumentó.
+- `sismografo/afirmaciones.py` comprueba en cada actualización si los datos siguen sosteniendo 35 afirmaciones del mapa y avisa en Actions si alguna deja de sostenerse.
+
 ## v2.1.0 (diciembre de 2026)
 
 Correcciones que salieron de una crítica del sitio hecha contra sí mismo el 25 de diciembre, y respuesta a las objeciones que dejó abiertas. Las decisiones sobre los textos teóricos son de Pablo Jiménez Cea.

@@ -1,0 +1,358 @@
+# Register of claims (methodology). The figures of each claim are calculated by sismografo/afirmaciones.py with every update; these are the texts.
+rotulos:
+  aparece: How it appears
+  oculta: What that form conceals
+  contraste: What would contradict it
+  mide: What the series measure today
+  segunda: Another measurement
+  donde: Where the Reading says it
+  porque: Why no series decides it
+  apoyo: What it rests on
+  otra: Another possible reading of the same data
+  decia: It said
+  datos: The data
+  ahora: It now says
+  categorias: Categories
+  caida: The data no longer support it
+estados:
+  - clave: firme
+    nombre: Firm
+    explica: A second source confirms it, or it holds under every criterion in dispute.
+  - clave: una
+    nombre: A single source
+    explica: The series support it, but this map has not checked it against other data.
+  - clave: criterio
+    nombre: Depends on the criterion
+    explica: The direction or the size changes with the way of measuring. The claim is valid only with that qualification.
+  - clave: indicio
+    nombre: Indication
+    explica: The difference exists in the data, but it is weak and could be due to chance.
+grupos:
+  - clave: jornada
+    titulo: The capitalist working day
+    categorias:
+      - frase: Surplus value is unpaid labour, and profit is the form in which that unpaid labour appears to capitals.
+        porque: National accounts record prices, wages and surpluses. None records unpaid labour, because in the wage form all labour appears as paid labour. The series comes after the critique of that form (Marx, 2018, ch. XVII).
+      - frase: Necessary labour cannot reach zero without abolishing the capital relation.
+        porque: It follows from what capital is, a relation that lives off the surplus labour of a class that has to reproduce itself. No series can show a zero or measure how far away it is (Marx, 2016a, pp. 278-284).
+    afirmaciones:
+      - clave: eeuu-forma
+        frase: The US rate of profit does not describe a linear fall. It declines from the post-war period to 1982 and then partly recovers.
+        donde: bifacetica
+        aparece: As the annual return on a capital valued in money.
+        oculta: That this return is surplus labour shared out. To capital, profit seems to arise equally from all the capital advanced.
+        contraste: That the median of the calculations were still below that of 1982 today.
+        estado: firme
+      - clave: eeuu-nivel
+        frase: Surplus value in the broad sense does not recover its rate of 1948. The profit appropriated by corporations does, in most calculations.
+        donde: bifacetica
+        aparece: As two rates of profit that seem to measure the same thing.
+        oculta: The difference between producing surplus value and appropriating it. Between the two stand unproductive labour, interest and rent.
+        contraste: That most calculations of surplus value in the broad sense reached the level of 1948.
+        estado: criterio
+      - clave: eeuu-2004-2016
+        frase: When the rate of surplus value stops rising, between 2004 and 2016, the rate of profit falls.
+        donde: campo
+        aparece: As a bad period for profitability.
+        oculta: That the main countertendency had come to a halt while the composition of capital kept rising.
+        contraste: That the rate fell in fewer than nine out of ten calculations. This is what happens if one starts counting in 2001, and so the claim depends on the period chosen.
+        estado: criterio
+      - clave: eeuu-explotacion
+        frase: In the US the rate of surplus value is higher than in 1982.
+        donde: seis-lecturas
+        aparece: As the distribution of income between wages and profits.
+        oculta: That no common product is being shared out. What is divided is the capitalist working day of those who produce.
+        contraste: That it were lower today than in 1982. It rises with both criteria of productive labour, but how much depends on whether those who manage and supervise are counted.
+        estado: criterio
+      - clave: eeuu-necesario
+        frase: Necessary labour has been compressed in the US since 1982.
+        donde: asintota
+        aparece: As productivity that grows more than wages.
+        oculta: That the time gained is not set free. It becomes surplus labour.
+        contraste: That necessary labour increased under any of the criteria of productive labour.
+        estado: firme
+      - clave: eeuu-jornada
+        frase: The increase in the productive power of labour did not shorten the full-time working week.
+        donde: tiempo-disponible
+        aparece: As a stable legal working day, a technical fact about employment.
+        oculta: The conversion of disposable time into surplus labour.
+        contraste: That the full-time week became appreciably shorter. Before 1979 the series of hours is extrapolated.
+        estado: una
+      - clave: eeuu-composicion
+        frase: The composition of capital falls between 1982 and 2000 and rises again afterwards.
+        donde: campo
+        aparece: As fixed capital per dollar of wages.
+        oculta: That the cheapening of the means of production offsets the rising composition only during one phase.
+        contraste: That it were still at or below the level of 2000 today.
+        estado: una
+      - clave: eeuu-masa
+        frase: The mass of surplus labour in the US grows, and it grows above all because there are more productive workers.
+        donde: masa
+        aparece: As economic growth and job creation.
+        oculta: That each new job is another working day from which surplus labour is extracted.
+        contraste: That the mass diminished, or that most of its increase came from greater exploitation per worker.
+        estado: una
+  - clave: simultaneas
+    titulo: Simultaneous working days
+    categorias:
+      - frase: Labour is productive when it is exchanged for capital and yields it surplus value, whatever the commodity it produces.
+        porque: Employment surveys classify occupations and industries. Deciding who counts is a decision about the relation in which people work, and so the map shows what happens under each criterion (Marx, 2025, pp. 94-101).
+      - frase: The mass of surplus value has two limits, the surplus labour that fits into one working day and the number of working days that capital sets to work at once.
+        porque: It is a determination of the form in which surplus value is produced. The series show from which of the two sides the mass grows in each period (Marx, 2018, pp. 368-373).
+    afirmaciones:
+      - clave: mundo-masa
+        frase: The world mass of surplus labour increases.
+        donde: masa
+        aparece: As hours of work multiplied by the part that does not return to wage workers.
+        oculta: That an hour worked in India and one worked in the US do not count the same on the world market. The sum is of exploited time, not of realised value.
+        contraste: That the mass were smaller than five years earlier, outside a passing crisis.
+        estado: firme
+      - clave: mundo-obreros
+        frase: The productive proletariat of the world increases.
+        donde: masa
+        aparece: As wage employment.
+        oculta: The expropriation behind it, that of people who can no longer live without selling their labour power. Nor does it record those who work for a capital without a money wage.
+        contraste: That there were fewer productive workers than three years earlier, outside a passing crisis.
+        estado: firme
+      - clave: mundo-expulsion
+        frase: The absolute expulsion of living labour exists in some industries and countries, but it does not become general.
+        donde: kurz
+        aparece: As the deindustrialisation of the old industrial economies.
+        oculta: That capital replaces, in other industries and other countries, the working days it eliminates in the industry of the centre.
+        contraste: That more than a quarter of the countries with tables by industry had fewer productive workers than in 2000.
+        estado: firme
+      - clave: mundo-explotacion
+        frase: The world rate of surplus value rises until the crisis of 2008 and then stagnates.
+        donde: masa
+        aparece: As a labour share of income that hardly changes.
+        oculta: Opposite movements that offset each other between countries. Besides, hours do not record the intensification of labour.
+        contraste: That it were more than 5% higher or lower today than in 2007. Since 2014 about 90% of the mass uses a labour share that the ILO estimates with models, so this is one of the least certain parts of the map.
+        estado: firme
+      - clave: mundo-neta
+        frase: Once the wear of fixed capital is deducted, the world mass has grown much more slowly since 2018.
+        donde: kurz
+        aparece: As depreciation, an accounting cost.
+        oculta: That a growing part of new labour only replaces the means of production with which labour is exploited.
+        contraste: That it grew at more than half the pace of 2000 to 2018. The result rests on the estimated depreciation of China and India.
+        estado: criterio
+      - clave: mundo-capital-obrero
+        frase: Setting a worker to work requires more and more capital.
+        donde: campo
+        aparece: As investment and modernisation.
+        oculta: That the condition for absorbing living labour is the same one that makes it relatively superfluous.
+        contraste: That capital per person employed stopped growing. It includes housing and public works, because the database does not separate them.
+        estado: una
+      - clave: china-relevo
+        frase: China has not increased the world mass since 2015, and other countries take over.
+        donde: china
+        aparece: As a Chinese slowdown and the growth of other markets.
+        oculta: The displacement of the reabsorption of surplus population towards other parts of the world.
+        contraste: That the mass produced in China exceeded its peak. The Chinese working day is a fixed assumption, so a change in hours would not be seen.
+        estado: una
+  - clave: reparto
+    titulo: The distribution of surplus value
+    categorias:
+      - frase: Distribution does not create surplus value. Trade, interest, rent and titles decide who keeps it.
+        porque: On the surface each income seems to have a source of its own, capital, land or labour. That all of them come out of surplus labour is a result of the critique of that appearance, not of a statistic (Marx, 2021, ch. XLVIII).
+    afirmaciones:
+      - clave: precios-valores
+        frase: Prices diverge from values in favour of the industries with more capital per unit of labour.
+        donde: transformacion
+        aparece: As more and less profitable industries.
+        oculta: That labour-intensive industries give up part of the surplus value they produce.
+        contraste: That the relation had the opposite sign in more than a fifth of the countries. The tables end in 2014.
+        estado: una
+      - clave: comercio-direccion
+        frase: In foreign trade, high-income countries receive more labour than they give.
+        donde: transformacion
+        aparece: As an exchange of equivalents in money.
+        oculta: The different hours behind one and the same price. Part of the difference is productivity and part is transferred surplus value, and these data do not separate them.
+        contraste: That the balance of those countries were negative in any year.
+        estado: firme
+      - clave: comercio-peso
+        frase: Since 2005 that transfer has lost weight relative to world surplus labour.
+        donde: conclusion
+        aparece: As an improvement in Asia’s terms of trade, above all China’s.
+        oculta: That China sells each hour of its labour at a higher price. China’s rate of surplus value, by contrast, has barely fallen.
+        contraste: That the proportion returned to the level of 2005.
+        estado: firme
+      - clave: apropiacion-eeuu
+        frase: In the US corporate profit grows more than the surplus value produced.
+        donde: bifacetica
+        aparece: As efficiency and good business results.
+        oculta: That it is partly surplus value that used to go to interest or to other capitals.
+        contraste: That corporate profit grew less than surplus value in the broad sense.
+        estado: una
+      - clave: ia
+        frase: A handful of artificial-intelligence corporations appropriates a disproportionate share of US profits.
+        donde: ia
+        aparece: As a reward for innovation.
+        oculta: The monopoly of a general condition of production, for which other capitals have to pay.
+        contraste: That their share fell below 10%. The accounts of these firms include profits made outside the US.
+        estado: una
+      - clave: titulos
+        frase: Titles to future surplus labour grow more than surplus labour.
+        donde: campo
+        aparece: As wealth that increases by itself.
+        oculta: That each title is a claim on labour that has not yet been performed.
+        contraste: That world stock markets were again worth less than in 2000 relative to a year’s surplus labour. They do not always rise, and in 2015 they stood below 2007.
+        estado: firme
+      - clave: hogares-finanzas
+        frase: US households pay finance far more than in the post-war period. Most of the increase took place before 2000.
+        donde: seis-lecturas
+        aparece: As the consumption of financial services.
+        oculta: Secondary exploitation, which falls on a wage already paid.
+        contraste: That the proportion fell below twice that of 1948. Measured by debt service, it has declined since 2007.
+        estado: criterio
+      - clave: billonarios
+        frase: The fortune of the billionaires grows far more than the surplus labour of the world.
+        donde: apropiacion
+        aparece: As the wealth of exceptional persons.
+        oculta: That it is the surplus labour of others, already appropriated or anticipated by the stock market.
+        contraste: That the proportion fell below twice that of 2000. Concentration measured by all wealth increases far less.
+        estado: criterio
+      - clave: renta-exterior
+        frase: Low- and middle-income economies pay abroad more profits, interest and rents than they receive.
+        donde: apropiacion
+        aparece: As the balance of payments.
+        oculta: That those payments come out of the surplus labour of their own working classes.
+        contraste: That the balance became positive.
+        estado: una
+      - clave: guerra
+        frase: Military spending absorbs a considerable part of world surplus labour every year.
+        donde: apropiacion
+        aparece: As public spending on security.
+        oculta: That it is paid for with surplus labour, and that the arms industry is also an industry in which surplus value is produced.
+        contraste: That in any year it fell below 5% of the world mass. The official figures of several states are incomplete.
+        estado: una
+  - clave: limites
+    titulo: The straining of the immanent limits
+    categorias:
+      - frase: Countertendencies are the form in which the tendency is realised.
+        porque: A series shows the result of both at once and cannot separate them. If the rate falls, it does not prove the law; if it rises, it does not refute it (Marx, 2021, pp. 277-280 and 297-307).
+    afirmaciones:
+      - clave: mundo-tasa
+        frase: The world rate of profit has fallen since 2007, and it falls in most countries.
+        donde: mundo
+        aparece: As a lower return on the capital of the whole economy, housing and public works included.
+        oculta: Which part of that capital is valorised and which is not. Nor does the database distinguish productive labour.
+        contraste: That the net rate recovered its level of 2007. The direction is the same in every measure; the size of the fall is not.
+        estado: criterio
+      - clave: mundo-tasa-acumulacion
+        frase: The rate falls more where capital accumulates most.
+        donde: mundo
+        aparece: As diminishing returns on investment.
+        oculta: That it does not fall because labour yields less. Labour yields more, and sets far more capital in motion.
+        contraste: That the fall were greater in the countries that accumulate least.
+        estado: una
+      - clave: mundo-acumulacion
+        frase: The fall in the world rate does not halt accumulation.
+        donde: mundo
+        aparece: As growth in investment.
+        oculta: That each capital accumulates more in order to make up in mass what it loses in rate.
+        contraste: That world fixed capital grew clearly more slowly than between 1982 and 2007.
+        estado: una
+      - clave: quiebres
+        frase: No year of rupture in the rate of profit is demonstrated by the series.
+        donde: quiebres
+        aparece: As a change of trend on a graph.
+        oculta: That a crisis is a restructuring of the capital relation, and this is studied in history and not in the fit of a line.
+        contraste: That a test correcting for the resemblance between one year and the next found a break.
+        estado: una
+  - clave: vida
+    titulo: The reproduction of life and class struggle
+    categorias:
+      - frase: What for capital is necessary labour is, for the working class, the reproduction of its life.
+        porque: The two sides are the same magnitude seen from two classes. Statistics record only one of them, the wage (Marx, 2016b, pp. 34-35).
+    afirmaciones:
+      - clave: jornadas-largas
+        frase: Hundreds of millions of people work 49 hours or more a week, although their proportion falls in most countries.
+        donde: asintota
+        aparece: As hours declared in a survey.
+        oculta: The intensity of labour, the second job and the hours that are not declared.
+        contraste: That their proportion rose in most countries.
+        estado: una
+      - clave: hambre
+        frase: There is hunger in a world that produces more than twice the food it needs.
+        donde: reproduccion
+        aparece: As scarcity, or as a problem of distribution.
+        oculta: That food is produced as a commodity and only reaches those who can pay for it.
+        contraste: That production did not cover the average requirement of the population. It counts plant calories, not diets.
+        estado: firme
+      - clave: cuidados
+        frase: The reproduction of labour power rests on unpaid labour performed above all by women.
+        donde: reproduccion
+        aparece: As the use of time in the household, outside the economy.
+        oculta: That without this labour there would be no labour power to sell, and that capital receives it free of charge.
+        contraste: That in more than one country out of twenty men devoted as much time to it as women.
+        estado: firme
+      - clave: suicidio
+        frase: Suicide does not increase mechanically with the rate of surplus value.
+        donde: reproduccion
+        aparece: As a national mortality rate.
+        oculta: The mediations between a social relation and a life that breaks. In poor countries, moreover, records are worse.
+        contraste: That the relation between countries were positive.
+        estado: una
+      - clave: revuelta-tasa
+        frase: Revolt does not break out where the national rate of profit falls most.
+        donde: antagonismo
+        aparece: As a protest with an immediate motive, the price of fuel or a law.
+        oculta: The general pressure of valorisation, which each economy transmits to its working class in its own way.
+        contraste: That before the episodes the rate fell more than in the rest of the countries.
+        estado: una
+      - clave: revuelta-subsistencia
+        frase: Subsistence revolts occur in economies with a higher rate of surplus value than those of the struggles at work.
+        donde: antagonismo
+        aparece: As riots over the price of food or transport.
+        oculta: That the price of labour power is also disputed in the market for the means of subsistence.
+        contraste: That the difference disappeared when new episodes were added.
+        estado: indicio
+titulo_interpretaciones: Interpretations
+interpretaciones:
+  - frase: The fall in the world rate is a reconstitution of the capital relation on a broader basis, not exhaustion.
+    apoyo: The mass of surplus labour, the number of productive workers and accumulation all keep growing.
+    otra: That it is a long depression postponed by credit, as Roberts or, in another way, Kurz maintain. The data rule out that the mass is diminishing; they do not decide how much debt sustains.
+    donde: mundo
+  - frase: Appropriation grows more than the production of surplus value at the centre of the system.
+    apoyo: The profit of US corporations, the value of titles and the fortune of the billionaires.
+    otra: That it is above all an effect of low interest rates and an expensive stock market, which a fall in prices would erase.
+    donde: conclusion
+  - frase: Artificial intelligence operates as a general condition of production, and the profit of those who monopolise it resembles a rent.
+    apoyo: The concentration of profits and investment in eight corporations.
+    otra: That it is the extra surplus value of the first to innovate, which competition will eventually eliminate.
+    donde: ia
+  - frase: Revolts express the class antagonism in the world reproduction of capital.
+    apoyo: What sets them off is, in many cases, the wage or the price of the means of subsistence.
+    otra: That the political regime explains them better. Most of the episodes in the record have a political trigger.
+    donde: antagonismo
+  - frase: Contemporary capitalism is a borderline stage, in which capital only reproduces itself by straining its immanent limits to the utmost.
+    apoyo: The articulation of the countertendencies shown by the five groups.
+    otra: That it is a long phase of adjustment, to be followed by a new expansion. The Conclusion of the Reading says which facts would prove that right.
+    donde: conclusion
+titulo_retiradas: What the data obliged us to correct
+entrada_retiradas: These sentences were on the site, and the series did not support them as they were written.
+retiradas:
+  - decia: The world rate of surplus value has fallen since 2007.
+    datos: The peak of 2007 came from the data for China, measured in only three years and with an accounting change.
+    ahora: It rises until the crisis of 2008 and then stagnates.
+  - decia: Appropriation also grows through foreign trade.
+    datos: What high-income countries receive has lost weight since 2005.
+    ahora: It grows through monopolies and titles, not through foreign trade.
+  - decia: The fall in the world rate coincides with the most rapid accumulation in the history of capital.
+    datos: World fixed capital grew faster between 1960 and 1973.
+    ahora: Accumulation does not stop, and it is somewhat faster than between 1982 and 2007.
+  - decia: Households pay finance a growing portion of their income.
+    datos: What they pay has hardly changed since 2000, and the servicing of their debts has declined since 2007.
+    ahora: The increase runs from the post-war period to 2000.
+  - decia: Subsistence revolts occur in economies with a higher rate of surplus value.
+    datos: It is higher than that of the countries with struggles at work, but equal to that of the median country.
+    ahora: It compares only the two forms of struggle.
+  - decia: The mass of surplus labour in the US is multiplied by eight.
+    datos: What is multiplied by eight is the purchasing power of surplus value since 1948. Surplus labour is multiplied by a little over two since 1972.
+    ahora: It distinguishes material wealth from labour time.
+  - decia: The new population is absorbed in regions of lower composition of capital.
+    datos: China’s capital per person employed already exceeds the world average.
+    ahora: It was so in 2000. In China that condition has disappeared.
+  - decia: The breaks in the rate of profit mark changes of epoch.
+    datos: The detector finds the same breaks in simulated series that have none.
+    ahora: The years describe the shape of the series and do not demonstrate a rupture.

@@ -1,6 +1,16 @@
 // Pruebas de resistencia: llena las cifras ({{.cx-…}}) y las tablas (t-cx-…) de «Objeciones y pruebas» (metodología) y de los capítulos, con data/contrastes.json.
 (() => {
   const EN = document.documentElement.lang.startsWith('en'), base = EN ? '../data/' : (/\/descargas\//.test(location.pathname) ? '../data/' : 'data/');
+  if (document.querySelector('[data-af]')) fetch(base + 'afirmaciones.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((A) => {   // registro de afirmaciones: cifras de hoy y veredicto
+    if (!A) return;
+    document.querySelectorAll('[data-af]').forEach((d) => {
+      const a = A[d.dataset.af], l = EN ? 'en' : 'es'; if (!a) return;
+      d.querySelector('[data-que="valor"]').textContent = a.valor[l];
+      if (a.segunda) { const s = d.querySelector('.af-s'); s.hidden = false; s.querySelector('[data-que]').textContent = a.segunda.valor[l]; }
+      if (!a.ok) { d.classList.add('caida'); d.querySelector('.af-x').hidden = false; }
+    });
+    document.querySelectorAll('[data-estado]').forEach((e) => { e.textContent = '(' + document.querySelectorAll('summary .e-' + e.dataset.estado).length + ').'; });
+  }).catch(() => {});
   if (!document.querySelector('[class^="cx-"],[id^="t-cx-"]')) return;
   const n = (v, d = 0) => v == null ? '—' : v.toLocaleString(EN ? 'en-GB' : 'es-CL', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: Math.abs(v) >= 1000 });
   const p = (v, d = 0) => n(v, d) + (EN ? '%' : '\u00a0%'), s = (v, d = 0) => (v > 0 ? '+' : v < 0 ? '−' : '') + n(Math.abs(v), d), sp = (v, d) => s(v, d) + (EN ? '%' : '\u00a0%');
