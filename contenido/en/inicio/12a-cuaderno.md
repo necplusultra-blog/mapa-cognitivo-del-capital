@@ -22,6 +22,8 @@ Today the notebook does not record a general crisis, but a mismatch. Among the h
 
 New homes do not find buyers, failures pile up and the stock market is worth almost forty years of earnings. But credit is extended to large companies as if there were no risk, and layoffs have not arrived. Marx noted a similar asymmetry: he expected the money crisis to pass over into industry, and his notebooks show, week by week, that it was easing. That is why the record also matters when it contradicts what is expected.
 
+That there is no general crisis does not mean that there is no crisis. The [Reading](reading.html#crisis-actual) deals with a longer one, that of a capital that grows faster than the surplus labour that valorises it.
+
 ### Failures by country
 
 How many companies failed over the last four quarters with data, compared with a normal year before the pandemic (the average for 2015 to 2019). In most countries there are more, and in some, many more. During the pandemic, public loans and moratoria kept open companies that would have closed: part of what can be seen here may be a postponed devaluation.

@@ -36,6 +36,8 @@ oculta: false
 - Dyer-Witheford, N., Kjøsen, A. M. y Steinhoff, J. (2024). *Poder inhumano. Inteligencia artificial y el futuro del capitalismo*. Buenos Aires: Prometeo.
 - Eurofound (2007). *Fourth European Working Conditions Survey*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
 - Eurofound (2025). *European Working Conditions Survey 2024: Overview report*. Luxemburgo: Oficina de Publicaciones de la Unión Europea.
+- FMI (2022). *2022 Global Debt Monitor*. Washington: Fondo Monetario Internacional. https://www.imf.org/-/media/files/conferences/2022/12/global-debt-monitor-2022.pdf
+- FMI (2025, 17 de septiembre). Global debt remains above 235% of world GDP. *IMF Blog*. https://www.imf.org/en/blogs/articles/2025/09/17/global-debt-remains-above-235-of-world-gdp
 - Fortunati, L. (2019). *El arcano de la reproducción. Amas de casa, prostitutas, obreros y capital*. Madrid: Traficantes de Sueños.
 - Heinrich, M. (1999). Untergang des Kapitalismus? Die «Krisis» und die Krise. *Streifzüge*, 1/1999, 1–5.
 - Heinrich, M. (2013). Crisis Theory, the Law of the Tendency of the Profit Rate to Fall, and Marx's Studies in the 1870s. *Monthly Review*, 64(11).

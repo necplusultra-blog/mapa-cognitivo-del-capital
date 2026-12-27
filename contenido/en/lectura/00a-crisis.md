@@ -1,0 +1,25 @@
+---
+seccion: "00a The crisis of contemporary capitalism"
+menu: "The crisis of contemporary capitalism"
+id: crisis-actual
+oculta: false
+---
+## The crisis of contemporary capitalism: what the empirical data say about the current crisis of the capitalist mode of production
+
+In the first place, never has so much surplus labour been extracted as today: 2,036 billion hours in 2025, 28% more than in 2007. The crisis of contemporary capitalism does not come, then, from the capitalist mode of production lacking surplus labour with which to valorise capital. Rather, the crisis originates in the fact that the capital already accumulated grows much faster than the surplus labour that valorises it. Marx (2021, pp. 322-333) called this situation overaccumulation. It is not absolute, because the global mass of surplus value is still increasing (Marx, 2021, ch. XV).
+
+[[figura tijera]]
+
+**Capital runs ahead of surplus labour.** Between 2007 and 2023, the world’s fixed capital increased by 80% and the mass of surplus labour by 26%. This is a manifestation of the rapid scientisation of the present capitalist mode of production. China explains a good part of the distance: there capital was multiplied by five and the mass grew by 13%. Without China the scissors in the graph are narrower, 51% against 32%, but they do not close.
+
+**The rate of profit has not recovered.** The crisis of the 1970s brought the net world rate down to 7.6% in 1982, and the restructuring that followed raised it to 9.1% in 2005. After 2008 there was nothing of the kind: 6.8% in 2009 and 5.2% in 2023. The United States is a partial exception. Between 2009 and 2025 the rate of profit of its non-financial corporations rises by 37%, and that of surplus value in the broad sense by 10%.
+
+**The countertendencies still sustain the increase in the global mass of surplus value.** The degree of exploitation increased considerably until the crisis. In the US, the necessary labour of production workers fell from 12.6 hours out of every 40 in 1982 to 10.0 in 2007. On a world scale, the rate of surplus value went from 1.93 in 2000 to 2.16 in 2007. Since then it has hardly moved: 2.12 in 2025. The means of subsistence continued to become cheaper, but the average real wage grew at the same pace as productivity, by 32% between 2007 and 2023. That is why surplus labour grows today, above all, because more workers are employed, almost all of them outside the centre. Of every hundred hours added since 2007, 36 come from India, 11 from China, 45 from the rest of the low- and middle-income countries and only 8 from the high-income ones. And setting each worker to work requires more capital than before.
+
+**What is not produced is anticipated.** World stock markets were equivalent to a little over three times a year’s surplus labour in 2007, and to four times in 2025. World debt went from 195% of output in 2007 to a little over 235% in 2024 (IMF, 2022 and 2025). These are claims on (surplus) labour that has not yet been performed. The hypothesis of this map is that this anticipation postpones the devaluation of capital that the crisis of 2008 demanded.
+
+**That is why it does not take the form of an absolute collapse of the capitalist mode of production.** At the end of 2026 US unemployment insurance claims are, in proportion to the number of people employed, at their lowest level since 1967, and large companies borrow as if there were no risk. At the same time, bankruptcies exceed their normal level in eleven of fifteen countries and the US stock market is worth thirty-nine years of earnings ([Crisis notebook](crisis-notebook.html)).
+
+**The crisis falls upon life.** More than twice the food needed is produced, and 659 million people suffer hunger. Hundreds of millions more, 588, work 49 hours or more a week. Military spending absorbs about 8% of world surplus labour. Hunger is perpetuated in the midst of abundance, while the repressive power of established society grows and the dynamic of continuous escalation between the powers feeds the growth of the military-industrial complex. The perpetuation of capital becomes inseparable from a permanent state of war. At the same time, there is an increase in the time potentially disposable for society as a whole and for each individual, which is appropriated by capital as surplus labour. What capital compresses as necessary labour is, for the working class, the reproduction of its life. Its cheapening raised the degree of exploitation considerably until the crisis of 2008, and has kept it at that level since then.
+
+**What the data do not say.** They do not say when this crisis ends, nor that it must end in a collapse. They show movements that coincide in time; that one causes the other is an interpretation. There are, moreover, two weak points: the capital measured includes housing and public works, and since 2014 the world rate of surplus value depends mostly on ILO estimates. The [Conclusion](#conclusion) says which facts would prove this reading wrong.

@@ -36,6 +36,8 @@ menu: References
 - Eurofound (2007). *Fourth European Working Conditions Survey*. Luxembourg: Publications Office of the European Union.
 - Eurofound (2025). *European Working Conditions Survey 2024: Overview report*. Luxembourg: Publications Office of the European Union.
 - Fortunati, L. (2019). *El arcano de la reproducción. Amas de casa, prostitutas, obreros y capital*. Madrid: Traficantes de Sueños.
+- IMF (2022). *2022 Global Debt Monitor*. Washington: International Monetary Fund. https://www.imf.org/-/media/files/conferences/2022/12/global-debt-monitor-2022.pdf
+- IMF (2025, 17 September). Global debt remains above 235% of world GDP. *IMF Blog*. https://www.imf.org/en/blogs/articles/2025/09/17/global-debt-remains-above-235-of-world-gdp
 - Heinrich, M. (1999). Untergang des Kapitalismus? Die ‘Krisis’ und die Krise. *Streifzüge*, 1/1999, 1–5.
 - Heinrich, M. (2013). Crisis Theory, the Law of the Tendency of the Profit Rate to Fall, and Marx's Studies in the 1870s. *Monthly Review*, 64(11).
 - Heinrich, M. (2014). *Die Wissenschaft vom Wert* (6th ed.). Münster: Westfälisches Dampfboot.

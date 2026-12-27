@@ -22,6 +22,8 @@ Hoy el cuaderno no registra una crisis general, sino un desajuste. Están entre 
 
 Las viviendas nuevas no encuentran comprador, las quiebras se acumulan y la bolsa vale casi cuarenta años de ganancias. Pero el crédito a las grandes empresas presta como si no hubiera riesgo y los despidos no han llegado. Marx anotó una asimetría parecida: esperaba que la crisis del dinero pasara a la industria, y sus cuadernos muestran, semana a semana, que cedía. Por eso el registro vale también cuando contradice lo que se espera.
 
+Que no haya una crisis general no quiere decir que no haya crisis. La [Lectura](lectura.html#crisis-actual) trata de otra más larga, la del capital que crece más rápido que el plustrabajo que lo valoriza.
+
 ### Quiebras por país
 
 Cuántas empresas quebraron en los últimos cuatro trimestres con datos, comparado con un año normal de antes de la pandemia (el promedio de 2015 a 2019). En la mayoría de los países son más, y en algunos muchas más. Durante la pandemia, los créditos públicos y las moratorias mantuvieron abiertas empresas que habrían cerrado: parte de lo que se ve puede ser una desvalorización aplazada.

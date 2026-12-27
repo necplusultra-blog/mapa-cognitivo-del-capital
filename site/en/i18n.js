@@ -146,6 +146,7 @@ window.TRAD_EN = {
   // Guerra y armas (inicio §10e)
   'Gasto militar mundial (mil millones de USD corrientes)': 'World military expenditure (current US$ bn)', 'Gasto militar mundial, 2000 en adelante': 'World military expenditure, 2000 onwards',
   'Equivalente en horas del gasto militar, como parte de la masa mundial de plustrabajo (%)': 'Military expenditure in hours, as a share of the world mass of surplus labour (%)',
+  'Capital fijo': 'Fixed capital', 'Capital fijo y masa de plustrabajo del mundo': 'Fixed capital and mass of surplus labour of the world',
   'Gasto militar, en % de la masa de plustrabajo': 'Military spending, % of the mass of surplus labour', 'Los cálculos de la tasa de ganancia de EE.UU., una línea cada uno': 'The calculations of the US rate of profit, one line each', 'Tasa de ganancia de EE.UU., mediana de las especificaciones': 'US rate of profit, median of the specifications', 'Masa de plusvalor de EE.UU. en poder de compra': 'US mass of surplus value in purchasing power', 'Obreros productivos de EE.UU.': 'Productive workers in the US', 'Asalariados productivos del mundo': 'Productive wage workers of the world',
   'Gasto militar ÷ μ̄, % de la masa bruta': 'Military expenditure ÷ μ̄, % of the gross mass', 'Gasto militar en horas como parte de la masa de plustrabajo': 'Military expenditure in hours as a share of the mass of surplus labour',
   // Antagonismo de clase (§10f)
