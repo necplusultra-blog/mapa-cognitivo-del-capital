@@ -17,6 +17,7 @@ menu: Reproducción de la vida
 ### Indigencia y vivienda
 
 - [[archivo indigencia_paises.csv]] Población bajo las líneas de 3,00, 4,20 y 8,30 dólares diarios (Banco Mundial).
+- [[archivo nivel_de_vida.csv]] Pobreza, hambre y esperanza de vida en el mundo, China, India, Vietnam, Asia meridional y África subsahariana, desde 1960 (Banco Mundial).
 - [[archivo vivienda_paises.csv]] Personas sin hogar y sobrecarga del costo de la vivienda por país (OCDE).
 
 ### Salud mental y suicidio

@@ -293,6 +293,13 @@ grupos:
         oculta: That food is produced as a commodity and only reaches those who can pay for it.
         contraste: That production did not cover the average requirement of the population. It counts plant calories, not diets.
         estado: firme
+      - clave: nivel-de-vida
+        frase: A large part of the working class leaves extreme misery while its exploitation increases.
+        donde: nivel-de-vida
+        aparece: As proof that capital shares out the wealth that grows.
+        oculta: That the standard of living can rise while surplus labour grows faster, and that almost all the improvement takes place in China and South Asia.
+        contraste: That poverty fell only where or when the rate of surplus value falls. The line chosen matters. With 8.30 dollars, the number of poor people outside China increases.
+        estado: criterio
       - clave: cuidados
         frase: The reproduction of labour power rests on unpaid labour performed above all by women.
         donde: reproduccion
@@ -339,8 +346,12 @@ interpretaciones:
     apoyo: What sets them off is, in many cases, the wage or the price of the means of subsistence.
     otra: That the political regime explains them better. Most of the episodes in the record have a political trigger.
     donde: antagonismo
-  - frase: Contemporary capitalism is a borderline stage, in which capital only reproduces itself by straining its immanent limits to the utmost.
-    apoyo: The articulation of the countertendencies shown by the five groups.
+  - frase: The improvement in the standard of living in China is due to the historical consequences of its revolution, and there lies the possible crack in the capital relation.
+    apoyo: The distance from India, the trajectory of Vietnam and the state of health before the reforms.
+    otra: That it is explained by export-led industrialisation, as in South Korea and Taiwan.
+    donde: china
+  - frase: Borderline capitalism is a new historical stage, in which the immanent limits of capital are strained to the utmost and its countertendencies at the same time hold back its radical transformation.
+    apoyo: The articulation of the countertendencies shown by the five groups, and the material wealth that would already make it possible to abolish hunger and misery.
     otra: That it is a long phase of adjustment, to be followed by a new expansion. The Conclusion of the Reading says which facts would prove that right.
     donde: conclusion
 titulo_retiradas: What the data obliged us to correct

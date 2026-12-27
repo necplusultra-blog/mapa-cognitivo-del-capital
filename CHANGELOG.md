@@ -31,7 +31,10 @@ Correcciones que salieron de contrastar todas las cifras de la Lectura con los d
 - **Proletarización y sobrepoblación relativa** en la sección sobre la crisis, con una figura y datos nuevos de la OIT: asalariados, trabajo por cuenta propia y familiar, y personas que quieren un empleo y no lo tienen. El cálculo reparte el aumento de los asalariados entre la población, el empleo y el paso al trabajo asalariado. Descargas nuevas: `proletarizacion_mundo.csv` y `proletarizacion_descomposicion.csv`.
 - **Registro de afirmaciones**: dos más (37 en total). El capital crece más rápido que el plustrabajo, también si se mide en trabajo y no como volumen (entre un 37 y un 86 %, frente a un 26 %); y la tasa mundial no se recupera después de 2008 como después de 1982.
 - **Términos completos** en todos los textos: «jornada laboral», «composición del capital», «grado de explotación», «relaciones sociales de producción», «antagonismo de clase», «lucha de clases».
-- `sismografo/afirmaciones.py` comprueba en cada actualización si los datos siguen sosteniendo 35 afirmaciones del mapa y avisa en Actions si alguna deja de sostenerse.
+- **La hipótesis del capitalismo limítrofe**, en la Conclusión de la Lectura, tiene una formulación nueva, de Pablo Jiménez Cea: un estadio histórico que tensa al máximo los límites inmanentes del capital y a la vez frena su transformación radical. Cambian también los tres hechos que le quitarían apoyo y su tabla en «Objeciones y pruebas».
+- **Dónde bajó la pobreza**: cerca de dos tercios de la baja de la pobreza extrema desde 1990 ocurrieron en China; con la línea de 8,30 dólares, fuera de China el número de pobres aumentó. La sección sobre China dice por qué el nivel de vida y la explotación pueden subir a la vez, y propone como hipótesis que allí se debe a las consecuencias históricas de la revolución. Descarga nueva: `nivel_de_vida.csv`.
+- **Menús**: en el Globo y en el Mapa, el texto y los mandos se dibujaban encima de los menús abiertos. Avisado por Pablo Jiménez Cea.
+- `sismografo/afirmaciones.py` comprueba en cada actualización si los datos siguen sosteniendo 38 afirmaciones del mapa y avisa en Actions si alguna deja de sostenerse.
 
 ## v2.1.0 (diciembre de 2026)
 

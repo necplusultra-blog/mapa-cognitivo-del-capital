@@ -17,6 +17,7 @@ menu: Reproduction of life
 ### Destitution and housing
 
 - [[archivo indigencia_paises.csv]] Population below the lines of 3.00, 4.20 and 8.30 dollars a day (World Bank).
+- [[archivo nivel_de_vida.csv]] Poverty, hunger and life expectancy in the world, China, India, Vietnam, South Asia and sub-Saharan Africa, since 1960 (World Bank).
 - [[archivo vivienda_paises.csv]] Homelessness and housing cost overburden by country (OECD).
 
 ### Mental health and suicide

@@ -37,6 +37,27 @@ def descargar():
     return pd.read_csv(CACHE) if os.path.exists(CACHE) else pd.DataFrame()
 
 
+NIVEL = {'SI.POV.DDAY': 'pobreza_300_pct', 'SI.POV.UMIC': 'pobreza_830_pct', 'SN.ITK.DEFC.ZS': 'subalimentacion_pct', 'SP.DYN.LE00.IN': 'esperanza_vida', 'SP.POP.TOTL': 'poblacion'}
+CACHE_NIVEL = os.path.join(DIR, 'banco_mundial_nivel_de_vida.csv')
+
+
+def nivel_de_vida(dir_res, descarga=False):
+    """Dónde bajó la pobreza (27 dic. 2026; pedido de Pablo): series largas del mundo, China, India, Vietnam, Asia meridional y África subsahariana."""
+    if descarga or not os.path.exists(CACHE_NIVEL):
+        try:
+            filas = []
+            for ind, nombre in NIVEL.items():
+                req = urllib.request.Request(f'https://api.worldbank.org/v2/country/WLD;CHN;IND;VNM;SAS;SSF/indicator/{ind}?format=json&per_page=5000&date=1960:2027', headers={'User-Agent': 'Mozilla/5.0 mapa-cognitivo-del-capital'})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    filas += [dict(iso3=x['countryiso3code'], anio=int(x['date']), serie=nombre, valor=float(x['value'])) for x in json.loads(r.read())[1] or [] if x['value'] is not None]
+            pd.DataFrame(filas).to_csv(CACHE_NIVEL, index=False, float_format='%.6g')
+        except Exception as e:  # noqa: BLE001
+            print('Banco Mundial (nivel de vida): se usa la copia guardada', repr(e))
+    P = pd.read_csv(CACHE_NIVEL).pivot_table(index=['iso3', 'anio'], columns='serie', values='valor').reset_index()
+    for a, b in (('pobreza_300_pct', 'pobreza_300_mill'), ('pobreza_830_pct', 'pobreza_830_mill'), ('subalimentacion_pct', 'subalimentados_mill')): P[b] = P[a] * P.poblacion / 1e8
+    P.to_csv(os.path.join(dir_res, 'nivel_de_vida.csv'), index=False, float_format='%.6g'); return P
+
+
 def _n(x, d=1):
     return None if x is None or pd.isna(x) or (isinstance(x, float) and not np.isfinite(x)) else round(float(x), d)
 
@@ -48,6 +69,7 @@ def construir(dir_res=None, dir_site=None, descarga=False):
     if W.empty: return None
     P = W.pivot_table(index=['iso3', 'anio'], columns='serie', values='valor').reset_index()
     P.to_csv(os.path.join(dir_res, 'indigencia_paises.csv'), index=False, float_format='%.6g')
+    nivel_de_vida(dir_res, descarga)
     mundo = P[P.iso3 == 'WLD'].sort_values('anio')
     serie = [dict(anio=int(r.anio), p300=_n(r.pobreza_300_pct), p420=_n(r.pobreza_420_pct), p830=_n(r.pobreza_830_pct),
                   n300=_n(r.pobreza_300_pct * r.poblacion / 1e8, 0), n830=_n(r.pobreza_830_pct * r.poblacion / 1e8, 0))

@@ -34,3 +34,8 @@ header > .otras { position: relative; margin-right: auto !important; margin-left
 @media (max-width: 380px) { .pagina-globo #barra button { padding-left: 5px; padding-right: 5px; } }
 @media print { .otras, .flecha { display: none; } .deslizable { -webkit-mask-image: none !important; mask-image: none !important; } }
 @media (prefers-reduced-motion: reduce) { .pestanas *, .menu { transition: none; } }
+
+/* con un menú abierto, la barra va delante de todo lo demás: en el Globo y el Mapa comparte plano con el texto y los mandos,
+   que se dibujan después y quedaban encima. En una ventana baja, la lista de capítulos se desplaza. */
+header:has(.caps[open]), header:has(.desplegable:not([hidden])) { z-index: 8 !important; }
+.pestanas .caps ol { max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(233,207,155,.5) transparent; }

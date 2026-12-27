@@ -345,6 +345,14 @@ def hambre():
                 segunda=dict(ok=q > 0, valor=T('{0:0} millones de personas viven con menos de tres dólares diarios en {1} (Banco Mundial).', '{0:0} million people live on less than three dollars a day in {1} (World Bank).', q, u)))
 
 
+@prueba('nivel-de-vida')
+def nivel_de_vida():
+    v = R('nivel_de_vida'); p = lambda i, c='pobreza_300_mill': v[v.iso3 == i].dropna(subset=[c]).set_index('anio')[c]; w, c, e = p('WLD'), p('CHN'), _mundo().e_horas; u, f = _fin(w), _fin(e); q = c.iloc[-1] if _fin(c) >= u - 4 else float('nan')
+    w8, c8 = p('WLD', 'pobreza_830_mill'), p('CHN', 'pobreza_830_mill'); z = max(set(w8.index) & set(c8.index)); r0, r1 = w8[1990] - c8[1990], w8[z] - c8[z]
+    return dict(ok=w[u] < w[2000] and e[f] > e[2000], valor=T('Con menos de tres dólares diarios vivían {0:0} millones de personas en 2000 y {1:0} en {2}. La tasa de plusvalor mundial pasó de {3:2} a {4:2} en {5}.', '{0:0} million people lived on less than three dollars a day in 2000 and {1:0} million in {2}. The world rate of surplus value went from {3:2} to {4:2} in {5}.', w[2000], w[u], u, e[2000], e[f], f),
+                segunda=dict(ok=bool(r1 > r0), valor=T('El {0:0} % de la baja desde 1990 ocurrió en China. Con la línea de 8,30 dólares, fuera de China el número pasó de {1:0} a {2:0} millones ({3}).', '{0:0}% of the fall since 1990 took place in China. With the line of 8.30 dollars, outside China the number went from {1:0} to {2:0} million ({3}).', 100 * (c[1990] - q) / (w[1990] - w[u]), r0, r1, z)))
+
+
 @prueba('cuidados')
 def cuidados():
     c = R('mujeres_cuidados'); r = json.load(open(os.path.join(_C['site'], 'data', 'mujeres.json')))['resumen']; n = int((c.h_m > c.h_h).sum())

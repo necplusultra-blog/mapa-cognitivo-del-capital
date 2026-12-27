@@ -85,11 +85,11 @@ Basu, Huato, Jauregui and Wasner (2025) calculate the world rate between 1960 an
 
 ### 9. ‘The hypothesis cannot be contradicted’
 
-The [Conclusion of the Reading](lectura.html#conclusion) proposes three facts that, if sustained for ten years, would take support away from the hypothesis of borderline capitalism. This is where they stand today:
+The [Conclusion of the Reading](lectura.html#conclusion) proposes three facts: any one of them, sustained for ten years, would take support away from the hypothesis of borderline capitalism. This is where they stand today:
 
 [[tabla t-cx-hip: It would speak against it if… | Today]]
 
-The second series moves in the direction of the hypothesis: the profits of US corporations (their net operating surplus, interest included) were equivalent to {{.cx-h-ap0}} of the surplus value produced in 1982, and to {{.cx-h-ap1}} today.
+Another series accompanies the hypothesis, without deciding it: the profits of US corporations (their net operating surplus, interest included) were equivalent to {{.cx-h-ap0}} of the surplus value produced in 1982, and to {{.cx-h-ap1}} today.
 
 ### 10. ‘A machine made it and nobody has reviewed it’
 

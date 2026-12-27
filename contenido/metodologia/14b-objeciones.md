@@ -85,11 +85,11 @@ Basu, Huato, Jauregui y Wasner (2025) calculan la tasa mundial entre 1960 y 2019
 
 ### 9. «La hipótesis no se puede contradecir»
 
-La [Conclusión de la Lectura](lectura.html#conclusion) propone tres hechos que, sostenidos durante diez años, le quitarían apoyo a la hipótesis del capitalismo limítrofe. Así están hoy:
+La [Conclusión de la Lectura](lectura.html#conclusion) propone tres hechos: uno solo, sostenido durante diez años, le quitaría apoyo a la hipótesis del capitalismo limítrofe. Así están hoy:
 
 [[tabla t-cx-hip: Hablaría en contra que… | Hoy]]
 
-La segunda serie va en la dirección de la hipótesis: las ganancias de las corporaciones de EE.UU. (su excedente neto de explotación, intereses incluidos) equivalían al {{.cx-h-ap0}} del plusvalor producido en 1982, y hoy al {{.cx-h-ap1}}.
+Otra serie acompaña a la hipótesis, sin decidirla: las ganancias de las corporaciones de EE.UU. (su excedente neto de explotación, intereses incluidos) equivalían al {{.cx-h-ap0}} del plusvalor producido en 1982, y hoy al {{.cx-h-ap1}}.
 
 ### 10. «Lo hizo una máquina y nadie lo ha revisado»
 

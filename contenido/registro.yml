@@ -293,6 +293,13 @@ grupos:
         oculta: Que el alimento se produce como mercancía y sólo llega a quien puede pagarlo.
         contraste: Que la producción no alcanzara para la necesidad media de la población. Cuenta calorías vegetales, no dietas.
         estado: firme
+      - clave: nivel-de-vida
+        frase: Una gran parte de la clase obrera sale de la miseria extrema mientras aumenta su explotación.
+        donde: nivel-de-vida
+        aparece: Como prueba de que el capital reparte la riqueza que crece.
+        oculta: Que el nivel de vida puede subir y el plustrabajo crecer más, y que casi toda la mejora ocurre en China y en Asia meridional.
+        contraste: Que la pobreza bajara sólo donde o cuando baja la tasa de plusvalor. La línea elegida importa. Con 8,30 dólares, fuera de China el número de pobres aumenta.
+        estado: criterio
       - clave: cuidados
         frase: La reproducción de la fuerza de trabajo descansa en un trabajo sin pago que hacen sobre todo las mujeres.
         donde: reproduccion
@@ -339,8 +346,12 @@ interpretaciones:
     apoyo: Lo que las detona es, en muchos casos, el salario o el precio de los medios de subsistencia.
     otra: Que las explique mejor el régimen político. La mayoría de los episodios del registro tiene un detonante político.
     donde: antagonismo
-  - frase: El capitalismo contemporáneo es un estadio limítrofe, en el que el capital sólo se reproduce tensionando al máximo sus límites inmanentes.
-    apoyo: La articulación de las contratendencias que muestran los cinco grupos.
+  - frase: La mejora del nivel de vida en China se debe a las consecuencias históricas de su revolución, y ahí está la posible grieta en la relación de capital.
+    apoyo: La distancia con India, la trayectoria de Vietnam y la salud anterior a las reformas.
+    otra: Que la explique la industrialización exportadora, como en Corea del Sur y Taiwán.
+    donde: china
+  - frase: El capitalismo limítrofe es un nuevo estadio histórico, en el que los límites inmanentes del capital se tensan al máximo y sus contratendencias frenan a la vez su transformación radical.
+    apoyo: La articulación de las contratendencias que muestran los cinco grupos, y la riqueza material que ya permitiría abolir el hambre y la miseria.
     otra: Que sea una fase larga de ajuste, a la que seguiría una nueva expansión. La Conclusión de la Lectura dice qué hechos le darían la razón.
     donde: conclusion
 titulo_retiradas: Lo que los datos obligaron a corregir

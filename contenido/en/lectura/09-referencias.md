@@ -30,6 +30,7 @@ menu: References
 - Carchedi, G. and Roberts, M. (2022). *Capitalism in the 21st Century: Through the Prism of Value*. London: Pluto Press.
 - Clover, J. (2016). *Riot. Strike. Riot: The New Era of Uprisings*. London: Verso.
 - Duménil, G. and Lévy, D. (2002). The profit rate: Where and how much did it fall? Did it recover? (USA 1948–2000). *Review of Radical Political Economics*, 34(4), 437–461.
+- Datt, G. (2025). The Great Indian Poverty Debate. *The India Forum*, 25 November. https://www.theindiaforum.in/economy/great-indian-poverty-debate
 - Duménil, G. and Lévy, D. (2004). *Capital Resurgent: Roots of the Neoliberal Revolution*. Cambridge (MA): Harvard University Press.
 - Duménil, G. and Lévy, D. (2011). *The Crisis of Neoliberalism*. Cambridge (MA): Harvard University Press.
 - Dyer-Witheford, N., Kjøsen, A. M. and Steinhoff, J. (2024). *Poder inhumano. Inteligencia artificial y el futuro del capitalismo*. Buenos Aires: Prometeo.

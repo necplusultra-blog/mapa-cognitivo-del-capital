@@ -188,7 +188,9 @@ def hipotesis(out, w):
     j = pd.read_csv(os.path.join(out, 'salud_mental_jornadas.csv')).pivot(index='anio', columns='iso3', values='pct_49mas'); u = int(j.index.max()) if j.loc[j.index.max()].notna().sum() > 20 else int(j.index.max()) - 1
     a, b = j.loc[2015:2017].mean(), j.loc[u - 3:u].mean(); ok = a.notna() & b.notna()
     d = dict(tasa_antes=w['inicio'], tasa=w['fin'], tasa_anio=w['hasta'], obreros_antes=round(float(m.obreros_mill[fin - 10])), obreros=round(float(m.obreros_mill[fin])), desde=fin - 10, hasta=fin, e_antes=r2(m.e_horas[fin - 10]), e=r2(m.e_horas[fin]),
-             largas_paises=int(ok.sum()), largas_bajan=int((b[ok] < a[ok]).sum()), largas_antes=round(float(a[ok].median()), 1), largas=round(float(b[ok].median()), 1), largas_tramo=[u - 3, u])
+             e_2007=r2(m.e_horas[2007]), largas_paises=int(ok.sum()), largas_bajan=int((b[ok] < a[ok]).sum()), largas_antes=round(float(a[ok].median()), 1), largas=round(float(b[ok].median()), 1), largas_tramo=[u - 3, u])
+    v = pd.read_csv(os.path.join(out, 'nivel_de_vida.csv')); v = v[v.iso3 == 'WLD'].set_index('anio')
+    for k, c in (('miseria', 'pobreza_300_mill'), ('hambre', 'subalimentacion_pct')): s = v[c].dropna(); d[k] = [round(float(s[2008]), 1), round(float(s.iloc[-1]), 1), int(s.index[-1])]
     try:   # ganancia de las corporaciones en proporción del plusvalor producido (BEA; hacen falta los datos brutos)
         from .eeuu import Datos
         g = Datos(os.path.join(RAIZ, 'datos_brutos')).s('N', 'W322RC'); S = pd.read_csv(os.path.join(out, 'eeuu_masa_plusvalor_b.csv'), index_col=0).S; x = 100 * g / S; y = int(S.index.max())
