@@ -6,8 +6,8 @@
 <title>Descargas — Mapa cognitivo del capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="../en/downloads.html">
-<link rel="stylesheet" href="../style.css?v=83d776c2612270222">
-<link rel="stylesheet" href="../menu.css?v=83d776c2612270222">
+<link rel="stylesheet" href="../style.css?v=75776272612271726">
+<link rel="stylesheet" href="../menu.css?v=75776272612271726">
 <meta name="description" content="Todos los resultados del mapa cognitivo del capital en archivos CSV, bajo licencia CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -131,6 +131,7 @@
 <ul>
 <li><a href="contrastes_tasa_mundial_paises.csv" download><code>contrastes_tasa_mundial_paises.csv</code></a> <span class="muted">(3 KB)</span> — Tasa neta de cada país en 2007 y en el último año, cuánto creció su capital y cuánto aporta a la caída mundial.</li>
 <li><a href="contrastes_explotacion_mundial.csv" download><code>contrastes_explotacion_mundial.csv</code></a> <span class="muted">(1 KB)</span> — Siete versiones de la tasa de plusvalor mundial, 2000 al último año: el cálculo central (con China corregida), sin corregir, sin China y neta de depreciación.</li>
+<li><a href="registro_afirmaciones.csv" download><code>registro_afirmaciones.csv</code></a> — Registro de afirmaciones: qué miden hoy las series para cada una, otra medición cuando existe, y si los datos la siguen sosteniendo.</li>
 <li><a href="contrastes_ciclo_kurz.csv" download><code>contrastes_ciclo_kurz.csv</code></a> <span class="muted">(1 KB)</span> — Obreros productivos con el criterio de Marx y con el de Kurz (trabajo cuyo producto vuelve a la acumulación), 42 países, 2000–2014.</li>
 <li><a href="contrastes_ciclo_kurz_paises.csv" download><code>contrastes_ciclo_kurz_paises.csv</code></a> <span class="muted">(15 KB)</span> — Lo mismo, país por país.</li>
 </ul>
@@ -307,10 +308,10 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=83d776c2612270222", "globo-luz": "../globo-luz.js?v=83d776c2612270222"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "83d776c2612270222", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=83d776c2612270222"></script>
-<script src="../menu.js?v=83d776c2612270222"></script>
-<script src="../sitio.js?v=83d776c2612270222"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=75776272612271726", "globo-luz": "../globo-luz.js?v=75776272612271726"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "75776272612271726", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=75776272612271726"></script>
+<script src="../menu.js?v=75776272612271726"></script>
+<script src="../sitio.js?v=75776272612271726"></script>
 </body>
 </html>
