@@ -12,6 +12,7 @@ Correcciones que salieron de una segunda crítica del sitio, hecha sobre la v2.1
 - **El tamaño de la caída de la tasa de ganancia mundial** depende de la medida (39 % neta, 23 % bruta, 13 % interna desde 2007): ahora se dicen las tres. EE.UU. es una excepción: allí la tasa sube desde 2007 en 285 de 288 cálculos.
 - **La masa de plustrabajo en horas** se multiplicó por 2,2 en EE.UU., no por 8; el 8 era en poder de compra.
 - **Acciones y billonarios**: en 1965 el capital acumulado de las corporaciones de EE.UU. ya equivalía a sólo el 62 % del precio de sus acciones; hoy, a la mitad. Y se dice que parte del salto de los billonarios viene de un umbral sin corregir por la inflación y del alza general de la bolsa.
+- **El comercio exterior pierde peso como vía de apropiación.** La Conclusión de la Lectura decía que la apropiación crece también por el comercio, y los datos del propio mapa dicen lo contrario: los países de altos ingresos reciben en neto el 25 % del plustrabajo mundial en 2000 y el 13,5 % en 2024. Corregido también en «Hacia el campo de las contratendencias».
 - En los textos y los gráficos se dice «cálculo» y no «especificación».
 
 ## v2.1.0 (diciembre de 2026)
