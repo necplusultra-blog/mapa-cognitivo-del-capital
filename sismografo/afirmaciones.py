@@ -8,7 +8,7 @@ afirmación hoy. Los textos (afirmación, categoría en juego, qué oculta la fo
 contenido/registro.yml y contenido/en/registro.yml; aquí sólo están los cálculos. Lee resultados/ y datos_cache/ y escribe site/data/afirmaciones.json y
 resultados/registro_afirmaciones.csv. Si una afirmación deja de sostenerse, avisa en GitHub Actions y la página lo dice.
 """
-import glob, json, os, re
+import glob, json, math, os, re
 import numpy as np, pandas as pd
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -97,6 +97,13 @@ def _altos():
 
 
 def _fin(s): return int(s.dropna().index.max())
+
+
+def _mann_whitney(a, b):
+    """Probabilidad de una diferencia así entre dos grupos por azar (Mann-Whitney, aproximación normal con corrección por empates). Sin scipy, que la actualización no instala."""
+    x = pd.concat([pd.Series(np.asarray(a)), pd.Series(np.asarray(b))], ignore_index=True); r, n, m, N = x.rank(), len(a), len(b), len(x)
+    u = r.iloc[:n].sum() - n * (n + 1) / 2; e = x.value_counts(); v = n * m / 12 * (N + 1 - (e ** 3 - e).sum() / (N * (N - 1)))
+    return min(1.0, math.erfc(max(0.0, abs(u - n * m / 2) - .5) / math.sqrt(2 * v)))
 
 
 # ---------------------------------------------------------------- 1. la jornada laboral capitalista (EE.UU.)
@@ -330,7 +337,7 @@ def cuidados():
 
 @prueba('suicidio')
 def suicidio():
-    s = R('salud_mental_cruce').dropna(subset=['suicidio', 'e']); r = s.suicidio.corr(s.e, method='spearman'); m = s.groupby(pd.qcut(s.e, 3, labels=False)).suicidio.median()
+    s = R('salud_mental_cruce').dropna(subset=['suicidio', 'e']); r = s.suicidio.rank().corr(s.e.rank()); m = s.groupby(pd.qcut(s.e, 3, labels=False)).suicidio.median()
     return dict(ok=r < 0, valor=T('Mediana de suicidios por cada 100.000 habitantes: {0:1} en el tercio de países con menor tasa de plusvalor y {1:1} en el de mayor ({2} países).', 'Median suicides per 100,000 inhabitants: {0:1} in the third of countries with the lowest rate of surplus value and {1:1} in the third with the highest ({2} countries).', m[0], m[2], len(s)))
 
 
@@ -342,9 +349,8 @@ def revuelta_tasa():
 
 @prueba('revuelta-subsistencia')
 def revuelta_subsistencia():
-    from scipy.stats import mannwhitneyu
     e = R('antagonismo_episodios'); e = e[e.fuerte & ~e.excluido].copy(); P = _paises('e'); u = int(P.columns.max()); e['ep'] = [P.at[i, min(int(a), u)] if i in P.index else np.nan for i, a in zip(e.iso3, e.anio)]
-    g = e.groupby(['contenido', 'iso3']).ep.median().dropna(); s, t, w = g['subsistencia'], g['trabajo'], P.loc[:, 2018:].median(axis=1).median(); p = mannwhitneyu(s, t).pvalue
+    g = e.groupby(['contenido', 'iso3']).ep.median().dropna(); s, t, w = g['subsistencia'], g['trabajo'], P.loc[:, 2018:].median(axis=1).median(); p = _mann_whitney(s, t)
     return dict(ok=s.median() > t.median(), valor=T('Tasa de plusvalor del país mediano: {0:1} donde estallan revueltas de subsistencia y {1:1} donde predominan las luchas en el trabajo ({2} y {3} países).', 'Rate of surplus value of the median country: {0:1} where subsistence revolts break out and {1:1} where struggles at work predominate ({2} and {3} countries).', s.median(), t.median(), len(s), len(t)),
                 segunda=dict(ok=bool(s.median() > w * 1.05), valor=T('El país mediano del mapa tiene {0:1}: la diferencia es con las luchas en el trabajo, no con el resto del mundo. Podría deberse al azar con una probabilidad de {1:0} %.', 'The map’s median country has {0:1}: the difference is with struggles at work, not with the rest of the world. It could be due to chance with a probability of {1:0}%.', w, 100 * p)))
 
@@ -359,13 +365,14 @@ def guerra():
 def calcular(out=None, site=None):
     out, site = out or os.path.join(RAIZ, 'resultados'), site or os.path.join(RAIZ, 'site')
     _C.clear(); _C.update(out=out, site=site); f = os.path.join(site, 'data', 'afirmaciones.json'); J = {}
-    previo = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    falta = []; previo = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     for k, g in PRUEBAS.items():
         try:
             r = g(); J[k] = {'ok': bool(r['ok']), 'valor': r['valor']}
             if r.get('segunda'): J[k]['segunda'] = {'ok': bool(r['segunda']['ok']), 'valor': r['segunda']['valor']}
         except Exception as e:  # noqa: BLE001
             print(f'::warning::Registro de afirmaciones: «{k}» no se pudo comprobar ({e!r})')
+            falta.append(k)
             if k in previo: J[k] = previo[k]
             continue
         if not r['ok']: print(f"::warning::Registro de afirmaciones: los datos ya no sostienen «{k}». {r['valor']['es']}")
@@ -373,7 +380,7 @@ def calcular(out=None, site=None):
     seccion = open(os.path.join(RAIZ, 'contenido', 'metodologia', '14c-registro.md'), encoding='utf-8').read()
     if not re.search(r'^oculta:\s*(true|s[ií])', seccion, re.M):   # la tabla se publica en Descargas cuando la sección es visible
         pd.DataFrame([dict(clave=k, la_sostiene=v['ok'], medida=v['valor']['es'], segunda_medida=v.get('segunda', {}).get('valor', {}).get('es', ''), segunda_coincide=v.get('segunda', {}).get('ok', '')) for k, v in J.items()]).to_csv(os.path.join(out, 'registro_afirmaciones.csv'), index=False)
-    print(f"Registro de afirmaciones: {sum(v['ok'] for v in J.values())} de {len(PRUEBAS)} se sostienen")
+    print(f"Registro de afirmaciones: {sum(v['ok'] for v in J.values())} de {len(PRUEBAS)} se sostienen; sin comprobar en esta corrida: {', '.join(falta) or 'ninguna'}")
     return J
 
 
