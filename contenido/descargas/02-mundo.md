@@ -47,6 +47,7 @@ menu: Mundo
 
 - [[archivo contrastes_tasa_mundial_paises.csv]] Tasa neta de cada país en 2007 y en el último año, cuánto creció su capital y cuánto aporta a la caída mundial.
 - [[archivo contrastes_explotacion_mundial.csv]] Siete versiones de la tasa de plusvalor mundial, 2000 al último año: el cálculo central (con China corregida), sin corregir, sin China y neta de depreciación.
+- [[archivo registro_afirmaciones.csv]] Registro de afirmaciones: qué miden hoy las series para cada una, otra medición cuando existe, y si los datos la siguen sosteniendo.
 - [[archivo contrastes_ciclo_kurz.csv]] Obreros productivos con el criterio de Marx y con el de Kurz (trabajo cuyo producto vuelve a la acumulación), 42 países, 2000–2014.
 - [[archivo contrastes_ciclo_kurz_paises.csv]] Lo mismo, país por país.
 

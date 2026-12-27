@@ -2,7 +2,7 @@
 seccion: "14c Register of claims"
 id: registro
 menu: Register of claims
-oculta: true
+oculta: false
 ---
 ## Register of claims
 

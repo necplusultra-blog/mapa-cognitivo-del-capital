@@ -301,11 +301,10 @@ def tasa_acumulacion():
 
 @prueba('mundo-acumulacion')
 def mundo_acumulacion():
-    w = _pwt(); u = int(w.year.max()); z = w[w.year >= 1960].dropna(subset=['rnna']); n = z.groupby('countrycode').year.nunique(); K = z[z.countrycode.isin(n[n == u - 1959].index)].groupby('year').rnna.sum(); g = lambda a, b: 100 * ((K[b] / K[a]) ** (1 / (b - a)) - 1)
-    m = R('mundo_masa', index_col=0).masa_mundial
-    return dict(ok=g(2007, u) >= g(1982, 2007) * .95, valor=T('El capital fijo mundial crece un {0:1} % anual desde 2007, más que entre 1982 y 2007 ({1:1} %) y menos que entre 1960 y 1973 ({2:1} %).' if g(1982, 2007) < g(2007, u) < g(1960, 1973) else 'El capital fijo mundial crece un {0:1} % anual desde 2007; entre 1982 y 2007, un {1:1} %, y entre 1960 y 1973, un {2:1} %.',
-                                                                'World fixed capital grows by {0:1}% a year since 2007, more than between 1982 and 2007 ({1:1}%) and less than between 1960 and 1973 ({2:1}%).' if g(1982, 2007) < g(2007, u) < g(1960, 1973) else 'World fixed capital grows by {0:1}% a year since 2007; between 1982 and 2007, by {1:1}%, and between 1960 and 1973, by {2:1}%.', g(2007, u), g(1982, 2007), g(1960, 1973)),
-                segunda=dict(ok=bool(m.iloc[-1] > m[2007]), valor=T('La masa mundial de ganancia bruta se multiplica por {0:1} entre 2007 y {1} (misma base).', 'The world mass of gross profit is multiplied by {0:1} between 2007 and {1} (same database).', m.iloc[-1] / m[2007], m.index[-1])))
+    w = _pwt(); u = int(w.year.max()); z = w[w.year >= 1960].dropna(subset=['rnna']); n = z.groupby('countrycode').year.nunique(); z = z[z.countrycode.isin(n[n == u - 1959].index)]
+    f = lambda q: (lambda K: [100 * ((K[b] / K[a]) ** (1 / (b - a)) - 1) for a, b in ((2007, u), (1982, 2007), (1960, 1973))])(q.groupby('year').rnna.sum()); g, s = f(z), f(z[z.countrycode != 'CHN'])
+    return dict(ok=g[0] >= g[1] * .95, valor=T('El capital fijo mundial crece un {0:1} % anual desde 2007. Entre 1982 y 2007 crecía un {1:1} %, y entre 1960 y 1973, un {2:1} %.', 'World fixed capital has grown by {0:1}% a year since 2007. Between 1982 and 2007 it grew by {1:1}%, and between 1960 and 1973 by {2:1}%.', *g),
+                segunda=dict(ok=bool(s[0] >= s[1] * .95), valor=T('Sin China: un {0:1} % anual desde 2007 y un {1:1} % entre 1982 y 2007.', 'Without China: {0:1}% a year since 2007 and {1:1}% between 1982 and 2007.', *s[:2])))
 
 
 @prueba('quiebres')

@@ -47,6 +47,7 @@ menu: World
 
 - [[archivo contrastes_tasa_mundial_paises.csv]] Net rate of each country in 2007 and in the latest year, how much its capital grew and how much it contributes to the world fall.
 - [[archivo contrastes_explotacion_mundial.csv]] Seven versions of the world rate of surplus value, from 2000 to the latest year: the central calculation (with China corrected), uncorrected, without China, and net of depreciation.
+- [[archivo registro_afirmaciones.csv]] Register of claims: what the series measure today for each one, another measurement where there is one, and whether the data still support it (in Spanish).
 - [[archivo contrastes_ciclo_kurz.csv]] Productive workers by Marx’s criterion and by Kurz’s (labour whose product returns to accumulation), 42 countries, 2000–2014.
 - [[archivo contrastes_ciclo_kurz_paises.csv]] The same, country by country.
 

@@ -3,6 +3,10 @@
 rotulo: 'Figure {n}'
 enlace: How it is calculated
 figuras:
+  - clave: tijera
+    titulo: Capital grows more than surplus labour
+    pie: Indices, 2007 = 100, with the same 164 countries in both series. Fixed capital of the whole economy at constant prices, housing and public works included; mass of surplus labour in hours. The data on capital end in 2023.
+    paneles: ['The world', 'The world without China']
   - clave: especificaciones
     titulo: The 288 calculations of the US rate of profit
     pie: Each thin line is one way of calculating the rate, measured against its own average (100). The bright line is the median.

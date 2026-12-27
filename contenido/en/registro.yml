@@ -250,8 +250,8 @@ grupos:
         donde: mundo
         aparece: As growth in investment.
         oculta: That each capital accumulates more in order to make up in mass what it loses in rate.
-        contraste: That world fixed capital grew clearly more slowly than between 1982 and 2007.
-        estado: una
+        contraste: That world fixed capital grew clearly more slowly than between 1982 and 2007. This is what happens if China is left out, and so the claim depends on it.
+        estado: criterio
       - clave: quiebres
         frase: No year of rupture in the rate of profit is demonstrated by the series.
         donde: quiebres
@@ -340,7 +340,7 @@ retiradas:
     ahora: It grows through monopolies and titles, not through foreign trade.
   - decia: The fall in the world rate coincides with the most rapid accumulation in the history of capital.
     datos: World fixed capital grew faster between 1960 and 1973.
-    ahora: Accumulation does not stop, and it is somewhat faster than between 1982 and 2007.
+    ahora: Accumulation does not stop, and it is somewhat faster than between 1982 and 2007. Without China, it is slower.
   - decia: Households pay finance a growing portion of their income.
     datos: What they pay has hardly changed since 2000, and the servicing of their debts has declined since 2007.
     ahora: The increase runs from the post-war period to 2000.

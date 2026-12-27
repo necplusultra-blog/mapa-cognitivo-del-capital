@@ -82,7 +82,7 @@ function lineChart(id, rows, series, o = {}) {
   series.forEach((s) => rows.forEach((r) => { if (r[s.key] != null) ext.push(+r[s.key]); }));
   (o.bands || []).forEach((b) => rows.forEach((r) => ext.push(+r[b[0]], +r[b[1]])));
   (o.haz || []).forEach((r) => r.forEach((q) => { if (q[1] != null) ext.push(q[1]); }));
-  if (o.ref != null) ext.push(o.ref); if (o.cero) ext.push(0);
+  if (o.ref != null) ext.push(o.ref); if (o.cero) ext.push(0); if (o.ext) ext.push(...o.ext);   // o.ext: el mismo eje para dos gráficos que se comparan
   const y = d3.scaleLinear().domain(d3.extent(ext)).nice().range([H - mb, mt]);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria ? tr(o.aria) : series.map((s) => tr(s.label)).join('; '));   // sin título propio, el lector de pantalla nombra las series
   const gy = svg.append('g').attr('class', 'eje-y').call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat(o.yfmt || d3.format(',.0f')));

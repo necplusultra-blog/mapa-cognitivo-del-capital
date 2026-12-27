@@ -23,6 +23,8 @@ Correcciones que salieron de contrastar todas las cifras de la Lectura con los d
 - **China ya no es una región de composición del capital menor**: su capital por ocupado era la sexta parte de la media mundial en 2000 y en 2023 la supera.
 - **La concentración de la riqueza** medida por todo el patrimonio (World Inequality Database) crece mucho menos que la fortuna de los billonarios.
 - **Precisiones**: los minutos diarios de trabajo productivo por habitante (61, no 60); la masa neta, que hasta 2019 crecía entre un 9 y un 17 % cada siete años (decía 16); el aumento de África subsahariana desde 2015 (25 mil millones de horas; decía 22); la ganancia corporativa de EE.UU., comparada con la media de los años sesenta; y la tasa de 2025, que iguala la de 2000 porque la explotación también aumentó.
+- **La acumulación mundial depende de China**: sin ella, el capital fijo crece desde 2007 un 2,7 % anual, menos que entre 1982 y 2007 (3,2 %). La Lectura lo dice ahora, y el registro clasifica esa afirmación como dependiente del criterio.
+- **Registro de afirmaciones** publicado en la Metodología, después de «Objeciones y pruebas»: siete categorías, 35 afirmaciones y cinco interpretaciones, con lo que se corrigió. Descarga nueva: `registro_afirmaciones.csv`.
 - `sismografo/afirmaciones.py` comprueba en cada actualización si los datos siguen sosteniendo 35 afirmaciones del mapa y avisa en Actions si alguna deja de sostenerse.
 
 ## v2.1.0 (diciembre de 2026)

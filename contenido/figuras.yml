@@ -4,6 +4,10 @@
 rotulo: 'Figura {n}'
 enlace: Cómo se calcula
 figuras:
+  - clave: tijera
+    titulo: El capital crece más que el plustrabajo
+    pie: Índices, 2007 = 100, con los mismos 164 países en las dos series. Capital fijo de toda la economía a precios constantes, con sus viviendas y obras públicas; masa de plustrabajo en horas. Los datos del capital terminan en 2023.
+    paneles: ['El mundo', 'El mundo sin China']
   - clave: especificaciones
     titulo: Los 288 cálculos de la tasa de ganancia de EE.UU.
     pie: Cada línea fina es una manera de calcular la tasa, medida respecto de su propio promedio (100). La línea clara es la mediana.

@@ -236,6 +236,18 @@ def tamano(R, P):
     return dict(desde=a, hasta=b, paises=int(L.shape[1]), medidas=f, constantes_1990=int((L.loc[1960:1990].nunique() == 1).sum()), eeuu_suben=int((q > 0).sum()), eeuu_de=len(P), eeuu_mediana=round(100 * float(q.median())), eeuu_pwt=[round(100 * float(ru[y]), 1) for y in (a, b)])
 
 
+def crisis(out, site):
+    """La tijera de la crisis actual (Lectura, «La crisis actual»): capital fijo a precios constantes y masa de plustrabajo en horas, 2007 = 100, con los mismos
+    países en las dos series, con y sin China. Escribe site/data/crisis.json y contrastes_crisis_tijera.csv."""
+    w = pd.read_stata(os.path.join(RAIZ, 'datos_cache', 'pwt110.dta'), columns=['countrycode', 'year', 'rnna']); w['rnna'] = w.rnna.astype(float)
+    p = pd.read_csv(os.path.join(out, 'mundo_horas_paises.csv'), low_memory=False); p = p[p.variante == 'educación y salud públicas fuera']
+    M, K = p.pivot(index='anio', columns='pais', values='plustrabajo_mill_h'), w[w.year >= 2000].pivot(index='year', columns='countrycode', values='rnna'); c = [x for x in M if x in K and K[x].notna().all()]; r = {}
+    for k, q in (('mundo', c), ('sin_china', [x for x in c if x != 'CHN'])):
+        m, f = M[q].sum(axis=1), K[q].sum(axis=1); r[k] = [dict(anio=int(y), capital=round(100 * f[y] / f[2007], 1) if y in f.index else None, masa=round(100 * m[y] / m[2007], 1)) for y in m.index]
+    pd.DataFrame([dict(paises=k, **x) for k, v in r.items() for x in v]).to_csv(os.path.join(out, 'contrastes_crisis_tijera.csv'), index=False)
+    json.dump(dict(paises=len(c), **r), open(os.path.join(site, 'data', 'crisis.json'), 'w', encoding='utf-8'), separators=(',', ':'), allow_nan=False)
+
+
 def calcular(out=None, site=None):
     out = out or os.path.join(RAIZ, 'resultados'); site = site or os.path.join(RAIZ, 'site')
     R = pd.read_csv(os.path.join(out, 'eeuu_tasas_especificaciones.csv'), index_col=0); M = pd.read_csv(os.path.join(out, 'eeuu_especificaciones.csv'), index_col=0); P = [c for c in R if not c.startswith('B|c|')]
@@ -251,6 +263,7 @@ def calcular(out=None, site=None):
         v0 = json.load(open(f, encoding='utf-8')).get('hipotesis', {}); J['hipotesis'].update({k: v0[k] for k in ('apropia', 'apropia_anios', 'ganancia_pct', 'plusvalor_pct') if k in v0})
     for a, b in (('ciclo_kurz.csv', 'contrastes_ciclo_kurz.csv'), ('ciclo_kurz_paises.csv', 'contrastes_ciclo_kurz_paises.csv')): _contraste(a).to_csv(os.path.join(out, b), index=False)
     json.dump(J, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    crisis(out, site)
     return J
 
 

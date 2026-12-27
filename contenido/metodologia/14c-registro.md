@@ -2,7 +2,7 @@
 seccion: "14c Registro de afirmaciones"
 id: registro
 menu: Registro de afirmaciones
-oculta: true
+oculta: false
 ---
 ## Registro de afirmaciones
 

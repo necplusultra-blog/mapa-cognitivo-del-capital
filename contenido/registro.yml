@@ -250,8 +250,8 @@ grupos:
         donde: mundo
         aparece: Como crecimiento de la inversión.
         oculta: Que cada capital acumula más para compensar con masa lo que pierde en tasa.
-        contraste: Que el capital fijo mundial creciera claramente más despacio que entre 1982 y 2007.
-        estado: una
+        contraste: Que el capital fijo mundial creciera claramente más despacio que entre 1982 y 2007. Es lo que ocurre si se deja fuera a China, y por eso la afirmación depende de ella.
+        estado: criterio
       - clave: quiebres
         frase: Ningún año de ruptura de la tasa de ganancia está demostrado por las series.
         donde: quiebres
@@ -340,7 +340,7 @@ retiradas:
     ahora: Crece por los monopolios y por los títulos, no por el comercio exterior.
   - decia: La caída de la tasa mundial coincide con la acumulación más acelerada de la historia del capital.
     datos: El capital fijo mundial crecía más deprisa entre 1960 y 1973.
-    ahora: La acumulación no se detiene, y es algo más rápida que entre 1982 y 2007.
+    ahora: La acumulación no se detiene, y es algo más rápida que entre 1982 y 2007. Sin China, es más lenta.
   - decia: Los hogares pagan a las finanzas una porción creciente de su ingreso.
     datos: Lo que pagan casi no cambia desde 2000, y el servicio de sus deudas baja desde 2007.
     ahora: El aumento es de la posguerra a 2000.
