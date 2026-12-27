@@ -42,7 +42,7 @@ Billonarios y concentración de la riqueza,color_ing10,color,"Ingreso del 10 % m
 Salud mental y suicidio,color_suicidio,color,"Suicidio (muertes por 100.000 habitantes, OMS)","Suicide (deaths per 100,000 inhabitants, WHO)"
 Salud mental y suicidio,color_suicidio_h,color,"Suicidio de hombres (por 100.000, OMS)","Male suicide (per 100,000, WHO)"
 Salud mental y suicidio,color_suicidio_m,color,"Suicidio de mujeres (por 100.000, OMS)","Female suicide (per 100,000, WHO)"
-Salud mental y suicidio,color_jornadas49,color,"Jornadas largas (% de ocupados que trabaja 49 horas o más por semana, OIT)","Long hours (% of the employed working 49 hours or more a week, ILO)"
+Salud mental y suicidio,color_jornadas49,color,"Jornadas laborales largas (% de ocupados que trabaja 49 horas o más por semana, OIT)","Long hours (% of the employed working 49 hours or more a week, ILO)"
 Explotación de las mujeres,color_cuidados_m,color,"Cuidados no pagados de las mujeres (horas por día, ODS 5.4.1)","Women's unpaid care work (hours per day, SDG 5.4.1)"
 Explotación de las mujeres,color_cuidados_razon,color,Cuidados no pagados: mujeres frente a hombres (veces),Unpaid care work: women relative to men (times)
 Explotación de las mujeres,color_trata,color,Víctimas de trata detectadas por 100.000 habitantes (UNODC; escala log),"Detected trafficking victims per 100,000 inhabitants (UNODC; log scale)"
