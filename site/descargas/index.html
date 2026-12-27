@@ -6,8 +6,8 @@
 <title>Descargas — Mapa cognitivo del capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="en" href="../en/downloads.html">
-<link rel="stylesheet" href="../style.css?v=94323692612271958">
-<link rel="stylesheet" href="../menu.css?v=94323692612271958">
+<link rel="stylesheet" href="../style.css?v=20f631f2612272312">
+<link rel="stylesheet" href="../menu.css?v=20f631f2612272312">
 <meta name="description" content="Todos los resultados del mapa cognitivo del capital en archivos CSV, bajo licencia CC BY 4.0.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -134,7 +134,7 @@
 <li><a href="contrastes_crisis_tijera.csv" download><code>contrastes_crisis_tijera.csv</code></a> <span class="muted">(1 KB)</span> — Capital fijo y masa de plustrabajo desde 2000 (2007 = 100), en los mismos países, con y sin China.</li>
 <li><a href="proletarizacion_mundo.csv" download><code>proletarizacion_mundo.csv</code></a> <span class="muted">(2 KB)</span> — Asalariados, trabajo por cuenta propia y familiar, desempleo y personas que quieren un empleo y no lo tienen, en el mundo, desde 2000 (OIT).</li>
 <li><a href="proletarizacion_descomposicion.csv" download><code>proletarizacion_descomposicion.csv</code></a> <span class="muted">(1 KB)</span> — De dónde viene el aumento de los asalariados, de los obreros productivos y de la masa de plustrabajo: población, empleo, paso al trabajo asalariado, ramas productivas, horas y tasa de plusvalor.</li>
-<li><a href="registro_afirmaciones.csv" download><code>registro_afirmaciones.csv</code></a> <span class="muted">(8 KB)</span> — Registro de afirmaciones: qué miden hoy las series para cada una, otra medición cuando existe, y si los datos la siguen sosteniendo.</li>
+<li><a href="registro_afirmaciones.csv" download><code>registro_afirmaciones.csv</code></a> <span class="muted">(9 KB)</span> — Registro de afirmaciones: qué miden hoy las series para cada una, otra medición cuando existe, y si los datos la siguen sosteniendo.</li>
 <li><a href="contrastes_ciclo_kurz.csv" download><code>contrastes_ciclo_kurz.csv</code></a> <span class="muted">(1 KB)</span> — Obreros productivos con el criterio de Marx y con el de Kurz (trabajo cuyo producto vuelve a la acumulación), 42 países, 2000–2014.</li>
 <li><a href="contrastes_ciclo_kurz_paises.csv" download><code>contrastes_ciclo_kurz_paises.csv</code></a> <span class="muted">(15 KB)</span> — Lo mismo, país por país.</li>
 </ul>
@@ -228,6 +228,7 @@
 <h3 id="indigencia-y-vivienda">Indigencia y vivienda</h3>
 <ul>
 <li><a href="indigencia_paises.csv" download><code>indigencia_paises.csv</code></a> <span class="muted">(174 KB)</span> — Población bajo las líneas de 3,00, 4,20 y 8,30 dólares diarios (Banco Mundial).</li>
+<li><a href="nivel_de_vida.csv" download><code>nivel_de_vida.csv</code></a> <span class="muted">(19 KB)</span> — Pobreza, hambre y esperanza de vida en el mundo, China, India, Vietnam, Asia meridional y África subsahariana, desde 1960 (Banco Mundial).</li>
 <li><a href="vivienda_paises.csv" download><code>vivienda_paises.csv</code></a> <span class="muted">(3 KB)</span> — Personas sin hogar y sobrecarga del costo de la vivienda por país (OCDE).</li>
 </ul>
 <h3 id="salud-mental-y-suicidio">Salud mental y suicidio</h3>
@@ -311,10 +312,10 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=94323692612271958", "globo-luz": "../globo-luz.js?v=94323692612271958"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "94323692612271958", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=94323692612271958"></script>
-<script src="../menu.js?v=94323692612271958"></script>
-<script src="../sitio.js?v=94323692612271958"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=20f631f2612272312", "globo-luz": "../globo-luz.js?v=20f631f2612272312"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "es", "v": "20f631f2612272312", "vistas": {"c": {"escena": "hambre", "ver": [-14, -56, 0.64, 16, 8], "corr": 0.17, "foto": "descargas", "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=20f631f2612272312"></script>
+<script src="../menu.js?v=20f631f2612272312"></script>
+<script src="../sitio.js?v=20f631f2612272312"></script>
 </body>
 </html>
