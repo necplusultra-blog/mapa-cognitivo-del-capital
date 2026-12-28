@@ -1,7 +1,7 @@
 {
   "title": "Mapa cognitivo del capital: tasa y masa de ganancia y de plusvalor (EE.UU. y mundo)",
   "upload_type": "software",
-  "description": "Mapa cognitivo del capitalismo contemporáneo (en el sentido de Jameson, 1988): observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor de EE.UU. y del mundo, organizado como un espacio de especificaciones teóricamente explícitas, con la masa mundial de plustrabajo en horas, contratendencias, transformación de valores en precios, fuerzas productivas, rama criminal, guerra e industria de armas, un cuaderno de la crisis, el trabajo que contiene un teléfono, el tiempo disponible que ya existe, una sección de objeciones y pruebas, y una representación planetaria (pestaña Globo) con la ubicación del proletariado productivo, el trabajo transferido en el comercio mundial (ICIO), la mina planetaria, la apropiación por las corporaciones de la IA, las rutas de la cocaína y del oro, la violencia organizada (UCDP GED) y las transferencias de armas (SIPRI). Incluye el código, los datos derivados (CC BY 4.0) y el sitio en español e inglés británico: https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/. Trabajo realizado en el marco de la tesis doctoral de Pablo Ignacio Jiménez Cea, «Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe» (Doctorado en Sociología, ICSyH «Alfonso Vélez Pliego», BUAP), dirigida por el Dr. Alfonso García Vela.",
+  "description": "Mapa cognitivo del capitalismo contemporáneo (en el sentido de Jameson, 1988): observatorio público y reproducible de la tasa y la masa de ganancia y de plusvalor de EE.UU. y del mundo, organizado como un espacio de especificaciones teóricamente explícitas, con la masa mundial de plustrabajo en horas, contratendencias, transformación de valores en precios, fuerzas productivas, rama criminal, guerra e industria de armas, un cuaderno de la crisis, el trabajo que contiene un teléfono, el tiempo disponible que ya existe, una sección de objeciones y pruebas, un registro de afirmaciones que se comprueba en cada actualización, y una representación planetaria (pestaña Globo) con la ubicación del proletariado productivo, el trabajo transferido en el comercio mundial (ICIO), la mina planetaria, la apropiación por las corporaciones de la IA, las rutas de la cocaína y del oro, la violencia organizada (UCDP GED) y las transferencias de armas (SIPRI). Incluye el código, los datos derivados (CC BY 4.0) y el sitio en español e inglés británico: https://necplusultra-blog.github.io/mapa-cognitivo-del-capital/. Trabajo realizado en el marco de la tesis doctoral de Pablo Ignacio Jiménez Cea, «Los límites inmanentes del capital. Crisis, contratendencias y la hipótesis del capitalismo limítrofe» (Doctorado en Sociología, ICSyH «Alfonso Vélez Pliego», BUAP), dirigida por el Dr. Alfonso García Vela.",
   "creators": [
     {
       "name": "Jiménez Cea, Pablo Ignacio",
@@ -28,7 +28,7 @@
     "unequal exchange",
     "planetary mine"
   ],
-  "version": "2.1.0",
+  "version": "2.2.0",
   "notes": "Beca de la Secretaría de Ciencia, Humanidades, Tecnología e Innovación (SECIHTI), México, número 4052073.",
   "related_identifiers": [
     {

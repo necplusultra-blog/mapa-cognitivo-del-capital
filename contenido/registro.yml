@@ -259,6 +259,13 @@ grupos:
         oculta: Que el capital sólo vive de absorber trabajo ajeno, y que cada unidad de capital acumulado dispone ahora de menos.
         contraste: Que, desde 2007, el plustrabajo creciera tanto como el capital, medido como volumen o en trabajo, con China y sin ella. El tamaño de la distancia depende de la medida; la dirección, no.
         estado: criterio
+      - clave: reconstitucion
+        frase: El mundo produce mucho más en cada hora y, sin embargo, el capital emplea más horas de plustrabajo.
+        donde: postone
+        aparece: Como crecimiento de la riqueza de todos.
+        oculta: Que la riqueza material y el valor se separan, y que la necesidad del trabajo proletario se repone con cada avance de la productividad.
+        contraste: Que la masa de plustrabajo o el número de obreros productivos disminuyeran mientras la productividad crece. El producto se mide en dólares de paridad, a precios constantes.
+        estado: firme
       - clave: mundo-recuperacion
         frase: Después de 2008 la tasa de ganancia mundial no se recupera como lo hizo después de la crisis de los años setenta.
         donde: crisis-actual
@@ -354,6 +361,10 @@ interpretaciones:
     apoyo: La articulación de las contratendencias que muestran los cinco grupos, y la riqueza material que ya permitiría abolir el hambre y la miseria.
     otra: Que sea una fase larga de ajuste, a la que seguiría una nueva expansión. La Conclusión de la Lectura dice qué hechos le darían la razón.
     donde: conclusion
+  - frase: El valor se vuelve anacrónico y, a la vez, se repone sin cesar.
+    apoyo: La productividad y el capital por ocupado crecen, la jornada laboral no se acorta, y aumentan el proletariado productivo y la masa de plustrabajo.
+    otra: Que el trabajo se mantenga porque aumentan las necesidades y el consumo, y no por la forma de valor.
+    donde: postone
 titulo_retiradas: Lo que los datos obligaron a corregir
 entrada_retiradas: Estas frases estuvieron en el sitio, y las series no las sostenían como estaban escritas.
 retiradas:

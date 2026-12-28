@@ -345,6 +345,13 @@ def hambre():
                 segunda=dict(ok=q > 0, valor=T('{0:0} millones de personas viven con menos de tres dólares diarios en {1} (Banco Mundial).', '{0:0} million people live on less than three dollars a day in {1} (World Bank).', q, u)))
 
 
+@prueba('reconstitucion')
+def reconstitucion():
+    r = R('contrastes_reconstitucion'); g = lambda z, m: r[(r.zona == z) & (r.medida == m)].iloc[0]; p, k, y, o, e = g('Mundo', 'producto real por ocupado'), _mundo().plustrabajo_mmh, g('Mundo', 'producto real'), _mundo().obreros_mill, g('EE.UU.', 'masa de plusvalor en poder de compra'); h = g('EE.UU.', 'masa de plustrabajo'); z = int(y.hasta)
+    return dict(ok=bool(p.cambio_pct > 0 and k[z] > k[2007] and o[z] > o[2007]), valor=T('Entre 2007 y {0} el producto real del mundo aumenta un {1:0} % y la masa de plustrabajo, un {2:0} %.', 'Between 2007 and {0} world real output increases by {1:0}% and the mass of surplus labour by {2:0}%.', z, y.cambio_pct, 100 * (k[z] / k[2007] - 1)),
+                segunda=dict(ok=bool(e.cambio_pct > h.cambio_pct > 0), valor=T('En EE.UU., desde 1972, la masa de plusvalor se multiplica por {0:1} en poder de compra y por {1:1} en horas.', 'In the US, since 1972, the mass of surplus value is multiplied by {0:1} in purchasing power and by {1:1} in hours.', e.fin / e.inicio, h.fin / h.inicio)))
+
+
 @prueba('nivel-de-vida')
 def nivel_de_vida():
     v = R('nivel_de_vida'); p = lambda i, c='pobreza_300_mill': v[v.iso3 == i].dropna(subset=[c]).set_index('anio')[c]; w, c, e = p('WLD'), p('CHN'), _mundo().e_horas; u, f = _fin(w), _fin(e); q = c.iloc[-1] if _fin(c) >= u - 4 else float('nan')

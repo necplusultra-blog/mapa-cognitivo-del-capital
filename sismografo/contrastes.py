@@ -238,6 +238,27 @@ def tamano(R, P):
     return dict(desde=a, hasta=b, paises=int(L.shape[1]), medidas=f, constantes_1990=int((L.loc[1960:1990].nunique() == 1).sum()), eeuu_suben=int((q > 0).sum()), eeuu_de=len(P), eeuu_mediana=round(100 * float(q.median())), eeuu_pwt=[round(100 * float(ru[y]), 1) for y in (a, b)])
 
 
+def reconstitucion(out):
+    """Lectura, «El anacronismo del valor»: lo que se transforma y lo que se reconstituye en EE.UU. (desde 1972) y en el mundo (desde 2007)."""
+    f, c, b = (pd.read_csv(os.path.join(out, x), index_col=0) for x in ('fuerzas_eeuu.csv', 'eeuu_masa_plusvalor_c.csv', 'eeuu_masa_plusvalor_b.csv'))
+    m = pd.read_csv(os.path.join(out, 'mundo_horas.csv')); m = m[(m.variante == VARIANTE) & (m.china == 'con China')].set_index('anio')
+    w = pd.read_stata(os.path.join(RAIZ, 'datos_cache', 'pwt110.dta'), columns=['countrycode', 'year', 'rgdpna', 'emp', 'rnna', 'labsh']).astype({k: float for k in ('rgdpna', 'emp', 'rnna', 'labsh')})
+    def suma(cols):   # los mismos países al comienzo y al final
+        x = w.dropna(subset=cols); y = int(x.year.max()); i = set(x[x.year == 2007].countrycode) & set(x[x.year == y].countrycode); return len(i), x[x.countrycode.isin(i)].groupby('year')[['rgdpna', 'emp', 'rnna']].sum().loc[2007:]
+    u = w[w.countrycode == 'USA'].set_index('year'); (n1, p), (n2, k), (n3, q) = suma(['rgdpna', 'emp', 'labsh']), suma(['rnna', 'emp']), suma(['rgdpna']); F = []
+    def fila(zona, momento, medida, unidad, s, desde, paises=''):
+        s = s.dropna(); z = int(s.index.max()); F.append(dict(zona=zona, momento=momento, medida=medida, unidad=unidad, desde=desde, hasta=z, inicio=float(s[desde]), fin=float(s[z]), cambio_pct=100 * float(s[z] / s[desde] - 1), paises=paises))
+    e, a = 'EE.UU.', 1972
+    fila(e, 'transformación', 'producto real por hora', f'{a} = 100', f.valor_nuevo_real_hora_idx, a); fila(e, 'transformación', 'capital fijo por ocupado', 'dólares de 2021', u.rnna / u.emp, a)
+    fila(e, 'reconstitución', 'jornada laboral semanal, tiempo completo', 'horas', f.jornada_tc_h, a); fila(e, 'reconstitución', 'obreros productivos', 'millones', c.obreros_productivos_mill, a)
+    fila(e, 'reconstitución', 'masa de plustrabajo', 'millones de horas al año', c.horas_plustrabajo_mill, a); fila(e, 'riqueza material', 'masa de plusvalor en poder de compra', 'dólares de 2017', b.S_real_2017, a)
+    e, a = 'Mundo', 2007
+    fila(e, 'transformación', 'producto real por ocupado', 'dólares de 2021', p.rgdpna / p.emp, a, n1); fila(e, 'transformación', 'capital fijo por ocupado', 'dólares de 2021', k.rnna / k.emp, a, n2)
+    fila(e, 'reconstitución', 'jornada laboral semanal media', 'horas', m.semana_horas, a); fila(e, 'reconstitución', 'obreros productivos', 'millones', m.obreros_mill, a)
+    fila(e, 'reconstitución', 'masa de plustrabajo', 'miles de millones de horas al año', m.plustrabajo_mmh, a); fila(e, 'riqueza material', 'producto real', 'millones de dólares de 2021', q.rgdpna, a, n3)
+    pd.DataFrame(F).round(3).to_csv(os.path.join(out, 'contrastes_reconstitucion.csv'), index=False)
+
+
 def crisis(out, site):
     """La tijera de la crisis actual (Lectura, «La crisis actual»): capital fijo a precios constantes y masa de plustrabajo en horas, 2007 = 100, con los mismos
     países en las dos series, con y sin China. Escribe site/data/crisis.json y contrastes_crisis_tijera.csv."""
@@ -265,7 +286,7 @@ def calcular(out=None, site=None):
         v0 = json.load(open(f, encoding='utf-8')).get('hipotesis', {}); J['hipotesis'].update({k: v0[k] for k in ('apropia', 'apropia_anios', 'ganancia_pct', 'plusvalor_pct') if k in v0})
     for a, b in (('ciclo_kurz.csv', 'contrastes_ciclo_kurz.csv'), ('ciclo_kurz_paises.csv', 'contrastes_ciclo_kurz_paises.csv')): _contraste(a).to_csv(os.path.join(out, b), index=False)
     json.dump(J, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
-    crisis(out, site)
+    crisis(out, site); reconstitucion(out)
     return J
 
 

@@ -1,6 +1,8 @@
 # Cambios
 
-## Después de la v2.1.0
+## v2.2.0 (diciembre de 2026)
+
+**Secciones nuevas de la Lectura**: «La crisis del capitalismo contemporáneo», al comienzo; «El anacronismo del valor: Postone ante los datos», después de la dedicada a Kurz; dos apartados sobre el nivel de vida y la revolución en la de China; y la formulación nueva de la hipótesis del capitalismo limítrofe, en la Conclusión. **En la Metodología**: registro de afirmaciones y objeción n.º 15.
 
 - **Portada**: la leyenda de la Tierra se superponía a las cuatro entradas cuando su texto ocupaba cuatro líneas, y el panel del capítulo «Estados Unidos» era más alto que una ventana baja y asomaba por debajo de la portada. Ahora la leyenda comparte las filas del título, los trece capítulos y sus paneles caben bajo la barra desde 440 píxeles de alto, y el paso de una sección a la otra no deja borde. Avisado por Pablo Jiménez Cea.
 
@@ -34,7 +36,8 @@ Correcciones que salieron de contrastar todas las cifras de la Lectura con los d
 - **La hipótesis del capitalismo limítrofe**, en la Conclusión de la Lectura, tiene una formulación nueva, de Pablo Jiménez Cea: un estadio histórico que tensa al máximo los límites inmanentes del capital y a la vez frena su transformación radical. Cambian también los tres hechos que le quitarían apoyo y su tabla en «Objeciones y pruebas».
 - **Dónde bajó la pobreza**: cerca de dos tercios de la baja de la pobreza extrema desde 1990 ocurrieron en China; con la línea de 8,30 dólares, fuera de China el número de pobres aumentó. La sección sobre China dice por qué el nivel de vida y la explotación pueden subir a la vez, y propone como hipótesis que allí se debe a las consecuencias históricas de la revolución. Descarga nueva: `nivel_de_vida.csv`.
 - **Menús**: en el Globo y en el Mapa, el texto y los mandos se dibujaban encima de los menús abiertos. Avisado por Pablo Jiménez Cea.
-- `sismografo/afirmaciones.py` comprueba en cada actualización si los datos siguen sosteniendo 38 afirmaciones del mapa y avisa en Actions si alguna deja de sostenerse.
+- **«El anacronismo del valor: Postone ante los datos»**: la dialéctica de la transformación y la reconstitución frente a las series de EE.UU. y del mundo. Texto revisado y aprobado por Pablo Jiménez Cea. Cálculo nuevo (`contrastes.reconstitucion`), descarga `contrastes_reconstitucion.csv`, una afirmación y una interpretación más en el registro.
+- `sismografo/afirmaciones.py` comprueba en cada actualización si los datos siguen sosteniendo 39 afirmaciones del mapa y avisa en Actions si alguna deja de sostenerse.
 
 ## v2.1.0 (diciembre de 2026)
 

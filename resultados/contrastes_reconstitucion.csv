@@ -1,0 +1,13 @@
+zona,momento,medida,unidad,desde,hasta,inicio,fin,cambio_pct,paises
+EE.UU.,transformación,producto real por hora,1972 = 100,1972,2025,100.0,205.093,105.093,
+EE.UU.,transformación,capital fijo por ocupado,dólares de 2021,1972,2023,261188.438,482410.416,84.698,
+EE.UU.,reconstitución,"jornada laboral semanal, tiempo completo",horas,1972,2025,41.17,40.957,-0.516,
+EE.UU.,reconstitución,obreros productivos,millones,1972,2025,33.314,70.149,110.57,
+EE.UU.,reconstitución,masa de plustrabajo,millones de horas al año,1972,2025,42411.286,93716.291,120.97,
+EE.UU.,riqueza material,masa de plusvalor en poder de compra,dólares de 2017,1972,2025,2011729.217,8276796.233,311.427,
+Mundo,transformación,producto real por ocupado,dólares de 2021,2007,2023,37575.014,49605.499,32.017,139
+Mundo,transformación,capital fijo por ocupado,dólares de 2021,2007,2023,147418.863,213527.152,44.844,175
+Mundo,reconstitución,jornada laboral semanal media,horas,2007,2025,40.798,39.968,-2.034,
+Mundo,reconstitución,obreros productivos,millones,2007,2025,1099.866,1442.173,31.123,
+Mundo,reconstitución,masa de plustrabajo,miles de millones de horas al año,2007,2025,1594.231,2036.44,27.738,
+Mundo,riqueza material,producto real,millones de dólares de 2021,2007,2023,100785837.385,163132874.007,61.861,184

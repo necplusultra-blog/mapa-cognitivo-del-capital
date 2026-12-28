@@ -259,6 +259,13 @@ grupos:
         oculta: That capital lives only by absorbing the labour of others, and that each unit of accumulated capital now has less of it at its disposal.
         contraste: That, since 2007, surplus labour had grown as much as capital, measured as a volume or in labour, with China and without it. The size of the gap depends on the measure; the direction does not.
         estado: criterio
+      - clave: reconstitucion
+        frase: The world produces much more in each hour, and yet capital employs more hours of surplus labour.
+        donde: postone
+        aparece: As growth in the wealth of all.
+        oculta: That material wealth and value move apart, and that the necessity of proletarian labour is reinstated with each advance in productivity.
+        contraste: That the mass of surplus labour or the number of productive workers diminished while productivity grows. Output is measured in constant purchasing-power dollars.
+        estado: firme
       - clave: mundo-recuperacion
         frase: After 2008 the world rate of profit does not recover as it did after the crisis of the 1970s.
         donde: crisis-actual
@@ -354,6 +361,10 @@ interpretaciones:
     apoyo: The articulation of the countertendencies shown by the five groups, and the material wealth that would already make it possible to abolish hunger and misery.
     otra: That it is a long phase of adjustment, to be followed by a new expansion. The Conclusion of the Reading says which facts would prove that right.
     donde: conclusion
+  - frase: Value becomes anachronistic and, at the same time, is reinstated without cease.
+    apoyo: Productivity and capital per person employed grow, the working day does not get shorter, and the productive proletariat and the mass of surplus labour increase.
+    otra: That labour is maintained because needs and consumption increase, and not because of the value form.
+    donde: postone
 titulo_retiradas: What the data obliged us to correct
 entrada_retiradas: These sentences were on the site, and the series did not support them as they were written.
 retiradas:

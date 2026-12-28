@@ -47,6 +47,7 @@ menu: World
 
 - [[archivo contrastes_tasa_mundial_paises.csv]] Net rate of each country in 2007 and in the latest year, how much its capital grew and how much it contributes to the world fall.
 - [[archivo contrastes_explotacion_mundial.csv]] Seven versions of the world rate of surplus value, from 2000 to the latest year: the central calculation (with China corrected), uncorrected, without China, and net of depreciation.
+- [[archivo contrastes_reconstitucion.csv]] What is transformed and what is reconstituted in the US and in the world: productivity, capital per person employed, working hours, productive proletariat and mass of surplus labour (Reading, “The anachronism of value”).
 - [[archivo contrastes_crisis_tijera.csv]] Fixed capital and mass of surplus labour since 2000 (2007 = 100), in the same countries, with and without China.
 - [[archivo proletarizacion_mundo.csv]] Wage workers, own-account and family work, unemployment and people who want a job and do not have one, worldwide, since 2000 (ILO).
 - [[archivo proletarizacion_descomposicion.csv]] Where the increase in wage workers, productive workers and the mass of surplus labour comes from: population, employment, passage to wage labour, productive industries, hours and rate of surplus value.
