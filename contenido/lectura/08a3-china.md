@@ -32,5 +32,5 @@ La proletarización no explica por sí sola ese resultado. India también la viv
 
 Las series no demuestran esta hipótesis. A su favor está Vietnam, que también hizo una revolución: allí la población bajo 8,30 dólares pasó del 95 % en 1992 al 22 % en 2022. En contra hablan Corea del Sur y Taiwán, que elevaron el nivel de vida sin una revolución de ese tipo. La grieta perdería apoyo si, durante años, el nivel de vida siguiera subiendo mientras la valorización se recupera, o si dejara de subir sin que el poder del partido entrara en tensión.
 
-Fuentes: Banco Mundial (Plataforma de Pobreza y Desigualdad, dólares de paridad de 2021; esperanza de vida de las Naciones Unidas) y cálculos de este mapa. Los datos están en [Descargas](descargas.html).
+Fuentes: Banco Mundial (Plataforma de Pobreza y Desigualdad, dólares de paridad de 2021; esperanza de vida de las Naciones Unidas) y cálculos de este mapa. Los datos están en [Descargas](descargas/).
 {: .fuente }
