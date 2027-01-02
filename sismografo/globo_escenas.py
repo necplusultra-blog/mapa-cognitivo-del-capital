@@ -7,10 +7,12 @@ hecho. El reparto lo hace el navegador (site/globo.js, función nube) con las lo
 
   obreros productivos: 1 punto = 10.000 personas        plustrabajo: 1 punto = 10 millones de horas
   hambre: 1 punto = 10.000 personas subalimentadas      pobreza: 1 punto = 20.000 personas con menos de 3 dólares diarios
-  mujeres: 1 punto = 1 mujer asesinada en un año
+  mujeres: 1 punto = 1 mujer asesinada en un año         ejército de reserva: 1 punto = 20.000 personas (data/reserva.json, sismografo/ley.py)
 
 Formato de globo_localidades.bin: enteros de 16 bits, cinco por localidad (latitud × 100, longitud × 100, índice del país,
 peso en el empleo productivo y peso en la población; los pesos son relativos a la mayor localidad del país = 32.000).
+globo_localidades_campo.bin: un entero por localidad, en el mismo orden, con la parte rural del peso de la población (escena «El
+ejército de reserva»: la población latente se reparte por el campo; la estancada y la fluctuante, por las ciudades).
 Los textos (escenas, nombres de los episodios y pies de foto) no están aquí, sino en contenido/globo.yml y
 contenido/en/globo.yml (grupo «escenas»), editables en Pages CMS.
 
@@ -51,12 +53,12 @@ def construir(dir_site=None):
     O = {'anios': G['anios'], 'mundo': G['mundo'], 'paises': {k: dict(
         i=iid[k], n=p['es'], ne=p['en'], c=p['centro'], o=p['obreros'], pl=p['plus'], e=p['e'], pob=p['pob'], h=p['horas'], r=ult(p.get('renta')),
         mi=p.get('minerales'), pn=[None if x is None else round(x, 2) for x in p['plus_neto']]) for k, p in paises.items()}}
-    loc = []
+    loc, rural = [], []
     for k, p in paises.items():
         ag = p['agr'][-1] if isinstance(p['agr'], list) else p['agr']; ag = ag or 0; ag = ag / 100 if ag > 1 else ag
         q = lug.get(k, []); o = [a * (1 - ag) + b * ag for _, _, a, b in q]; t = [a + b for _, _, a, b in q]; mo, mt = max(o or [0]) or 1, max(t or [0]) or 1
-        for (la, lo, _, _), x, y in zip(q, o, t): loc += [round(la * 100), round(lo * 100), iid[k], round(x / mo * 32000), round(y / mt * 32000)]
-    np.array(loc, '<i2').tofile(os.path.join(dat, 'globo_localidades.bin')); cuenta['localidades'] = len(loc) // 5
+        for (la, lo, _, z_), x, y in zip(q, o, t): loc += [round(la * 100), round(lo * 100), iid[k], round(x / mo * 32000), round(y / mt * 32000)]; rural.append(round(z_ / mt * 32000))
+    np.array(loc, '<i2').tofile(os.path.join(dat, 'globo_localidades.bin')); np.array(rural, '<i2').tofile(os.path.join(dat, 'globo_localidades_campo.bin')); cuenta['localidades'] = len(loc) // 5
 
     # ---- flujos: ICIO, minería, granero, IA, armas, bases, redes, muros, rutas
     b, mi = G['flujos']['icio_bilateral'], G['flujos']['mineria']

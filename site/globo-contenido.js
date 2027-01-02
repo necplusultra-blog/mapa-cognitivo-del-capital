@@ -28,7 +28,7 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
   var BLOQUES = ['otan', 'brics', 'brics_socio', 'ocs', 'brics_ocs'];
   var COL_DESP = { USA: '#6fa8ff', RUS: '#ff6b6b', CHN: '#ffb347', GBR: '#c9c9ff', FRA: '#9ad1c8', TUR: '#e08fd0' };
   var REGIMENES = ['legalizacion', 'despenalizacion', 'abolicionismo', 'neoabolicionismo', 'prohibicionismo', 'variable'];
-  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: false, hambre: false, vivienda: false, riqueza: false, salud: false, mujeres: false, imperialismo: false, reaccion: false, sel: null, linea: null, girar: true, hover: null, paso: null };
+  var S = { anio: null, columnas: 'obreros', color: 'e', flujos: ['icio'], criminal: false, guerra: false, antag: false, hambre: false, vivienda: false, riqueza: false, salud: false, mujeres: false, imperialismo: false, reaccion: false, reserva: false, sel: null, linea: null, girar: true, hover: null, paso: null };
 
 
   // flujos activos: varios a la vez (desde el 11 dic. 2026 las capas se combinan libremente)
@@ -501,6 +501,32 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
     });
     return R;
   }
+  // ---- el ejército industrial de reserva (sismografo/ley.py → data/reserva.json): latente, estancada, fluctuante y asalariados, en millones
+  var RS = null, cargandoRS = false;
+  function datosReserva() {
+    if (RS || cargandoRS) return RS;
+    cargandoRS = true;
+    fetch(BASE + 'data/reserva.json').then(function (r) { return r.json(); }).then(function (j) { RS = j; }).catch(function (e) { if (window.console) console.error(e); RS = { ini: 2004, fin: 2004, paises: {}, mundo: {} }; }).then(function () { actualizarCapas(); });
+    return null;
+  }
+  function rsPais(iso, anio) {   // [latente, estancada, fluctuante, las tres, por cada cien asalariados]
+    if (!datosReserva() || !RS.paises[iso]) return null;
+    var k = Math.max(RS.ini, Math.min(RS.fin, anio)) - RS.ini, v = RS.paises[iso].map(function (x) { return x[k]; }), t = v[0] + v[1] + v[2];
+    return [v[0], v[1], v[2], t, t / v[3] * 100];
+  }
+  function seccionReserva() {
+    var h = '<h3>' + esc(T('reserva.titulo')) + '</h3>';
+    if (!datosReserva()) return h + '<p class="fuente">…</p>';
+    var a = Math.max(RS.ini, Math.min(RS.fin, S.anio)), v = RS.mundo[a], L = []; if (!v) return h;
+    h += '<p class="muted">' + T('reserva.parrafo', { anio: a, total: fmt(v[5], 0), r: fmt(v[6], 0), ini: RS.ini, r0: fmt(RS.mundo[RS.ini][6], 0) }) + '</p>';
+    h += '<div class="cifras">' + [['c_latente', 0], ['c_estancada', 1], ['c_fluctuante', 2], ['c_no_buscan', 4]].map(function (x) { return cifra(fmt(v[x[1]], 0), 'M', T('reserva.' + x[0])); }).join('') + '</div>';
+    Object.keys(RS.paises).forEach(function (iso) { var x = rsPais(iso, a); if (x && D.paises[iso]) L.push([iso, x]); });
+    var lista = function (M, j, d, suf, entre) {
+      return '<ol class="ranking">' + M.slice(0, 10).map(function (x, k) { return '<li data-iso="' + x[0] + '"><span class="pos">' + (k + 1) + '</span><span class="nom">' + esc(nom(x[0])) + (entre ? ' <span class="muted">(' + fmt(x[1][4], 0) + ')</span>' : '') + '</span><span class="val">' + fmt(x[1][j], d) + suf + '</span><span class="barra-r"><span style="width:' + (x[1][j] / M[0][1][j] * 100).toFixed(1) + '%;background:#8b8a86"></span></span></li>'; }).join('') + '</ol>'; };
+    h += '<p class="fuente">' + esc(T('reserva.mayores')) + '</p>' + lista(L.slice().sort(function (x, y) { return y[1][3] - x[1][3]; }), 3, 0, ' M', true);
+    h += '<p class="fuente">' + esc(T('reserva.proporcion')) + '</p>' + lista(L.filter(function (x) { return x[1][3] >= 5; }).sort(function (x, y) { return y[1][4] - x[1][4]; }), 4, 0, '', false);
+    return h + '<p>' + T('reserva.texto') + '</p><p class="fuente">' + T('reserva.nota') + '</p>';
+  }
   function datosVivienda() {
     if (VI || cargandoVI) return VI;
     cargandoVI = true;
@@ -735,6 +761,10 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
       if (mj.violencia_pareja) h += fila(T('mujeres.fila_violencia'), fmt(mj.violencia_pareja[1], 0) + ' %');
       if (mj.prostitucion && mj.prostitucion !== 'sin_dato') h += fila(T('mujeres.fila_prostitucion'), T('mujeres.reg_' + mj.prostitucion));
     }
+    if (S.reserva) {
+      var rs = rsPais(iso, S.anio);
+      if (rs) h += fila(T('reserva.fila'), fmt(rs[3], rs[3] < 10 ? 1 : 0) + ' M · ' + [0, 1, 2].map(function (k) { return T('reserva.' + ['latente', 'estancada', 'fluctuante'][k]) + ' ' + fmt(rs[k], rs[k] < 10 ? 1 : 0); }).join(' · ')) + fila(T('reserva.fila_cien'), fmt(rs[4], 0));
+    }
     if (S.salud || ['suicidio', 'suicidio_h', 'suicidio_m', 'jornadas49'].indexOf(S.color) >= 0) {
       var smp = smPais(iso, S.anio);
       if (smp && smp[0] != null) h += fila(T('salud.suicidio_fila'), fmt(smp[0], 1) + ' · ' + T('salud.hombres') + ' ' + fmt(smp[1], 1) + ' · ' + T('salud.mujeres') + ' ' + fmt(smp[2], 1));
@@ -805,13 +835,14 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
     if (S.mujeres || enColor(['cuidados_m', 'cuidados_razon', 'trata', 'homicidio_m', 'violencia_pareja', 'prostitucion'])) a.push('mujeres');
     if (S.imperialismo || fl('bases') || enColor(['renta_primaria', 'servicio_deuda', 'efectivos', 'nuclear', 'bloques', 'sanciones'])) a.push('imperialismo');
     if (S.reaccion || fl('redes') || fl('muros') || enColor(['reaccion_pos', 'reaccion_esc', 'democracia_d', 'refugiados_origen', 'refugiados_asilo'])) a.push('reaccion');
+    if (S.reserva) a.push('reserva');
     if (S.criminal) a.push('criminal');
     return a;
   }
   function seccionCapa(k) {
     if (k.indexOf('flujo:') === 0) return seccionFlujo(k.slice(6));
     return ({ granero: seccionGranero, guerra: seccionGuerra, antag: seccionAntag, hambre: seccionHambre, vivienda: seccionVivienda, riqueza: seccionRiqueza,
-      salud: seccionSalud, mujeres: seccionMujeres, imperialismo: seccionImperialismo, reaccion: seccionReaccion, criminal: crimen })[k]();
+      salud: seccionSalud, mujeres: seccionMujeres, imperialismo: seccionImperialismo, reaccion: seccionReaccion, reserva: seccionReserva, criminal: crimen })[k]();
   }
   function panel() {
     var h = '', j = i(S.anio), P = S.sel ? D.paises[S.sel] : null;
@@ -1301,10 +1332,10 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
   function actualizarCapas() { motor.actualizar(); }
   function seleccionar(iso, volar) { motor.seleccionar(iso, volar); }
   // ficha completa de un país: las filas de todas las capas, no sólo de las activas
-  var TODAS = ['criminal', 'guerra', 'antag', 'hambre', 'vivienda', 'riqueza', 'salud', 'mujeres', 'imperialismo', 'reaccion'];
+  var TODAS = ['criminal', 'guerra', 'antag', 'hambre', 'vivienda', 'riqueza', 'salud', 'mujeres', 'imperialismo', 'reaccion', 'reserva'];
   function fichaCompleta(iso) {
     var g = Object.assign({}, S), real = $, falso = { innerHTML: '', hidden: false };
-    datosGuerra(); datosImperialismo(); datosReaccion(); datosMujeres(); datosSalud();
+    datosGuerra(); datosImperialismo(); datosReaccion(); datosMujeres(); datosSalud(); datosReserva();
     TODAS.forEach(function (k) { S[k] = true; }); S.flujos = FLUJOS.slice(); S.hover = iso;
     try { $ = function (id) { return id === 'tip' ? falso : real(id); }; posTip_ = false; tip(); } finally { $ = real; posTip_ = true; Object.assign(S, g); }
     var h = falso.innerHTML.replace(/^<b>.*?<\/b>/, '').split('</div>').slice(6).join('</div>');   // las seis primeras filas ya están en las cifras
@@ -1316,7 +1347,7 @@ export function crearContenido({ TX, LANG, BASE, d3, motor }) {
       if (S.anio == null) S.anio = D.anios[D.anios.length - 1]; construirEscalas(); return D;
     });
   }
-  var DATOS = { guerra: datosGuerra, antag: datosAntag, hambre: datosGranero, granero: datosGranero, vivienda: datosVivienda, riqueza: datosRiqueza, salud: datosSalud, mujeres: datosMujeres, imperialismo: datosImperialismo, reaccion: datosReaccion };
+  var DATOS = { guerra: datosGuerra, antag: datosAntag, hambre: datosGranero, granero: datosGranero, vivienda: datosVivienda, riqueza: datosRiqueza, salud: datosSalud, mujeres: datosMujeres, imperialismo: datosImperialismo, reaccion: datosReaccion, reserva: datosReserva };
   var MARCAS = { criminal: anillos, industria: marcadoresGuerra, minas: zonasExtraccion, minerales: etiquetasMinerales, sedes: sedesIA, nucleos: nucleosGranero,
     hambruna: function () { return marcadoresHambre().filter(function (d) { return d.tipo === 'hambruna'; }); }, riqueza: marcadoresRiqueza, salud: marcadoresSalud, mujeres: marcadoresMujeres,
     territorios: marcadoresImperialismo, posicion: marcadoresReaccion, focos: function () { return S.antag && datosAntag() ? focosAntag().concat(AN.china ? [{ lat: AN.china.lat, lng: AN.china.lng, tipo: 'china', iso: 'CHN', px: 40 }] : []) : []; } };

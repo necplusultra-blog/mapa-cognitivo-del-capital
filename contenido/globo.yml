@@ -126,6 +126,7 @@ escenas:
     mujeres2: 'Anillo rosa: las doce tasas más altas'
     imperialismo: 'Rombo: territorio en disputa; azul cadena de valor, ocre mina planetaria, rojo genocidio'
     reaccion: 'Triángulo: las redes encabezan el gobierno (rojo), lo integran (naranja) o lo apoyan (amarillo)'
+    reserva: '20.000 personas: verde, latente; rosado, estancada; azul, fluctuante; luz cálida, asalariados'
   proletariado:
     observado: Los asalariados que registran las encuestas de empleo de cada país.
     calculado: Cuántos son obreros productivos, los años y países sin encuesta, y entre qué ciudades y pueblos se reparten.
@@ -156,6 +157,42 @@ escenas:
     glosa_2: Cada país ocupa la superficie de los billonarios que viven en él (2026). EE.UU. crece; África,
       sin apenas billonarios, casi desaparece.
     nota: 'Color: tasa de plusvalor, en horas'
+  reserva:
+    observado: Quién trabaja a cambio de un salario, por su cuenta o para su familia, y quién busca empleo, según las encuestas
+      que reúne la OIT.
+    calculado: Los años y los países sin encuesta, cuántos trabajan en el campo y el reparto de los puntos dentro de cada país.
+    invisible: 'El movimiento que une a unos y a otros: la misma acumulación que atrae a los obreros vuelve excedente a una parte
+      de ellos.'
+    nombre: Ejército de reserva
+    foco_0: Las tres formas
+    foco_1: Latente
+    foco_2: Estancada
+    foco_3: Fluctuante
+    titulo: El ejército industrial de reserva
+    valor: '{n} M'
+    cifra: de personas forman la sobrepoblación relativa mundial ({anio})
+    glosa: 'Por cada cien asalariados hay {r} personas en la sobrepoblación relativa: {l} millones trabajan la tierra por su cuenta
+      o para su familia, {e} millones lo hacen fuera del campo, {f} millones buscan empleo y {q} millones lo quieren y no lo buscan. La
+      luz cálida es el ejército obrero activo.'
+    titulo_1: La población latente del campo
+    cifra_1: de personas trabajan la tierra por su cuenta o para su familia ({anio})
+    glosa_1: 'Es la reserva que el capital encuentra en el campo. En India son {i} millones y en China, {c}. En 2007 eran {l0} millones
+      en el mundo.'
+    titulo_2: La población estancada
+    cifra_2: de personas trabajan fuera del campo por su cuenta o para su familia ({anio})
+    glosa_2: 'Venta en la calle, transporte, oficios y servicios. En 2007 eran {e0} millones: es la forma que más aumenta. Entre ellas hay también pequeños propietarios, que las encuestas no separan.'
+    titulo_3: La población fluctuante
+    cifra_3: de personas buscan empleo y no lo encuentran ({anio})
+    glosa_3: 'El capital las despide y las vuelve a atraer según sus fases. En 2020, el año de la pandemia, llegaron a {p} millones.'
+    clave_1: 'Latente: trabajan la tierra por su cuenta o para su familia'
+    clave_2: 'Estancada: por su cuenta o para su familia, fuera del campo'
+    clave_3: 'Fluctuante: buscan empleo'
+    clave_4: 'Ejército obrero activo: asalariados'
+    nota: 'Un punto: 20.000 personas, repartidas según la población del campo y de las ciudades. Color del país: cuántas hay por cada
+      cien asalariados'
+    nota_sin: 'Sin dibujar: {q} millones que quieren un empleo y no lo buscan (sin dato por país)'
+    o_mas: '{n} o más'
+    altura: 'Cuanto mayor es esa proporción, más se hunde el país'
   transferencias:
     observado: El comercio en dólares entre economías, según las tablas de la OCDE.
     calculado: Las horas de trabajo que contienen las mercancías y el camino de cada partícula.
@@ -960,6 +997,30 @@ escenas:
         paga el salario. Un país puede entregar mucho plustrabajo porque su tasa es alta o porque en él
         trabaja muchísima gente. Son cosas distintas, y el mapa permite verlas por separado: una en el color,
         la otra en el tamaño.'
+    reserva:
+      nombre: La reserva
+      titulo: ¿Por qué hay tanta gente sin salario?
+      cifra: de personas trabajan sin salario o quieren un empleo ({anio})
+      texto: 'La luz cálida son las personas que trabajan a cambio de un salario. Los otros colores son las que quedan al lado. En
+        verde, quienes cultivan la tierra por su cuenta. En rosado, quienes viven de vender en la calle o de un oficio propio. En azul,
+        quienes buscan empleo. Marx las llamó **ejército industrial de reserva**.'
+      pista: Pulsa «Estancada» y busca Nigeria e India. Después busca Alemania.
+      pensar: Si hay mucha gente esperando tu puesto, ¿te atreves a pedir un aumento?
+      lejos: 'Cuando las empresas compran máquinas nuevas, necesitan menos trabajadores para producir lo mismo. Cuando crecen, vuelven a
+        contratar. Así hay siempre gente disponible, y eso frena los salarios de quienes sí tienen empleo. No es que sobre gente en el
+        mundo: sobra para el **capital**.'
+      titulo_1: ¿Quién trabaja la tierra?
+      cifra_1: de personas cultivan la tierra sin salario ({anio})
+      texto_1: 'Cultivan un terreno propio, alquilado o de la familia. Casi la mitad vive en India y en China. Cuando la tierra ya no
+        alcanza para vivir, muchas se van a la ciudad a buscar empleo.'
+      titulo_2: ¿De qué vive quien no encuentra empleo?
+      cifra_2: de personas trabajan por su cuenta fuera del campo ({anio})
+      texto_2: 'Venden en la calle, reparten, cosen, arreglan cosas. Nadie les paga un sueldo fijo. Desde 2007 este grupo es el que más
+        crece.'
+      titulo_3: ¿Cuánta gente busca empleo?
+      cifra_3: de personas buscan empleo y no lo encuentran ({anio})
+      texto_3: 'Su número sube cuando hay crisis y baja cuando las empresas vuelven a contratar. Mueve el año hasta 2020 y mira qué
+        pasa.'
     transferencias:
       nombre: El trabajo que viaja
       titulo: ¿Qué se intercambia cuando dos países comercian?
@@ -1461,6 +1522,7 @@ mandos:
   mujeres: Explotación de las mujeres
   imperialismo: Imperialismo y contienda geopolítica
   reaccion: Nuevas formas de reacción
+  reserva: Ejército industrial de reserva
 panel:
   antetitulo_mundo: el mundo en {anio}
   antetitulo_capas: capas activas · {anio}
@@ -2099,6 +2161,31 @@ hambre:
     Study 2023 (mundo y superregiones).
   muertes_fila: muertes por desnutrición proteico-calórica (IHME)
   menores5: menores de 5 años
+reserva:
+  titulo: El ejército industrial de reserva
+  parrafo: >-
+    En {anio}, {total} millones de personas forman la sobrepoblación relativa mundial:
+    {r} por cada cien asalariados. En {ini} eran {r0} por cada cien. La proporción bajó
+    mientras el trabajo asalariado crecía más rápido que la reserva, y dejó de bajar
+    después de 2018.
+  c_latente: latente, en el campo
+  c_estancada: estancada, fuera del campo
+  c_fluctuante: fluctuante, buscan empleo
+  c_no_buscan: quieren un empleo y no lo buscan
+  mayores: Mayor número de personas en las tres formas (millones, y por cada cien asalariados)
+  proporcion: Mayor número por cada cien asalariados (países con cinco millones o más en las tres formas)
+  fila: ejército industrial de reserva
+  latente: latente
+  estancada: estancada
+  fluctuante: fluctuante
+  fila_cien: por cada cien asalariados
+  nota: >-
+    OIT, estimaciones modeladas y encuestas de empleo; en India, los jornaleros son
+    asalariados (WIOD, NITI Aayog y PLFS). En China se cuenta a todo el campo como
+    población latente, hasta el total de quienes trabajan por su cuenta: por eso la
+    estancada aparece en cero hasta 2009. Faltan en el mapa siete economías sin datos
+    suficientes, entre ellas Siria, Sudán y Ucrania.
+  texto: 'El análisis, en [La ley general de la acumulación capitalista](ley-general-de-la-acumulacion.html#formas-sobrepoblacion).'
 vivienda:
   titulo: Indigencia y vivienda
   parrafo: >-
