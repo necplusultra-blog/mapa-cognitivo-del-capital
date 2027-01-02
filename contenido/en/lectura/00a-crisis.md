@@ -22,7 +22,7 @@ In the first place, never has so much surplus labour been extracted as today: 2,
 
 [[figura sobrepoblacion]]
 
-**What is not produced is anticipated.** World stock markets were equivalent to a little over three times a year’s surplus labour in 2007, and to four times in 2025. World debt went from 195% of output in 2007 to a little over 235% in 2024 (IMF, 2022 and 2025). These are claims on (surplus) labour that has not yet been performed (Marx, 2021, p. 326). The hypothesis of this map is that this anticipation postpones the devaluation of capital that the crisis of 2008 demanded.
+**What is not produced is anticipated.** World stock markets were equivalent to a little over three times a year’s surplus labour in 2007, and to four times in 2025. World debt went from 203% of output in 2007 to 243% in 2024 (own calculation with data from the IMF, 2025 and 2026). These are claims on (surplus) labour that has not yet been performed (Marx, 2021, p. 326). The hypothesis of this map is that this anticipation postpones the devaluation of capital that the crisis of 2008 demanded.
 
 **That is why it does not take the form of an absolute collapse of the capitalist mode of production.** At the end of 2026 US unemployment insurance claims are, in proportion to the number of people employed, at their lowest level since 1967, and large companies borrow as if there were no risk. At the same time, bankruptcies exceed their normal level in eleven of fifteen countries and the US stock market is worth thirty-nine years of earnings ([Crisis notebook](crisis-notebook.html)).
 

@@ -22,7 +22,7 @@ En primer lugar, nunca se extrajo tanto plustrabajo como hoy: 2.036 mil millones
 
 [[figura sobrepoblacion]]
 
-**Lo que no se produce se anticipa.** La bolsa mundial equivalía a algo más de tres veces el plustrabajo de un año en 2007, y a cuatro en 2025. La deuda mundial pasó del 195 % del producto en 2007 a algo más del 235 % en 2024 (FMI, 2022 y 2025). Son derechos sobre un (plus)trabajo que todavía no se ha ejecutado (Marx, 2021, p. 326). La hipótesis de este mapa es que esa anticipación aplaza la desvalorización del capital que la crisis de 2008 exigía.
+**Lo que no se produce se anticipa.** La bolsa mundial equivalía a algo más de tres veces el plustrabajo de un año en 2007, y a cuatro en 2025. La deuda mundial pasó del 203 % del producto en 2007 al 243 % en 2024 (cálculo propio con datos del FMI, 2025 y 2026). Son derechos sobre un (plus)trabajo que todavía no se ha ejecutado (Marx, 2021, p. 326). La hipótesis de este mapa es que esa anticipación aplaza la desvalorización del capital que la crisis de 2008 exigía.
 
 **Por eso no tiene la forma de un derrumbe absoluto del modo de producción capitalista.** A fines de 2026 las solicitudes de seguro de desempleo de EE.UU. están, en proporción a los ocupados, en su nivel más bajo desde 1967, y las grandes empresas se endeudan como si no hubiera riesgo. A la vez, las quiebras superan lo normal en once de quince países y la bolsa de EE.UU. vale treinta y nueve años de ganancias ([Cuaderno de la crisis](cuaderno-de-la-crisis.html)).
 
