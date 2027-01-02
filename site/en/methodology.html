@@ -6,8 +6,8 @@
 <title>Methodology — Cognitive Map of Capital</title>
 <meta name="theme-color" content="#05070b">
 <link rel="alternate" hreflang="es" href="../metodologia.html">
-<link rel="stylesheet" href="../style.css?v=439ef482701020558">
-<link rel="stylesheet" href="../menu.css?v=439ef482701020558">
+<link rel="stylesheet" href="../style.css?v=46f45f22701020714">
+<link rel="stylesheet" href="../menu.css?v=46f45f22701020714">
 <meta name="description" content="How each series of the cognitive map is calculated, with its sources, its theoretical decisions and its limits.">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
 <link rel="icon" href="../imagenes/icono-32.png" sizes="32x32" type="image/png">
@@ -974,6 +974,20 @@ python run.py                 # downloads, computes and writes resultados/ and s
 <li>NITI Aayog (2022). <em>Workforce Changes and Employment</em> [discussion paper]. New Delhi: NITI Aayog.</li>
 <li>Chand, R. (2023). <em>Changes in Labour force and Employment in Rural and Urban India: 2017-18 to 2020-21</em>. New Delhi: NITI Aayog.</li>
 <li>Oxfam (2026). <em>Resisting the Rule of the Rich: Protecting Freedom from Billionaire Power</em> and its methodology note. Oxford: Oxfam. https://oxfamamerica.org/explore/research-publications/resisting-the-rule-of-the-rich</li>
+<li>UNHCR (2026). <em>Venezuela emergency</em>. Geneva: United Nations High Commissioner for Refugees. https://www.unhcr.org/us/node/593</li>
+<li>Anova Policy Research (2021). <em>Impacto de las sanciones financieras internacionales contra Venezuela: nueva evidencia</em>. Policy Brief, year 3, no. 1. Caracas: Anova. https://thinkanova.org/wp-content/uploads/2021/02/Anova-Policy-Brief-Sanciones.pdf</li>
+<li>Bahar, D., Bustos, S., Morales, J. R. and Santos, M. A. (2019). <em>Impact of the 2017 sanctions on Venezuela: Revisiting the evidence</em>. Washington, D.C.: Brookings Institution. https://www.brookings.edu/wp-content/uploads/2019/05/impact-of-the-2017-sanctions-on-venezuela_final.pdf</li>
+<li>Rodríguez, F. (2022). Sanctions and Oil Production: Evidence from Venezuela’s Orinoco Basin. <em>Latin American Economic Review</em>, 31(6). https://doi.org/10.60758/laer.v31.33</li>
+<li>Santos, M. A., Morales-Arilla, J. and Partipilo Cornielles, Z. (2026). <em>From Collective Punishment to Constraints on Authority: Rethinking the Impact of US Sanctions on Venezuela</em>. Cambridge: Cambridge University Press. https://doi.org/10.1017/9781009704274</li>
+<li>Dachevsky, F. and Kornblihtt, J. (2017). The Reproduction and Crisis of Capitalism in Venezuela under Chavismo. <em>Latin American Perspectives</em>, 44(1). https://ri.conicet.gov.ar/handle/11336/46804</li>
+<li>UCAB, Instituto de Investigaciones Económicas y Sociales (2026). <em>Encuesta Nacional de Condiciones de Vida (Encovi) 2025</em>. Caracas: Universidad Católica Andrés Bello.</li>
+<li>Statistics South Africa (2023). <em>Census 2022: Statistical Release P0301.4</em>. Pretoria: Statistics South Africa. https://www.gov.za/sites/default/files/P03014_Census_2022_Statistical_Release.pdf</li>
+<li>FAO, IFAD, UNICEF, WFP and WHO (2026). <em>The State of Food Security and Nutrition in the World 2026: Understanding and addressing the high cost of a healthy diet</em>. Rome: FAO. https://www.fao.org/publications/sofi</li>
+<li>UN-Habitat (2026). <em>SDG 11 Global Report 2026: Housing at the Centre of Sustainable Cities and Communities</em>. Nairobi: UN-Habitat. https://unhabitat.org/sites/default/files/2026/07/sdg_11_synthesis_report_2026.pdf</li>
+<li>National Bureau of Statistics of China (2026, 30 April). <em>Monitoring survey report on rural migrant workers, 2025</em> [in Chinese]. Beijing. https://www.stats.gov.cn/sj/zxfb/202604/t20260430_1963472.html</li>
+<li>CIFRA-CTA (2026). <em>Informe sobre situación del mercado de trabajo n.º 19</em>. Buenos Aires: CIFRA. https://www.cta.org.ar/IMG/pdf/cifra_informe_mt_19_sep26_-_08092026.pdf</li>
+<li>ILO and UNICEF (2025). <em>Child Labour: Global estimates 2024, trends and the road forward</em>. Geneva and New York: ILO and UNICEF. https://www.ilo.org/resource/other/2024-global-estimates-child-labour-figures</li>
+<li>World Bank (2026). <em>World Development Indicators</em>: population, net migration and gross domestic and national product of five countries (SP.POP.TOTL, SM.POP.NETM, NY.GDP.MKTP.CD, NY.GNP.MKTP.CD). Washington, D.C.: World Bank.</li>
 <li>World Bank (2026). <em>World Development Indicators</em>: poverty gap at 3 dollars a day, population and world output (SI.POV.GAPS, SP.POP.TOTL, NY.GDP.MKTP.PP.KD, NY.GDP.MKTP.CD). Washington, D.C.: World Bank.</li>
 <li>World Inequality Database (2026). Full data archive (updated on 2 December 2026), CC BY 4.0. https://wid.world/</li>
 </ul>
@@ -1031,11 +1045,11 @@ fetch('../data/meta.json', { cache: 'no-cache' }).then((r) => r.json()).then((m)
   s('m-emp', Object.entries(m.empalmes || {}).map(([k, v]) => `${k}: ${v}`).join('; '));
 });
 </script>
-<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=439ef482701020558", "globo-luz": "../globo-luz.js?v=439ef482701020558"}}</script>
-<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "439ef482701020558", "vistas": {"c": {"escena": "proletariado", "ver": [30, -66, 0.6, 17, 6], "corr": 0.17, "foto": "metodologia", "hilos": true, "rotulos": false}}}</script>
-<script type="module" src="../tierra.js?v=439ef482701020558"></script>
-<script src="../contrastes.js?v=439ef482701020558"></script>
-<script src="../menu.js?v=439ef482701020558"></script>
-<script src="../sitio.js?v=439ef482701020558"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "orbita": "../vendor/three/OrbitControls.js", "globo-contenido": "../globo-contenido.js?v=46f45f22701020714", "globo-luz": "../globo-luz.js?v=46f45f22701020714"}}</script>
+<script type="application/json" id="vistas">{"base": "../", "lang": "en", "v": "46f45f22701020714", "vistas": {"c": {"escena": "proletariado", "ver": [30, -66, 0.6, 17, 6], "corr": 0.17, "foto": "metodologia", "hilos": true, "rotulos": false}}}</script>
+<script type="module" src="../tierra.js?v=46f45f22701020714"></script>
+<script src="../contrastes.js?v=46f45f22701020714"></script>
+<script src="../menu.js?v=46f45f22701020714"></script>
+<script src="../sitio.js?v=46f45f22701020714"></script>
 </body>
 </html>
