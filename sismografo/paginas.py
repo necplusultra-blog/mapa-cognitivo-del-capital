@@ -244,7 +244,7 @@ def _partir(cuerpo):
 
 
 # colores de las claves de cada escena, los mismos de site/globo.js
-CLAVES = {'proletariado': ['#ffd48f'], 'transferencias': ['#ff9b52', '#b0caff'], 'mina': ['#ffc46b', '#c9c0d8', '#ff9a62', '#9fd6c0', '#bcd4ea'], 'guerra': ['#ff4a2c'],
+CLAVES = {'proletariado': ['#ffd48f'], 'reserva': ['#a5d195', '#f0a0c4', '#9cc0ec', '#ffcf94'], 'transferencias': ['#ff9b52', '#b0caff'], 'mina': ['#ffc46b', '#c9c0d8', '#ff9a62', '#9fd6c0', '#bcd4ea'], 'guerra': ['#ff4a2c'],
           'armas': ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee'], 'antagonismo': ['#ff5c33', '#ffa82e', '#8d9598'], 'hambre': ['#ff6a52', '#ffcf70'], 'pobreza': ['#a9dcf7'], 'ia': ['#ffa868', '#adc6ff'],
           'criminal': ['#dfe8ff', '#ffb648'], 'imperialismo': ['#ff8f5e', '#c9b6ff', '#ffd68a', '#a9c6ee'], 'reaccion': ['#a9c6ee', '#ffc46b', '#ff8f5e', '#c9b6ff'], 'mujeres': ['#ff8cc8']}
 

@@ -140,10 +140,10 @@ async function iniciar() {
     pobreza: () => puntos('pobreza', nube(porPais(k => maxDe((D.pob[k] || [])[0]) * 50), 3, .028), LV, '#8fd0ff', 1.3, 4.6, .25),
     mujeres: () => puntos('mujeres', nube(porPais(k => (D.muj[k] || [])[2] || 0), 3, .035), LM, '#ff7cc0', 1.7, 5.0, .5),
     // el ejército de reserva: la población latente, por el campo; la estancada y la fluctuante, por las ciudades
-    activo: () => puntos('activo', nubeRes(3, 2, .024), LR[3], '#ffb469', .50, 4.0, .10),
-    latente: () => puntos('latente', nubeRes(0, 4, .034), LR[0], '#8fd08a', 1.0, 4.6, .15),
-    estancada: () => puntos('estancada', nubeRes(1, 5, .040), LR[1], '#ff8cc8', 1.0, 4.6, .15),
-    fluctuante: () => puntos('fluctuante', nubeRes(2, 5, .046), LR[2], '#86b3e8', 1.5, 4.8, .45)
+    activo: () => puntos('activo', nubeRes(3, 2, .024), LR[3], '#ffbf80', .42, 4.0, .10),
+    latente: () => puntos('latente', nubeRes(0, 4, .055), LR[0], '#a8cf92', .62, 4.8, .15),
+    estancada: () => puntos('estancada', nubeRes(1, 5, .050), LR[1], '#eb9dbf', .74, 4.8, .15),
+    fluctuante: () => puntos('fluctuante', nubeRes(2, 5, .060), LR[2], '#94bdf0', 1.9, 5.6, .40)
   };
   const nubeRes = (j, peso, radio) => nube(porPais(k => maxDe((D.res.paises[k] || [])[j]) * 50), peso, radio), RESERVA = ['latente', 'estancada', 'fluctuante', 'activo'];
   const pedirNubes = v => v.forEach(k => { if (NUBES[k] && (D.res || !RESERVA.includes(k))) { const f = NUBES[k]; delete NUBES[k]; f(); } });
@@ -283,12 +283,12 @@ async function iniciar() {
   const mezcla = (cs, t) => { t = Math.max(0, Math.min(1, t)) * (cs.length - 1); const i = Math.min(cs.length - 2, Math.floor(t)), f = t - i; return cs[i].map((x, j) => x + (cs[i + 1][j] - x) * f); };
   const hex = c => c.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
   const R_B = hex(['#2b3642', '#3d5068', '#5b79a3', '#a5c0ea']), R_F = hex(['#2b3238', '#54413a', '#8a5236', '#e08a4a']), R_A = hex(['#3d7f9c', '#6f9a9c', '#b8a273', '#cf8347', '#d9542e']);
-  const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#b9683a', '#76543f', '#3a434d', '#466387', '#7ea9dc']), R_V = hex(['#26323c', '#2f4658', '#3f6480', '#5f8cab']), R_H = hex(['#2b3238', '#4b3d3a', '#74463b', '#9a5040']), R_R = hex(['#28323b', '#3d4650', '#5b6068', '#8b8a86']), R_C = hex(['#34353f', '#56455c', '#80607f', '#bd9ab3']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
+  const R_E = hex(['#2a5168', '#4e8792', '#9ac5bb', '#f0ead2']), R_M = hex(['#33404c', '#6d5a3c', '#b98a3e', '#f2cf7c']), R_T = hex(['#b9683a', '#76543f', '#3a434d', '#466387', '#7ea9dc']), R_V = hex(['#26323c', '#2f4658', '#3f6480', '#5f8cab']), R_H = hex(['#2b3238', '#4b3d3a', '#74463b', '#9a5040']), R_R = hex(['#1e262e', '#2c3540', '#414b57', '#626c78']), R_C = hex(['#34353f', '#56455c', '#80607f', '#bd9ab3']), R_S = hex(['#26323c', '#3a4f6e', '#6d6fae', '#c3b3ee']), R_X = hex(['#2c3844', '#33404c']);
   const iy = () => est.anio - 2000;
   // el ejército de reserva (sismografo/ley.py → data/reserva.json): se pide la primera vez que hace falta. Por país y año, en millones: latente, estancada,
   // fluctuante y asalariados. Las miradas de la escena eligen qué formas se suman
-  const esReserva = () => { const e = ESCENAS[est.escena]; return !est.libre && !!e && e.id === 'reserva'; }, miradaR = () => esReserva() ? est.foco : 0, formasR = () => miradaR() ? [miradaR() - 1] : [0, 1, 2];
-  const anioR = () => D.res ? Math.max(D.res.ini, Math.min(D.res.fin, est.anio)) : est.anio, resDe = k => { const v = D.res && D.res.paises[k]; if (!v) return null; const a = anioR() - D.res.ini, n = formasR().reduce((t, j) => t + v[j][a], 0); return [n, n / v[3][a] * 100]; };
+  const esReserva = () => { const e = ESCENAS[est.escena]; return !est.libre && !!e && e.id === 'reserva'; }, miradaR = () => esReserva() ? est.foco : 0, formasR = (m = miradaR()) => m ? [m - 1] : [0, 1, 2];
+  const anioR = () => D.res ? Math.max(D.res.ini, Math.min(D.res.fin, est.anio)) : est.anio, resDe = (k, m = miradaR()) => { const v = D.res && D.res.paises[k]; if (!v) return null; const a = anioR() - D.res.ini, n = formasR(m).reduce((t, j) => t + v[j][a], 0); return [n, n / v[3][a] * 100]; };
   const resMundo = (a, f = miradaR()) => { const v = D.res.mundo[a]; return f ? v[f - 1] : v[5]; }, TOPE_R = [[100, 800], [50, 600], [50, 400], [10, 40]], rR = r => { const [a, b] = TOPE_R[miradaR()]; return r <= a ? .5 * r / a : Math.min(1, .5 + .5 * Math.log(r / a) / Math.log(b / a)); };
   let pidiendoR = false; const pedirReserva = () => { if (D.res || pidiendoR) return; pidiendoR = true; Promise.all([json(BASE + 'data/reserva.json'), bajar(BASE + 'data/globo_localidades_campo.bin')]).then(([j, b]) => {
     const c = new Int16Array(b), l = new Int16Array(bLug), n = {}; for (let i = 0; i < c.length; i++) { const k = l[i * 5 + 2], q = LUG[k][n[k] = (n[k] ?? -1) + 1]; q[4] = c[i]; q[5] = Math.max(0, q[3] - c[i]); }
@@ -365,11 +365,11 @@ async function iniciar() {
     { id: 'plustrabajo', s: () => est.forma === 2 ? { color: 'e', panel: ['riqueza'] } : { color: 'e' }, color: 'e', tinte: .92, ver: [-2, 84, .90, 11, -2], sol: [-76, 12], noche: .10, rot: PAISES_R, formas: true, serie: () => D.mundo.plus,
       titulo: () => est.forma === 2 ? X('plustrabajo.titulo_2') : X('plustrabajo.titulo'), valor: () => est.forma === 2 ? fmt(D.billonarios[0]) : { n: fmt(enMundo('plus')) }, cifra: () => est.forma === 2 ? X('plustrabajo.cifra_2', { anio: D.billonarios[1] }) : { anio: est.anio },
       glosa: () => X('plustrabajo.glosa_' + est.forma), clave: () => claves('plustrabajo', [], RE_E()) },
-    { id: 'reserva', s: () => ({ reserva: true }), sin: () => est.foco ? ['activo', ...RESERVA.filter((k, i) => i < 3 && i !== est.foco - 1)] : [], color: 'reserva', tinte: .84, ver: [6, 84, .90, 10, -3], sol: [-74, 16], noche: .15, desde: 2004,
-      focos: [[0, 6, 84, .90], [1, 10, 62, .88], [2, 2, 18, .92], [3, 24, 40, .94]], rot: ['IND', 'CHN', 'NGA', 'IDN', 'PAK', 'ETH', 'BRA', 'COD', 'MEX', 'USA', 'BGD', 'ZAF', 'DEU', 'EGY', 'COL', 'TUR', 'VNM'],
+    { id: 'reserva', s: () => ({ reserva: true }), sin: () => est.foco ? ['activo', ...RESERVA.filter((k, i) => i < 3 && i !== est.foco - 1)] : [], color: 'reserva', tinte: .84, ver: [8, 97, .90, 10, -3], sol: [-74, 16], noche: .15, desde: 2004,
+      focos: [[0, 8, 97, .90], [1, 8, 76, .90], [2, 0, 28, .94], [3, 22, 38, .96]], rot: ['IND', 'CHN', 'NGA', 'IDN', 'PAK', 'ETH', 'BRA', 'COD', 'MEX', 'USA', 'BGD', 'ZAF', 'DEU', 'EGY', 'COL', 'TUR', 'VNM'],
       valor: () => ({ n: D.res ? fmt(resMundo(anioR())) : '—' }), cifra: () => ({ anio: anioR() }),
-      glosa: () => { const v = D.res && D.res.mundo[anioR()], z = D.res && D.res.mundo[2007], f = x => v ? fmt(x) : '—'; return { r: f(v && v[6]), l: f(v && v[0]), e: f(v && v[1]), f: f(v && v[2]), q: f(v && v[4]), l0: f(z && z[0]), e0: f(z && z[1]), i: f((resDe('IND') || [0])[0]), c: f((resDe('CHN') || [0])[0]) }; },
-      clave: () => (est.foco ? [est.foco] : [1, 2, 3, 4]).map(i => pto(['#8fd08a', '#ff8cc8', '#86b3e8', '#ffcf94'][i - 1], X('reserva.clave_' + i))).join('') + nota(X('reserva.nota')) + (est.foco ? '' : nota(X('reserva.nota_sin'))) + rampa(R_R, '0', fmt(TOPE_R[miradaR()][0]), LANG === 'es' ? fmt(TOPE_R[miradaR()][1]) + ' o más' : fmt(TOPE_R[miradaR()][1]) + ' or more') + nota(X('reserva.altura')),
+      glosa: () => { const v = D.res && D.res.mundo[anioR()], z = D.res && D.res.mundo[2007], f = x => v ? fmt(x) : '—'; return { r: f(v && v[6]), l: f(v && v[0]), e: f(v && v[1]), f: f(v && v[2]), q: f(v && v[4]), l0: f(z && z[0]), e0: f(z && z[1]), p: f(D.res && D.res.mundo[2020][2]), i: f((resDe('IND') || [0])[0]), c: f((resDe('CHN') || [0])[0]) }; },
+      clave: () => (est.foco ? [est.foco] : [1, 2, 3, 4]).map(i => pto(['#a5d195', '#f0a0c4', '#9cc0ec', '#ffcf94'][i - 1], X('reserva.clave_' + i))).join('') + nota(X('reserva.nota')) + (est.foco ? '' : nota(X('reserva.nota_sin', { q: D.res ? fmt(D.res.mundo[anioR()][4]) : '—' }))) + rampa(R_R, '0', fmt(TOPE_R[miradaR()][0]), X('reserva.o_mas', { n: fmt(TOPE_R[miradaR()][1]) })) + nota(X('reserva.altura')),
       serie: () => D.res ? Object.fromEntries(Object.keys(D.res.mundo).map(a => [a, resMundo(a)])) : {}, serieP: k => { const v = D.res && D.res.paises[k]; return v ? Object.fromEntries(v[0].map((x, a) => [D.res.ini + a, formasR().reduce((t, j) => t + v[j][a], 0)])) : {}; } },
     { id: 'transferencias', s: { columnas: 'obreros', flujos: ['icio'], color: 'icio' }, tenue: .42, color: 'neto', tinte: .80, ver: [2, 78, .88, 10, -4], sol: [118, 26], noche: .20, rot: ['IND', 'CHN', 'USA', 'DEU', 'VNM', 'GBR', 'FRA', 'MAR', 'IDN'], valor: () => ({ n: fmt(D.icio_total[anioDe(D.icio, est.anio)]) }), cifra: () => ({ anio: anioDe(D.icio, est.anio) }),
       glosa: () => { const f = D.icio[anioDe(D.icio, est.anio)].filter(hay)[0]; return { a: nom(f[0]), b: nom(f[1]), n: fmt(f[2], 1) }; }, clave: () => claves('transferencias', ['#ff9b52', '#b0caff']), serie: () => D.icio_total },
@@ -780,7 +780,7 @@ async function iniciar() {
     const f = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
     const u = LANG === 'es' ? [' M', ' mil M h'] : ['m', 'bn h'], may = t => t.charAt(0).toUpperCase() + t.slice(1);
     $('ficha').innerHTML = `<button id="cerrar" type="button" aria-label="${X('interfaz.cerrar')}">×</button><h2>${esc(nom(k))}</h2><dl>` + f(may(T('panel.obreros')), fmt(p.o[y], p.o[y] < 10 ? 1 : 0) + u[0]) + f(may(T('panel.plus')), fmt(p.pl[y], p.pl[y] < 10 ? 1 : 0) + u[1]) +
-      f(may(T('panel.e')), fmt(p.e[y], 2)) + f(may(T('panel.parte')), pct(fmt(p.pl[y] / D.mundo.plus[y] * 100, 1))) + (n ? f(may(T('panel.transferencia_comercio')) + ` (${T('panel.' + (n[0] < 0 ? 'cede' : 'recibe'))})`, fmt(Math.abs(n[0]), 1) + u[1]) : '') +
+      f(may(T('panel.e')), fmt(p.e[y], 2)) + f(may(T('panel.parte')), pct(fmt(p.pl[y] / D.mundo.plus[y] * 100, 1))) + (n ? f(may(T('panel.transferencia_comercio')) + ` (${T('panel.' + (n[0] < 0 ? 'cede' : 'recibe'))})`, fmt(Math.abs(n[0]), 1) + u[1]) : '') + (esReserva() && resDe(k) ? f(may(T('reserva.fila')), n1(resDe(k, 0)[0]) + u[0]) + f(may(T('reserva.fila_cien')), fmt(resDe(k, 0)[1])) : '') +
       `</dl><svg viewBox="0 0 230 52" preserveAspectRatio="none" aria-hidden="true"><polyline points="${trazo.join(' ')}" fill="none" stroke="#e9cf9b" stroke-width="1.6" vector-effect="non-scaling-stroke"/><line x1="${y / 25 * 230}" x2="${y / 25 * 230}" y1="0" y2="52" stroke="#a9a598" vector-effect="non-scaling-stroke"/></svg><small>${esc(may(T('panel.plus')))}, 2000–2025</small><button id="ficha-mas" type="button">${X('interfaz.ficha')}</button>`;
     requestAnimationFrame(medirZonas);
     $('ficha-mas').onclick = () => cajon('panel');

@@ -4041,6 +4041,9 @@ content:
               - name: reaccion
                 label: "Capa: reaccion"
                 type: text
+              - name: reserva
+                label: "Capa: ejército de reserva"
+                type: string
               - name: rutas
                 label: "Capa: rutas"
                 type: text
@@ -4141,6 +4144,97 @@ content:
                 type: text
               - name: nota
                 label: "Nota de la leyenda"
+                type: string
+          - name: reserva
+            label: "Escena: Ejército de reserva"
+            type: object
+            fields:
+              - name: observado
+                label: "Cómo está hecha: lo observado"
+                type: text
+              - name: calculado
+                label: "Cómo está hecha: lo calculado"
+                type: text
+              - name: invisible
+                label: "Cómo está hecha: lo que no se ve"
+                type: text
+              - name: nombre
+                label: "Nombre en la barra de escenas"
+                type: string
+              - name: foco_0
+                label: "Botón 1"
+                type: string
+              - name: foco_1
+                label: "Botón 2"
+                type: string
+              - name: foco_2
+                label: "Botón 3"
+                type: string
+              - name: foco_3
+                label: "Botón 4"
+                type: string
+              - name: titulo
+                label: "Título"
+                type: string
+              - name: valor
+                label: "Cifra principal ({n} es el dato)"
+                type: string
+              - name: cifra
+                label: "Qué mide la cifra"
+                type: string
+              - name: glosa
+                label: "Texto breve"
+                type: text
+              - name: titulo_1
+                label: "Latente: título"
+                type: string
+              - name: cifra_1
+                label: "Latente: qué mide la cifra"
+                type: string
+              - name: glosa_1
+                label: "Latente: texto breve"
+                type: text
+              - name: titulo_2
+                label: "Estancada: título"
+                type: string
+              - name: cifra_2
+                label: "Estancada: qué mide la cifra"
+                type: string
+              - name: glosa_2
+                label: "Estancada: texto breve"
+                type: text
+              - name: titulo_3
+                label: "Fluctuante: título"
+                type: string
+              - name: cifra_3
+                label: "Fluctuante: qué mide la cifra"
+                type: string
+              - name: glosa_3
+                label: "Fluctuante: texto breve"
+                type: text
+              - name: clave_1
+                label: "Leyenda 1"
+                type: string
+              - name: clave_2
+                label: "Leyenda 2"
+                type: string
+              - name: clave_3
+                label: "Leyenda 3"
+                type: string
+              - name: clave_4
+                label: "Leyenda 4"
+                type: string
+              - name: nota
+                label: "Nota de la leyenda"
+                type: text
+              - name: nota_sin
+                label: "Leyenda: lo que no se dibuja"
+                type: string
+              - name: o_mas
+                label: "Leyenda: extremo de la escala de colores"
+                type: string
+              - name: altura
+                label: "Leyenda: qué indica la altura"
                 type: string
           - name: transferencias
             label: "Escena: Transferencias"
@@ -5956,6 +6050,58 @@ content:
                   - name: lejos
                     label: "Para ir más lejos"
                     type: text
+              - name: reserva
+                label: "La reserva"
+                type: object
+                fields:
+                  - name: nombre
+                    label: "Nombre en la barra"
+                    type: string
+                  - name: titulo
+                    label: "Título"
+                    type: string
+                  - name: cifra
+                    label: "Qué mide la cifra"
+                    type: text
+                  - name: texto
+                    label: "Texto"
+                    type: text
+                  - name: pista
+                    label: "Pista"
+                    type: text
+                  - name: pensar
+                    label: "Para pensar"
+                    type: text
+                  - name: lejos
+                    label: "Para ir más lejos"
+                    type: text
+                  - name: titulo_1
+                    label: "Latente: título"
+                    type: string
+                  - name: cifra_1
+                    label: "Latente: qué mide la cifra"
+                    type: text
+                  - name: texto_1
+                    label: "Latente: texto"
+                    type: text
+                  - name: titulo_2
+                    label: "Estancada: título"
+                    type: string
+                  - name: cifra_2
+                    label: "Estancada: qué mide la cifra"
+                    type: text
+                  - name: texto_2
+                    label: "Estancada: texto"
+                    type: text
+                  - name: titulo_3
+                    label: "Fluctuante: título"
+                    type: string
+                  - name: cifra_3
+                    label: "Fluctuante: qué mide la cifra"
+                    type: text
+                  - name: texto_3
+                    label: "Fluctuante: texto"
+                    type: text
               - name: transferencias
                 label: "El trabajo que viaja"
                 type: object
@@ -6591,6 +6737,9 @@ content:
           - name: reaccion
             label: "reaccion"
             type: string
+          - name: reserva
+            label: "reserva"
+            type: string
       - name: panel
         label: "Panel lateral"
         type: object
@@ -7132,6 +7281,55 @@ content:
           - name: menores5
             label: "menores5"
             type: string
+      - name: reserva
+        label: "Panel: ejército industrial de reserva"
+        type: object
+        fields:
+          - name: titulo
+            label: "Título"
+            type: string
+          - name: parrafo
+            label: "Párrafo"
+            type: text
+          - name: c_latente
+            label: "Cifra: latente"
+            type: string
+          - name: c_estancada
+            label: "Cifra: estancada"
+            type: string
+          - name: c_fluctuante
+            label: "Cifra: fluctuante"
+            type: string
+          - name: c_no_buscan
+            label: "Cifra: quieren un empleo y no lo buscan"
+            type: string
+          - name: mayores
+            label: "Primera lista: rótulo"
+            type: string
+          - name: proporcion
+            label: "Segunda lista: rótulo"
+            type: string
+          - name: fila
+            label: "Fila del país: nombre"
+            type: string
+          - name: latente
+            label: "Fila del país: latente"
+            type: string
+          - name: estancada
+            label: "Fila del país: estancada"
+            type: string
+          - name: fluctuante
+            label: "Fila del país: fluctuante"
+            type: string
+          - name: fila_cien
+            label: "Fila del país: proporción"
+            type: string
+          - name: texto
+            label: "Enlace al capítulo"
+            type: string
+          - name: nota
+            label: "Nota y fuentes"
+            type: text
       - name: vivienda
         label: "Indigencia y vivienda"
         type: object

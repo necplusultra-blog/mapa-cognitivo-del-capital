@@ -52,6 +52,7 @@ capitulos:
     secciones: [ley-general, formas-sobrepoblacion, exceso-de-trabajo, dos-polos]
     tierra: { escena: proletariado, mirada: [20, 96, .74, 12, -4], lado: .16, foto: ley, rotulos: false }
     vistas:
+      formas-sobrepoblacion: { escena: reserva, mirada: [12, 94, .74, 12, -4], lado: .16, foto: reserva, rotulos: false }
       dos-polos: { escena: pobreza, mirada: [10, 48, .82, 10, 2], lado: .20, foto: dos-polos }
   - clave: contratendencias
     archivo: { es: contratendencias.html, en: countertendencies.html }
