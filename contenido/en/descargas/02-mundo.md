@@ -55,6 +55,8 @@ menu: World
 - [[archivo ley_periodos.csv]] How much the number of wage workers increases when capital increases by 10%, by period, for the same areas.
 - [[archivo ley_formas.csv]] The forms of the relative surplus population since 2000, in millions of people: unemployed, agriculture, outside agriculture, and those who want a job and do not look for one (ILO).
 - [[archivo ley_formas_paises.csv]] The latent, stagnant and floating forms and the wage workers, by country and year, in millions of people (ILO; in India, casual labourers are wage workers).
+- [[archivo ley_irlandas.csv]] Illustration of the law, today: fixed capital, wage workers and relative surplus population of Venezuela, Zimbabwe, South Africa, Ireland and Romania since 2004, with population and net migration.
+- [[archivo ley_bloqueo.csv]] Venezuela since 2004: output, oil production and wage workers, with 2013 equal to 100.
 - [[archivo ley_polos.csv]] Fortune of the billionaires and what is lacking each year for nobody to live on less than three dollars a day, as % of world output (Forbes and World Bank).
 - [[archivo proletarizacion_mundo.csv]] Wage workers, own-account and family work, unemployment and people who want a job and do not have one, worldwide, since 2000 (ILO).
 - [[archivo proletarizacion_descomposicion.csv]] Where the increase in wage workers, productive workers and the mass of surplus labour comes from: population, employment, passage to wage labour, productive industries, hours and rate of surplus value.

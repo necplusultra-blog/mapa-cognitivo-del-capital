@@ -1428,6 +1428,36 @@ content:
           - name: voz_polos
             label: "Descripción para lectores de pantalla (dos polos)"
             type: string
+          - name: sobrepoblacion
+            label: "Línea de la sobrepoblación relativa"
+            type: string
+          - name: base_2004
+            label: "Ilustración: base de las líneas"
+            type: string
+          - name: irlandas_detalle
+            label: "Ilustración: bajo cada panel ({c} y {a} son datos)"
+            type: string
+          - name: irlandas_anio
+            label: "Ilustración: al señalar un año"
+            type: string
+          - name: irlandas_voz
+            label: "Ilustración: descripción para lectores de pantalla"
+            type: string
+          - name: producto
+            label: "Venezuela: línea del producto"
+            type: string
+          - name: petroleo
+            label: "Venezuela: línea del petróleo"
+            type: string
+          - name: sanciones_2017
+            label: "Venezuela: rótulo de agosto de 2017"
+            type: string
+          - name: sanciones_2019
+            label: "Venezuela: rótulo de enero de 2019"
+            type: string
+          - name: bloqueo_voz
+            label: "Venezuela: descripción para lectores de pantalla"
+            type: string
       - name: paises
         label: "Países"
         type: object
@@ -1455,6 +1485,18 @@ content:
             type: string
           - name: ARG
             label: "Argentina"
+            type: string
+          - name: VEN
+            label: "Venezuela"
+            type: string
+          - name: ZWE
+            label: "Zimbabue"
+            type: string
+          - name: ZAF
+            label: "Sudáfrica"
+            type: string
+          - name: IRL
+            label: "Irlanda"
             type: string
 
   - name: posible
@@ -2525,6 +2567,36 @@ content:
           - name: voz_polos
             label: "Descripción para lectores de pantalla (dos polos)"
             type: string
+          - name: sobrepoblacion
+            label: "Línea de la sobrepoblación relativa"
+            type: string
+          - name: base_2004
+            label: "Ilustración: base de las líneas"
+            type: string
+          - name: irlandas_detalle
+            label: "Ilustración: bajo cada panel ({c} y {a} son datos)"
+            type: string
+          - name: irlandas_anio
+            label: "Ilustración: al señalar un año"
+            type: string
+          - name: irlandas_voz
+            label: "Ilustración: descripción para lectores de pantalla"
+            type: string
+          - name: producto
+            label: "Venezuela: línea del producto"
+            type: string
+          - name: petroleo
+            label: "Venezuela: línea del petróleo"
+            type: string
+          - name: sanciones_2017
+            label: "Venezuela: rótulo de agosto de 2017"
+            type: string
+          - name: sanciones_2019
+            label: "Venezuela: rótulo de enero de 2019"
+            type: string
+          - name: bloqueo_voz
+            label: "Venezuela: descripción para lectores de pantalla"
+            type: string
       - name: paises
         label: "Países"
         type: object
@@ -2552,6 +2624,18 @@ content:
             type: string
           - name: ARG
             label: "Argentina"
+            type: string
+          - name: VEN
+            label: "Venezuela"
+            type: string
+          - name: ZWE
+            label: "Zimbabue"
+            type: string
+          - name: ZAF
+            label: "Sudáfrica"
+            type: string
+          - name: IRL
+            label: "Irlanda"
             type: string
 
   - name: posible_en

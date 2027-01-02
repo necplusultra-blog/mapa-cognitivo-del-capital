@@ -16,6 +16,16 @@ rotulos:
   no_buscan: 'They want a job and do not look for one'
   fluctuante: 'Floating: unemployed'
   cambio: '{d} million since 2007'
+  sobrepoblacion: Relative surplus population
+  base_2004: 2004 = 100
+  irlandas_detalle: 'per hundred wage workers; {c} in {a}'
+  irlandas_anio: '{n}: capital, {k}; wage workers, {a}; relative surplus population, {s} (2004 = 100)'
+  irlandas_voz: 'Fixed capital, wage workers and relative surplus population in Venezuela, Zimbabwe, South Africa and Ireland since 2004'
+  producto: Output
+  petroleo: Oil production
+  sanciones_2017: Financial sanctions
+  sanciones_2019: Oil embargo
+  bloqueo_voz: 'Output, oil production and wage workers in Venezuela since 2004, with 2013 equal to 100'
 paises:
   mundo: World
   USA: United States
@@ -25,3 +35,7 @@ paises:
   BRA: Brazil
   MEX: Mexico
   ARG: Argentina
+  VEN: Venezuela
+  ZWE: Zimbabwe
+  ZAF: South Africa
+  IRL: Ireland

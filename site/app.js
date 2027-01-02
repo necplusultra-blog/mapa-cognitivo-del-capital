@@ -65,8 +65,8 @@ function tonos(labels) {
 // la leyenda que precede a un gráfico le da sus colores y sus nombres completos
 const LEY = {};
 const leyendaDe = (el, n) => { if (el.previousElementSibling && el.previousElementSibling.classList.contains('llano-mini')) return null; const L = [...document.querySelectorAll('.legend')].filter((l) => l.compareDocumentPosition(el) & 4).pop(), d = L && LEY[L.id]; return d && d.labels.length === n && el.closest('section') === L.closest('section') ? { ...d, el: L } : null; };
-function legend(id, labels) {
-  const el = $(id), cols = tonos(labels); el.replaceChildren(); el.classList.remove('en-linea'); LEY[id] = { labels, cols };
+function legend(id, labels, cols = tonos(labels)) {
+  const el = $(id); el.replaceChildren(); el.classList.remove('en-linea'); LEY[id] = { labels, cols };
   labels.forEach((l, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = cols[i]; if (!/^▲/.test(l)) s.append(sw); s.append(tr(l)); el.append(s); });
 }
 
@@ -95,6 +95,8 @@ function lineChart(id, rows, series, o = {}) {
   // o.haz: muchas líneas tenues detrás de la serie (las especificaciones, en la Lectura)
   if (o.haz) { const l = d3.line().defined((q) => q[1] != null).x((q) => x(q[0])).y((q) => y(q[1])); svg.append('g').attr('class', 'haz').selectAll('path').data(o.haz).join('path').attr('d', l); }
   if (o.ref != null) svg.append('line').attr('class', 'ref').attr('x1', ml).attr('x2', W - mr).attr('y1', y(o.ref)).attr('y2', y(o.ref));
+  // o.marcas: fechas señaladas, [[año con decimales, rótulo, 'izq']]: una línea vertical con su nombre arriba; donde no caben, uno bajo el otro
+  (o.marcas || []).forEach(([a, t, l], i) => { const g = svg.append('g').attr('class', 'marca-f'), fin = x(a) > W - mr - 150, der = l === 'izq' || fin; g.append('line').attr('x1', x(a)).attr('x2', x(a)).attr('y1', mt).attr('y2', H - mb); g.append('text').attr('x', x(a) + (der ? -6 : 6)).attr('y', mt + 11 + (fin ? i * 16 : 0)).attr('text-anchor', der ? 'end' : 'start').text(t); });
   series.forEach((s, i) => {
     // o.cortes: los años sin dato interrumpen la línea en vez de unir los extremos
     const pts = o.cortes ? rows : rows.filter((r) => r[s.key] != null); const cut = o.prov != null && o.prov >= 0 ? o.prov : Infinity;

@@ -55,6 +55,8 @@ menu: Mundo
 - [[archivo ley_periodos.csv]] Cuánto aumentan los asalariados cuando el capital aumenta un 10 %, por periodos, en las mismas zonas.
 - [[archivo ley_formas.csv]] Las formas de la sobrepoblación relativa desde 2000, en millones de personas: desocupados, campo, fuera del campo y quienes quieren un empleo y no lo buscan (OIT).
 - [[archivo ley_formas_paises.csv]] Las formas latente, estancada y fluctuante y los asalariados, por país y año, en millones de personas (OIT; en India, los jornaleros son asalariados).
+- [[archivo ley_irlandas.csv]] Ilustración de la ley, hoy: capital fijo, asalariados y sobrepoblación relativa de Venezuela, Zimbabue, Sudáfrica, Irlanda y Rumania desde 2004, con población y migración neta.
+- [[archivo ley_bloqueo.csv]] Venezuela desde 2004: producto, producción de petróleo y asalariados, con 2013 igual a 100.
 - [[archivo ley_polos.csv]] Fortuna de los billonarios y lo que falta cada año para que nadie viva con menos de tres dólares diarios, en % del producto mundial (Forbes y Banco Mundial).
 - [[archivo proletarizacion_mundo.csv]] Asalariados, trabajo por cuenta propia y familiar, desempleo y personas que quieren un empleo y no lo tienen, en el mundo, desde 2000 (OIT).
 - [[archivo proletarizacion_descomposicion.csv]] De dónde viene el aumento de los asalariados, de los obreros productivos y de la masa de plustrabajo: población, empleo, paso al trabajo asalariado, ramas productivas, horas y tasa de plusvalor.

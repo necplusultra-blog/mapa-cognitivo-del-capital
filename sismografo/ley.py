@@ -14,8 +14,11 @@
    2020-21, NITI Aayog, 2022, y Chand, 2023). La correspondencia con las formas de Marx es una decisión teórica de Pablo Jiménez Cea.
 4. Exceso de trabajo y ocio forzoso: ocupados con 49 horas o más, personas que quieren un empleo, subocupados por horas, y los empleos de 40 horas que caben, como
    mínimo, en las horas que pasan de 40.
+5. «Ilustración de la ley, hoy»: Venezuela, Zimbabue, Sudáfrica e Irlanda (y Rumania, el caso que no se ajusta), con el capital fijo (Penn World Table), los
+   asalariados y la sobrepoblación relativa en sus formas latente, estancada y fluctuante (OIT), 2004 = 100; población, emigración neta y producto nacional
+   bruto (Banco Mundial). Venezuela, además: producto (Penn World Table), producción de petróleo (Energy Institute) y asalariados, 2013 = 100.
 
-Escribe site/data/ley.json y resultados/ley_{demanda,periodos,polos,formas}.csv. Si una fuente no responde, usa la copia de datos_cache/ley/.
+Escribe site/data/ley.json y resultados/ley_{demanda,periodos,polos,formas,formas_paises,irlandas,bloqueo}.csv. Si una fuente no responde, usa la copia de datos_cache/ley/.
 """
 import json, os, urllib.request
 import numpy as np, pandas as pd
@@ -26,6 +29,7 @@ CACHE = os.path.join(RAIZ, 'datos_cache', 'ley', 'banco_mundial.csv')
 PAISES = ['USA', 'CHN', 'IND', 'DEU', 'BRA', 'MEX', 'ARG']   # los mismos del grado de explotación por países
 IND = {'SI.POV.GAPS': 'brecha_pct', 'SP.POP.TOTL': 'poblacion', 'NY.GDP.MKTP.PP.KD': 'pib_ppa_2021', 'NY.GDP.MKTP.CD': 'pib_usd'}
 CORTES = [(2000, 2007), (2007, 2014), (2014, 2019), (2019, None)]
+IRLANDAS = ['VEN', 'ZWE', 'ZAF', 'IRL', 'ROU']; IND_P = {'SP.POP.TOTL': 'poblacion', 'SM.POP.NETM': 'migracion_neta', 'NY.GNP.MKTP.CD': 'pnb_usd', 'NY.GDP.MKTP.CD': 'pib_usd'}
 
 
 def descargar():
@@ -36,6 +40,15 @@ def descargar():
         d[k] = {int(x['date']): x['value'] for x in f if x['value'] is not None}
         if not d[k]: raise ValueError('sin datos: ' + i)
     os.makedirs(os.path.dirname(CACHE), exist_ok=True); pd.DataFrame(d).sort_index().to_csv(CACHE, index_label='anio')
+
+    d = []
+    for i, k in IND_P.items():
+        u = f"https://api.worldbank.org/v2/country/{';'.join(IRLANDAS)}/indicator/{i}?format=json&date=2000:2035&per_page=1000"
+        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'mapa-cognitivo-del-capital'}), timeout=60) as r: f = json.load(r)[1]
+        d.append(pd.Series({(x['countryiso3code'], int(x['date'])): x['value'] for x in f if x['value'] is not None}, name=k))
+    d = pd.concat(d, axis=1).sort_index(); d.index.names = ['pais', 'anio']
+    if d.poblacion.unstack(0).notna().any().sum() < len(IRLANDAS): raise ValueError('faltan países')
+    d.to_csv(os.path.join(os.path.dirname(CACHE), 'banco_mundial_paises.csv'))
 
 
 def _oit(ident, **f):
@@ -104,6 +117,24 @@ def formas_paises(hasta=2025):
     return r
 
 
+def irlandas(R, out):
+    """Ilustración de la ley, hoy. R: formas_paises(). Devuelve lo que necesitan las dos figuras y el texto."""
+    w = pd.read_stata(os.path.join(RAIZ, 'datos_cache', 'pwt110.dta'), columns=['countrycode', 'year', 'rnna', 'rgdpna']); w = w[w.countrycode.isin(IRLANDAS)]
+    K, Y = (w.pivot(index='year', columns='countrycode', values=c).astype(float) for c in ('rnna', 'rgdpna')); B = pd.read_csv(os.path.join(os.path.dirname(CACHE), 'banco_mundial_paises.csv'), index_col=['pais', 'anio'])
+    N = lambda v, d=1: None if pd.isna(v) else round(float(v), d); J, T = {}, []
+    for k in IRLANDAS:
+        x = R[k].loc[2004:]; s = x[['latente', 'estancada', 'fluctuante']].sum(axis=1); c = 100 * s / x.asalariados; b = B.loc[k]; p = b.poblacion.dropna(); t = (b.pnb_usd / b.pib_usd).dropna()
+        D = pd.DataFrame(dict(capital=100 * K[k] / K[k][2004], asalariados=100 * x.asalariados / x.asalariados[2004], sobrepoblacion=100 * s / s[2004])).loc[2004:int(x.index[-1])]
+        T.append(D.assign(pais=k, por_100_asalariados=c, asalariados_mill=x.asalariados, sobrepoblacion_mill=s, poblacion_mill=b.poblacion / 1e6, migracion_neta_mill=b.migracion_neta / 1e6))
+        J[k] = dict(serie=[[int(a), N(v.capital), N(v.asalariados), N(v.sobrepoblacion), N(c[a], 0)] for a, v in D.iterrows()], asalariados=[N(v, 2) for v in x.asalariados], latente=[N(x.latente.iloc[0], 2), N(x.latente.iloc[-1], 2)], fluctuante=[N(x.fluctuante.iloc[0], 2), N(x.fluctuante.iloc[-1], 2)],
+                    poblacion=dict(p2000=N(p[2000] / 1e6), maxima=N(p.max() / 1e6), anio_maxima=int(p.idxmax()), ultima=N(p.iloc[-1] / 1e6), anio=int(p.index[-1])), migracion=N(b.migracion_neta.sum() / 1e6, 2), pnb_pib=N(100 * t.iloc[-1], 0))
+    pd.concat(T).round(3).reset_index(names='anio').set_index('pais').to_csv(os.path.join(out, 'ley_irlandas.csv'))
+    o = pd.read_csv(os.path.join(out, 'clima_petroleo_paises.csv')); o = o[o.pais == 'VEN'].set_index('anio').millones_toneladas; a = R['VEN'].asalariados
+    V = pd.DataFrame(dict(producto=Y.VEN, petroleo=o, asalariados=a)).loc[2004:2025]; V = 100 * V / V.loc[2013]; V.round(2).to_csv(os.path.join(out, 'ley_bloqueo.csv'), index_label='anio')
+    ar = 100 * R['ARG'][['latente', 'estancada', 'fluctuante']].sum(axis=1) / R['ARG'].asalariados; A = _campo(int(ar.index[-1]))[0]
+    return dict(paises=J, argentina=[N(ar[2013], 0), N(ar.iloc[-1], 0)], jornaleros_campo_india=N(A.IND.iloc[-1] * JORNALEROS_CAMPO_INDIA[max(JORNALEROS_CAMPO_INDIA)] / 100, 1), bloqueo=[dict(anio=int(y), **{c: N(v[c]) for c in V}) for y, v in V.iterrows()])
+
+
 def exceso():
     dire = os.path.dirname(CACHE); h = pd.read_csv(os.path.join(RAIZ, 'datos_cache', 'salud_mental', 'oit_horas_semanales.csv')); h = h.sort_values('anio').drop_duplicates('iso3', keep='last'); n = h.ocupados_49mas_mil.sum() / 1000
     f = pd.read_csv(os.path.join(dire, 'oit_informalidad.csv'), index_col=0); a = pd.read_csv(os.path.join(RAIZ, 'datos_cache', 'proletarizacion', 'oit_paises.csv')); a = a[a.anio == 2025].set_index('pais').asalariados / 1000; i = a.index.intersection(f.index)
@@ -153,7 +184,7 @@ def calcular(out=None, site=None, descarga=False):
     J = dict(paises=n, fin=fin, series={k: [[int(y), N(v.capital), N(v.asalariados)] for y, v in x.iterrows()] for k, x in I.items()},
              periodos={k: [dict(desde=int(x.desde), hasta=int(x.hasta), k=N(x.capital_pct), a=N(x.asalariados_pct), por10=N(x.asalariados_por_10_de_capital)) for x in F[F.zona == k].itertuples()] for k in D},
              polos=[dict(anio=int(y), falta=N(v.falta_pct, 3), fortuna=N(v.fortuna_pct, 2)) for y, v in P.iterrows() if not (pd.isna(v.falta_pct) and pd.isna(v.fortuna_pct))],
-             formas=[dict(anio=int(y), **{k: N(v[k]) for k in ('latente', 'estancada', 'no_buscan', 'fluctuante', 'total', 'por_100_asalariados', 'jornaleros_india')}) for y, v in G.dropna().iterrows()], paises_campo=n_campo, estancada_china=[N(R['CHN'].estancada[y], 0) for y in (2007, 2025)], exceso=exceso(),
+             formas=[dict(anio=int(y), **{k: N(v[k]) for k in ('latente', 'estancada', 'no_buscan', 'fluctuante', 'total', 'por_100_asalariados', 'jornaleros_india')}) for y, v in G.dropna().iterrows()], irlandas=irlandas(R, out), paises_campo=n_campo, estancada_china=[N(R['CHN'].estancada[y], 0) for y in (2007, 2025)], exceso=exceso(),
              billonarios=dict(anio=int(r.fortuna_bill.dropna().index[-1]), n=int(r.billonarios.dropna().iloc[-1]), bill=N(r.fortuna_bill.dropna().iloc[-1])))
     json.dump(J, open(os.path.join(site, 'data', 'ley.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     return F, P

@@ -16,6 +16,16 @@ rotulos:
   no_buscan: 'Quieren un empleo y no lo buscan'
   fluctuante: 'Fluctuante: desocupados'
   cambio: '{d} millones desde 2007'
+  sobrepoblacion: Sobrepoblación relativa
+  base_2004: 2004 = 100
+  irlandas_detalle: 'por cada cien asalariados; {c} en {a}'
+  irlandas_anio: '{n}: capital, {k}; asalariados, {a}; sobrepoblación relativa, {s} (2004 = 100)'
+  irlandas_voz: 'Capital fijo, asalariados y sobrepoblación relativa en Venezuela, Zimbabue, Sudáfrica e Irlanda desde 2004'
+  producto: Producto
+  petroleo: Producción de petróleo
+  sanciones_2017: Sanciones financieras
+  sanciones_2019: Embargo petrolero
+  bloqueo_voz: 'Producto, producción de petróleo y asalariados de Venezuela desde 2004, con 2013 igual a 100'
 paises:
   mundo: Mundo
   USA: Estados Unidos
@@ -25,3 +35,7 @@ paises:
   BRA: Brasil
   MEX: México
   ARG: Argentina
+  VEN: Venezuela
+  ZWE: Zimbabue
+  ZAF: Sudáfrica
+  IRL: Irlanda

@@ -324,6 +324,20 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - NITI Aayog (2022). *Workforce Changes and Employment* [discussion paper]. New Delhi: NITI Aayog.
 - Chand, R. (2023). *Changes in Labour force and Employment in Rural and Urban India: 2017-18 to 2020-21*. New Delhi: NITI Aayog.
 - Oxfam (2026). *Resisting the Rule of the Rich: Protecting Freedom from Billionaire Power* and its methodology note. Oxford: Oxfam. https://oxfamamerica.org/explore/research-publications/resisting-the-rule-of-the-rich
+- UNHCR (2026). *Venezuela emergency*. Geneva: United Nations High Commissioner for Refugees. https://www.unhcr.org/us/node/593
+- Anova Policy Research (2021). *Impacto de las sanciones financieras internacionales contra Venezuela: nueva evidencia*. Policy Brief, year 3, no. 1. Caracas: Anova. https://thinkanova.org/wp-content/uploads/2021/02/Anova-Policy-Brief-Sanciones.pdf
+- Bahar, D., Bustos, S., Morales, J. R. and Santos, M. A. (2019). *Impact of the 2017 sanctions on Venezuela: Revisiting the evidence*. Washington, D.C.: Brookings Institution. https://www.brookings.edu/wp-content/uploads/2019/05/impact-of-the-2017-sanctions-on-venezuela_final.pdf
+- Rodríguez, F. (2022). Sanctions and Oil Production: Evidence from Venezuela’s Orinoco Basin. *Latin American Economic Review*, 31(6). https://doi.org/10.60758/laer.v31.33
+- Santos, M. A., Morales-Arilla, J. and Partipilo Cornielles, Z. (2026). *From Collective Punishment to Constraints on Authority: Rethinking the Impact of US Sanctions on Venezuela*. Cambridge: Cambridge University Press. https://doi.org/10.1017/9781009704274
+- Dachevsky, F. and Kornblihtt, J. (2017). The Reproduction and Crisis of Capitalism in Venezuela under Chavismo. *Latin American Perspectives*, 44(1). https://ri.conicet.gov.ar/handle/11336/46804
+- UCAB, Instituto de Investigaciones Económicas y Sociales (2026). *Encuesta Nacional de Condiciones de Vida (Encovi) 2025*. Caracas: Universidad Católica Andrés Bello.
+- Statistics South Africa (2023). *Census 2022: Statistical Release P0301.4*. Pretoria: Statistics South Africa. https://www.gov.za/sites/default/files/P03014_Census_2022_Statistical_Release.pdf
+- FAO, IFAD, UNICEF, WFP and WHO (2026). *The State of Food Security and Nutrition in the World 2026: Understanding and addressing the high cost of a healthy diet*. Rome: FAO. https://www.fao.org/publications/sofi
+- UN-Habitat (2026). *SDG 11 Global Report 2026: Housing at the Centre of Sustainable Cities and Communities*. Nairobi: UN-Habitat. https://unhabitat.org/sites/default/files/2026/07/sdg_11_synthesis_report_2026.pdf
+- National Bureau of Statistics of China (2026, 30 April). *Monitoring survey report on rural migrant workers, 2025* [in Chinese]. Beijing. https://www.stats.gov.cn/sj/zxfb/202604/t20260430_1963472.html
+- CIFRA-CTA (2026). *Informe sobre situación del mercado de trabajo n.º 19*. Buenos Aires: CIFRA. https://www.cta.org.ar/IMG/pdf/cifra_informe_mt_19_sep26_-_08092026.pdf
+- ILO and UNICEF (2025). *Child Labour: Global estimates 2024, trends and the road forward*. Geneva and New York: ILO and UNICEF. https://www.ilo.org/resource/other/2024-global-estimates-child-labour-figures
+- World Bank (2026). *World Development Indicators*: population, net migration and gross domestic and national product of five countries (SP.POP.TOTL, SM.POP.NETM, NY.GDP.MKTP.CD, NY.GNP.MKTP.CD). Washington, D.C.: World Bank.
 - World Bank (2026). *World Development Indicators*: poverty gap at 3 dollars a day, population and world output (SI.POV.GAPS, SP.POP.TOTL, NY.GDP.MKTP.PP.KD, NY.GDP.MKTP.CD). Washington, D.C.: World Bank.
 - World Inequality Database (2026). Full data archive (updated on 2 December 2026), CC BY 4.0. https://wid.world/
 
