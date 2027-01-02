@@ -394,7 +394,7 @@ def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
     return s
 
 
-PROGRAMAS = {'ley': ['ley'], 'aceleracion': ['aceleracion'], 'crisis': ['cuaderno'], 'telefono': ['telefono'], 'posible': ['posible']}
+PROGRAMAS = {'contratendencias': ['franjas'], 'ley': ['ley'], 'aceleracion': ['aceleracion'], 'crisis': ['cuaderno'], 'telefono': ['telefono'], 'posible': ['posible']}
 
 
 def _recortes(lang):

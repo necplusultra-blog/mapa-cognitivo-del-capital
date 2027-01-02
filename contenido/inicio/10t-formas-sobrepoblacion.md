@@ -22,9 +22,9 @@ Fuentes: OIT, estimaciones modeladas y encuestas de empleo; WIOD, NITI Aayog y P
 
 **Latente.** Es la población del campo que está a punto de convertirse en proletariado (pp. 800-801). Aquí son quienes trabajan la tierra por cuenta propia o para su familia. Bajaron de {{fo-lat0}} millones en 2007 a 715 en 2019. Desde entonces vuelven a aumentar: hoy son {{fo-lat}}.
 
-**Estancada.** Es la de ocupación irregular: «El máximo de tiempo de trabajo y el mínimo de salario la caracterizan» (p. 801). Aquí son quienes trabajan fuera del campo por cuenta propia o para su familia. Pasaron de {{fo-est0}} a {{fo-est}} millones desde 2007, y es la forma que más aumenta. A ella pertenecen también muchos asalariados, que la figura no cuenta porque forman parte del ejército obrero activo: los {{fo-jorn}} millones de jornaleros de India y, en los {{fo-inf-n}} países con datos, {{fo-inf}} de cada cien asalariados, con un empleo informal.
+**Estancada.** Es la de ocupación irregular: «El máximo de tiempo de trabajo y el mínimo de salario la caracterizan» (p. 801). Aquí son quienes trabajan fuera del campo por cuenta propia o para su familia. Pasaron de {{fo-est0}} a {{fo-est}} millones desde 2007, y es la forma que más aumenta. A ella pertenecen también muchos asalariados, que la figura no cuenta porque forman parte del ejército obrero activo. En India hay {{fo-jorn}} millones de jornaleros. En los {{fo-inf-n}} países con datos, {{fo-inf}} de cada cien asalariados tienen un empleo informal.
 
-**Quienes quieren un empleo y no lo buscan**, o no podrían tomarlo ya, son otros {{fo-nob}} millones. {{fo-muj}} de cada cien son mujeres.
+**Quienes quieren un empleo y no lo buscan**, o no podrían tomarlo ya, son otros {{fo-nob}} millones. De cada cien, {{fo-muj}} son mujeres.
 
 **El pauperismo** atraviesa todas las formas. 822 millones de personas viven en la miseria extrema, y unos {{fo-mis}} millones de ocupados están entre ellas.
 

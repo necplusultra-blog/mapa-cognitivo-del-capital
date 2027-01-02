@@ -49,6 +49,8 @@ menu: World
 - [[archivo contrastes_explotacion_mundial.csv]] Seven versions of the world rate of surplus value, from 2000 to the latest year: the central calculation (with China corrected), uncorrected, without China, and net of depreciation.
 - [[archivo contrastes_reconstitucion.csv]] What is transformed and what is reconstituted in the US and in the world: productivity, capital per person employed, working hours, productive proletariat and mass of surplus labour (Reading, “The anachronism of value”).
 - [[archivo contrastes_crisis_tijera.csv]] Fixed capital and mass of surplus labour since 2000 (2007 = 100), in the same countries, with and without China.
+- [[archivo contratendencias_mundo.csv]] The five series of the figure ‘The countertendencies in the world since 2000’: wage workers, rate of surplus value, capital per person employed, labour contained in exports and debt.
+- [[archivo contratendencias_mundo_paises.csv]] Rate of surplus value in hours for the seven countries of that figure and for the world.
 - [[archivo ley_demanda.csv]] Fixed capital and wage workers since 2000, with the year 2000 as 100: world, world without China and seven countries (Penn World Table and ILO).
 - [[archivo ley_periodos.csv]] How much the number of wage workers increases when capital increases by 10%, by period, for the same areas.
 - [[archivo ley_formas.csv]] The forms of the relative surplus population since 2000, in millions of people: unemployed, agriculture, outside agriculture, and those who want a job and do not look for one (ILO).

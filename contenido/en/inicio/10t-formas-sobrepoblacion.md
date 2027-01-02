@@ -22,9 +22,9 @@ Sources: ILO, modelled estimates and labour force surveys; WIOD, NITI Aayog and 
 
 **Latent.** This is the rural population on the point of turning into a proletariat (pp. 800-801). Here they are those who work the land on their own account or for their family. They fell from {{fo-lat0}} million in 2007 to 715 in 2019. Since then they have been increasing again: today they are {{fo-lat}}.
 
-**Stagnant.** This is the one of irregular occupation: ‘A maximum of labour time and a minimum of wages characterise it’ (p. 801). Here they are those who work outside agriculture on their own account or for their family. They went from {{fo-est0}} to {{fo-est}} million since 2007, and it is the form that increases most. Many wage workers belong to it too, whom the figure does not count because they are part of the active army of workers: the {{fo-jorn}} million casual labourers of India and, in the {{fo-inf-n}} countries with data, {{fo-inf}} of every hundred wage workers, with an informal job.
+**Stagnant.** This is the one of irregular occupation: ‘A maximum of labour time and a minimum of wages characterise it’ (p. 801). Here they are those who work outside agriculture on their own account or for their family. They went from {{fo-est0}} to {{fo-est}} million since 2007, and it is the form that increases most. Many wage workers belong to it too, whom the figure does not count because they are part of the active army of workers. In India there are {{fo-jorn}} million casual labourers. In the {{fo-inf-n}} countries with data, {{fo-inf}} of every hundred wage workers have an informal job.
 
-**Those who want a job and do not look for one**, or could not take it up at once, are another {{fo-nob}} million. {{fo-muj}} of every hundred are women.
+**Those who want a job and do not look for one**, or could not take it up at once, are another {{fo-nob}} million. Of every hundred, {{fo-muj}} are women.
 
 **Pauperism** runs through all the forms. 822 million people live in extreme misery, and some {{fo-mis}} million employed people are among them.
 

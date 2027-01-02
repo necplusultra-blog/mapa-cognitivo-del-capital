@@ -1304,6 +1304,75 @@ content:
             label: Ahora dice
             type: text
 
+  - name: franjas
+    label: "Contratendencias en el mundo: figura"
+    type: file
+    path: contenido/franjas.yml
+    format: yaml
+    fields:
+      - name: rotulos
+        label: "Rótulos"
+        type: object
+        fields:
+          - name: asalariados
+            label: "Proletarización"
+            type: string
+          - name: asalariados_nota
+            label: "Línea de «Proletarización»"
+            type: text
+          - name: explotacion
+            label: "Grado de explotación"
+            type: string
+          - name: explotacion_nota
+            label: "Línea de «Grado de explotación»"
+            type: text
+          - name: capital
+            label: "Capital por ocupado"
+            type: string
+          - name: capital_nota
+            label: "Línea de «Capital por ocupado»"
+            type: text
+          - name: comercio
+            label: "Comercio mundial"
+            type: string
+          - name: comercio_nota
+            label: "Línea de «Comercio mundial»"
+            type: text
+          - name: deuda
+            label: "Anticipación"
+            type: string
+          - name: deuda_nota
+            label: "Línea de «Anticipación»"
+            type: text
+          - name: sin_china
+            label: "Línea de «Sin China»"
+            type: string
+      - name: paises
+        label: "Países"
+        type: object
+        fields:
+          - name: USA
+            label: "Estados Unidos"
+            type: string
+          - name: CHN
+            label: "China"
+            type: string
+          - name: BRA
+            label: "Brasil"
+            type: string
+          - name: ARG
+            label: "Argentina"
+            type: string
+          - name: MEX
+            label: "México"
+            type: string
+          - name: IND
+            label: "India"
+            type: string
+          - name: DEU
+            label: "Alemania"
+            type: string
+
   - name: ley
     label: "La ley general de la acumulación: figuras"
     type: file
@@ -2331,6 +2400,75 @@ content:
           - name: ahora
             label: Ahora dice
             type: text
+
+  - name: franjas_en
+    label: "Contratendencias en el mundo: figura (inglés)"
+    type: file
+    path: contenido/en/franjas.yml
+    format: yaml
+    fields:
+      - name: rotulos
+        label: "Rótulos"
+        type: object
+        fields:
+          - name: asalariados
+            label: "Proletarización"
+            type: string
+          - name: asalariados_nota
+            label: "Línea de «Proletarización»"
+            type: text
+          - name: explotacion
+            label: "Grado de explotación"
+            type: string
+          - name: explotacion_nota
+            label: "Línea de «Grado de explotación»"
+            type: text
+          - name: capital
+            label: "Capital por ocupado"
+            type: string
+          - name: capital_nota
+            label: "Línea de «Capital por ocupado»"
+            type: text
+          - name: comercio
+            label: "Comercio mundial"
+            type: string
+          - name: comercio_nota
+            label: "Línea de «Comercio mundial»"
+            type: text
+          - name: deuda
+            label: "Anticipación"
+            type: string
+          - name: deuda_nota
+            label: "Línea de «Anticipación»"
+            type: text
+          - name: sin_china
+            label: "Línea de «Sin China»"
+            type: string
+      - name: paises
+        label: "Países"
+        type: object
+        fields:
+          - name: USA
+            label: "Estados Unidos"
+            type: string
+          - name: CHN
+            label: "China"
+            type: string
+          - name: BRA
+            label: "Brasil"
+            type: string
+          - name: ARG
+            label: "Argentina"
+            type: string
+          - name: MEX
+            label: "México"
+            type: string
+          - name: IND
+            label: "India"
+            type: string
+          - name: DEU
+            label: "Alemania"
+            type: string
 
   - name: ley_en
     label: "La ley general de la acumulación: figuras (inglés)"

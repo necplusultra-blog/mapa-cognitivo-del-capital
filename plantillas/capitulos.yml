@@ -55,7 +55,7 @@ capitulos:
       dos-polos: { escena: pobreza, mirada: [10, 48, .82, 10, 2], lado: .20, foto: dos-polos }
   - clave: contratendencias
     archivo: { es: contratendencias.html, en: countertendencies.html }
-    secciones: [contratendencias, intensidad, narco]
+    secciones: [campo-mundial, contratendencias, intensidad, narco]
     tierra: { escena: mina, mirada: [-27, -60, .80, 10, 5], lado: .16, foto: contratendencias }
     vistas:
       intensidad: { escena: proletariado, mirada: [24, 108, .62, 14, -6], lado: .20, foto: intensidad }

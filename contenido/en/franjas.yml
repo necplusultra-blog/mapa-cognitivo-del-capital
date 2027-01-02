@@ -1,0 +1,22 @@
+# Labels for the figure ‘The countertendencies in the world since 2000’. Edited in Pages CMS or here.
+# What stands between braces are figures inserted by the site: do not delete it.
+rotulos:
+  asalariados: Proletarianisation
+  asalariados_nota: 'million wage workers in {anio}. They were {a} in 2000 and {b} in 2007'
+  explotacion: Degree of exploitation
+  explotacion_nota: 'Rate of surplus value of seven countries, 2007 = 100. The figures are the rate in 2007 and in 2025. The faint line is the world average'
+  capital: Capital per person employed
+  capital_nota: 'in {anio}, with 2007 as 100. Without China (faint line), {b}'
+  comercio: World trade
+  comercio_nota: 'of the world’s labour is contained in exports ({anio}). In 2007 it was {a}'
+  deuda: Anticipation
+  deuda_nota: 'of output is public and private debt ({anio}). It was {a} in 2007 and reached {m} in {am}'
+  sin_china: 'Without China, {n}'
+paises:
+  USA: United States
+  CHN: China
+  BRA: Brazil
+  ARG: Argentina
+  MEX: Mexico
+  IND: India
+  DEU: Germany
