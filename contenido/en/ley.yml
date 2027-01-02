@@ -10,6 +10,12 @@ rotulos:
   fortuna: Fortune of the billionaires
   falta: What is lacking to abolish extreme misery
   voz_polos: 'Fortune of the billionaires and what is lacking to abolish extreme misery, as shares of world output'
+  formas_voz: 'Relative surplus population of the world by form, in millions of people, since 2004'
+  latente: 'Latent: agriculture, own-account or family work'
+  estancada: 'Stagnant: outside agriculture, own-account or family work'
+  no_buscan: 'They want a job and do not look for one'
+  fluctuante: 'Floating: unemployed'
+  cambio: '{d} million since 2007'
 paises:
   mundo: World
   USA: United States

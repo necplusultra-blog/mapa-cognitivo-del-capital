@@ -11,7 +11,7 @@ figuras:
   - clave: sobrepoblacion
     titulo: Los asalariados y la sobrepoblación relativa del mundo
     pie: 'Millones de personas. La sobrepoblación relativa suma a quienes trabajan por cuenta propia o para su familia y a quienes quieren un empleo y no lo tienen. Es una medida amplia: entre los primeros hay también pequeños propietarios. La OIT publica la última serie desde 2004.'
-    fuente: 'Fuente: OIT, estimaciones modeladas (ILOSTAT, 2025 y 2026). Cálculo propio.'
+    fuente: 'Fuentes: OIT, estimaciones modeladas (ILOSTAT, 2025 y 2026); WIOD, NSS y PLFS (jornaleros de India, contados como asalariados). Cálculo propio.'
   - clave: especificaciones
     titulo: Los 288 cálculos de la tasa de ganancia de EE.UU.
     pie: Cada línea fina es una manera de calcular la tasa, medida respecto de su propio promedio (100). La línea clara es la mediana.

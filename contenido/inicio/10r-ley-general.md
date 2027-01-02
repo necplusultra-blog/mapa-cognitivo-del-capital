@@ -28,7 +28,7 @@ Fuentes: Penn World Table 11.0 (capital fijo a precios constantes); OIT, estimac
 
 **China** es la forma más extrema. Su capital se multiplicó por {{ley-x-china}} y sus asalariados aumentaron un {{ley-a-china}}. Es el país que más asalariados sumó en el mundo en lo que va del siglo, y esa proletarización descansa en una masa de medios de producción que crece mucho más deprisa que ella.
 
-**India** muestra el otro lado de la misma ley. El capital todavía absorbe a una enorme población que trabajaba por cuenta propia o para su familia, y cada aumento del capital incorpora hoy a más gente que a comienzos de siglo. **México** es la excepción: capital y asalariados crecen casi al mismo ritmo, y el producto por ocupado es hoy menor que en 2000.
+**India** muestra otra forma del mismo movimiento. Su capital se multiplicó por {{ley-x-india}} y sus asalariados aumentaron un {{ley-a-india}}. Entre 2019 y {{.ley-fin}} casi no aumentaron, mientras quienes trabajan por cuenta propia o para su familia pasaron de 272 a 323 millones. Al lado del capital que se acumula crece una población que no emplea. **México** es la excepción: capital y asalariados crecen casi al mismo ritmo, y el producto por ocupado es hoy menor que en 2000.
 
 | | Mundo | Mundo sin China |
 |---|---|---|
@@ -43,7 +43,7 @@ Cuánto aumentan los asalariados cuando el capital aumenta un 10 %, por periodo
 :::como ¿Cómo se calcula?
 **Capital.** Capital fijo de toda la economía a precios constantes (variable rnna de la Penn World Table 11.0), sumado en los {{ley-paises}} países que tienen dato todos los años. Es un volumen de medios de producción, con sus viviendas y obras públicas: se acerca a la composición técnica del capital, no a su composición de valor.
 
-**Asalariados.** Estimaciones modeladas de la OIT, en los mismos países. Son todos los asalariados, productivos e improductivos.
+**Asalariados.** Estimaciones modeladas de la OIT, en los mismos países. Son todos los asalariados, productivos e improductivos. En India se suman los jornaleros eventuales, que la OIT cuenta como trabajo por cuenta propia y que las encuestas del país y este mapa cuentan como asalariados. Una parte del aumento reciente del trabajo por cuenta propia en India puede venir de que las encuestas registran a más mujeres: su participación pasó del 23 al 42 % entre 2017-18 y 2023-24.
 
 **Asalariados por cada 10 % de capital.** Compara los dos ritmos de crecimiento en el mismo periodo. Si crecieran al mismo ritmo, la cifra sería 10 %; si los asalariados crecieran a la mitad del ritmo del capital, 4,9 %. Muestra que los dos movimientos van juntos en esa proporción. No prueba que uno cause el otro. En los periodos cortos de un solo país la cifra es inestable, y por eso en los recuadros se da para todo el periodo.
 

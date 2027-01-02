@@ -1,0 +1,22 @@
+# Rótulos de la figura «Las contratendencias en el mundo desde 2000». Se editan en Pages CMS o aquí.
+# Lo que está entre llaves son cifras que inserta el sitio: no borrarlo.
+rotulos:
+  asalariados: Proletarización
+  asalariados_nota: 'millones de asalariados en {anio}. Eran {a} en 2000 y {b} en 2007'
+  explotacion: Grado de explotación
+  explotacion_nota: 'Tasa de plusvalor de siete países, 2007 = 100. Las cifras son la tasa en 2007 y en 2025. La línea tenue es el promedio mundial'
+  capital: Capital por ocupado
+  capital_nota: 'en {anio}, con 2007 como 100. Sin China (línea tenue), {b}'
+  comercio: Comercio mundial
+  comercio_nota: 'del trabajo del mundo está contenido en exportaciones ({anio}). En 2007 era el {a}'
+  deuda: Anticipación
+  deuda_nota: 'del producto es la deuda pública y privada ({anio}). Era el {a} en 2007 y llegó al {m} en {am}'
+  sin_china: 'Sin China, {n}'
+paises:
+  USA: Estados Unidos
+  CHN: China
+  BRA: Brasil
+  ARG: Argentina
+  MEX: México
+  IND: India
+  DEU: Alemania

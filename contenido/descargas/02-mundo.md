@@ -49,8 +49,12 @@ menu: Mundo
 - [[archivo contrastes_explotacion_mundial.csv]] Siete versiones de la tasa de plusvalor mundial, 2000 al último año: el cálculo central (con China corregida), sin corregir, sin China y neta de depreciación.
 - [[archivo contrastes_reconstitucion.csv]] Lo que se transforma y lo que se reconstituye en EE.UU. y en el mundo: productividad, capital por ocupado, jornada laboral, proletariado productivo y masa de plustrabajo (Lectura, «El anacronismo del valor»).
 - [[archivo contrastes_crisis_tijera.csv]] Capital fijo y masa de plustrabajo desde 2000 (2007 = 100), en los mismos países, con y sin China.
+- [[archivo contratendencias_mundo.csv]] Las cinco series de la figura «Las contratendencias en el mundo desde 2000»: asalariados, tasa de plusvalor, capital por ocupado, trabajo contenido en las exportaciones y deuda.
+- [[archivo contratendencias_mundo_paises.csv]] Tasa de plusvalor en horas de los siete países de esa figura y del mundo.
 - [[archivo ley_demanda.csv]] Capital fijo y asalariados desde 2000, con el año 2000 como 100: mundo, mundo sin China y siete países (Penn World Table y OIT).
 - [[archivo ley_periodos.csv]] Cuánto aumentan los asalariados cuando el capital aumenta un 10 %, por periodos, en las mismas zonas.
+- [[archivo ley_formas.csv]] Las formas de la sobrepoblación relativa desde 2000, en millones de personas: desocupados, campo, fuera del campo y quienes quieren un empleo y no lo buscan (OIT).
+- [[archivo ley_formas_paises.csv]] Las formas latente, estancada y fluctuante y los asalariados, por país y año, en millones de personas (OIT; en India, los jornaleros son asalariados).
 - [[archivo ley_polos.csv]] Fortuna de los billonarios y lo que falta cada año para que nadie viva con menos de tres dólares diarios, en % del producto mundial (Forbes y Banco Mundial).
 - [[archivo proletarizacion_mundo.csv]] Asalariados, trabajo por cuenta propia y familiar, desempleo y personas que quieren un empleo y no lo tienen, en el mundo, desde 2000 (OIT).
 - [[archivo proletarizacion_descomposicion.csv]] De dónde viene el aumento de los asalariados, de los obreros productivos y de la masa de plustrabajo: población, empleo, paso al trabajo asalariado, ramas productivas, horas y tasa de plusvalor.

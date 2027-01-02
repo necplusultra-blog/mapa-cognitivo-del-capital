@@ -10,7 +10,7 @@ figuras:
   - clave: sobrepoblacion
     titulo: The world’s wage workers and relative surplus population
     pie: 'Millions of people. The relative surplus population adds together those who work on their own account or for their family and those who want a job and do not have one. It is a broad measure: the former also include small proprietors. The ILO publishes the last series from 2004.'
-    fuente: 'Source: ILO, modelled estimates (ILOSTAT, 2025 and 2026). Own calculation.'
+    fuente: 'Sources: ILO, modelled estimates (ILOSTAT, 2025 and 2026); WIOD, NSS and PLFS (casual labourers in India, counted as wage workers). Own calculation.'
   - clave: especificaciones
     titulo: The 288 calculations of the US rate of profit
     pie: Each thin line is one way of calculating the rate, measured against its own average (100). The bright line is the median.

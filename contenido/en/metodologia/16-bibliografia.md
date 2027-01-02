@@ -320,6 +320,9 @@ All works cited on the site (front page, Reading and Methodology). The data sour
 - Fortune (2026). *Fortune Global 500*, via Wikipedia, "List of largest companies by revenue" (accessed on 11 December 2026).
 - Wikipedia (2026). "List of public corporations by market capitalization" (accessed on 11 December 2026).
 - World Bank (2026). Market capitalization of listed domestic companies (CM.MKT.LCAP.CD). Washington, D.C.: World Bank.
+- ILO (2026). *ILOSTAT*: employment in agriculture (EMP_2EMP_SEX_ECO_NB_A), status in employment by industry (EMP_TEMP_SEX_STE_ECO_NB_A), time-related underemployment (EMP_2TRU_SEX_AGE_NB_A), employment by economic class (EMP_2EMP_SEX_AGE_CLA_NB_A) and informality by status in employment (EMP_NIFL_SEX_STE_RT_A). Geneva: International Labour Organization.
+- NITI Aayog (2022). *Workforce Changes and Employment* [discussion paper]. New Delhi: NITI Aayog.
+- Chand, R. (2023). *Changes in Labour force and Employment in Rural and Urban India: 2017-18 to 2020-21*. New Delhi: NITI Aayog.
 - Oxfam (2026). *Resisting the Rule of the Rich: Protecting Freedom from Billionaire Power* and its methodology note. Oxford: Oxfam. https://oxfamamerica.org/explore/research-publications/resisting-the-rule-of-the-rich
 - World Bank (2026). *World Development Indicators*: poverty gap at 3 dollars a day, population and world output (SI.POV.GAPS, SP.POP.TOTL, NY.GDP.MKTP.PP.KD, NY.GDP.MKTP.CD). Washington, D.C.: World Bank.
 - World Inequality Database (2026). Full data archive (updated on 2 December 2026), CC BY 4.0. https://wid.world/

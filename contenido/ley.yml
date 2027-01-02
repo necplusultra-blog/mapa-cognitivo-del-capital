@@ -10,6 +10,12 @@ rotulos:
   fortuna: Fortuna de los billonarios
   falta: Lo que falta para abolir la miseria extrema
   voz_polos: 'Fortuna de los billonarios y lo que falta para abolir la miseria extrema, en partes del producto mundial'
+  formas_voz: 'Sobrepoblación relativa del mundo por formas, en millones de personas, desde 2004'
+  latente: 'Latente: campo, por cuenta propia o para la familia'
+  estancada: 'Estancada: fuera del campo, por cuenta propia o para la familia'
+  no_buscan: 'Quieren un empleo y no lo buscan'
+  fluctuante: 'Fluctuante: desocupados'
+  cambio: '{d} millones desde 2007'
 paises:
   mundo: Mundo
   USA: Estados Unidos

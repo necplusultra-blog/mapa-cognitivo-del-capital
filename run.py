@@ -6,7 +6,7 @@
 import argparse, json, os
 from sismografo import red
 red.instalar()   # antes que los demás módulos: una fuente caída no debe detener la publicación
-from sismografo import afirmaciones, antagonismo, armas, china, cuaderno, posible, telefono, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, proletarizacion, globo, globo_escenas, globo_capas, globo_clima, aceleracion, contrastes, guerra, ley, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
+from sismografo import afirmaciones, antagonismo, armas, campo, china, cuaderno, posible, telefono, granero, imperialismo, mujeres, reaccion, riqueza, salud_mental, vivienda, proletarizacion, globo, globo_escenas, globo_capas, globo_clima, aceleracion, contrastes, guerra, ley, mapa, mineria, replicacion, bloque_b, robustez_neta, contratendencias, descarga, fuerzas, intercambio, eeuu, horas_mundo, ia, mundo, paginas, sitio, transformacion, trimestral
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
@@ -150,6 +150,10 @@ if __name__ == '__main__':
         ley.calcular(out, site=os.path.join(RAIZ, 'site'), descarga=not a.sin_descarga)   # site/data/ley.json: la ley general de la acumulación capitalista (inicio §10r–10s); usa oit_paises.csv y riqueza_mundo.csv
     except Exception as e:  # noqa: BLE001
         print('Ley general de la acumulación omitida:', repr(e))
+    try:
+        campo.calcular(out, site=os.path.join(RAIZ, 'site'), descarga=not a.sin_descarga)   # site/data/campo.json: las contratendencias en el mundo desde 2000 (inicio §10v)
+    except Exception as e:  # noqa: BLE001
+        print('Contratendencias del mundo omitidas:', repr(e))
     try:
         afirmaciones.calcular(out, site=os.path.join(RAIZ, 'site'))   # site/data/afirmaciones.json: si los datos siguen sosteniendo lo que el mapa afirma (metodología, «Registro de afirmaciones»)
     except Exception as e:  # noqa: BLE001
