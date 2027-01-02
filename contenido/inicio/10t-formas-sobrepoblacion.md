@@ -35,7 +35,7 @@ Desde 2007, la población latente del campo perdió {{fo-dlat}} millones de pers
 :::como ¿Cómo se calcula?
 **Fluctuante.** Desempleados según la OIT: no tienen empleo, lo buscan y pueden tomarlo ya.
 
-**Latente.** Ocupados del campo (estimaciones modeladas de la OIT) por la parte que trabaja por cuenta propia o para su familia, según las encuestas de {{fo-campo}} países, interpolada entre años. En China se cuenta así a todo el campo, como hace WIOD. En India se descuentan los jornaleros agrícolas.
+**Latente.** Ocupados del campo (estimaciones modeladas de la OIT) por la parte que trabaja por cuenta propia o para su familia, según las encuestas de {{fo-campo}} países, interpolada entre años. En China se cuenta así a todo el campo, como hace WIOD, hasta el total de quienes trabajan por su cuenta en el país. Por eso la población estancada de China aparece en cero hasta 2009 y llega a {{fo-chn}} millones en 2025: esa parte del aumento mundial puede ser efecto de los datos. En India se descuentan los jornaleros agrícolas.
 
 **Estancada.** Todos los que trabajan por cuenta propia o para su familia, menos los del campo. Incluye a pequeños propietarios y a profesionales independientes, que las encuestas no separan.
 
@@ -45,5 +45,5 @@ Desde 2007, la población latente del campo perdió {{fo-dlat}} millones de pers
 
 **Pauperismo.** Personas con menos de tres dólares diarios (Banco Mundial, 2024) y ocupados en esa situación (OIT). No se suman a las demás formas, porque se superponen con ellas.
 
-Los datos están en [ley_formas.csv](descargas/ley_formas.csv).
+Los datos están en [ley_formas.csv](descargas/ley_formas.csv) y, por país, en [ley_formas_paises.csv](descargas/ley_formas_paises.csv).
 :::

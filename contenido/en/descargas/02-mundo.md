@@ -54,6 +54,7 @@ menu: World
 - [[archivo ley_demanda.csv]] Fixed capital and wage workers since 2000, with the year 2000 as 100: world, world without China and seven countries (Penn World Table and ILO).
 - [[archivo ley_periodos.csv]] How much the number of wage workers increases when capital increases by 10%, by period, for the same areas.
 - [[archivo ley_formas.csv]] The forms of the relative surplus population since 2000, in millions of people: unemployed, agriculture, outside agriculture, and those who want a job and do not look for one (ILO).
+- [[archivo ley_formas_paises.csv]] The latent, stagnant and floating forms and the wage workers, by country and year, in millions of people (ILO; in India, casual labourers are wage workers).
 - [[archivo ley_polos.csv]] Fortune of the billionaires and what is lacking each year for nobody to live on less than three dollars a day, as % of world output (Forbes and World Bank).
 - [[archivo proletarizacion_mundo.csv]] Wage workers, own-account and family work, unemployment and people who want a job and do not have one, worldwide, since 2000 (ILO).
 - [[archivo proletarizacion_descomposicion.csv]] Where the increase in wage workers, productive workers and the mass of surplus labour comes from: population, employment, passage to wage labour, productive industries, hours and rate of surplus value.

@@ -53,7 +53,7 @@
   }
   function cifras(J) {
     const f = J.formas[J.formas.length - 1], g = J.formas.find(s => s.anio === 2007), X = J.exceso, IN = J.series.IND;
-    Object.entries({ 'fo-total': f.total, 'fo-cien': f.por_100_asalariados, 'fo-fluc': f.fluctuante, 'fo-lat0': g.latente, 'fo-lat': f.latente, 'fo-est0': g.estancada, 'fo-est': f.estancada, 'fo-nob': f.no_buscan, 'fo-jorn': f.jornaleros_india, 'fo-dlat': Math.abs(f.latente - g.latente), 'fo-dest': f.estancada - g.estancada, 'fo-campo': J.paises_campo,
+    Object.entries({ 'fo-total': f.total, 'fo-cien': f.por_100_asalariados, 'fo-fluc': f.fluctuante, 'fo-lat0': g.latente, 'fo-lat': f.latente, 'fo-est0': g.estancada, 'fo-est': f.estancada, 'fo-nob': f.no_buscan, 'fo-jorn': f.jornaleros_india, 'fo-dlat': Math.abs(f.latente - g.latente), 'fo-dest': f.estancada - g.estancada, 'fo-campo': J.paises_campo, 'fo-chn': J.estancada_china[1],
       'fo-inf': X.informales_pct, 'fo-inf-n': X.paises_informales, 'fo-muj': X.no_buscan_mujeres_pct, 'fo-mis': X.ocupados_miseria, 'ex-exceso': X.exceso, 'ex-quieren': X.quieren, 'ex-sub': X.subocupados, 'ex-empleos': X.empleos, 'ex-paises': X.paises_horas }).forEach(([k, v]) => poner(k, F[0](v)));
     poner('ley-x-india', F[0](IN[IN.length - 1][1] / 100)); poner('ley-a-india', F[0](todo(J, 'IND').a) + PC);
     const P = (k, a, b) => J.periodos[k].find(p => p.desde === a && p.hasta === b), dos = J.polos.filter(p => p.anio >= 2001 && p.falta != null && p.fortuna != null), a = dos[0], z = dos[dos.length - 1];

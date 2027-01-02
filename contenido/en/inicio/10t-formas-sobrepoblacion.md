@@ -35,7 +35,7 @@ Since 2007 the latent population of the countryside has lost {{fo-dlat}} million
 :::como How is this calculated?
 **Floating.** Unemployed according to the ILO: they have no job, they look for one and they can take it up at once.
 
-**Latent.** People employed in agriculture (ILO modelled estimates) times the share that works on their own account or for their family, according to the surveys of {{fo-campo}} countries, interpolated between years. In China the whole of agriculture is counted in this way, as WIOD does. In India, casual agricultural labourers are deducted.
+**Latent.** People employed in agriculture (ILO modelled estimates) times the share that works on their own account or for their family, according to the surveys of {{fo-campo}} countries, interpolated between years. In China the whole of agriculture is counted in this way, as WIOD does, up to the total of those who work on their own account in the country. China’s stagnant population therefore appears as zero until 2009 and reaches {{fo-chn}} million in 2025: that part of the world increase may be an effect of the data. In India, casual agricultural labourers are deducted.
 
 **Stagnant.** All those who work on their own account or for their family, minus those in agriculture. It includes small proprietors and independent professionals, whom the surveys do not separate.
 
@@ -45,5 +45,5 @@ Since 2007 the latent population of the countryside has lost {{fo-dlat}} million
 
 **Pauperism.** People on less than three dollars a day (World Bank, 2024) and employed people in that situation (ILO). They are not added to the other forms, because they overlap with them.
 
-The data are in [ley_formas.csv](descargas/ley_formas.csv).
+The data are in [ley_formas.csv](descargas/ley_formas.csv) and, by country, in [ley_formas_paises.csv](descargas/ley_formas_paises.csv).
 :::

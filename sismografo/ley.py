@@ -57,21 +57,51 @@ def descargar_oit():
     m = pd.DataFrame({'subocupados': uno('EMP_2TRU_SEX_AGE_NB_A', classif1='AGE_YTHADULT_YGE15', **T), 'quieren_empleo_mujeres': uno('LUU_2LUX_SEX_NB_A', sex='SEX_F'),
                       'desempleadas': uno('UNE_2UNE_SEX_AGE_NB_A', classif1='AGE_YTHADULT_YGE15', sex='SEX_F'), 'ocupados_miseria': uno('EMP_2EMP_SEX_AGE_CLA_NB_A', classif1='AGE_YTHADULT_YGE15', classif2='CLA_ECOCLA_CAT1', **T)}).round(1); m.index.name = 'anio'
     f = _oit('EMP_NIFL_SEX_STE_RT_A', classif1='STE_AGGREGATE_EES', **T).sort_values('time').drop_duplicates('ref_area', keep='last').query('time >= 2012').set_index('ref_area')[['time', 'obs_value']]; f.columns = ['anio', 'asalariados_informales_pct']; f.index.name = 'pais'
-    c.to_csv(os.path.join(dire, 'oit_campo.csv')); m.to_csv(os.path.join(dire, 'oit_mundo.csv')); f.round(1).to_csv(os.path.join(dire, 'oit_informalidad.csv'))
+    e = _oit('EMP_2EMP_SEX_STE_NB_A', **T); e = e[e.classif1.isin(['STE_ICSE93_3', 'STE_ICSE93_5'])].groupby(['ref_area', 'time']).obs_value.sum(min_count=2).rename('cuenta_propia_y_familiar'); u = _oit('UNE_2UNE_SEX_AGE_NB_A', classif1='AGE_YTHADULT_YGE15', **T).set_index(['ref_area', 'time']).obs_value.rename('desempleados')
+    p = pd.concat([e, u], axis=1).dropna(); p = p[~p.index.get_level_values(0).str.startswith('X')].round(1); p.index.names = ['pais', 'anio']
+    if p.index.get_level_values(0).nunique() < 150: raise ValueError('ILOSTAT devolvió pocos países')
+    p.to_csv(os.path.join(dire, 'oit_paises.csv')); c.to_csv(os.path.join(dire, 'oit_campo.csv')); m.to_csv(os.path.join(dire, 'oit_mundo.csv')); f.round(1).to_csv(os.path.join(dire, 'oit_informalidad.csv'))
 
 
 JORNALEROS_CAMPO_INDIA = {2018: 25, 2021: 22}   # % de los ocupados del campo (NITI Aayog, 2022; Chand, 2023); antes, WIOD
 
 
-def formas(hasta=2025):
+def _campo(hasta):
+    """Ocupados del campo por país (millones), parte que trabaja por cuenta propia o para su familia (%) y ocupados del campo del mundo."""
     dire = os.path.dirname(CACHE); c = pd.read_csv(os.path.join(dire, 'oit_campo.csv')); A = c.pivot(index='anio', columns='pais', values='ocupados_campo_miles').loc[2000:hasta] / 1000
     Q = c.pivot(index='anio', columns='pais', values='cuenta_propia_y_familiar_pct').reindex(range(2000, hasta + 1)).interpolate(limit_area='inside').ffill().bfill(); W = A.pop('X01')
     w = pd.read_excel(os.path.join(RAIZ, 'datos_cache', 'wiod_sea.xlsx'), sheet_name='DATA'); w = w[(w.country == 'IND') & w.code.isin(['A01', 'A02', 'A03']) & w.variable.isin(['EMP', 'EMPE'])].groupby('variable')[list(range(2000, 2012))].sum()
     Q['IND'] -= pd.concat([100 * w.loc['EMPE'] / w.loc['EMP'], pd.Series(JORNALEROS_CAMPO_INDIA)]).astype(float).reindex(Q.index).interpolate(limit_area='inside').ffill(); Q['CHN'] = 100.
-    p = [x for x in A if Q[x].notna().any()]; s = (Q[p] / 100 * A[p]).sum(axis=1); latente = s + s / A[p].sum(axis=1) * (W - A[p].sum(axis=1))   # lo que falta, con la proporción media
+    return A, Q, W
+
+
+def _propia(hasta):
+    """Quienes trabajan por cuenta propia o para su familia, por país, en millones. En India, sin los jornaleros, que son asalariados."""
+    d = pd.read_csv(os.path.join(os.path.dirname(CACHE), 'oit_paises.csv'), index_col=['pais', 'anio']).cuenta_propia_y_familiar.unstack(0).reindex(range(2000, hasta + 1)) / 1000
+    a, o = (x.unstack(0).reindex(d.index) / 1000 for x in (proletarizacion.paises().asalariados, pd.read_csv(os.path.join(RAIZ, 'datos_cache', 'proletarizacion', 'oit_paises.csv'), index_col=['pais', 'anio']).asalariados))
+    d['IND'] -= a.IND - o.IND; return d, a
+
+
+def formas(hasta=2025):
+    A, Q, W = _campo(hasta); p = [x for x in A if Q[x].notna().any()]; s = (Q[p] / 100 * A[p]).sum(axis=1); latente = s + s / A[p].sum(axis=1) * (W - A[p].sum(axis=1))   # lo que falta, con la proporción media
+    # en ningún país la población latente puede superar a todos los que trabajan por su cuenta: en China, hasta 2009, los ocupados del campo son más
+    P, _ = _propia(hasta); q = [x for x in p if x in P]; latente -= (Q[q] / 100 * A[q] - P[q]).clip(lower=0).sum(axis=1)
     m = proletarizacion.mundo().loc[2000:hasta] / 1000
     F = pd.DataFrame(dict(fluctuante=m.desempleados, no_buscan=m.sin_empleo_que_quieren_uno - m.desempleados, latente=latente, estancada=m.cuenta_propia + m.trabajo_familiar - latente, asalariados=m.asalariados, jornaleros_india=m.jornaleros_india))
     F['total'] = F[['fluctuante', 'no_buscan', 'latente', 'estancada']].sum(axis=1, min_count=4); F['por_100_asalariados'] = 100 * F.total / F.asalariados; return F, len(p)
+
+
+def formas_paises(hasta=2025):
+    """Las tres formas que se pueden ubicar por país, en millones: {pais: DataFrame(latente, estancada, fluctuante, asalariados)}, con índice el año.
+
+    Quienes quieren un empleo y no lo buscan quedan fuera: la OIT sólo publica ese dato por regiones. Un país sin encuesta que separe a los
+    ocupados del campo recibe la parte media de los demás. La suma de los países es algo menor que el total mundial (faltan unos pocos)."""
+    A, Q, W = _campo(hasta); P, a = _propia(hasta); u = pd.read_csv(os.path.join(os.path.dirname(CACHE), 'oit_paises.csv'), index_col=['pais', 'anio']).desempleados.unstack(0).reindex(P.index) / 1000; r = {}
+    c = [x for x in A if Q[x].notna().any()]; media = (Q[c] / 100 * A[c]).sum(axis=1) / A[c].sum(axis=1)
+    for k in [x for x in P if x in A and x in a]:
+        la = np.minimum(A[k] * (Q[k] / 100 if Q[k].notna().any() else media), P[k]); F = pd.DataFrame(dict(latente=la, estancada=P[k] - la, fluctuante=u[k], asalariados=a[k]))
+        if F.notna().all().all(): r[k] = F.clip(lower=0)
+    return r
 
 
 def exceso():
@@ -100,6 +130,12 @@ def calcular(out=None, site=None, descarga=False):
         try: descargar_oit()
         except Exception as e: print('OIT (ley general): se usa la copia guardada', repr(e))  # noqa: BLE001
     G, n_campo = formas(); G.round(1).to_csv(os.path.join(out, 'ley_formas.csv'), index_label='anio')
+    R = formas_paises(); pd.concat(R, names=['pais', 'anio']).round(3).to_csv(os.path.join(out, 'ley_formas_paises.csv'))
+    # escena «El ejército de reserva» del Globo: las tres formas que la OIT permite ubicar por país y los asalariados, en millones
+    m3 = ('latente', 'estancada', 'fluctuante', 'asalariados'); g = G.dropna(); a0 = int(g.index[0])
+    json.dump(dict(ini=a0, fin=int(g.index[-1]), formas=m3, paises={k: [[round(float(v), 3) for v in x.loc[a0:, c]] for c in m3] for k, x in R.items()},
+                   mundo={int(y): [round(float(v[c]), 1) for c in m3 + ('no_buscan', 'total', 'por_100_asalariados')] for y, v in g.iterrows()}),
+              open(os.path.join(site, 'data', 'reserva.json'), 'w', encoding='utf-8'), separators=(',', ':'), allow_nan=False)
     n, D = demanda(); fin = int(D['mundo'].index.max())
     I = {k: 100 * d / d.iloc[0] for k, d in D.items()}
     pd.concat([x.assign(zona=k) for k, x in I.items()]).round(2).reset_index(names='anio')[['zona', 'anio', 'capital', 'asalariados']].to_csv(os.path.join(out, 'ley_demanda.csv'), index=False)
@@ -117,7 +153,7 @@ def calcular(out=None, site=None, descarga=False):
     J = dict(paises=n, fin=fin, series={k: [[int(y), N(v.capital), N(v.asalariados)] for y, v in x.iterrows()] for k, x in I.items()},
              periodos={k: [dict(desde=int(x.desde), hasta=int(x.hasta), k=N(x.capital_pct), a=N(x.asalariados_pct), por10=N(x.asalariados_por_10_de_capital)) for x in F[F.zona == k].itertuples()] for k in D},
              polos=[dict(anio=int(y), falta=N(v.falta_pct, 3), fortuna=N(v.fortuna_pct, 2)) for y, v in P.iterrows() if not (pd.isna(v.falta_pct) and pd.isna(v.fortuna_pct))],
-             formas=[dict(anio=int(y), **{k: N(v[k]) for k in ('latente', 'estancada', 'no_buscan', 'fluctuante', 'total', 'por_100_asalariados', 'jornaleros_india')}) for y, v in G.dropna().iterrows()], paises_campo=n_campo, exceso=exceso(),
+             formas=[dict(anio=int(y), **{k: N(v[k]) for k in ('latente', 'estancada', 'no_buscan', 'fluctuante', 'total', 'por_100_asalariados', 'jornaleros_india')}) for y, v in G.dropna().iterrows()], paises_campo=n_campo, estancada_china=[N(R['CHN'].estancada[y], 0) for y in (2007, 2025)], exceso=exceso(),
              billonarios=dict(anio=int(r.fortuna_bill.dropna().index[-1]), n=int(r.billonarios.dropna().iloc[-1]), bill=N(r.fortuna_bill.dropna().iloc[-1])))
     json.dump(J, open(os.path.join(site, 'data', 'ley.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     return F, P
