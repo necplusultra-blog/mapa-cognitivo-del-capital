@@ -123,7 +123,7 @@ The difficulty is not only the Globe’s. The capital relation always presents i
 
 ### 14. ‘The map adds up topics; it does not expound a totality’
 
-The thirteen chapters are not deduced from one another. They do follow one and the same social relation: the capitalist working day, the working days that capital exploits simultaneously, the sharing out of surplus value, the tension of the immanent limits of capital and the reproduction of the life of the working class. The Reading sets this out in [The thread of the map](reading.html#hilo), and each chapter carries under its title the place it occupies.
+The fourteen chapters are not deduced from one another. They do follow one and the same social relation: the capitalist working day, the working days that capital exploits simultaneously, the sharing out of surplus value, the tension of the immanent limits of capital and the reproduction of the life of the working class. The Reading sets this out in [The thread of the map](reading.html#hilo), and each chapter carries under its title the place it occupies.
 
 **Left standing:** the capital relation is the foundation of that order, because the contradictions of capital derive from it (Marx, 2016a, p. 273). **Limit:** the particular shape of each phenomenon is not deduced from the capital relation. It is history, and it has to be studied.
 

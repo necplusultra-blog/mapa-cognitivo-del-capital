@@ -12,7 +12,7 @@ portada:
   puerta_lectura_texto: 'What the results say, read from the Marxian theory of the immanent limits of capital.'
   puerta_pedagogica: Learning version
   puerta_pedagogica_texto: 'The same figures, explained step by step for beginners.'
-  capitulos_titulo: Thirteen chapters
+  capitulos_titulo: Fourteen chapters
 pestanas:
   secciones: Sections
   globo: Globe
@@ -43,6 +43,7 @@ capitulos:
   telefono: One phone
   aceleracion: Acceleration and real subsumption
   ia: Artificial intelligence
+  ley: The general law of capitalist accumulation
   contratendencias: Countertendencies and the criminal branch
   crisis: Crisis notebook
   vida: Reproduction of life
@@ -59,6 +60,7 @@ lugares:
   telefono: The commodity as a result of the capital relation.
   aceleracion: Technical development as a means of compressing necessary labour.
   ia: Social knowledge turned into a productive force of capital.
+  ley: Accumulation, which increases the proletariat and makes a part of it surplus.
   contratendencias: The countertendencies, which displace the immanent limits of capital without abolishing them.
   crisis: The crisis, when the immanent limits of capital assert themselves.
   vida: Necessary labour as the reproduction of the life of the working class.

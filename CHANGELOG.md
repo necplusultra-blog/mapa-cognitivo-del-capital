@@ -1,5 +1,11 @@
 # Cambios
 
+## En preparación
+
+- **Capítulo nuevo, «La ley general de la acumulación capitalista»** (propuesta y enfoque de Pablo Jiménez Cea): cuántos asalariados acompañan a cada aumento del capital, en el mundo y en siete países, y la pauperización relativa: la fortuna de los billonarios frente a lo que falta para abolir la miseria extrema, en partes del producto mundial. Cálculo en `sismografo/ley.py`; tres archivos nuevos en Descargas.
+- **La Tierra no se movía detrás de la portada ni de los capítulos**: desde diciembre, el motor fallaba al iniciar y quedaban sólo las fotografías. Corregido.
+- **Clima diario**: desde el 31 de diciembre, una fuente muy lenta impedía guardar también las demás. Ahora cada una tiene un tiempo máximo.
+
 ## v2.2.0 (diciembre de 2026)
 
 **Secciones nuevas de la Lectura**: «La crisis del capitalismo contemporáneo», al comienzo; «El anacronismo del valor: Postone ante los datos», después de la dedicada a Kurz; dos apartados sobre el nivel de vida y la revolución en la de China; y la formulación nueva de la hipótesis del capitalismo limítrofe, en la Conclusión. **En la Metodología**: registro de afirmaciones y objeción n.º 15.

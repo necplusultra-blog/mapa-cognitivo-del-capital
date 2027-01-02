@@ -255,7 +255,7 @@ content:
             label: "Descripción del registro (lector de pantalla)"
             type: text
       - name: capitulos
-        label: "Nombres de los trece capítulos"
+        label: "Nombres de los catorce capítulos"
         type: object
         fields:
           - name: eeuu
@@ -263,6 +263,9 @@ content:
             type: string
           - name: mundo
             label: "Mundo"
+            type: string
+          - name: ley
+            label: "La ley general de la acumulación capitalista"
             type: string
           - name: contratendencias
             label: "Contratendencias y rama criminal"
@@ -306,6 +309,9 @@ content:
             type: text
           - name: mundo
             label: "Mundo"
+            type: text
+          - name: ley
+            label: "La ley general de la acumulación capitalista"
             type: text
           - name: contratendencias
             label: "Contratendencias y rama criminal"
@@ -456,7 +462,7 @@ content:
             label: "Description of the record (screen reader)"
             type: text
       - name: capitulos
-        label: "Names of the thirteen chapters"
+        label: "Names of the fourteen chapters"
         type: object
         fields:
           - name: eeuu
@@ -464,6 +470,9 @@ content:
             type: string
           - name: mundo
             label: "World"
+            type: string
+          - name: ley
+            label: "The general law of capitalist accumulation"
             type: string
           - name: contratendencias
             label: "Countertendencies and the criminal branch"
@@ -507,6 +516,9 @@ content:
             type: text
           - name: mundo
             label: "World"
+            type: text
+          - name: ley
+            label: "The general law of capitalist accumulation"
             type: text
           - name: contratendencias
             label: "Countertendencies and the criminal branch"
@@ -1291,6 +1303,72 @@ content:
           - name: ahora
             label: Ahora dice
             type: text
+
+  - name: ley
+    label: "La ley general de la acumulación: figuras"
+    type: file
+    path: contenido/ley.yml
+    format: yaml
+    fields:
+      - name: rotulos
+        label: "Rótulos"
+        type: object
+        fields:
+          - name: capital
+            label: "Línea del capital"
+            type: string
+          - name: asalariados
+            label: "Línea de los asalariados"
+            type: string
+          - name: cifra
+            label: "Qué dice la cifra grande"
+            type: string
+          - name: detalle
+            label: "Línea bajo cada recuadro ({k} capital, {a} asalariados)"
+            type: string
+          - name: anio
+            label: "Línea al señalar un año ({n} año, {k} capital, {a} asalariados)"
+            type: string
+          - name: voz
+            label: "Descripción para lectores de pantalla (recuadros)"
+            type: string
+          - name: fortuna
+            label: "Línea de la fortuna"
+            type: string
+          - name: falta
+            label: "Línea de lo que falta"
+            type: string
+          - name: voz_polos
+            label: "Descripción para lectores de pantalla (dos polos)"
+            type: string
+      - name: paises
+        label: "Países"
+        type: object
+        fields:
+          - name: mundo
+            label: "Mundo"
+            type: string
+          - name: USA
+            label: "Estados Unidos"
+            type: string
+          - name: CHN
+            label: "China"
+            type: string
+          - name: IND
+            label: "India"
+            type: string
+          - name: DEU
+            label: "Alemania"
+            type: string
+          - name: BRA
+            label: "Brasil"
+            type: string
+          - name: MEX
+            label: "México"
+            type: string
+          - name: ARG
+            label: "Argentina"
+            type: string
 
   - name: posible
     label: "El tiempo disponible que ya existe: figura"
@@ -2235,6 +2313,72 @@ content:
           - name: ahora
             label: Ahora dice
             type: text
+
+  - name: ley_en
+    label: "La ley general de la acumulación: figuras (inglés)"
+    type: file
+    path: contenido/en/ley.yml
+    format: yaml
+    fields:
+      - name: rotulos
+        label: "Rótulos"
+        type: object
+        fields:
+          - name: capital
+            label: "Línea del capital"
+            type: string
+          - name: asalariados
+            label: "Línea de los asalariados"
+            type: string
+          - name: cifra
+            label: "Qué dice la cifra grande"
+            type: string
+          - name: detalle
+            label: "Línea bajo cada recuadro ({k} capital, {a} asalariados)"
+            type: string
+          - name: anio
+            label: "Línea al señalar un año ({n} año, {k} capital, {a} asalariados)"
+            type: string
+          - name: voz
+            label: "Descripción para lectores de pantalla (recuadros)"
+            type: string
+          - name: fortuna
+            label: "Línea de la fortuna"
+            type: string
+          - name: falta
+            label: "Línea de lo que falta"
+            type: string
+          - name: voz_polos
+            label: "Descripción para lectores de pantalla (dos polos)"
+            type: string
+      - name: paises
+        label: "Países"
+        type: object
+        fields:
+          - name: mundo
+            label: "World"
+            type: string
+          - name: USA
+            label: "United States"
+            type: string
+          - name: CHN
+            label: "China"
+            type: string
+          - name: IND
+            label: "India"
+            type: string
+          - name: DEU
+            label: "Germany"
+            type: string
+          - name: BRA
+            label: "Brazil"
+            type: string
+          - name: MEX
+            label: "Mexico"
+            type: string
+          - name: ARG
+            label: "Argentina"
+            type: string
 
   - name: posible_en
     label: "El tiempo disponible que ya existe: figura (inglés)"

@@ -1,0 +1,21 @@
+# Labels for the figures of the chapter ‘The general law of capitalist accumulation’. Edited in Pages CMS or here.
+# {n}, {k}, {a} and {fin} are figures inserted by the site: do not delete them.
+rotulos:
+  capital: Fixed capital
+  asalariados: Wage workers
+  cifra: more wage workers for every 10% more capital
+  detalle: 'Since 2000: capital, +{k}; wage workers, +{a}'
+  anio: '{n}: capital, {k}; wage workers, {a} (2000 = 100)'
+  voz: 'Fixed capital and wage workers since 2000, in the world and in seven countries'
+  fortuna: Fortune of the billionaires
+  falta: What is lacking to abolish extreme misery
+  voz_polos: 'Fortune of the billionaires and what is lacking to abolish extreme misery, as shares of world output'
+paises:
+  mundo: World
+  USA: United States
+  CHN: China
+  IND: India
+  DEU: Germany
+  BRA: Brazil
+  MEX: Mexico
+  ARG: Argentina

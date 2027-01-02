@@ -27,7 +27,7 @@ Atajos disponibles en los textos:
 Encabezado opcional de cada archivo (entre líneas ---): id (ancla), menu (texto del índice lateral),
 oculta: si (la sección aparece sólo cuando hay datos), lugar: portada | pie.
 
-La portada (index.html) reúne el encabezado, las cinco cifras, el índice de los trece capítulos y el alcance. Las demás
+La portada (index.html) reúne el encabezado, las cinco cifras, el índice de los catorce capítulos y el alcance. Las demás
 secciones de contenido/inicio/ se publican en los capítulos: el reparto está en plantillas/capitulos.yml y los nombres, en
 contenido/capitulos.yml. Las anclas de siempre (index.html#guerra) llevan al capítulo que contiene la sección. La Tierra que se
 ve detrás de los títulos la dibuja site/tierra.js con el motor del Globo.
@@ -394,7 +394,7 @@ def _inicio(lang, secciones, lugares, base_p, tc, version, anclas):
     return s
 
 
-PROGRAMAS = {'aceleracion': ['aceleracion'], 'crisis': ['cuaderno'], 'telefono': ['telefono'], 'posible': ['posible']}
+PROGRAMAS = {'ley': ['ley'], 'aceleracion': ['aceleracion'], 'crisis': ['cuaderno'], 'telefono': ['telefono'], 'posible': ['posible']}
 
 
 def _recortes(lang):

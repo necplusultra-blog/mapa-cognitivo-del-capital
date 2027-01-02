@@ -1,4 +1,4 @@
-# Estructura de los trece capítulos: qué secciones de contenido/inicio/ entran en cada uno, en qué archivo se publican y qué
+# Estructura de los catorce capítulos: qué secciones de contenido/inicio/ entran en cada uno, en qué archivo se publican y qué
 # muestra la Tierra detrás de sus títulos. Los nombres y textos que se leen están en contenido/capitulos.yml (editable en el CMS).
 # mirada: latitud, longitud, distancia (1 = la del Globo), inclinación y giro. lado: corrimiento horizontal (fracción del ancho).
 # foto: imagen fija de esa misma mirada (site/imagenes/tierra/), para teléfonos y equipos sin WebGL (herramientas/tierra/fotos.py).
@@ -47,6 +47,12 @@ capitulos:
     archivo: { es: inteligencia-artificial.html, en: artificial-intelligence.html }
     secciones: [ia]
     tierra: { escena: ia, mirada: [22, -96, .80, 11, 2], lado: .16, foto: ia }
+  - clave: ley
+    archivo: { es: ley-general-de-la-acumulacion.html, en: general-law-of-accumulation.html }
+    secciones: [ley-general, dos-polos]
+    tierra: { escena: proletariado, mirada: [20, 96, .74, 12, -4], lado: .16, foto: ley, rotulos: false }
+    vistas:
+      dos-polos: { escena: pobreza, mirada: [10, 48, .82, 10, 2], lado: .20, foto: dos-polos }
   - clave: contratendencias
     archivo: { es: contratendencias.html, en: countertendencies.html }
     secciones: [contratendencias, intensidad, narco]

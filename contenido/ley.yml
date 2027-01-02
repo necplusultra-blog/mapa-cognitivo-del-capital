@@ -1,0 +1,21 @@
+# Rótulos de las figuras del capítulo «La ley general de la acumulación capitalista». Se editan en Pages CMS o aquí.
+# {n}, {k}, {a} y {fin} son cifras que inserta el sitio: no borrarlas.
+rotulos:
+  capital: Capital fijo
+  asalariados: Asalariados
+  cifra: más de asalariados por cada 10 % más de capital
+  detalle: 'Desde 2000: capital, +{k}; asalariados, +{a}'
+  anio: '{n}: capital, {k}; asalariados, {a} (2000 = 100)'
+  voz: 'Capital fijo y asalariados desde 2000, en el mundo y en siete países'
+  fortuna: Fortuna de los billonarios
+  falta: Lo que falta para abolir la miseria extrema
+  voz_polos: 'Fortuna de los billonarios y lo que falta para abolir la miseria extrema, en partes del producto mundial'
+paises:
+  mundo: Mundo
+  USA: Estados Unidos
+  CHN: China
+  IND: India
+  DEU: Alemania
+  BRA: Brasil
+  MEX: México
+  ARG: Argentina

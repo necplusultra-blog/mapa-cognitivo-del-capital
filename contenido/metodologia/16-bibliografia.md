@@ -320,6 +320,8 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 - Fortune (2026). *Fortune Global 500*, vía Wikipedia, «List of largest companies by revenue» (consultada el 11 de diciembre de 2026).
 - Forbes (2000–2026). *The World's Billionaires*, vía Wikipedia, «The World's Billionaires» y «List of countries by number of billionaires» (consultadas el 11 de diciembre de 2026).
 - Wikipedia (2026). «List of public corporations by market capitalization» (consultada el 11 de diciembre de 2026).
+- Oxfam (2026). *Resisting the Rule of the Rich: Protecting Freedom from Billionaire Power* y su nota metodológica. Oxford: Oxfam. https://oxfamamerica.org/explore/research-publications/resisting-the-rule-of-the-rich
+- Banco Mundial (2026). *World Development Indicators*: brecha de pobreza a 3 dólares diarios, población y producto mundial (SI.POV.GAPS, SP.POP.TOTL, NY.GDP.MKTP.PP.KD, NY.GDP.MKTP.CD). Washington, D.C.: Banco Mundial.
 - World Inequality Database (2026). Archivo completo de datos (actualizado el 2 de diciembre de 2026), CC BY 4.0. https://wid.world/
 
 **Granero planetario y hambre (capítulo «Reproducción de la vida» y pestaña Globo)**

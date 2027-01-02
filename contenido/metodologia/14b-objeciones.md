@@ -123,7 +123,7 @@ La dificultad no es sólo del Globo. La relación de capital se presenta siempre
 
 ### 14. «El mapa suma temas, no expone una totalidad»
 
-Los trece capítulos no se deducen unos de otros. Siguen, en cambio, una misma relación social: la jornada laboral capitalista, las jornadas laborales que el capital explota a la vez, el reparto del plusvalor, la tensión de los límites inmanentes del capital y la reproducción de la vida de la clase obrera. La Lectura lo expone en [El hilo del mapa](lectura.html#hilo), y cada capítulo lleva bajo su título el lugar que ocupa.
+Los catorce capítulos no se deducen unos de otros. Siguen, en cambio, una misma relación social: la jornada laboral capitalista, las jornadas laborales que el capital explota a la vez, el reparto del plusvalor, la tensión de los límites inmanentes del capital y la reproducción de la vida de la clase obrera. La Lectura lo expone en [El hilo del mapa](lectura.html#hilo), y cada capítulo lleva bajo su título el lugar que ocupa.
 
 **Queda en pie:** la relación de capital es el fundamento de ese orden, porque de ella derivan las contradicciones del capital (Marx, 2016a, p. 273). **Límite:** la figura particular de cada fenómeno no se deduce de la relación de capital. Es historia, y hay que estudiarla.
 
