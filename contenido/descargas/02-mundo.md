@@ -51,6 +51,7 @@ menu: Mundo
 - [[archivo contrastes_crisis_tijera.csv]] Capital fijo y masa de plustrabajo desde 2000 (2007 = 100), en los mismos países, con y sin China.
 - [[archivo ley_demanda.csv]] Capital fijo y asalariados desde 2000, con el año 2000 como 100: mundo, mundo sin China y siete países (Penn World Table y OIT).
 - [[archivo ley_periodos.csv]] Cuánto aumentan los asalariados cuando el capital aumenta un 10 %, por periodos, en las mismas zonas.
+- [[archivo ley_formas.csv]] Las formas de la sobrepoblación relativa desde 2000, en millones de personas: desocupados, campo, fuera del campo y quienes quieren un empleo y no lo buscan (OIT).
 - [[archivo ley_polos.csv]] Fortuna de los billonarios y lo que falta cada año para que nadie viva con menos de tres dólares diarios, en % del producto mundial (Forbes y Banco Mundial).
 - [[archivo proletarizacion_mundo.csv]] Asalariados, trabajo por cuenta propia y familiar, desempleo y personas que quieren un empleo y no lo tienen, en el mundo, desde 2000 (OIT).
 - [[archivo proletarizacion_descomposicion.csv]] De dónde viene el aumento de los asalariados, de los obreros productivos y de la masa de plustrabajo: población, empleo, paso al trabajo asalariado, ramas productivas, horas y tasa de plusvalor.

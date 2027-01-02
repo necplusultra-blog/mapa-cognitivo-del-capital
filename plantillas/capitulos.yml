@@ -49,7 +49,7 @@ capitulos:
     tierra: { escena: ia, mirada: [22, -96, .80, 11, 2], lado: .16, foto: ia }
   - clave: ley
     archivo: { es: ley-general-de-la-acumulacion.html, en: general-law-of-accumulation.html }
-    secciones: [ley-general, dos-polos]
+    secciones: [ley-general, formas-sobrepoblacion, exceso-de-trabajo, dos-polos]
     tierra: { escena: proletariado, mirada: [20, 96, .74, 12, -4], lado: .16, foto: ley, rotulos: false }
     vistas:
       dos-polos: { escena: pobreza, mirada: [10, 48, .82, 10, 2], lado: .20, foto: dos-polos }
