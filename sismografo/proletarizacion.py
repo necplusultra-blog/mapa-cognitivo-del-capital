@@ -7,6 +7,11 @@
    habitante × asalariados por ocupado; obreros productivos = asalariados × parte productiva; y plustrabajo = obreros × horas × parte de la jornada laboral
    que es plustrabajo. El cambio se reparte entre los factores con el índice de Divisia en medias logarítmicas (LMDI), que no deja residuo, y se suma por países.
 
+India: la OIT cuenta como trabajo por cuenta propia a los jornaleros eventuales, que según el criterio del mapa son asalariados (y productivos). Por eso
+   los asalariados de India son aquí los ocupados de la OIT por la parte que no trabaja por cuenta propia ni para su familia en las encuestas del país: de 2000
+   a 2011, la de WIOD, que se apoya en las NSS; desde 2012, la misma serie NSS y PLFS de la estimación central (horas_mundo.INDIA_CUENTA_PROPIA). La diferencia
+   se suma a los asalariados del mundo y se resta de la cuenta propia.
+
 Descarga de ILOSTAT una copia reducida (datos_cache/proletarizacion/); si la fuente falla, usa la guardada. Escribe site/data/proletarizacion.json y
 resultados/proletarizacion_{mundo,descomposicion}.csv.
 """
@@ -38,6 +43,24 @@ def descargar():
     p.pivot_table(index=['pais', 'anio'], columns='serie', values='miles').round(1).to_csv(os.path.join(CACHE, 'oit_paises.csv'))
 
 
+def _india():
+    """Asalariados de India, en miles, con los jornaleros eventuales; índice, el año."""
+    from .horas_mundo import INDIA_CUENTA_PROPIA
+    w = pd.read_excel(os.path.join(RAIZ, 'datos_cache', 'wiod_sea.xlsx'), sheet_name='DATA'); w = w[(w.country == 'IND') & w.variable.isin(['EMP', 'EMPE'])].groupby('variable')[list(range(2000, 2012))].sum()
+    o = pd.read_csv(os.path.join(CACHE, 'oit_paises.csv')); o = o[o.pais == 'IND'].set_index('anio'); c = pd.concat([1 - w.loc['EMPE'] / w.loc['EMP'], pd.Series(INDIA_CUENTA_PROPIA)]).astype(float)
+    return o.ocupados * (1 - c.reindex(o.index).interpolate(limit_area='inside').ffill())
+
+
+def paises():
+    """Ocupados, asalariados y población de 15 años o más por país y año (miles), con los jornaleros de India entre los asalariados."""
+    d = pd.read_csv(os.path.join(CACHE, 'oit_paises.csv'), index_col=['pais', 'anio']); i = _india(); d.loc[[('IND', a) for a in i.index], 'asalariados'] = i.values.round(1); return d
+
+
+def mundo():
+    m = pd.read_csv(os.path.join(CACHE, 'oit_mundo.csv'), index_col=0); o = pd.read_csv(os.path.join(CACHE, 'oit_paises.csv')); o = o[o.pais == 'IND'].set_index('anio').asalariados
+    j = (_india() - o).reindex(m.index); m['jornaleros_india'] = j; m['asalariados'] += j; m['cuenta_propia'] -= j; return m
+
+
 def _media_log(a, b): return pd.Series(np.where(np.isclose(a, b), a, (a - b) / np.log(a / b)), a.index)
 
 
@@ -56,10 +79,10 @@ def calcular(out=None, site=None, descarga=False):
         try: descargar()
         except Exception as e: print('OIT (proletarización): se usa la copia guardada', repr(e))  # noqa: BLE001
     p = pd.read_csv(os.path.join(out, 'mundo_horas_paises.csv'), low_memory=False); p = p[p.variante == VARIANTE].set_index(['pais', 'anio'])[['obreros_mill', 'horas_mill', 'plustrabajo_mill_h']]; u = int(p.index.get_level_values('anio').max())
-    m = pd.read_csv(os.path.join(CACHE, 'oit_mundo.csv'), index_col=0).loc[2000:u] / 1000
+    m = mundo().loc[2000:u] / 1000
     m['sobrepoblacion'] = m.cuenta_propia + m.trabajo_familiar + m.sin_empleo_que_quieren_uno; m['sobrepoblacion_por_100_asalariados'] = 100 * m.sobrepoblacion / m.asalariados; m['asalariados_pct_ocupados'] = 100 * m.asalariados / m.ocupados
     m.round(2).to_csv(os.path.join(out, 'proletarizacion_mundo.csv'))
-    d = (pd.read_csv(os.path.join(CACHE, 'oit_paises.csv'), index_col=[0, 1]) / 1000).join(p, how='inner')
+    d = (paises() / 1000).join(p, how='inner')
     D = pd.DataFrame([descomponer(d, c, a, b) for c in ('asalariados', 'obreros_mill', 'plustrabajo_mill_h') for a, b in ((2000, 2007), (2007, u), (2007, 2014), (2014, u))]); D.to_csv(os.path.join(out, 'proletarizacion_descomposicion.csv'), index=False)
     N = lambda v: None if pd.isna(v) else round(float(v), 1)
     J = [dict(anio=int(y), asalariados=N(r.asalariados), sobrepoblacion=N(r.sobrepoblacion)) for y, r in m.iterrows()]

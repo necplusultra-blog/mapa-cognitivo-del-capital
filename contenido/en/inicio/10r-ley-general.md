@@ -28,7 +28,7 @@ Sources: Penn World Table 11.0 (fixed capital at constant prices); ILO, modelled
 
 **China** is the most extreme form. Its capital multiplied by {{ley-x-china}} and its wage workers increased by {{ley-a-china}}. No other country has added as many wage workers so far this century, and that proletarianisation rests on a mass of means of production that grows much faster than it does.
 
-**India** shows the other side of the same law. Capital is still absorbing an enormous population that used to work on its own account or for the family, and each increase in capital now takes in more people than at the beginning of the century. **Mexico** is the exception: capital and wage workers grow at almost the same pace, and output per employed person is lower today than in 2000.
+**India** shows another form of the same movement. Its capital multiplied by {{ley-x-india}} and its wage workers increased by {{ley-a-india}}. Between 2019 and {{.ley-fin}} their number hardly increased, while those who work on their own account or for their family went from 272 to 323 million. Alongside the capital that accumulates grows a population that it does not employ. **Mexico** is the exception: capital and wage workers grow at almost the same pace, and output per employed person is lower today than in 2000.
 
 | | World | World without China |
 |---|---|---|
@@ -43,7 +43,7 @@ How much the number of wage workers increases when capital increases by 10%, by 
 :::como How is this calculated?
 **Capital.** Fixed capital of the whole economy at constant prices (variable rnna of the Penn World Table 11.0), added up over the {{ley-paises}} countries with data for every year. It is a volume of means of production, including dwellings and public works: it comes close to the technical composition of capital, not to its value composition.
 
-**Wage workers.** ILO modelled estimates, for the same countries. They are all wage workers, productive and unproductive.
+**Wage workers.** ILO modelled estimates, for the same countries. They are all wage workers, productive and unproductive. For India, casual labourers are added: the ILO counts them as own-account work, while the country’s surveys and this map count them as wage workers. Part of the recent increase in own-account work in India may come from surveys recording more women: their participation went from 23 to 42% between 2017-18 and 2023-24.
 
 **Wage workers per 10% of capital.** It compares the two rates of growth over the same period. If they grew at the same pace, the figure would be 10%; if wage workers grew at half the pace of capital, 4.9%. It shows that the two movements go together in that proportion. It does not prove that one causes the other. Over short periods in a single country the figure is unstable, which is why the panels give it for the whole period.
 

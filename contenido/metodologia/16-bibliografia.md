@@ -320,6 +320,9 @@ Todas las obras citadas en el sitio (capítulos, Lectura y metodología). Las fu
 - Fortune (2026). *Fortune Global 500*, vía Wikipedia, «List of largest companies by revenue» (consultada el 11 de diciembre de 2026).
 - Forbes (2000–2026). *The World's Billionaires*, vía Wikipedia, «The World's Billionaires» y «List of countries by number of billionaires» (consultadas el 11 de diciembre de 2026).
 - Wikipedia (2026). «List of public corporations by market capitalization» (consultada el 11 de diciembre de 2026).
+- OIT (2026). *ILOSTAT*: ocupados de la agricultura (EMP_2EMP_SEX_ECO_NB_A), situación en el empleo por rama (EMP_TEMP_SEX_STE_ECO_NB_A), subocupación por horas (EMP_2TRU_SEX_AGE_NB_A), ocupados por clase económica (EMP_2EMP_SEX_AGE_CLA_NB_A) e informalidad por situación en el empleo (EMP_NIFL_SEX_STE_RT_A). Ginebra: Organización Internacional del Trabajo.
+- NITI Aayog (2022). *Workforce Changes and Employment* [documento de trabajo]. Nueva Delhi: NITI Aayog.
+- Chand, R. (2023). *Changes in Labour force and Employment in Rural and Urban India: 2017-18 to 2020-21*. Nueva Delhi: NITI Aayog.
 - Oxfam (2026). *Resisting the Rule of the Rich: Protecting Freedom from Billionaire Power* y su nota metodológica. Oxford: Oxfam. https://oxfamamerica.org/explore/research-publications/resisting-the-rule-of-the-rich
 - Banco Mundial (2026). *World Development Indicators*: brecha de pobreza a 3 dólares diarios, población y producto mundial (SI.POV.GAPS, SP.POP.TOTL, NY.GDP.MKTP.PP.KD, NY.GDP.MKTP.CD). Washington, D.C.: Banco Mundial.
 - World Inequality Database (2026). Archivo completo de datos (actualizado el 2 de diciembre de 2026), CC BY 4.0. https://wid.world/

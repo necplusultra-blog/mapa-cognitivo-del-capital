@@ -1338,6 +1338,24 @@ content:
           - name: falta
             label: "Línea de lo que falta"
             type: string
+          - name: formas_voz
+            label: "Descripción para lectores de pantalla (formas)"
+            type: string
+          - name: latente
+            label: "Capa latente"
+            type: string
+          - name: estancada
+            label: "Capa estancada"
+            type: string
+          - name: no_buscan
+            label: "Capa de quienes no buscan"
+            type: string
+          - name: fluctuante
+            label: "Capa fluctuante"
+            type: string
+          - name: cambio
+            label: "Cambio desde 2007 ({d} cifra)"
+            type: string
           - name: voz_polos
             label: "Descripción para lectores de pantalla (dos polos)"
             type: string
@@ -2347,6 +2365,24 @@ content:
             type: string
           - name: falta
             label: "Línea de lo que falta"
+            type: string
+          - name: formas_voz
+            label: "Descripción para lectores de pantalla (formas)"
+            type: string
+          - name: latente
+            label: "Capa latente"
+            type: string
+          - name: estancada
+            label: "Capa estancada"
+            type: string
+          - name: no_buscan
+            label: "Capa de quienes no buscan"
+            type: string
+          - name: fluctuante
+            label: "Capa fluctuante"
+            type: string
+          - name: cambio
+            label: "Cambio desde 2007 ({d} cifra)"
             type: string
           - name: voz_polos
             label: "Descripción para lectores de pantalla (dos polos)"
