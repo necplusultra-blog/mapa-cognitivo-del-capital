@@ -15,6 +15,7 @@ import io
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -289,10 +290,23 @@ def co2():
     escribe('co2_ppm_mensual.csv', [['fecha', 'promedio', 'desestacionalizado']] + [[a, b, c] for a, b, c in zip(x['Date'], x['Average'], x['Trend'])])
 
 
+class Demora(Exception):
+    """Una fuente que tarda demasiado. No es un OSError, para que pide() no lo tome por un corte y vuelva a intentarlo."""
+
+
+def corta(*_):
+    raise Demora()
+
+
+signal.signal(signal.SIGALRM, corta)
 for f in (indices, mar, hielo, aire, co2):
     try:
-        f()
-    except Exception as e:                                                 # una fuente caída no detiene a las demás
+        signal.setitimer(signal.ITIMER_REAL, 270, 5)                       # cuatro minutos y medio por fuente: una que responde a cuentagotas agotaba los treinta del trabajo
+        try:
+            f()
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+    except Exception as e:                                                 # una fuente caída o muy lenta no detiene a las demás
         traceback.print_exc()
         avisos.append(f'{f.__name__}: {type(e).__name__}')
 
